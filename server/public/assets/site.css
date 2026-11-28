@@ -508,3 +508,14 @@ html.lb-open { overflow: hidden; }
 .screen .poster-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 1; }
 .js .screen .poster-still { display: none; }
 html:not(.js) .needs-js, html:not(.js) .demo, html:not(.js) .live-controls .chips, html:not(.js) .scrub { display: none; }
+
+/* The Google Play badge: the picture is used as it is (no recolouring, no extra border or shadow), with clear space of a quarter of its height around it. */
+.cta-row { align-items: center; }
+.play-badge { display: inline-block; line-height: 0; border-radius: 12px; }
+.play-badge img { display: block; height: 56px; width: auto; max-width: 100%; }
+.finale-cta .play-badge img { height: 64px; border-radius: 0; margin-bottom: 0; }
+.play-badge:focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .play-badge { transition: transform 0.18s ease; }
+  .play-badge:hover { transform: translateY(-2px); }
+}
