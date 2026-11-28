@@ -19,7 +19,7 @@ A, B, D, F = 'site-a-graphite-en', 'site-b-paper-en', 'd-other-screens', '00-fir
 MAP = {
     'alarm-slot': (D, 'alarm-slot'), 'alarm-wake': (D, 'alarm-wake'), 'alarm-bedtime': (D, 'alarm-bedtime'),
     'alarm-reask': (D, 'alarm-reask'), 'alarm-plan-ask': (D, 'alarm-plan-ask'),
-    'routine-exam': (A, 'routine-exam'), 'routine-templates': (A, 'routine-templates'), '02-routine': (A, '02-routine'),
+    'routine-templates': (A, 'routine-templates'), '02-routine': (A, '02-routine'),
     'routine-slot-open': (A, 'routine-slot-open'), 'routine-share': (A, 'routine-share'),
     'home-screen': (D, 'home-screen'), 'home-screen-apps': (D, 'home-screen-apps'), '01-home': (A, '01-home'),
     'home-finish': (A, 'home-finish'), 'home-break': (A, 'home-break'), 'home-adjust-time': (A, 'home-adjust-time'),
