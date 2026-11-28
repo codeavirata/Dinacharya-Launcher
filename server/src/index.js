@@ -93,9 +93,12 @@ async function openLink(req, env, code, now) {
 export async function handle(req, env) {
   const url = new URL(req.url);
   const now = typeof env.NOW === 'function' ? env.NOW() : Date.now();
-  if (req.method === 'GET' && url.pathname === '/') return json({ ok: true, service: 'dinacharya-invites' });
+  // The address itself is the website (served from public/ before the Worker runs); /health is for a person or a monitor to see the server is up.
+  if (req.method === 'GET' && (url.pathname === '/health' || (url.pathname === '/' && !env.ASSETS))) return json({ ok: true, service: 'dinacharya-invites' });
   const land = req.method === 'GET' ? url.pathname.match(/^\/i\/([A-Za-z0-9-]{1,16})$/) : null;
   if (land) return openLink(req, env, normaliseCode(land[1]), now);
+  // Anything else that is only looked at is a page of the site (the Worker runs first only for the routes in wrangler.toml, so this is a safety net).
+  if ((req.method === 'GET' || req.method === 'HEAD') && env.ASSETS && typeof env.ASSETS.fetch === 'function') return env.ASSETS.fetch(req);
   if (req.method !== 'POST') return bad('not found', 404);
   const strict = url.pathname === '/v1/redeem' || url.pathname === '/v1/check';   // the two that tell whether a code exists
   if (await limited(req, env, strict ? 'STRICT' : 'LIMITER', url.pathname)) return bad('Too many tries. Please wait a minute and try again.', 429);
