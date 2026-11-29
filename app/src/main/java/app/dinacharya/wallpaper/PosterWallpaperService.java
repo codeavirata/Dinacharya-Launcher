@@ -40,6 +40,13 @@ public class PosterWallpaperService extends WallpaperService {
         private int height;
         /** The screens this engine draws for when it is the real wallpaper (0 in a preview). */
         private int screens;
+        /** The sleep-time day report: drawn instead of the poster while the Sleep slot runs (see {@link SleepScreen}). */
+        private final SleepArt sleepArt = new SleepArt();
+        /** The sleep screen now showing, or null when the poster is. Decided once a minute, and when a setting changes. */
+        private SleepScreen.Window sleep;
+        private boolean sleepAnimates;
+        /** After the sleep screen ran out of memory, the poster is drawn until this time. */
+        private long sleepOffUntil;
 
         private final Runnable tick = new Runnable() {
             @Override
@@ -48,6 +55,18 @@ public class PosterWallpaperService extends WallpaperService {
                     drawFrame();
                     refreshScreen();
                     scheduleNext();
+                });
+            }
+        };
+
+        /** The twinkling of the sleep screen's stars: a frame about ten times a second, only while it is showing. */
+        private final Runnable anim = new Runnable() {
+            @Override
+            public void run() {
+                safe("sleep frame", () -> {
+                    if (!visible || sleep == null || !sleepAnimates || System.currentTimeMillis() >= sleep.endMs) return;
+                    drawSleepOnly();
+                    if (sleep != null) handler.postDelayed(this, 100L);
                 });
             }
         };
@@ -135,6 +154,7 @@ public class PosterWallpaperService extends WallpaperService {
                     screens = 0;
                 }
                 handler.removeCallbacksAndMessages(null);
+                sleepArt.release();
                 Store.prefs(PosterWallpaperService.this).unregisterOnSharedPreferenceChangeListener(this);
                 if (receiverOn) {
                     receiverOn = false;
@@ -154,6 +174,8 @@ public class PosterWallpaperService extends WallpaperService {
                     scheduleNext();
                 } else {
                     handler.removeCallbacks(tick);
+                    handler.removeCallbacks(anim);
+                    sleepArt.release();   // its pictures are rebuilt in a moment when the screen comes back
                 }
             });
         }
@@ -170,6 +192,8 @@ public class PosterWallpaperService extends WallpaperService {
         public void onSurfaceDestroyed(SurfaceHolder holder) {
             visible = false;
             handler.removeCallbacks(tick);
+            handler.removeCallbacks(anim);
+            sleepArt.release();
             super.onSurfaceDestroyed(holder);
         }
 
@@ -190,16 +214,21 @@ public class PosterWallpaperService extends WallpaperService {
             }
             // phone use in the slots (only when the person turned it on; it does nothing otherwise)
             SlotUseCache.refresh(PosterWallpaperService.this, () -> safe("slot use", this::drawFrame));
+            // the day's figures for the sleep screen (nothing is read unless it is showing)
+            if (sleep != null) SleepScreen.refresh(PosterWallpaperService.this, sleep.day, () -> safe("sleep report", this::drawFrame));
         }
 
         private void scheduleNext() {
             handler.removeCallbacks(tick);
+            handler.removeCallbacks(anim);
             if (!visible) return;
             long now = System.currentTimeMillis();
             long delay = 60000L - (now % 60000L) + 150L;
             // A to-do list longer than its room moves on to its next page every few seconds, but only while the screen is showing.
-            if (renderer.scrolling()) delay = Math.min(delay, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
+            if (renderer.scrolling() && sleep == null) delay = Math.min(delay, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
             handler.postDelayed(tick, delay);
+            // the sleep screen's stars twinkle between the minutes
+            if (sleep != null && sleepAnimates) handler.postDelayed(anim, 100L);
         }
 
         private boolean systemIsNight() {
@@ -207,13 +236,57 @@ public class PosterWallpaperService extends WallpaperService {
             return mode == Configuration.UI_MODE_NIGHT_YES;
         }
 
-        private void drawFrame() {
-            if (width <= 0 || height <= 0) return;
+        /** Draws the sleep screen on a canvas. False when it cannot (no memory for it): the poster is drawn instead for a while. */
+        private boolean drawSleep(Canvas canvas, long now) {
+            SleepScreen.Window w = sleep;
+            if (w == null) return false;
+            try {
+                sleepArt.draw(canvas, width, height, w, SleepScreen.data(w.day), Store.zone(), now, sleepAnimates);
+                return true;
+            } catch (OutOfMemoryError e) {
+                sleepArt.release();
+                sleep = null;
+                sleepOffUntil = now + 10 * 60000L;
+                CrashLog.note(PosterWallpaperService.this, "sleep screen", e);
+                return false;
+            }
+        }
+
+        /** One frame of the sleep screen alone (the stars moving), without deciding again which screen is showing. */
+        private void drawSleepOnly() {
+            if (width <= 0 || height <= 0 || sleep == null) return;
             SurfaceHolder holder = getSurfaceHolder();
             Canvas canvas = null;
             try {
                 canvas = holder.lockCanvas();
+                if (canvas != null) drawSleep(canvas, System.currentTimeMillis());
+            } catch (RuntimeException e) {
+                if (!(e instanceof IllegalArgumentException) && !(e instanceof IllegalStateException)) {
+                    CrashLog.note(PosterWallpaperService.this, "sleep frame", e);
+                }
+            } finally {
                 if (canvas != null) {
+                    try {
+                        holder.unlockCanvasAndPost(canvas);
+                    } catch (RuntimeException ignored) {
+                        // Surface already gone.
+                    }
+                }
+            }
+        }
+
+        private void drawFrame() {
+            if (width <= 0 || height <= 0) return;
+            long clock = System.currentTimeMillis();
+            // Which screen: the day report while the Sleep slot runs (when it is chosen), the poster otherwise.
+            sleep = clock < sleepOffUntil ? null : SleepScreen.now(PosterWallpaperService.this, clock);
+            sleepAnimates = sleep != null && SleepScreen.animates(PosterWallpaperService.this);
+            if (sleep == null) sleepArt.release();
+            SurfaceHolder holder = getSurfaceHolder();
+            Canvas canvas = null;
+            try {
+                canvas = holder.lockCanvas();
+                if (canvas != null && !drawSleep(canvas, clock)) {
                     Routine r = Store.load(PosterWallpaperService.this);
                     long now = System.currentTimeMillis();
                     renderer.drawLive(canvas, width, height, r, Store.overrides(PosterWallpaperService.this, r), now,

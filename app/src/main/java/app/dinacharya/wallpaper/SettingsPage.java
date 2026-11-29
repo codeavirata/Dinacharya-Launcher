@@ -369,6 +369,8 @@ final class SettingsPage extends Page {
         addSlider(space, "Space at bottom", r.bottomPct, false);
         space.addView(Ui.label(a, "Add top space if your lock screen shows a big clock, and bottom space for the app dock.",
                 12, Ui.MUTED, false), Ui.wide(a, 4));
+        LinearLayout sleep = lookParts.add(Expander.card(a, body, "Sleep screen", null, "Your day's report on the wallpaper while you sleep", "look_sleep", false)).body;
+        new SleepPicker(a, sleep);
         a.addFooter(body);
     }
 

@@ -631,6 +631,16 @@ public class LauncherActivity extends LangActivity {
         }
     }
 
+    /** Today's report, from a tap on the home screen while the sleep screen is showing. */
+    private void openDayReport() {
+        try {
+            startActivity(new Intent(this, PerformanceActivity.class));
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "open day report", e);
+            openDashboard();
+        }
+    }
+
     private void openSettings() {
         try {
             startActivity(new Intent(this, LauncherSettingsActivity.class));
@@ -775,7 +785,7 @@ public class LauncherActivity extends LangActivity {
             return true;
         }
 
-        /** A tap on the day opens the dashboard (a tap on the "make this your home app" button does not). */
+        /** A tap on the day opens the dashboard, or the day's report at night (a tap on the "make this your home app" button does not). */
         @Override
         public boolean onSingleTapConfirmed(MotionEvent e) {
             if (defaultPill != null && defaultPill.getVisibility() == View.VISIBLE) {
@@ -785,6 +795,11 @@ public class LauncherActivity extends LangActivity {
                         && e.getRawY() >= at[1] && e.getRawY() <= at[1] + defaultPill.getHeight()) {
                     return false;
                 }
+            }
+            // while the sleep screen is on the wallpaper, a tap opens the day's report, as its hint says
+            if (SleepScreen.reportOnTap(LauncherActivity.this)) {
+                openDayReport();
+                return true;
             }
             openDashboard();
             return true;

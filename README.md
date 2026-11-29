@@ -506,6 +506,20 @@ How it is counted: time inside apps. The home screen, the lock screen and the sy
 not counted, and time with two apps open at once is counted once. Android's Digital Wellbeing
 may differ by a few minutes, because each phone maker measures slightly differently.
 
+## Sleep screen
+
+From the moment the **Sleep** slot starts until it ends (your wake-up time), the live wallpaper shows how your day went instead of the day poster. A day with no Sleep slot never shows it.
+
+- **What it shows:** the clock (it follows **Show the time** and **24-hour clock**), the day's score, plan kept, focus and sleep, a ribbon of the day's slots (kept, changed, taken off, no answer), the three apps used most with their share of the phone time, **Social media** and **Calls**, one tip for tomorrow, the wake-up time with the time left to sleep, and "Tap for the full report".
+- **Social media** adds up the apps Android lists as social, a few well-known ones (WhatsApp, Instagram, Facebook, Snapchat, Telegram, X, TikTok and others) and every app in your own home-screen group named **Social** or **Social media**. **Calls** is the time the Phone app (and the in-call screen) was on screen: the call log is not read (Google Play restricts that permission). These need Usage access; without it a short note takes their place and focus shows "no data".
+- **Choosing the screen:** **Settings > Home screen look > Sleep screen**, each shown as it will look (from a made-up day). **Starry sky** (Teal colours) is free and is the one a new install has. **Dusk hills** (Sunset colours) and **Aurora** (Ocean colours) are part of Pro, or of the pass for that colour look; if a pass ends, the free Starry sky is shown and the choice is kept. **Off** keeps the day poster at night. The choice is kept with the phone's other settings, not in the routine, so a routine backup is unchanged.
+- **Always dark:** the sleep screen uses the night colours of its look, whatever **Light / Night / Auto** says for the poster.
+- **A tap on the home screen** while it shows opens **Performance > Today** (the full report) instead of the dashboard. The dashboard is still in the app list.
+- **Moving parts:** the stars twinkle and a shooting star crosses the sky now and then, about ten frames a second, only while the wallpaper is on screen and the Sleep slot is running. With Android's animations off, or battery saver on, the sky stands still. The pictures are rebuilt once a minute; the day's figures are read in the background and kept for ten minutes.
+- It shows wherever the live wallpaper is set, so also on the lock screen (Android's own clock is drawn over it there).
+- Not translated yet: the words on it are English in every language.
+- In the code: `SleepReport` (the rules and figures, no Android classes, tested by `SleepReportTest`), `SleepScreen` (the choice, the window, reading the day), `SleepArt` (the drawing), `SleepPicker` (the choice in Settings), and hooks in `PosterWallpaperService` and `LauncherActivity`.
+
 ## Alarms
 
 Alarms are **off until you switch them on**. On **Home** the **Alarms** card says "Alarms are off";
@@ -1169,6 +1183,10 @@ and problem report**. Problems in background work (reports, backup, phone-time r
 close the app: they are written down and that one job is skipped.
 
 ### Version notes
+
+**1.0, build 93: the day report on the wallpaper while you sleep**
+- A new wallpaper screen from the start of the Sleep slot to the wake-up time: the day's score, slots, most used apps, social media, calls and a tip, over a night sky. Three screens: **Starry sky** (Teal, free, the default), **Dusk hills** (Sunset look, Pro) and **Aurora** (Ocean look, Pro), or **Off**. Chosen in **Settings > Home screen look > Sleep screen**, with a preview of each. A tap on the home screen then opens the full report. See "Sleep screen".
+- Calls are the Phone app's time on screen (the call log is not read). The words are English in every language for now. The drawing has been checked by compiling, by the tests of its rules (`SleepReportTest`; 60 suites in all) and by drawing the real screen code on a desktop at four phone sizes (with a different font from a phone's), not yet on a phone.
 
 **Swap and "Start it now" begin at the moment you press them (no build number yet)**
 - **The gap.** Change plan already began at the minute you pressed it (the minutes before stay as they were). **Swap** counted from the slot's planned start instead, so on a slot that was already running it gave the minutes already gone a new name, "first 30 minutes" counted from the slot's start (all of them already over), and **Swap places** moved the done minutes too. The same went for **Start it now** on an alarm answered late.
