@@ -31,7 +31,10 @@ assert len(days) == 6, len(days)
 WORDS = ['Good morning', 'Finish', 'Break', 'Adjust time', 'Change plan', 'To-do', 'Day off', 'Go back', 'Open anyway',
          'Home', 'Routine', 'Insights', 'Backup', 'Settings', 'Start my day', 'Plan kept', 'Focus']
 CODES = [('en', 'English', 'English'), ('hi', 'हिन्दी', 'Hindi'), ('mr', 'मराठी', 'Marathi'), ('gu', 'ગુજરાતી', 'Gujarati'),
-         ('bn', 'বাংলা', 'Bengali'), ('ta', 'தமிழ்', 'Tamil'), ('te', 'తెలుగు', 'Telugu')]
+         ('bn', 'বাংলা', 'Bengali'), ('ta', 'தமிழ்', 'Tamil'), ('te', 'తెలుగు', 'Telugu'),
+         ('fr', 'Français', 'French'), ('it', 'Italiano', 'Italian'), ('ru', 'Русский', 'Russian'), ('de', 'Deutsch', 'German'),
+         ('es', 'Español', 'Spanish'), ('id', 'Bahasa Indonesia', 'Indonesian'), ('pt', 'Português', 'Portuguese'),
+         ('ar', 'العربية', 'Arabic')]
 langs = []
 for code, native, english in CODES:
     table = {}

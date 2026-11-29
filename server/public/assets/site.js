@@ -1063,7 +1063,7 @@
     paint();
   };
 
-  // 9. Seven languages -------------------------------------------------------------------------------------------
+  // 9. Fifteen languages -------------------------------------------------------------------------------------------
   demos.lang = function (box) {
     if (!DATA.langs.length) return;
     demoShell(box, 'The same screen in each language', 'These are the app’s own words for the Home tab. Times stay in 0 to 9.');
@@ -1072,6 +1072,7 @@
     function paint(i) {
       var l = DATA.langs[i], w = l.w;
       card.setAttribute('lang', l.code);
+      card.setAttribute('dir', l.code === 'ar' ? 'rtl' : 'ltr');
       clear(card);
       card.appendChild(h('h4', { text: w['Good morning'] }));
       card.appendChild(h('div', { class: 'btns' }, [h('span', { text: w['Finish'] }), h('span', { text: w['Break'] })]));
