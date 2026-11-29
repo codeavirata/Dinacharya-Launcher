@@ -31,6 +31,11 @@ final class Ui {
     static final int COLOURS_PAPER = 1;
     /** Follows the phone: Graphite & Amber while the phone is in its dark mode, White & Black otherwise. */
     static final int COLOURS_SYSTEM = 2;
+    /** Lemon & Black: white screens, lemon and soft grey cards, black pills, bold black headings. A light look, so {@link #night} is false in it. */
+    static final int COLOURS_LEMON = 3;
+
+    /** True while the colours in use are Lemon & Black (set by {@link #nightNow}; it only matters when {@link #night} is false). */
+    static boolean lemon = false;
 
     /** True when the screens are in their dark colours (Graphite & Amber). */
     static boolean night = true;
@@ -76,6 +81,12 @@ final class Ui {
             LINE = 0x1F000000; SURFACE = 0xD9FFFFFF; SOFT = 0x99FFFFFF; TONAL = 0x14000000; EDGE = 0x1A000000; BAR = 0xE6FFFFFF;
             BTN = 0xFF111111; BTN_INK = 0xFFFFFFFF;
             AMBER = 0xFFA86F00; AMBER_SOFT = 0x38E0A020; RED = 0xFFC4402B; RIPPLE = 0x22000000;
+            if (lemon) {
+                INK = 0xFF0E0E10; MUTED = 0xFF7B7B82; TEAL = 0xFF0E0E10; TEAL_DARK = 0xFF0E0E10; ON_FILL = 0xFFFFFFFF;
+                LINE = 0xFFECECEF; SURFACE = 0xFFF6F6F7; SOFT = 0xFFF1F1F3; TONAL = 0xFFF5F27E; EDGE = 0xFFECECEF; BAR = 0xFF0E0E10;
+                BTN = 0xFF0E0E10; BTN_INK = 0xFFFFFFFF;
+                AMBER = 0xFFA86F00; AMBER_SOFT = 0x66F5F27E; RED = 0xFFE0285F; RIPPLE = 0x1F000000;
+            }
         }
         Glass.paint(isNight);
     }
@@ -92,7 +103,14 @@ final class Ui {
     static boolean nightNow(Context c) {
         systemNight = (c.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-        return colours(c) != COLOURS_PAPER;
+        int k = colours(c);
+        lemon = k == COLOURS_LEMON;
+        return k == COLOURS_GRAPHITE;
+    }
+
+    /** Which colours a screen was dressed in (Dark, Light or Lemon & Black, with System default already turned into one of them). */
+    static int paletteKey(Context c) {
+        return colours(c);
     }
 
     private static final String KEY_COLOURS = "app_colours";
@@ -107,7 +125,7 @@ final class Ui {
     }
 
     private static int pick(int v) {
-        return v == COLOURS_PAPER || v == COLOURS_SYSTEM ? v : COLOURS_GRAPHITE;
+        return v == COLOURS_PAPER || v == COLOURS_SYSTEM || v == COLOURS_LEMON ? v : COLOURS_GRAPHITE;
     }
 
     /** Saves the pick (the screens must then be restyled). */
@@ -173,6 +191,7 @@ final class Ui {
 
     /** The ground of a whole screen: graphite (or soft paper) with a warm glow in one corner and a quiet one in the other. */
     static Drawable ground(Context c, boolean isNight) {
+        if (!isNight && lemon) return new android.graphics.drawable.ColorDrawable(0xFFFFFFFF);   // Lemon & Black: plain white
         int[] base = isNight ? new int[]{0xFF2E2D33, 0xFF1B1B20, 0xFF0C0C0F} : new int[]{0xFFF8F8F6, 0xFFEDEDEA, 0xFFDEDEDA};
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, base);
         float w = c.getResources().getDisplayMetrics().widthPixels;
@@ -222,7 +241,7 @@ final class Ui {
     /** A big, light title. */
     static TextView display(Context c, String text, float sp, int color) {
         TextView t = label(c, text, sp, color, false);
-        t.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        t.setTypeface(!night && lemon ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.create("sans-serif-light", Typeface.NORMAL));
         return t;
     }
 

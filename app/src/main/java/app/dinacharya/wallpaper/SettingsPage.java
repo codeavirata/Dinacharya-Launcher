@@ -172,28 +172,51 @@ final class SettingsPage extends Page {
     // ------------------------------------------------------------------ app colours
 
     private static String coloursName(int which) {
-        return which == Ui.COLOURS_SYSTEM ? "System default" : which == Ui.COLOURS_PAPER ? "Light" : "Dark";
+        return which == Ui.COLOURS_SYSTEM ? "System default" : which == Ui.COLOURS_PAPER ? "Light" : which == Ui.COLOURS_LEMON ? "Lemon" : "Dark";
     }
 
-    /** Three tiles, each a small picture of the app in its colours: Dark (Graphite & Amber), Light (White & Black) and System default. */
+    /** Four tiles, each a small picture of the app in its colours: Dark (Graphite & Amber), Light (White & Black), Lemon (Lemon & Black) and System default. */
     private void colours() {
         header("App colours");
         body.addView(a.note("Choose how the whole app looks. System default follows your phone's dark mode. "
                 + "The wallpaper has its own Light, Night and Auto look, under Home screen look."), Ui.wide(a, 4));
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        int[] order = {Ui.COLOURS_GRAPHITE, Ui.COLOURS_PAPER, Ui.COLOURS_SYSTEM};
-        for (int i = 0; i < order.length; i++) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) lp.leftMargin = a.dp(5);
-            if (i < order.length - 1) lp.rightMargin = a.dp(5);
-            row.addView(coloursTile(order[i]), lp);
+        int[] order = {Ui.COLOURS_GRAPHITE, Ui.COLOURS_PAPER, Ui.COLOURS_LEMON, Ui.COLOURS_SYSTEM};
+        for (int r = 0; r < 2; r++) {   // two by two
+            LinearLayout row = new LinearLayout(a);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int c = 0; c < 2; c++) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                if (c == 0) lp.rightMargin = a.dp(5); else lp.leftMargin = a.dp(5);
+                row.addView(coloursTile(order[r * 2 + c]), lp);
+            }
+            body.addView(row, Ui.wide(a, r == 0 ? 12 : 10));
         }
-        body.addView(row, Ui.wide(a, 16));
     }
 
     /** The small picture of the app in one look: the ground, a card that stands out, a glass card, and two chips. */
     private View coloursMini(boolean paper) {
+        return coloursMini(paper ? 1 : 0);
+    }
+
+    /** {@code look}: 0 Graphite & Amber, 1 White & Black, 2 Lemon & Black. */
+    private View coloursMini(int look) {
+        boolean paper = look == 1;
+        if (look == 2) {
+            LinearLayout mini = new LinearLayout(a);
+            mini.setOrientation(LinearLayout.VERTICAL);
+            mini.setPadding(a.dp(7), a.dp(7), a.dp(7), a.dp(7));
+            mini.setBackground(Ui.box(a, 0xFFFFFFFF, 0xFFECECEF, 12));
+            View hero = new View(a);
+            hero.setBackground(Ui.box(a, 0xFFF5F27E, 0, 8));
+            mini.addView(hero, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(30)));
+            View card = new View(a);
+            card.setBackground(Ui.box(a, 0xFFDDE6FC, 0, 8));
+            mini.addView(card, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(20), 6));
+            View bar = new View(a);
+            bar.setBackground(Ui.box(a, 0xFF0E0E10, 0, 8));
+            mini.addView(bar, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(14), 7));
+            return mini;
+        }
         LinearLayout mini = new LinearLayout(a);
         mini.setOrientation(LinearLayout.VERTICAL);
         mini.setPadding(a.dp(7), a.dp(7), a.dp(7), a.dp(7));
@@ -238,7 +261,8 @@ final class SettingsPage extends Page {
             split.addView(coloursMini(true), half2);
             tile.addView(split, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(100)));
         } else {
-            tile.addView(coloursMini(which == Ui.COLOURS_PAPER), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(100)));
+            tile.addView(coloursMini(which == Ui.COLOURS_LEMON ? 2 : which == Ui.COLOURS_PAPER ? 1 : 0),
+                    new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(100)));
         }
         String name = coloursName(which);
         LinearLayout title = new LinearLayout(a);
@@ -247,7 +271,8 @@ final class SettingsPage extends Page {
         title.addView(Ui.label(a, name, 14, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (sel) title.addView(Ui.label(a, "✓", 14, Ui.TEAL_DARK, true));
         tile.addView(title, Ui.wide(a, 9));
-        tile.addView(Ui.label(a, which == Ui.COLOURS_SYSTEM ? "Follows your phone" : which == Ui.COLOURS_PAPER ? "White & Black" : "Graphite & Amber",
+        tile.addView(Ui.label(a, which == Ui.COLOURS_SYSTEM ? "Follows your phone" : which == Ui.COLOURS_PAPER ? "White & Black"
+                : which == Ui.COLOURS_LEMON ? "Lemon & Black" : "Graphite & Amber",
                 12, Ui.MUTED, false), Ui.wide(a, 2));
         tile.setContentDescription(sel ? name + ", selected" : name);
         tile.setOnClickListener(v -> {

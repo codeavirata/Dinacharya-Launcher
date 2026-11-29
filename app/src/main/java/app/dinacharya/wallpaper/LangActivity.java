@@ -28,6 +28,9 @@ public class LangActivity extends Activity {
         return LOOK_ROUTINE;
     }
 
+    /** The colours the screen was built in (Dark, Light or Lemon & Black); a change of palette between two light looks needs a rebuild too. */
+    private int palette = -1;
+
     private boolean wantsNight() {
         return look() == LOOK_NIGHT || Ui.nightNow(this);
     }
@@ -36,6 +39,7 @@ public class LangActivity extends Activity {
     protected void onCreate(Bundle b) {
         if (look() != LOOK_OWN) {
             night = wantsNight();
+            palette = Ui.paletteKey(this);
             setTheme(night ? R.style.AppNight : R.style.AppDay);
             Ui.mode(night);
         }
@@ -50,13 +54,13 @@ public class LangActivity extends Activity {
         // another screen may have set the other colours, and the look may have been changed in the settings
         boolean now = wantsNight();
         Ui.mode(now);
-        if (now != night) recreate();
+        if (now != night || Ui.paletteKey(this) != palette) recreate();
     }
 
     /** The app colours were changed: dress the screen again. True when the screen is being rebuilt (it comes back in a moment). */
     public boolean restyle() {
         if (look() == LOOK_OWN) return false;
-        if (wantsNight() == night) return false;
+        if (wantsNight() == night && Ui.paletteKey(this) == palette) return false;
         recreate();
         return true;
     }

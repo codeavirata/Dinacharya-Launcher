@@ -69,11 +69,18 @@ final class Glass {
             FILL = 0x0F000000; FILL_HI = 0x1F000000; EDGE = 0x1F000000; GREEN = 0xFF111111; AMBER = 0xFFA86F00;
             RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xCC111111; SCRIM = 0x66000000;
             PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF1F1EF; GRIP = 0x33000000; HIGHLIGHT = 0x33000000;
+            if (Ui.lemon) {
+                NAVY = 0xFFFFFFFF; DEEP = 0xFFF6F6F7; WHITE = 0xFF0E0E10; SOFT = 0xE60E0E10; MUTE = 0xFF7B7B82; FAINT = 0xFF9A9AA1;
+                FILL = 0xFFF3F3F5; FILL_HI = 0xFFF5F27E; EDGE = 0xFFECECEF; GREEN = 0xFF0E0E10; AMBER = 0xFFA86F00;
+                RIPPLE = 0x1F000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0E0E10; SCRIM = 0x59000000;
+                PANEL_TOP = 0xFFFFFFFF; PANEL_BOT = 0xFFFFFFFF; GRIP = 0x33000000; HIGHLIGHT = 0x80F5F27E;
+            }
         }
     }
 
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
+    private static final Typeface BOLD = Typeface.create("sans-serif-medium", Typeface.BOLD);
 
     private Glass() {
     }
@@ -97,7 +104,7 @@ final class Glass {
     /** Big light numbers and titles. */
     static TextView display(Context c, String s, float sp, int color) {
         TextView t = text(c, s, sp, color, false);
-        t.setTypeface(LIGHT);
+        t.setTypeface(!Ui.night && Ui.lemon ? BOLD : LIGHT);
         return t;
     }
 
@@ -135,6 +142,7 @@ final class Glass {
      * White words sit on both (the card is built with the dark colours, see {@link #paint}).
      */
     static GradientDrawable hero(Context c, boolean night, float radiusDp) {
+        if (!night && Ui.lemon) return shape(c, 0xFFF5F27E, 0, radiusDp);   // Lemon & Black: the card of the running slot is lemon
         if (!night) return ground(c, false, radiusDp);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0x38FFFFFF, 0x14FFFFFF});
         g.setCornerRadius(dp(c, radiusDp));

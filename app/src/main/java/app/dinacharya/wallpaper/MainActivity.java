@@ -931,6 +931,14 @@ public class MainActivity extends LangActivity {
     private void markTab(int t) {
         for (int i = 0; i < 5; i++) {
             boolean on = i == t;
+            if (Ui.lemon && !Ui.night) {   // Lemon & Black: a black bar, the tab that is on is a white pill with black words
+                int off = 0xB3FFFFFF;
+                tabIcons[i].setColor(on ? 0xFF0E0E10 : off);
+                tabLabels[i].setTextColor(on ? 0xFFFFFFFF : off);
+                tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                tabPills[i].setBackground(on ? Ui.box(this, 0xFFFFFFFF, 0, 16) : null);
+                continue;
+            }
             tabIcons[i].setColor(on ? Ui.TEAL_DARK : Ui.MUTED);
             tabLabels[i].setTextColor(on ? Ui.TEAL_DARK : Ui.MUTED);
             tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);

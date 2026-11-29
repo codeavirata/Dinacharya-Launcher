@@ -244,7 +244,7 @@ final class HomePage extends Page {
      * main pill) and the app's own colours are put back after.
      */
     private void refreshNow() {
-        boolean island = !Ui.night;
+        boolean island = !Ui.night && !Ui.lemon;
         if (island) Glass.paint(true);
         try {
             buildNow();
