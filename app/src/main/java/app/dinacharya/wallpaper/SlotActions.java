@@ -223,23 +223,20 @@ final class SlotActions {
 
     /**
      * This slot and slot {@code other} change for today only: {@code places} trade places and times; otherwise they trade names, all of
-     * their time ({@code mins} 0) or only the first {@code mins} minutes of each. {@code partStartMs} says which part of this slot is going on
-     * (a slot changed in the middle is several parts): what was done before it stays.
+     * their time ({@code mins} 0) or only the first {@code mins} minutes of each.
+     *
+     * <p>The trade begins <b>now</b>, like Change plan (see {@link ReplaceFromNow}): the minutes of this slot that went by already stay what
+     * they were, and only what is left of it trades; {@code mins} counts from now. {@code partStartMs} says which part of this slot is going on
+     * (a part that began early is traded as of its planned start).
      */
     static void swapWith(Context c, String day, int src, String title, long partStartMs, int other, String otherTitle, int otherMins, boolean places, int mins) {
         Routine base = Store.load(c);
         Overrides ov = Store.overrides(c, base);
         LocalDate d = LocalDate.parse(day);
-        int from = 0;
-        try {
-            Plan.DayPlan dp = Plan.plan(base, ov, d, Store.zone());
-            from = SlotPlay.minutesBefore(dp, SlotPlay.indexOfPartStart(dp, src, partStartMs));
-        } catch (RuntimeException ignored) {
-            // the whole slot, as before
-        }
-        Plan.swap(base, ov, d, src, title, from, other, otherTitle, otherMins, places, mins);
+        long now = System.currentTimeMillis();
+        Plan.swapAt(base, ov, d, Store.zone(), src, title, now, partStartMs, other, otherTitle, otherMins, places, mins);
         Store.saveOverrides(c, base, ov);
-        Store.history(c).append(Ev.ack(System.currentTimeMillis(), day, src, title, "R", otherTitle));
+        Store.history(c).append(Ev.ack(now, day, src, title, "R", otherTitle));
         finish(c);
     }
 

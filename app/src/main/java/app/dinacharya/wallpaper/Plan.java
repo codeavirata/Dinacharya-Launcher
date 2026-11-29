@@ -617,7 +617,7 @@ public final class Plan {
 
     private static boolean applyEdit(Routine base, List<Routine.Block> blocks, Overrides.Edit e) {
         if (e.src < 0 || e.src >= base.blocks.size() || !base.blocks.get(e.src).title.equals(e.orig)) return false;
-        if (e.with >= 0 && e.name.isEmpty() && !e.skip) return swapRuns(blocks, e.src, e.with);
+        if (e.with >= 0 && e.name.isEmpty() && !e.skip) return swapRuns(blocks, e.src, e.with, e.from);
         int first = indexOfSrc(blocks, e.src);
         if (first < 0) return false;
         int total = 0;
@@ -719,13 +719,56 @@ public final class Plan {
         }
     }
 
-    /** Slot {@code src} and slot {@code with} trade places for the day, every part of each. */
-    private static boolean swapRuns(List<Routine.Block> blocks, int src, int with) {
+    /**
+     * Cuts slot {@code src} where {@code atMin} minutes of it (counted from the start of its first part) have gone by, splitting the part that
+     * the mark falls in. Returns the place of the first piece after the mark, or -1 when the mark is not inside the slot.
+     */
+    private static int splitAt(List<Routine.Block> blocks, int src, int atMin) {
+        int k = indexOfSrc(blocks, src);
+        if (k < 0) return -1;
+        int acc = 0;
+        while (k < blocks.size() && blocks.get(k).src == src) {
+            Routine.Block b = blocks.get(k);
+            if (atMin <= acc) return k;
+            if (atMin < acc + b.mins) {
+                Routine.Block left = b.copy();
+                left.mins = atMin - acc;
+                Routine.Block right = b.copy();
+                right.mins = acc + b.mins - atMin;
+                right.wake = false;   // the slot's own start (the wake-up alarm) stays with the piece that begins it
+                blocks.remove(k);
+                blocks.add(k, left);
+                blocks.add(k + 1, right);
+                return k + 1;
+            }
+            acc += b.mins;
+            k++;
+        }
+        return -1;
+    }
+
+    /**
+     * Slot {@code src} and slot {@code with} trade places for the day, every part of each. With {@code from} above 0 the trade was made that
+     * many minutes into slot {@code src}: the minutes before stay where they were and only the rest of the slot trades, with a slot that comes
+     * after it (a trade with an earlier one cannot begin now, so it is left out).
+     */
+    private static boolean swapRuns(List<Routine.Block> blocks, int src, int with, int from) {
         int a0 = indexOfSrc(blocks, src);
         int b0 = indexOfSrc(blocks, with);
         if (a0 < 0 || b0 < 0 || a0 == b0) return false;
         int a1 = a0;
         while (a1 + 1 < blocks.size() && blocks.get(a1 + 1).src == src) a1++;
+        if (from > 0) {
+            if (b0 < a1) return false;
+            int total = 0;
+            for (int k = a0; k <= a1; k++) total += blocks.get(k).mins;
+            int cut = splitAt(blocks, src, Math.min(from, Math.max(0, total - 1)));
+            if (cut < 0) return false;
+            a0 = cut;
+            a1 = cut;
+            while (a1 + 1 < blocks.size() && blocks.get(a1 + 1).src == src) a1++;
+            b0 = indexOfSrc(blocks, with);
+        }
         int b1 = b0;
         while (b1 + 1 < blocks.size() && blocks.get(b1 + 1).src == with) b1++;
         List<Routine.Block> ra = new ArrayList<>(blocks.subList(a0, a1 + 1));
@@ -859,10 +902,18 @@ public final class Plan {
 
     /** This slot and slot {@code other} trade places for this day. */
     public static void swapPlaces(Routine main, Overrides ov, LocalDate day, int src, int other) {
+        swapPlaces(main, ov, day, src, other, 0);
+    }
+
+    /**
+     * The same from {@code fromMin} minutes after the start of this slot: what was done before stays, and the rest of the slot trades places
+     * with {@code other}, which must come after it (0 trades the whole slot, as it always did).
+     */
+    public static void swapPlaces(Routine main, Overrides ov, LocalDate day, int src, int other, int fromMin) {
         Routine base = main.forDay(day);
         if (src < 0 || other < 0 || src >= base.blocks.size() || other >= base.blocks.size() || src == other) return;
         ov.sig = signature(main);
-        ov.setSwap(day, src, base.blocks.get(src).title, other);
+        ov.setSwap(day, src, base.blocks.get(src).title, other, fromMin);
     }
 
     /** Renames a slot for this day only, or takes it off. {@code src} is the block's index in the saved routine. */
@@ -887,12 +938,12 @@ public final class Plan {
     /**
      * This slot and slot {@code other} trade for today: {@code places} trade places and times; otherwise they trade names, all of their time
      * ({@code whole}) or only the first {@code mins} minutes of each. This slot is changed from {@code fromMin} minutes after its start (the
-     * part that is going on; what was done before it stays), the other one from its start.
+     * moment of the change; what was done before it stays), the other one from its start. {@code mins} counts from {@code fromMin}.
      */
     public static void swap(Routine main, Overrides ov, LocalDate day, int src, String title, int fromMin, int other, String otherTitle, int otherMins,
                             boolean places, int mins) {
         if (places) {
-            swapPlaces(main, ov, day, src, other);
+            swapPlaces(main, ov, day, src, other, fromMin);
         } else if (mins <= 0) {
             editPart(main, ov, day, src, otherTitle, 0, -1, "", fromMin);
             edit(main, ov, day, other, false, title);
@@ -900,6 +951,48 @@ public final class Plan {
             editPart(main, ov, day, src, otherTitle, mins, -1, "", fromMin);
             editPart(main, ov, day, other, title, Math.min(mins, Math.max(SlotPlay.STEP, otherMins - SlotPlay.STEP)));
         }
+    }
+
+    /**
+     * {@link #swap} made at {@code nowMs}, in the middle of the slot or before it: the trade begins now, like Change plan (see
+     * {@link ReplaceFromNow}). The minutes of slot {@code src} that went by already stay what they were, only what is left of it trades, and
+     * {@code mins} (0 for all of it) counts from now. {@code partStartMs}: when the part that is going on was planned to begin (0 when not known).
+     */
+    public static void swapAt(Routine main, Overrides ov, LocalDate day, ZoneId zone, int src, String title, long nowMs, long partStartMs,
+                              int other, String otherTitle, int otherMins, boolean places, int mins) {
+        int from = 0;
+        int asked = mins;
+        try {
+            ReplaceFromNow when = ReplaceFromNow.forSlot(plan(main, ov, day, zone), src, nowMs, partStartMs);
+            if (when != null) {
+                from = when.lead;
+                if (mins > 0 && when.late()) asked = when.stored(mins);   // never more than what is left of the slot
+            }
+        } catch (RuntimeException ignored) {
+            // the whole slot, as before
+        }
+        swap(main, ov, day, src, title, from, other, otherTitle, otherMins, places, asked);
+    }
+
+    /**
+     * The first {@code mins} minutes of slot {@code src} are called {@code newName} from {@code nowMs} (0 for all that is left), the minutes
+     * before stay as they were. Returns the length that was stored. {@code fallbackFrom}: where the part begins, for a slot the plan cannot find.
+     */
+    public static int editPartAt(Routine main, Overrides ov, LocalDate day, ZoneId zone, int src, String newName, int mins, int kind, String sub,
+                                 long nowMs, long partStartMs, int fallbackFrom) {
+        int from = fallbackFrom;
+        int len = mins;
+        try {
+            ReplaceFromNow when = ReplaceFromNow.forSlot(plan(main, ov, day, zone), src, nowMs, partStartMs);
+            if (when != null) {
+                from = when.lead;
+                if (when.late()) len = when.stored(mins);
+            }
+        } catch (RuntimeException ignored) {
+            // the part's own start, as before
+        }
+        editPart(main, ov, day, src, newName, len, kind, sub, from);
+        return len;
     }
 
     /** Saves the choice. Normal wake-up means no change. */

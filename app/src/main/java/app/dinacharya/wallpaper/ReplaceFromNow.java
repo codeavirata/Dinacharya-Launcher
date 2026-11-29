@@ -107,6 +107,28 @@ public final class ReplaceFromNow {
         return new Placed(this, stored(asked));
     }
 
+    /**
+     * The timing of a change made at {@code nowMs} to slot {@code src} of {@code dp}, or null when the slot is not in the plan. A part that
+     * began early ({@code partStartMs}: when it was planned to begin, 0 when not known) is changed as of that planned start, not as of now, as
+     * the saved plan has the part before it running until then. Used by Change plan and by Swap, so both begin at the same moment.
+     */
+    public static ReplaceFromNow forSlot(Plan.DayPlan dp, int src, long nowMs, long partStartMs) {
+        long[] span = span(dp, src);
+        return span == null ? null : of(span[0], span[1], Math.max(nowMs, partStartMs));
+    }
+
+    /**
+     * Whether slot {@code other} can still trade with slot {@code src} by a change made at {@code nowMs}. What is done is done, so a slot that
+     * has begun cannot be traded (its minutes would be given a new name afterwards), and a slot that is already running trades only with one
+     * that comes after it. Before the slot begins it can trade with any slot that has not begun.
+     */
+    public static boolean canSwap(Plan.DayPlan dp, int src, int other, long nowMs) {
+        long[] b = span(dp, other);
+        if (b == null || b[0] <= nowMs) return false;
+        long[] a = span(dp, src);
+        return a == null || nowMs <= a[0] || b[0] >= a[1];
+    }
+
     /** The planned start and end of the slot {@code src} in a plan (first to last part of it), or null when it is not in it. */
     public static long[] span(Plan.DayPlan dp, int src) {
         if (dp == null || src < 0) return null;

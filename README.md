@@ -1168,6 +1168,14 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**Swap and "Start it now" begin at the moment you press them (no build number yet)**
+- **The gap.** Change plan already began at the minute you pressed it (the minutes before stay as they were). **Swap** counted from the slot's planned start instead, so on a slot that was already running it gave the minutes already gone a new name, "first 30 minutes" counted from the slot's start (all of them already over), and **Swap places** moved the done minutes too. The same went for **Start it now** on an alarm answered late.
+- **Now.** Swap names trades only what is left of the slot, and the minutes you ask for count from now. Swap places leaves the done part where it was and trades the rest of the slot with the other one, which then begins at once. The sheet says "Starts now, at 7:55" (Swap names) or "From now, at 7:55, what is left of this slot and the other one trade places" (Swap places), and "Rest of the slot (80 min)" replaces "Whole slot" when some of it has gone. The same on the alarm screen.
+- **Only slots that have not begun can be traded.** A slot that is over, or going on, is no longer in the list (trading it would have renamed minutes that are done). A slot that is running trades only with one after it.
+- **Unchanged:** a trade made before the slot begins, or in its first minute, is exactly what it was; trades saved by the older app still read the same. The trade is saved with the minute it was made (one extra number on its line in the day's changes).
+- Not translated yet: the new note under Swap places (English in every language).
+- Tests: `SwapFromNowTest` (46 checks; 58 suites in all). The checks fail when the fix is taken out.
+
 **Website at the server address (no app build; the app is unchanged)**
 - `GET /` on the invite server used to answer a line of JSON. It now shows "Dinacharya by Code Avirata": a one-page site with the app's logo, real pictures of each screen (taken from the app on an emulator, not drawn), a short live home screen, ten small demos built from the app's own rules, a Free and Pro table, and the privacy policy at `/privacy/`. Files are in `server/public/`; the Worker serves them as static assets and still answers `/v1/*`, `/i/*` and `/health` itself, so invites work as before. See the invite server section.
 - The page runs with JavaScript off, loads nothing from another host, and its policy (`server/public/_headers`) blocks inline scripts. New checks in `npm test` (`server/test/site.test.mjs`).

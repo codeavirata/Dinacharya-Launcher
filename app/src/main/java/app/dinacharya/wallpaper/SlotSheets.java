@@ -530,6 +530,21 @@ final class SlotSheets {
         Runnable takeOff();
     }
 
+    /** The note under Replace, and under Swap names, for a slot that is already running. */
+    private static String swapNamesNote(String at) {
+        return "Starts now, at " + at + ". The time before stays as it was.";
+    }
+
+    /** The note under Swap places for a slot that is already running. */
+    private static String swapPlacesNote(String at) {
+        return "From now, at " + at + ", what is left of this slot and the other one trade places. The time before stays as it was.";
+    }
+
+    private static String clockAt(Routine base, long ms) {
+        java.time.ZonedDateTime z = java.time.Instant.ofEpochMilli(ms).atZone(Store.zone());
+        return Routine.formatTime(z.getHour() * 60 + z.getMinute(), base.fmt24);
+    }
+
     /**
      * "Change plan": replace the slot for today, carry the slot before on into it, or swap it with another one. {@code allowPrev} says
      * whether the slot before can be carried on (not when this is a start that was put off). {@code partStartMs}: when the part that is going on
@@ -553,12 +568,16 @@ final class SlotSheets {
         final boolean late = rf != null && rf.late();
         final int roomNow = late ? rf.room : slotMins;
         final int partNow = Math.max(SlotPlay.STEP, roomNow - SlotPlay.STEP);
+        final String nowAt = late ? clockAt(base, rf.startMs) : "";
+        final long nowMs = System.currentTimeMillis();
         int pi = mi < 0 || !allowPrev ? -1 : SlotPlay.previousIndex(dp, mi);
         final SlotActions.Prev prev = pi < 0 ? null : new SlotActions.Prev(dp.sc.slots.get(pi).block.src, dp.sc.slots.get(pi).block.title);
         final List<Routine.Block> others = new ArrayList<>();
         for (Routine.Slot sl : dp.sc.slots) {
             Routine.Block ob = sl.block;
             if (ob.src < 0 || ob.src == src || ob.skipped || ob.kind == Routine.SLEEP) continue;
+            // a slot that has begun cannot be traded: the trade applies from now, and its minutes are done
+            if (!ReplaceFromNow.canSwap(dp, src, ob.src, nowMs)) continue;
             boolean seen = false;
             for (Routine.Block x : others) if (x.src == ob.src) seen = true;
             if (seen) continue;
@@ -590,11 +609,13 @@ final class SlotSheets {
         for (Routine.Block ob : others) target.add(named(ob.title, ob.kind), ob.mins + " min", "");
         if (!others.isEmpty()) target.select(0, false);
         final boolean[] places = {false};
-        // swapping places moves the whole slot, so there is no length to choose
+        final TextView[] swapNote = new TextView[1];
+        // swapping places moves what is left of the slot, so there is no length to choose
         final Glass.Segments swapMode = new Glass.Segments(a, i -> {
             places[0] = i == 1;
             if (wholeRow[2] != null) wholeRow[2].setVisibility(places[0] ? View.GONE : View.VISIBLE);
             if (steps[2] != null) steps[2].view.setVisibility(places[0] || whole[2] ? View.GONE : View.VISIBLE);
+            if (swapNote[0] != null) swapNote[0].setText(places[0] ? swapPlacesNote(nowAt) : swapNamesNote(nowAt));
         }, "Swap names", "Swap places");
         swapMode.select(0, false);
 
@@ -627,23 +648,24 @@ final class SlotSheets {
             if (k == 0) {
                 p.addView(name);
                 p.addView(type.view, Glass.wide(a, 18));
-                if (late) {
-                    java.time.ZonedDateTime z = java.time.Instant.ofEpochMilli(rf.startMs).atZone(Store.zone());
-                    p.addView(Glass.note(a, "Starts now, at " + Routine.formatTime(z.getHour() * 60 + z.getMinute(), base.fmt24)
-                            + ". The time before stays as it was."), Glass.wide(a, 14));
-                }
+                if (late) p.addView(Glass.note(a, swapNamesNote(nowAt)), Glass.wide(a, 14));
             } else if (k == 1) {
                 p.addView(Glass.note(a, "“" + prev.title + "” goes on into this slot."));
             } else {
                 p.addView(Glass.eyebrow(a, "Swap with which slot?", Glass.FAINT));
                 p.addView(target.view, Glass.wide(a, 8));
                 p.addView(swapMode.view, Glass.wide(a, 12));
+                if (late) {
+                    swapNote[0] = Glass.note(a, swapNamesNote(nowAt));
+                    p.addView(swapNote[0], Glass.wide(a, 14));
+                }
             }
-            final int most = idx == 0 ? partNow : part;
+            // Replace and Swap begin now, so their length is counted from now; Continue carries the slot before into the whole slot
+            final int most = idx == 1 ? part : partNow;
             final Glass.Stepper st = new Glass.Stepper(a, Math.min(30, most), SlotPlay.STEP, most, SlotPlay.STEP, "min", null);
             steps[k] = st;
             st.view.setVisibility(View.GONE);
-            LinearLayout wr = Glass.switchRow(a, idx == 0 && late ? "Rest of the slot (" + roomNow + " min)" : "Whole slot (" + slotMins + " min)", true, on -> {
+            LinearLayout wr = Glass.switchRow(a, idx != 1 && late ? "Rest of the slot (" + roomNow + " min)" : "Whole slot (" + slotMins + " min)", true, on -> {
                 whole[idx] = on;
                 st.view.setVisibility(on ? View.GONE : View.VISIBLE);
             });

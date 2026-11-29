@@ -239,9 +239,19 @@ public final class Overrides {
 
     /** Makes this slot and slot {@code other} trade places for one day. */
     public void setSwap(LocalDate d, int src, String orig, int other) {
+        setSwap(d, src, orig, other, 0);
+    }
+
+    /**
+     * The same, made {@code from} minutes after the start of slot {@code src}: what was done before stays where it was, and only the rest of
+     * the slot trades places with {@code other} (a trade made in the middle of a slot begins when it is made, see {@link ReplaceFromNow}).
+     * Such a trade adds to what earlier changes made, so the minutes already gone keep what they were given; one made before the slot begins
+     * replaces them, as it always did.
+     */
+    public void setSwap(LocalDate d, int src, String orig, int other, int from) {
         String key = d.toString();
-        dropEditsOf(key, src, other);
-        edits.add(new Edit(key, src, Routine.clean(orig), false, "", 0, other, -1, "", 0, nextSeq()));
+        if (from <= 0) dropEditsOf(key, src, other);
+        edits.add(new Edit(key, src, Routine.clean(orig), false, "", 0, other, -1, "", from, nextSeq()));
     }
 
     /**

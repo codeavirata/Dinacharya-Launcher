@@ -483,11 +483,12 @@ public class AlarmActivity extends LangActivity {
      */
     private void startMissed(MissedInfo m, int minutes) {
         long now = System.currentTimeMillis();
-        Plan.editPart(base, ov, LocalDate.parse(ev.day), ev.src, m.title, minutes, m.kind, m.sub, partFromMin());
+        // it begins now, not where the slot began: the minutes since the alarm rang stay as they were, and the length counts from now
+        int len = Plan.editPartAt(base, ov, LocalDate.parse(ev.day), Store.zone(), ev.src, m.title, minutes, m.kind, m.sub, now, ev.slotStartMs, partFromMin());
         Store.saveOverrides(this, base, ov);
         log(Ev.ack(now, ev.day, ev.src, ev.title, "R", m.title));
         log(Ev.ack(now, ev.day, m.src, m.title, "R", m.title));
-        done("“" + m.title + "” for " + minutes + " min, then “" + ev.title + "”");
+        done("“" + m.title + "” for " + len + " min, then “" + ev.title + "”");
     }
 
     /** "Skip": the slot that is starting is left out for today and the next one begins now. Asks once, so a tap by mistake can be taken back. */
@@ -538,9 +539,8 @@ public class AlarmActivity extends LangActivity {
 
             @Override
             public void swap(Routine.Block o, boolean places, boolean whole, int mins) {
-                Plan.swap(base, ov, day, ev.src, ev.title, partFromMin(), o.src, o.title, o.mins, places, whole ? 0 : mins);
-                Store.saveOverrides(AlarmActivity.this, base, ov);
-                log(Ev.ack(System.currentTimeMillis(), ev.day, ev.src, ev.title, "R", o.title));
+                // the same path as on the Home screen: the trade begins now, what went by since the alarm stays as it was
+                SlotActions.swapWith(AlarmActivity.this, ev.day, ev.src, ev.title, ev.slotStartMs, o.src, o.title, o.mins, places, whole ? 0 : mins);
                 done("Swapped with " + o.title);
             }
 
