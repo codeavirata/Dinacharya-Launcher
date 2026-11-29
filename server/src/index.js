@@ -1,7 +1,8 @@
 // Dinacharya invite server: a tiny Cloudflare Worker with a D1 database.
 // A phone gets a personal invite code. A friend who types it in (or installs through the link) redeems it once.
-// Both get free Pro days: the friend at once, the inviter when they next ask. The server holds only random device ids and codes.
-// No names, emails or phone numbers are stored.
+// Both get free Pro days: the friend at once, the inviter when they next ask. The server holds only random ids, one-way hashes and codes.
+// No names, emails or phone numbers are stored. A person is recognised by three keys (see who() below), so that deleting and installing
+// the app again gives the same code, and a new install cannot be used to redeem a second code.
 
 export const FRIEND_DAYS = 7;
 export const INVITER_DAYS = 7;          // days for each of the first TIER_ONE_COUNT friends
@@ -20,6 +21,48 @@ const bad = (msg, status = 400) => json({ ok: false, error: msg }, status);
 
 export function validDevice(id) { return typeof id === 'string' && /^[A-Za-z0-9-]{16,64}$/.test(id); }
 export function normaliseCode(c) { return typeof c === 'string' ? c.trim().toUpperCase().replace(/[^A-Z0-9]/g, '') : ''; }
+
+const HEX64 = /^[0-9a-f]{64}$/;
+
+// One key for one way of recognising a person: "hw" (the phone's own id) and "ac" (the Google account's id), both already hashed by the app
+// (64 hex letters; anything else is ignored, never an error), and "dv" (the random id of this install). With ID_PEPPER set (a secret of the Worker)
+// the key is a keyed hash of that, so even the database alone says nothing about a phone or an account. Set the secret once and leave it:
+// changing it makes every key new.
+async function idKey(env, kind, value) {
+  if (kind === 'dv' ? !validDevice(value) : !(typeof value === 'string' && HEX64.test(value))) return null;
+  const raw = kind + ':' + value;
+  if (!env.ID_PEPPER) return raw;
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey('raw', enc.encode(String(env.ID_PEPPER)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(raw)));
+  return kind + ':' + [...sig].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+// Who is asking. Returns { id, all }: id is the one the person's code and rewards are kept under; all is every id that may be this person
+// (to refuse a second invite code, or a person's own code, however they come back). The order of trust: this install's own random id (an
+// install the server already knows stays who it was), then the phone's id (a reinstall), then the Google account (another phone).
+// A phone that is only known by its random id (from before the keys existed) keeps its code.
+// A key not seen before is added, pointing at the person's id, so the next reinstall or the next phone is recognised.
+export async function who(db, env, b) {
+  const known = [], fresh = [];
+  let newInstall = false;
+  for (const [kind, value] of [['dv', b.device], ['hw', b.hw], ['ac', b.acct]]) {
+    const key = await idKey(env, kind, value);
+    if (!key) continue;
+    const row = await db.prepare('SELECT device FROM idents WHERE key = ?').bind(key).first();
+    if (row) { if (!known.includes(row.device)) known.push(row.device); } else { fresh.push(key); if (kind === 'dv') newInstall = true; }
+  }
+  let id = known.length ? known[0] : b.device;
+  const all = known.slice();
+  if (!all.includes(b.device)) all.push(b.device);   // this install's own id is always one of them (it may have rows from before the keys)
+  // a phone from before the keys, whose code was made under its random id, stays with that code
+  const old = known.length && newInstall ? await db.prepare('SELECT code FROM codes WHERE device = ?').bind(b.device).first() : null;
+  if (old) id = b.device;
+  for (const key of fresh) {
+    try { await db.prepare('INSERT OR IGNORE INTO idents (key, device) VALUES (?, ?)').bind(key, id).run(); } catch (e) { /* the next call tries again */ }
+  }
+  return { id, all };
+}
 
 function newCode() {
   const b = crypto.getRandomValues(new Uint8Array(8));
@@ -105,9 +148,10 @@ export async function handle(req, env) {
   const db = env.DB;
   const b = await body(req);
   if (!b || !validDevice(b.device)) return bad('bad request');
+  const me = await who(db, env, b);   // me.id: whose code and rewards these are; me.all: every id that may be this same person
 
   if (url.pathname === '/v1/code') {
-    return json({ ok: true, code: await codeFor(db, b.device, now) });
+    return json({ ok: true, code: await codeFor(db, me.id, now) });
   }
 
   // Whether this phone may use this code: the answer is an error sentence, or the code's owner.
@@ -116,9 +160,11 @@ export async function handle(req, env) {
     if (code.length !== 8) return { error: 'That code is not valid.' };
     const owner = await db.prepare('SELECT device FROM codes WHERE code = ?').bind(code).first();
     if (!owner) return { error: 'That code is not valid.' };
-    if (owner.device === b.device) return { error: 'You cannot use your own code.' };
-    const used = await db.prepare('SELECT 1 FROM redemptions WHERE friend = ?').bind(b.device).first();
-    if (used) return { error: 'This phone has already used an invite code.' };
+    if (me.all.includes(owner.device)) return { error: 'You cannot use your own code.' };
+    for (const id of me.all) {
+      const used = await db.prepare('SELECT 1 FROM redemptions WHERE friend = ?').bind(id).first();
+      if (used) return { error: 'This phone has already used an invite code.' };
+    }
     return { owner };
   };
 
@@ -135,7 +181,7 @@ export async function handle(req, env) {
     const rewarded = (count ? count.n : 0) < MAX_REWARDED_INVITES;
     try {
       await db.prepare('INSERT INTO redemptions (friend, inviter, rewarded, claimed, created) VALUES (?, ?, ?, -1, ?)')
-        .bind(b.device, owner.device, rewarded ? 1 : 0, now).run();
+        .bind(me.id, owner.device, rewarded ? 1 : 0, now).run();
     } catch (e) { return bad('This phone has already used an invite code.'); }
     return json({ ok: true, days: FRIEND_DAYS });
   }
@@ -154,26 +200,30 @@ export async function handle(req, env) {
   };
 
   if (url.pathname === '/v1/active') {   // the friend's app says the app has really been used on two different days
-    const row = await db.prepare('SELECT created, claimed FROM redemptions WHERE friend = ?').bind(b.device).first();
+    let friend = me.id, row = null;
+    for (const id of me.all) {   // the friend is found under whichever id they joined with
+      row = await db.prepare('SELECT created, claimed FROM redemptions WHERE friend = ?').bind(id).first();
+      if (row) { friend = id; break; }
+    }
     if (!row || row.claimed !== -1) return json({ ok: true, activated: 0 });   // never joined, or already counted
     // The app counts the days itself, but a phone that is not the app could say it at once: the server only believes it after a gap.
     if (now - row.created < MIN_ACTIVE_MS) return json({ ok: true, activated: 0, early: true });
-    const r = await db.prepare('UPDATE redemptions SET claimed = 0 WHERE friend = ? AND claimed = -1').bind(b.device).run();
+    const r = await db.prepare('UPDATE redemptions SET claimed = 0 WHERE friend = ? AND claimed = -1').bind(friend).run();
     return json({ ok: true, activated: r && r.meta ? r.meta.changes : 0 });
   }
 
   if (url.pathname === '/v1/status') {
-    const waiting = await count(b.device, 'waiting');
-    const paid = await count(b.device, 'paid');
-    const pending = await count(b.device, 'pending');
-    const invited = await count(b.device, 'invited');
+    const waiting = await count(me.id, 'waiting');
+    const paid = await count(me.id, 'paid');
+    const pending = await count(me.id, 'pending');
+    const invited = await count(me.id, 'invited');
     return json({ ok: true, waiting, pending, days: sumDays(paid + 1, waiting), invited, max: MAX_REWARDED_INVITES,
       tiers: { first: TIER_ONE_COUNT, firstDays: INVITER_DAYS, laterDays: INVITER_DAYS_LATER } });
   }
 
   if (url.pathname === '/v1/claim') {
-    const paid = await count(b.device, 'paid');
-    const r = await db.prepare('UPDATE redemptions SET claimed = 1 WHERE inviter = ? AND rewarded = 1 AND claimed = 0').bind(b.device).run();
+    const paid = await count(me.id, 'paid');
+    const r = await db.prepare('UPDATE redemptions SET claimed = 1 WHERE inviter = ? AND rewarded = 1 AND claimed = 0').bind(me.id).run();
     const n = r && r.meta ? r.meta.changes : 0;
     return json({ ok: true, claimed: n, days: sumDays(paid + 1, n) });
   }

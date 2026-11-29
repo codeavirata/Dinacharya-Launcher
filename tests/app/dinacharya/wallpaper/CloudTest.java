@@ -54,7 +54,7 @@ public class CloudTest {
             String auth = h.get("Authorization");
             if (auth == null) return r(401, "{}");
             if (expireOnce && auth.equals("Bearer AT1")) { expireOnce = false; return r(401, "{\"error\":{\"code\":401}}"); }
-            if (url.startsWith(CloudDrive.USERINFO_URL)) return r(200, "{\"email\":\"amit@example.com\",\"name\":\"Amit Singh\"}");
+            if (url.startsWith(CloudDrive.USERINFO_URL)) return r(200, "{\"sub\":\"110000000000000000001\",\"email\":\"amit@example.com\",\"name\":\"Amit Singh\"}");
             String path = url.replaceAll("\\?.*", "");
             String q = URLDecoder.decode(url, "UTF-8");
             if (path.equals(CloudDrive.FILES_URL) && method.equals("GET")) {
@@ -151,6 +151,7 @@ public class CloudTest {
         DeviceAuth auth = new DeviceAuth(g2, kv2, () -> 0L, "CID", "SEC");
         CloudDrive d = new CloudDrive(g2, auth);
         ok("who am I", d.me().email.equals("amit@example.com") && d.me().name.equals("Amit Singh"));
+        ok("who am I: Google's permanent id of the account is read too", d.me().sub.equals("110000000000000000001"));
         ok("no backup yet", CloudBackup.find(d) == null);
 
         Map<String, String> info = new LinkedHashMap<>();

@@ -104,6 +104,27 @@ public class InviteTest {
         ok("once told it is never due again", !InviteActive.due(st) && !InviteActive.due(InviteActive.used(st, 20005)));
         ok("a clock that went back adds nothing", !InviteActive.due(InviteActive.used(InviteActive.redeemed(20000), 19990)));
         ok("an empty or broken record is never due and never crashes", !InviteActive.due("") && !InviteActive.due(null) && !InviteActive.due("a,b") && InviteActive.used("", 5).isEmpty() && InviteActive.used("x,y,z,w", 5).equals("x,y,z,w"));
+        // ---- the phone's id and the account's id (hashed) join every call, when there are any
+        f.code = 200; f.body = "{\"ok\":true,\"code\":\"ABCD2345\"}";
+        c.code("device-000000000001");
+        ok("with no keys set the call is exactly as before (no phone id, no account id)", !f.lastBody.contains("\"hw\"") && !f.lastBody.contains("\"acct\"") && f.lastBody.equals("{\"device\":\"device-000000000001\"}"));
+        String hw = DeviceKey.hardware("0123456789abcdef"), ac = DeviceKey.account("110000000000000000001");
+        InviteClient k = new InviteClient(f, "https://x.test").keys(hw, ac);
+        k.code("device-000000000001");
+        ok("both ids are sent when there are both", f.lastBody.contains("\"hw\":\"" + hw + "\"") && f.lastBody.contains("\"acct\":\"" + ac + "\"") && f.lastBody.contains("\"device\":\"device-000000000001\""));
+        k.redeem("device-000000000001", "abcd-2345");
+        ok("the ids go with a redeem too, and the code is still sent", f.lastBody.contains("\"hw\"") && f.lastBody.contains("\"acct\"") && f.lastBody.contains("\"code\":\"abcd-2345\""));
+        k.status("device-000000000001"); k.claim("device-000000000001"); k.active("device-000000000001"); k.check("device-000000000001", "abcd2345");
+        ok("and with status, claim, active and check", f.lastBody.contains("\"hw\"") && f.lastBody.contains("\"acct\""));
+        InviteClient only = new InviteClient(f, "https://x.test").keys(hw, "");
+        only.code("device-000000000001");
+        ok("a signed-out phone sends only the phone's id", f.lastBody.contains("\"hw\"") && !f.lastBody.contains("\"acct\""));
+        InviteClient bad = new InviteClient(f, "https://x.test").keys("not a hash", hw.toUpperCase());
+        bad.code("device-000000000001");
+        ok("anything that is not a 64-letter lower-case hash is not sent", !f.lastBody.contains("\"hw\"") && !f.lastBody.contains("\"acct\""));
+        InviteClient none = new InviteClient(f, "https://x.test").keys(null, null);
+        none.code("device-000000000001");
+        ok("null ids are no ids", f.lastBody.equals("{\"device\":\"device-000000000001\"}"));
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
     }
 }

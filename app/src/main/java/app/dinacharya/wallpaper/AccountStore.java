@@ -70,13 +70,18 @@ final class AccountStore implements DeviceAuth.Kv {
         return sp > 0 ? n.substring(0, sp) : n;
     }
 
-    void signedInAs(String method, String email, String name) {
+    /** Google's permanent id of the signed-in account ("" when not known, for example for a sign-in made before this was kept). */
+    String sub() {
+        return s("sub");
+    }
+
+    void signedInAs(String method, String email, String name, String sub) {
         p.edit().putString("method", method).putString("email", email == null ? "" : email)
-                .putString("name", name == null ? "" : name).putString("error", "").apply();
+                .putString("name", name == null ? "" : name).putString("sub", sub == null ? "" : sub).putString("error", "").apply();
     }
 
     void forget() {
-        p.edit().putString("method", "").putString("email", "").putString("name", "")
+        p.edit().putString("method", "").putString("email", "").putString("name", "").putString("sub", "")
                 .putString("refresh", "").putString("access", "").putString("expiry", "0")
                 .putString("lastOk", "0").putString("lastSize", "0").putString("error", "").apply();
     }

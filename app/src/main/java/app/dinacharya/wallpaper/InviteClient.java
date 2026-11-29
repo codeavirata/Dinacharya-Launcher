@@ -41,6 +41,26 @@ public final class InviteClient {
 
     private final Http http;
     private final String base;
+    private String hw = "", acct = "";
+
+    /**
+     * Adds the phone's id and the Google account's id (each a {@link DeviceKey} hash, or "" for none) to every call, so the server knows
+     * the person again after a reinstall. Anything that is not 64 hex letters is not sent.
+     */
+    public InviteClient keys(String hardware, String account) {
+        hw = hex64(hardware) ? hardware : "";
+        acct = hex64(account) ? account : "";
+        return this;
+    }
+
+    private static boolean hex64(String s) {
+        if (s == null || s.length() != 64) return false;
+        for (int i = 0; i < 64; i++) {
+            char ch = s.charAt(i);
+            if (!((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f'))) return false;
+        }
+        return true;
+    }
 
     public InviteClient(Http http, String base) {
         this.http = http;
@@ -76,7 +96,8 @@ public final class InviteClient {
     private Result call(String path, String device, String code) {
         Result r = new Result();
         try {
-            String body = "{\"device\":" + MiniJson.quote(device) + (code == null ? "" : ",\"code\":" + MiniJson.quote(code)) + "}";
+            String body = "{\"device\":" + MiniJson.quote(device) + (hw.isEmpty() ? "" : ",\"hw\":" + MiniJson.quote(hw))
+                    + (acct.isEmpty() ? "" : ",\"acct\":" + MiniJson.quote(acct)) + (code == null ? "" : ",\"code\":" + MiniJson.quote(code)) + "}";
             Map<String, String> h = new HashMap<>();
             h.put("Content-Type", "application/json");
             Http.Resp resp = http.send("POST", base + path, h, body.getBytes(StandardCharsets.UTF_8));

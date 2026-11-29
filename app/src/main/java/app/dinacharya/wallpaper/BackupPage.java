@@ -254,7 +254,7 @@ final class BackupPage extends Page {
                 CloudDrive d = new CloudDrive(new Http.Url(), tokens);
                 me = d.me();
                 AccountStore s = new AccountStore(app);
-                s.signedInAs(method, me.email, me.name);
+                s.signedInAs(method, me.email, me.name, me.sub);
                 try {
                     found = CloudBackup.find(d);
                 } catch (java.io.IOException | RuntimeException e) {

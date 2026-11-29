@@ -3,14 +3,15 @@ import { handle, playUrl, isBot, FRIEND_DAYS, INVITER_DAYS, INVITER_DAYS_LATER, 
 // A pretend D1 that understands exactly the statements the Worker uses.
 function fakeDb() {
   let db;
-  const codes = new Map(), reds = new Map(), clicks = new Map();
-  db = { clicks, down: false, prepare(sql) {
+  const codes = new Map(), reds = new Map(), clicks = new Map(), idents = new Map();
+  db = { clicks, idents, down: false, prepare(sql) {
     let args = [];
     const q = {
       bind(...a) { args = a; return q; },
       async first() {
         if (sql.startsWith('SELECT code FROM codes')) { const r = codes.get(args[0]); return r ? { code: r.code } : null; }
         if (sql.startsWith('SELECT device FROM codes')) { for (const [d, r] of codes) if (r.code === args[0]) return { device: d }; return null; }
+        if (sql.startsWith('SELECT device FROM idents')) { const d = idents.get(args[0]); return d ? { device: d } : null; }
         if (sql.startsWith('SELECT 1 FROM redemptions')) return reds.has(args[0]) ? { 1: 1 } : null;
         if (sql.startsWith('SELECT created, claimed FROM redemptions')) { const r = reds.get(args[0]); return r ? { created: r.created, claimed: r.claimed } : null; }
         if (sql.includes('FROM redemptions WHERE inviter = ?')) {
@@ -27,6 +28,7 @@ function fakeDb() {
           if (!has) return {};
           const c = clicks.get(code); clicks.set(code, c ? { n: c.n + 1, last: now } : { n: 1, last: now }); return {};
         }
+        if (sql.startsWith('INSERT OR IGNORE INTO idents')) { if (!idents.has(args[0])) idents.set(args[0], args[1]); return {}; }
         if (sql.startsWith('INSERT INTO codes')) {
           for (const r of codes.values()) if (r.code === args[1]) throw new Error('unique');
           if (codes.has(args[0])) throw new Error('pk'); codes.set(args[0], { code: args[1] }); return {};
@@ -144,6 +146,73 @@ ok('check: asking uses nothing (the inviter has no new friend)', (await post('/v
 [s, j] = await post('/v1/redeem', { device: dev(500), code });
 ok('check: the phone can still redeem after asking', s === 200 && j.ok);
 
+// ---- a person is recognised by the phone's id and the Google account's id, not only by the install (reinstalling keeps the code)
+const hexid = n => 'a'.repeat(0) + n.toString(16).padStart(64, '0');
+const hwA = hexid(0xa1), hwB = hexid(0xb2), hwC = hexid(0xc3), hwF = hexid(0xf6), hwG = hexid(0x67), hwH = hexid(0x68), hwK = hexid(0x4b), hwL = hexid(0x4c);
+const acX = hexid(0x1001), acY = hexid(0x1002);
+[s, j] = await post('/v1/code', { device: dev(1000), hw: hwA });
+const codeA = j.code;
+ok('ids: a phone with its id gets a code', s === 200 && /^[A-Z2-9]{8}$/.test(codeA));
+[s, j] = await post('/v1/code', { device: dev(1001), hw: hwA });
+ok('ids: after deleting and installing the app again (a new random id, the same phone id) the code is the same', j.code === codeA);
+[s, j] = await post('/v1/code', { device: dev(1002), hw: hwB });
+ok('ids: another phone is another person with another code', j.code !== codeA && /^[A-Z2-9]{8}$/.test(j.code));
+[s, j] = await post('/v1/redeem', { device: dev(1001), hw: hwA, code: codeA });
+ok('ids: after a reinstall the person still cannot use their own code', s === 400 && j.error === 'You cannot use your own code.');
+[s, j] = await post('/v1/code', { device: dev(1003), hw: hwC, acct: acX });
+const codeX = j.code;
+[s, j] = await post('/v1/code', { device: dev(1004), hw: hwG, acct: acX });
+ok('ids: the same Google account on another phone gets the same code', j.code === codeX);
+[s, j] = await post('/v1/redeem', { device: dev(1004), hw: hwG, acct: acX, code: codeX });
+ok('ids: and cannot use that code either', s === 400 && j.error === 'You cannot use your own code.');
+[s, j] = await post('/v1/redeem', { device: dev(1010), hw: hwF, code: codeA });
+ok('ids: a friend redeems as before', s === 200 && j.ok && j.days === FRIEND_DAYS);
+[s, j] = await post('/v1/redeem', { device: dev(1011), hw: hwF, code: codeX });
+ok('ids: the same phone after a reinstall cannot redeem a second code', s === 400 && j.error === 'This phone has already used an invite code.');
+[s, j] = await post('/v1/check', { device: dev(1012), hw: hwF, code: codeX });
+ok('ids: check says the same, and uses nothing', s === 400 && j.error === 'This phone has already used an invite code.');
+clock += 19 * HOUR;
+[s, j] = await post('/v1/active', { device: dev(1011), hw: hwF });
+ok('ids: the friend, after a reinstall, still releases the inviter\'s reward', s === 200 && j.activated === 1);
+[s, j] = await post('/v1/status', { device: dev(1001), hw: hwA });
+ok('ids: the inviter, after a reinstall, still sees the friend and the reward waiting', j.invited === 1 && j.waiting === 1);
+[s, j] = await post('/v1/claim', { device: dev(1005), hw: hwA });
+ok('ids: and collects it from yet another install', j.claimed === 1 && j.days === INVITER_DAYS);
+[s, j] = await post('/v1/redeem', { device: dev(1020), hw: hwH, acct: acY, code: codeA });
+ok('ids: a friend with a Google account redeems', s === 200 && j.ok);
+[s, j] = await post('/v1/redeem', { device: dev(1021), hw: hwK, acct: acY, code: codeX });
+ok('ids: the same Google account on a new phone cannot redeem a second code', s === 400 && j.error === 'This phone has already used an invite code.');
+[s, j] = await post('/v1/code', { device: dev(1030) });
+const codeOld = j.code;
+[s, j] = await post('/v1/code', { device: dev(1030), hw: hwL });
+ok('ids: a phone known only by its install id (from before) keeps its code when it first sends its phone id', j.code === codeOld);
+[s, j] = await post('/v1/code', { device: dev(1031), hw: hwL });
+ok('ids: and after a reinstall it is still that code', j.code === codeOld);
+[s, j] = await post('/v1/code', { device: dev(1080) });
+const codeL1 = j.code;
+[s, j] = await post('/v1/code', { device: dev(1081), hw: hexid(0x71), acct: hexid(0x1003) });
+const codeL2 = j.code;
+[s, j] = await post('/v1/code', { device: dev(1080), acct: hexid(0x1003) });
+ok('ids: a phone with a code from before the keys keeps it even when its account is already known from another phone', j.code === codeL1 && j.code !== codeL2);
+[s, j] = await post('/v1/code', { device: dev(1082), acct: hexid(0x1003) });
+ok('ids: while a new install of that account gets the account\'s code', j.code === codeL2);
+[s, j] = await post('/v1/code', { device: dev(1040), hw: 'not-a-hash', acct: 'XYZ' });
+const codeJ1 = j.code;
+[s, j] = await post('/v1/code', { device: dev(1041), hw: 'not-a-hash', acct: 'XYZ' });
+ok('ids: a bad phone id or account id is ignored (never an error, never a merge of strangers)', s === 200 && j.code !== codeJ1);
+[s, j] = await post('/v1/code', { device: dev(1050), hw: hwA.toUpperCase() });
+ok('ids: an id in capitals is not a hash either and is ignored', j.code !== codeA);
+const postE = async (e, p, o) => { const r = await handle(new Request('https://x.test' + p, { method: 'POST', body: JSON.stringify(o) }), e); return [r.status, await r.json()]; };
+const envP = { DB: env.DB, NOW: env.NOW, ID_PEPPER: 'a long secret of the Worker' };
+const hwP = hexid(0x99), acP = hexid(0x98);
+[s, j] = await postE(envP, '/v1/code', { device: dev(1060), hw: hwP, acct: acP });
+const codeP = j.code;
+[s, j] = await postE(envP, '/v1/code', { device: dev(1061), hw: hwP });
+ok('ids: with the secret set a reinstall is still recognised', j.code === codeP);
+const stored = [...env.DB.idents.keys()];
+ok('ids: with the secret set no stored key holds the id the app sent, nor the random id', !stored.some(k => k.includes(hwP) || k.includes(acP) || k.includes(dev(1060))) && stored.some(k => k.startsWith('hw:')) && stored.some(k => k.startsWith('ac:')) && stored.some(k => k.startsWith('dv:')));
+ok('ids: without the secret a key is the kind and the hash the app sent', stored.some(k => k === 'hw:' + hwA) && stored.some(k => k === 'ac:' + acX));
+
 // ---- rate limits (a pretend limiter that counts calls per key)
 const limiter = max => { const c = new Map(); return { c, async limit({ key }) { const n = (c.get(key) || 0) + 1; c.set(key, n); return { success: n <= max }; } }; };
 const post2 = async (e, p, o, ip) => { const r = await handle(new Request('https://x.test' + p, { method: 'POST', headers: ip ? { 'cf-connecting-ip': ip } : {}, body: JSON.stringify(o) }), e); return [r.status, await r.json()]; };
@@ -186,6 +255,11 @@ try {
   for (const [c, t] of [['ABCD2345', 10], ['ABCD2345', 20], ['NOSUCHCD', 30]]) real.prepare(stmt).run(c, t, c, t);
   const rows = real.prepare('SELECT code, n, last FROM clicks').all();
   ok('real SQLite: the click statement counts an existing code and ignores any other', rows.length === 1 && rows[0].code === 'ABCD2345' && rows[0].n === 2 && rows[0].last === 20);
+  const src = fs.readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+  const ins = src.match(/prepare\('(INSERT OR IGNORE INTO idents[^']*)'\)/)[1], sel = src.match(/prepare\('(SELECT device FROM idents[^']*)'\)/)[1];
+  real.prepare(ins).run('hw:abc', 'device-real-000001'); real.prepare(ins).run('hw:abc', 'device-real-000002'); real.prepare(ins).run('dv:x', 'device-real-000001');
+  const one = real.prepare(sel).get('hw:abc'), none = real.prepare(sel).get('hw:nothing');
+  ok('real SQLite: a key is added once and keeps the first person it pointed at', one && one.device === 'device-real-000001' && !none && real.prepare('SELECT COUNT(*) AS n FROM idents').get().n === 2);
 } catch (e) {
   if (e && (e.code === 'ERR_UNKNOWN_BUILTIN_MODULE' || /node:sqlite/.test(String(e.message)))) console.log('SKIP real SQLite check (node:sqlite is not in this Node)');
   else { console.log('FAIL real SQLite check: ' + e.message); fails++; }

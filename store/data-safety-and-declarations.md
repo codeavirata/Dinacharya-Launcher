@@ -30,7 +30,7 @@ As of this writing:
 
 | Google's data category | Collected | Shared | Purpose to tick | Required or optional |
 | --- | --- | --- | --- | --- |
-| Device or other IDs (advertising ID, app set ID) | Yes | Yes (Google) | Advertising or marketing; Analytics; Fraud prevention, security and compliance | Required |
+| Device or other IDs (advertising ID, app set ID; and Android ID, as a one-way hash, for the invite code) | Yes | Yes (Google) | Advertising or marketing; Analytics; Fraud prevention, security and compliance; App functionality | Required |
 | App activity: app interactions (taps, launches, video views) | Yes | Yes (Google) | same | Required |
 | App info and performance: diagnostics | Yes | Yes (Google) | same | Required |
 | IP address (Google's page lists it separately) | Yes | Yes (Google) | same | Required |

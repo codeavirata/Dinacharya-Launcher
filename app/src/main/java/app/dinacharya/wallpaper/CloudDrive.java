@@ -49,10 +49,13 @@ public final class CloudDrive {
     public static final class Profile {
         public final String email;
         public final String name;
+        /** Google's permanent id of the account (it never changes, unlike the email). Used only as a one-way hash, see {@link DeviceKey}. */
+        public final String sub;
 
-        Profile(String email, String name) {
+        Profile(String email, String name, String sub) {
             this.email = email == null ? "" : email;
             this.name = name == null ? "" : name;
+            this.sub = sub == null ? "" : sub;
         }
     }
 
@@ -206,7 +209,7 @@ public final class CloudDrive {
         Http.Resp r = authed("GET", USERINFO_URL, null, null);
         if (r.code != 200) throw fail("Could not read your Google account", r);
         Map<String, Object> j = MiniJson.object(r.text());
-        return new Profile(MiniJson.str(j, "email"), MiniJson.str(j, "name"));
+        return new Profile(MiniJson.str(j, "email"), MiniJson.str(j, "name"), MiniJson.str(j, "sub"));
     }
 
     /** Withdraws a key at Google (used when signing out). Never throws. */

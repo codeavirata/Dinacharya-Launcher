@@ -138,7 +138,7 @@ public class InviteActivity extends LangActivity {
         final Context c = getApplicationContext();
         new Thread(() -> {
             try {
-                InviteClient api = new InviteClient(new Http.Url(6000, 8000), InviteClient.BASE);
+                InviteClient api = InviteIds.client(c);
                 String device = Pro.get(c).inviteDevice();
                 final InviteClient.Result r = api.code(device);
                 if (!r.ok) {
@@ -190,7 +190,7 @@ public class InviteActivity extends LangActivity {
         final Context c = getApplicationContext();
         new Thread(() -> {
             try {
-                InviteClient api = new InviteClient(new Http.Url(6000, 8000), InviteClient.BASE);
+                InviteClient api = InviteIds.client(c);
                 InviteClient.Result r = api.redeem(Pro.get(c).inviteDevice(), typed);
                 if (!r.ok) {
                     say(r.network ? InviteClient.DOWN : r.error);

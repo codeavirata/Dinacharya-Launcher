@@ -52,7 +52,7 @@ final class InviteSync {
     /** Does the calls (call from a background thread). Returns the days collected for an inviter, or 0. */
     static int run(Context c) {
         Pro pro = Pro.get(c);
-        InviteClient api = new InviteClient(new Http.Url(6000, 8000), InviteClient.BASE);
+        InviteClient api = InviteIds.client(c);
         String device = pro.inviteDevice();
         if (InviteActive.due(pro.inviteUsed())) {
             InviteClient.Result r = api.active(device);

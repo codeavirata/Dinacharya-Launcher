@@ -17,3 +17,12 @@ CREATE TABLE IF NOT EXISTS clicks (
   n    INTEGER NOT NULL,
   last INTEGER NOT NULL
 );
+
+-- Every way a person is recognised, each pointing at the one id their code and rewards are kept under.
+-- key is "hw:" (the phone's own id), "ac:" (the Google account's id) or "dv:" (this install's random id), each one a one-way hash
+-- (made by the app, then again with a secret by the Worker when ID_PEPPER is set). A reinstall brings a new "dv:" key but the same
+-- "hw:" key, so the person keeps their code and cannot start over as a new friend. Nothing here can be turned back into an id or an email.
+CREATE TABLE IF NOT EXISTS idents (
+  key    TEXT PRIMARY KEY,
+  device TEXT NOT NULL
+);

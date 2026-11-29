@@ -38,7 +38,7 @@ final class InviteOffer {
         new Thread(() -> {
             int verdict = InviteCheck.LATER;
             try {
-                verdict = InviteCheck.verdict(new InviteClient(new Http.Url(6000, 8000), InviteClient.BASE).check(device, code));
+                verdict = InviteCheck.verdict(InviteIds.client(a).check(device, code));
             } catch (RuntimeException e) {
                 CrashLog.note(a, "invite check", e);
             }
