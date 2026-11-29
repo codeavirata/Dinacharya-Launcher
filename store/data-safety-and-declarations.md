@@ -2,22 +2,27 @@
 
 These are suggested answers, based on what the app does today. You are the one who signs the
 declarations, so read each question in Play Console and make sure the answer is still true for
-the version you upload. If you add features later (analytics, crash reporting, your own server),
-these answers change.
+the version you upload. If you add features later (analytics, crash reporting, more server calls),
+these answers change. The invite server (section 1, "The invite server") is already counted in them.
 
 ## 1. Data safety form (App content > Data safety)
 
-**Privacy policy URL:** the address of `docs/privacy.html` (see README, "Turn on GitHub Pages").
+**Privacy policy URL:** the address of `docs/privacy.html` (see README, "Turn on GitHub Pages"). The policy
+must be live with the 29 November 2026 text (it names the invite server) before the form is submitted, because
+Play checks that the form and the policy agree. That means this branch has to be merged and the pages deployed first.
 
-**Does the app collect or share any of the required user data types?** Yes (because of ads).
+**Does the app collect or share any of the required user data types?** Yes. Ads (shared with Google) and
+the invite server (collected by the developer, hosted by Cloudflare).
 
-**Is all of the user data encrypted in transit?** Yes (Google AdMob, Google sign-in, Google Drive and
-Google Play use HTTPS).
+**Is all of the user data encrypted in transit?** Yes (Google AdMob, Google sign-in, Google Drive, Google Play
+and the invite server, which is `https://dinacharya-invites.codeavirata.workers.dev`, use HTTPS).
 
-**Do you provide a way for users to request that their data is deleted?** Ad data is held by Google
-(users can reset the advertising ID in Android settings). Everything else stays on the phone or in
-the user's own Drive, and the developer holds none of it. Choose the option that matches how the
-form words it for your case; there is no developer-side data to delete.
+**Do you provide a way for users to request that their data is deleted?** Yes. The developer now holds a small
+record per person who uses invites (see "The invite server" below), so the old answer ("no developer-side data")
+is no longer true. The way to ask is an email to the support address, with the invite code shown on the Invite
+friends screen; the privacy policy's "Invites" section says so. If the form asks for a web link for deletion
+requests, use the privacy policy address (it explains the request). Ad data is held by Google (users can reset
+the advertising ID in Android settings); everything else stays on the phone or in the user's own Drive.
 
 ### Data the Google Mobile Ads (AdMob) SDK handles in the free version
 
@@ -37,6 +42,49 @@ As of this writing:
 
 In Play Console's list, IP address is reported under the location or device-ID groups; follow the
 instruction on Google's page for where it belongs.
+
+### The invite server (optional feature, added in this version)
+
+Only used if the user opens **Invite friends**, installs through a friend's link, or has used it before.
+What the phone sends and the server keeps (see `server/schema.sql`, `server/src/index.js`):
+
+- a random install ID (made at install, not an advertising or hardware ID);
+- a one-way SHA-256 hash of the phone's Android ID (the raw ID never leaves the phone);
+- if signed in with Google, a one-way hash of the Google account's ID number (never the email or name);
+- the invite code, which code a friend used and when, whether the reward was collected, and a count of link opens
+  per code (nothing about who opened it).
+
+The server (Cloudflare Worker + D1) keeps no name, email, phone number, location or IP address. Cloudflare sees the
+network address of each request to run the service and limit abuse; the code does not store it.
+
+How to answer in the form (declare these in addition to the AdMob rows above; over-declaring is safe):
+
+| Play Console category | Collected | Shared | Purpose to tick | Required or optional |
+| --- | --- | --- | --- | --- |
+| Device or other IDs (random install ID, hashed Android ID) | Yes | Yes (Google, because of AdMob; the invite IDs are not given to AdMob) | add **App functionality** and keep **Fraud prevention, security and compliance** | Required (set by AdMob; the invite part is optional) |
+| Personal info > User IDs (hashed Google account ID) | Yes | No | **App functionality**; **Fraud prevention, security and compliance** | Optional (only for people who sign in and use invites) |
+| App activity > Other actions (which code a friend used, whether the reward was collected) | Yes | No | **App functionality**; **Fraud prevention, security and compliance** | Optional |
+
+- "Shared" is **No** for the invite data: Cloudflare hosts the server and processes it for the developer, which Google's
+  Data safety help treats as a service provider, not as sharing. Re-read that definition in the form's help when you fill it.
+- Hashing: Play asks whether data is "processed ephemerally" (no, it is stored) and has no field for hashing, so say
+  nothing about it in the form; the policy explains it.
+- Keep the Android ID out of anything the ad code sees. Today only `InviteIds` and `DeviceKey` read it; the ad files
+  (`Ads`, `AdSlot`, `VideoPass`) do not.
+- Set the Worker secret `ID_PEPPER` before the first phone sends IDs and never change it (README, "Stable invite ids").
+  Without it the server still keeps only SHA-256 hashes, but a keyed hash is stronger.
+
+**Deleting one person's invite records** (from `server/`, with the Cloudflare login on this computer). Take the
+8-letter code the person sends, then find their ID and remove everything linked to it:
+
+```
+npx wrangler d1 execute dinacharya-invites --remote --command "SELECT device FROM codes WHERE code = 'ABCD2345'"
+# then, with the device value printed above in place of DEVICE and the code in place of ABCD2345:
+npx wrangler d1 execute dinacharya-invites --remote --command "DELETE FROM idents WHERE device = 'DEVICE'; DELETE FROM redemptions WHERE friend = 'DEVICE' OR inviter = 'DEVICE'; DELETE FROM clicks WHERE code = 'ABCD2345'; DELETE FROM codes WHERE device = 'DEVICE'"
+```
+
+Deleting the person's own row as a friend lets them use an invite code again; that is the cost of deleting. Free Pro
+days already added to the phone stay on the phone. Reply to the person when it is done.
 
 ### The Drive backup (optional feature)
 
@@ -67,7 +115,8 @@ alarms, full-screen alarm, battery, usage access); it adds none.
 
 Name and email (read by Google sign-in on the phone, never sent to the developer), phone-use time,
 routine, purchase details (Google Play handles the payment; the app only learns whether Pro is owned),
-location, contacts, photos, files, messages.
+location, contacts, photos, files, messages, the list of installed apps. The only things the developer
+holds are the invite records described above.
 
 ## 2. Ads (App content > Ads)
 

@@ -1530,11 +1530,14 @@ The full policy is `docs/privacy.html` (the page you give to Google Play).
 
 Your routine, answers and reports stay on the phone. The home screen reads the list of apps on the phone
 only to show it on the phone; the list, your pauses and your choices are never sent anywhere (they are
-included in your own Drive backup only if you turn that on). Data leaves the phone in two cases only:
-your own backup, sent to your own Google Drive after you sign in; and, in the free version, what
-Google AdMob collects to show ads (advertising ID, IP address, ad interactions, diagnostics).
-Buying Pro removes the ads. Payments are handled by Google Play; the app only learns whether Pro is
-owned. The developer runs no server and receives no data. The app asks for:
+included in your own Drive backup only if you turn that on). Data leaves the phone in three cases only:
+your own backup, sent to your own Google Drive after you sign in; in the free version, what
+Google AdMob collects to show ads (advertising ID, IP address, ad interactions, diagnostics); and,
+only if the person uses invites, a random install ID, a one-way hash of the Android ID and (when signed
+in) a one-way hash of the Google account ID, sent to the invite server (see "The invite server" and
+"Stable invite ids"). Buying Pro removes the ads. Payments are handled by Google Play; the app only
+learns whether Pro is owned. The developer's only server is the invite server, which holds those IDs
+and invite codes and nothing from the routine. The app asks for:
 
 | Permission | Why |
 | --- | --- |

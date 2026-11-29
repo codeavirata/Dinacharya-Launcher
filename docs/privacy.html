@@ -22,7 +22,7 @@
 <body>
 <main>
 <h1>Dinacharya Launcher: privacy policy</h1>
-<p class="muted">App: Dinacharya Launcher (package <code>app.dinacharya.launcher</code>) · Developer: Code Avirata · Last updated: 5 November 2026</p>
+<p class="muted">App: Dinacharya Launcher (package <code>app.dinacharya.launcher</code>) · Developer: Code Avirata · Last updated: 29 November 2026</p>
 
 <p>Dinacharya Launcher is an Android app that works as a minimal home screen (a launcher) with no apps on it, shows your
 daily routine as the home screen itself (through a live wallpaper that comes with the app and draws your routine on the phone), rings alarms for the slots of your day and writes daily reports. This page says
@@ -32,7 +32,7 @@ what the app does with information, in plain words.</p>
 <ul>
   <li>Your routine, your alarm answers, your reports and your phone-use figures stay on your phone.</li>
   <li>The home screen reads which apps are installed on your phone only to show them to you. That list is never sent anywhere.</li>
-  <li>I (the developer) run no server and have no account system. I cannot see your data.</li>
+  <li>I have no account system of my own, and I cannot see what is in your app. The one thing I run is a small invite server. Your phone talks to it only if you open <em>Invite friends</em> or use an invite code, and then it sends only IDs, never your name, your email or anything from your routine (see &ldquo;Invites&rdquo; below).</li>
   <li>If you choose to sign in with Google and back up, a copy goes to a private space in <em>your own</em> Google Drive.</li>
   <li>The free version shows small ads served by Google AdMob, and optional video ads you can watch to try Pro features for a while (three videos open all the Pro features for a day). Having Dinacharya Pro (monthly or lifetime) removes them.</li>
 </ul>
@@ -44,9 +44,10 @@ what the app does with information, in plain words.</p>
   <tr><td>Your answers at alarms and the reports built from them (kept, changed, taken off, no answer, score)</td><td>Reports, streaks, suggestions and PDFs</td><td>Stored on your phone only (unless you turn on backup)</td></tr>
   <tr><td>Phone use: which apps were in front of you and for how long (needs the &ldquo;Usage access&rdquo; permission that you grant in Android settings)</td><td>Phone time on the home screen and in reports</td><td>Read and used on your phone. Not sent to the developer. If you turn on backup, the saved reports (which include the names of the apps you used most) are part of your backup in your own Drive.</td></tr>
   <tr><td>The apps installed on your phone (their names and launch entries), read through Android&rsquo;s home-screen interface, which needs no special permission</td><td>Showing the list of all apps, searching it, opening an app you tap, and applying the pauses you chose</td><td>Used on your phone only. Not sent to the developer or to anyone else. Your own choices (hidden apps, shortcuts, pause rules, locked groups) and the number of times you went back or opened an app after a pause are kept on your phone and, if you turn on backup, are part of your backup in your own Drive.</td></tr>
-  <tr><td>Your Google account name and email (only if you sign in)</td><td>Showing who is signed in and saving your backup</td><td>Handled by Google sign-in. Not sent to the developer.</td></tr>
+  <tr><td>Your Google account name and email (only if you sign in)</td><td>Showing who is signed in and saving your backup</td><td>Handled by Google sign-in. Not sent to the developer. (A one-way hash of your Google account&rsquo;s ID number is used for invites, see below.)</td></tr>
+  <tr><td>Invite IDs (only if you open <em>Invite friends</em> or use an invite code): a random ID made when the app is installed, a one-way hash of your phone&rsquo;s Android ID, and, if you are signed in with Google, a one-way hash of your Google account&rsquo;s ID number</td><td>Keeping your invite code the same after you reinstall the app, giving the free Pro days once to you and once to your friend, and stopping one person from claiming them again and again</td><td>Sent to my invite server, which runs on Cloudflare, and kept there. The Android ID and the Google ID are turned into hashes on your phone first. The ID itself, your name and your email are never sent. See &ldquo;Invites&rdquo; below.</td></tr>
   <tr><td>A backup file (only if you turn it on)</td><td>Restoring your data on a new phone</td><td>Your own Google Drive, in the private app space that other apps and the Drive file list cannot see. One file; each backup replaces the last.</td></tr>
-  <tr><td>Advertising information (free version only)</td><td>Showing ads, measuring them, preventing fraud</td><td>Google AdMob. See &ldquo;Ads&rdquo; below.</td></tr>
+  <tr><td>Advertising information (free version only)</td><td>Showing ads, measuring them, preventing fraud</td><td>Google AdMob. See &ldquo;Ads&rdquo; below. The invite IDs are not given to AdMob.</td></tr>
   <tr><td>Purchase status (Dinacharya Pro)</td><td>Knowing whether to show ads and unlock the Pro features</td><td>Google Play handles the payment and the monthly renewal. The app only learns whether you own Pro (a lifetime purchase, or a monthly plan that is running). I never receive your card or payment details.</td></tr>
   <tr><td>Problem notes</td><td>If the app has a problem it writes a short note so you can copy it and send it to me</td><td>Stored on your phone. It is shared only if you choose to copy and send it.</td></tr>
 </table>
@@ -56,11 +57,18 @@ what the app does with information, in plain words.</p>
 
 <h2>Google sign-in and Drive backup</h2>
 <p>Signing in is optional. When you sign in, the app asks Google for permission to use the app&rsquo;s own hidden
-space in your Drive (<code>drive.appdata</code>) and to read your name and email. It cannot see or change any other file in your Drive.
+space in your Drive (<code>drive.appdata</code>) and to read your name, your email and your account&rsquo;s ID number. It cannot see or change any other file in your Drive.
 The backup contains your routines, activity types, goals, notes, settings, your home screen choices, alarm answers and day reports. You can
 sign out in the app at any time. To delete the backup, open Google Drive on the web, go to
 <em>Settings &gt; Manage apps</em>, find Dinacharya Launcher and choose <em>Delete hidden app data</em>. You can also remove
 the app&rsquo;s access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+<h2>Invites</h2>
+<p>Invites are optional. <em>Invite friends</em> gives you a personal invite code. Your friend gets 7 days of Pro when they use your code, and you get free Pro days after your friend has used the app on two different days. The app does not contact the invite server unless you open that screen or you install through a friend&rsquo;s invite link. After that it checks in with the server now and then in the background, so a reward can reach you or your friend.</p>
+<p><strong>What your phone sends.</strong> A random ID the app made when it was installed; a one-way hash (SHA-256) of your phone&rsquo;s Android ID; if you are signed in with Google, a one-way hash of your Google account&rsquo;s ID number (not your email or your name); and the invite code you typed or that came with the install link. The Android ID and the account ID are hashed on your phone, and the server keeps only hashes, never the ID itself. The same phone always makes the same hash, and that is the point: it lets your invite code stay the same if you uninstall and install again, and it stops one person from using a second code or collecting rewards more than once. The Android ID changes if you reset your phone to factory settings.</p>
+<p><strong>What the server keeps.</strong> Those hashed IDs, your invite code, which code a friend used and when, whether the reward has been collected, and a count of how many times a shared link was opened (nothing about who opened it). It keeps no name, email address, phone number or location. The server is hosted by Cloudflare, which receives the network address of each request in order to run the service and limit abuse; my code does not store it.</p>
+<p><strong>What I do with it.</strong> Nothing except run the invites. I do not sell it, I do not use it for advertising, I do not give it to AdMob, and I do not combine it with your advertising ID or with anything in your routine.</p>
+<p><strong>Deleting it.</strong> Uninstalling the app does not remove it, because keeping your code the same after a reinstall is what it is for. To have it deleted, email me at the address under &ldquo;Contact&rdquo; with the invite code shown on your <em>Invite friends</em> screen, and I will delete the records linked to that code. Free Pro days already added to your phone stay.</p>
 
 <h2>Ads</h2>
 <p>The free version shows a small banner ad on the dashboard&rsquo;s Home, Insights and Performance screens, never on the home
@@ -71,7 +79,7 @@ Economic Area, the United Kingdom and some other places the app first shows Goog
 choice later under <em>Settings &gt; Ad privacy choices</em>. You can reset or delete your advertising ID in Android
 settings (<em>Settings &gt; Privacy &gt; Ads</em>). Google&rsquo;s own notice is at
 <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>. Dinacharya Pro removes
-the ads.</p>
+the ads. The app does not give AdMob your invite IDs.</p>
 
 <h2>What I do not do</h2>
 <ul>
@@ -84,7 +92,7 @@ the ads.</p>
 
 <h2>Keeping and deleting your data</h2>
 <p>Data on your phone stays until you delete it in the app or uninstall the app. Uninstalling removes the app&rsquo;s data from the phone,
-but not a backup you made in your Drive (delete that as described above).</p>
+but not a backup you made in your Drive (delete that as described above), and not the invite records on my server (delete those as described under &ldquo;Invites&rdquo;).</p>
 
 <h2>Children</h2>
 <p>Dinacharya Launcher is not meant for children under 13, and I do not knowingly collect information from them.</p>
