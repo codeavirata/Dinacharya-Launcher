@@ -1183,6 +1183,9 @@ close the app: they are written down and that one job is skipped.
 - The page runs with JavaScript off, loads nothing from another host, and its policy (`server/public/_headers`) blocks inline scripts. New checks in `npm test` (`server/test/site.test.mjs`).
 - Nothing is live until the Deploy workflow runs on main with the new Cloudflare token.
 
+**1.0, build 92: the invite code stays the same after a reinstall**
+- Same code as build 91 plus the stable invite ids (README, "Stable invite ids"): the app sends the invite server a one-way hash of the phone's Android ID and, when signed in, of the Google account's ID number, so a reinstall keeps the same invite code and cannot claim another friend's code. Build 91 was made before this code, so Google Play needed a new number. Deploy the server first, then the app (the server accepts both).
+
 **1.0, build 91: the invite server moved to the `codeavirata` Cloudflare account**
 - The server address in the app (`InviteClient.BASE`, from which the invite link is built too) is now `https://dinacharya-invites.codeavirata.workers.dev`; the old one had the owner's name in it. Nothing else changed. The new account's database starts empty, so codes made on the old server are gone: a phone asks the new server for its code the first time and gets a new one. Builds 87 to 90 still call the old address and stop working when it is switched off.
 
