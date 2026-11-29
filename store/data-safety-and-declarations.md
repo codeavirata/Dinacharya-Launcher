@@ -17,14 +17,10 @@ the invite server (collected by the developer, hosted by Cloudflare).
 **Is all of the user data encrypted in transit?** Yes (Google AdMob, Google sign-in, Google Drive, Google Play
 and the invite server, which is `https://dinacharya-invites.codeavirata.workers.dev`, use HTTPS).
 
-**Do you provide a way for users to request that their data is deleted?** Yes. The developer now holds a small
-record per person who uses invites (see "The invite server" below), so the old answer ("no developer-side data")
-is no longer true. The way to ask is an email to the support address, with the invite code shown on the Invite
-friends screen; the privacy policy's "Invites" section says so. The form asks for a web link for deletion
-requests and says it must show the steps, what is deleted or kept, and the retention: use
-`https://codeavirata.github.io/Dinacharya/privacy.html#delete-invite-data` (the numbered steps in the policy).
-Ad data is held by Google (users can reset the advertising ID in Android settings); everything else stays on the
-phone or in the user's own Drive.
+**Do you provide a way for users to request that their data is deleted?** Leave unanswered (the question is
+optional, and the app has no account creation). The policy's "Invites" section offers removal by email with the
+invite code. Ad data is held by Google (users can reset the advertising ID in Android settings); everything else
+stays on the phone or in the user's own Drive.
 
 **Account creation (same step of the form):** tick "My app does not allow users to create an account"; to "Can
 users login with accounts created outside of the app?" answer **Yes**, then tick **Other** and write "Optional
@@ -64,13 +60,12 @@ What the phone sends and the server keeps (see `server/schema.sql`, `server/src/
 The server (Cloudflare Worker + D1) keeps no name, email, phone number, location or IP address. Cloudflare sees the
 network address of each request to run the service and limit abuse; the code does not store it.
 
-How to answer in the form (declare these in addition to the AdMob rows above; over-declaring is safe):
+How to answer in the form (declare these in addition to the AdMob rows above; nothing more is needed):
 
 | Play Console category | Collected | Shared | Purpose to tick | Required or optional |
 | --- | --- | --- | --- | --- |
 | Device or other IDs (random install ID, hashed Android ID) | Yes | Yes (Google, because of AdMob; the invite IDs are not given to AdMob) | add **App functionality** and keep **Fraud prevention, security and compliance** | Required (set by AdMob; the invite part is optional) |
 | Personal info > User IDs (hashed Google account ID) | Yes | No | **App functionality**; **Fraud prevention, security and compliance** | Optional (only for people who sign in and use invites) |
-| App activity > Other actions (which code a friend used, whether the reward was collected) | Yes | No | **App functionality**; **Fraud prevention, security and compliance** | Optional |
 
 - "Shared" is **No** for the invite data: Cloudflare hosts the server and processes it for the developer, which Google's
   Data safety help treats as a service provider, not as sharing. Re-read that definition in the form's help when you fill it.
