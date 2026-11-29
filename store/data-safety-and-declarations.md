@@ -20,9 +20,16 @@ and the invite server, which is `https://dinacharya-invites.codeavirata.workers.
 **Do you provide a way for users to request that their data is deleted?** Yes. The developer now holds a small
 record per person who uses invites (see "The invite server" below), so the old answer ("no developer-side data")
 is no longer true. The way to ask is an email to the support address, with the invite code shown on the Invite
-friends screen; the privacy policy's "Invites" section says so. If the form asks for a web link for deletion
-requests, use the privacy policy address (it explains the request). Ad data is held by Google (users can reset
-the advertising ID in Android settings); everything else stays on the phone or in the user's own Drive.
+friends screen; the privacy policy's "Invites" section says so. The form asks for a web link for deletion
+requests and says it must show the steps, what is deleted or kept, and the retention: use
+`https://codeavirata.github.io/Dinacharya/privacy.html#delete-invite-data` (the numbered steps in the policy).
+Ad data is held by Google (users can reset the advertising ID in Android settings); everything else stays on the
+phone or in the user's own Drive.
+
+**Account creation (same step of the form):** tick "My app does not allow users to create an account"; to "Can
+users login with accounts created outside of the app?" answer **Yes**, then tick **Other** and write "Optional
+sign-in with the user's existing Google account, for backup to their own Google Drive and for invites." (The sign-in
+is optional and creates no account with the developer.)
 
 ### Data the Google Mobile Ads (AdMob) SDK handles in the free version
 
