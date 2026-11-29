@@ -1,0 +1,2571 @@
+1	Sicherung fehlgeschlagen
+2	Gerade keine Werbung (Code {1}). Neuer Versuch in Kürze.
+3	Werbung wird geladen…
+4	Werbung mit Pro entfernen
+5	Testalarm
+6	Wenn du das siehst und hörst, funktionieren deine Alarme.
+7	Alarme funktionieren auf diesem Telefon.
+8	So sieht ein echter Alarm aus; er fragt, ob du dem Plan folgst. An deiner Routine wurde nichts geändert.
+9	Test beenden
+10	Nächster Slot
+11	Dein Tag beginnt. {1} bis {2}
+12	{1} bis {2}
+13	Folgst du dem Plan?
+14	Ja, wie geplant weitermachen
+15	Nein, ich möchte es ändern
+16	Was machst du stattdessen?
+17	Das ändert nur heute. Deine gespeicherte Routine bleibt, wie sie ist.
+18	Neuen Namen für heute speichern
+19	Gib einen Namen ein oder wähle „Entfernen“
+20	Für heute geändert: {1}
+21	Für heute entfernen
+22	Für heute entfernt
+23	Zurück
+24	Erneute Frage
+25	Zeit zu schlafen
+26	Geplante Schlafenszeit: {1}
+27	Gehst du schlafen oder brauchst du noch Zeit?
+28	Ich gehe schlafen
+29	Ich brauche noch Zeit
+30	Wie lange später soll ich dich erinnern?
+31	oder Minuten eingeben
+32	{1} Min.
+33	Erinnere mich
+34	Wähle zwischen 1 und 360 Minuten
+35	Ich frage um {1} wieder nach
+36	Schlafen um {1}
+37	, {1} nach deinem Plan
+38	Gute Nacht. Ich wecke dich um {1}.
+39	Wecker stellen
+40	Wann möchtest du aufwachen?
+41	Normaler Plan
+42	Meinen Tag nach hinten verschieben
+43	Slots überspringen, die ich verschlafe
+44	Diese Änderungen gelten nur für morgen. Um deine Routine dauerhaft zu ändern, bearbeite sie in der App.
+45	Gute Nacht. Alarm gestellt auf {1}
+46	Alarme eingeschaltet
+47	Nichts klingelt, solange das ausgeschaltet ist.
+48	Benachrichtigungen
+49	Die Alarmfrage erscheint hier, auch auf dem Sperrbildschirm.
+50	Exakte Alarme
+51	Klingelt genau in der Minute, in der ein Slot beginnt – nicht ein paar Minuten zu spät.
+52	Alarmbildschirm über dem Sperrbildschirm
+53	Öffnet die Frage von selbst, wenn das Telefon gesperrt ist.
+54	Alarm-Pop-up erlaubt
+55	Zeigt die Frage im Vordergrund, während du das Telefon benutzt.
+56	Keine Akkubeschränkungen
+57	Verhindert, dass das Telefon die App in den Ruhezustand versetzt. Stelle den Akku auf der App-Infoseite auf „Nicht eingeschränkt“.
+58	Hintergrundaktivität zulassen
+59	Manche Telefone beenden Apps, wenn du das nicht in ihren eigenen Einstellungen erlaubst.
+60	Suche Dinacharya Launcher und erlaube Autostart oder Hintergrundaktivität.
+61	Öffne „Akku“ und wähle „Nicht eingeschränkt“ oder „Hintergrundaktivität zulassen“.
+62	Öffne Einstellungen, Apps, Dinacharya Launcher, Akku
+63	Alarme
+64	Klingelt, wenn ein Slot deines Tages beginnt
+65	Verpasste Alarme
+66	So sieht ein Alarm aus. Tippe, um ihn zu stoppen.
+67	{1} bis {2}. Tippe zum Antworten.
+68	Gehst du schlafen oder brauchst du noch Zeit?
+69	Alarme (Ersatz)
+70	Tippe zum Antworten.
+71	Frage zur Schlafenszeit
+72	Verpasst: {1}
+73	Der Alarm hat fünf Minuten geklingelt. Dein Plan wurde nicht geändert.
+74	Schlaf
+75	Nicht genug Daten
+76	Ausgezeichnet
+77	Gut
+78	Ordentlich
+79	Verbesserungswürdig
+80	{1}  (Arbeit)
+81	Dinacharya-Routine
+82	Kamera
+83	Telefon
+84	Suchen
+85	Abbrechen
+86	Die Sicherungsdatei enthält einen unerwarteten Eintrag.
+87	Die Sicherungsdatei hat zu viele Einträge.
+88	Die Sicherungsdatei ist zu groß.
+89	Die Sicherungsdatei ist beschädigt.
+90	Das ist keine Sicherung von Dinacharya Launcher.
+91	Diese Sicherung wurde mit einer neueren Version der App erstellt. Aktualisiere zuerst die App.
+92	Die Sicherung enthält keine lesbare Routine.
+93	Es konnte kein Ordner für die Sicherung erstellt werden.
+94	Der Verlauf konnte nicht ersetzt werden.
+95	Die wiederhergestellten Einstellungen konnten nicht gespeichert werden.
+96	Sicherung
+97	Deine Tage, sicher in Google Drive
+98	Google-Drive-Sicherung
+99	Sichern
+100	Google-Konto
+101	Einstellungen
+102	In Google Drive sichern
+103	Sichern über
+104	Wiederherstellen
+105	Aus Google Drive wiederherstellen
+106	Andere Anmeldearten
+107	Anmeldeeinrichtung prüfen
+108	Mit einem Code anmelden
+109	Einrichtung der Code-Anmeldung (Client-ID)
+110	Nie
+111	Heute
+112	Gestern
+113	Letzte Sicherung: {1}
+114	Größe: {1}
+115	Tippe auf „Sichern“, um die erste zu erstellen.
+116	Melde dich an, um mit dem Sichern zu beginnen.
+117	Läuft…
+118	Angemeldet
+119	Konto wechseln
+120	Abmelden
+121	Nicht angemeldet
+122	Mit Google anmelden
+123	Nur WLAN
+124	WLAN oder mobile Daten
+125	Anmeldung nicht möglich
+126	Einrichtung prüfen
+127	Schließen
+128	Anmeldung fehlgeschlagen.
+129	OK
+130	Angemeldet als {1}
+131	Google-Konto wechseln?
+132	Du wirst hier abgemeldet und wählst dann ein anderes Konto. Sicherungen, die schon in Drive liegen, bleiben dort.
+133	Wechseln
+134	Abmelden?
+135	Automatische Sicherungen werden beendet. Deine Daten bleiben auf diesem Telefon und die letzte Sicherung bleibt in deinem Google Drive.
+136	Abgemeldet
+137	Prüfung der Anmeldeeinrichtung
+138	Werte kopieren
+139	Dinacharya-Anmeldewerte
+140	Kopiert
+141	Kopieren nicht möglich
+142	Google Cloud öffnen
+143	Öffne console.cloud.google.com in einem Browser
+144	Google-Code
+145	Der Code ist kopiert. Warte auf dich…
+146	Seite öffnen
+147	Öffne {1} in einem Browser
+148	Du hast bei Google abgelehnt. Nichts wurde geändert.
+149	Der Code ist abgelaufen. Versuche es erneut.
+150	Client-ID (…apps.googleusercontent.com)
+151	Client-Secret
+152	Einrichtung der Code-Anmeldung
+153	Speichern
+154	ID und Secret werden beide benötigt
+155	Gesichert ({1})
+156	Erneut anmelden
+157	{1}\n\nMelde dich erneut an, um weiter zu sichern.
+158	Anmelden
+159	Später
+160	In diesem Google-Konto gibt es noch keine Sicherung.
+161	{1}\nGröße: {2}
+162	Erstellt:
+163	Telefon: {1}
+164	Tagesberichte: {1}
+165	Diese Sicherung wiederherstellen?
+166	Sicherung gefunden
+167	{1}\n\nBeim Wiederherstellen werden Routinen, Einstellungen und Verlauf auf diesem Telefon durch die Sicherung ersetzt. Was jetzt auf diesem Telefon ist, wird zur Sicherheit separat in der App aufbewahrt.
+168	Jetzt nicht
+169	Wiederherstellung fehlgeschlagen.
+170	{1}\n\nAuf diesem Telefon wurde nichts geändert.
+171	Wiederherstellung nicht möglich
+172	Wiederhergestellt. Willkommen zurück!
+173	Nur wenn ich auf „Sichern“ tippe
+174	Täglich
+175	Wöchentlich
+176	Monatlich
+177	Dinacharya Launcher im Hintergrund laufen lassen
+178	Damit Alarme nie zu spät kommen, stelle die Akkunutzung von Dinacharya Launcher auf „Nicht eingeschränkt“ (manche Telefone sagen „Nicht optimieren“ oder „Keine Einschränkungen“).\n\n1. Tippe unten auf „App-Info öffnen“.\n2. Tippe auf „Akku“ (oder „App-Akkunutzung“).\n3. Wähle „Nicht eingeschränkt“.\n\nIn der allgemeinen Akkuliste von Android ist Dinacharya Launcher ausgeblendet, bis du den Filter auf „Alle Apps“ stellst.
+179	App-Info öffnen
+180	Akkuliste
+181	Stelle den Filter auf „Alle Apps“ und suche dann Dinacharya Launcher.
+182	Nicht bei Google angemeldet.
+183	Google Drive nicht erreichbar{1}
+184	Sicherung fehlgeschlagen: {1}
+185	Google hat die Anmeldung nicht akzeptiert. Bitte melde dich erneut an.
+186	Die Sicherung konnte nicht gesucht werden
+187	Hochladen fehlgeschlagen
+188	Hochladen fehlgeschlagen (keine Datei-ID)
+189	Herunterladen fehlgeschlagen
+190	Die alte Sicherung konnte nicht gelöscht werden
+191	Dein Google-Konto konnte nicht gelesen werden
+192	jeder gespeicherte Tag in „Leistung“
+193	die Wochenansicht in „Leistung“
+194	Pausen für mehr als {1} Apps
+195	strenge Pausen
+196	Tageslimits für Pausen
+197	spielerische Pausen
+198	mehr als {1} Sperre
+199	mehr als {1} Apps in einer Sperre
+200	strenge Sperren
+201	Wochentags- und Wochenendroutinen
+202	Tagesziele
+203	das Farbdesign Sunset
+204	das Farbdesign Ocean
+205	das Farbdesign Graphite
+206	Leistung: jeder gespeicherte Tag
+207	Leistung: die Wochenansicht
+208	Pausen: mehr als {1} Apps
+209	Pausen: streng
+210	Pausen: Tageslimits
+211	Pausen: spielerisch (Rechenaufgabe, Satz, Atmen, Begründung)
+212	Sperren: mehr als eine Sperre
+213	Sperren: mehr als {1} Apps in einer Sperre
+214	Sperren: streng
+215	Routinen: Wochentag, Wochenende, Prüfungstag
+216	Ziele: Tagesziele mit Serien
+217	Designs: Sunset
+218	Designs: Ocean
+219	Designs: Graphite
+220	Gespeicherte Tage
+221	Wochenansicht
+222	Mehr pausierte Apps
+223	Strenge Pausen
+224	Tageslimits
+225	Spielerische Pausen
+226	Mehr Sperren
+227	Mehr gesperrte Apps
+228	Strenge Sperren
+229	Routinen
+230	Ziele
+231	Design Sunset
+232	Design Ocean
+233	Design Graphite
+234	Leistung
+235	Pausen
+236	Sperren
+237	Designs
+238	{1} ({2} für 3 Tage, der Rest für einen Tag)
+239	{1} für {2}
+240	3 Tage
+241	einen Tag
+242	alles unter {1}
+243	{1} Pro-Funktionen
+244	Geöffnet bis {1}
+245	Beibehalten
+246	Geändert
+247	Entfernt
+248	Keine Antwort
+249	Nicht erfasst
+250	Voraus
+251	Die Anmeldung per Code ist nicht eingerichtet (keine Client-ID).
+252	Google hat die Anmeldung abgelehnt: {1}
+253	Anmeldung fehlgeschlagen: {1}
+254	Die Google-Anmeldung konnte nicht erneuert werden ({1})
+255	Morgen
+256	{1} beginnt um {2} statt um {3}
+257	(Slots, die vom zusätzlichen Schlaf abgedeckt werden, entfallen)
+258	(der Morgen verschiebt sich nach hinten, die Schlafenszeit bleibt)
+259	{1} entfällt
+260	{1} heißt „{2}“
+261	Nur für heute geändert
+262	Deine gespeicherte Routine bleibt unverändert. Diese Änderungen enden von selbst.
+263	Heutige Änderungen rückgängig machen
+264	Eine Erinnerung bei jedem Slot
+265	Mit einem Wecker erinnern
+266	Ein Wecker klingelt, wenn ein Slot beginnt. Um ihn zu stoppen, sagst du, ob du wie geplant weitermachst oder etwas ändern willst (ein neuer Name für heute oder den Slot entfernen). Zur Schlafenszeit fragt er, ob du schlafen gehst und wann du geweckt werden willst. Einzelne Slots kannst du mit der Glocke im Tab „Routine“ ausschalten.
+267	Testwecker in 10 Sekunden klingeln lassen
+268	Der Test läuft genauso ab wie ein echter Wecker. Sperre zuerst das Telefon, um ihn so zu sehen, wie er sein wird.
+269	Ist das Telefon bereit?
+270	Wecker sind an
+271	Schalte „Wecker und Erinnerungen einstellen erlauben“ ein, damit die Wecker auf die Minute genau klingeln.
+272	Benachrichtigungen sind für diese App ausgeschaltet, du wirst ihn also nur hören.
+273	Android erlaubt keine exakten Wecker, deshalb kann er etwas verspätet kommen.
+274	Testwecker gestellt
+275	Er klingelt in 10 Sekunden. Um ihn so zu testen, wie er wirklich sein wird, drücke jetzt die Ein-/Aus-Taste, um das Telefon zu sperren.{1}
+276	Dieser Bildschirm konnte nicht geöffnet werden
+277	Öffne Einstellungen, Apps, Dinacharya Launcher, Wecker und Erinnerungen
+278	Öffne Einstellungen, Apps, Dinacharya Launcher, Benachrichtigungen
+279	Öffne Einstellungen, Apps, Dinacharya Launcher und erlaube Vollbild-Benachrichtigungen
+280	Wähle „Mit Ton“ und erlaube das Pop-up auf dem Bildschirm.
+281	Die Wecker sind aus, daher ist in Android nichts eingestellt.
+282	In Android eingestellt für {1}
+283	(exakt).
+284	. Android liefert ihn eventuell einige Minuten zu spät.
+285	In Android ist im Moment nichts eingestellt.
+286	Ein für {1} gestellter Wecker hat die App nie erreicht. Das Telefon war aus oder hat die App gestoppt. Siehe die Checkliste oben.
+287	Letzter Wecker, den Android an die App geliefert hat: {1}
+288	(Test)
+289	. Das Klingeln hat begonnen.
+290	. Android wollte den Klingel-Dienst nicht starten, daher wurde eine Benachrichtigung verwendet.
+291	. Das Klingeln hat nicht begonnen. Kopiere den Problembericht unter Einstellungen > Hilfe und sende ihn.
+292	Bisher hat noch kein Wecker die App erreicht. Probiere den Testwecker aus.
+293	Weckerdetails nicht verfügbar.
+294	Kein Wecker geplant (bei allen Slots ist die Glocke ausgeschaltet).
+295	Nächster Wecker: {1}  ·  {2}
+296	Ohne Titel
+297	Öffnen
+298	Erlauben
+299	Gewohnheiten
+300	Was dir deine Tage sagen
+301	Auf diesem Telefon aus deinen eigenen Tagen mit einfachen Regeln berechnet. Kein KI-Dienst, nichts verlässt das Telefon.
+302	Hinweise erscheinen nach deinem ersten vollen Tag. Schalte Wecker und Nutzungszugriff ein, damit die App sehen kann, wie der Tag gelaufen ist.
+303	Nichts Auffälliges. Weiter so.
+304	Leistung öffnen
+305	Kein Tageslimit
+306	{1} Min. pro Tag
+307	{1} Std.
+308	{1} Std. {2} Min.
+309	{1} pro Tag
+310	Eine Pause gibt dir einen Moment zum Entscheiden. Sie sperrt dich nie aus: „Zurück“ ist immer da, und nach längerem Warten gibt es auch immer einen Weg hinein.
+311	Kurze Pause ({1} Sekunden)
+312	Strenge Pause ({1} Sekunden)
+313	Keine Pause
+314	Wie die Pause abläuft
+315	Spielerische Pausen (eine kurze Rechenaufgabe, ein Satz, Atmen, den Grund nennen)
+316	Tageslimit{1}
+317	Ein Tageslimit
+318	Zu jeder Tageszeit pausieren (eine strenge Pause gilt trotzdem nur in Fokuszeiten)
+319	Entfernen
+320	Eine strenge Pause
+321	Pausenregeln für mehr als {1} Apps
+322	Keine Pause für {1}
+323	Pause für {1} festgelegt. Sie beginnt, wenn du die App das nächste Mal vom Startbildschirm öffnest.
+324	Strenge Pause ({1} Sekunden){2}
+325	Pausenregeln für beliebig viele Apps.
+326	Kostenlos: Pausenregeln für bis zu {1} Apps ({2} verwendet). Pro hat kein Limit.
+327	Strenge Pausen gelten in Fokuszeiten: {1}.
+328	Bei eingeschalteter starker Sperre gelten Pausen, von wo auch immer die App geöffnet wird.
+329	Pausen funktionieren, wenn du eine App von diesem Startbildschirm aus öffnest. Die starke Sperre in den Einstellungen des Startbildschirms lässt sie überall gelten.
+330	30 Min.
+331	1 Std.
+332	2 Std.
+333	4 Std.
+334	8 Std.
+335	Dies ist eine strenge Sperre und sie gilt gerade, bis {1}. Eine strenge Sperre kann nicht geändert oder entfernt werden, solange sie gilt.
+336	Name, zum Beispiel Soziale Medien
+337	Apps auswählen
+338	Gesperrt zwischen
+339	An diesen Tagen
+340	Jeden Tag
+341	Wochentage
+342	Wochenenden
+343	Keine
+344	Jetzt sperren für
+345	Jetzt entsperren
+346	Ohne „streng“ kannst du eine Sperre trotzdem brechen: Warte 30 Sekunden und tippe einen Satz. Eine strenge Sperre kann nicht gebrochen und, solange sie gilt, nicht geändert werden. {1}
+347	Bei eingeschalteter starker Sperre gelten Sperren, von wo auch immer die App geöffnet wird.
+348	Sperren gelten, wenn du eine App von diesem Startbildschirm aus öffnest. Die starke Sperre in den Einstellungen des Startbildschirms lässt sie überall gelten.
+349	Ab {1}
+350	bis {1}
+351	Kein Tagesplan. Nutze „Jetzt sperren“ oder wähle Tage.
+352	Gesperrt {1}, {2} bis {3}.
+353	(den ganzen Tag)
+354	(bis in den nächsten Morgen)
+355	Von Hand gesperrt bis {1} (noch {2}).
+356	Nicht von Hand gesperrt.
+357	Löschen
+358	Wähle mindestens eine App
+359	Mehr als {1} Apps sperren (eine App-Gruppe)
+360	Gesperrte Apps
+361	Mehr Gruppen sind nicht möglich
+362	Zu sperrende Apps (bis zu {1} kostenlos)
+363	Apps in der Gruppe
+364	Streng: kein Weg vorbei, bis sie endet
+365	Streng: kein Weg vorbei (Pro)
+366	Gesperrte Gruppe
+367	Neue gesperrte Gruppe
+368	Apps sperren
+369	Noch keine Apps.
+370	und {1} weitere
+371	Bis zu {1} Apps in einer Gruppe
+372	Zu sperrende Apps
+373	Fertig
+374	Du hast sie heute {1} genutzt.\nDein Limit ist {2}.
+375	Gerade: {1}.\nDas ist eine Fokuszeit.
+376	Das ist eine Fokuszeit.
+377	Gerade: {1}.\nIst das die beste Nutzung der nächsten Minuten?
+378	Atme durch.\nWolltest du das wirklich öffnen?
+379	Starke Sperre
+380	Wird angezeigt, solange die starke Sperre an ist
+381	Starke Sperre ist an
+382	Hält gesperrte und pausierte Apps fest. Tippe zum Ändern.
+383	eine gesperrte Gruppe
+384	Streng gesperrt  ·
+385	Gesperrt  ·
+386	Zurück
+387	Trotzdem öffnen
+388	Sperrbildschirm wird geöffnet…
+389	Diese Sperre ist streng. Es gibt keinen Weg daran vorbei, bis sie endet.
+390	Um diese Sperre zu brechen, öffne die App vom Startbildschirm des Dinacharya Launcher.
+391	Du kannst sie in {1} s öffnen
+392	Du kannst sie jetzt öffnen.
+393	Dein Startbildschirm
+394	Design ändern
+395	Gute Nacht
+396	Guten Morgen
+397	Guten Tag
+398	Guten Abend
+399	Angemeldet als {1}. Backup öffnen.
+400	Nicht angemeldet. Backup öffnen.
+401	Noch {1} Einstellungen zu erledigen
+402	Einrichtung
+403	Noch 1 Einstellung zu erledigen
+404	Einrichtungsanleitung öffnen
+405	Rundgang starten
+406	JETZT{1}
+407	{1} – {2}   ·   noch {3}
+408	JETZT
+409	Freie Zeit
+410	Als Nächstes:  {1}  um {2}  (in {3})
+411	Wecker sind aus
+412	Nichts klingelt, bis du sie einschaltest. Wenn ein Slot beginnt, hörst du einen Wecker und antwortest: wie geplant weitermachen oder ändern.
+413	Wecker einschalten
+414	Die Wecker brauchen deine Aufmerksamkeit
+415	Erlauben: {1}.
+416	Der für {1} gestellte Wecker hat die App nie erreicht. Möglicherweise stoppt ihn das Telefon.
+417	Jetzt beheben
+418	Nächster Wecker
+419	Keiner geplant
+420	Bei jedem Slot ist die Glocke aus.
+421	Test
+422	Tipp: Erlaube die Nutzung im Hintergrund, damit Wecker nie zu spät kommen. Tippe zum Öffnen.
+423	Ziele von heute
+424	Dinacharya Launcher wurde beim letzten Mal unerwartet beendet
+425	Das tut uns leid. Tippe auf „Details kopieren“ und sende sie an den Entwickler, damit es behoben werden kann.
+426	Details kopieren
+427	Schließen
+428	Dinacharya-Problembericht
+429	Details kopiert
+430	Dinacharya Launcher ist nicht mehr deine Start-App
+431	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder einer Neuinstallation oder wenn eine andere Start-App gewählt wird. Dinacharya Launcher wieder zu deiner Start-App machen?
+432	Zu meiner Start-App machen
+433	Nicht mehr fragen
+434	Öffne Einstellungen, dann Apps, Standard-Apps, Start-App
+435	Einblicke
+436	Wie deine Tage laufen
+437	Berichte
+438	Jeder Tag, gespeichert
+439	Leistung und Berichte
+440	Leistung konnte nicht geöffnet werden
+441	Heute bisher
+442	Plan eingehalten
+443	Fokus
+444	Tagesziele
+445	＋  Ziel hinzufügen
+446	Zeit nach Art heute
+447	Dein Plan hat heute {1} davon.
+448	Heute geplant: {1}.
+449	Füge zuerst eine Aktivitätsart hinzu (Tab Routine)
+450	Art
+451	Jeden Tag mindestens
+452	Ziel für {1}
+453	Neues Tagesziel
+454	Ein Ziel braucht mindestens 5 Minuten
+455	Ziel festgelegt: {1}, {2} pro Tag.
+456	Ziel entfernt.
+457	Automatisch: {1}
+458	Automatisch (die Sprache des Telefons)
+459	Sprache
+460	Damit wurde nur der Sperrbildschirm gesetzt. Öffne den Hintergrundbild-Schritt erneut und wähle auch den Startbildschirm.
+461	Zu deiner Start-App machen
+462	Nach oben wischen: alle Apps  ·  Tippen: Dashboard  ·  Halten: Einstellungen
+463	Keine Kamera-App gefunden
+464	Keine Telefon-App gefunden
+465	Diese App konnte nicht geöffnet werden.
+466	Apps suchen
+467	Dashboard öffnen
+468	Pause hinzufügen
+469	Pause ändern
+470	Aus der Liste ausblenden
+471	Ausgeblendet. Du kannst sie in den Einstellungen des Startbildschirms wieder einblenden.
+472	App-Info
+473	Die App-Info konnte nicht geöffnet werden.
+474	Der Startbildschirm konnte nicht gestartet werden.\nMit deinen Apps ist alles in Ordnung. Versuche es erneut oder wähle eine andere Start-App.
+475	Erneut versuchen
+476	Start-App ändern
+477	Dinacharya Launcher öffnen
+478	Automatisch
+479	Dunkel
+480	Hell
+481	Klein
+482	Mittel
+483	Groß
+484	Riesig
+485	‹  Zurück
+486	Startbildschirm
+487	Nichts
+488	Ändern
+489	Start-App
+490	Ein ruhigerer Startbildschirm
+491	Dinacharya Launcher ist deine Start-App
+492	Noch nicht deine Start-App
+493	Beim Drücken von Home erscheint dieser Bildschirm.
+494	Tippe auf „Ausprobieren“, um erst einmal zu schauen.
+495	Festlegen
+496	Das Dinacharya-Launcher-Hintergrundbild ist aktiv
+497	Nur der Sperrbildschirm hat es
+498	Hintergrundbild noch nicht gesetzt
+499	Dein Tag erscheint auf dem Startbildschirm, dem Sperrbildschirm und in den zuletzt verwendeten Apps.
+500	Wähle in der Android-Vorschau „Startbildschirm“ (oder beide).
+501	Android bittet dich einmal um Bestätigung.
+502	Jetzt ausprobieren
+503	Ein kurzer Rundgang durch das, was die App kann
+504	Start
+505	Telefoneinstellungen prüfen
+506	Berechtigungen und Einstellungen, die die App braucht
+507	Wischgesten
+508	Kurzbefehle
+509	Nach links wischen
+510	Nach rechts wischen
+511	Nach links wischen öffnet
+512	Nach rechts wischen öffnet
+513	Aussehen
+514	Wie es aussieht
+515	Ändern, was der Startbildschirm zeigt
+516	Farben der Liste aller Apps und des Pausenbildschirms
+517	Textgröße in der Liste aller Apps
+518	Eine App öffnen, wenn nur eine passt
+519	Tastatur in der Liste aller Apps öffnen
+520	Strenge Pause, {1} s
+521	Kurze Pause, {1} s
+522	·  Limit {1} pro Tag
+523	·  auch außerhalb der Fokuszeiten
+524	·  braucht Pro
+525	·  Pro-Teil aus
+526	Eine Pause, bevor Apps sich öffnen
+527	Pause während
+528	Kurze Pause
+529	Strenge Pause
+530	Strenge Pause (Pro)
+531	Apps mit einer Pause
+532	Bearbeiten
+533	Eine Pause für eine App hinzufügen
+534	Eine Pause hinzufügen für
+535	Pro ansehen
+536	Nutzungszugriff
+537	Nötig, um die Minuten für Tageslimits zu zählen
+538	Gesperrte Gruppen
+539	Eine App-Gruppe für eine Zeit sperren
+540	Apps für eine Zeit sperren
+541	·  streng
+542	·  nur {1} gilt, braucht Pro
+543	·  strenger Teil aus
+544	Gesperrte Gruppe hinzufügen
+545	Mehr als eine Sperre
+546	Sperren und Pausen überall durchsetzen
+547	Lässt Dinacharya Launcher sehen, welche App im Vordergrund ist
+548	Über anderen Apps anzeigen
+549	Lässt den Sperrbildschirm über einer App erscheinen
+550	Ausgeblendete Apps
+551	Apps, die nicht in der Liste stehen
+552	Einige wieder einblenden
+553	Auf dem Startbildschirm
+554	Diese Einstellungen zurücksetzen
+555	Eine strenge Sperre gilt
+556	Die Einstellungen können nicht zurückgesetzt werden, solange eine strenge Sperre gilt. Sie endet um {1}.
+557	Startbildschirm zurücksetzen?
+558	Dadurch werden die Wischgesten, das Aussehen, die ausgeblendeten Apps, die Pausenregeln und die gesperrten Gruppen gelöscht. Deine Routine und die Berichte bleiben unberührt.
+559	Zurücksetzen
+560	Mo
+561	Di
+562	Mi
+563	Do
+564	Fr
+565	Sa
+566	So
+567	Keine Tage
+568	morgen {1}
+569	Gesperrt bis {1}
+570	Als Nächstes: {1}
+571	Nicht geplant
+572	Streng gesperrt  ·  {1}
+573	Gesperrt  ·  {1}
+574	Bis {1}
+575	Sperre brechen
+576	noch {1}
+577	Die Sperre ist beendet.
+578	{1} öffnen
+579	Eine Sperre ist ein Versprechen an dich selbst. Warte einen Moment, bevor du sie brichst.
+580	Tippe dies ein, um die Sperre zu brechen
+581	Noch nicht gleich. Prüfe jedes Wort.
+582	Hier eintippen
+583	Start
+584	Routine
+585	Alles bereit
+586	Drücke die Home-Taste, um deinen Tag zu sehen. Alles andere findest du hier im Dashboard: deine Routine, Einblicke, Backup und Einstellungen.
+587	Noch ein Schritt: Mach Dinacharya Launcher zu deiner Start-App, damit du beim Drücken von Home deinen Tag siehst. Alles andere findest du hier im Dashboard: deine Routine, Einblicke, Backup und Einstellungen.
+588	Hier bleiben
+589	Zu meinem Startbildschirm
+590	Dein Video-Pass ist abgelaufen
+591	RÜCKGÄNGIG
+592	Konnte nicht gespeichert werden. Bitte versuche es erneut.
+593	Rückgängig gemacht
+594	Dein Pass für {1} ist abgelaufen. {2}, die du damit erstellt hast, sind zur kostenlosen Version zurückgekehrt. Was du vorher hattest, bleibt unberührt. Dinacharya Pro behält solche Dinge dauerhaft.
+595	{1} Änderungen
+596	1 Änderung
+597	Warten
+598	Kurze Rechenaufgabe
+599	Tippe einen Satz
+600	Atme
+601	Grund nennen
+602	Ein paar Sekunden herunterzählen
+603	Eine einfache Rechenaufgabe lösen, um die App zu öffnen
+604	Absichtlich einen kurzen Satz tippen
+605	Langsam atmen mit einem sich bewegenden Kreis
+606	Wähle, warum du sie öffnest
+607	Ich entscheide mich, diese App zu öffnen
+608	Ich bestimme über meine Zeit
+609	Das kann ein paar Minuten warten
+610	Ich öffne das mit Absicht
+611	Ich komme zu meinem Tag zurück
+612	Ich brauche sie für etwas Bestimmtes
+613	Mir ist langweilig
+614	Es ist nur eine Gewohnheit
+615	Ich weiche etwas aus
+616	Langeweile geht vorbei. Steh auf und dehn dich eine Minute, dann entscheide.
+617	Gewohnheiten verblassen, sobald man sie bemerkt. Atme zuerst einmal langsam durch.
+618	Mach zwei Minuten lang den kleinsten nächsten Schritt deiner Aufgabe. Dann entscheide.
+619	Trotzdem öffnen in {1}
+620	Aufgabe überspringen in {1}
+621	Aufgabe überspringen
+622	Aufgabe 1 von {1}
+623	Löse sie, um zu öffnen
+624	Deine Antwort
+625	Richtig! Noch eine.
+626	Aufgabe {1} von {2}
+627	Nicht ganz. Versuche es noch einmal.
+628	Prüfen
+629	Tippe dies, um sie zu öffnen
+630	Einatmen
+631	Atemzug 1 von {1}
+632	Ausatmen
+633	Atemzug {1} von {2}
+634	Warum öffnest du sie?
+635	Öffnen in {1}
+636	Öffnen
+637	Dieses Telefon hat keinen Speichern-Dialog. Nutze stattdessen Teilen.
+638	Die Datei konnte nicht geöffnet werden
+639	PDF gespeichert
+640	Das PDF konnte nicht gespeichert werden: {1}
+641	kein Ordner
+642	Bericht teilen
+643	Das PDF konnte nicht erstellt werden: {1}
+644	Woche
+645	Woche · Pro
+646	Tage
+647	Dein Tag wird gelesen…
+648	Die Wochenansicht gehört zu Pro
+649	Das Wochendiagramm, dein Durchschnittswert und die Tipps, die sich daraus ergeben. Heute und die letzten {1} Tage bleiben kostenlos.
+650	Der Tag konnte nicht gelesen werden: {1}
+651	Erlaube den Nutzungszugriff, um die Telefonzeit zu sehen
+652	PDF speichern
+653	PDF teilen
+654	Noch keine abgeschlossenen Tage. Nach deinem ersten vollen Tag wird hier ein Bericht gespeichert und das Wochendiagramm beginnt.
+655	Noch keine gespeicherten Tage. Ein Bericht wird auf diesem Telefon gespeichert, jedes Mal wenn ein Planungstag endet.
+656	Telefon {1}
+657	Telefon nicht gemessen
+658	·  gesichert
+659	·  noch nicht gesichert
+660	{1} Std. {2} Min.
+661	{1} Min.
+662	Wecker und Erinnerungen erscheinen hier, auch auf dem Sperrbildschirm.
+663	Wecker an
+664	Klingelt, wenn ein Slot deines Tages beginnt, und stellt eine Frage.
+665	Einschalten
+666	Klingelt in der Minute, in der ein Slot beginnt, nicht Minuten zu spät.
+667	Telefonnutzungszeit (optional)
+668	Zeigt deine Telefonzeit und zählt die Tageslimits der Apps. Wird nur auf diesem Telefon gelesen.
+669	Ausgegraut oder „Eingeschränkte Einstellung“?
+670	Verhindert, dass das Telefon die App in den Ruhezustand versetzt. Stelle den Akku auf der Info-Seite der App auf „Nicht eingeschränkt“.
+671	Android-Akkuliste öffnen
+672	Der Hersteller deines Telefons beendet Apps im Hintergrund, sofern du es nicht erlaubst.
+673	Mach Dinacharya Launcher zu deiner Start-App
+674	Beim Drücken von Home siehst du deinen Tag.
+675	Das Dinacharya-Launcher-Hintergrundbild einrichten
+676	Nur der Sperrbildschirm hat es. Wähle in der Android-Vorschau „Startbildschirm“ (oder beide).
+677	Zeigt deinen Tag auf dem Sperrbildschirm und in den zuletzt verwendeten Apps. Android bittet dich einmal um Bestätigung.
+678	Der Google-Anmeldebildschirm wurde ohne Konto geschlossen. Wenn du ihn nicht selbst geschlossen hast, akzeptiert Google diese App noch nicht. Tippe auf „Einrichtung prüfen“, um diese App mit deinen Google-Cloud-Einstellungen zu vergleichen.
+679	Google meldete: {1}
+680	Google erkennt diese App nicht (Entwicklerfehler 10). Der in Google Cloud registrierte Paketname oder SHA-1 passt nicht zu dieser App, oder der Android-Client befindet sich in einem anderen Projekt. Tippe auf „Einrichtung prüfen“.{1}
+681	Keine Internetverbindung. Versuche es erneut, wenn du online bist.{1}
+682	{1}\n\n(Code {2}){3}
+683	Die Google-Play-Dienste können diese Anmeldung auf diesem Telefon nicht durchführen (Code 17). Nutze „Mit einem Code anmelden“.{1}
+684	Google-Anmeldung fehlgeschlagen (Code {1}).{2}
+685	Google-Anmeldung fehlgeschlagen{1}
+686	Die Google-Anmeldung konnte nicht gestartet werden.
+687	Die Google-Play-Dienste dieses Telefons konnten die Anmeldung nicht starten. Nutze stattdessen „Mit einem Code anmelden“.
+688	Google verlangt eine erneute Anmeldung. Öffne Backup und tippe auf Anmelden.
+689	Google-Anmeldung fehlgeschlagen.
+690	Die Google-Anmeldung hat zu lange gedauert. Ich versuche es später erneut.
+691	Unterbrochen.
+692	Die Google-Play-Dienste sind auf diesem Telefon nicht verfügbar.
+693	Wecker um {1}. Du schläfst {2}.
+694	Morgen ändert sich nichts.
+695	Eine Verspätung von über {1} lässt sich nicht mehr aufholen.
+696	Wecker um {1}. Du schläfst die vollen {2}.
+697	Jeder Slot verschiebt sich um {1} nach hinten. Die Schlafenszeit bleibt bei {2}.
+698	Nicht genug Ruhe oder freie Zeit, um {1} zurückzugeben. Wähle eine andere Option.
+699	Kein Slot muss geändert werden.
+700	Der zusätzliche Schlaf würde deinen ganzen Morgen abdecken. Wähle eine andere Option.
+701	Spätere Slots behalten ihre normalen Zeiten.
+702	Dein Tag beginnt mit „{1}“ um {2}.
+703	{1}→{2} Min.
+704	Verkürzt: {1}.
+705	Entfallen: {1}.
+706	FÜR HEUTE ANGEPASST
+707	AUFSTEHEN {1}   ERSTE AUFGABE {2}   {3}
+708	BETT
+709	ENDE
+710	TELEFON HEUTE
+711	ENTFERNT
+712	NUR HEUTE
+713	JETZT  ·  noch {1}
+714	Der Kauf ist nicht zustande gekommen. Dir wurde nichts berechnet.
+715	Danke! Dinacharya Pro ist aktiviert.
+716	Deine Zahlung steht noch aus. Pro wird aktiviert, sobald sie durch ist.
+717	Pro ist gerade nicht verfügbar. Es wird über Google Play verkauft: Installiere die App also von dort, prüfe deine Verbindung und versuche es erneut.
+718	Google Play konnte nicht geöffnet werden. Versuche es gleich noch einmal.
+719	Google Play wird geprüft…
+720	Startbildschirm, Wecker, Berichte von heute, Backup
+721	Alles
+722	Heute und die letzten {1} Tage
+723	Jeder gespeicherte Tag, die Wochenansicht und Tipps
+724	Bis zu {1} Apps, eine kurze Wartezeit
+725	Beliebig viele Apps, strenge Pausen, Tageslimits und spielerische Pausen (eine Rechenaufgabe, ein Satz, Atmen, den Grund nennen)
+726	Pause vor einer App
+727	Bis zu {1} Apps
+728	App-Gruppen, beliebig viele Sperren und strenge Sperren
+729	Eine Routine
+730	Routinen für Wochentag, Wochenende und Prüfungstag
+731	Ziele und Summen nach Art
+732	Nicht enthalten
+733	Tagesziele mit Serien
+734	Farbdesigns des Startbildschirms
+735	Das erste Design
+736	Alle Designs
+737	Werbung
+738	Kleine Anzeigen im Dashboard
+739	Keine Werbung
+740	Du hast Pro. Danke!
+741	Ein einmaliger Kauf, kein Abo. Einmal über Google Play bezahlt.
+742	Pro für {1} holen
+743	Pro holen
+744	Der Preis kommt von Google Play. Er erscheint hier, sobald Play antwortet, und Pro kann nur in einer über Google Play installierten Kopie der App gekauft werden.
+745	Zum Testen auf diesem Telefon eingeschaltet.
+746	Erst ausprobieren
+747	Sieh dir kurze Videos an und nutze Pro-Funktionen eine Weile
+748	Wähle eine Funktion und dann, wie viele kurze Videos du ansehen willst: 1 Video schaltet nur diese Funktion für einen Tag frei, 2 Videos für 3 Tage, 3 Videos die ganze Gruppe, zu der sie gehört (zum Beispiel alle Pausen). Jede Funktion hat ihr eigenes Video und ihre eigene Zeit, daher schaltet das Freischalten einer Funktion nie eine andere frei. Es wird nichts berechnet. Wenn die Zeit um ist, geht das, was du damit eingerichtet hast, zur kostenlosen Version zurück (Pro behält es dauerhaft).
+749	{1} gehört zu Pro.
+750	Kostenlos öffnen
+751	Was kostenlos ist und was Pro ergänzt
+752	Kostenlos:  {1}
+753	Pro:  {1}
+754	Meinen Kauf wiederherstellen
+755	An dein Google-Play-Konto gebunden, daher kommt er auf einem neuen Telefon zurück. Rückerstattungen folgen den Regeln von Google Play. Wenn Pro jemals endet (etwa nach einer Rückerstattung), wird nichts von dem, was du erstellt hast, entfernt: Eine Routine, eine Sperre oder eine Pause über dem kostenlosen Limit bleibt gespeichert und funktioniert mit Pro wieder. Ein Video-Pass ist anders: Wenn seine Zeit um ist, geht das, was du damit eingerichtet hast, zur kostenlosen Version zurück.
+756	{1} gehört zu Pro, das auch die Werbung entfernt.
+757	{1} ist jetzt offen. Um fertig zu werden, brauchst du außerdem: {2}. Es hat sein eigenes Video oder gehört zu Pro, das auch die Werbung entfernt.
+758	Teil von Pro
+759	{1}\n\nOder sieh dir kurze Videos an, um es kostenlos zu nutzen. Du wählst, wie viele:
+760	Wenn die Zeit um ist, geht das, was du damit eingerichtet hast, zur kostenlosen Version zurück.
+761	Nur Videos, die du bis zum Ende ansiehst, zählen, und wenn du früher aufhörst, behältst du trotzdem, was du verdient hast. Alles, was du öffnest, hat sein eigenes Video und seine eigene Zeit.{1}
+762	Videos ansehen: {1} kostenlos öffnen
+763	{1}: geöffnet bis {2}.
+764	{1} für 3 Tage behalten: noch 1 Video ansehen
+765	Dieser Bericht ist nicht mehr auf dem Telefon
+766	In deinem Google-Drive-Backup.
+767	Kommt beim nächsten Lauf in dein Google-Drive-Backup.
+768	Tipp: Melde dich unter Backup an, um jeden Tag in deinem Google Drive zu behalten.
+769	Auf deinem Telefon von Dinacharya Launcher erstellt  ·  Seite {1} von {2}
+770	Zeit nach Aktivitätsart, bisher
+771	Zeit nach Aktivitätsart
+772	Vorschläge für morgen
+773	HEUTE BISHER
+774	TAGESBERICHT
+775	{1} bis {2}   ·   {3}
+776	Aktualisiert {1}
+777	Wie der Wert entsteht
+778	{1} beibehalten, {2} geändert, {3} entfernt, {4} nicht beantwortet, von {5} Slots.
+779	Noch kein Slot wurde beantwortet.
+780	Schalte Wecker ein, um das zu messen.
+781	Telefon in Benutzung für {1} % der Aufgabenzeit ({2} von {3}).
+782	Noch nicht genug Aufgabenzeit.
+783	Erlaube den Nutzungszugriff, um das zu messen.
+784	{1} zu spät
+785	{1}, {2} von geplanten {3} geschlafen.
+786	Pünktlich
+787	Nach der Schlafenszeit gemessen.
+788	Beantworte den Schlafenszeit-Wecker, um das zu messen.
+789	Telefonnutzung
+790	Die Telefonnutzung war nicht verfügbar. Erlaube den Nutzungszugriff in der App, um sie einzubeziehen.
+791	{1} während der Aufgabenzeit ({2} % davon)
+792	{1} in der Stunde vor dem Schlafen
+793	Balken: Telefonnutzung pro Stunde.  Streifen: dein Plan nach Art.
+794	Meistgenutzte Apps
+795	Fokus auf dem Startbildschirm
+796	Mal, die du nach der Pause zurückgegangen bist
+797	Mal, die du die App trotzdem geöffnet hast
+798	Am häufigsten pausiert: {1}
+799	Geplante und eingehaltene Zeit
+800	Geplant
+801	{1} bisher
+802	nicht erfasst
+803	Aufgabe
+804	Pause
+805	Mahlzeit
+806	Persönlich
+807	Nicht eingehalten
+808	Durchschnitt pro Tag. Slots, die du eingehalten hast oder für die kein Wecker nachgefragt hat, zählen als erledigt.
+809	Slots, die du eingehalten hast oder für die kein Wecker nachgefragt hat, zählen als erledigt.
+810	·   schlafen gegangen {1}
+811	·   Aufwachen {1}
+812	{1} von geplanten {2} geschlafen.
+813	Noch nicht erfasst.
+814	Nicht erfasst. Beantworte den Schlafenszeit-Wecker, dann erfasst die App es.
+815	Du hast {1} um mehr Zeit gebeten ({2} insgesamt).
+816	Dein Tag, Slot für Slot
+817	ZEIT
+818	SLOT
+819	STATUS
+820	TELEFON
+821	LETZTE TAGE
+822	Deine Woche
+823	Durchschnittswert
+824	Telefon pro Tag
+825	Späte Schlafenszeit, Durchschnitt
+826	Tageswert
+827	Telefonzeit pro Tag
+828	Am zuverlässigsten: {1}, in {2} % der Fälle eingehalten.
+829	Braucht Aufmerksamkeit: {1}, in {2} % der Fälle eingehalten.
+830	Tage mit einem Wert von 70 oder mehr: {1} von {2}.
+831	Gewohnheiten erscheinen nach einigen Tagen mit Antworten.
+832	Vorschläge
+833	Öffne Einstellungen, Apps, Dinacharya Launcher
+834	Android hält diese Einstellung zurück
+835	Android sperrt einige Schalter für eine App, die aus einer Datei statt über Google Play installiert wurde. Das ist eine einmalige Freigabe:\n\n1. Tippe unten auf „App-Info öffnen“.\n2. Tippe oben rechts auf das ⋮-Menü.\n3. Wähle „Eingeschränkte Einstellungen zulassen“ und bestätige mit PIN oder Fingerabdruck.\n4. Geh zurück und schalte den Nutzungszugriff ein.\n\nWenn ⋮ diese Auswahl noch nicht zeigt, versuche zuerst, den Nutzungszugriff einmal einzuschalten: Dann zeigt Android sie an.
+836	Türkis
+837	Sunset
+838	Ocean
+839	Graphite
+840	Meine Routine
+841	Lernen
+842	Wiederholung
+843	Üben
+844	Arbeit
+845	Nickerchen
+846	Sport
+847	Lesen
+848	Familienzeit
+849	{1} Std.
+850	Aufstehen & frischmachen
+851	Yoga & Dehnen
+852	Frühstück
+853	Fokusblock am Morgen
+854	Kurze Pause
+855	Lesen & Notizen
+856	Teepause
+857	Übungsaufgaben
+858	Mittagessen
+859	Kraftnickerchen
+860	Projektarbeit
+861	Spaziergang & Tee
+862	Abendspaziergang
+863	Abendessen
+864	Rückblick & Plan für morgen
+865	Familie & freie Zeit
+866	Entspannen
+867	Tagesbeginn
+868	Lege eine Zeit fest, der Tag folgt
+869	Aufstehzeit
+870	Zeit der ersten Aufgabe
+871	Ich stehe auf um
+872	Slots
+873	Tippe auf einen Namen, um ihn umzubenennen, auf ⋮ für mehr
+874	Halte ≡ gedrückt und ziehe, um einen Slot zu verschieben. Wische einen Slot nach links, um ihn zu löschen, nach rechts, um darunter einen hinzuzufügen. Der Tag behält seine Länge: Minuten wandern nur von einem Slot zum anderen.
+875	＋  Slot hinzufügen
+876	Pausen hinzufügen
+877	Aus der Web-App einfügen
+878	Auf Beispiel zurücksetzen
+879	Aktivitätsarten
+880	Einem Slot eine Art geben
+881	Eine Art ist eine Sorte von Aktivität innerhalb einer Hauptart, zum Beispiel Lernen innerhalb von Aufgabe. Wähle sie bei jedem Slot. Der Startbildschirm zeigt sie unter dem Namen des Slots; Berichte und Ziele zählen sie. Tippe auf eine Art, um sie zu entfernen.
+882	Die Glocken der Slots unten klingeln nicht, bis du die Wecker einschaltest.
+883	Einschalten, damit die Glocken deiner Slots klingeln, wenn ein Slot beginnt?
+884	＋ Neu
+885	＋ Wochenendroutine
+886	Du willst am Wochenende oder an Prüfungstagen einen anderen Tag? Füge eine weitere Routine hinzu und wähle ihre Tage.
+887	: nutzt {1}
+888	: nutzt diese Routine
+889	An keinem Tag verwendet: Tippe auf die Tage, die ihr folgen sollen.
+890	Umbenennen
+891	Jeder Tag braucht eine Routine. Wähle eine andere Routine und tippe dann auf diesen Tag, um sie ihm zu geben.
+892	{1} folgt jetzt „{2}“.
+893	Wochentags- und Wochenendroutinen
+894	Prüfungstag
+895	Wochenende
+896	Kopie von „{1}“
+897	Name
+898	Starten von
+899	Du kannst danach ihre Slots und Startzeit ändern und die Tage wählen, an denen sie verwendet wird.
+900	Neue Routine
+901	Erstellen
+902	Routine umbenennen
+903	„{1}“ löschen?
+904	Ihre Tage gehen zurück zu „{1}“. Ihre Slots werden gelöscht.
+905	„{1}“ gelöscht.
+906	meine erste Aufgabe beginnt um
+907	Um {1} überschritten. Dein Schlaf reicht über das nächste Aufstehen hinaus.
+908	Ungeplante Zeit: {1} der 24 Stunden.
+909	Deine Slots ergeben genau 24 Stunden.
+910	Aufstehen {1}   ·   Erste Aufgabe {2}   ·   {3}\n{4}
+911	Füge zuerst einen Aufgaben-Slot hinzu
+912	Art {1}. Tippe zum Entfernen.
+913	＋ Hinzufügen
+914	Kein Slot verwendet diese Art.
+915	Ihr Tagesziel wird ebenfalls entfernt.
+916	„{1}“ entfernen?
+917	„{1}“ entfernt.
+918	z. B. Mathe
+919	Name der Art
+920	Neue Art für {1}
+921	Hinzufügen
+922	Schreibe einen Namen für die Art
+923	„{1}“ war schon vorhanden
+924	„{1}“ unter {2} hinzugefügt
+925	Ziehen, um diesen Slot zu verschieben
+926	Slot-Name
+927	Länge. Tippe, um die Minuten einzugeben.
+928	5 Minuten kürzer. Halten für 30.
+929	5 Minuten länger. Halten für 30.
+930	Wecker an für „{1}“
+931	Kein Wecker für „{1}“
+932	Mehr: darunter hinzufügen, Notiz, duplizieren, löschen
+933	Darunter einen Slot hinzufügen
+934	Notiz hinzufügen
+935	Notiz bearbeiten
+936	Duplizieren (teilt diesen Slot in zwei)
+937	Wecker sind aus. Tippe, um sie einzuschalten.
+938	Wecker an. Tippe, um ihn für diesen Slot auszuschalten.
+939	Wecker aus. Tippe, um ihn für diesen Slot einzuschalten.
+940	Minuten (1 bis 1440)
+941	Länge von „{1}“
+942	Schreibe eine Minutenzahl
+943	Nutze 1 bis 1440 Minuten
+944	z. B. Politik Kapitel 4, dann 20 Übungsfragen
+945	Wird bei diesem Slot und seinem Wecker angezeigt.
+946	Notiz für „{1}“
+947	Notiz entfernt.
+948	Keine Art
+949	＋ Neue Art…
+950	„{1}“ verschoben.
+951	Behalte mindestens einen Slot
+952	Seine {1} bleiben in deinem Tag. Wohin sollen sie?
+953	Auf die anderen Slots verteilen
+954	Dieser Slot ist zu kurz zum Teilen
+955	„{1}“ in zwei Slots teilen.
+956	Er kommt direkt nach „{1}“. Dein Tag bleibt gleich lang, daher wird seine Zeit anderen Slots entnommen.
+957	Name, z. B. Mathe-Hausaufgaben
+958	Hauptart
+959	Art (optional)
+960	oder schreibe eine neue Art
+961	Minuten
+962	Minuten entnehmen von
+963	Dieser Slot: „{1}“
+964	Der nächste Slot: „{1}“
+965	Alle anderen Slots (nicht Schlaf)
+966	Hier können bis zu {1} Min. entnommen werden.
+967	Hier gibt es nichts zu entnehmen. Wähle eine andere Quelle.
+968	Slot hinzufügen
+969	Gib dem Slot einen Namen oder wähle eine Art.
+970	Schreibe, wie viele Minuten er dauert.
+971	Er braucht mindestens 1 Minute.
+972	Dort können nur {1} Min. entnommen werden. Nimm weniger Minuten oder eine andere Quelle.
+973	Dort gibt es nichts zu entnehmen. Wähle eine andere Quelle.
+974	Das hat nicht gepasst. Versuche weniger Minuten.
+975	die anderen Slots
+976	„{1}“ hinzugefügt, {2} Min., entnommen von {3}.
+977	Keine direkt aufeinanderfolgenden Aufgaben gefunden
+978	Keine Aufgabe hat Zeit übrig für eine Pause
+979	„{1}“ zurücksetzen?
+980	Ihre Slots werden durch den Beispieltag ersetzt (Aufstehen 5:30 Uhr). Du kannst das rückgängig machen.
+981	„{1}“ auf den Beispieltag zurückgesetzt.
+982	Kopiere zuerst deine Routine in der Web-App
+983	Routine in „{1}“ importiert.
+984	Wischgesten, Aussehen, Pausenregeln, ausgeblendete Apps
+985	Berechtigungen und Einstellungen, die die App braucht, mit einem Häkchen für jede
+986	Aussehen des Startbildschirms und Wecker
+987	Aussehen des Startbildschirms
+988	Farben, Uhr, Telefonzeit, Abstände
+989	An oder aus, Testwecker, Telefon-Checkliste
+990	Berechtigungen
+991	Was die App darf und warum
+992	Support
+993	Hilfe und Problembericht
+994	Wie alles funktioniert, einen Bericht kopieren
+995	Datenschutzoptionen für Werbung
+996	Ändern, wozu du dich bei Werbung einverstanden erklärt hast
+997	Info
+998	Version und Entwickler
+999	‹  Einstellungen
+1000	Design
+1001	Nacht
+1002	Farben
+1003	Auf dem Startbildschirm
+1004	24-Stunden-Uhr
+1005	Uhrzeit anzeigen
+1006	Bildschirmzeit von heute anzeigen
+1007	Nutzungszugriff erlauben
+1008	Markierung „Entwickelt von“ anzeigen
+1009	Abstände
+1010	Abstand oben
+1011	Abstand unten
+1012	Füge oben Abstand hinzu, wenn dein Sperrbildschirm eine große Uhr zeigt, und unten für das App-Dock.
+1013	Die Farben von {1}
+1014	Die Bildschirmzeit wird nur auf diesem Telefon gelesen. Es wird nichts irgendwohin gesendet.
+1015	Um die Bildschirmzeit anzuzeigen, braucht Android dein Okay. Tippe auf die Schaltfläche, suche Dinacharya Launcher in der Liste und schalte es ein.
+1016	Dinacharya Pro ✓
+1017	Danke, dass du die App unterstützt.
+1018	Dieses Telefon
+1019	Telefonzeit auf dem Startbildschirm und in Berichten.
+1020	Die Wecker-Frage, auch auf dem Sperrbildschirm.
+1021	Klingelt in der genauen Minute, in der ein Slot beginnt.
+1022	Hält Wecker und Backups pünktlich auf Telefonen, die Apps beenden.
+1023	{1} Noch nicht erlaubt.
+1024	Öffne die Einstellungen des Telefons, dann Apps, Dinacharya Launcher
+1025	Hilfe
+1026	Kurzanleitung
+1027	Dinacharya Launcher ist dein Startbildschirm: keine Apps darauf, nur dein Tag, mit dem aktuellen Slot hervorgehoben. Tippe auf deinen Tag, um das Dashboard zu öffnen, wische nach oben für alle Apps, nach unten für Benachrichtigungen, halte gedrückt für die Einstellungen. Unter Einstellungen > Startbildschirm findest du den Rest, und „Rundgang starten“ zeigt alles.
+1028	Wähle eine Startzeit; jeder Slot folgt. Ziehe ≡, um einen Slot zu verschieben, wische nach links zum Löschen, nach rechts, um darunter einen hinzuzufügen. Tippe bei einem Slot auf ⋮ für Notizen, Duplizieren und mehr.
+1029	Füge im Tab Routine eine weitere Routine hinzu und tippe auf die Tage, an denen sie verwendet wird. Wecker, Startbildschirm und Berichte folgen jeden Tag der richtigen.
+1030	Wochentage und Wochenenden
+1031	Schalte die Wecker über die Karte Alarme auf Start ein. Wenn einer klingelt, sag, ob du wie geplant weitermachst oder den Slot für heute änderst. Wenn einer nicht klingelt, öffne Einstellungen > Wecker: Die Checkliste zeigt, was fehlt, und „Testwecker in 10 Sekunden klingeln lassen“ probiert es in 10 Sekunden aus.
+1032	Lege unter Einblicke ein Tagesziel für eine Art wie Lernen fest. Eingehaltene Slots dieser Art füllen es; Tage in Folge ergeben eine Serie.
+1033	Rückgängig
+1034	Nach dem Löschen, Verschieben oder Hinzufügen erscheint für einige Sekunden eine Leiste mit „Rückgängig“.
+1035	Melde dich unter Backup mit Google an und wähle Täglich, Wöchentlich oder Monatlich. Stelle auf einem neuen Telefon im selben Tab wieder her.
+1036	Problembericht
+1037	Problembericht kopieren
+1038	Kein Absturz aufgezeichnet.
+1039	Keine behandelten Probleme.
+1040	Bericht kopiert
+1041	Version {1}
+1042	Telefoneinstellungen
+1043	Willkommen
+1044	Prüfe deine Telefoneinstellungen
+1045	Machen wir dein Telefon bereit
+1046	Ein paar Einstellungen, damit die Wecker pünktlich klingeln und der Startbildschirm funktioniert. Jede öffnet einen Android-Bildschirm und dauert einen Moment. Du kannst jede überspringen.
+1047	Weiter
+1048	Vorerst überspringen
+1049	Damit wurde nur der Sperrbildschirm gesetzt. Tippe erneut auf Festlegen und wähle auch den Startbildschirm.
+1050	Alles ist eingestellt.
+1051	Fertig
+1052	Noch {1} Schritte.
+1053	Noch 1 Schritt.
+1054	Nächster Schritt
+1055	Alles einrichten
+1056	Das liegt nach deinem Wecker: Es bliebe kein Schlaf übrig.
+1057	Das kostet dich {1} Schlaf.
+1058	Jetzt schlafen: {1}. Nach {2}: {3}.
+1059	Das sind {1} weniger als die geplanten {2}.
+1060	Weniger als 6 Stunden Schlaf machen den morgigen Tag schwerer.
+1061	Heute schon {1} verschoben. Damit: {2}.
+1062	Öffne Einstellungen, Apps, Spezieller Zugriff, Über anderen Apps anzeigen
+1063	An. Sperren und Pausen gelten, von wo auch immer eine App geöffnet wird.
+1064	Fast an: Erlaube unten den Nutzungszugriff.
+1065	Fast an: Erlaube unten „Über anderen Apps anzeigen“.
+1066	Fast an: Erlaube unten die beiden Dinge.
+1067	Aus. Sperren und Pausen funktionieren, wenn du eine App von diesem Startbildschirm aus öffnest.
+1068	Schalte Wecker ein, damit die App sehen kann, welche Slots du einhältst.
+1069	Erlaube den Nutzungszugriff, um deine Telefonzeit und die Apps dahinter zu sehen.
+1070	Du hast {1} an {2} der letzten {3} Tage entfernt. Mach ihn kürzer oder verschiebe ihn auf eine ruhigere Zeit.
+1071	Du hast {1} an {3} Tagen in {2} umbenannt. Ändere es in der Routine, damit der Plan zu deinem Tag passt.
+1072	Du bist in den letzten {2} Nächten im Schnitt etwa {1} zu spät schlafen gegangen. Verschiebe Schlafenszeit und Aufstehen in der App nach hinten oder beginne früher, zur Ruhe zu kommen.
+1073	Du hast {1} während {2} am Telefon verbracht ({3} % des Blocks). Lass das Telefon während dieses Blocks in einem anderen Raum.
+1074	Du hast das Telefon in der Stunde vor dem Schlafen {1} lang genutzt. Eine bildschirmfreie Stunde hilft beim Einschlafen.
+1075	{1} hat {2} gebraucht, das sind {3} % deiner Telefonzeit. Lege dafür ein Tageslimit unter Einstellungen > Startbildschirm fest oder im Digital Wellbeing von Android.
+1076	eine App
+1077	Der Startbildschirm hat dich {1} Mal pausiert und du hast die App trotzdem {2} Mal geöffnet; {3} hat dich am meisten gezogen. Stelle sie auf Streng oder gib ihr ein Tageslimit unter Einstellungen > Startbildschirm.
+1078	Du hast dich {1} Mal am Startbildschirm selbst gestoppt. Das ist Fokus, der wirkt.
+1079	{1} deiner 24 Stunden sind nicht geplant. Füge für diese Zeit einen Block hinzu.
+1080	Deine Blöcke ergeben {1} mehr als 24 Stunden. Kürze etwas.
+1081	Nur {1} % deiner Wachzeit sind Ruhe. Kurze Pausen zwischen Aufgaben helfen, konzentriert zu bleiben.
+1082	Du hast {1} {2} Tage in Folge eingehalten. Das ist ein guter Platz für deine schwerste Arbeit.
+1083	Ein solider Tag. Behalte morgen dieselbe Routine bei.
+1084	Noch nicht genug Tage für Vorschläge. Lass die Wecker an und schau in ein paar Tagen wieder vorbei.
+1085	＋  Darunter hinzufügen
+1086	Löschen  ✕
+1087	Dein Tag, auf deinem Startbildschirm
+1088	Nach oben wischen für alle Apps
+1089	Wischen und halten
+1090	Eine Routine, die zu dir passt
+1091	Wecker, die nachfragen
+1092	Eine Pause vor Ablenkungen
+1093	Apps für eine Weile sperren
+1094	Sieh, wie deine Tage laufen
+1095	Backup in dein eigenes Drive
+1096	Kostenlos, und Pro, wenn du mehr willst
+1097	Dein Tag ist das Hintergrundbild
+1098	Letzte Prüfung
+1099	Keine Symbole und kein Durcheinander. Dein ganzer Startbildschirm ist dein Tag: die Uhrzeit, das Datum und jeder Slot, mit dem aktuellen hervorgehoben.
+1100	Alle Apps als einfache Liste über einer sanften Unschärfe deines Tages. Tippe zum Suchen. Wische am A-bis-Z-Streifen entlang, um zu einem Buchstaben zu springen. Halte eine App gedrückt, um eine Pause hinzuzufügen, sie auszublenden oder ihre Info zu öffnen. Dinacharya Launcher steht auch in der Liste: Tippe darauf für das Dashboard.
+1101	Tippe auf deinen Tag, um das Dashboard zu öffnen. Wische nach unten für Benachrichtigungen. Wische nach links für die Kamera und nach rechts für das Telefon: Du kannst beides auf jede App ändern. Halte irgendwo gedrückt für die Einstellungen.
+1102	Lege deine Aufstehzeit fest und gliedere den Tag in Slots: Lernen, Pause, Mahlzeiten und mehr. Behalte eine Routine für Wochentage und andere für Wochenenden oder Prüfungstage. Öffne das Dashboard, um sie zu bearbeiten.
+1103	Jeder Slot kann bei seinem Beginn klingeln und eine Frage stellen: weitermachen oder den Plan ändern? Zur Schlafenszeit fragt er, wann du schlafen gegangen bist, und wenn du mehr Zeit brauchst, sagt er dir, was das an Schlaf kostet. Die Frage erscheint von selbst und noch einmal, wenn du das Telefon aufweckst oder zum Startbildschirm zurückkehrst.
+1104	Wähle die Apps, die dich ablenken. In Fokuszeiten warten sie ein paar Sekunden, bevor sie sich öffnen, und du kannst sie immer trotzdem öffnen. Kostenlos: zwei Apps. Pro: beliebig viele, strenge Pausen, Tageslimits und spielerische Pausen: eine kurze Rechenaufgabe, ein Satz zum Tippen, langsames Atmen oder den Grund nennen, warum du sie öffnest.
+1105	Sperre die Apps, die deine Zeit fressen, für Stunden deiner Wahl: jeden Tag oder an einigen Tagen oder nur für die nächste Stunde. Eine gesperrte App ist in der Liste ausgegraut, und der Sperrbildschirm zeigt, wann sie wieder öffnet. Du kannst eine Sperre brechen, indem du eine halbe Minute wartest und einen Satz tippst. Kostenlos: zwei Apps sperren. Pro: App-Gruppen, beliebig viele Sperren und strenge Sperren, die sich nicht brechen lassen. Richte es in den Einstellungen des Startbildschirms ein.
+1106	Ein Wert für jeden Tag, Telefonzeit nach Stunde und nach App, Ziele mit Serien und einfache Vorschläge. Heute und die letzten drei Tage sind kostenlos, und jeder kann als PDF gespeichert werden. Pro ergänzt jeden gespeicherten Tag und die Wochenansicht.
+1107	Melde dich mit Google an, um in einem privaten Bereich deines eigenen Drive zu sichern und auf einem neuen Telefon wiederherzustellen. Die Einstellungen des Startbildschirms, deine Routinen und deine Berichte sind alle darin.
+1108	Das Live-Hintergrundbild von Dinacharya Launcher zeigt die Uhrzeit, das Datum und jeden Slot deines Tages, mit dem aktuellen hervorgehoben, und hält sich selbst aktuell. Es gehört zum Startbildschirm: Dinacharya Launcher bittet Android, es einzurichten, und du bestätigst einmal, sodass es auch auf deinem Sperrbildschirm und in deinen zuletzt verwendeten Apps erscheint.
+1109	Alles, was an der Einrichtung noch fehlt, steht hier. Du kannst es jetzt überspringen und in den Einstellungen wiederkommen.
+1110	Überspringen
+1111	Weiter
+1112	{1} von {2}
+1113	Alles ist eingestellt
+1114	Dein Telefon ist bereit.
+1115	Telefon heute  2 Std. 05 Min.
+1116	Aufstehen
+1117	Bücher
+1118	Rechner
+1119	Kalender
+1120	Uhr
+1121	Kontakte
+1122	Drive
+1123	Nach oben wischen
+1124	für alle Apps
+1125	Alle Apps
+1126	Lernen beginnt jetzt
+1127	Machst du weiter oder änderst du den Plan?
+1128	Schlafenszeit
+1129	Wann bist du schlafen gegangen?
+1130	Soziale App
+1131	Gerade: Lernen.
+1132	Ist das die beste Nutzung
+1133	der nächsten Minuten?
+1134	Trotzdem öffnen in 7
+1135	Wert von heute
+1136	Telefonnutzung nach Stunde
+1137	Lernen  5 Std. 40 Min. von 6 Std.
+1138	5-Tage-Serie
+1139	Dein eigenes Google Drive
+1140	privat, nur für dich
+1141	Täglich, wöchentlich
+1142	oder monatlich
+1143	Auf einem neuen
+1144	Telefon wiederherstellen
+1145	Gesperrt  ·  Soziale Medien
+1146	Bis 6:00 Uhr
+1147	noch 4 Std. 20 Min.
+1148	Zeigt, wann sie
+1149	wieder öffnet
+1150	Warten, dann
+1151	einen Satz tippen
+1152	Strenge Sperren (Pro)
+1153	lassen sich nicht brechen
+1154	Kostenlos
+1155	Bericht von heute
+1156	Letzte 3 Tage
+1157	2 pausierte Apps
+1158	2 gesperrte Apps
+1159	Alle gespeicherten Tage
+1160	Wochenansicht
+1161	Monatlich oder einmalig, oder ein kurzes Video für einen Tag
+1162	Uhrzeit, Datum
+1163	und Telefonzeit
+1164	Der Slot, in dem
+1165	du gerade bist
+1166	Jeder Slot
+1167	deines Tages
+1168	Teil des
+1169	Startbildschirms
+1170	Nutzungszugriff erlauben?
+1171	Ausgegraut?
+1172	Öffne Einstellungen, dann Apps, Spezieller App-Zugriff, Nutzungszugriff
+1173	Was du damit eingerichtet hast, geht dann zur kostenlosen Version zurück, es sei denn, du holst dir Pro.
+1174	Ein Video ist schon unterwegs.
+1175	Das lässt sich nicht länger behalten.
+1176	Das ist schon offen.
+1177	Du hast heute viele Videos gesehen. Versuche es morgen wieder oder hol dir Pro: Es öffnet alles und entfernt die Werbung.
+1178	Das reicht für heute
+1179	Die Videos sind noch nicht bereit. Prüfe deine Verbindung und versuche es gleich noch einmal.
+1180	Ein Video konnte nicht gestartet werden. Versuche es gleich noch einmal.
+1181	Ein kurzes Video wird geholt…
+1182	Das nächste Video wird geholt…
+1183	Das Video konnte nicht angezeigt werden. Versuche es in einer Weile noch einmal.
+1184	Im Moment gibt es kein Video zum Anzeigen. Versuche es in einer Weile noch einmal. Es wurde nichts verbraucht und nichts geöffnet.
+1185	Gerade kein Video
+1186	Das nächste Video wurde nicht gefunden. Du behältst, was du dir schon verdient hast.
+1187	Sieh das ganze Video an, um zu öffnen. Es wurde nichts geöffnet.
+1188	Das Video konnte nicht angezeigt werden. Versuche es in einer Weile noch einmal. Es wurde nichts geöffnet.
+1189	Video {1} von {2} angesehen
+1190	Noch {1} Videos
+1191	Nächstes Video
+1192	Hier aufhören
+1193	Es konnte nicht geöffnet werden. Bitte versuche es erneut.
+1194	Danke fürs Ansehen.\n{1}
+1195	Dieses Telefon hat keinen Bildschirm für Live-Hintergrundbilder
+1196	Willkommen bei Dinacharya Launcher
+1197	Ein ruhiger Startbildschirm aus deiner täglichen Routine: dein ganzer Tag, live, und sonst nichts darauf. Wecker, die nachfragen, eine Pause oder Sperre für die Apps, die dich ablenken, und ein Bericht darüber, wie jeder Tag lief.
+1198	Los geht’s
+1199	Es dauert etwa eine Minute. Jeder Schritt lässt sich überspringen.
+1200	Wähle Apps, die dich ablenken.
+1201	Wenn du eine öffnest, wartet sie zuerst ein paar Sekunden, damit du zurückgehen oder weitermachen kannst.
+1202	Wenn du eine von diesem Startbildschirm aus öffnest, wartet sie zuerst ein paar Sekunden, damit du zurückgehen oder weitermachen kannst.
+1203	Es sperrt dich nie aus: „Trotzdem öffnen“ ist immer da.
+1204	Um sie unabhängig davon durchzusetzen, wie sie geöffnet werden, schalte unten die starke Sperre ein.
+1205	Lege die Apps, die deine Zeit fressen, in eine Gruppe und sperre die Gruppe dann für Stunden deiner Wahl, an Tagen deiner Wahl oder nur für die nächste Stunde.
+1206	Wähle die Apps, die deine Zeit fressen, und sperre sie dann für Stunden deiner Wahl, an Tagen deiner Wahl oder nur für die nächste Stunde.
+1207	Eine gesperrte App öffnet sich nicht, bis die Sperre endet.
+1208	Eine gesperrte App öffnet sich von diesem Startbildschirm aus nicht, bis die Sperre endet.
+1209	Du kannst eine Sperre brechen, indem du 30 Sekunden wartest und einen Satz tippst; eine strenge Sperre (Pro) lässt sich nicht brechen.
+1210	1 App ist aus der Liste aller Apps und aus der Suche ausgeblendet.
+1211	{1} Apps sind aus der Liste aller Apps und aus der Suche ausgeblendet.
+1212	1 Pause heute
+1213	{1} Pausen heute
+1214	Du bist {1} zurückgegangen und hast die App {2} trotzdem geöffnet.
+1215	Der Tagesbericht behält diese Zählung.
+1216	1 Mal
+1217	{1} Mal
+1218	Wecker um {1}. Du schläfst {2} statt {3}.
+1219	1 älterer Tag ist auf diesem Telefon gespeichert.
+1220	{1} ältere Tage sind auf diesem Telefon gespeichert.
+1221	Tage zu öffnen, die älter als die letzten {1} Tage sind, gehört zu Pro.
+1222	{1} von {2} Ziel
+1223	{1} von {2} Ziel ✓
+1224	{1} von {2} geplant
+1225	1 abgeschlossener Tag
+1226	{1} abgeschlossene Tage
+1227	„{1}“ für Samstag und Sonntag erstellt.
+1228	„{1}“ erstellt. Tippe auf die Tage, die sie nutzen sollen.
+1229	Schlafenszeit {1}
+1230	Tag endet {1}
+1231	1 Slot nutzt sie. Er behält Namen und Zeit und verliert nur die Art.
+1232	{1} Slots nutzen sie. Sie behalten Namen und Zeit und verlieren nur die Art.
+1233	Zum Slot darüber hinzufügen: „{1}“
+1234	Zum Slot darunter hinzufügen: „{1}“
+1235	„{1}“ gelöscht. Seine {2} Min. gingen an „{3}“.
+1236	„{1}“ gelöscht. Seine {2} Min. wurden verteilt.
+1237	1 Pause hinzugefügt, entnommen von den Aufgaben daneben.
+1238	{1} Pausen hinzugefügt, entnommen von den Aufgaben daneben.
+1239	1 Lücke hatte keinen Platz.
+1240	{1} Lücken hatten keinen Platz.
+1241	Keine Werbung, jeder Tag und jede Woche in Berichten, mehr Pausen und Sperren, Routinen, Ziele, Farben
+1242	Keine Werbung, jeder Tag und jede Woche in Berichten, mehr Pausen und Sperren, Routinen, Ziele, Farben. Oder probiere Funktionen kostenlos mit kurzen Videos aus
+1243	An 1 Tag verwendet. Tippe auf einen Tag, um zu ändern.
+1244	An {1} Tagen verwendet. Tippe auf einen Tag, um zu ändern.
+1245	{1} Farben, ausgewählt
+1246	{1} Farben
+1247	Kostenlos: der Startbildschirm, Wecker, der Bericht von heute und die letzten drei Tage, zwei pausierte Apps und zwei gesperrte Apps.
+1248	Pro ist eine einmalige Zahlung über Google Play, ohne Abo.
+1249	Pro ist eine einmalige Zahlung von {1} über Google Play, ohne Abo.
+1250	Es ergänzt jeden gespeicherten Tag und die Wochenansicht, strenge und spielerische Pausen, Tageslimits, Gruppen gesperrter Apps und strenge Sperren, Routinen für Wochentag und Wochenende, Ziele, jedes Farbdesign und keine Werbung.
+1251	Oder sieh dir kurze Videos an, um einige davon für eine Weile zu öffnen: 1 Video öffnet nur EINE davon für einen Tag, 2 Videos für 3 Tage, 3 Videos die ganze Gruppe, zu der sie gehört.
+1252	Tippe auf „Videos ansehen“, wo immer du „Teil von Pro“ siehst, oder auf dem Pro-Bildschirm.
+1253	Was du damit eingerichtet hast, geht zur kostenlosen Version zurück, wenn die Zeit um ist.
+1254	Dinacharya Launcher liest, welche Apps du wie lange genutzt hast, um deine Telefonzeit auf dem Startbildschirm und in deinen Berichten anzuzeigen und die Minuten für jedes Tageslimit einer App zu zählen, das du auf dem Startbildschirm festlegst.
+1255	Es wird nur auf diesem Telefon gelesen. Es wird nicht an den Entwickler oder an andere gesendet. Wenn du das Google-Drive-Backup einschaltest, gehen deine gespeicherten Berichte (einschließlich der Namen der am häufigsten genutzten Apps) in deinen eigenen privaten Bereich in deinem eigenen Drive und sonst nirgendwohin.
+1256	Als Nächstes öffnen sich die Einstellungen von Android. Suche Dinacharya Launcher in der Liste und schalte es ein. Dort kannst du es jederzeit wieder ausschalten.
+1257	Wenn der Schalter ausgegraut ist („Eingeschränkte Einstellung“), tippe auf „Ausgegraut?“ für die einmalige Freigabe.
+1258	{1} ist jetzt offen.
+1259	Sieh dir noch ein Video an, um {1} 3 Tage lang offen zu halten.
+1260	Sieh dir noch {1} Videos an, um {2} 3 Tage lang offen zu halten.
+1261	Sieh dir noch ein Video an, um {1} für einen Tag zu öffnen.
+1262	Sieh dir noch {1} Videos an, um {2} für einen Tag zu öffnen.
+1263	Oder hör hier auf und behalte, was du hast.
+1264	1 Video
+1265	2 Videos
+1266	3 Videos
+1267	1 App
+1268	{1} Apps
+1269	🔥 {1}-Tage-Serie.
+1270	{1} Std. pro Tag
+1271	{1} Std. {2} Min. pro Tag
+1272	Aufgabenzeit
+1273	Ruhezeit
+1274	Mahlzeitenzeit
+1275	Persönliche Zeit
+1276	Schlafzeit
+1277	Stunden
+1278	{1} für 3 Tage
+1279	{1} für einen Tag
+1280	Mo {1}
+1281	Di {1}
+1282	Mi {1}
+1283	Do {1}
+1284	Fr {1}
+1285	Sa {1}
+1286	So {1}
+1287	Du hast darum gebeten, später zu beginnen. {1}
+1288	Dein Tag beginnt. {1}
+1289	„{1}“ jetzt beginnen
+1290	„{1}“ beginnen nach
+1291	„{1}“ fortsetzen bis
+1292	In {1} Min.
+1293	Beginnt um {1}.
+1294	{1}  ·  {2} bis {3}
+1295	Trotzdem um {1} Min. verzögern
+1296	Deine Pause hat um {1} begonnen
+1297	Bereit, zu {1} zurückzukehren?
+1298	Pause verlängert bis {1}
+1299	Was möchtest du tun?
+1300	Jetzt beginnen
+1301	Danach beginnen
+1302	Später beginnen
+1303	Den Slot davor fortsetzen bis
+1304	Weitermachen
+1305	Anderer Plan
+1306	Dein Tag hat begonnen.
+1307	Zeit, deinen Tag zu beginnen
+1308	Bereit, deinen Tag zu beginnen?
+1309	Meinen Tag beginnen
+1310	Mit einer Verzögerung von beginnen
+1311	Meinen Beginn verzögern
+1312	Bevor du es aufschiebst, lies dies.
+1313	Ich bin auf. Meinen Tag beginnen
+1314	Tippe dies, um deinen Tag aufzuschieben
+1315	Deine Pause ist vorbei
+1316	Bereit, wieder an die Arbeit zu gehen?
+1317	Zurück an die Arbeit
+1318	5 weitere Minuten
+1319	Zeit, zu {1} zurückzukehren. Tippe zum Antworten.
+1320	Zeit, wieder an die Arbeit zu gehen. Tippe zum Antworten.
+1321	Guten Morgen. Tippe, um den Tag zu beginnen oder aufzuschieben.
+1322	Zeit, jetzt zu beginnen. Tippe zum Antworten.
+1323	Slot-Fragen (lautlos)
+1324	In 10 Min.
+1325	Vibrierende Wecker (Reserve)
+1326	Der Aufstehwecker hat eine halbe Stunde geklingelt. Dein Plan wurde nicht geändert.
+1327	Erstellt: {1}
+1328	Video:
+1329	Videos:
+1330	Eine lautlose Benachrichtigung zeigt die Frage auf dem Bildschirm mit den Schaltflächen „Jetzt beginnen“ und „In 10 Min.“, ohne Ton und ohne Vibration. Schalte das aus, um für diese Slots gar nichts zu sehen. Jeder Slot hat seine eigene Wahl: Klingeln, Vibration, lautlos oder keine, unter seiner Glocke im Tab Routine.
+1331	Wähle über seine Glocke im Tab Routine einen Slot als Wecker für den Tagesbeginn. Es muss der erste Wecker des Tages sein. Er klingelt weiter, bis du den Tag beginnst oder aufschiebst, und bevor du aufschieben kannst, liest du eine Zeile, die du gewählt hast.
+1332	Angezeigt, bevor du den Beginn aufschiebst:  „{1}“
+1333	Slots ohne Ton
+1334	Mich nach Slots mit lautloser Benachrichtigung fragen
+1335	Wecker für den Tagesbeginn
+1336	Den Beginn aufschieben um
+1337	Aufgabe vor dem Aufschieben
+1338	Keine Aufgabe
+1339	Drei kurze Rechenaufgaben lösen
+1340	Deine eigene Zeile zum Lesen (optional)
+1341	Leer lassen, um die mit der App gelieferten Zeilen in deiner Sprache zu verwenden
+1342	Die Apps sind gesperrt, solange ein Slot einer dieser Arten läuft, und öffnen sich wieder, wenn er endet. Eine Pause, ein von dir entfernter Slot und die Zeit zwischen Slots sperren nicht.
+1343	Jede {1}
+1344	Andere {1}
+1345	Auch sperren während
+1346	Aktivitätsarten wählen
+1347	Die Apps ausblenden, solange sie gesperrt sind
+1348	Eine gesperrte App erscheint dann weder in der Liste aller Apps noch in der Suche. Sie kommt zurück, wenn die Sperre endet.
+1349	Nicht nach Aktivität gesperrt.
+1350	Kein Tagesplan. Nutze „Jetzt sperren“, wähle Tage oder sperre während einer Aktivitätsart.
+1351	Keine täglichen Zeiten. Diese Gruppe sperrt während der Aktivitätsarten unten.
+1352	App:
+1353	Apps:
+1354	Sperren während
+1355	In der Pause bis {1}
+1356	Du hast gesagt, du beginnst um {1}
+1357	Aufgaben  {1}/{2}
+1358	Genieße deine Pause. Zurück um {1}
+1359	IN DER PAUSE
+1360	Tippe darauf, um eine Aufgabenliste dafür hinzuzufügen.
+1361	Pause machen
+1362	Aufgaben
+1363	Dieser Slot ist entfernt, daher hat er keine Aufgabenliste
+1364	Dieser Slot ist fast vorbei
+1365	Bis dieser Slot endet
+1366	Wie lange eine Pause?
+1367	Jetzt kann keine Pause gemacht werden
+1368	Mit Apps  {1}   ·   Ohne Apps  {2}
+1369	🔥 {1}-Tage-Serie.  {2}
+1370	Apps: {1}
+1371	{1}   ·   Ohne Apps  {2}
+1372	Aufgaben für {1}
+1373	Nur an Tagen mit {1}
+1374	Ziel festgelegt: {1}, {2}  ·  {3}
+1375	＋  Ziel für heute
+1376	Unter einer Minute
+1377	Zeit nach Art bisher
+1378	bisher gezählt
+1379	Slots bisher
+1380	Zeit und Apps in jedem Slot
+1381	Pause
+1382	Beginn aufgeschoben
+1383	Dem Slot davor gegeben
+1384	Über sein Ende hinaus fortgesetzt
+1385	Tippe, um die in diesem Slot genutzten Apps ein- oder auszublenden.
+1386	Telefon heute
+1387	Meistgenutzte Apps
+1388	Keine App genutzt
+1389	Das Ziel ändern
+1390	Alle deine Ziele
+1391	·   zählt heute
+1392	·   nicht heute
+1393	Nur heute
+1394	Jeden zweiten Tag
+1395	An gewählten Tagen
+1396	Jeder Tag mit dieser Aktivität
+1397	Im heutigen Plan ist nichts mehr übrig, wofür sich ein Ziel setzen ließe. Wähle stattdessen Jeden Tag.
+1398	Füge zuerst einen Slot mit einer Aktivitätsart hinzu (Tab Routine)
+1399	Wie oft
+1400	Aktivität
+1401	Mindestens
+1402	Aufgabenliste für heute
+1403	Neues Ziel für heute
+1404	Neues Ziel
+1405	Wähle mindestens einen Tag
+1406	Es gibt keine anderen Aktivitäten zur Auswahl
+1407	Nur an Tagen zählen mit…
+1408	·  blendet ihre Apps aus
+1409	{1} und {2}
+1410	{1}, {2} und {3} weitere
+1411	·  und während {1}
+1412	Sperrt während {1}
+1413	Solange du bei {1} bist
+1414	{1}Tage zu öffnen, die älter als die letzten {2} Tage sind, gehört zu Pro.
+1415	IN DER PAUSE  ·  zurück um {1}
+1416	+{1} weitere
+1417	Sonstiges
+1418	Nur morgen
+1419	Nur ein Tag
+1420	Nur für {1}. Nach diesem Tag kehrt die gewohnte Routine zurück.
+1421	{1}. Ändere die Slots unten.
+1422	Routine auf {1} verschoben.
+1423	Die Routine für {1} löschen?
+1424	Routine für {1} gelöscht.
+1425	Typ {1}. Jede Art behält ihn.
+1426	{1} Slots nutzen ihn. Sie behalten Namen und Zeit und werden zu „Sonstiges“.
+1427	Wenn dieser Slot beginnt: {1}. Tippen zum Ändern.
+1428	Tagesstart-Wecker, {1}
+1429	＋ Nur ein Tag
+1430	Datum
+1431	Eine Routine für einen Tag
+1432	Ein anderes Datum…
+1433	Eine Routine, der nur an einem Datum gefolgt wird; danach kehrt die gewohnte zurück.
+1434	Welcher Tag
+1435	Du kannst danach seine Slots und die Startzeit ändern.
+1436	Dieser Tag folgt wieder seiner gewohnten Routine.
+1437	Zeit nach Typ
+1438	„Sonstiges“ bleibt: Slots ohne eigenen Typ nutzen es
+1439	1 Slot nutzt ihn. Er behält Namen und Zeit und wird zu „Sonstiges“.
+1440	Benachrichtigung mit Klingeln
+1441	Benachrichtigung mit Vibration
+1442	stille Benachrichtigung
+1443	keine Benachrichtigung
+1444	Benachrichtigung mit Klingeln
+1445	Benachrichtigung mit Vibration
+1446	Stille Benachrichtigung
+1447	Keine Benachrichtigung
+1448	Das ist der Tagesstart-Wecker: tippe zum Rückgängigmachen
+1449	Diesen zum Tagesstart-Wecker machen
+1450	Nicht mehr der Tagesstart-Wecker
+1451	Der Tagesstart-Wecker muss der erste Wecker des Tages sein. Stelle zuerst die Slots davor auf Keine Benachrichtigung.
+1452	Eine Liste kann {1} Einträge enthalten
+1453	Ziel: {1}
+1454	Noch nichts. Füge hinzu, was du in diesem Slot erledigen willst.
+1455	Aufgabe hinzufügen
+1456	Diese gelten nur für diesen Tag. Nichts hier wiederholt sich morgen.
+1457	Kostenlos: der Startbildschirm, die Wecker, der Bericht von heute und der letzten drei Tage, zwei pausierte Apps und zwei gesperrte Apps. {1}Pro fügt alle gespeicherten Tage und die Wochenansicht, strenge und spielerische Pausen, Tageslimits, Gruppen gesperrter Apps und strenge Sperren, Werktags- und Wochenendabläufe, Ziele, alle Farbvarianten und keine Werbung hinzu.{2}
+1458	{1} ist jetzt geöffnet.\n\n{2}\n\nOder höre hier auf und behalte, was du hast.
+1459	Gut begonnen ist halb gewonnen.
+1460	Kleine Schritte jeden Tag ergeben große Veränderungen.
+1461	Das Schwerste ist das Aufstehen. Das hast du schon geschafft.
+1462	Wähle das, was du am meisten willst, statt dessen, was du gerade willst.
+1463	Dein zukünftiges Ich schaut zu. Mach es stolz.
+1464	Fang jetzt an. Feinschliff kommt später.
+1465	Eine konzentrierte Stunde heute schlägt zehn gute Vorsätze.
+1466	Die Ruhe war für die Nacht. Der Morgen ist für Taten.
+1467	Du musst dich nicht bereit fühlen. Du musst nur anfangen.
+1468	Jeder Morgen ist eine neue Seite. Schreibe etwas, das sich zu lesen lohnt.
+1469	Fortschritt, nicht Perfektion.
+1470	Der Tag gehört denen, die ihn beginnen.
+1471	Fünf Minuten mehr Schlaf helfen deinen Zielen nicht. Fünf Minuten Arbeit schon.
+1472	Sei die Person, die dein Plan heute braucht.
+1473	Wache mit einem Ziel auf, und der Tag macht Platz dafür.
+1474	Ich entscheide mich, meinen Tag aufzuschieben
+1475	Mein Plan wartet auf mich
+1476	Ich könnte sofort anfangen
+1477	Ich schiebe das absichtlich auf
+1478	Später ist meine Entscheidung, nicht die des Plans
+1479	Stunden
+1480	Minuten
+1481	{1}, nur an Tagen mit {2}
+1482	Routine für {1} ersetzt. Ändere die Slots unten.
+1483	Routine für {1} erstellt. Ändere die Slots unten.
+1484	Zurück um {1}.
+1485	Zurück um {1}
+1486	, wenn dieser Slot endet
+1487	Weitere Optionen
+1488	Start verschieben
+1489	Mehr Zeit
+1490	Ausruhen für
+1491	Diese Zeit hinzufügen
+1492	Über dieses Backup
+1493	Wie oft und über welches Netzwerk
+1494	Für ein neues Telefon oder nach einer Neuinstallation
+1495	Ein kurzer Code, falls sich die Kontoliste nicht öffnet
+1496	Noch zu erlauben: {1}
+1497	Alles bereit
+1498	Eine Vorschau und die Schaltfläche, um das Aussehen zu ändern
+1499	Deine Aufgabenliste
+1500	{1} von {2} erledigt
+1501	Pause beginnen
+1502	1 Slot  ·  {1}
+1503	{1} Slots  ·  {2}
+1504	1 Typ
+1505	{1} Typen
+1506	1 Ziel, mit seiner Wiederholung
+1507	{1} Ziele, mit ihrer Wiederholung
+1508	Telefonnutzung pro Stunde und die am meisten genutzten Apps
+1509	{1} Apps haben eine Pause
+1510	1 App hat eine Pause
+1511	{1} Apps sind ausgeblendet
+1512	1 App ist ausgeblendet
+1513	{1} Sperren
+1514	1 Sperre
+1515	Hilfe und Prüfungen
+1516	Farben, Textgröße und die Tastatur in der Liste aller Apps
+1517	Eine Pause, bevor Apps sich öffnen: noch keine
+1518	So funktioniert es
+1519	So funktionieren Sperren
+1520	An: Sperren und Pausen gelten überall
+1521	Aus: Sperren gelten nur von diesem Startbildschirm aus
+1522	Heute bisher keine Pausen.
+1523	Weniger
+1524	Mehr
+1525	Halte ≡ gedrückt und ziehe, um einen Slot zu verschieben. Wische einen Slot nach links, um ihn zu löschen, nach rechts, um darunter einen hinzuzufügen. Tippe auf den Pfeil an einem Slot für Typ, Länge, Wecker und mehr. Der Tag behält seine Länge: Minuten wandern nur von einem Slot zum anderen.
+1526	So bearbeitest du Slots
+1527	Weitere Werkzeuge
+1528	Lernen, Sport, Mahlzeit und der Rest, nach Art
+1529	Details
+1530	Details angezeigt. Tippen zum Ausblenden.
+1531	Details ausgeblendet. Tippen zum Anzeigen.
+1532	aufgeklappt
+1533	zugeklappt
+1534	Uhr, Bildschirmzeit des Telefons, der Hinweis „Entwickelt von“
+1535	Abstand oben und unten
+1536	Nichts aufgezeichnet
+1537	Einige Probleme wurden aufgezeichnet
+1538	„{1}“ kommt an anderen Tagen nicht wieder. Wo es schon ist, bleibt es.
+1539	Bis zu {1} Aufgaben können sich wiederholen
+1540	tippen, um die Wiederholung zu beenden
+1541	Diese Wiederholung beenden?
+1542	Wiederholung beenden
+1543	Behalten
+1544	Wiederholen
+1545	Wiederholt sich nicht
+1546	Eine Aufgabe gilt nur für diesen Tag, es sei denn, du stellst sie mit der Taste ↻ auf Wiederholung.
+1547	{1}–{2} von {3}
+1548	Wähle ein Monatsabo oder zahle einmal für immer. Bezahlt über Google Play.
+1549	Dein Monatsabo ist aktiv. Es verlängert sich jeden Monat, bis du es in Google Play kündigst.
+1550	Monatsabo
+1551	Lebenslang
+1552	{1} im Monat
+1553	{1} einmalig
+1554	Pro, solange du abonniert hast. Verlängert sich jeden Monat; jederzeit in Google Play kündbar.
+1555	Einmal zahlen und Pro für immer behalten.
+1556	Monatlich abonnieren
+1557	Pro lebenslang holen
+1558	Abo verwalten
+1559	Wenn du Lebenslang kaufst, kündige das Monatsabo in Google Play, damit es sich nicht verlängert.
+1560	Pro ist ein Monatsabo oder eine einmalige Zahlung für immer, über Google Play.
+1561	Pro kostet {1} im Monat oder {2} einmalig für immer, über Google Play.
+1562	Kostenlos mit kleiner Werbung. Dinacharya Pro, monatlich oder lebenslang, entfernt die Werbung und schaltet die Extras frei.
+1563	Weckerlautstärke
+1564	Die Weckerlautstärke des Telefons ist ganz heruntergedreht, ein Wecker würde also keinen Ton machen.
+1565	Öffne Einstellungen, Ton, und drehe die Weckerlautstärke auf
+1566	{1} von {2} Schüttlern
+1567	0 von {1} Schüttlern
+1568	Um diesen Wecker auszuschalten, löse drei schnelle Rechenaufgaben.
+1569	Um diesen Wecker auszuschalten, mach eine kurze Pause und atme.
+1570	Um diesen Wecker auszuschalten, schüttle dein Telefon.
+1571	Um diesen Wecker auszuschalten, tippe einen kurzen Satz.
+1572	Ein anderes Zitat
+1573	Den Tag freinehmen
+1574	Genieße deinen freien Tag.
+1575	Tippe dies, um deinen Tag zu beginnen
+1576	Eine kurze Pause machen
+1577	Der Wecker stoppt, wenn der letzte Atemzug vorbei ist. Wenn du diesen Bildschirm verlässt, beginnen die Atemzüge von vorn.
+1578	Dieses Telefon kann Schütteln nicht erkennen, also gibt es stattdessen drei Rechenaufgaben.
+1579	Schüttle dein Telefon
+1580	Halte es fest und schüttle es auf und ab. Der Wecker stoppt nach dem letzten Schütteln.
+1581	Deinen Tag planen?
+1582	Dein Tag ist frei
+1583	Deinen Tag jetzt planen, später, oder so lassen?
+1584	Kein Wecker klingelt, bis du deinen Tag wieder planst.
+1585	Jetzt planen
+1586	So lassen
+1587	Genieße deinen freien Tag. Deine Wecker sind morgen wieder da.
+1588	Dein Tag ist frei. Plane ihn jetzt, später, oder lass ihn so. Tippen zum Antworten.
+1589	Für den Rest von heute klingelt kein Wecker. Der laufende Slot endet jetzt, und die noch kommenden Slots zählen als freigenommen. Morgen beginnt wie gewohnt.
+1590	In {1} Stunden
+1591	Heute Abend, {1}
+1592	Den Rest von heute freinehmen?
+1593	Freinehmen
+1594	Der Tag konnte nicht freigenommen werden
+1595	Dein Tag ist frei, also klingelt kein Wecker, bis du ihn wieder planst. Jetzt planen, später, oder so lassen?
+1596	In 1 Stunde
+1597	Frag mich nochmal
+1598	„{1}“ sollte um {2} enden. Beende es jetzt, und „{3}“ beginnt früher. Es endet trotzdem um {4}, bekommt also die übrige Zeit.
+1599	„{1}“ in einer Weile beginnen
+1600	„{1}“ früher beenden?
+1601	Zurück um {1}, und „{2}“ geht weiter.
+1602	„{1}“ beginnt um {2}.
+1603	„{1}“ später beginnen
+1604	„{1}“ hat begonnen
+1605	Genieße deine Pause. „{1}“ geht um {2} weiter
+1606	„{1}“ beginnt um {2}
+1607	dieser Slot
+1608	der nächste Slot
+1609	Der nächste Slot
+1610	Erst eine Pause machen
+1611	Den Rest von heute freinehmen
+1612	Das geht jetzt nicht
+1613	Wähle einen Slot als Tagesstart-Wecker über seine Glocke im Tab Routine. Es muss der erste Wecker des Tages sein. Er klingelt weiter, bis du den Tag beginnst, aufschiebst oder freinimmst. Bevor du ihn ausschalten kannst, wirst du ggf. gebeten, eine Rechenaufgabe zu lösen, eine Pause zu machen, das Telefon zu schütteln oder einen Satz zu tippen, und du siehst ein motivierendes Zitat.
+1614	Freinehmen schaltet jeden Wecker für den Rest von heute stumm. Du wirst gefragt, ob du den Tag jetzt oder später planen oder so lassen willst.
+1615	Zitat von heute:  „{1}“{2}
+1616	Um den Wecker auszuschalten und den Tag zu beginnen
+1617	Tippe einfach auf Meinen Tag beginnen
+1618	Eine kurze Pause machen (vier langsame Atemzüge)
+1619	Das Telefon schütteln
+1620	Der Wecker klingelt weiter, bis es erledigt ist. Ein Telefon, das Schütteln nicht erkennt, verlangt stattdessen die Rechenaufgaben.
+1621	Ein motivierendes Zitat zeigen
+1622	„Den Tag freinehmen“ anbieten
+1623	Nur gesperrt, solange ein {1}-Slot läuft, {2} von {3} bis {4}.
+1624	In den obigen Zeiten gesperrt, und auch, wann immer ein {1}-Slot läuft.
+1625	{1} gesperrt, von {2} bis {3}, aber nur während der Aktivitätstypen unten.
+1626	Nur, wenn beides zutrifft: die obigen Zeiten und diese Aktivitätstypen
+1627	Auch im Bibliotheksmodus sperren
+1628	Solange der Bibliotheksmodus an ist, sind diese Apps ebenfalls gesperrt, egal was Zeiten und Aktivitätstypen sagen.
+1629	Sperrt während {1}, {2}
+1630	Gesperrt, bis der Bibliotheksmodus ausgeschaltet wird
+1631	·  und im Bibliotheksmodus
+1632	Sperrt im Bibliotheksmodus
+1633	Der Bibliotheksmodus ist an
+1634	Bis der Bibliotheksmodus ausgeschaltet wird
+1635	Pause bis {1}   ·   noch {2}
+1636	Dann zurück zu {1}, das um {2} endet
+1637	Beginnt um {1}   ·   in {2}
+1638	Sollte um {1} beginnen und endet um {2}
+1639	Spät begonnen, um {1} statt {2}
+1640	Früh begonnen, um {1} statt {2}
+1641	Fortgesetzt, endet also um {1} statt {2}
+1642	Früher beendet, um {1} statt {2}
+1643	FREIER TAG
+1644	BEGINNT SPÄTER
+1645	Genieße deinen freien Tag
+1646	Kein Wecker klingelt, bis du den Tag wieder planst, oder bis morgen.
+1647	Den Tag planen
+1648	Zurück zu meinem Zeitplan
+1649	Dein Zeitplan ist zurück. Die Wecker klingeln wieder.
+1650	Früher beenden
+1651	Bibliotheksmodus
+1652	An
+1653	Aus
+1654	Jeder Wecker vibriert nur, ohne Ton.
+1655	Hält jeden Wecker still, nur mit Vibration, für die Bibliothek, eine Vorlesung oder eine Prüfung.
+1656	Ausschalten
+1657	1 Stunde
+1658	2 Stunden
+1659	4 Stunden
+1660	An bis {1}
+1661	Aus. Als Nächstes: {1}
+1662	An, bis du ihn ausschaltest
+1663	Für die Bibliothek, eine Vorlesung oder eine Prüfung. Solange der Bibliotheksmodus an ist, vibriert jeder Wecker der App nur, ohne Ton: der Tagesstart-Wecker, die Slot-Wecker, die Schlafenszeit-Frage und die Pausen-Timer. Die Fragen erscheinen trotzdem, und Gruppen von Apps, die im Bibliotheksmodus sperren sollen, sind gesperrt.
+1664	Er läuft von {1} bis in den nächsten Morgen, bis {2}.
+1665	Zu festen Zeiten von selbst einschalten
+1666	Aus, nach der Uhr
+1667	Wähle mindestens einen Tag, sonst schaltet er sich nie ein.
+1668	Verzögerter Start
+1669	Freier Tag
+1670	Erstelle den Zeitplan für den Rest von heute und speichere ihn dann
+1671	BEGINNT UM  {1}
+1672	BIBLIOTHEKSMODUS
+1673	FREIER TAG  ·  keine Wecker
+1674	SPÄT BEGONNEN
+1675	LÄNGER GELAUFEN
+1676	FRÜH BEGONNEN
+1677	FRÜHER BEENDET
+1678	Öffne Google Play, dann dein Profilbild, Zahlungen und Abos, Abos.
+1679	{1} (Build {2})
+1680	Ich bin wach und bereit anzufangen
+1681	Heute erledige ich alles Geplante
+1682	Ich beginne meinen Tag mit Absicht
+1683	Ein guter Tag beginnt genau jetzt
+1684	Ich stehe auf und fange an
+1685	{1}, {2} bis {3}.
+1686	{1}, {2} bis {3}
+1687	Auch eine Reise von tausend Meilen beginnt mit einem einzigen Schritt.
+1688	Es ist egal, wie langsam du gehst, solange du nicht stehen bleibst.
+1689	Steh auf, erwache und halte nicht an, bis das Ziel erreicht ist.
+1690	Träume, träume, träume. Träume verwandeln sich in Gedanken, und Gedanken führen zu Taten.
+1691	Wenn du wie die Sonne strahlen willst, brenne zuerst wie die Sonne.
+1692	Blicke auf diesen Tag, denn er ist das Leben, das eigentliche Leben des Lebens.
+1693	Sag dir im Morgengrauen, wenn dir das Aufstehen schwerfällt: Ich muss als Mensch zur Arbeit gehen.
+1694	Fang sofort an zu leben und zähle jeden einzelnen Tag als ein eigenes Leben.
+1695	Während wir aufschieben, rast das Leben vorbei.
+1696	Der frühe Morgen hat Gold im Mund.
+1697	Du magst zögern, aber die Zeit zögert nicht.
+1698	Verlorene Zeit findet man nie wieder.
+1699	Energie und Ausdauer besiegen alles.
+1700	Wir sind, was wir wiederholt tun. Vortrefflichkeit ist also keine Handlung, sondern eine Gewohnheit.
+1701	Tu, was du kannst, mit dem, was du hast, dort, wo du bist.
+1702	Es scheint immer unmöglich, bis es getan ist.
+1703	Mut ist nicht die Abwesenheit von Angst, sondern der Sieg über sie.
+1704	Fang dort an, wo du bist. Nutze, was du hast. Tu, was du kannst.
+1705	Mach jeden Tag zu deinem Meisterwerk.
+1706	Erfolg ist die Summe kleiner Anstrengungen, die Tag für Tag wiederholt werden.
+1707	Wie wir unsere Tage verbringen, ist natürlich, wie wir unser Leben verbringen.
+1708	Schau nicht auf die Uhr; tu, was sie tut. Geh weiter.
+1709	Disziplin ist die Brücke zwischen Zielen und Erfolg.
+1710	Der einzige Weg, großartige Arbeit zu leisten, ist, zu lieben, was man tut.
+1711	Kleine vollbrachte Taten sind besser als große geplante.
+1712	Was du heute tust, kann all deine Morgen verbessern.
+1713	In einem Jahr wünschst du dir vielleicht, du hättest heute angefangen.
+1714	Wir müssen die Zeit als Werkzeug nutzen, nicht als Sofa.
+1715	Der Schlüssel liegt nicht darin, das zu priorisieren, was in deinem Terminplan steht, sondern darin, deine Prioritäten einzuplanen.
+1716	Jeder Tag ist ein kleines Leben.
+1717	Mit dem neuen Tag kommen neue Kraft und neue Gedanken.
+1718	Die Sonne selbst ist schwach, wenn sie aufgeht, und gewinnt Kraft und Mut, während der Tag voranschreitet.
+1719	Nichts wird funktionieren, wenn du nichts tust.
+1720	Glück hängt von uns selbst ab.
+1721	und
+1722	Jeder Slot kann zu Beginn klingeln und eine Frage stellen: weitermachen oder den Plan ändern? Zur Schlafenszeit fragt er, wann du eingeschlafen bist, und wenn du mehr Zeit brauchst, sagt er dir, was das an Schlaf kostet. Die Frage erscheint von selbst und noch einmal, wenn du das Telefon weckst oder zum Startbildschirm zurückkehrst. Der Tagesstart-Wecker kann eine Rechenaufgabe, eine kurze Pause, ein Schütteln oder einen Satz verlangen, bevor er stoppt, und zeigt ein motivierendes Zitat. Früher fertig? Tippe im Tab Start auf Beenden, um dich auszuruhen, den nächsten Slot zu beginnen oder etwas Neues anzufangen. Brauchst du mehr oder weniger Zeit? Tippe auf Zeit anpassen. Der Bibliotheksmodus hält jeden Wecker still, nur mit Vibration.
+1723	Sperre die Apps, die deine Zeit fressen, für Stunden, die du wählst: jeden Tag oder an einigen Tagen, oder nur für die nächste Stunde. Eine gesperrte App ist in der Liste ausgegraut, und der Sperrbildschirm zeigt, wann sie wieder öffnet. Du kannst eine Sperre brechen, indem du eine halbe Minute wartest und einen Satz tippst. Kostenlos: zwei Apps sperren. Pro: Gruppen von Apps, so viele Sperren, wie du willst, und strenge Sperren, die sich nicht brechen lassen. Eine Gruppe kann auch nur während eines Aktivitätstyps wie Lernen sperren, nur wenn sowohl die Zeiten als auch die Aktivität zutreffen, oder im Bibliotheksmodus. Richte es in den Einstellungen des Startbildschirms ein.
+1724	Sperren nach
+1725	Zeit
+1726	Zeit + Aktivität
+1727	Zeit oder Aktivität
+1728	Gesperrt zu den Zeiten, die du festlegst, egal, was du tust.
+1729	Gesperrt, wann immer ein Slot der gewählten Typen läuft, zu jeder Uhrzeit.
+1730	Nur gesperrt, wenn ein Slot der gewählten Typen innerhalb der festgelegten Zeiten läuft.
+1731	Gesperrt zu den Zeiten, die du festlegst, und auch, wann immer ein Slot der gewählten Typen läuft.
+1732	Weitere Optionen
+1733	Noch keine Aktivitätstypen gewählt.
+1734	Eine Pause, ein freigenommener Slot und die Zeit zwischen Slots sperren nicht.
+1735	Wähle mindestens einen Aktivitätstyp
+1736	Gesperrt, solange ein {1}-Slot läuft.
+1737	Telefonnutzung in Slots
+1738	Aus. Telefonnutzung markieren, die nicht zur Aktivität eines Slots gehört
+1739	An. Jede App zählt als Telefonnutzung
+1740	An. Apps für 1 Aktivität gewählt
+1741	An. Apps für {1} Aktivitäten gewählt
+1742	Sieh, wann du das Telefon während eines Slots in die Hand nimmst. Der Startbildschirm markiert es mit den genauen Zeiten, und die Berichte zählen es. Apps, die du für eine Aktivität wählst, gehören dazu und werden nie markiert.
+1743	Telefonnutzung während Slots zeigen
+1744	Nötig, um zu sehen, welche Apps genutzt werden und wann
+1745	Apps, die zu einer Aktivität gehören
+1746	Wähle für jede Aktivität die Apps, die sie braucht (z. B. eine Notiz-App fürs Lernen). Jede andere App, die während des Slots dieser Aktivität genutzt wird, wird markiert. Diese App gehört immer zum Slot.
+1747	Noch keine Apps gewählt
+1748	1 Aktivität hat Apps
+1749	{1} Aktivitäten haben Apps
+1750	Keine Apps gewählt
+1751	Wählen
+1752	Bis zu {1} Apps für eine Aktivität
+1753	Apps für {1}
+1754	Bis zu {1} Aktivitäten können Apps haben
+1755	Das löscht die Wischgesten, das Aussehen, die ausgeblendeten Apps, die Pausenregeln, die gesperrten Gruppen und die Auswahl zur Telefonnutzung. Deine Routine und deine Berichte bleiben unberührt.
+1756	Slot-Analyse
+1757	Wie jeder Slot lief
+1758	Noch kein Slot ist gelaufen, also gibt es nichts zu sehen.
+1759	Fokus ist der Anteil der Slot-Zeit ohne andere Telefonnutzung. Apps, die für eine Aktivität gewählt wurden, zählen nicht dagegen.
+1760	Gewidmete Zeit
+1761	Andere Telefonnutzung
+1762	Längster Fokus
+1763	Nach Slot
+1764	Nach Aktivität
+1765	ausgewählt
+1766	nicht ausgewählt
+1767	Noch keine Aktivität ist gelaufen.
+1768	1 anderer Slot hat nicht begonnen oder wurde freigenommen.
+1769	{1} andere Slots haben nicht begonnen oder wurden freigenommen.
+1770	Fokus
+1771	{1} % Fokus
+1772	Telefonnutzung war nicht verfügbar
+1773	{1} von {2} gewidmet
+1774	Im Slot
+1775	Zeitverlauf
+1776	Keine andere Telefonnutzung in diesem Slot.
+1777	Rote Markierungen zeigen andere Telefonnutzung.
+1778	Andere Telefonnutzung, mit den genauen Zeiten
+1779	Zeigt die letzten {1} von {2}.
+1780	Die genauen Zeiten wurden für diesen Tag nicht gespeichert.
+1781	In diesem Slot genutzte Apps
+1782	Zeit in Slots
+1783	Unterbrechungen
+1784	In diesen Slots genutzte Apps
+1785	Telefon insgesamt
+1786	{1} der Telefonzeit entfiel auf Apps, die für diese Aktivität gewählt wurden.
+1787	Zeitverlauf des Slots: keine andere Telefonnutzung
+1788	Zeitverlauf des Slots: 1 Abschnitt anderer Telefonnutzung
+1789	Zeitverlauf des Slots: {1} Abschnitte anderer Telefonnutzung
+1790	{1} gewidmet
+1791	Keine andere Telefonnutzung
+1792	Längster Fokus {1}
+1793	Andere Telefonnutzung {1}
+1794	{1} gewidmet  ·  Keine andere Telefonnutzung
+1795	{1} gewidmet  ·  Andere Telefonnutzung {2}
+1796	Fokus, Slot für Slot
+1797	{1}  +{2} weitere
+1798	Was mir aufgefallen ist
+1799	Probiere das
+1800	Beobachten
+1801	Einrichten
+1802	{1} brauchen Aufmerksamkeit
+1803	{1} laufen gut
+1804	{1} noch nicht eingerichtet
+1805	Ein Slot, den du oft freinimmst
+1806	Ein Slot, den du oft umbenennst
+1807	Spät ins Bett
+1808	Telefon während einer Aufgabe
+1809	Telefon vor dem Schlafen
+1810	Eine App nimmt am meisten
+1811	Übersprungene Pausen
+1812	Du hast dich selbst gestoppt
+1813	Nicht geplante Zeit
+1814	Ein zu langer Plan
+1815	Wenig Zeit zum Ausruhen
+1816	Eine Gewohnheit, die funktioniert
+1817	Ein solider Tag
+1818	Noch nicht genug Tage
+1819	Du hast {1} an {2} der letzten {3} Tage freigenommen.
+1820	Du hast {1} an {3} Tagen in {2} umbenannt.
+1821	Du bist in den letzten {2} Nächten im Schnitt etwa {1} zu spät schlafen gegangen.
+1822	Du hast {1} am Telefon verbracht, während {2} ({3} % des Blocks).
+1823	Du hast das Telefon in der Stunde vor dem Schlafen {1} genutzt.
+1824	{1} nahm {2}, {3} % deiner Telefonzeit.
+1825	Der Startbildschirm hat dich {1}-mal pausiert und du hast die App {2}-mal trotzdem geöffnet; {3} hat dich am meisten angezogen.
+1826	Du hast dich {1}-mal am Startbildschirm selbst gestoppt.
+1827	{1} deiner 24 Stunden sind nicht geplant.
+1828	Deine Blöcke ergeben {1} mehr als 24 Stunden.
+1829	Nur {1} % deiner Wachzeit ist Ruhe.
+1830	Du hast {1} seit {2} Tagen in Folge gehalten.
+1831	Ein solider Tag.
+1832	Noch nicht genug Tage für Vorschläge.
+1833	Mach ihn kürzer oder verschiebe ihn auf eine ruhigere Zeit.
+1834	Ändere ihn in der Routine, damit der Plan zu deinem Tag passt.
+1835	Verschiebe Schlafenszeit und Aufstehen in der App nach hinten, oder beginne früher mit dem Runterfahren.
+1836	Lass das Telefon während dieses Blocks in einem anderen Raum.
+1837	Eine bildschirmfreie Stunde hilft beim Einschlafen.
+1838	Lege dafür ein Tageslimit fest unter Einstellungen > Startbildschirm oder im Digital Wellbeing von Android.
+1839	Stelle sie auf Streng oder gib ihr ein Tageslimit unter Einstellungen > Startbildschirm.
+1840	Das ist Fokus, der wirkt.
+1841	Füge einen Block für diese Zeit hinzu.
+1842	Kürze etwas.
+1843	Kurze Pausen zwischen Aufgaben helfen, fokussiert zu bleiben.
+1844	Es ist ein guter Platz für deine schwerste Arbeit.
+1845	Behalte morgen dieselbe Routine bei.
+1846	Lass die Wecker an und schau in ein paar Tagen wieder rein.
+1847	KEINE TELEFONNUTZUNG  ·  fokussiert {1}
+1848	TELEFON JETZT IN NUTZUNG  ·  bisher {1}
+1849	TELEFONNUTZUNG  ·  {1}
+1850	Seitdem fokussiert für {1}
+1851	Telefon {1}
+1852	Sieh dir {1} kurze Videos an und alles in Pro ist 24 Stunden lang offen. Es wird nichts berechnet. Wenn der Tag um ist, kehrt das, was du damit eingerichtet hast, zur kostenlosen Version zurück.
+1853	Kostenlos und Pro
+1854	Alles, was die App kann, nebeneinander. Öffne eine Gruppe, um zu sehen, was jede bietet.
+1855	Dein ganzer Tag und der Bericht von heute
+1856	Alles, und keine Werbung
+1857	Probiere es oder behalte es
+1858	Du hast Pro
+1859	Pro einen Tag kostenlos testen
+1860	Alles in dieser Liste ist für dich offen, und es gibt keine Werbung.
+1861	Pro-Pläne ansehen
+1862	Pausen für mehr als {1}
+1863	mehr als {1} in einer Sperre
+1864	Pausen: mehr als {1}
+1865	Sperren: mehr als {1} in einer Sperre
+1866	Ziele
+1867	die tiefere Analyse in Leistung
+1868	Ziele: ein Ziel für einen Slot, mit eigenen Aufgaben
+1869	Leistung: Slot-Analyse, Gewohnheiten, Telefonnutzung in Slots
+1870	Tiefere Analyse
+1871	alles in Pro
+1872	Notizen aus deinen letzten Tagen: wo der Tag entgleitet, was gut läuft und eine Sache zum Ausprobieren. Teil von Pro.
+1873	Pausenregeln für mehr als {1}
+1874	Kostenlos: eine Pausenregel für {1} ({2} genutzt). Pro hat kein Limit.
+1875	Jeder {1}-Slot
+1876	Mehr als {1} sperren (eine Gruppe von Apps)
+1877	Zu sperrende Apps ({1} kostenlos)
+1878	Zeit erreicht
+1879	Ein Ziel setzen
+1880	Jeder Tag mit diesem Slot
+1881	Füge zuerst einen Slot zu deiner Routine hinzu (Tab Routine)
+1882	Slot
+1883	Aufgabenliste (optional)
+1884	Die Liste ist voll
+1885	Das steht schon auf der Liste
+1886	Telefonnutzung in Slots · Pro
+1887	Deine Auswahl bleibt erhalten und funktioniert mit Pro wieder.
+1888	Tage · Pro
+1889	Das Wochendiagramm, dein Durchschnittswert und die Tipps daraus. Der Bericht von heute bleibt kostenlos.
+1890	Gespeicherte Tage gehören zu Pro
+1891	Öffne den Bericht jedes vergangenen Tages, mit seiner Slot-Analyse und einem PDF zum Speichern oder Teilen. Der Bericht von heute bleibt kostenlos.
+1892	Kostenlos: {1}. Pro: beliebig viele, streng und spielerisch
+1893	Kostenlos: {1}, {2}. Pro: Gruppen und strenge Sperren
+1894	Enthalten
+1895	Startbildschirm und Live-Hintergrund deines Tages
+1896	Slot-Wecker, die eine Frage stellen
+1897	Tagesstart-Wecker, früher fertig, Pausen, Bibliotheksmodus
+1898	Backup auf dein eigenes Google Drive
+1899	Startbildschirm und Wecker
+1900	Alles kostenlos
+1901	Eine Aufgabenliste für jeden Slot
+1902	Aufgaben, die sich jeden Tag oder an gewählten Tagen wiederholen
+1903	Aufgaben
+1904	Bericht von heute, mit einem PDF zum Speichern oder Teilen
+1905	Jeder gespeicherte Tag
+1906	Die Wochenansicht und ihre Tipps
+1907	Slot-Analyse: Fokus und Telefonnutzung, Slot für Slot
+1908	Gewohnheitskarten
+1909	Kostenlos: der Bericht von heute. Pro: jeder Tag und die tiefere Analyse
+1910	Ein Ziel für einen Slot deiner Routine
+1911	Eine Aufgabenliste in einem Ziel, im Einklang mit der des Slots
+1912	Serien für Ziele
+1913	Pro: ein Ziel für einen Slot, mit eigenen Aufgaben
+1914	Apps mit einer Pause, bevor sie sich öffnen
+1915	Beliebig viele
+1916	Spielerische Pausen: eine Rechenaufgabe, ein Satz, Atmen, warum
+1917	Sperren für eine Zeit
+1918	So viele du willst
+1919	Apps in einer Sperre
+1920	Gruppen von Apps
+1921	Strenge Sperren, die sich nicht brechen lassen
+1922	Routinen für Werktage, Wochenende und einen Tag
+1923	Farbvarianten
+1924	Kleine Werbung
+1925	Routinen und Aussehen
+1926	Kostenlos: eine Routine und ein Aussehen. Pro: alle, und keine Werbung
+1927	{1} kurze Videos ansehen
+1928	Sieh dir {1} kurze Videos an und alles in Pro ist 24 Stunden lang offen: jeder gespeicherte Tag und die Woche in Leistung, die tiefere Analyse, mehr Pausen und Sperren, Routinen, Ziele und die Farbvarianten. Es wird nichts berechnet. Wenn der Tag um ist, kehrt das, was du damit eingerichtet hast, zur kostenlosen Version zurück (Pro behält es für immer).
+1929	Alles, was die App kann, Kostenlos und Pro nebeneinander, in Gruppen, die du einzeln öffnest.
+1930	Kostenlos und Pro vergleichen
+1931	{1}\n\nOder sieh dir {2} kurze Videos an und nutze alles in Pro einen Tag lang kostenlos.
+1932	Nur Videos, die du bis zum Ende ansiehst, zählen, und die heute gesehenen bleiben gezählt, wenn du aufhörst. Wenn der Tag um ist, schließt sich alles wieder, und was du mit Pro eingerichtet hast, kehrt zur kostenlosen Version zurück.
+1933	Alles in Pro: offen bis {1}.
+1934	Keine Werbung, jeder gespeicherte Tag und tiefere Analyse, Ziele, mehr Pausen und Sperren, Routinen, Farben. Oder sieh dir {1} kurze Videos an für einen kostenlosen Tag Pro
+1935	Keine Werbung, jeder gespeicherte Tag und tiefere Analyse, Ziele, mehr Pausen und Sperren, Routinen, Farben
+1936	Slot-Analyse · Pro
+1937	Ziel · {1}
+1938	Ein Ziel ohne Aufgaben hakst du selbst ab, oder die Zeit tut es, wenn sein Zielwert erreicht ist. Ein Ziel mit Aufgaben ist erledigt, wenn alle erledigt sind. Ziele und ihre Aufgaben legst du unter Einblicke fest.
+1939	Ziele dieses Slots
+1940	Kostenlos: der Startbildschirm, die Wecker, Aufgaben, der Bericht von heute, eine pausierte App und eine gesperrte App. {1}Pro fügt Ziele mit eigenen Aufgaben, jeden gespeicherten Tag und die tiefere Analyse, mehr Pausen und Sperren, mehr Routinen, jede Farbvariante und keine Werbung hinzu.{2}
+1941	Oder sieh dir {1} kurze Videos an und alles in Pro ist einen Tag lang offen. Was du damit eingerichtet hast, kehrt zur kostenlosen Version zurück, wenn der Tag um ist. Der letzte Bildschirm zeigt alles nebeneinander.
+1942	Wähle die Apps, die dich ablenken. Während der Fokuszeiten warten sie ein paar Sekunden, bevor sie sich öffnen, und du kannst sie trotzdem immer öffnen. Kostenlos: eine App. Pro: beliebig viele, strenge Pausen, Tageslimits und spielerische Pausen: eine schnelle Rechenaufgabe, ein Satz zum Tippen, langsames Atmen oder zu sagen, warum du sie öffnest.
+1943	Sperre die Apps, die deine Zeit fressen, für Stunden, die du wählst: jeden Tag oder an einigen Tagen, oder nur für die nächste Stunde. Eine gesperrte App ist in der Liste ausgegraut, und der Sperrbildschirm zeigt, wann sie wieder öffnet. Du kannst eine Sperre brechen, indem du eine halbe Minute wartest und einen Satz tippst. Kostenlos: eine Sperre mit einer App. Pro: Gruppen von Apps, so viele Sperren, wie du willst, und strenge Sperren, die sich nicht brechen lassen. Eine Gruppe kann auch nur während eines Aktivitätstyps wie Lernen sperren, nur wenn sowohl die Zeiten als auch die Aktivität zutreffen, oder im Bibliotheksmodus. Richte es in den Einstellungen des Startbildschirms ein.
+1944	Ein Wert für heute, Telefonzeit nach Stunde und nach App und klare Vorschläge, mit einem PDF zum Speichern oder Teilen. Der Bericht von heute ist kostenlos. Pro fügt jeden gespeicherten Tag, die Wochenansicht, die Analyse Slot für Slot und Gewohnheitskarten hinzu, dazu Ziele: setze eins für einen Slot, gib ihm eine eigene Aufgabenliste und verfolge die Serie.
+1945	Wecker und Aufgaben
+1946	1 pausierte App
+1947	1 gesperrte App
+1948	Ziele mit Aufgaben
+1949	Mehr Routinen
+1950	Monatlich oder einmalig, oder 3 kurze Videos für einen Tag
+1951	Sieh dir {1} weitere Videos an, um alles in Pro für einen Tag zu öffnen.
+1952	{1}\n\nOder höre hier auf: Die heute gesehenen Videos bleiben gezählt.
+1953	{1} weitere öffnen alles in Pro für einen Tag.
+1954	Alles ist schon offen.
+1955	Sieh dir ein weiteres Video an, um alles in Pro für einen Tag zu öffnen.
+1956	Eins mehr öffnet alles in Pro für einen Tag.
+1957	Sieh dir {1} Videos an: alles in Pro einen Tag kostenlos
+1958	Sieh dir {1} an: alles in Pro einen Tag kostenlos
+1959	{1} von {2} Videos heute gesehen
+1960	Ohne Aufgabenliste ist das Ziel eine Aufgabe seines Slots: hake es ab, oder es hakt sich selbst ab, wenn die Zeit erreicht ist. Mit einer Liste hakt sich das Ziel erst ab, wenn jede Aufgabe erledigt ist. Dieselbe Liste erscheint in den Aufgaben des Slots.
+1961	Ein Ziel zählt an Tagen, deren Zeitplan den Slot enthält. Behaltene Slots zählen dafür mit. Tage in Folge, an denen du es erreichst, ergeben eine Serie.
+1962	Lege ein Tagesziel für einen Slot deiner Routine fest, zum Beispiel 2 Stunden für Morgenlernen, mit eigener Aufgabenliste, und sieh zu, wie es sich im Lauf des Tages füllt.
+1963	Kostenlos: eine Pausenregel für {1} App. Pro fügt strenge Pausen, Tageslimits, spielerische Pausen (eine Rechenaufgabe, ein Satz, Atmen), beliebig viele Apps hinzu und entfernt die Werbung.
+1964	Kostenlos: eine Sperre, die {1} App hält. Pro fügt Gruppen von Apps, so viele Sperren, wie du willst, und strenge Sperren hinzu.
+1965	Sieh, wann du das Telefon während eines Slots in die Hand nimmst, mit den genauen Zeiten, und markiere die Apps, die zu einer Aktivität gehören, damit sie nie gegen dich gezählt werden. Die Berichte zeigen es dann Slot für Slot.
+1966	Fokus und Telefonnutzung Slot für Slot, mit Zeitverlauf und den genauen Zeiten, und dasselbe nach Aktivität. Der Bericht von heute oben bleibt kostenlos.
+1967	{1} Aufgaben
+1968	1 Aufgabe
+1969	Aufgabenliste
+1970	1 weiteres Video
+1971	Sieh dir 2 weitere Videos an: alles in Pro einen Tag kostenlos
+1972	Sieh dir 1 weiteres Video an: alles in Pro einen Tag kostenlos
+1973	Diesen Slot überspringen, „{1}“ jetzt beginnen
+1974	, {1} vor deinem Plan
+1975	Diesen Slot überspringen und schlafen gehen
+1976	Diesen Slot überspringen, den nächsten jetzt beginnen
+1977	Der nächste Slot hat begonnen
+1978	Früh schlafen
+1979	Früh schlafen gehen?
+1980	Noch nicht
+1981	Verpasster Wecker
+1982	Dieser Wecker hat nicht geklingelt, weil Android die App geschlossen hatte. Er ist jetzt wieder gestellt.
+1983	Sie wurde über App-Info (Beenden erzwingen) geschlossen.
+1984	Android hat sie beim Wechseln des Nutzers gestoppt.
+1985	Sie ist abgestürzt.
+1986	Sie reagierte nicht mehr und Android hat sie geschlossen.
+1987	Android hat sie geschlossen, um Speicher freizugeben.
+1988	Android hat sie geschlossen, weil eine Berechtigung geändert wurde.
+1989	Sie wurde zum Aktualisieren geschlossen.
+1990	Android hat sie geschlossen, weil sie aus- oder eingeschaltet wurde.
+1991	Android hat sie geschlossen, weil sie zu viel vom Telefon beanspruchte.
+1992	Sie konnte nicht starten.
+1993	Android hat sie geschlossen, weil etwas, das sie braucht, gestoppt wurde.
+1994	Android hat sie beendet.
+1995	Sie wurde geschlossen.
+1996	Android löscht jeden Wecker einer App, wenn sie auf diese Weise geschlossen wird, daher waren die Wecker und der Live-Hintergrund weg, bis du zurückkamst. Jetzt sind sie wieder an ihrem Platz.
+1997	Android behält die Wecker einer App, die auf diese Weise stoppt. Sie wurden geprüft und sind an ihrem Platz.
+1998	Der Schlaf sollte um {1} beginnen. Wenn du jetzt schlafen gehst, endet „{2}“ hier und dein Weckruf bleibt wie geplant.
+1999	Dein Tag sollte um {1} beginnen. Beginne ihn jetzt, und „{2}“ beginnt früher. Es endet trotzdem um {3}, bekommt also die übrige Zeit.
+2000	Früh aufwachen?
+2001	Früh schlafen gehen?
+2002	der erste Slot
+2003	Meinen Tag jetzt beginnen
+2004	Früh aufgewacht
+2005	{1} beginnt um {2} statt um {3} (du bist früh aufgewacht)
+2006	Android hat die App geschlossen und den für {1} gestellten Wecker gelöscht. Er ist jetzt wieder gestellt.
+2007	Zuletzt hat Android die App beendet: {1}
+2008	Android entfernt einen Live-Hintergrund, wenn die App über App-Info geschlossen wird. Der Startbildschirm zeigt deinen Tag weiterhin. Hole den Hintergrund für den Sperrbildschirm und die zuletzt verwendeten Apps zurück.
+2009	Hintergrund
+2010	Dein Tageshintergrund ist weg
+2011	Nur der Sperrbildschirm zeigt deinen Tag
+2012	Dein Tageshintergrund ist nicht gesetzt
+2013	Er zeigt deinen Tag auf dem Sperrbildschirm und in den zuletzt verwendeten Apps. Android bittet dich, einmal zu bestätigen.
+2014	Zurückholen
+2015	Deinen Tageshintergrund zurückholen
+2016	Deinen Tageshintergrund festlegen
+2017	An. Noch ist nichts gesperrt oder pausiert, also wird nichts überwacht.
+2018	Hält noch nicht: erlaube unten den Nutzungszugriff.
+2019	Hält noch nicht: erlaube unten „Über anderen Apps anzeigen“.
+2020	Hält noch nicht: erlaube die zwei Dinge unten.
+2021	An: noch ist nichts gesperrt oder pausiert
+2022	Braucht deine Erlaubnis: Sperren halten nur von diesem Startbildschirm aus
+2023	Sperren halten, egal von wo die App geöffnet wird.
+2024	Pausen gelten, egal von wo die App geöffnet wird.
+2025	Vorerst halten Sperren nur, wenn du eine App von diesem Startbildschirm aus öffnest.
+2026	Vorerst funktionieren Pausen nur, wenn du eine App von diesem Startbildschirm aus öffnest.
+2027	Erlaube die zwei Dinge in der Karte Starke Sperre in den Einstellungen des Startbildschirms, und sie halten überall.
+2028	Lass deine Sperren überall halten
+2029	Deine Sperren halten nur auf dem Startbildschirm
+2030	Eine App kann trotzdem über Zuletzt verwendet oder App-Info geöffnet werden.
+2031	Erlaube, was Android verlangt, und eine Sperre hält, egal von wo die App geöffnet wird.
+2032	Überall halten lassen
+2033	„Über anderen Apps anzeigen“ erlauben?
+2034	Damit eine Sperre hält, wenn eine App über Zuletzt verwendet, App-Info oder eine Benachrichtigung geöffnet wird, zeigt Dinacharya Launcher seinen Sperrbildschirm vor dieser App.
+2035	Android bittet dich, das zu erlauben.
+2036	Damit eine Sperre hält, wenn eine App über Zuletzt verwendet, App-Info oder eine Benachrichtigung geöffnet wird, muss er außerdem sehen, welche App vorne ist.
+2037	Nur der Name dieser App wird mit deiner eigenen Liste gesperrter Apps verglichen.
+2038	Nichts wird gespeichert oder gesendet.
+2039	Eine Sperre, die nur funktioniert, wenn du eine App von diesem Startbildschirm aus öffnest, lässt sich leicht umgehen: Öffne die App stattdessen über Zuletzt verwendet oder App-Info.
+2040	Mit eingeschalteter starker Sperre hält Dinacharya Launcher auch eine App, die über Zuletzt verwendet, App-Info, eine Benachrichtigung, ein Widget oder eine andere Start-App geöffnet wird, und eine App, die schon offen ist, wenn eine Sperre beginnt.
+2041	Sie startet von selbst, sobald etwas gesperrt oder pausiert ist.
+2042	Telefon, Einstellungen, Tastatur und Systembildschirme werden nie blockiert.
+2043	Sie zeigt eine kleine Benachrichtigung, solange sie läuft.
+2044	Sie schaut nur auf den Namen der vordersten App, auf diesem Telefon, und speichert oder sendet nichts.
+2045	Wenn dein Telefon Hintergrund-Apps zum Akkusparen stoppt und die Sperre nicht mehr hält, erlaube Dinacharya Launcher in den Akkueinstellungen des Telefons, im Hintergrund zu laufen.
+2046	Die starke Sperre ist an, daher hält eine Sperre auch eine App, die über Zuletzt verwendet, App-Info, eine Benachrichtigung, ein Widget oder eine andere Start-App geöffnet wird, und eine, die offen ist, wenn die Sperre beginnt.
+2047	Vorerst hält eine Sperre nur, wenn du eine App von diesem Startbildschirm aus öffnest.
+2048	Erlaube die zwei Dinge in der Karte Starke Sperre unten, und sie hält auch eine App, die über Zuletzt verwendet, App-Info, eine Benachrichtigung, ein Widget oder eine andere Start-App geöffnet wird, und eine, die offen ist, wenn die Sperre beginnt.
+2049	Sperren funktionieren, wenn du eine App von diesem Startbildschirm aus öffnest.
+2050	Sie können keine App aufhalten, die schon offen ist, oder eine, die über Zuletzt verwendet, eine Benachrichtigung oder eine andere Start-App geöffnet wird.
+2051	Die starke Sperre unten schon.
+2052	Damit sie halten, egal wie sie geöffnet werden, erlaube die zwei Dinge in der Karte Starke Sperre unten.
+2053	Ohne Streng kannst du eine Sperre trotzdem brechen: Warte 30 Sekunden und tippe einen Satz.
+2054	Eine strenge Sperre lässt sich nicht brechen und nicht ändern, solange sie hält.
+2055	Heute ist schon ein freier Tag
+2056	＋  Ziel für morgen
+2057	Name des Ziels (optional)
+2058	Neues Ziel für morgen
+2059	Der Zeitplan für morgen hat keinen Slot, für den du ein Ziel setzen kannst. Füge zuerst einen Slot im Tab Routine hinzu.
+2060	Wie deine eigene Zeile verwendet wird
+2061	Als Zitat angezeigt
+2062	Getippt, um den Tag freizunehmen
+2063	Getippt, um den Tag zu beginnen
+2064	Für beides getippt
+2065	Eine Zeile, die du tippst, wird nur dort verwendet, wo diese Aufgabe auf Tippen eingestellt ist, und bei 80 Buchstaben abgeschnitten.
+2066	Deine eigene Zeile (optional)
+2067	Du tippst:  „{1}“
+2068	Für wann?
+2069	Fortschritt
+2070	Alle Ziele erreicht
+2071	{1} von {2} Zielen
+2072	Noch {1}
+2073	Plan ändern
+2074	„{1}“ fortsetzen
+2075	Weitermachen bis
+2076	Dann beginnt „{1}“ um {2}.
+2077	Das ersetzt den Slot für heute. Die Slots davor und danach bleiben, wie sie sind.
+2078	Das ändert diesen Slot nur für heute. Die Slots davor und danach bleiben, wie sie sind.
+2079	Für heute speichern
+2080	Tippe zuerst einen Namen
+2081	Vibration
+2082	Lautlos
+2083	Zugriff auf Bitte nicht stören
+2084	Einstellungen öffnen
+2085	Öffne den Zugriff auf Bitte nicht stören in den Einstellungen deines Telefons
+2086	Ruhe während
+2087	Bibliotheks- und Ruhemodus
+2088	Ruhemodus
+2089	Der Bibliotheksmodus ist aus
+2090	keine Ruheregeln
+2091	1 Ruheregel
+2092	{1} Ruheregeln
+2093	1 Regel
+2094	{1} Regeln
+2095	Lass das Telefon von selbst klingeln, vibrieren, auf lautlos gehen oder Bitte nicht stören einschalten: zu bestimmten Zeiten an Tagen deiner Wahl, während eines Aktivitätstyps (wie Lernen) oder nur, wenn beides zutrifft. Wenn eine Regel endet, kehrt das Telefon in seinen vorherigen Zustand zurück, außer du hast es zwischenzeitlich selbst geändert. Überschneiden sich Regeln, gewinnt die leiseste.
+2096	Noch keine Ruheregeln.
+2097	Eine Ruheregel hinzufügen
+2098	Mehr Regeln sind nicht möglich
+2099	Nötig für Lautlos und Bitte nicht stören. Bis dahin vibriert das Telefon nur
+2100	Klingeln
+2101	BNS
+2102	Bitte nicht stören
+2103	Name, zum Beispiel Lernzeit
+2104	Das Telefon
+2105	Wann
+2106	Zwischen
+2107	Auch im Bibliotheksmodus
+2108	Neue Ruheregel
+2109	Ruheregel
+2110	Der Klingelton wird aufgedreht, solange die Regel gilt.
+2111	Der Klingelton ist aus: kein Ton und keine Vibration.
+2112	Bitte nicht stören (nur Priorität): Benachrichtigungen anderer Apps werden zurückgehalten, und Anrufe von Personen, die dein Telefon zulässt, klingeln weiterhin.
+2113	Der Klingelton vibriert nur, solange die Regel gilt.
+2114	Gilt, wann immer ein Slot der gewählten Typen läuft, zu jeder Uhrzeit.
+2115	Gilt nur, wenn ein Slot der gewählten Typen innerhalb der festgelegten Zeiten läuft.
+2116	Gilt zu den Zeiten, die du festlegst, egal was du tust.
+2117	Eine Pause, ein freigenommener Slot und die Zeit zwischen Slots zählen nicht.
+2118	Um ganz lautlos zu werden oder Bitte nicht stören zu nutzen, braucht Android deine Erlaubnis, das zu ändern. Dinacharya Launcher nutzt sie nur dafür und liest nie deine Benachrichtigungen. Bis du sie erlaubst, vibriert das Telefon nur.
+2119	Während
+2120	oder
+2121	Bibliotheksmodus
+2122	Noch an nach der Uhr bis {1}. Schalte die festen Zeiten aus, um ihn zu stoppen.
+2123	Bibliotheksmodus und Ruheregeln für den Klingelton
+2124	Keine Antwort
+2125	KEINE ANTWORT
+2126	Noch keine Antwort. Der Slot beginnt, wenn du antwortest.
+2127	Den Plan für diesen Slot ändern
+2128	Wähle eins. Das ändert nur heute. Deine gespeicherte Routine bleibt, wie sie ist.
+2129	Slot ersetzen
+2130	Vorherigen Slot fortsetzen
+2131	Slot tauschen mit
+2132	Namen tauschen (Zeiten bleiben)
+2133	Plätze und Zeiten tauschen
+2134	Der Rest des Slots kehrt zu deinem gespeicherten Plan zurück.
+2135	Diese Routine ändern oder eine neue erstellen?
+2136	Diese Routine ändern
+2137	Eine neue Routine erstellen
+2138	Der Schlaf liegt jetzt außerhalb von 4 bis 12 Stunden.
+2139	Die Minuten werden den Slots direkt unter diesem entnommen, damit der Tag 24 Stunden bleibt.
+2140	Funktionsübersicht
+2141	Jede Funktion
+2142	Tippe auf eine Funktion, um zu lesen, was sie tut und wie du sie einrichtest. Die Schaltfläche darunter öffnet die richtige Stelle.
+2143	Startbildschirm und Hintergrund
+2144	Dein Tag ist dein Startbildschirm: die Uhrzeit, das Datum und jeder Slot, wobei der aktuelle Slot hervorgehoben ist. Wische nach oben für alle Apps, nach unten für Benachrichtigungen, nach links für die Kamera und nach rechts für das Telefon. Einrichten: Mache ihn in Einstellungen > Startbildschirm zu deiner Start-App und bestätige den Hintergrund einmal. Verknüpfung ändert die Wischer nach links und rechts, App-Liste ändert die Liste, und Ausgeblendete Apps hält Apps daraus fern.
+2145	Routine und Slots
+2146	Deine Routine ist eine Liste von Slots, die immer 24 Stunden ergibt. Tippe auf einen Slot, um Name, Typ, Untertyp und Länge zu ändern. Verlängere, füge hinzu oder lösche einen Slot, und die Minuten kommen aus dem Schlaf oder gehen dorthin zurück; er bleibt zwischen 4 und 12 Stunden. Aufstehen und Schlaf sind immer da, und ein Slot dauert mindestens 5 Minuten. Einrichten: Öffne den Tab Routine und wähle deine Startzeit. Ziehe ≡, um einen Slot zu verschieben, wische nach links zum Löschen, nach rechts, um darunter einen hinzuzufügen.
+2147	Routinen für Wochenende, Prüfungen und einen Tag
+2148	Behalte eine andere Routine für Wochenenden, Prüfungstage oder nur für morgen. Wecker, Startbildschirm und Berichte folgen jeden Tag der richtigen. Einrichten: Füge im Tab Routine eine weitere Routine hinzu und tippe auf die Tage, an denen sie gilt, oder füge eine Routine für einen Tag hinzu. Zusätzliche Routinen gehören zu Pro.
+2149	Jeder Slot kann beim Start klingeln, vibrieren, eine stille Benachrichtigung zeigen oder nichts tun, und er fragt, ob du weitermachst oder den Plan änderst. Der Tagesstart-Wecker klingelt weiter, bis du deinen Tag beginnst, mit einer optionalen Aufgabe. Zur Schlafenszeit fragt er, wann du wirklich eingeschlafen bist. Einrichten: Schalte die Wecker über die Karte Alarme auf Start ein, öffne dann Einstellungen > Alarme. Die Checkliste zeigt alles, was fehlt, und der Testwecker klingelt in 10 Sekunden.
+2150	Wenn ein Slot beginnt oder über die Karte auf Start, tippe auf Plan ändern und wähle: den Slot durch etwas anderes ersetzen (wähle Typ und Untertyp), den vorherigen Slot fortsetzen oder ihn mit einem anderen Slot tauschen, nach Name oder nach Platz und Zeit. Ändere nur ein paar Minuten oder den ganzen Slot. Der Rest des Slots kehrt zu deinem gespeicherten Plan zurück. Einrichten: Nichts einzuschalten, und deine gespeicherte Routine wird nicht verändert.
+2151	Pausen und früher fertig
+2152	Mach mit − und + eine Pause oder bis zum Ende des Slots, und tippe auf Zurück an die Arbeit, um sie zu beenden. Um einen Slot früher zu beenden, tippe auf Fertig: ruh dich aus, beginne den nächsten Slot sofort oder starte eine neue Aktivität. Um zu ändern, wie lange der heutige Slot läuft, tippe auf Zeit anpassen und nimm die Minuten von einem späteren Slot oder gib sie einem. Einrichten: All das findest du unter dem laufenden Slot im Tab Start.
+2153	Aufgaben und Ziele
+2154	Gib einem Slot seine eigene Aufgabenliste. Aufgaben können sich wiederholen und erscheinen auf deinem Startbildschirm, solange der Slot läuft. Ein Tagesziel für einen Slot füllt sich, wenn du Slots dieses Typs einhältst, und Tage in Folge ergeben eine Serie. Einrichten: Füge Aufgaben unter dem Slot im Tab Start hinzu und lege Ziele im Tab Einblicke mit der Taste + fest. Ziele gehören zu Pro.
+2155	Wähle die Apps, die dich ablenken. Während der Fokuszeiten warten sie ein paar Sekunden, bevor sie sich öffnen, und Trotzdem öffnen ist immer da. Pro fügt strenge Pausen, Tageslimits, beliebig viele Apps und spielerische Pausen hinzu: eine schnelle Rechenaufgabe, einen Satz, langsames Atmen oder zu sagen, warum. Einrichten: Einstellungen > Fokus und Sperren > Fokus.
+2156	Gesperrte Apps und die starke Sperre
+2157	Sperre die Apps, die deine Zeit fressen, etwa eine Gruppe Soziales, für Stunden deiner Wahl, für die nächste Stunde oder während ein Aktivitätstyp wie Lernen läuft. Brich eine Sperre, indem du 30 Sekunden wartest und einen Satz tippst; strenge Sperren lassen sich nicht brechen. Die starke Sperre lässt Sperren halten, egal von wo eine App geöffnet wird, und braucht Nutzungszugriff und „Über anderen Apps anzeigen“. Einrichten: Einstellungen > Fokus und Sperren > Gesperrte Apps.
+2158	Der Bibliotheksmodus hält jeden Wecker still, nur mit Vibration. Ruheregeln stellen den Klingelton nach Zeit oder Aktivitätstyp auf Klingeln, Vibration, Lautlos oder Bitte nicht stören. Einrichten: Einstellungen > Fokus und Sperren > Bibliotheks- und Ruhemodus.
+2159	Einblicke und Berichte
+2160	Jeder Tag bekommt einen Wert, mit deiner Zeit nach Aktivitätstyp und nach App. Der Bericht von heute ist kostenlos. Pro fügt jeden gespeicherten Tag, die Wochenansicht, tiefere Analyse, Vorschläge und jeden Tag als PDF zum Speichern oder Teilen hinzu. Einrichten: Öffne den Tab Einblicke. Um zu sehen, wann du das Telefon während eines Slots in die Hand nimmst, schalte Einstellungen > Fokus und Sperren > Telefonnutzung in Slots ein.
+2161	Backup und Wiederherstellung
+2162	Melde dich mit Google an, um deine Routinen, Einstellungen, Aufgaben und Berichte in einem privaten Bereich deines eigenen Google Drive zu sichern. Wähle Täglich, Wöchentlich oder Monatlich; eine Änderung wird außerdem wenige Minuten später gesichert. Melde dich auf einem neuen Telefon an und tippe auf Wiederherstellen. Einrichten: Öffne den Tab Sicherung.
+2163	Aussehen, Design und Sprache
+2164	Wähle Hell, Nacht oder Automatisch für das Tagesplakat und eine Farbvariante: Türkis ist kostenlos, Pro fügt den Rest hinzu. Du kannst auch die Uhr, die Telefonzeit und den Abstand ändern. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Einrichten: Einstellungen > Startbildschirm > Aussehen des Startbildschirms und Einstellungen > Sprache.
+2165	Kostenlos bietet den Startbildschirm, Wecker, Aufgaben, den Bericht von heute, eine pausierte App und eine gesperrte App, mit kleiner Werbung auf einigen Bildschirmen des Dashboards. Pro entfernt die Werbung und öffnet Ziele, jeden gespeicherten Tag, mehr Pausen und Sperren, zusätzliche Routinen und alle Farbvarianten. Wenn es angeboten wird, kannst du Pro zuerst testen: Sieh dir ein paar kurze Videos an, und alles in Pro öffnet sich für einen Tag. Einrichten: die Pro-Karte oben in den Einstellungen.
+2166	Berechtigungen und Problembericht
+2167	Wecker, Hintergrund und Sperren brauchen ein paar Berechtigungen: Benachrichtigungen, genaue Wecker, den Weckerbildschirm über dem Sperrbildschirm, Nutzungszugriff und „Über anderen Apps anzeigen“. Die Checkliste zeigt, was fehlt. Einrichten: Einstellungen > Berechtigungen oder Telefoneinstellungen prüfen. Wenn etwas schiefgeht, kopiere den Problembericht aus der Hilfe und sende ihn an den Entwickler.
+2168	Den Plan ändern, nur für heute
+2169	Pausen, Aufgaben und Ziele
+2170	Mach es zu deinem
+2171	Lege deine Aufstehzeit fest und gliedere den Tag in Slots: Lernen, Pause, Mahlzeiten und mehr. Der Tag ergibt immer 24 Stunden: Verlängere, füge hinzu oder lösche einen Slot, und die Minuten kommen aus dem Schlaf oder gehen dorthin zurück; er bleibt zwischen 4 und 12 Stunden. Aufstehen und Schlaf sind immer da, und ein Slot dauert mindestens 5 Minuten. Behalte eine Routine für Werktage und andere für Wochenenden, Prüfungstage oder nur für morgen. Öffne das Dashboard, um sie zu bearbeiten.
+2172	Wenn ein Slot beginnt, tippe auf Plan ändern. Ersetze den Slot durch etwas anderes, mach mit dem vorherigen Slot weiter oder tausche ihn mit einem anderen Slot, nach Name oder nach Platz und Zeit. Ändere nur ein paar Minuten oder den ganzen Slot. Der Rest des Slots kehrt zu deinem gespeicherten Plan zurück, und deine gespeicherte Routine wird nie verändert.
+2173	Mach mit − und + eine Pause oder bis zum Ende des Slots und beende sie früher, wenn du bereit bist. Gib einem Slot seine eigene Aufgabenliste: Aufgaben können sich wiederholen und erscheinen auf deinem Startbildschirm, solange der Slot läuft. Setze ein Tagesziel für einen Slot und halte eine Serie.
+2174	Sperre die Apps, die deine Zeit fressen, für Stunden, die du wählst: jeden Tag oder an einigen Tagen, oder nur für die nächste Stunde. Eine gesperrte App ist in der Liste ausgegraut, und der Sperrbildschirm zeigt, wann sie wieder öffnet. Du kannst eine Sperre brechen, indem du eine halbe Minute wartest und einen Satz tippst. Kostenlos: eine Sperre mit einer App. Pro: Gruppen von Apps, so viele Sperren, wie du willst, und strenge Sperren, die sich nicht brechen lassen. Eine Gruppe kann auch nur während eines Aktivitätstyps wie Lernen sperren, nur wenn sowohl die Zeiten als auch die Aktivität zutreffen, oder im Bibliotheksmodus. Richte es in den Einstellungen des Startbildschirms ein. Die starke Sperre lässt jede Sperre halten, egal von wo eine App geöffnet wird.
+2175	Wähle Hell, Nacht oder Automatisch für das Tagesplakat und eine Farbvariante: Türkis ist kostenlos, Pro fügt den Rest hinzu. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Der Bibliotheksmodus und Ruheregeln halten dein Telefon in den gewählten Slots still. Einstellungen > Funktionsübersicht erklärt jede Funktion und wie du sie einrichtest.
+2176	Jede Funktion und wie du sie einrichtest
+2177	Ganzer Slot
+2178	10 Min.
+2179	Kapitel 3 lesen
+2180	Übungsfragen
+2181	Notizen wiederholen
+2182	Ziel: 2 Std. Lernen
+2183	5 Tage in Folge
+2184	Zeit anpassen
+2185	„{1}“ endet um {2}. Nur heute.
+2186	Zeit nehmen von
+2187	Zeit geben an
+2188	Weniger Zeit
+2189	bis zu {1} Min.
+2190	keine
+2191	„{1}“ hat keine Zeit abzugeben.
+2192	„{1}“ kann nicht mehr Zeit nehmen.
+2193	„{1}“ endet um {2} statt um {3}.
+2194	„{1}“ wird zu {2} Min.
+2195	Die Slots dazwischen verschieben sich um {1} Min. später.
+2196	Die Slots dazwischen verschieben sich um {1} Min. früher.
+2197	Anwenden
+2198	Dieser Slot kann jetzt nicht angepasst werden
+2199	„{1}“ endet jetzt um {2}
+2200	„{1}“ früher beenden?
+2201	„{1}“ sollte um {2} enden. „{3}“ endet weiterhin um {4}, also bekommt es die verbleibende Zeit.
+2202	Ja, beenden
+2203	„{1}“ starten
+2204	Ausruhen
+2205	Neue Aktivität
+2206	Ruhepause beginnen
+2207	Dir bleiben {1} Min. in „{2}“.
+2208	Ruhepause bis {1}. Dann beginnt „{2}“ und endet um {3}.
+2209	Ruhepause bis {1}.
+2210	Was machst du?
+2211	Wie lange
+2212	Min. aus der verbleibenden Zeit
+2213	Min. von „{1}“ genommen
+2214	Dauert {1} Min., bis {2}.
+2215	Dann beginnt „{1}“ und endet um {2} ({3} Min.).
+2216	Eine Aufgabe braucht mindestens {1} Min.
+2217	Es braucht mindestens {1} Min.
+2218	„{1}“ endet jetzt.
+2219	Der Slot geht danach weiter und behält sein Ende.
+2220	Zurück um {1}, wenn dieser Slot endet.
+2221	Lass es bis zu einer Zeit deiner Wahl weiterlaufen. Dann beginnt „{1}“.
+2222	„{1}“ läuft bis {2}. Dann beginnt „{3}“.
+2223	ganzer Slot
+2224	in {1} Min.
+2225	Erst ausruhen
+2226	Ruh dich eine Weile aus, dann beginnt „{1}“. Ich frage dann noch einmal.
+2227	Ersetzen
+2228	Tauschen
+2229	Namen tauschen
+2230	Plätze tauschen
+2231	Das ändert nur heute. Der Rest des Slots geht zurück zu deinem gespeicherten Plan.
+2232	In der Ruhepause
+2233	Beginnt später
+2234	Jetzt
+2235	Als Nächstes
+2236	Ruhepause bis {1}  ·  noch {2}
+2237	Beginnt um {1}  ·  in {2}
+2238	Beginnt jetzt
+2239	Du wolltest später beginnen
+2240	Dein Tag beginnt
+2241	„{1}“ überspringen?
+2242	Es wird für heute weggelassen und du gehst schlafen. Deine gespeicherte Routine ändert sich nicht.
+2243	Es wird für heute weggelassen und der nächste Slot beginnt jetzt. Deine gespeicherte Routine ändert sich nicht.
+2244	Es wird für heute weggelassen und „{1}“ beginnt jetzt. Deine gespeicherte Routine ändert sich nicht.
+2245	Untertyp
+2246	Getauscht mit {1}
+2247	{1} für {2} Min., dann zurück zum Plan
+2248	App-Farben
+2249	Graphite & Amber
+2250	Weiß & Schwarz
+2251	Dunkles Glas mit warmem Bernstein
+2252	Hell und klar, mit Schwarz
+2253	Wähle, wie die ganze App aussieht. Der Hintergrund hat sein eigenes Hell-, Nacht- und Auto-Aussehen, unter Aussehen des Startbildschirms.
+2254	Weiß & Schwarz gehört zu Pro.
+2255	Das Weiß-&-Schwarz-Aussehen der App
+2256	Wähle, wie die ganze App aussieht: Graphite & Amber, dunkles Glas mit warmem Bernstein, oder Weiß & Schwarz, ein helles Aussehen mit Schwarz. Graphite & Amber ist kostenlos. Weiß & Schwarz gehört zu Pro oder ist einen Tag kostenlos, wenn du die kurzen Videos ansiehst. Der Hintergrund behält sein eigenes Hell-, Nacht- und Auto-Aussehen. Einstellen: Einstellungen > App-Farben.
+2257	Graphite & Amber, ausgewählt
+2258	Weiß & Schwarz, ausgewählt
+2259	Weiß & Schwarz, gehört zu Pro
+2260	Graphite & Amber und Weiß & Schwarz
+2261	Startzeit
+2262	Endzeit
+2263	Stunde
+2264	Minute
+2265	Datum wählen
+2266	Voriger Monat
+2267	Nächster Monat
+2268	Früher, keine Antwort
+2269	Jetzt starten
+2270	Dann
+2271	Dann: Schlaf
+2272	Jetzt starten oder tippen zum Auswählen.
+2273	Vor dem nächsten Slot ist dafür kein Platz
+2274	Du hast auf den Alarm nicht geantwortet. Starte es jetzt, so lange du willst; „{1}“ geht danach weiter und der Rest deines Tages bleibt, wie er ist.
+2275	„{1}“ bis {2}, dann „{3}“ bis {4}.
+2276	Seine volle Länge: {1}
+2277	„{1}“ für {2} Min., dann „{3}“
+2278	Ruhe bis 9:00
+2279	Tagesalarme
+2280	Handyzeit und App-Limits
+2281	Apps pausieren und sperren
+2282	Stilles Handy
+2283	Klingelt, wenn jeder Teil deines Tages beginnt, und stellt eine kurze Frage.
+2284	Sieh, wohin deine Handyzeit geht, und lege für jede App ein Tageslimit fest.
+2285	Eine Pause vor Apps, die dich ablenken, und eine Sperre, wenn du dich konzentrieren musst.
+2286	Dein ganzer Tag auf dem Startbildschirm und dem Sperrbildschirm, sonst nichts.
+2287	Schaltet dein Handy in den Stunden und Slots stumm, die du wählst.
+2288	Benachrichtigungen
+2289	genaue Alarme
+2290	Alarm auf dem Sperrbildschirm
+2291	Akku
+2292	Hintergrundaktivität
+2293	Nutzungszugriff
+2294	Anzeige über anderen Apps
+2295	Start-App
+2296	Hintergrundbild
+2297	Alarme auf dem Bildschirm erscheinen lassen
+2298	Auf die Minute genau klingeln
+2299	Den Alarm über dem Sperrbildschirm öffnen
+2300	Dinacharya wach halten
+2301	Deine Handynutzungszeit sehen
+2302	Sperren vor anderen Apps halten
+2303	Dinacharya dein Handy stummschalten lassen
+2304	Zu deinem Startbildschirm machen
+2305	Deinen Tag auf den Sperrbildschirm legen
+2306	Dinacharya zeigt jeden Alarm als Benachrichtigung, auch über dem Sperrbildschirm. Wenn du ablehnst, kann nichts klingeln.
+2307	Android lässt eine App nur dann auf die Minute genau klingeln, wenn du es erlaubst. Ohne das kann ein Alarm Minuten zu spät kommen.
+2308	Wenn dein Handy gesperrt ist, öffnet sich die Frage von selbst, du musst also nicht erst entsperren. Überspringst du sie, bekommst du stattdessen eine Benachrichtigung.
+2309	Manche Handys schicken Apps schlafen, um Akku zu sparen, und eine schlafende App verpasst ihren Alarm. Stelle ihre Akkunutzung auf „Uneingeschränkt“.
+2310	Der Hersteller deines Handys hat eigene Akkuregeln, die Apps schließen können. Erlaube Dinacharya, im Hintergrund weiterzulaufen.
+2311	Android gibt nur dann weiter, welche App geöffnet ist und wie lange, wenn du den Nutzungszugriff erlaubst. Das wird nur auf diesem Handy gelesen und nie irgendwohin gesendet.
+2312	Damit eine Sperre auch hält, wenn eine App aus den zuletzt verwendeten oder per Benachrichtigung geöffnet wird, zeigt Dinacharya seinen Sperrbildschirm vor dieser App.
+2313	Der Zugriff auf „Bitte nicht stören“ lässt Ruhezeiten das Handy wirklich stummschalten. Ohne ihn kann das Handy nur auf Vibration gestellt werden.
+2314	Ein Druck auf Home zeigt dann deinen Tag. Du kannst jederzeit in den Android-Einstellungen zu deinem alten Startbildschirm zurückkehren.
+2315	Zeigt deinen Tag als Hintergrundbild, auf dem Sperrbildschirm und in den zuletzt verwendeten Apps. Android bittet dich einmal um Bestätigung.
+2316	Benachrichtigungen erlauben
+2317	Zeig mir, wie
+2318	Start-App wählen
+2319	Hintergrundbild festlegen
+2320	Einstellung öffnen
+2321	Braucht
+2322	Funktionen
+2323	Was soll Dinacharya für dich tun?
+2324	Funktion hinzufügen oder reparieren
+2325	Schalte eine Funktion ein, und Dinacharya fragt nur nach dem, was sie braucht.
+2326	Wähle nur, was du willst. Dinacharya bittet dein Handy nur dann um eine Berechtigung, wenn eine gewählte Funktion sie braucht, und sagt dir vorher, warum.
+2327	Hier beginnen
+2328	Fragt nach
+2329	1 Funktion einrichten
+2330	{1} Funktionen einrichten
+2331	Du kannst jede Funktion später in den Einstellungen hinzufügen oder ändern.
+2332	Noch nicht erlaubt. Du kannst es erneut versuchen oder es vorerst überspringen.
+2333	Diese überspringen
+2334	Noch nichts einzurichten
+2335	Deine Funktionen sind bereit
+2336	Das ist in Ordnung. Füge jede Funktion später in den Einstellungen hinzu, und Dinacharya fragt dann nur nach dem, was nötig ist.
+2337	Das hast du gewählt. Was noch eine Einstellung braucht, kannst du jetzt oder später abschließen.
+2338	Bereit
+2339	Braucht noch eine Einstellung
+2340	1 Funktion noch abzuschließen
+2341	{1} Funktionen noch abzuschließen
+2342	Du hast sie gewählt, und jede braucht noch eine Einstellung. Jede öffnet eine kurze Seite, die erklärt, wofür sie ist.
+2343	Funktionen hinzufügen oder reparieren
+2344	Alles, was du gewählt hast, ist eingestellt
+2345	Füge jederzeit in den Einstellungen weitere Funktionen hinzu.
+2346	Eine gewählte Funktion, die noch eine Einstellung braucht, steht hier. Du kannst sie jetzt abschließen oder über die Einstellungen zurückkommen.
+2347	Wähle, was Dinacharya tut. Es fragt dein Handy nur nach dem, was jede Funktion braucht
+2348	Alarm läuft
+2349	Dinacharya ist nicht deine Start-App
+2350	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder auf manchen Handys, wenn die App über App-Info beendet wird (Beenden erzwingen). Ein Tipp holt Dinacharya zurück.
+2351	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder einer Neuinstallation, wenn eine andere Start-App gewählt wird, oder auf manchen Handys, wenn die App über App-Info beendet wird (Beenden erzwingen). Dinacharya Launcher wieder zu deiner Start-App machen?
+2352	Auf manchen Handys stellt das Schließen der App über App-Info (Beenden erzwingen) die Home-Taste auf den Launcher des Handys zurück. Öffne Dinacharya über sein Symbol und tippe auf Festlegen, um es zurückzuholen.
+2353	+5 Min.
+2354	Stopp
+2355	Hält den Alarm auf dem Bildschirm, bis du antwortest, und öffnet die Frage von selbst, wenn das Handy gesperrt ist.
+2356	Zeigt den Alarm als Banner oben an, während du eine andere App nutzt, damit du antworten oder ihn stoppen kannst.
+2357	Er erschien als Frage über dem Sperrbildschirm.
+2358	Er erschien als Banner, das bleibt, bis du antwortest.
+2359	Er erschien als Frage in der App.
+2360	Rest des Slots
+2361	Beginnt jetzt, um {1}. Die Zeit davor bleibt, wie sie war.
+2362	Für heute geändert von {1} auf {2}: {3}
+2363	Für heute geändert von {1} auf {2}: {3}, dann zurück zum Plan
+2364	Alle deine Apps sind noch da. Wische auf dem Startbildschirm nach oben für die Liste.
+2365	Deine Routine und Berichte bleiben auf deinem Handy. Keine Anmeldung nötig.
+2366	Du kannst jederzeit zu deinem alten Startbildschirm zurückwechseln.
+2367	Telefon, Notrufe, Einstellungen und Dinacharya werden nie gesperrt.
+2368	Mach es zu deiner Start-App und zum Hintergrundbild. Du kannst jederzeit zur alten zurückwechseln
+2369	Das ist dein Tag. Die Karte zeigt, was gerade läuft. Pause, Plan ändern und Zeit anpassen ändern nur heute; deine gespeicherte Routine bleibt, wie sie ist.
+2370	Das ist deine gespeicherte Routine. Eine Änderung hier bleibt, bis du sie wieder änderst. Um nur heute etwas zu ändern, nutze Plan ändern auf Start.
+2371	Hier siehst du, wie deine Tage liefen: was erledigt wurde, was verpasst wurde und wohin deine Handyzeit ging.
+2372	Ein Backup bewahrt deine Routine und deine Tage in deinem eigenen Google Drive auf, damit ein neues Handy dort weitermacht, wo dieses aufgehört hat.
+2373	Nichts hier ist endgültig. Alarme, Sperren und der Startbildschirm haben jeweils einen eigenen Bereich, und jeder lässt sich ändern oder ausschalten.
+2374	Verstanden
+2375	Alarme anzeigen
+2376	auf die Minute genau klingeln
+2377	über dem Sperrbildschirm öffnen
+2378	wach bleiben
+2379	weiterlaufen
+2380	die Nutzungszeit von Apps sehen
+2381	Sperren über Apps anzeigen
+2382	das Handy stummschalten
+2383	dein Startbildschirm sein
+2384	deinen Tag als Hintergrundbild zeigen
+2385	Was als Nächstes passiert
+2386	Android zeigt ein kleines Fenster. Tippe auf Zulassen.
+2387	Eine kurze Anleitung zeigt, wo du tippen musst, dann öffnet Android seine Akkuliste.
+2388	Android fragt, welche Start-App verwendet werden soll. Wähle Dinacharya. Du kannst es jederzeit zurückändern.
+2389	Android zeigt eine Vorschau. Tippe auf Hintergrund festlegen, um zu bestätigen.
+2390	Die Einstellungen deines Handys öffnen sich. Schalte Dinacharya ein und drücke dann Zurück.
+2391	Android öffnet eine Einstellungsseite. Finde Dinacharya, schalte es ein und drücke dann Zurück.
+2392	Schalte deine Tagesalarme ein
+2393	Noch etwas, bevor Alarme klingeln können
+2394	Wenn ein Teil deines Tages beginnt, hörst du einen Alarm und beantwortest eine kurze Frage: wie geplant weitermachen oder ändern. Nichts klingelt, bis du sie einschaltest.
+2395	Alarme sind an, aber dein Handy braucht zuerst dein Okay: {1}.
+2396	Einschalten
+2397	Google Play
+2398	Dinacharya bewerten
+2399	Eine Bewertung bei Google Play hilft anderen, die App zu finden. Es dauert nur ein paar Sekunden.
+2400	Eine Bewertung bei Google Play hilft anderen, die App zu finden. Es dauert nur ein paar Sekunden
+2401	Bei Google Play bewerten
+2402	Google Play konnte auf diesem Handy nicht geöffnet werden
+2403	Wähle, wie die ganze App aussieht: Dunkel, Glas mit warmem Bernstein; Hell, Weiß mit Schwarz; oder Systemstandard, der dem Dunkelmodus deines Handys folgt. Alle drei sind kostenlos. Der Hintergrund behält sein eigenes Hell-, Nacht- und Auto-Aussehen. Einstellen: Einstellungen > App-Farben.
+2404	Wähle, wie die ganze App aussieht: Dunkel, Glas mit warmem Bernstein; Hell, Weiß mit Schwarz; oder Systemstandard, der dem Dunkelmodus deines Handys folgt. Alle drei sind kostenlos. Der Hintergrund behält sein eigenes Hell-, Nacht- und Auto-Aussehen. Einstellen: Einstellungen > App-Farben
+2405	Bewerte die App bei Google Play
+2406	Systemstandard
+2407	Folgt deinem Handy
+2408	Systemstandard folgt dem Dunkelmodus deines Handys.
+2409	Systemstandard folgt dem Dunkelmodus deines Handys
+2410	Alle drei sind kostenlos.
+2411	Alle drei sind kostenlos
+2412	Feedback senden
+2413	Ideen, Probleme oder Fragen per E-Mail an den Entwickler
+2414	Problembericht per E-Mail senden
+2415	Wie alles funktioniert, Bericht senden oder kopieren
+2416	Keine E-Mail-App auf diesem Handy. Die Adresse und die Nachricht wurden kopiert: {1}
+2417	An {1} schreiben
+2418	Senden mit
+2419	Wenn etwas schiefgeht, öffne die Hilfe und sende den Problembericht per E-Mail an den Entwickler oder nutze Feedback senden.
+2420	Wenn etwas schiefgeht, öffne die Hilfe und sende den Problembericht per E-Mail an den Entwickler oder nutze Feedback senden
+2421	Einige Probleme wurden aufgezeichnet. Sende sie per E-Mail an den Entwickler oder kopiere sie.
+2422	Einige Probleme wurden aufgezeichnet. Sende sie per E-Mail an den Entwickler oder kopiere sie
+2423	Sende sie per E-Mail an den Entwickler oder kopiere sie.
+2424	Sende sie per E-Mail an den Entwickler oder kopiere sie
+2425	Support: {1}
+2426	Freunde einladen
+2427	Teile Dinacharya mit Freunden. Wenn ein Freund deinen Code verwendet und die App zu nutzen beginnt, bekommt ihr beide kostenlose Pro-Tage.
+2428	Dein Code
+2429	Teilen
+2430	Kopieren
+2431	Was du bekommst
+2432	Freunde 1 bis {1}: je {2} Tage Pro\nFreunde {3} bis {4}: je {5} Tage\nInsgesamt bis zu {6} Tage
+2433	Ein Freund zählt, sobald er die App an zwei verschiedenen Tagen genutzt hat. Jeder Freund kann einen Code verwenden, auf einem Handy.
+2434	Du hast den Code eines Freundes?
+2435	Gib ihn ein, um 7 Tage Pro kostenlos zu bekommen.
+2436	Code
+2437	Diesen Code verwenden
+2438	Gib zuerst den Code deines Freundes ein.
+2439	Einen Moment…
+2440	Dein Code ist noch nicht bereit. Prüfe deine Verbindung und versuche es erneut.
+2441	Diese App ist nicht auf diesem Handy. Wähle eine andere.
+2442	Freund einladen
+2443	Du hast {1} Tage Pro kostenlos bekommen
+2444	{1} von {2} Einladungen genutzt
+2445	{1} warten darauf, dass der Freund die App nutzt
+2446	Verbleibende kostenlose Pro-Tage: {1}
+2447	Der Einladungsserver ist nicht erreichbar. Bitte versuche es später erneut.
+2448	Das hat nicht geklappt. Bitte versuche es erneut.
+2449	Ein Freund ist beigetreten: Du hast {1} kostenlose Pro-Tage bekommen
+2450	Ich plane meinen Tag mit Dinacharya Launcher. Hol sie dir und nutze meinen Code {1} für 7 Tage Pro kostenlos: {2}
+2451	Teile deinen Code. Du und dein Freund bekommt kostenlose Pro-Tage
+2452	Mit einer Vorlage beginnen
+2453	Diese Routine teilen
+2454	Meinen Tag als Bild teilen
+2455	Routine einfügen
+2456	Die Slots von „{1}“ werden ersetzt und du kannst jeden bearbeiten. Du kannst das rückgängig machen.
+2457	„{1}“ folgt jetzt der Vorlage {2}.
+2458	Verwenden
+2459	Diese Routine konnte nicht geteilt werden
+2460	Kopiere zuerst eine geteilte Routine-Nachricht (oder deine Routine aus der Web-App)
+2461	Meine Tagesroutine „{1}“ in Dinacharya Launcher.\nSo nutzt du sie: Kopiere diese ganze Nachricht, öffne Dinacharya > Routine > Weitere Werkzeuge > Routine einfügen.\n\n{2}\n\nHol dir die App: {3}
+2462	MEIN TAG
+2463	Plane deinen Tag. Kostenlos bei Google Play.
+2464	+ {1} weitere
+2465	Das Bild konnte nicht erstellt werden
+2466	Meinen Tag teilen
+2467	UPSC Civil Services
+2468	Aufstehen um 5:00. Allgemeinwissen, Wahlfach, Antworten schreiben, aktuelle Themen, Probeprüfungen.
+2469	SSC / Banken
+2470	Aufstehen um 5:30. Quantitatives, logisches Denken, Englisch, Allgemeinwissen und täglich eine Probeprüfung.
+2471	Abschlussprüfungen (Schule)
+2472	Aufstehen um 6:00. Schule, Hausaufgaben, tägliches Lernen und Wiederholung.
+2473	JEE / NEET
+2474	Aufstehen um 5:30. Physik, Chemie, Mathe oder Biologie, Übungen und Tests.
+2475	Studium
+2476	Aufstehen um 6:30. Vorlesungen, Selbststudium, Training, Aufgaben und Freunde.
+2477	Berufstätige
+2478	Aufstehen um 6:00. Konzentriertes Arbeiten, Meetings, Lernen und Zeit mit der Familie.
+2479	Yoga & Pranayama
+2480	Zeitung & aktuelle Themen
+2481	Aktuelle Themen
+2482	Allgemeinwissen (GS)
+2483	Wahlfach
+2484	Antworten schreiben
+2485	Wiederholung & Notizen
+2486	Probeprüfung oder frühere Fragen
+2487	Probeprüfung
+2488	Morgen planen
+2489	Sport oder Laufen
+2490	Quantitative Übungen
+2491	Quantitatives
+2492	Logisches Denken
+2493	Allgemeinwissen
+2494	Vollständige Probeprüfung
+2495	Tee & Spaziergang
+2496	Auswertung der Probeprüfung
+2497	Vokabeln & Wiederholung
+2498	Schule
+2499	Hausaufgaben
+2500	Tee & Spielen
+2501	Mathe & Naturwissenschaften
+2502	Wiederholung & Schreibübung
+2503	Physik
+2504	Chemie
+2505	Mathe oder Biologie
+2506	Aufgaben üben
+2507	Wiederholung & Fehlerliste
+2508	Fertigmachen & Anfahrt
+2509	Vorlesungen
+2510	Vorlesungen oder Labor
+2511	Selbststudium
+2512	Sport oder Training
+2513	Aufgaben & Projekte
+2514	Aufgaben
+2515	Freunde & Hobbys
+2516	Fertigmachen & Pendeln
+2517	Pendeln
+2518	Konzentriertes Arbeiten
+2519	Meetings & E-Mails
+2520	Spaziergang
+2521	Heimweg
+2522	Lernen oder eigenes Projekt
+2523	„{1}“ hat heute schon begonnen und kann hier nicht geändert werden. Um heute etwas zu ändern, nutze Plan ändern im Tab Start.
+2524	Die strenge Routine ist an, daher kann die heutige Routine hier nicht geändert werden. Um heute etwas zu ändern, nutze Plan ändern im Tab Start.
+2525	AB MORGEN
+2526	Heute bleibt, wie es war. Die Änderung beginnt morgen.
+2527	Gespeichert
+2528	Strenge Routine
+2529	Ein Slot, der heute schon begonnen hat, kann im Tab Routine nicht geändert werden: Heute wird mit Plan ändern im Tab Start geändert, das ein Protokoll darüber führt. Slots, die noch nicht begonnen haben, und alle anderen Tage kannst du wie gewohnt bearbeiten. Du kannst eine Änderung immer ab morgen speichern.
+2530	Die ganze heutige Routine sperren
+2531	Wenn das an ist, kann nichts vom laufenden Tag im Tab Routine geändert werden, ob begonnen oder nicht. Änderungen für morgen und später werden nie blockiert.
+2532	Das ist deine gespeicherte Routine. Eine Änderung hier bleibt, bis du sie wieder änderst. Ein Slot, der heute schon begonnen hat, kann hier nicht geändert werden: Um heute etwas zu ändern, nutze Plan ändern im Tab Start.
+2533	Diese Änderung ab morgen speichern?
+2534	Strenge Routine ist an
+2535	Die heutige Routine kann von hier aus nicht geändert werden. Deine Änderung kann morgen beginnen, und heute bleibt genau, wie es ist.
+2536	„{1}“ hat heute schon begonnen, daher kann heute von hier aus nicht geändert werden. Deine Änderung kann morgen beginnen, und heute bleibt genau, wie es ist.
+2537	Heute kann hier nicht geändert werden
+2538	Deine Änderung
+2539	Um nur heute etwas zu ändern, nutze Plan ändern im Tab Start.
+2540	Ab morgen speichern
+2541	Verwerfen
+2542	Tagesbeginn: {1} → {2}
+2543	Einstellung für den Tagesbeginn geändert
+2544	Gelöscht: {1}
+2545	Hinzugefügt: {1}
+2546	{1}: {2} Min. → {3} Min.
+2547	{1}: Einstellungen geändert
+2548	Reihenfolge der Slots geändert
+2549	Routine geändert
+2550	Für Prüfungen
+2551	Für jeden Tag
+2552	Ausblenden
+2553	Wähle eine aus, dann ändere jeden Slot, den du willst.
+2554	Aufstehen um {1}
+2555	Vorlagen
+2556	Aus „{1}“
+2557	Meine Routine senden
+2558	Eine Nachricht mit einem Code für Freunde
+2559	Die heutigen Slots, bereit für WhatsApp
+2560	Einen Code verwenden, den dir jemand geschickt hat
+2561	Ersetzt die Slots von „{1}“. Du kannst es rückgängig machen.
+2562	Beispieltag
+2563	Der Tag, mit dem die App beginnt.
+2564	Vorerst ausgeblendet. Er kommt zurück, bis du deinen eigenen Plan erstellt hast.
+2565	Ein Freund hat dich eingeladen
+2566	Nutze seinen Code, um 7 Tage Pro kostenlos zu bekommen. Auch dein Freund bekommt Pro-Tage, sobald du die App an zwei verschiedenen Tagen genutzt hast.
+2567	7 Tage Pro holen
+2568	Dieser Code ist ungültig.
+2569	Du kannst deinen eigenen Code nicht verwenden.
+2570	Dieses Handy hat schon einen Einladungscode verwendet.
+2571	Zu viele Versuche. Bitte warte eine Minute und versuche es erneut.

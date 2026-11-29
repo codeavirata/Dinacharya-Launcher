@@ -26,10 +26,17 @@ public class LangFilesTest {
     static void ok(String n, boolean v) { System.out.println((v ? "PASS " : "FAIL ") + n); if (!v) fails++; }
 
     static final String DIR = "../app/src/main/assets/lang";
-    static final String[] CODES = {"hi", "mr", "gu", "bn", "ta", "te"};
+    static final String[] CODES = {"hi", "mr", "gu", "bn", "ta", "te", "fr", "it", "ru", "de", "es", "id", "pt", "ar"};
+    /** Languages written in Latin letters: there "no English left" means no common English words, since any word is made of A to Z. */
+    static final Set<String> LATIN = new HashSet<>(Arrays.asList("fr", "it", "de", "es", "id", "pt"));
+    static final Set<String> ENGLISH_WORDS = new HashSet<>(Arrays.asList("the", "and", "you", "your", "with", "this", "that", "will", "from",
+            "are", "not", "have", "when", "then", "what", "which", "there", "until", "free", "stay", "stays"));
+    static String curCode = "";
+    /** Names and words the same in several languages (an exam name, "app" in Spanish and Portuguese): allowed to come out as they went in. */
+    static final Set<String> SAME_OK = new HashSet<>(Arrays.asList("UPSC Civil Services", "1 app: Chrome"));
     /** English words that stay as they are in every language: names, and the apps used in the samples. */
     static final Set<String> KEEP = new HashSet<>(Arrays.asList("Dinacharya", "Launcher", "Pro", "Google", "Play", "Drive", "Android", "Chrome", "Maps",
-            "YouTube", "Pixel", "Wi", "Fi", "PDF", "UPSC", "Amit", "Singh", "Yoga", "WhatsApp"));
+            "Sunset", "Ocean", "Graphite", "Amber", "Lemon", "Civil", "Services", "YouTube", "Pixel", "Wi", "Fi", "PDF", "UPSC", "Amit", "Singh", "Yoga", "WhatsApp"));
     static final Pattern WORD = Pattern.compile("[A-Za-z]{3,}");
     static final Pattern MARK = Pattern.compile("\\{\\d+\\}");
 
@@ -378,7 +385,7 @@ public class LangFilesTest {
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             if ((c >= 0x0966 && c <= 0x096F) || (c >= 0x09E6 && c <= 0x09EF) || (c >= 0x0AE6 && c <= 0x0AEF) || (c >= 0x0BE6 && c <= 0x0BEF)
-                    || (c >= 0x0C66 && c <= 0x0C6F)) return true;
+                    || (c >= 0x0C66 && c <= 0x0C6F) || (c >= 0x0660 && c <= 0x0669) || (c >= 0x06F0 && c <= 0x06F9)) return true;
         }
         return false;
     }
@@ -386,7 +393,11 @@ public class LangFilesTest {
     static List<String> leftover(String s) {
         List<String> out = new ArrayList<>();
         Matcher m = WORD.matcher(s);
-        while (m.find()) if (!KEEP.contains(m.group())) out.add(m.group());
+        boolean latin = LATIN.contains(curCode);
+        while (m.find()) {
+            String w = m.group();
+            if (latin ? ENGLISH_WORDS.contains(w) : !KEEP.contains(w)) out.add(w);
+        }
         return out;
     }
 
@@ -399,6 +410,7 @@ public class LangFilesTest {
         ok("files: the picker offers " + offered, offered.equals(new HashSet<>(Arrays.asList(CODES))));
 
         for (String code : CODES) {
+            curCode = code;
             File f = new File(DIR, code + ".tsv");
             ok(code + ": the file is there", f.isFile());
             List<String[]> pairs;
@@ -427,7 +439,7 @@ public class LangFilesTest {
             for (String s : SAMPLES) {
                 String out = t.translate(s);
                 List<String> left = leftover(out);
-                if (!left.isEmpty() || out.equals(s)) {
+                if (!left.isEmpty() || (out.equals(s) && !SAME_OK.contains(s))) {
                     ok(code + ": no English left in: " + s.replace("\n", "\\n").substring(0, Math.min(60, s.replace("\n", "\\n").length())) + "  -> " + left, false);
                     if (++shown > 5) break;
                 }

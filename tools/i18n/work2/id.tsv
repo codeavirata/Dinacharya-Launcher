@@ -1,0 +1,2571 @@
+1	Pencadangan gagal
+2	Tidak ada iklan saat ini (kode {1}). Akan dicoba lagi sebentar lagi.
+3	Memuat iklan…
+4	Hapus iklan dengan Pro
+5	Alarm uji coba
+6	Jika Anda melihat dan mendengar ini, alarm Anda akan berfungsi.
+7	Alarm berfungsi di ponsel ini.
+8	Alarm sungguhan terlihat seperti ini dan menanyakan apakah Anda mengikuti jadwal. Tidak ada yang diubah di rutinitas Anda.
+9	Hentikan uji coba
+10	Slot berikutnya
+11	Hari Anda dimulai. {1} sampai {2}
+12	{1} sampai {2}
+13	Apakah Anda mengikuti jadwal?
+14	Ya, lanjutkan sesuai rencana
+15	Tidak, saya ingin mengubahnya
+16	Apa yang akan Anda lakukan sebagai gantinya?
+17	Ini hanya mengubah hari ini. Rutinitas tersimpan Anda tetap seperti semula.
+18	Simpan nama baru untuk hari ini
+19	Ketik nama, atau pilih Hilangkan
+20	Diubah untuk hari ini: {1}
+21	Hilangkan untuk hari ini
+22	Dihilangkan untuk hari ini
+23	Kembali
+24	Bertanya lagi
+25	Waktunya tidur
+26	Jam tidur yang direncanakan: {1}
+27	Apakah Anda akan tidur, atau perlu waktu lebih lama?
+28	Saya akan tidur
+29	Perlu waktu lebih lama
+30	Ingatkan lagi setelah berapa lama?
+31	atau ketik menit
+32	{1} mnt
+33	Ingatkan saya
+34	Pilih antara 1 dan 360 menit
+35	Saya akan bertanya lagi pukul {1}
+36	Tidur pukul {1}
+37	, {1} setelah rencana Anda
+38	Selamat malam. Saya akan membangunkan Anda pukul {1}.
+39	Atur alarm
+40	Kapan Anda ingin bangun?
+41	Jadwal normal
+42	Geser hari saya lebih lambat
+43	Lewati slot yang terlewat karena saya tidur
+44	Perubahan ini hanya untuk besok. Untuk mengubah rutinitas Anda secara permanen, ubah di aplikasi.
+45	Selamat malam. Alarm diatur untuk {1}
+46	Alarm diaktifkan
+47	Tidak ada yang berbunyi selama ini nonaktif.
+48	Notifikasi
+49	Pertanyaan alarm muncul di sini, juga di layar kunci.
+50	Alarm tepat waktu
+51	Berbunyi tepat pada menit slot dimulai, bukan terlambat beberapa menit.
+52	Layar alarm di atas layar kunci
+53	Membuka pertanyaan dengan sendirinya saat ponsel terkunci.
+54	Pop-up alarm diizinkan
+55	Menampilkan pertanyaan di atas layar saat Anda memakai ponsel.
+56	Tanpa batasan baterai
+57	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
+58	Izinkan aktivitas latar belakang
+59	Beberapa ponsel menghentikan aplikasi kecuali Anda mengizinkannya di pengaturan mereka sendiri.
+60	Cari Dinacharya Launcher dan izinkan mulai otomatis atau aktivitas latar belakang.
+61	Buka Baterai, lalu pilih Tidak dibatasi atau Izinkan aktivitas latar belakang.
+62	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Baterai
+63	Alarm
+64	Berbunyi saat sebuah slot dalam hari Anda dimulai
+65	Alarm terlewat
+66	Beginilah tampilan alarm. Ketuk untuk menghentikannya.
+67	{1} sampai {2}. Ketuk untuk menjawab.
+68	Akan tidur, atau perlu waktu lebih lama?
+69	Alarm (cadangan)
+70	Ketuk untuk menjawab.
+71	Pertanyaan waktu tidur
+72	Terlewat: {1}
+73	Alarm berbunyi selama lima menit. Jadwal Anda tidak diubah.
+74	Tidur
+75	Data belum cukup
+76	Sangat baik
+77	Baik
+78	Cukup
+79	Perlu ditingkatkan
+80	{1}  (kerja)
+81	Rutinitas Dinacharya
+82	Kamera
+83	Ponsel
+84	Cari
+85	Batal
+86	File cadangan berisi entri yang tidak terduga.
+87	File cadangan memiliki terlalu banyak entri.
+88	File cadangan terlalu besar.
+89	File cadangan rusak.
+90	Ini bukan cadangan Dinacharya Launcher.
+91	Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi terlebih dahulu.
+92	Cadangan tidak memiliki rutinitas yang bisa dibaca.
+93	Tidak dapat membuat folder untuk cadangan.
+94	Tidak dapat mengganti riwayat.
+95	Tidak dapat menyimpan pengaturan yang dipulihkan.
+96	Cadangan
+97	Hari-hari Anda, aman di Google Drive
+98	Cadangan Google Drive
+99	Cadangkan
+100	Akun Google
+101	Pengaturan
+102	Cadangkan ke Google Drive
+103	Cadangkan menggunakan
+104	Pulihkan
+105	Pulihkan dari Google Drive
+106	Cara masuk lainnya
+107	Periksa penyiapan masuk
+108	Masuk dengan kode
+109	Penyiapan masuk dengan kode (ID klien)
+110	Tidak pernah
+111	Hari ini
+112	Kemarin
+113	Cadangan terakhir: {1}
+114	Ukuran: {1}
+115	Ketuk Cadangkan untuk membuat yang pertama.
+116	Masuk untuk mulai mencadangkan.
+117	Memproses…
+118	Sudah masuk
+119	Ganti akun
+120	Keluar
+121	Belum masuk
+122	Masuk dengan Google
+123	Hanya Wi-Fi
+124	Wi-Fi atau data seluler
+125	Tidak bisa masuk
+126	Periksa penyiapan
+127	Tutup
+128	Gagal masuk.
+129	OK
+130	Masuk sebagai {1}
+131	Ganti akun Google?
+132	Anda keluar dari sini, lalu memilih akun lain. Cadangan yang sudah ada di Drive tetap di sana.
+133	Ganti
+134	Keluar?
+135	Pencadangan otomatis berhenti. Data Anda tetap di ponsel ini, dan cadangan terakhir tetap ada di Google Drive Anda.
+136	Sudah keluar
+137	Pemeriksaan penyiapan masuk
+138	Salin nilai
+139	Nilai masuk Dinacharya
+140	Tersalin
+141	Tidak dapat menyalin
+142	Buka Google Cloud
+143	Buka console.cloud.google.com di browser
+144	Kode Google
+145	Kode sudah disalin. Menunggu Anda…
+146	Buka halaman
+147	Buka {1} di browser
+148	Anda menolak di Google. Tidak ada yang diubah.
+149	Kode sudah kedaluwarsa. Coba lagi.
+150	ID klien (…apps.googleusercontent.com)
+151	Rahasia klien
+152	Penyiapan masuk dengan kode
+153	Simpan
+154	ID dan rahasia sama-sama diperlukan
+155	Dicadangkan ({1})
+156	Masuk lagi
+157	{1}\n\nMasuk lagi untuk terus mencadangkan.
+158	Masuk
+159	Nanti
+160	Belum ada cadangan di akun Google ini.
+161	{1}\nUkuran: {2}
+162	Dibuat:
+163	Ponsel: {1}
+164	Laporan harian: {1}
+165	Pulihkan cadangan ini?
+166	Cadangan ditemukan
+167	{1}\n\nPemulihan mengganti rutinitas, pengaturan, dan riwayat di ponsel ini dengan isi cadangan. Isi ponsel saat ini disimpan terpisah di dalam aplikasi, untuk berjaga-jaga.
+168	Nanti saja
+169	Pemulihan gagal.
+170	{1}\n\nTidak ada yang diubah di ponsel ini.
+171	Tidak dapat memulihkan
+172	Berhasil dipulihkan. Selamat datang kembali!
+173	Hanya saat saya mengetuk “Cadangkan”
+174	Harian
+175	Mingguan
+176	Bulanan
+177	Biarkan Dinacharya Launcher berjalan di latar belakang
+178	Agar alarm tidak pernah terlambat, atur penggunaan baterai Dinacharya Launcher ke “Tidak dibatasi” (beberapa ponsel menyebutnya “Jangan optimalkan” atau “Tanpa batasan”).\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk Baterai (atau “Penggunaan baterai aplikasi”).\n3. Pilih Tidak dibatasi.\n\nDaftar baterai umum Android menyembunyikan Dinacharya Launcher sampai Anda mengubah filternya ke “Semua aplikasi”.
+179	Buka info aplikasi
+180	Daftar baterai
+181	Ubah filter ke Semua aplikasi, lalu cari Dinacharya Launcher.
+182	Belum masuk ke Google.
+183	Tidak dapat menjangkau Google Drive{1}
+184	Pencadangan gagal: {1}
+185	Google tidak menerima proses masuk. Silakan masuk lagi.
+186	Tidak dapat mencari cadangan
+187	Gagal mengunggah
+188	Gagal mengunggah (tanpa ID file)
+189	Gagal mengunduh
+190	Tidak dapat menghapus cadangan lama
+191	Tidak dapat membaca akun Google Anda
+192	setiap hari yang tersimpan di Performa
+193	tampilan mingguan di Performa
+194	jeda untuk lebih dari {1} aplikasi
+195	jeda ketat
+196	batas harian untuk jeda
+197	jeda yang menyenangkan
+198	lebih dari {1} kunci
+199	lebih dari {1} aplikasi dalam satu kunci
+200	kunci ketat
+201	rutinitas hari kerja dan akhir pekan
+202	target harian
+203	tampilan warna Sunset
+204	tampilan warna Ocean
+205	tampilan warna Graphite
+206	Kinerja: semua hari yang tersimpan
+207	Kinerja: tampilan minggu
+208	Jeda: lebih dari {1} aplikasi
+209	Jeda: ketat
+210	Jeda: batas harian
+211	Jeda: menyenangkan (hitungan, kalimat, pernapasan, alasan)
+212	Kunci: lebih dari satu kunci
+213	Kunci: lebih dari {1} aplikasi dalam satu kunci
+214	Kunci: ketat
+215	Rutinitas: hari kerja, akhir pekan, hari ujian
+216	Target: target harian dengan rangkaian hari
+217	Tampilan: Sunset
+218	Tampilan: Ocean
+219	Tampilan: Graphite
+220	Hari tersimpan
+221	Tampilan minggu
+222	Lebih banyak aplikasi dijeda
+223	Jeda ketat
+224	Batas harian
+225	Jeda menyenangkan
+226	Lebih banyak kunci
+227	Lebih banyak aplikasi terkunci
+228	Kunci ketat
+229	Rutinitas
+230	Target
+231	Tampilan Sunset
+232	Tampilan Ocean
+233	Tampilan Graphite
+234	Kinerja
+235	Jeda
+236	Kunci
+237	Tampilan
+238	{1} ({2} untuk 3 hari, sisanya untuk satu hari)
+239	{1} selama {2}
+240	3 hari
+241	satu hari
+242	semuanya di {1}
+243	{1} fitur Pro
+244	Terbuka hingga {1}
+245	Dipertahankan
+246	Diubah
+247	Dihapus
+248	Tidak ada jawaban
+249	Tidak dilacak
+250	Lebih awal
+251	Masuk dengan kode belum disiapkan (tidak ada ID klien).
+252	Google menolak proses masuk: {1}
+253	Gagal masuk: {1}
+254	Tidak dapat memperbarui proses masuk Google ({1})
+255	Besok
+256	{1} dimulai pukul {2}, bukan pukul {3}
+257	(slot yang tertutup oleh tidur tambahan dihapus)
+258	(pagi bergeser lebih lambat, waktu tidur tetap)
+259	{1} dihapus
+260	{1} diberi nama “{2}”
+261	Diubah untuk hari ini saja
+262	Rutinitas tersimpan Anda tidak berubah. Perubahan ini berakhir dengan sendirinya.
+263	Urungkan perubahan hari ini
+264	Pengingat di setiap slot
+265	Ingatkan saya dengan alarm
+266	Alarm berbunyi saat sebuah slot dimulai. Untuk menghentikannya, Anda menyatakan apakah Anda melanjutkan sesuai rencana atau ingin mengubah (nama baru untuk hari ini, atau menghapus slot). Pada waktu tidur, alarm menanyakan apakah Anda akan tidur dan kapan Anda ingin bangun. Anda dapat mematikan setiap slot dengan ikon lonceng di tab Rutinitas.
+267	Bunyikan alarm uji coba dalam 10 detik
+268	Uji coba berjalan sama seperti alarm sungguhan. Kunci ponsel terlebih dahulu untuk melihatnya seperti yang sebenarnya.
+269	Apakah ponsel sudah siap?
+270	Alarm aktif
+271	Aktifkan “Izinkan mengatur alarm dan pengingat” agar alarm berbunyi tepat pada menitnya.
+272	Notifikasi dimatikan untuk aplikasi ini, jadi Anda hanya akan mendengarnya.
+273	Android tidak mengizinkan alarm tepat waktu, jadi alarm mungkin datang sedikit terlambat.
+274	Alarm uji coba diatur
+275	Alarm berbunyi dalam 10 detik. Untuk mencobanya seperti yang sebenarnya, tekan tombol daya sekarang untuk mengunci ponsel.{1}
+276	Tidak dapat membuka layar itu
+277	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Alarm dan pengingat
+278	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Notifikasi
+279	Buka Pengaturan, Aplikasi, Dinacharya Launcher, dan izinkan notifikasi layar penuh
+280	Pilih Berbunyi dan izinkan pop-up di layar.
+281	Alarm mati, jadi tidak ada yang diatur di Android.
+282	Diatur di Android untuk {1}
+283	(tepat waktu).
+284	. Android mungkin mengirimkannya terlambat beberapa menit.
+285	Saat ini tidak ada yang diatur di Android.
+286	Alarm yang diatur untuk {1} tidak pernah sampai ke aplikasi. Ponsel mati, atau ponsel menghentikan aplikasi. Lihat daftar periksa di atas.
+287	Alarm terakhir yang diberikan Android ke aplikasi: {1}
+288	(uji coba)
+289	. Dering dimulai.
+290	. Android tidak mau memulai layanan dering, jadi notifikasi digunakan.
+291	. Dering tidak dimulai. Salin laporan masalah dari Pengaturan > Bantuan lalu kirimkan.
+292	Belum ada alarm yang sampai ke aplikasi. Coba alarm uji coba.
+293	Detail alarm tidak tersedia.
+294	Tidak ada alarm yang direncanakan (semua slot dimatikan lonceng-nya).
+295	Alarm berikutnya: {1}  ·  {2}
+296	Tanpa judul
+297	Buka
+298	Izinkan
+299	Kebiasaan
+300	Apa kata hari-hari Anda
+301	Dihitung di ponsel ini dari hari-hari Anda sendiri dengan aturan sederhana. Tanpa layanan AI, tidak ada yang keluar dari ponsel.
+302	Catatan muncul setelah hari penuh pertama Anda. Aktifkan alarm dan akses penggunaan agar aplikasi dapat melihat bagaimana hari berlalu.
+303	Tidak ada yang perlu ditandai. Teruskan.
+304	Buka Kinerja
+305	Tanpa batas harian
+306	{1} mnt sehari
+307	{1} j
+308	{1} j {2} mnt
+309	{1} sehari
+310	Jeda memberi Anda waktu sejenak untuk memutuskan. Jeda tidak pernah mengunci Anda: tombol Kembali selalu ada, dan selalu ada jalan masuk setelah menunggu lebih lama.
+311	Jeda singkat ({1} detik)
+312	Jeda ketat ({1} detik)
+313	Tanpa jeda
+314	Cara kerja jeda
+315	Jeda menyenangkan (hitungan cepat, sebuah kalimat, bernapas, menyebutkan alasan)
+316	Batas harian{1}
+317	Batas harian
+318	Jeda kapan saja sepanjang hari (jeda ketat tetap hanya berlaku pada waktu fokus)
+319	Hapus
+320	Jeda ketat
+321	Aturan jeda untuk lebih dari {1} aplikasi
+322	Tanpa jeda untuk {1}
+323	Jeda diatur untuk {1}. Berlaku saat Anda membukanya dari layar utama berikutnya.
+324	Jeda ketat ({1} detik){2}
+325	Aturan jeda untuk aplikasi sebanyak yang Anda mau.
+326	Gratis: aturan jeda hingga {1} aplikasi ({2} terpakai). Pro tanpa batas.
+327	Jeda ketat berlaku pada waktu fokus: {1}.
+328	Saat kunci kuat aktif, jeda tetap berlaku dari mana pun aplikasi dibuka.
+329	Jeda berfungsi saat Anda membuka aplikasi dari layar utama ini. Kunci kuat di pengaturan layar utama membuatnya berlaku di mana saja.
+330	30 mnt
+331	1 j
+332	2 j
+333	4 j
+334	8 j
+335	Ini adalah kunci ketat dan sedang berlaku sekarang, hingga {1}. Kunci ketat tidak dapat diubah atau dihapus selama berlaku.
+336	Nama, misalnya Media sosial
+337	Pilih aplikasi
+338	Terkunci antara
+339	Pada hari-hari ini
+340	Setiap hari
+341	Hari kerja
+342	Akhir pekan
+343	Tidak ada
+344	Kunci sekarang selama
+345	Buka kunci sekarang
+346	Tanpa mode ketat, Anda tetap dapat membuka kunci: tunggu 30 detik dan ketik sebuah kalimat. Kunci ketat tidak dapat dibuka, dan tidak dapat diubah selama berlaku. {1}
+347	Saat kunci kuat aktif, kunci tetap berlaku dari mana pun aplikasi dibuka.
+348	Kunci berlaku saat Anda membuka aplikasi dari layar utama ini. Kunci kuat di pengaturan layar utama membuatnya berlaku di mana saja.
+349	Dari {1}
+350	sampai {1}
+351	Tidak ada jadwal harian. Gunakan Kunci sekarang, atau pilih hari.
+352	Terkunci {1}, {2} sampai {3}.
+353	(sepanjang hari)
+354	(hingga pagi berikutnya)
+355	Dikunci manual hingga {1} (sisa {2}).
+356	Tidak dikunci manual.
+357	Hapus
+358	Pilih setidaknya satu aplikasi
+359	Mengunci lebih dari {1} aplikasi (sebuah grup aplikasi)
+360	Aplikasi terkunci
+361	Itu jumlah grup terbanyak yang bisa dibuat
+362	Aplikasi yang dikunci (hingga {1} gratis)
+363	Aplikasi dalam grup
+364	Ketat: tidak ada jalan melewatinya sampai berakhir
+365	Ketat: tidak ada jalan melewatinya (Pro)
+366	Grup terkunci
+367	Grup terkunci baru
+368	Kunci aplikasi
+369	Belum ada aplikasi.
+370	dan {1} lagi
+371	Hingga {1} aplikasi dalam satu grup
+372	Aplikasi yang dikunci
+373	Selesai
+374	Anda sudah memakainya selama {1} hari ini.\nBatas Anda adalah {2}.
+375	Sekarang: {1}.\nIni adalah waktu fokus.
+376	Ini adalah waktu fokus.
+377	Sekarang: {1}.\nApakah ini penggunaan terbaik untuk beberapa menit ke depan?
+378	Tarik napas.\nApakah ini yang ingin Anda buka?
+379	Kunci kuat
+380	Ditampilkan saat kunci kuat aktif
+381	Kunci kuat aktif
+382	Menahan aplikasi yang terkunci dan dijeda. Ketuk untuk mengubah.
+383	grup terkunci
+384	Terkunci ketat  ·
+385	Terkunci  ·
+386	Kembali
+387	Tetap buka
+388	Membuka layar kunci…
+389	Kunci ini ketat. Tidak ada jalan melewatinya sampai berakhir.
+390	Untuk membuka kunci ini, buka aplikasi dari layar utama Dinacharya Launcher.
+391	Anda dapat membukanya dalam {1} dtk
+392	Anda dapat membukanya sekarang.
+393	Layar utama Anda
+394	Ubah tampilan
+395	Selamat malam
+396	Selamat pagi
+397	Selamat siang
+398	Selamat malam
+399	Masuk sebagai {1}. Buka Cadangan.
+400	Belum masuk. Buka Cadangan.
+401	{1} pengaturan lagi yang perlu dilakukan
+402	Penyiapan
+403	1 pengaturan lagi yang perlu dilakukan
+404	Buka panduan penyiapan
+405	Ikuti tur
+406	SEKARANG{1}
+407	{1} – {2}   ·   sisa {3}
+408	SEKARANG
+409	Waktu luang
+410	Berikutnya:  {1}  pukul {2}  (dalam {3})
+411	Alarm mati
+412	Tidak ada yang akan berbunyi sampai Anda menyalakannya. Saat sebuah slot dimulai, Anda mendengar alarm dan menjawab: lanjut sesuai rencana, atau ubah.
+413	Nyalakan alarm
+414	Alarm butuh perhatian Anda
+415	Izinkan: {1}.
+416	Alarm yang diatur untuk {1} tidak pernah sampai ke aplikasi. Mungkin ponsel menghentikannya.
+417	Perbaiki sekarang
+418	Alarm berikutnya
+419	Tidak ada yang direncanakan
+420	Setiap slot dimatikan lonceng-nya.
+421	Uji coba
+422	Tips: izinkan penggunaan di latar belakang agar alarm tidak pernah terlambat. Ketuk untuk membuka.
+423	Target hari ini
+424	Dinacharya Launcher tertutup tiba-tiba terakhir kali
+425	Mohon maaf. Ketuk Salin detail dan kirimkan ke pengembang agar bisa diperbaiki.
+426	Salin detail
+427	Tutup
+428	Laporan masalah Dinacharya
+429	Detail disalin
+430	Dinacharya Launcher bukan lagi aplikasi layar utama Anda
+431	Tombol Beranda sekarang membuka launcher lain. Ini terjadi setelah pembaruan atau pemasangan ulang, atau saat aplikasi layar utama lain dipilih. Jadikan Dinacharya Launcher aplikasi layar utama Anda lagi?
+432	Jadikan aplikasi layar utama saya
+433	Jangan tanya lagi
+434	Buka Pengaturan, lalu Aplikasi, Aplikasi default, Aplikasi layar utama
+435	Wawasan
+436	Bagaimana hari-hari Anda berjalan
+437	Laporan
+438	Setiap hari, tersimpan
+439	Kinerja dan laporan
+440	Tidak dapat membuka Kinerja
+441	Hari ini sejauh ini
+442	Rencana terpenuhi
+443	Fokus
+444	Target harian
+445	＋  Tambah target
+446	Waktu menurut jenis hari ini
+447	Rencana Anda memiliki {1} untuk itu hari ini.
+448	Direncanakan hari ini: {1}.
+449	Tambahkan jenis aktivitas dahulu (tab Rutinitas)
+450	Jenis
+451	Setiap hari, minimal
+452	Target untuk {1}
+453	Target harian baru
+454	Target memerlukan minimal 5 menit
+455	Target diatur: {1}, {2} sehari.
+456	Target dihapus.
+457	Otomatis: {1}
+458	Otomatis (bahasa ponsel)
+459	Bahasa
+460	Itu hanya mengatur layar kunci. Buka lagi langkah wallpaper dan pilih juga layar utama.
+461	Jadikan ini aplikasi layar utama Anda
+462	Geser ke atas: semua aplikasi  ·  Ketuk: dasbor  ·  Tahan: pengaturan
+463	Aplikasi kamera tidak ditemukan
+464	Aplikasi telepon tidak ditemukan
+465	Aplikasi itu tidak dapat dibuka.
+466	Cari aplikasi
+467	Buka dasbor
+468	Tambah jeda
+469	Ubah jeda
+470	Sembunyikan dari daftar
+471	Disembunyikan. Anda dapat menampilkannya lagi di pengaturan layar utama.
+472	Info aplikasi
+473	Info aplikasi tidak dapat dibuka.
+474	Layar utama tidak dapat dimulai.\nAplikasi Anda baik-baik saja. Coba lagi, atau pilih aplikasi layar utama lain.
+475	Coba lagi
+476	Ganti aplikasi layar utama
+477	Buka Dinacharya Launcher
+478	Otomatis
+479	Gelap
+480	Terang
+481	Kecil
+482	Sedang
+483	Besar
+484	Sangat besar
+485	‹  Kembali
+486	Layar utama
+487	Tidak ada
+488	Ubah
+489	Aplikasi layar utama
+490	Layar utama yang lebih tenang
+491	Dinacharya Launcher adalah aplikasi layar utama Anda
+492	Belum menjadi aplikasi layar utama Anda
+493	Menekan Beranda menampilkan layar ini.
+494	Tekan Coba dulu untuk melihat.
+495	Atur
+496	Wallpaper Dinacharya Launcher aktif
+497	Hanya layar kunci yang memilikinya
+498	Wallpaper belum terpasang
+499	Hari Anda tampil di layar utama, layar kunci, dan aplikasi terbaru.
+500	Pada pratinjau Android, pilih Layar utama (atau keduanya).
+501	Android meminta Anda mengonfirmasi satu kali.
+502	Coba sekarang
+503	Penelusuran singkat tentang apa yang dilakukan aplikasi
+504	Mulai
+505	Periksa pengaturan ponsel
+506	Izin dan pengaturan yang dibutuhkan aplikasi
+507	Geseran
+508	Pintasan
+509	Geser ke kiri
+510	Geser ke kanan
+511	Geser ke kiri membuka
+512	Geser ke kanan membuka
+513	Tampilan
+514	Tampilannya
+515	Ubah apa yang ditampilkan layar utama
+516	Warna daftar semua aplikasi dan layar jeda
+517	Ukuran teks di daftar semua aplikasi
+518	Buka aplikasi bila hanya satu yang cocok
+519	Buka keyboard di daftar semua aplikasi
+520	Jeda ketat, {1} dtk
+521	Jeda singkat, {1} dtk
+522	·  batas {1} sehari
+523	·  juga di luar waktu fokus
+524	·  perlu Pro
+525	·  bagian Pro mati
+526	Jeda sebelum aplikasi terbuka
+527	Jeda selama
+528	Jeda singkat
+529	Jeda ketat
+530	Jeda ketat (Pro)
+531	Aplikasi dengan jeda
+532	Ubah
+533	Tambah jeda untuk sebuah aplikasi
+534	Tambah jeda untuk
+535	Lihat Pro
+536	Akses penggunaan
+537	Diperlukan untuk menghitung menit batas harian
+538	Grup terkunci
+539	Kunci grup aplikasi untuk sementara waktu
+540	Kunci aplikasi untuk sementara waktu
+541	·  ketat
+542	·  hanya {1} yang berlaku, perlu Pro
+543	·  bagian ketat mati
+544	Tambah grup terkunci
+545	Lebih dari satu kunci
+546	Pertahankan kunci dan jeda di mana saja
+547	Memungkinkan Dinacharya Launcher melihat aplikasi mana yang ada di depan
+548	Tampilkan di atas aplikasi lain
+549	Memungkinkan layar kunci muncul di atas aplikasi
+550	Aplikasi tersembunyi
+551	Aplikasi yang tidak ditampilkan di daftar
+552	Tampilkan beberapa lagi
+553	Di layar utama
+554	Setel ulang pengaturan ini
+555	Kunci ketat sedang berlaku
+556	Pengaturan tidak dapat disetel ulang selama kunci ketat berlaku. Kunci berakhir pukul {1}.
+557	Setel ulang layar utama?
+558	Ini menghapus geseran, tampilan, aplikasi tersembunyi, aturan jeda, dan grup terkunci. Rutinitas dan laporan Anda tidak disentuh.
+559	Setel ulang
+560	Sen
+561	Sel
+562	Rab
+563	Kam
+564	Jum
+565	Sab
+566	Min
+567	Tidak ada hari
+568	besok {1}
+569	Terkunci hingga {1}
+570	Berikutnya: {1}
+571	Tidak dijadwalkan
+572	Terkunci ketat  ·  {1}
+573	Terkunci  ·  {1}
+574	Hingga {1}
+575	Buka kunci paksa
+576	sisa {1}
+577	Kunci telah berakhir.
+578	Buka {1}
+579	Kunci adalah janji kepada diri sendiri. Tunggu sebentar sebelum Anda membukanya paksa.
+580	Ketik ini untuk membuka kunci paksa
+581	Belum sama. Periksa setiap kata.
+582	Ketik di sini
+583	Beranda
+584	Rutinitas
+585	Semua sudah siap
+586	Tekan tombol Beranda untuk melihat hari Anda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
+587	Satu langkah lagi: jadikan Dinacharya Launcher aplikasi layar utama Anda, agar hari Anda yang Anda lihat saat menekan Beranda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
+588	Tetap di sini
+589	Ke layar utama saya
+590	Pass video Anda telah berakhir
+591	URUNGKAN
+592	Tidak dapat menyimpan. Silakan coba lagi.
+593	Dibatalkan
+594	Pass Anda untuk {1} telah berakhir. {2} yang Anda buat dengannya kembali ke versi gratis. Yang Anda miliki sebelumnya tidak tersentuh. Dinacharya Pro menyimpan hal-hal seperti itu selamanya.
+595	{1} perubahan
+596	1 perubahan
+597	Tunggu
+598	Hitungan cepat
+599	Ketik sebuah kalimat
+600	Bernapaslah
+601	Sebutkan alasan
+602	Hitung mundur beberapa detik
+603	Selesaikan hitungan sederhana untuk membuka aplikasi
+604	Ketik kalimat pendek dengan sengaja
+605	Tarik napas pelan dengan lingkaran yang bergerak
+606	Pilih mengapa Anda membukanya
+607	Saya memilih membuka aplikasi ini
+608	Saya mengendalikan waktu saya
+609	Ini bisa menunggu beberapa menit
+610	Saya membukanya dengan sengaja
+611	Saya akan kembali ke hari saya
+612	Saya membutuhkannya untuk sesuatu yang spesifik
+613	Saya bosan
+614	Hanya kebiasaan
+615	Saya sedang menghindari sesuatu
+616	Rasa bosan akan berlalu. Berdirilah dan regangkan badan semenit, lalu putuskan.
+617	Kebiasaan memudar setelah Anda menyadarinya. Tarik satu napas pelan dahulu.
+618	Kerjakan langkah terkecil berikutnya dari tugas Anda selama dua menit. Lalu putuskan.
+619	Tetap buka dalam {1}
+620	Lewati tantangan dalam {1}
+621	Lewati tantangan
+622	Hitungan 1 dari {1}
+623	Selesaikan untuk membuka
+624	Jawaban Anda
+625	Benar! Satu lagi.
+626	Hitungan {1} dari {2}
+627	Belum tepat. Coba lagi.
+628	Periksa
+629	Ketik ini untuk membukanya
+630	Tarik napas
+631	Napas 1 dari {1}
+632	Embuskan napas
+633	Napas {1} dari {2}
+634	Mengapa Anda membukanya?
+635	Buka dalam {1}
+636	Buka
+637	Ponsel ini tidak memiliki dialog simpan. Gunakan Bagikan.
+638	tidak dapat membuka berkas
+639	PDF disimpan
+640	Tidak dapat menyimpan PDF: {1}
+641	tidak ada folder
+642	Bagikan laporan
+643	Tidak dapat membuat PDF: {1}
+644	Minggu
+645	Minggu · Pro
+646	Hari
+647	Membaca hari Anda…
+648	Tampilan minggu adalah bagian dari Pro
+649	Grafik minggu, skor rata-rata Anda, dan tips yang berasal darinya. Hari ini dan {1} hari terakhir tetap gratis.
+650	Tidak dapat membaca hari ini: {1}
+651	Izinkan akses penggunaan untuk melihat waktu ponsel
+652	Simpan PDF
+653	Bagikan PDF
+654	Belum ada hari yang selesai. Setelah hari penuh pertama Anda, laporan disimpan di sini dan grafik minggu dimulai.
+655	Belum ada hari tersimpan. Laporan disimpan di ponsel ini setiap kali hari jadwal berakhir.
+656	Ponsel {1}
+657	Ponsel tidak diukur
+658	·  sudah dicadangkan
+659	·  belum dicadangkan
+660	{1} j {2} mnt
+661	{1} mnt
+662	Alarm dan pengingat muncul di sini, juga di atas layar kunci.
+663	Alarm aktif
+664	Berbunyi saat sebuah slot hari Anda dimulai dan mengajukan satu pertanyaan.
+665	Nyalakan
+666	Berbunyi tepat pada menit sebuah slot dimulai, bukan terlambat beberapa menit.
+667	Waktu penggunaan ponsel (opsional)
+668	Menampilkan waktu ponsel Anda dan menghitung batas harian aplikasi. Hanya dibaca di ponsel ini.
+669	Berwarna abu-abu atau “Pengaturan terbatas”?
+670	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
+671	Buka daftar baterai Android
+672	Pembuat ponsel Anda menghentikan aplikasi di latar belakang kecuali Anda mengizinkannya.
+673	Jadikan Dinacharya Launcher aplikasi layar utama Anda
+674	Menekan Beranda menampilkan hari Anda.
+675	Pasang wallpaper Dinacharya Launcher
+676	Hanya layar kunci yang memilikinya. Pada pratinjau Android, pilih Layar utama (atau keduanya).
+677	Menampilkan hari Anda di layar kunci dan di aplikasi terbaru. Android meminta Anda mengonfirmasi satu kali.
+678	Layar masuk Google tertutup tanpa akun. Jika Anda tidak menutupnya sendiri, Google belum menerima aplikasi ini. Ketuk “Periksa penyiapan” untuk membandingkan aplikasi ini dengan pengaturan Google Cloud Anda.
+679	Google menyatakan: {1}
+680	Google tidak mengenali aplikasi ini (kesalahan developer 10). Nama paket atau SHA-1 yang terdaftar di Google Cloud tidak cocok dengan aplikasi ini, atau klien Android berada di proyek lain. Ketuk “Periksa penyiapan”.{1}
+681	Tidak ada koneksi internet. Coba lagi saat Anda online.{1}
+682	{1}\n\n(Kode {2}){3}
+683	Layanan Google Play tidak dapat melakukan proses masuk ini di ponsel ini (kode 17). Gunakan “Masuk dengan kode”.{1}
+684	Gagal masuk ke Google (kode {1}).{2}
+685	Gagal masuk ke Google{1}
+686	Proses masuk Google tidak dapat dimulai.
+687	Layanan Google Play di ponsel ini tidak dapat memulai proses masuk. Gunakan “Masuk dengan kode” sebagai gantinya.
+688	Google meminta Anda masuk lagi. Buka Cadangan dan ketuk Masuk.
+689	Gagal masuk ke Google.
+690	Proses masuk Google terlalu lama. Akan dicoba lagi nanti.
+691	Terputus.
+692	Layanan Google Play tidak tersedia di ponsel ini.
+693	Alarm pukul {1}. Anda tidur {2}.
+694	Tidak ada yang berubah besok.
+695	Keterlambatan lebih dari {1} terlalu lama untuk dikejar.
+696	Alarm pukul {1}. Anda tidur penuh {2}.
+697	Setiap slot bergeser {1} lebih lambat. Waktu tidur tetap pukul {2}.
+698	Istirahat atau waktu luang tidak cukup untuk mengembalikan {1}. Pilih opsi lain.
+699	Tidak ada slot yang perlu diubah.
+700	Tidur tambahan akan menutupi seluruh pagi Anda. Pilih opsi lain.
+701	Slot berikutnya tetap pada waktu normalnya.
+702	Hari Anda dimulai dengan “{1}” pukul {2}.
+703	{1}→{2} mnt
+704	Dipersingkat: {1}.
+705	Dibuang: {1}.
+706	DISESUAIKAN UNTUK HARI INI
+707	BANGUN {1}   TUGAS PERTAMA {2}   {3}
+708	TIDUR
+709	SELESAI
+710	PONSEL HARI INI
+711	DIHAPUS
+712	HARI INI SAJA
+713	SEKARANG  ·  sisa {1}
+714	Pembelian tidak berhasil. Anda tidak ditagih.
+715	Terima kasih! Dinacharya Pro aktif.
+716	Pembayaran Anda tertunda. Pro aktif segera setelah pembayaran selesai.
+717	Pro tidak tersedia saat ini. Pro dijual melalui Google Play, jadi pasang aplikasi dari sana, periksa koneksi Anda, dan coba lagi.
+718	Tidak dapat membuka Google Play. Coba lagi sebentar lagi.
+719	Memeriksa Google Play…
+720	Layar utama, alarm, laporan hari ini, cadangan
+721	Semuanya
+722	Hari ini dan {1} hari terakhir
+723	Setiap hari tersimpan, tampilan minggu, dan tips
+724	Hingga {1} aplikasi, jeda singkat
+725	Aplikasi dalam jumlah berapa pun, jeda ketat, batas harian, dan jeda menyenangkan (hitungan, kalimat, pernapasan, menyebutkan alasan)
+726	Jeda sebelum sebuah aplikasi
+727	Hingga {1} aplikasi
+728	Grup aplikasi, kunci dalam jumlah berapa pun, dan kunci ketat
+729	Satu rutinitas
+730	Rutinitas hari kerja, akhir pekan, dan hari ujian
+731	Target dan total menurut jenis
+732	Tidak termasuk
+733	Target harian dengan rangkaian hari
+734	Tampilan warna layar utama
+735	Tampilan pertama
+736	Semua tampilan
+737	Iklan
+738	Iklan kecil di dasbor
+739	Tanpa iklan
+740	Anda memiliki Pro. Terima kasih!
+741	Sekali beli, tanpa langganan. Dibayar sekali melalui Google Play.
+742	Dapatkan Pro seharga {1}
+743	Dapatkan Pro
+744	Harga berasal dari Google Play. Harga muncul di sini setelah Play menjawab, dan Pro hanya dapat dibeli di salinan aplikasi yang dipasang dari Google Play.
+745	Diaktifkan untuk pengujian di ponsel ini.
+746	Coba dulu
+747	Tonton video pendek, gunakan fitur Pro untuk sementara waktu
+748	Pilih sebuah fitur, lalu pilih berapa video pendek yang akan ditonton: 1 video membuka fitur itu saja selama sehari, 2 video selama 3 hari, 3 video seluruh grup tempat fitur itu berada (semua jeda, misalnya). Setiap fitur punya video dan waktunya sendiri, jadi membuka satu fitur tidak pernah membuka yang lain. Tidak ada biaya. Saat waktunya habis, apa yang Anda atur dengannya kembali ke versi gratis (Pro menyimpannya selamanya).
+749	{1} adalah bagian dari Pro.
+750	Buka gratis
+751	Apa yang gratis, dan apa yang ditambahkan Pro
+752	Gratis:  {1}
+753	Pro:  {1}
+754	Pulihkan pembelian saya
+755	Terikat pada akun Google Play Anda, jadi kembali di ponsel baru. Pengembalian dana mengikuti aturan Google Play. Jika Pro suatu saat berakhir (misalnya karena pengembalian dana), tidak ada yang Anda buat yang dihapus: rutinitas, kunci, atau jeda yang melewati batas gratis tetap tersimpan dan berfungsi lagi dengan Pro. Pass video berbeda: saat waktunya habis, apa yang Anda atur dengannya kembali ke versi gratis.
+756	{1} adalah bagian dari Pro, yang juga menghapus iklan.
+757	{1} terbuka sekarang. Untuk menyelesaikan, Anda juga memerlukan: {2}. Fitur itu punya videonya sendiri, atau menjadi bagian dari Pro, yang juga menghapus iklan.
+758	Bagian dari Pro
+759	{1}\n\nAtau tonton video pendek untuk menggunakannya gratis. Anda yang memilih berapa banyak:
+760	Saat waktunya habis, apa yang Anda atur dengannya kembali ke versi gratis.
+761	Hanya video yang Anda tonton sampai akhir yang dihitung, dan berhenti lebih awal tetap menyimpan apa yang sudah Anda peroleh. Setiap hal yang Anda buka punya video dan waktunya sendiri.{1}
+762	Tonton video: buka {1} gratis
+763	{1}: terbuka hingga {2}.
+764	Pertahankan {1} selama 3 hari: tonton 1 video lagi
+765	Laporan itu tidak lagi ada di ponsel
+766	Di cadangan Google Drive Anda.
+767	Masuk ke cadangan Google Drive Anda saat dijalankan berikutnya.
+768	Tips: masuk di Cadangan untuk menyimpan setiap hari di Google Drive Anda.
+769	Dibuat di ponsel Anda oleh Dinacharya Launcher  ·  halaman {1} dari {2}
+770	Waktu menurut jenis aktivitas, sejauh ini
+771	Waktu menurut jenis aktivitas
+772	Saran untuk besok
+773	HARI INI SEJAUH INI
+774	LAPORAN HARIAN
+775	{1} sampai {2}   ·   {3}
+776	Diperbarui {1}
+777	Cara skor dihitung
+778	{1} dipertahankan, {2} diubah, {3} dihapus, {4} tidak dijawab, dari {5} slot.
+779	Belum ada slot yang dijawab.
+780	Nyalakan alarm untuk mengukur ini.
+781	Ponsel digunakan selama {1}% waktu tugas ({2} dari {3}).
+782	Waktu tugas belum cukup.
+783	Izinkan akses penggunaan untuk mengukur ini.
+784	terlambat {1}
+785	{1}, tidur {2} dari {3} yang direncanakan.
+786	Tepat waktu
+787	Diukur setelah waktu tidur.
+788	Jawab alarm waktu tidur untuk mengukur ini.
+789	Penggunaan ponsel
+790	Penggunaan ponsel tidak tersedia. Izinkan akses penggunaan di aplikasi untuk menyertakannya.
+791	{1} selama waktu tugas ({2}% darinya)
+792	{1} dalam satu jam sebelum tidur
+793	Batang: penggunaan ponsel tiap jam.  Strip: rencana Anda menurut jenis.
+794	Aplikasi teratas
+795	Fokus di layar utama
+796	kali Anda kembali setelah jeda
+797	kali Anda tetap membuka aplikasi
+798	Paling sering dijeda: {1}
+799	Waktu yang direncanakan dan dipenuhi
+800	Direncanakan
+801	{1} sejauh ini
+802	tidak dilacak
+803	Tugas
+804	Istirahat
+805	Makan
+806	Pribadi
+807	Tidak dipertahankan
+808	Rata-rata per hari. Slot yang Anda pertahankan, atau yang tidak punya alarm untuk bertanya kepada Anda, dihitung selesai.
+809	Slot yang Anda pertahankan, atau yang tidak punya alarm untuk bertanya kepada Anda, dihitung selesai.
+810	·   pergi tidur {1}
+811	·   bangun {1}
+812	Tidur {1} dari {2} yang direncanakan.
+813	Belum dicatat.
+814	Tidak dicatat. Jawab alarm waktu tidur dan aplikasi akan melacaknya.
+815	Anda meminta waktu tambahan {1} ({2} secara keseluruhan).
+816	Hari Anda, slot demi slot
+817	WAKTU
+818	SLOT
+819	STATUS
+820	PONSEL
+821	HARI-HARI TERAKHIR
+822	Minggu Anda
+823	Skor rata-rata
+824	Ponsel per hari
+825	Tidur terlambat, rata-rata
+826	Skor harian
+827	Waktu ponsel per hari
+828	Paling andal: {1}, dipertahankan {2}% dari waktu.
+829	Perlu perhatian: {1}, dipertahankan {2}% dari waktu.
+830	Hari dengan skor 70 atau lebih: {1} dari {2}.
+831	Kebiasaan muncul setelah beberapa hari yang dijawab.
+832	Saran
+833	Buka Pengaturan, Aplikasi, Dinacharya Launcher
+834	Android menahan pengaturan ini
+835	Android mengunci beberapa tombol untuk aplikasi yang dipasang dari berkas, bukan dari Google Play. Ini pembukaan kunci satu kali:\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk menu ⋮ di kanan atas.\n3. Pilih “Izinkan pengaturan terbatas” dan konfirmasi dengan PIN atau sidik jari Anda.\n4. Kembali dan nyalakan Akses penggunaan.\n\nJika ⋮ belum menampilkan pilihan itu, coba nyalakan Akses penggunaan satu kali dahulu: Android lalu menampilkannya.
+836	Hijau kebiruan
+837	Sunset
+838	Ocean
+839	Graphite
+840	Rutinitas saya
+841	Belajar
+842	Revisi
+843	Latihan
+844	Kerja
+845	Tidur siang
+846	Olahraga
+847	Membaca
+848	Waktu keluarga
+849	{1} j
+850	Bangun & bersiap
+851	Yoga & peregangan
+852	Sarapan
+853	Blok fokus pagi
+854	Istirahat singkat
+855	Membaca & catatan
+856	Istirahat minum teh
+857	Latihan soal
+858	Makan siang
+859	Tidur siang singkat
+860	Mengerjakan proyek
+861	Jalan-jalan & teh
+862	Jalan sore
+863	Makan malam
+864	Tinjau & rencanakan besok
+865	Keluarga & waktu luang
+866	Bersantai
+867	Awal hari
+868	Atur satu waktu, hari mengikutinya
+869	Waktu bangun
+870	Waktu tugas pertama
+871	Saya bangun pukul
+872	Slot
+873	Ketuk nama untuk mengganti namanya, ⋮ untuk lainnya
+874	Tahan ≡ lalu seret untuk memindahkan slot. Geser slot ke kiri untuk menghapusnya, ke kanan untuk menambahkan satu di bawahnya. Hari tetap sepanjang itu: menit hanya berpindah dari satu slot ke slot lain.
+875	＋  Tambah slot
+876	Tambah istirahat
+877	Tempel dari aplikasi web
+878	Setel ulang ke contoh
+879	Jenis aktivitas
+880	Beri slot sebuah jenis
+881	Jenis adalah macam aktivitas di dalam kategori utama, misalnya Belajar di dalam Tugas. Pilih di slot mana pun. Layar utama menampilkannya di bawah nama slot; laporan dan target menghitungnya. Ketuk sebuah jenis untuk menghapusnya.
+882	Lonceng pada slot di bawah tidak akan berbunyi sampai Anda menyalakan alarm.
+883	Nyalakan agar lonceng pada slot Anda berbunyi saat slot dimulai?
+884	＋ Baru
+885	＋ Rutinitas akhir pekan
+886	Ingin hari yang berbeda di akhir pekan atau hari ujian? Tambahkan rutinitas lain dan pilih harinya.
+887	: memakai {1}
+888	: memakai rutinitas ini
+889	Belum dipakai pada hari mana pun: ketuk hari yang harus mengikutinya.
+890	Ganti nama
+891	Setiap hari butuh rutinitas. Pilih rutinitas lain, lalu ketuk hari ini untuk memberikannya.
+892	{1} sekarang mengikuti “{2}”.
+893	Rutinitas hari kerja dan akhir pekan
+894	Hari ujian
+895	Akhir pekan
+896	Salinan “{1}”
+897	Nama
+898	Mulai dari
+899	Anda dapat mengubah slot dan waktu mulainya setelah itu, dan memilih hari penggunaannya.
+900	Rutinitas baru
+901	Buat
+902	Ganti nama rutinitas
+903	Hapus “{1}”?
+904	Harinya kembali ke “{1}”. Slotnya dihapus.
+905	“{1}” dihapus.
+906	tugas pertama saya dimulai pukul
+907	Lebih {1}. Tidur Anda melewati waktu bangun berikutnya.
+908	Waktu yang belum direncanakan: {1} dari 24 jam.
+909	Slot Anda berjumlah tepat 24 jam.
+910	Bangun {1}   ·   Tugas pertama {2}   ·   {3}\n{4}
+911	Tambahkan slot Tugas terlebih dahulu
+912	Jenis {1}. Ketuk untuk menghapus.
+913	＋ Tambah
+914	Tidak ada slot yang memakai jenis ini.
+915	Target hariannya juga dihapus.
+916	Hapus “{1}”?
+917	“{1}” dihapus.
+918	mis. Matematika
+919	Nama jenis
+920	Jenis {1} baru
+921	Tambah
+922	Tulis nama untuk jenis
+923	“{1}” sudah ada
+924	“{1}” ditambahkan di bawah {2}
+925	Seret untuk memindahkan slot ini
+926	Nama slot
+927	Durasi. Ketuk untuk mengetik menit.
+928	5 menit lebih pendek. Tahan untuk 30.
+929	5 menit lebih lama. Tahan untuk 30.
+930	Alarm aktif untuk “{1}”
+931	Tidak ada alarm untuk “{1}”
+932	Lainnya: tambah di bawah, catatan, duplikat, hapus
+933	Tambah slot di bawah
+934	Tambah catatan
+935	Ubah catatan
+936	Duplikat (membagi slot ini menjadi dua)
+937	Alarm mati. Ketuk untuk menyalakannya.
+938	Alarm aktif. Ketuk untuk mematikannya untuk slot ini.
+939	Alarm mati. Ketuk untuk menyalakannya untuk slot ini.
+940	Menit (1 sampai 1440)
+941	Durasi “{1}”
+942	Tulis jumlah menit
+943	Gunakan 1 sampai 1440 menit
+944	mis. Bab 4 Politik, lalu 20 soal latihan
+945	Ditampilkan pada slot ini dan pada alarmnya.
+946	Catatan untuk “{1}”
+947	Catatan dihapus.
+948	Tanpa jenis
+949	＋ Jenis baru…
+950	“{1}” dipindahkan.
+951	Sisakan setidaknya satu slot
+952	{1}-nya tetap ada di hari Anda. Ke mana sebaiknya dialihkan?
+953	Bagikan ke slot lainnya
+954	Slot ini terlalu pendek untuk dibagi
+955	Bagi “{1}” menjadi dua slot.
+956	Letaknya tepat setelah “{1}”. Hari Anda tetap sepanjang itu, jadi waktunya diambil dari slot lain.
+957	Nama, mis. PR Matematika
+958	Kategori
+959	Jenis (opsional)
+960	atau tulis jenis baru
+961	Menit
+962	Ambil menit dari
+963	Slot ini: “{1}”
+964	Slot berikutnya: “{1}”
+965	Semua slot lain (bukan Tidur)
+966	Hingga {1} mnt dapat diambil dari sini.
+967	Tidak ada ruang untuk diambil di sini. Pilih sumber lain.
+968	Tambah slot
+969	Beri nama slot, atau pilih jenis.
+970	Tulis berapa menit yang dibutuhkan.
+971	Dibutuhkan minimal 1 menit.
+972	Hanya {1} mnt yang dapat diambil dari sana. Gunakan menit lebih sedikit atau sumber lain.
+973	Tidak ada ruang untuk diambil dari sana. Pilih sumber lain.
+974	Tidak muat. Coba menit yang lebih sedikit.
+975	slot lainnya
+976	“{1}” ditambahkan, {2} mnt, diambil dari {3}.
+977	Tidak ditemukan tugas yang berurutan
+978	Tidak ada tugas yang punya waktu tersisa untuk istirahat
+979	Setel ulang “{1}”?
+980	Slotnya diganti dengan hari contoh (bangun pukul 5:30). Anda dapat mengurungkannya.
+981	“{1}” disetel ulang ke hari contoh.
+982	Salin rutinitas Anda di aplikasi web terlebih dahulu
+983	Rutinitas diimpor ke “{1}”.
+984	Geseran, tampilan, aturan jeda, aplikasi tersembunyi
+985	Izin dan pengaturan yang dibutuhkan aplikasi, dengan tanda centang untuk masing-masing
+986	Tampilan layar utama dan alarm
+987	Tampilan layar utama
+988	Warna, jam, waktu ponsel, jarak
+989	Aktif atau mati, alarm uji coba, daftar periksa ponsel
+990	Izin
+991	Apa yang boleh dilakukan aplikasi, dan alasannya
+992	Dukungan
+993	Bantuan dan laporan masalah
+994	Cara kerjanya, salin laporan
+995	Pilihan privasi iklan
+996	Ubah apa yang Anda setujui untuk iklan
+997	Tentang
+998	Versi dan pengembang
+999	‹  Pengaturan
+1000	Tema
+1001	Malam
+1002	Warna
+1003	Di layar utama
+1004	Jam 24 jam
+1005	Tampilkan waktu
+1006	Tampilkan waktu layar hari ini
+1007	Izinkan akses penggunaan
+1008	Tampilkan tanda “Dikembangkan oleh”
+1009	Jarak
+1010	Ruang di atas
+1011	Ruang di bawah
+1012	Tambahkan ruang di atas jika layar kunci Anda menampilkan jam besar, dan ruang di bawah untuk dock aplikasi.
+1013	Warna {1}
+1014	Waktu layar hanya dibaca di ponsel ini. Tidak ada yang dikirim ke mana pun.
+1015	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Launcher di daftar, lalu nyalakan.
+1016	Dinacharya Pro ✓
+1017	Terima kasih telah mendukung aplikasi ini.
+1018	Ponsel ini
+1019	Waktu ponsel di layar utama dan di laporan.
+1020	Pertanyaan alarm, juga di layar kunci.
+1021	Berbunyi tepat pada menit sebuah slot dimulai.
+1022	Menjaga alarm dan cadangan tepat waktu di ponsel yang menghentikan aplikasi.
+1023	{1} Belum diizinkan.
+1024	Buka Pengaturan ponsel, lalu Aplikasi, Dinacharya Launcher
+1025	Bantuan
+1026	Panduan singkat
+1027	Dinacharya Launcher adalah layar utama Anda: tanpa aplikasi di atasnya, hanya hari Anda, dengan slot yang sedang berjalan disorot. Ketuk hari Anda untuk membuka dasbor, geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, tekan dan tahan untuk pengaturannya. Pengaturan > Layar utama memuat sisanya, dan Ikuti tur menunjukkan semuanya.
+1028	Pilih waktu mulai; setiap slot mengikutinya. Seret ≡ untuk memindahkan slot, geser ke kiri untuk menghapus, geser ke kanan untuk menambah satu di bawahnya. Ketuk ⋮ pada slot untuk catatan, duplikat, dan lainnya.
+1029	Di tab Rutinitas, tambahkan rutinitas lain dan ketuk hari-hari penggunaannya. Alarm, layar utama, dan laporan mengikuti yang tepat setiap hari.
+1030	Hari kerja dan akhir pekan
+1031	Nyalakan alarm dari kartu Alarm di Beranda. Saat satu berbunyi, katakan apakah Anda melanjutkan sesuai rencana atau mengubah slot untuk hari ini. Jika ada yang tidak berbunyi, buka Pengaturan > Alarm: daftar periksa menunjukkan apa yang kurang, dan Bunyikan alarm uji coba mencobanya dalam 10 detik.
+1032	Di Wawasan, atur target harian untuk sebuah jenis seperti Belajar. Slot yang dipertahankan dari jenis itu mengisinya; hari berturut-turut membentuk rangkaian.
+1033	Urungkan
+1034	Setelah menghapus, memindahkan, atau menambah, bilah dengan Urungkan muncul selama beberapa detik.
+1035	Di Cadangan, masuk dengan Google dan pilih Harian, Mingguan, atau Bulanan. Pulihkan di ponsel baru dari tab yang sama.
+1036	Laporan masalah
+1037	Salin laporan masalah
+1038	Tidak ada kerusakan yang tercatat.
+1039	Tidak ada masalah yang tertangani.
+1040	Laporan disalin
+1041	Versi {1}
+1042	Pengaturan ponsel
+1043	Selamat datang
+1044	Periksa pengaturan ponsel Anda
+1045	Mari siapkan ponsel Anda
+1046	Beberapa pengaturan agar alarm berbunyi tepat waktu dan layar utama berfungsi. Masing-masing membuka layar milik Android dan hanya butuh sebentar. Anda boleh melewati yang mana pun.
+1047	Lanjutkan
+1048	Lewati untuk sekarang
+1049	Itu hanya mengatur layar kunci. Ketuk Atur lagi dan pilih juga layar utama.
+1050	Semuanya sudah diatur.
+1051	Selesai
+1052	Sisa {1} langkah.
+1053	Sisa 1 langkah.
+1054	Langkah berikutnya
+1055	Atur semuanya
+1056	Itu melewati alarm Anda: tidak akan ada tidur yang tersisa.
+1057	Ini mengurangi tidur Anda sebanyak {1}.
+1058	Tidur sekarang: {1}. Setelah {2}: {3}.
+1059	Itu kurang {1} dari {2} yang Anda rencanakan.
+1060	Tidur kurang dari 6 jam membuat besok lebih berat.
+1061	Sudah ditunda {1} hari ini. Dengan ini: {2}.
+1062	Buka Pengaturan, Aplikasi, Akses khusus, Tampilkan di atas aplikasi lain
+1063	Aktif. Kunci dan jeda berlaku dari mana pun aplikasi dibuka.
+1064	Hampir aktif: izinkan Akses penggunaan di bawah.
+1065	Hampir aktif: izinkan Tampilkan di atas aplikasi lain di bawah.
+1066	Hampir aktif: izinkan dua hal di bawah.
+1067	Mati. Kunci dan jeda berfungsi saat Anda membuka aplikasi dari layar utama ini.
+1068	Nyalakan alarm agar aplikasi dapat melihat slot mana yang Anda pertahankan.
+1069	Izinkan akses penggunaan untuk melihat waktu ponsel Anda dan aplikasi di baliknya.
+1070	Anda menghapus {1} pada {2} dari {3} hari terakhir. Persingkat, atau pindahkan ke waktu yang lebih tenang.
+1071	Anda mengganti nama {1} menjadi {2} pada {3} hari. Ubah di rutinitas agar rencana sesuai dengan hari Anda.
+1072	Anda tidur rata-rata sekitar {1} terlambat selama {2} malam terakhir. Geser waktu tidur dan bangun lebih lambat di aplikasi, atau mulai bersantai lebih awal.
+1073	Anda menghabiskan {1} di ponsel selama {2} ({3}% dari blok). Simpan ponsel di ruangan lain selama blok itu.
+1074	Anda memakai ponsel selama {1} dalam satu jam sebelum tidur. Satu jam tanpa layar membantu Anda tertidur.
+1075	{1} memakan {2}, {3}% dari waktu ponsel Anda. Atur batas harian untuknya di Pengaturan > Layar utama, atau di Kesejahteraan Digital Android.
+1076	sebuah aplikasi
+1077	Layar utama menjeda Anda {1} kali dan Anda tetap membuka aplikasi {2} kali; {3} paling menarik Anda. Jadikan Ketat, atau beri batas harian, di Pengaturan > Layar utama.
+1078	Anda menahan diri {1} kali di layar utama. Itu fokus yang bekerja.
+1079	{1} dari 24 jam Anda belum direncanakan. Tambahkan blok untuk waktu itu.
+1080	Blok Anda berjumlah {1} lebih dari 24 jam. Persingkat sesuatu.
+1081	Hanya {1}% dari waktu terjaga Anda adalah istirahat. Istirahat singkat di antara tugas membantu Anda tetap fokus.
+1082	Anda mempertahankan {1} selama {2} hari berturut-turut. Ini tempat yang baik untuk pekerjaan tersulit Anda.
+1083	Hari yang mantap. Pertahankan rutinitas yang sama besok.
+1084	Belum cukup hari untuk saran. Biarkan alarm tetap aktif dan periksa lagi dalam beberapa hari.
+1085	＋  Tambah di bawah
+1086	Hapus  ✕
+1087	Hari Anda, di layar utama Anda
+1088	Geser ke atas untuk semua aplikasi
+1089	Geser dan tahan
+1090	Rutinitas yang sesuai untuk Anda
+1091	Alarm yang bertanya
+1092	Jeda sebelum gangguan
+1093	Kunci aplikasi untuk sementara waktu
+1094	Lihat bagaimana hari-hari Anda berjalan
+1095	Cadangkan ke Drive Anda sendiri
+1096	Gratis, dan Pro jika Anda ingin lebih
+1097	Hari Anda adalah wallpaper
+1098	Pemeriksaan terakhir
+1099	Tanpa ikon dan tanpa kekacauan. Seluruh layar utama Anda adalah hari Anda: waktu, tanggal, dan setiap slot, dengan slot yang sedang berjalan disorot.
+1100	Semua aplikasi, sebagai daftar sederhana di atas keburaman lembut hari Anda. Ketik untuk mencari. Geser di sepanjang strip A sampai Z untuk melompat ke sebuah huruf. Tekan dan tahan aplikasi untuk menambah jeda, menyembunyikannya, atau membuka infonya. Dinacharya Launcher juga ada di daftar: ketuk untuk membuka dasbor.
+1101	Ketuk hari Anda untuk membuka dasbor. Geser ke bawah untuk notifikasi. Geser ke kiri untuk kamera dan ke kanan untuk telepon: keduanya dapat diubah ke aplikasi mana pun. Tekan dan tahan di mana saja untuk pengaturan.
+1102	Atur waktu bangun Anda dan bentuk hari menjadi slot: Belajar, Istirahat, Makan, dan lainnya. Simpan satu rutinitas untuk hari kerja dan yang lain untuk akhir pekan atau hari ujian. Buka dasbor untuk mengeditnya.
+1103	Setiap slot dapat berbunyi saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur, alarm menanyakan kapan Anda tidur, dan jika Anda butuh waktu lebih, alarm memberi tahu berapa harganya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama.
+1104	Pilih aplikasi yang menarik Anda menjauh. Pada waktu fokus, aplikasi itu menunggu beberapa detik sebelum terbuka, dan Anda selalu dapat membukanya tetap. Gratis: dua aplikasi. Pro: jumlah berapa pun, jeda ketat, batas harian, dan jeda menyenangkan: hitungan cepat, kalimat untuk diketik, napas pelan, atau menyebutkan mengapa Anda membukanya.
+1105	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan aplikasi terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik sebuah kalimat. Gratis: kunci dua aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Atur di pengaturan layar utama.
+1106	Skor untuk setiap hari, waktu ponsel per jam dan per aplikasi, target dengan rangkaian hari, dan saran yang jelas. Hari ini dan tiga hari terakhir gratis, dan masing-masing dapat disimpan sebagai PDF. Pro menambahkan setiap hari tersimpan dan tampilan minggu.
+1107	Masuk dengan Google untuk mencadangkan ke ruang pribadi di Drive Anda sendiri, dan memulihkan di ponsel baru. Pengaturan layar utama, rutinitas, dan laporan Anda semuanya ada di dalamnya.
+1108	Wallpaper hidup Dinacharya Launcher menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya Launcher meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
+1109	Apa pun yang masih kurang dari penyiapan tercantum di sini. Anda dapat melewatinya sekarang dan kembali dari Pengaturan.
+1110	Lewati
+1111	Berikutnya
+1112	{1} dari {2}
+1113	Semuanya sudah diatur
+1114	Ponsel Anda sudah siap.
+1115	Ponsel hari ini  2 j 05 mnt
+1116	Bangun
+1117	Buku
+1118	Kalkulator
+1119	Kalender
+1120	Jam
+1121	Kontak
+1122	Drive
+1123	Geser ke atas
+1124	untuk semua aplikasi
+1125	Semua aplikasi
+1126	Belajar dimulai sekarang
+1127	Apakah Anda melanjutkan, atau mengubah rencana?
+1128	Waktu tidur
+1129	Kapan Anda tidur?
+1130	Aplikasi sosial
+1131	Sekarang: Belajar.
+1132	Apakah ini penggunaan terbaik untuk
+1133	beberapa menit ke depan?
+1134	Tetap buka dalam 7
+1135	Skor hari ini
+1136	Penggunaan ponsel per jam
+1137	Belajar  5 j 40 mnt dari 6 j
+1138	Rangkaian 5 hari
+1139	Google Drive Anda sendiri
+1140	pribadi untuk Anda
+1141	Harian, mingguan
+1142	atau bulanan
+1143	Pulihkan di
+1144	ponsel baru
+1145	Terkunci  ·  Media sosial
+1146	Hingga 6:00
+1147	sisa 4 j 20 mnt
+1148	Menunjukkan kapan
+1149	terbuka lagi
+1150	Tunggu, lalu ketik
+1151	sebuah kalimat
+1152	Kunci ketat (Pro)
+1153	tidak dapat dibuka paksa
+1154	Gratis
+1155	Laporan hari ini
+1156	3 hari terakhir
+1157	2 aplikasi dijeda
+1158	2 aplikasi terkunci
+1159	Semua hari tersimpan
+1160	Tampilan minggu
+1161	Bulanan atau sekali bayar, atau video pendek untuk sehari
+1162	Waktu, tanggal
+1163	dan waktu ponsel
+1164	Slot yang sedang
+1165	Anda jalani
+1166	Setiap slot
+1167	dari hari Anda
+1168	Bagian dari
+1169	layar utama
+1170	Izinkan akses penggunaan?
+1171	Berwarna abu-abu?
+1172	Buka Pengaturan, lalu Aplikasi, Akses aplikasi khusus, Akses penggunaan
+1173	Apa yang Anda atur dengannya kembali ke versi gratis saat itu, kecuali Anda mendapatkan Pro.
+1174	Sebuah video sudah dalam perjalanan.
+1175	Itu tidak dapat dipertahankan lebih lama.
+1176	Itu sudah terbuka.
+1177	Anda sudah menonton banyak video hari ini. Coba lagi besok, atau dapatkan Pro: membuka semuanya dan menghapus iklan.
+1178	Itu sudah cukup untuk hari ini
+1179	Video belum siap. Periksa koneksi Anda dan coba lagi sebentar lagi.
+1180	Video tidak dapat dimulai. Coba lagi sebentar lagi.
+1181	Mengambil video pendek…
+1182	Mengambil video berikutnya…
+1183	Video tidak dapat ditampilkan. Coba lagi beberapa saat lagi.
+1184	Saat ini tidak ada video untuk ditampilkan. Coba lagi beberapa saat lagi. Tidak ada yang terpakai dan tidak ada yang dibuka.
+1185	Tidak ada video saat ini
+1186	Video berikutnya tidak ditemukan. Anda tetap memiliki apa yang sudah Anda peroleh.
+1187	Tonton seluruh video untuk membukanya. Tidak ada yang dibuka.
+1188	Video tidak dapat ditampilkan. Coba lagi beberapa saat lagi. Tidak ada yang dibuka.
+1189	Video {1} dari {2} ditonton
+1190	{1} video lagi
+1191	Video berikutnya
+1192	Berhenti di sini
+1193	Tidak dapat dibuka. Silakan coba lagi.
+1194	Terima kasih telah menonton.\n{1}
+1195	Ponsel ini tidak memiliki layar wallpaper hidup
+1196	Selamat datang di Dinacharya Launcher
+1197	Layar utama yang tenang yang dibuat dari rutinitas harian Anda: seluruh hari Anda, langsung, tanpa yang lain di atasnya. Alarm yang bertanya, jeda atau kunci untuk aplikasi yang menarik Anda menjauh, dan laporan tentang bagaimana setiap hari berjalan.
+1198	Mulai
+1199	Butuh sekitar satu menit. Setiap langkah dapat dilewati.
+1200	Pilih aplikasi yang menarik Anda menjauh.
+1201	Saat Anda membukanya, aplikasi menunggu beberapa detik dahulu, sehingga Anda bisa kembali atau melanjutkan.
+1202	Saat Anda membukanya dari layar utama ini, aplikasi menunggu beberapa detik dahulu, sehingga Anda bisa kembali atau melanjutkan.
+1203	Ini tidak pernah mengunci Anda: Tetap buka selalu ada.
+1204	Untuk menahannya bagaimanapun cara dibukanya, nyalakan kunci kuat di bawah.
+1205	Masukkan aplikasi yang memakan waktu Anda ke dalam grup, lalu kunci grup itu pada jam yang Anda pilih, pada hari yang Anda pilih, atau hanya untuk satu jam berikutnya.
+1206	Pilih aplikasi yang memakan waktu Anda, lalu kunci pada jam yang Anda pilih, pada hari yang Anda pilih, atau hanya untuk satu jam berikutnya.
+1207	Aplikasi yang terkunci tidak terbuka sampai kunci berakhir.
+1208	Aplikasi yang terkunci tidak terbuka dari layar utama ini sampai kunci berakhir.
+1209	Anda dapat membuka kunci paksa dengan menunggu 30 detik dan mengetik sebuah kalimat; kunci ketat (Pro) tidak dapat dibuka paksa.
+1210	1 aplikasi disembunyikan dari daftar semua aplikasi dan dari pencarian.
+1211	{1} aplikasi disembunyikan dari daftar semua aplikasi dan dari pencarian.
+1212	1 jeda hari ini
+1213	{1} jeda hari ini
+1214	Anda kembali {1} dan tetap membuka aplikasi {2}.
+1215	Laporan harian menyimpan hitungan ini.
+1216	1 kali
+1217	{1} kali
+1218	Alarm pukul {1}. Anda tidur {2} bukan {3}.
+1219	1 hari yang lebih lama tersimpan di ponsel ini.
+1220	{1} hari yang lebih lama tersimpan di ponsel ini.
+1221	Membuka hari yang lebih lama dari {1} hari terakhir adalah bagian dari Pro.
+1222	{1} dari target {2}
+1223	{1} dari target {2} ✓
+1224	{1} dari {2} yang direncanakan
+1225	1 hari selesai
+1226	{1} hari selesai
+1227	“{1}” dibuat untuk Sabtu dan Minggu.
+1228	“{1}” dibuat. Ketuk hari yang harus memakainya.
+1229	Waktu tidur {1}
+1230	Hari berakhir {1}
+1231	1 slot memakainya. Slot itu tetap memiliki nama dan waktunya dan hanya kehilangan jenisnya.
+1232	{1} slot memakainya. Slot itu tetap memiliki nama dan waktunya dan hanya kehilangan jenisnya.
+1233	Tambahkan ke slot di atas: “{1}”
+1234	Tambahkan ke slot di bawah: “{1}”
+1235	“{1}” dihapus. {2} mnt-nya diberikan ke “{3}”.
+1236	“{1}” dihapus. {2} mnt-nya dibagikan.
+1237	1 istirahat ditambahkan, diambil dari tugas di sebelahnya.
+1238	{1} istirahat ditambahkan, diambil dari tugas di sebelahnya.
+1239	1 celah tidak punya ruang.
+1240	{1} celah tidak punya ruang.
+1241	Tanpa iklan, setiap hari dan minggu di laporan, lebih banyak jeda dan kunci, rutinitas, target, warna
+1242	Tanpa iklan, setiap hari dan minggu di laporan, lebih banyak jeda dan kunci, rutinitas, target, warna. Atau coba fitur gratis dengan video pendek
+1243	Dipakai pada 1 hari. Ketuk hari untuk mengubah.
+1244	Dipakai pada {1} hari. Ketuk hari untuk mengubah.
+1245	{1} warna, dipilih
+1246	{1} warna
+1247	Gratis: layar utama, alarm, laporan hari ini dan tiga hari terakhir, dua aplikasi dijeda, dan dua aplikasi terkunci.
+1248	Pro adalah sekali bayar melalui Google Play, tanpa langganan.
+1249	Pro adalah sekali bayar sebesar {1} melalui Google Play, tanpa langganan.
+1250	Pro menambahkan setiap hari tersimpan dan tampilan minggu, jeda ketat dan menyenangkan, batas harian, grup aplikasi terkunci dan kunci ketat, rutinitas hari kerja dan akhir pekan, target, setiap tampilan warna, dan tanpa iklan.
+1251	Atau tonton video pendek untuk membuka beberapa di antaranya untuk sementara: 1 video membuka SATU saja selama sehari, 2 video selama 3 hari, 3 video seluruh grup tempat fitur itu berada.
+1252	Ketuk “Tonton video” di mana pun Anda melihat “Bagian dari Pro”, atau di layar Pro.
+1253	Apa yang Anda atur dengannya kembali ke versi gratis saat waktunya habis.
+1254	Dinacharya Launcher membaca aplikasi apa yang Anda pakai dan berapa lama, agar dapat menampilkan waktu ponsel Anda di layar utama dan di laporan, serta menghitung menit untuk batas harian aplikasi yang Anda atur di layar utama.
+1255	Dibaca hanya di ponsel ini. Tidak dikirim ke pengembang atau siapa pun. Jika Anda menyalakan cadangan Google Drive, laporan tersimpan Anda (termasuk nama aplikasi yang paling sering Anda pakai) masuk ke ruang pribadi Anda sendiri di Drive Anda sendiri, dan tidak ke tempat lain.
+1256	Selanjutnya, pengaturan Android terbuka. Temukan Dinacharya Launcher di daftar dan nyalakan. Anda dapat mematikannya di sana kapan saja.
+1257	Jika tombolnya berwarna abu-abu (“Pengaturan terbatas”), ketuk “Berwarna abu-abu?” untuk pembukaan kunci satu kali.
+1258	{1} terbuka sekarang.
+1259	Tonton satu video lagi untuk menjaga {1} tetap terbuka selama 3 hari.
+1260	Tonton {1} video lagi untuk menjaga {2} tetap terbuka selama 3 hari.
+1261	Tonton satu video lagi untuk membuka {1} selama sehari.
+1262	Tonton {1} video lagi untuk membuka {2} selama sehari.
+1263	Atau berhenti di sini dan simpan apa yang Anda miliki.
+1264	1 video
+1265	2 video
+1266	3 video
+1267	1 aplikasi
+1268	{1} aplikasi
+1269	🔥 Rangkaian {1} hari.
+1270	{1} j sehari
+1271	{1} j {2} mnt sehari
+1272	Waktu tugas
+1273	Waktu istirahat
+1274	Waktu makan
+1275	Waktu pribadi
+1276	Waktu tidur
+1277	Jam
+1278	{1} selama 3 hari
+1279	{1} selama sehari
+1280	Sen {1}
+1281	Sel {1}
+1282	Rab {1}
+1283	Kam {1}
+1284	Jum {1}
+1285	Sab {1}
+1286	Min {1}
+1287	Anda meminta mulai lebih lambat. {1}
+1288	Hari Anda dimulai. {1}
+1289	Mulai “{1}” sekarang
+1290	Mulai “{1}” setelah
+1291	Lanjutkan “{1}” hingga
+1292	{1} mnt dari sekarang.
+1293	Dimulai pukul {1}.
+1294	{1}  ·  {2} sampai {3}
+1295	Tetap tunda {1} mnt
+1296	Istirahat Anda dimulai pukul {1}
+1297	Siap kembali ke {1}?
+1298	Istirahat diperpanjang hingga {1}
+1299	Apa yang ingin Anda lakukan?
+1300	Mulai sekarang
+1301	Mulai setelah
+1302	Mulai nanti
+1303	Lanjutkan slot sebelumnya hingga
+1304	Teruskan
+1305	Rencana lain
+1306	Hari Anda telah dimulai.
+1307	Saatnya memulai hari Anda
+1308	Siap memulai hari Anda?
+1309	Mulai hari saya
+1310	Mulai dengan penundaan
+1311	Tunda mulai saya
+1312	Sebelum Anda menundanya, baca ini.
+1313	Saya sudah bangun. Mulai hari saya
+1314	Ketik ini untuk menunda hari Anda
+1315	Istirahat Anda berakhir
+1316	Siap kembali bekerja?
+1317	Kembali bekerja
+1318	5 menit lagi
+1319	Saatnya kembali ke {1}. Ketuk untuk menjawab.
+1320	Saatnya kembali bekerja. Ketuk untuk menjawab.
+1321	Selamat pagi. Ketuk untuk memulai hari atau menundanya.
+1322	Saatnya mulai sekarang. Ketuk untuk menjawab.
+1323	Pertanyaan slot (senyap)
+1324	Dalam 10 mnt
+1325	Alarm getar (cadangan)
+1326	Alarm bangun berbunyi setengah jam. Jadwal Anda tidak diubah.
+1327	Dibuat: {1}
+1328	video:
+1329	video:
+1330	Notifikasi senyap menampilkan pertanyaan di layar dengan tombol Mulai sekarang dan Dalam 10 mnt, tanpa suara dan tanpa getar. Matikan ini agar tidak melihat apa pun untuk slot-slot itu. Setiap slot punya pilihannya sendiri: dering, getar, senyap, atau tidak ada, di bawah loncengnya pada tab Rutinitas.
+1331	Pilih satu slot sebagai alarm awal hari dari loncengnya pada tab Rutinitas. Harus alarm pertama hari itu. Alarm terus berbunyi sampai Anda memulai hari atau menundanya, dan sebelum dapat menunda Anda membaca satu kalimat yang Anda pilih.
+1332	Ditampilkan sebelum Anda menunda awal hari:  “{1}”
+1333	Slot tanpa suara
+1334	Tanyakan kepada saya tentang slot yang diatur ke notifikasi senyap
+1335	Alarm awal hari
+1336	Tunda awal hari selama
+1337	Tantangan sebelum menunda
+1338	Tanpa tantangan
+1339	Selesaikan tiga hitungan cepat
+1340	Kalimat Anda sendiri untuk dibaca (opsional)
+1341	Biarkan kosong untuk memakai kalimat bawaan aplikasi, dalam bahasa Anda
+1342	Aplikasi terkunci selama slot dari salah satu jenis ini berlangsung, dan terbuka lagi saat slot berakhir. Istirahat, slot yang Anda hapus, dan waktu di antara slot tidak mengunci.
+1343	Setiap {1}
+1344	{1} lainnya
+1345	Kunci juga selama
+1346	Pilih jenis aktivitas
+1347	Sembunyikan aplikasi saat terkunci
+1348	Aplikasi yang terkunci lalu tidak muncul di daftar semua aplikasi maupun di pencarian. Aplikasi kembali saat kunci berakhir.
+1349	Tidak terkunci menurut aktivitas.
+1350	Tidak ada jadwal harian. Gunakan Kunci sekarang, pilih hari, atau kunci selama jenis aktivitas.
+1351	Tidak ada waktu harian. Grup ini terkunci selama jenis aktivitas di bawah.
+1352	aplikasi:
+1353	aplikasi:
+1354	Kunci selama
+1355	Istirahat hingga {1}
+1356	Anda berkata akan mulai pukul {1}
+1357	Daftar tugas  {1}/{2}
+1358	Nikmati istirahat Anda. Kembali pukul {1}
+1359	SEDANG ISTIRAHAT
+1360	Ketuk untuk menambahkan daftar tugas.
+1361	Ambil istirahat
+1362	Daftar tugas
+1363	Slot ini dihapus, jadi tidak punya daftar tugas
+1364	Slot ini hampir berakhir
+1365	Hingga slot ini berakhir
+1366	Istirahat berapa lama?
+1367	Istirahat tidak dapat diambil sekarang
+1368	Dengan aplikasi  {1}   ·   Tanpa aplikasi  {2}
+1369	🔥 Rangkaian {1} hari.  {2}
+1370	Aplikasi: {1}
+1371	{1}   ·   Tanpa aplikasi  {2}
+1372	Daftar tugas untuk {1}
+1373	Hanya pada hari dengan {1}
+1374	Target diatur: {1}, {2}  ·  {3}
+1375	＋  Target hari ini
+1376	Kurang dari semenit
+1377	Waktu menurut jenis sejauh ini
+1378	dihitung sejauh ini
+1379	Slot sejauh ini
+1380	Waktu dan aplikasi di setiap slot
+1381	Istirahat
+1382	Mulai ditunda
+1383	Diberikan ke slot sebelumnya
+1384	Dilanjutkan melewati akhirnya
+1385	Ketuk untuk menampilkan atau menyembunyikan aplikasi yang dipakai di slot ini.
+1386	Ponsel hari ini
+1387	Aplikasi paling banyak dipakai
+1388	Tidak ada aplikasi dipakai
+1389	Ubah target
+1390	Semua target Anda
+1391	·   dihitung hari ini
+1392	·   tidak hari ini
+1393	Hari ini saja
+1394	Selang sehari
+1395	Pada hari pilihan
+1396	Hari mana pun dengan aktivitas ini
+1397	Tidak ada lagi dalam jadwal hari ini untuk dibuatkan target. Pilih Setiap hari saja.
+1398	Tambahkan slot dengan jenis aktivitas terlebih dahulu (tab Rutinitas)
+1399	Seberapa sering
+1400	Aktivitas
+1401	Setidaknya
+1402	Daftar tugas hari ini
+1403	Target baru hari ini
+1404	Target baru
+1405	Pilih setidaknya satu hari
+1406	Tidak ada aktivitas lain untuk dipilih
+1407	Hitung hanya pada hari dengan…
+1408	·  menyembunyikan aplikasinya
+1409	{1} dan {2}
+1410	{1}, {2}, dan {3} lainnya
+1411	·  dan selama {1}
+1412	Terkunci selama {1}
+1413	Saat Anda sedang: {1}
+1414	{1}Membuka hari yang lebih lama dari {2} hari terakhir adalah bagian dari Pro.
+1415	SEDANG ISTIRAHAT  ·  kembali pukul {1}
+1416	+{1} lagi
+1417	Lainnya
+1418	Hanya besok
+1419	Hanya satu hari
+1420	Hanya untuk {1}. Setelah hari itu rutinitas biasa kembali.
+1421	{1}. Ubah slotnya di bawah.
+1422	Rutinitas dipindahkan ke {1}.
+1423	Hapus rutinitas untuk {1}?
+1424	Rutinitas untuk {1} dihapus.
+1425	Jenis {1}. Setiap jenis memilikinya.
+1426	{1} slot memakainya. Slot itu tetap memiliki nama dan waktunya dan menjadi “Lainnya”.
+1427	Saat slot ini dimulai: {1}. Ketuk untuk mengubah.
+1428	alarm awal hari, {1}
+1429	＋ Hanya satu hari
+1430	Tanggal
+1431	Rutinitas untuk satu hari
+1432	Tanggal lain…
+1433	Rutinitas yang dijalankan pada satu tanggal saja, lalu rutinitas biasa kembali.
+1434	Hari yang mana
+1435	Anda dapat mengubah slot dan waktu mulainya setelahnya.
+1436	Hari itu kembali mengikuti rutinitas biasanya.
+1437	Waktu menurut jenis
+1438	“Lainnya” tetap ada: slot tanpa jenis sendiri memakainya
+1439	1 slot memakainya. Slot itu tetap memiliki nama dan waktunya dan menjadi “Lainnya”.
+1440	notifikasi dengan dering
+1441	notifikasi dengan getar
+1442	notifikasi senyap
+1443	tanpa notifikasi
+1444	Notifikasi dengan dering
+1445	Notifikasi dengan getar
+1446	Notifikasi senyap
+1447	Tanpa notifikasi
+1448	Ini alarm awal hari: ketuk untuk membatalkan
+1449	Jadikan ini alarm awal hari
+1450	Bukan lagi alarm awal hari
+1451	Alarm awal hari harus menjadi alarm pertama hari itu. Atur dahulu slot sebelumnya ke Tanpa notifikasi.
+1452	Satu daftar dapat memuat {1} item
+1453	Target: {1}
+1454	Belum ada. Tambahkan apa yang ingin Anda selesaikan di slot ini.
+1455	Tambah tugas
+1456	Ini hanya untuk hari ini. Tidak ada yang berulang besok.
+1457	Gratis: layar utama, alarm, laporan hari ini dan tiga hari terakhir, dua aplikasi dijeda, dan dua aplikasi terkunci. {1}Pro menambahkan setiap hari tersimpan dan tampilan minggu, jeda ketat dan menyenangkan, batas harian, grup aplikasi terkunci dan kunci ketat, rutinitas hari kerja dan akhir pekan, target, setiap tampilan warna, dan tanpa iklan.{2}
+1458	{1} terbuka sekarang.\n\n{2}\n\nAtau berhenti di sini dan simpan apa yang Anda miliki.
+1459	Awal yang baik adalah separuh pekerjaan selesai.
+1460	Langkah kecil setiap hari berpadu menjadi perubahan besar.
+1461	Bagian tersulit adalah bangun. Anda sudah melakukannya.
+1462	Pilih apa yang paling Anda inginkan daripada apa yang Anda inginkan saat ini.
+1463	Diri Anda di masa depan sedang memperhatikan. Buat dia bangga.
+1464	Mulai sekarang. Anda bisa menyempurnakannya nanti.
+1465	Satu jam fokus hari ini mengalahkan sepuluh niat baik.
+1466	Istirahat untuk malam hari. Pagi untuk bertindak.
+1467	Anda tidak harus merasa siap. Anda hanya perlu memulai.
+1468	Setiap pagi adalah halaman baru. Tulislah sesuatu yang layak dibaca.
+1469	Kemajuan, bukan kesempurnaan.
+1470	Hari ini milik mereka yang memulainya.
+1471	Lima menit tidur lagi tidak membantu target Anda. Lima menit bekerja membantu.
+1472	Jadilah orang yang dibutuhkan rencana Anda hari ini.
+1473	Bangunlah dengan tujuan dan hari akan memberinya ruang.
+1474	Saya memilih menunda hari saya
+1475	Rencana saya menunggu saya
+1476	Saya bisa mulai sekarang juga
+1477	Saya menunda ini dengan sengaja
+1478	Nanti adalah pilihan saya, bukan rencana
+1479	jam
+1480	menit
+1481	{1}, hanya pada hari dengan {2}
+1482	Rutinitas untuk {1} diganti. Ubah slotnya di bawah.
+1483	Rutinitas untuk {1} dibuat. Ubah slotnya di bawah.
+1484	Kembali pukul {1}.
+1485	Kembali pukul {1}
+1486	, saat slot ini berakhir
+1487	Pilihan lain
+1488	Tunda awal
+1489	Tambah waktu
+1490	Istirahat selama
+1491	Tambahkan waktu ini
+1492	Tentang cadangan ini
+1493	Seberapa sering, dan melalui jaringan apa
+1494	Untuk ponsel baru, atau setelah memasang ulang
+1495	Kode pendek, jika daftar akun tidak terbuka
+1496	Masih perlu diizinkan: {1}
+1497	Semua siap
+1498	Pratinjau, dan tombol untuk mengubah tampilannya
+1499	Daftar tugas Anda
+1500	{1} dari {2} selesai
+1501	Mulai istirahat
+1502	1 slot  ·  {1}
+1503	{1} slot  ·  {2}
+1504	1 jenis
+1505	{1} jenis
+1506	1 target, beserta pengulangannya
+1507	{1} target, beserta pengulangannya
+1508	Pemakaian ponsel per jam, dan aplikasi yang paling sering dipakai
+1509	{1} aplikasi punya jeda
+1510	1 aplikasi punya jeda
+1511	{1} aplikasi disembunyikan
+1512	1 aplikasi disembunyikan
+1513	{1} kunci
+1514	1 kunci
+1515	Bantuan dan pemeriksaan
+1516	Warna, ukuran teks, dan papan ketik di daftar semua aplikasi
+1517	Jeda sebelum aplikasi terbuka: belum ada
+1518	Cara kerjanya
+1519	Cara kerja kunci
+1520	Nyala: kunci dan jeda berlaku di mana saja
+1521	Mati: kunci hanya berlaku dari layar utama ini
+1522	Belum ada jeda hari ini.
+1523	Lebih sedikit
+1524	Lebih banyak
+1525	Tahan ≡ dan seret untuk memindahkan slot. Geser slot ke kiri untuk menghapusnya, ke kanan untuk menambah satu di bawahnya. Ketuk panah pada slot untuk jenis, panjang, alarm, dan lainnya. Hari tetap sama panjangnya: menit hanya berpindah dari satu slot ke slot lain.
+1526	Cara mengedit slot
+1527	Alat lainnya
+1528	Belajar, Olahraga, Makan, dan lainnya, menurut jenis
+1529	Rincian
+1530	rincian ditampilkan. Ketuk untuk menyembunyikan.
+1531	rincian disembunyikan. Ketuk untuk menampilkan.
+1532	dibuka
+1533	dilipat
+1534	Jam, waktu layar ponsel, tanda “Dikembangkan oleh”
+1535	Ruang di atas dan di bawah
+1536	Belum ada yang dicatat
+1537	Beberapa masalah dicatat
+1538	“{1}” tidak akan kembali pada hari lain. Di tempat yang sudah ada, tetap seperti semula.
+1539	Hingga {1} hal dapat berulang
+1540	ketuk untuk berhenti mengulang
+1541	Berhenti mengulang ini?
+1542	Berhenti mengulang
+1543	Pertahankan
+1544	Ulangi
+1545	Tidak berulang
+1546	Tugas hanya untuk hari ini, kecuali Anda mengaturnya berulang dengan tombol ↻.
+1547	{1}–{2} dari {3}
+1548	Pilih paket bulanan atau bayar sekali untuk selamanya. Dibayar melalui Google Play.
+1549	Paket bulanan Anda aktif. Diperpanjang setiap bulan sampai Anda membatalkannya di Google Play.
+1550	Paket bulanan
+1551	Paket seumur hidup
+1552	{1} per bulan
+1553	{1} sekali bayar
+1554	Pro selama Anda berlangganan. Diperpanjang setiap bulan; batalkan kapan saja di Google Play.
+1555	Bayar sekali dan miliki Pro selamanya.
+1556	Berlangganan bulanan
+1557	Dapatkan Pro seumur hidup
+1558	Kelola langganan
+1559	Jika Anda membeli seumur hidup, batalkan paket bulanan di Google Play agar tidak diperpanjang.
+1560	Pro adalah paket bulanan atau sekali bayar untuk selamanya, melalui Google Play.
+1561	Pro seharga {1} per bulan, atau {2} sekali bayar untuk selamanya, melalui Google Play.
+1562	Gratis dengan iklan kecil. Dinacharya Pro, bulanan atau seumur hidup, menghilangkan iklan dan membuka fitur tambahan.
+1563	Volume alarm
+1564	Volume alarm ponsel diturunkan sampai habis, sehingga alarm tidak akan berbunyi.
+1565	Buka Pengaturan, Suara, dan naikkan volume alarm
+1566	{1} dari {2} guncangan
+1567	0 dari {1} guncangan
+1568	Untuk mematikan alarm ini, selesaikan tiga hitungan cepat.
+1569	Untuk mematikan alarm ini, ambil jeda singkat dan bernapaslah.
+1570	Untuk mematikan alarm ini, guncangkan ponsel Anda.
+1571	Untuk mematikan alarm ini, ketik satu kalimat pendek.
+1572	Kutipan lain
+1573	Libur hari ini
+1574	Nikmati hari libur Anda.
+1575	Ketik ini untuk memulai hari Anda
+1576	Ambil jeda singkat
+1577	Alarm berhenti saat napas terakhir selesai. Meninggalkan layar ini memulai napas dari awal lagi.
+1578	Ponsel ini tidak dapat mendeteksi guncangan, jadi berikut tiga hitungan sebagai gantinya.
+1579	Guncangkan ponsel Anda
+1580	Pegang erat dan guncangkan ke atas dan ke bawah. Alarm berhenti setelah guncangan terakhir.
+1581	Rencanakan hari Anda?
+1582	Hari Anda libur
+1583	Rencanakan hari Anda sekarang, nanti, atau biarkan?
+1584	Tidak ada alarm yang berbunyi sampai Anda merencanakan hari Anda lagi.
+1585	Rencanakan sekarang
+1586	Biarkan
+1587	Nikmati hari libur Anda. Alarm Anda kembali besok.
+1588	Hari Anda libur. Rencanakan sekarang, nanti, atau biarkan. Ketuk untuk menjawab.
+1589	Tidak ada alarm yang akan berbunyi sepanjang sisa hari ini. Slot yang sedang berjalan berakhir sekarang, dan slot yang akan datang dihitung sebagai libur. Besok dimulai seperti biasa.
+1590	Dalam {1} jam
+1591	Malam ini, {1}
+1592	Libur sepanjang sisa hari ini?
+1593	Ambil libur
+1594	Hari tidak dapat diliburkan
+1595	Hari Anda libur, jadi tidak ada alarm yang akan berbunyi sampai Anda merencanakannya lagi. Rencanakan sekarang, nanti, atau biarkan?
+1596	Dalam 1 jam
+1597	Tanya saya lagi
+1598	“{1}” seharusnya berakhir pukul {2}. Selesaikan sekarang, dan “{3}” dimulai lebih awal. Slot itu tetap berakhir pukul {4}, jadi mendapat waktu yang tersisa.
+1599	Mulai “{1}” beberapa saat lagi
+1600	Selesaikan “{1}” lebih awal?
+1601	Kembali pukul {1}, dan “{2}” berlanjut.
+1602	“{1}” dimulai pukul {2}.
+1603	Mulai “{1}” nanti
+1604	“{1}” telah dimulai
+1605	Nikmati istirahat Anda. “{1}” berlanjut pukul {2}
+1606	“{1}” dimulai pukul {2}
+1607	slot ini
+1608	slot berikutnya
+1609	Slot berikutnya
+1610	Istirahat dahulu
+1611	Libur sepanjang sisa hari ini
+1612	Itu tidak dapat dilakukan sekarang
+1613	Pilih satu slot sebagai alarm awal hari dari loncengnya pada tab Rutinitas. Harus alarm pertama hari itu. Alarm terus berbunyi sampai Anda memulai hari, menundanya, atau libur hari ini. Sebelum dapat mematikannya, Anda bisa diminta menyelesaikan hitungan, mengambil jeda, mengguncang ponsel, atau mengetik kalimat, dan Anda melihat kutipan penyemangat.
+1614	Libur hari ini membisukan setiap alarm sepanjang sisa hari ini. Anda ditanya apakah ingin merencanakan hari sekarang, nanti, atau membiarkannya.
+1615	Kutipan hari ini:  “{1}”{2}
+1616	Untuk mematikan alarm dan memulai hari
+1617	Cukup ketuk Mulai hari saya
+1618	Ambil jeda singkat (empat napas pelan)
+1619	Guncangkan ponsel
+1620	Alarm terus berbunyi sampai selesai. Ponsel yang tidak dapat mendeteksi guncangan meminta hitungan sebagai gantinya.
+1621	Tampilkan kutipan penyemangat
+1622	Tawarkan “Libur hari ini”
+1623	Terkunci hanya saat slot {1} sedang berlangsung, {2} dari {3} sampai {4}.
+1624	Terkunci pada jam di atas, dan juga kapan pun slot {1} sedang berlangsung.
+1625	Terkunci {1}, {2} sampai {3}, tetapi hanya selama jenis aktivitas di bawah.
+1626	Hanya bila keduanya terpenuhi: jam di atas dan jenis aktivitas ini
+1627	Kunci juga dalam mode perpustakaan
+1628	Selama mode perpustakaan menyala, aplikasi ini juga terkunci, apa pun kata jam dan jenis aktivitasnya.
+1629	Terkunci selama {1}, {2}
+1630	Terkunci sampai mode perpustakaan dimatikan
+1631	·  dan dalam mode perpustakaan
+1632	Terkunci dalam mode perpustakaan
+1633	Mode perpustakaan menyala
+1634	Sampai mode perpustakaan dimatikan
+1635	Istirahat hingga {1}   ·   sisa {2}
+1636	Lalu kembali ke {1}, yang berakhir pukul {2}
+1637	Dimulai pukul {1}   ·   dalam {2}
+1638	Seharusnya dimulai pukul {1}, dan berakhir pukul {2}
+1639	Dimulai terlambat, pukul {1} bukan {2}
+1640	Dimulai lebih awal, pukul {1} bukan {2}
+1641	Dilanjutkan, jadi berakhir pukul {1} bukan {2}
+1642	Selesai lebih awal, pukul {1} bukan {2}
+1643	HARI LIBUR
+1644	MULAI LEBIH LAMBAT
+1645	Nikmati hari libur Anda
+1646	Tidak ada alarm yang berbunyi sampai Anda merencanakan hari lagi, atau sampai besok.
+1647	Rencanakan hari
+1648	Kembali ke jadwal saya
+1649	Jadwal Anda kembali. Alarm berbunyi lagi.
+1650	Selesai lebih awal
+1651	Mode perpustakaan
+1652	Nyala
+1653	Mati
+1654	Setiap alarm hanya bergetar, tanpa suara.
+1655	Menjaga setiap alarm tetap senyap, hanya dengan getar, untuk perpustakaan, kelas, atau ujian.
+1656	Matikan
+1657	1 jam
+1658	2 jam
+1659	4 jam
+1660	Nyala hingga {1}
+1661	Mati. Berikutnya: {1}
+1662	Nyala sampai Anda mematikannya
+1663	Untuk perpustakaan, kelas, atau ujian. Selama mode perpustakaan menyala, setiap alarm aplikasi hanya bergetar, tanpa suara: alarm awal hari, alarm slot, pertanyaan waktu tidur, dan pengatur waktu istirahat. Pertanyaan tetap muncul, dan grup aplikasi yang diatur terkunci dalam mode perpustakaan akan terkunci.
+1664	Berjalan dari {1} sampai pagi berikutnya, hingga {2}.
+1665	Nyalakan sendiri pada jam tetap
+1666	Mati, menurut jam
+1667	Pilih setidaknya satu hari, atau tidak akan pernah menyala.
+1668	Awal tertunda
+1669	Hari libur
+1670	Buat jadwal untuk sisa hari ini, lalu simpan
+1671	DIMULAI PUKUL  {1}
+1672	MODE PERPUSTAKAAN
+1673	HARI LIBUR  ·  tanpa alarm
+1674	DIMULAI TERLAMBAT
+1675	BERJALAN LEBIH LAMA
+1676	DIMULAI LEBIH AWAL
+1677	SELESAI LEBIH AWAL
+1678	Buka Google Play, lalu foto profil Anda, Pembayaran & langganan, Langganan.
+1679	{1} (build {2})
+1680	Saya sudah bangun dan siap memulai
+1681	Hari ini saya melakukan apa yang saya rencanakan
+1682	Saya memulai hari saya dengan sengaja
+1683	Hari yang baik dimulai sekarang juga
+1684	Saya bangun dan saya mulai
+1685	{1}, {2} sampai {3}.
+1686	{1}, {2} sampai {3}
+1687	Perjalanan seribu mil dimulai dengan satu langkah.
+1688	Tidak masalah selambat apa pun Anda berjalan, asal tidak berhenti.
+1689	Bangkitlah, terjagalah, dan jangan berhenti sampai tujuan tercapai.
+1690	Bermimpilah, bermimpilah, bermimpilah. Mimpi berubah menjadi pikiran, dan pikiran menghasilkan tindakan.
+1691	Jika ingin bersinar seperti matahari, terbakarlah dahulu seperti matahari.
+1692	Pandanglah hari ini, karena inilah kehidupan, kehidupan dari kehidupan itu sendiri.
+1693	Saat fajar, ketika sulit bangun dari tempat tidur, katakan pada diri sendiri: aku harus bekerja sebagai manusia.
+1694	Mulailah hidup sekarang juga, dan hitunglah setiap hari sebagai satu kehidupan tersendiri.
+1695	Selagi kita menunda, hidup berlalu dengan cepat.
+1696	Pagi buta menyimpan emas di mulutnya.
+1697	Anda boleh menunda, tetapi waktu tidak akan menunggu.
+1698	Waktu yang hilang tidak akan pernah ditemukan lagi.
+1699	Energi dan ketekunan menaklukkan segalanya.
+1700	Kita adalah apa yang kita lakukan berulang kali. Maka keunggulan bukanlah tindakan, melainkan kebiasaan.
+1701	Lakukan apa yang Anda bisa, dengan apa yang Anda punya, di tempat Anda berada.
+1702	Selalu tampak mustahil sampai itu dilakukan.
+1703	Keberanian bukanlah tiadanya rasa takut, melainkan kemenangan atasnya.
+1704	Mulailah dari tempat Anda berada. Gunakan apa yang Anda punya. Lakukan apa yang Anda bisa.
+1705	Jadikan setiap hari mahakarya Anda.
+1706	Kesuksesan adalah jumlah dari upaya kecil, yang diulang hari demi hari.
+1707	Cara kita menghabiskan hari tentu saja adalah cara kita menghabiskan hidup.
+1708	Jangan memandangi jam; lakukan apa yang dilakukannya. Teruslah berjalan.
+1709	Disiplin adalah jembatan antara tujuan dan pencapaian.
+1710	Satu-satunya cara melakukan pekerjaan hebat adalah mencintai apa yang Anda kerjakan.
+1711	Perbuatan kecil yang dilakukan lebih baik daripada perbuatan besar yang direncanakan.
+1712	Apa yang Anda lakukan hari ini dapat memperbaiki semua hari esok Anda.
+1713	Setahun lagi Anda mungkin berharap telah memulai hari ini.
+1714	Kita harus memakai waktu sebagai alat, bukan sebagai sofa.
+1715	Kuncinya bukan memprioritaskan apa yang ada di jadwal, melainkan menjadwalkan prioritas Anda.
+1716	Setiap hari adalah kehidupan kecil.
+1717	Bersama hari baru datang kekuatan baru dan pikiran baru.
+1718	Matahari sendiri lemah saat pertama terbit, dan mengumpulkan kekuatan dan keberanian seiring hari berjalan.
+1719	Tidak ada yang akan berhasil kecuali Anda bertindak.
+1720	Kebahagiaan bergantung pada diri kita sendiri.
+1721	dan
+1722	Setiap slot dapat berdering saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur ia bertanya kapan Anda tidur, dan jika Anda butuh lebih banyak waktu ia memberi tahu berapa biayanya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama. Alarm awal hari dapat meminta hitungan, jeda singkat, guncangan, atau kalimat sebelum berhenti, dan menampilkan kutipan penyemangat. Selesai lebih awal? Ketuk Selesai di Beranda untuk beristirahat, memulai slot berikutnya, atau memulai sesuatu yang baru. Butuh waktu lebih banyak atau lebih sedikit? Ketuk Atur waktu. Mode perpustakaan menjaga setiap alarm tetap senyap, hanya dengan getar.
+1723	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi yang terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik kalimat. Gratis: kunci dua aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Satu grup juga dapat terkunci hanya selama jenis aktivitas seperti Belajar, hanya bila jam dan aktivitas keduanya terpenuhi, atau dalam mode perpustakaan. Atur di pengaturan layar utama.
+1724	Kunci berdasarkan
+1725	Waktu
+1726	Waktu + aktivitas
+1727	Waktu atau aktivitas
+1728	Terkunci pada jam yang Anda atur, apa pun yang sedang Anda lakukan.
+1729	Terkunci kapan pun slot dengan jenis yang Anda pilih sedang berlangsung, pada jam berapa pun.
+1730	Terkunci hanya bila slot dengan jenis yang Anda pilih sedang berlangsung dalam jam yang Anda atur.
+1731	Terkunci pada jam yang Anda atur, dan juga kapan pun slot dengan jenis yang Anda pilih sedang berlangsung.
+1732	Opsi lainnya
+1733	Belum ada jenis aktivitas dipilih.
+1734	Istirahat, slot yang Anda liburkan, dan waktu di antara slot tidak mengunci.
+1735	Pilih setidaknya satu jenis aktivitas
+1736	Terkunci selama slot {1} berlangsung.
+1737	Pemakaian ponsel dalam slot
+1738	Mati. Tandai pemakaian ponsel yang bukan bagian dari aktivitas slot
+1739	Nyala. Setiap aplikasi dihitung sebagai pemakaian ponsel
+1740	Nyala. Aplikasi dipilih untuk 1 aktivitas
+1741	Nyala. Aplikasi dipilih untuk {1} aktivitas
+1742	Lihat kapan Anda mengambil ponsel selama slot. Layar utama menandainya dengan waktu persis dan laporan menghitungnya. Aplikasi yang Anda pilih untuk suatu aktivitas adalah bagian darinya dan tidak pernah ditandai.
+1743	Tampilkan pemakaian ponsel selama slot
+1744	Diperlukan untuk melihat aplikasi mana yang dipakai, dan kapan
+1745	Aplikasi yang menjadi bagian dari aktivitas
+1746	Pilih untuk setiap aktivitas aplikasi yang dibutuhkannya (misalnya aplikasi catatan untuk Belajar). Aplikasi lain apa pun yang dipakai selama slot aktivitas itu ditandai. Aplikasi ini selalu menjadi bagian dari slot.
+1747	Belum ada aplikasi dipilih
+1748	1 aktivitas punya aplikasi
+1749	{1} aktivitas punya aplikasi
+1750	Tidak ada aplikasi dipilih
+1751	Pilih
+1752	Hingga {1} aplikasi untuk satu aktivitas
+1753	Aplikasi untuk {1}
+1754	Hingga {1} aktivitas dapat memiliki aplikasi
+1755	Ini menghapus gesekan, tampilan, aplikasi tersembunyi, aturan jeda, grup terkunci, dan pilihan pemakaian ponsel. Rutinitas dan laporan Anda tidak disentuh.
+1756	Analisis slot
+1757	Bagaimana setiap slot berjalan
+1758	Belum ada slot yang berjalan, jadi belum ada yang bisa dilihat.
+1759	Fokus adalah bagian dari waktu slot tanpa pemakaian ponsel lain. Aplikasi yang dipilih untuk suatu aktivitas tidak dihitung melawannya.
+1760	Waktu yang didedikasikan
+1761	Pemakaian ponsel lain
+1762	Fokus terlama
+1763	Menurut slot
+1764	Menurut aktivitas
+1765	dipilih
+1766	tidak dipilih
+1767	Belum ada aktivitas yang berjalan.
+1768	1 slot lain belum dimulai atau diliburkan.
+1769	{1} slot lain belum dimulai atau diliburkan.
+1770	fokus
+1771	{1}% fokus
+1772	Pemakaian ponsel tidak tersedia
+1773	Didedikasikan {1} dari {2}
+1774	Dalam slot
+1775	Linimasa
+1776	Tidak ada pemakaian ponsel lain dalam slot ini.
+1777	Tanda merah menunjukkan pemakaian ponsel lain.
+1778	Pemakaian ponsel lain, dengan waktu persis
+1779	Menampilkan {1} terbaru dari {2}.
+1780	Waktu persis tidak disimpan untuk hari ini.
+1781	Aplikasi yang dipakai dalam slot ini
+1782	Waktu dalam slot
+1783	Gangguan
+1784	Aplikasi yang dipakai dalam slot-slot ini
+1785	Total ponsel
+1786	{1} dari waktu ponsel ada di aplikasi yang dipilih untuk aktivitas ini.
+1787	Linimasa slot: tidak ada pemakaian ponsel lain
+1788	Linimasa slot: 1 rentang pemakaian ponsel lain
+1789	Linimasa slot: {1} rentang pemakaian ponsel lain
+1790	Didedikasikan {1}
+1791	Tidak ada pemakaian ponsel lain
+1792	Fokus terlama {1}
+1793	Pemakaian ponsel lain {1}
+1794	Didedikasikan {1}  ·  Tidak ada pemakaian ponsel lain
+1795	Didedikasikan {1}  ·  Pemakaian ponsel lain {2}
+1796	Fokus, slot demi slot
+1797	{1}  +{2} lagi
+1798	Yang saya perhatikan
+1799	Coba ini
+1800	Amati
+1801	Atur
+1802	{1} perlu perhatian
+1803	{1} berjalan baik
+1804	{1} belum diatur
+1805	Slot yang sering Anda liburkan
+1806	Slot yang sering Anda ganti namanya
+1807	Tidur larut
+1808	Ponsel saat mengerjakan tugas
+1809	Ponsel sebelum tidur
+1810	Satu aplikasi memakan paling banyak waktu
+1811	Jeda yang dilewati
+1812	Anda menghentikan diri sendiri
+1813	Waktu yang tidak direncanakan
+1814	Rencana yang terlalu panjang
+1815	Sedikit waktu untuk istirahat
+1816	Kebiasaan yang berhasil
+1817	Hari yang mantap
+1818	Belum cukup hari
+1819	Anda meliburkan {1} pada {2} dari {3} hari terakhir.
+1820	Anda mengganti nama {1} menjadi {2} pada {3} hari.
+1821	Anda tidur rata-rata sekitar {1} terlambat selama {2} malam terakhir.
+1822	Anda menghabiskan {1} di ponsel selama {2} ({3}% dari blok).
+1823	Anda memakai ponsel selama {1} dalam satu jam sebelum tidur.
+1824	{1} memakan {2}, {3}% dari waktu ponsel Anda.
+1825	Layar utama menjeda Anda {1} kali dan Anda tetap membuka aplikasi {2} kali; {3} paling menarik Anda.
+1826	Anda menghentikan diri sendiri {1} kali di layar utama.
+1827	{1} dari 24 jam Anda tidak direncanakan.
+1828	Blok Anda berjumlah {1} lebih dari 24 jam.
+1829	Hanya {1}% waktu terjaga Anda adalah istirahat.
+1830	Anda telah mempertahankan {1} selama {2} hari berturut-turut.
+1831	Hari yang mantap.
+1832	Belum cukup hari untuk saran.
+1833	Persingkat, atau pindahkan ke waktu yang lebih tenang.
+1834	Ubah di rutinitas agar rencana sesuai dengan hari Anda.
+1835	Geser waktu tidur dan bangun lebih lambat di aplikasi, atau mulai bersantai lebih awal.
+1836	Simpan ponsel di ruangan lain selama blok itu.
+1837	Satu jam tanpa layar membantu Anda tertidur.
+1838	Atur batas harian untuknya di Pengaturan > Layar utama, atau di Kesejahteraan Digital Android.
+1839	Jadikan Ketat, atau beri batas harian, di Pengaturan > Layar utama.
+1840	Itulah fokus yang berhasil.
+1841	Tambahkan blok untuk waktu itu.
+1842	Persingkat sesuatu.
+1843	Jeda singkat di antara tugas membantu Anda tetap fokus.
+1844	Itu tempat yang baik untuk pekerjaan tersulit Anda.
+1845	Pertahankan rutinitas yang sama besok.
+1846	Biarkan alarm tetap nyala dan periksa lagi dalam beberapa hari.
+1847	TIDAK ADA PEMAKAIAN PONSEL  ·  fokus {1}
+1848	PONSEL SEDANG DIPAKAI  ·  {1} sejauh ini
+1849	PEMAKAIAN PONSEL  ·  {1}
+1850	Fokus selama {1} sejak itu
+1851	ponsel {1}
+1852	Tonton {1} video pendek dan semua di Pro terbuka selama 24 jam. Tidak ada biaya. Setelah hari berakhir, apa yang Anda atur dengannya kembali ke versi gratis.
+1853	Gratis dan Pro
+1854	Semua yang dilakukan aplikasi, berdampingan. Buka satu grup untuk melihat apa yang diberikan masing-masing.
+1855	Seluruh hari Anda, dan laporan hari ini
+1856	Semuanya, dan tanpa iklan
+1857	Coba, atau simpan
+1858	Anda memiliki Pro
+1859	Coba Pro gratis sehari
+1860	Semua dalam daftar ini terbuka untuk Anda, dan tidak ada iklan.
+1861	Lihat paket Pro
+1862	jeda untuk lebih dari {1}
+1863	lebih dari {1} dalam satu kunci
+1864	Jeda: lebih dari {1}
+1865	Kunci: lebih dari {1} dalam satu kunci
+1866	target
+1867	analisis lebih dalam di Kinerja
+1868	Target: target untuk satu slot, dengan daftar tugasnya sendiri
+1869	Kinerja: analisis slot, kebiasaan, pemakaian ponsel dalam slot
+1870	Analisis lebih dalam
+1871	semua di Pro
+1872	Catatan dari hari-hari terakhir Anda: di mana hari terasa lolos, apa yang berjalan baik, dan satu hal untuk dicoba. Bagian dari Pro.
+1873	Aturan jeda untuk lebih dari {1}
+1874	Gratis: satu aturan jeda untuk {1} ({2} terpakai). Pro tanpa batas.
+1875	Setiap slot {1}
+1876	Mengunci lebih dari {1} (satu grup aplikasi)
+1877	Aplikasi yang dikunci ({1} gratis)
+1878	waktu tercapai
+1879	Menetapkan target
+1880	Hari apa pun dengan slot ini
+1881	Tambahkan slot ke rutinitas Anda dahulu (tab Rutinitas)
+1882	Slot
+1883	Daftar tugas (opsional)
+1884	Daftar penuh
+1885	Itu sudah ada di daftar
+1886	Pemakaian ponsel dalam slot · Pro
+1887	Pilihan Anda tersimpan dan berfungsi lagi dengan Pro.
+1888	Hari · Pro
+1889	Grafik minggu, skor rata-rata Anda, dan saran yang berasal darinya. Laporan hari ini tetap gratis.
+1890	Hari tersimpan adalah bagian dari Pro
+1891	Buka laporan hari mana pun yang lalu, dengan analisis slotnya dan PDF untuk disimpan atau dibagikan. Laporan hari ini tetap gratis.
+1892	Gratis: {1}. Pro: jumlah berapa pun, ketat dan menyenangkan
+1893	Gratis: {1}, {2}. Pro: grup dan kunci ketat
+1894	Termasuk
+1895	Layar utama dan wallpaper hidup hari Anda
+1896	Alarm slot yang mengajukan satu pertanyaan
+1897	Alarm awal hari, selesai lebih awal, istirahat, mode perpustakaan
+1898	Cadangan ke Google Drive Anda sendiri
+1899	Layar utama dan alarm
+1900	Semua gratis
+1901	Daftar tugas untuk setiap slot
+1902	Tugas yang berulang setiap hari atau pada hari pilihan
+1903	Tugas
+1904	Laporan hari ini, dengan PDF untuk disimpan atau dibagikan
+1905	Setiap hari tersimpan
+1906	Tampilan minggu dan sarannya
+1907	Analisis slot: fokus dan pemakaian ponsel, slot demi slot
+1908	Kartu kebiasaan
+1909	Gratis: laporan hari ini. Pro: setiap hari dan analisis lebih dalam
+1910	Target untuk satu slot rutinitas Anda
+1911	Daftar tugas di dalam target, selaras dengan daftar slot
+1912	Rangkaian untuk target
+1913	Pro: target untuk satu slot, dengan daftar tugasnya sendiri
+1914	Aplikasi dengan jeda sebelum terbuka
+1915	Jumlah berapa pun
+1916	Jeda menyenangkan: hitungan, kalimat, bernapas, alasan
+1917	Kunci untuk jangka waktu
+1918	Sebanyak yang Anda mau
+1919	Aplikasi dalam satu kunci
+1920	Grup aplikasi
+1921	Kunci ketat yang tidak dapat dibuka paksa
+1922	Rutinitas hari kerja, akhir pekan, dan satu hari
+1923	Tampilan warna
+1924	Iklan kecil
+1925	Rutinitas dan tampilan
+1926	Gratis: satu rutinitas dan satu tampilan. Pro: semuanya, dan tanpa iklan
+1927	Tonton {1} video pendek
+1928	Tonton {1} video pendek dan semua di Pro terbuka selama 24 jam: setiap hari tersimpan dan minggu di Kinerja, analisis lebih dalam, lebih banyak jeda dan kunci, rutinitas, target, dan tampilan warna. Tidak ada biaya. Setelah hari berakhir, apa yang Anda atur dengannya kembali ke versi gratis (Pro menyimpannya selamanya).
+1929	Semua yang dilakukan aplikasi, Gratis dan Pro berdampingan, dalam grup yang Anda buka satu per satu.
+1930	Bandingkan Gratis dan Pro
+1931	{1}\n\nAtau tonton {2} video pendek dan pakai semua di Pro gratis selama sehari.
+1932	Hanya video yang Anda tonton sampai akhir yang dihitung, dan yang sudah Anda tonton hari ini tetap dihitung jika Anda berhenti. Setelah hari berakhir, semuanya tertutup lagi dan apa yang Anda atur dengan Pro kembali ke versi gratis.
+1933	Semua di Pro: terbuka hingga {1}.
+1934	Tanpa iklan, setiap hari tersimpan dan analisis lebih dalam, target, lebih banyak jeda dan kunci, rutinitas, warna. Atau tonton {1} video pendek untuk sehari Pro gratis
+1935	Tanpa iklan, setiap hari tersimpan dan analisis lebih dalam, target, lebih banyak jeda dan kunci, rutinitas, warna
+1936	Analisis slot · Pro
+1937	Target · {1}
+1938	Target tanpa tugas Anda centang sendiri, atau dicentang oleh waktu saat sasarannya tercapai. Target dengan tugas selesai saat semuanya selesai. Target dan tugasnya diatur di Wawasan.
+1939	Target slot ini
+1940	Gratis: layar utama, alarm, tugas, laporan hari ini, satu aplikasi dijeda, dan satu aplikasi terkunci. {1}Pro menambahkan target dengan tugasnya sendiri, setiap hari tersimpan dan analisis lebih dalam, lebih banyak jeda dan kunci, lebih banyak rutinitas, setiap tampilan warna, dan tanpa iklan.{2}
+1941	Atau tonton {1} video pendek dan semua di Pro terbuka selama sehari. Apa yang Anda atur dengannya kembali ke versi gratis saat hari berakhir. Layar terakhir menampilkan semuanya berdampingan.
+1942	Pilih aplikasi yang menarik Anda dari fokus. Pada waktu fokus aplikasi itu menunggu beberapa detik sebelum terbuka, dan Anda selalu dapat tetap membukanya. Gratis: satu aplikasi. Pro: jumlah berapa pun, jeda ketat, batas harian, dan jeda menyenangkan: hitungan cepat, kalimat untuk diketik, napas pelan, atau menyebutkan alasan membukanya.
+1943	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi yang terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik kalimat. Gratis: satu kunci dengan satu aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Satu grup juga dapat terkunci hanya selama jenis aktivitas seperti Belajar, hanya bila jam dan aktivitas keduanya terpenuhi, atau dalam mode perpustakaan. Atur di pengaturan layar utama.
+1944	Skor untuk hari ini, waktu ponsel per jam dan per aplikasi, dan saran yang jelas, dengan PDF untuk disimpan atau dibagikan. Laporan hari ini gratis. Pro menambahkan setiap hari tersimpan, tampilan mingguan, analisis slot demi slot dan kartu kebiasaan, serta target: atur satu untuk slot, beri daftar tugasnya sendiri, dan pantau rangkaiannya.
+1945	Alarm dan tugas
+1946	1 aplikasi dijeda
+1947	1 aplikasi terkunci
+1948	Target dengan tugas
+1949	Lebih banyak rutinitas
+1950	Bulanan atau sekali bayar, atau 3 video pendek untuk sehari
+1951	Tonton {1} video lagi untuk membuka semua di Pro selama sehari.
+1952	{1}\n\nAtau berhenti di sini: video yang Anda tonton hari ini tetap dihitung.
+1953	{1} lagi membuka semua di Pro selama sehari.
+1954	Semuanya sudah terbuka.
+1955	Tonton satu video lagi untuk membuka semua di Pro selama sehari.
+1956	Satu lagi membuka semua di Pro selama sehari.
+1957	Tonton {1} video: semua di Pro gratis selama sehari
+1958	Tonton {1}: semua di Pro gratis selama sehari
+1959	{1} dari {2} video ditonton hari ini
+1960	Tanpa daftar tugas, target adalah tugas dari slotnya: centang, atau tercentang sendiri saat waktu tercapai. Dengan daftar, target tercentang hanya saat setiap tugas selesai. Daftar yang sama muncul di tugas slot.
+1961	Target dihitung pada hari yang jadwalnya memiliki slot itu. Slot yang dipertahankan ikut dihitung. Hari berturut-turut saat Anda mencapainya membentuk rangkaian.
+1962	Atur sasaran harian untuk satu slot rutinitas Anda, misalnya 2 jam untuk Belajar pagi, dengan daftar tugasnya sendiri, dan lihat terisi sepanjang hari.
+1963	Gratis: satu aturan jeda untuk {1} aplikasi. Pro menambahkan jeda ketat, batas harian, jeda menyenangkan (hitungan, kalimat, bernapas), aplikasi sebanyak yang Anda mau, dan menghapus iklan.
+1964	Gratis: satu kunci yang menahan {1} aplikasi. Pro menambahkan grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat.
+1965	Lihat kapan Anda mengambil ponsel selama slot, dengan waktu persis, dan tandai aplikasi yang termasuk dalam suatu aktivitas agar tidak pernah dihitung melawan Anda. Laporan lalu menampilkannya slot demi slot.
+1966	Fokus dan pemakaian ponsel slot demi slot, dengan linimasa dan waktu persis, dan hal yang sama menurut aktivitas. Laporan hari ini di atas tetap gratis.
+1967	{1} tugas
+1968	1 tugas
+1969	Daftar tugas
+1970	1 video lagi
+1971	Tonton 2 video lagi: semua di Pro gratis selama sehari
+1972	Tonton 1 video lagi: semua di Pro gratis selama sehari
+1973	Lewati slot ini, mulai “{1}” sekarang
+1974	, {1} sebelum rencana Anda
+1975	Lewati slot ini dan tidur
+1976	Lewati slot ini, mulai yang berikutnya sekarang
+1977	Slot berikutnya telah dimulai
+1978	Tidur lebih awal
+1979	Tidur lebih awal?
+1980	Belum
+1981	Alarm terlewat
+1982	Alarm ini tidak berbunyi karena Android telah menutup aplikasi. Sekarang sudah diatur lagi.
+1983	Ditutup dari Info aplikasi (Paksa berhenti).
+1984	Android menghentikannya saat pengguna dialihkan.
+1985	Aplikasi mengalami crash.
+1986	Aplikasi berhenti merespons dan Android menutupnya.
+1987	Android menutupnya untuk membebaskan memori.
+1988	Android menutupnya karena izin diubah.
+1989	Ditutup untuk diperbarui.
+1990	Android menutupnya karena dimatikan atau dinyalakan.
+1991	Android menutupnya karena memakai terlalu banyak sumber daya ponsel.
+1992	Aplikasi tidak dapat dimulai.
+1993	Android menutupnya karena sesuatu yang dibutuhkannya berhenti.
+1994	Android mengakhirinya.
+1995	Aplikasi ditutup.
+1996	Android menghapus setiap alarm aplikasi saat ditutup dengan cara ini, jadi alarm dan wallpaper hidup hilang sampai Anda kembali. Sekarang sudah kembali di tempatnya.
+1997	Android mempertahankan alarm aplikasi yang berhenti dengan cara ini. Alarm telah diperiksa dan ada di tempatnya.
+1998	Tidur seharusnya dimulai pukul {1}. Jika Anda tidur sekarang, “{2}” berakhir di sini dan alarm bangun Anda tetap sesuai rencana.
+1999	Hari Anda seharusnya dimulai pukul {1}. Mulai sekarang, dan “{2}” dimulai lebih awal. Slot itu tetap berakhir pukul {3}, jadi mendapat waktu yang tersisa.
+2000	Bangun lebih awal?
+2001	Tidur lebih awal?
+2002	slot pertama
+2003	Mulai hari saya sekarang
+2004	Bangun lebih awal
+2005	{1} dimulai pukul {2} bukan {3} (Anda bangun lebih awal)
+2006	Android menutup aplikasi dan menghapus alarm yang diatur untuk pukul {1}. Sekarang sudah diatur lagi.
+2007	Terakhir kali Android mengakhiri aplikasi: {1}
+2008	Android menghapus wallpaper hidup saat aplikasi ditutup dari Info aplikasi. Layar utama tetap menampilkan hari Anda. Kembalikan wallpaper untuk layar kunci dan aplikasi terbaru.
+2009	Wallpaper
+2010	Wallpaper hari Anda hilang
+2011	Hanya layar kunci yang menampilkan hari Anda
+2012	Wallpaper hari Anda belum diatur
+2013	Menampilkan hari Anda di layar kunci dan di aplikasi terbaru. Android meminta Anda mengonfirmasi sekali.
+2014	Kembalikan
+2015	Kembalikan wallpaper hari Anda
+2016	Atur wallpaper hari Anda
+2017	Nyala. Belum ada yang dikunci atau dijeda, jadi tidak ada yang dipantau.
+2018	Belum berlaku: izinkan Akses penggunaan di bawah.
+2019	Belum berlaku: izinkan Tampilkan di atas aplikasi lain di bawah.
+2020	Belum berlaku: izinkan dua hal di bawah.
+2021	Nyala: belum ada yang dikunci atau dijeda
+2022	Perlu izin Anda: kunci hanya berlaku dari layar utama ini
+2023	Kunci berlaku dari mana pun aplikasi dibuka.
+2024	Jeda berlaku dari mana pun aplikasi dibuka.
+2025	Untuk saat ini kunci hanya berlaku saat Anda membuka aplikasi dari layar utama ini.
+2026	Untuk saat ini jeda hanya bekerja saat Anda membuka aplikasi dari layar utama ini.
+2027	Izinkan dua hal di kartu Kunci kuat pada pengaturan layar utama dan keduanya berlaku di mana saja.
+2028	Buat kunci Anda berlaku di mana saja
+2029	Kunci Anda hanya berlaku di layar utama
+2030	Aplikasi masih bisa dibuka dari Terbaru atau Info aplikasi.
+2031	Izinkan apa yang diminta Android, dan kunci berlaku dari mana pun aplikasi dibuka.
+2032	Berlakukan di mana saja
+2033	Izinkan tampil di atas aplikasi lain?
+2034	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, Dinacharya Launcher menampilkan layar kuncinya di depan aplikasi itu.
+2035	Android meminta Anda mengizinkannya.
+2036	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, ia juga perlu melihat aplikasi mana yang ada di depan.
+2037	Hanya nama aplikasi itu yang dibandingkan dengan daftar aplikasi terkunci milik Anda sendiri.
+2038	Tidak ada yang disimpan atau dikirim.
+2039	Kunci yang hanya bekerja saat Anda membuka aplikasi dari layar utama ini mudah dihindari: buka saja aplikasi dari Terbaru atau Info aplikasi.
+2040	Dengan kunci kuat menyala, Dinacharya Launcher juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, serta aplikasi yang sudah terbuka saat kunci dimulai.
+2041	Ia mulai sendiri begitu ada yang dikunci atau dijeda.
+2042	Telepon, Pengaturan, papan ketik, dan layar sistem tidak pernah diblokir.
+2043	Ia menampilkan notifikasi kecil selama berjalan.
+2044	Ia hanya melihat nama aplikasi di depan, di ponsel ini, dan tidak menyimpan atau mengirim apa pun.
+2045	Jika ponsel Anda menghentikan aplikasi latar belakang untuk menghemat baterai dan kunci berhenti berlaku, izinkan Dinacharya Launcher berjalan di latar belakang pada pengaturan baterai ponsel.
+2046	Kunci kuat menyala, sehingga kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
+2047	Untuk saat ini kunci hanya berlaku saat Anda membuka aplikasi dari layar utama ini.
+2048	Izinkan dua hal di kartu Kunci kuat di bawah dan kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
+2049	Kunci bekerja saat Anda membuka aplikasi dari layar utama ini.
+2050	Kunci tidak dapat menghentikan aplikasi yang sudah terbuka, atau yang dibuka dari Terbaru, notifikasi, atau aplikasi layar utama lain.
+2051	Kunci kuat di bawah dapat.
+2052	Agar berlaku bagaimanapun cara dibukanya, izinkan dua hal di kartu Kunci kuat di bawah.
+2053	Tanpa mode ketat, Anda tetap dapat membuka kunci paksa: tunggu 30 detik dan ketik sebuah kalimat.
+2054	Kunci ketat tidak dapat dibuka paksa, dan tidak dapat diubah selama berlaku.
+2055	Hari ini sudah hari libur
+2056	＋  Target untuk besok
+2057	Nama target (opsional)
+2058	Target baru untuk besok
+2059	Jadwal besok tidak punya slot untuk dibuatkan target. Tambahkan slot di tab Rutinitas terlebih dahulu.
+2060	Cara kalimat Anda sendiri dipakai
+2061	Ditampilkan sebagai kutipan
+2062	Diketik untuk meliburkan hari
+2063	Diketik untuk memulai hari
+2064	Diketik untuk keduanya
+2065	Kalimat yang Anda ketik hanya dipakai di tempat tantangan itu diatur untuk mengetik, dan dipotong pada 80 huruf.
+2066	Kalimat Anda sendiri (opsional)
+2067	Anda akan mengetik:  “{1}”
+2068	Untuk kapan?
+2069	Kemajuan
+2070	Semua target tercapai
+2071	{1} dari {2} target
+2072	Tinggal {1}
+2073	Ubah rencana
+2074	Lanjutkan “{1}”
+2075	Terus berlanjut hingga
+2076	Lalu “{1}” dimulai, pukul {2}.
+2077	Ini menggantikan slot untuk hari ini. Slot sebelum dan sesudahnya tetap seperti semula.
+2078	Ini mengubah slot ini hanya untuk hari ini. Slot sebelum dan sesudahnya tetap seperti semula.
+2079	Simpan untuk hari ini
+2080	Ketik nama dahulu
+2081	Getar
+2082	Senyap
+2083	Akses Jangan Ganggu
+2084	Buka pengaturan
+2085	Buka akses Jangan Ganggu di pengaturan ponsel Anda
+2086	Senyap selama
+2087	Mode perpustakaan dan senyap
+2088	Mode senyap
+2089	Mode perpustakaan mati
+2090	tidak ada aturan senyap
+2091	1 aturan senyap
+2092	{1} aturan senyap
+2093	1 aturan
+2094	{1} aturan
+2095	Buat ponsel berdering, bergetar, senyap, atau menyalakan Jangan Ganggu dengan sendirinya: pada jam tertentu di hari pilihan Anda, selama jenis aktivitas (seperti Belajar), atau hanya bila keduanya terpenuhi. Saat aturan berakhir, ponsel kembali seperti semula, kecuali Anda mengubahnya sendiri sementara itu. Jika aturan tumpang tindih, yang paling senyap menang.
+2096	Belum ada aturan senyap.
+2097	Tambah aturan senyap
+2098	Itu jumlah aturan terbanyak yang bisa Anda miliki
+2099	Diperlukan untuk Senyap dan Jangan Ganggu. Sampai saat itu ponsel hanya bergetar
+2100	Dering
+2101	JG
+2102	Jangan Ganggu
+2103	Nama, misalnya Waktu belajar
+2104	Ponsel
+2105	Kapan
+2106	Antara
+2107	Juga dalam mode perpustakaan
+2108	Aturan senyap baru
+2109	Aturan senyap
+2110	Dering dinyalakan selama aturan berlaku.
+2111	Dering dimatikan: tanpa suara dan tanpa getar.
+2112	Jangan Ganggu (hanya prioritas): notifikasi aplikasi lain ditahan, dan panggilan dari orang yang diizinkan ponsel Anda tetap berdering.
+2113	Dering hanya bergetar selama aturan berlaku.
+2114	Berlaku kapan pun slot dengan jenis yang Anda pilih sedang berlangsung, pada jam berapa pun.
+2115	Berlaku hanya bila slot dengan jenis yang Anda pilih sedang berlangsung dalam jam yang Anda atur.
+2116	Berlaku pada jam yang Anda atur, apa pun yang sedang Anda lakukan.
+2117	Istirahat, slot yang Anda liburkan, dan waktu di antara slot tidak dihitung.
+2118	Untuk benar-benar senyap, atau memakai Jangan Ganggu, Android memerlukan izin Anda untuk mengubahnya. Dinacharya Launcher hanya memakainya untuk ini dan tidak pernah membaca notifikasi Anda. Sampai Anda mengizinkannya, ponsel hanya bergetar.
+2119	Selama
+2120	atau
+2121	mode perpustakaan
+2122	Masih menyala menurut jam hingga {1}. Matikan jam tetap untuk menghentikannya.
+2123	Mode perpustakaan, dan aturan senyap untuk dering
+2124	Tidak ada respons
+2125	TIDAK ADA RESPONS
+2126	Belum ada jawaban. Slot dimulai saat Anda menjawab.
+2127	Ubah rencana untuk slot ini
+2128	Pilih satu. Ini hanya mengubah hari ini. Rutinitas tersimpan Anda tetap seperti semula.
+2129	Ganti slot
+2130	Lanjutkan slot sebelumnya
+2131	Tukar slot dengan
+2132	Tukar nama (waktu tetap)
+2133	Tukar tempat dan waktu
+2134	Sisa slot kembali ke rencana tersimpan Anda.
+2135	Ubah rutinitas ini, atau buat yang baru?
+2136	Ubah rutinitas ini
+2137	Buat rutinitas baru
+2138	Tidur kini di luar 4 sampai 12 jam.
+2139	Menitnya diambil dari slot tepat di bawah slot ini, sehingga hari tetap 24 jam.
+2140	Panduan fitur
+2141	Setiap fitur
+2142	Ketuk sebuah fitur untuk membaca fungsinya dan cara mengaturnya. Tombol di bawahnya membuka tempat yang tepat.
+2143	Layar utama dan wallpaper
+2144	Hari Anda adalah layar utama Anda: jam, tanggal, dan setiap slot, dengan slot yang sedang berjalan disorot. Geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, ke kiri untuk kamera, dan ke kanan untuk telepon. Pengaturan: di Pengaturan > Layar utama, jadikan aplikasi utama Anda dan konfirmasi wallpaper sekali. Pintasan mengubah geseran kiri dan kanan, Daftar aplikasi mengubah daftar, dan Aplikasi tersembunyi menyembunyikan aplikasi darinya.
+2145	Rutinitas dan slot
+2146	Rutinitas Anda adalah daftar slot yang selalu berjumlah 24 jam. Ketuk slot untuk mengubah nama, jenis, subjenis, dan panjangnya. Perpanjang, tambah, atau hapus slot dan menitnya berasal dari, atau kembali ke, Tidur, yang tetap berada di antara 4 dan 12 jam. Bangun dan Tidur selalu ada, dan satu slot minimal 5 menit. Pengaturan: buka tab Rutinitas dan pilih waktu mulai Anda. Seret ≡ untuk memindahkan slot, geser ke kiri untuk menghapus, geser ke kanan untuk menambah satu di bawahnya.
+2147	Rutinitas akhir pekan, ujian, dan satu hari
+2148	Simpan rutinitas berbeda untuk akhir pekan, hari ujian, atau hanya besok. Alarm, layar utama, dan laporan mengikuti yang tepat setiap hari. Pengaturan: di tab Rutinitas, tambahkan rutinitas lain dan ketuk hari pemakaiannya, atau tambahkan rutinitas untuk satu hari. Rutinitas tambahan adalah bagian dari Pro.
+2149	Setiap slot dapat berdering, bergetar, menampilkan notifikasi senyap, atau tidak melakukan apa-apa saat dimulai, dan menanyakan apakah Anda melanjutkan atau mengubah rencana. Alarm awal hari terus berdering sampai Anda memulai hari, dengan tantangan opsional. Pada waktu tidur ia menanyakan kapan Anda benar-benar tidur. Pengaturan: nyalakan alarm dari kartu Alarm di Beranda, lalu buka Pengaturan > Alarm. Daftar periksa menunjukkan apa pun yang kurang, dan alarm uji berdering dalam 10 detik.
+2150	Saat slot dimulai, atau dari kartu di Beranda, ketuk Ubah rencana dan pilih salah satu: ganti slot dengan hal lain (pilih jenis dan subjenisnya), lanjutkan slot sebelumnya, atau tukar dengan slot lain, berdasarkan nama atau tempat dan waktu. Ubah beberapa menit saja, atau seluruh slot. Sisa slot kembali ke rencana tersimpan Anda. Pengaturan: tidak ada yang perlu dinyalakan, dan rutinitas tersimpan Anda tidak diubah.
+2151	Istirahat dan selesai lebih awal
+2152	Ambil istirahat dengan − dan +, atau sampai slot berakhir, dan ketuk Kembali bekerja untuk mengakhirinya. Untuk menyelesaikan slot lebih awal, ketuk Selesai: istirahat, mulai slot berikutnya sekarang, atau mulai aktivitas baru. Untuk mengubah lama slot hari ini, ketuk Atur waktu dan ambil menitnya dari slot berikutnya, atau berikan ke satu slot. Pengaturan: semua ini ada di bawah slot yang sedang berjalan, di tab Beranda.
+2153	Tugas dan target
+2154	Beri slot daftar tugasnya sendiri. Tugas dapat berulang, dan tampil di layar utama Anda selama slot berjalan. Target harian untuk satu slot terisi saat Anda mempertahankan slot jenis itu, dan hari berturut-turut membentuk rangkaian. Pengaturan: tambahkan tugas di bawah slot pada tab Beranda, dan atur target di tab Wawasan dengan tombol +. Target adalah bagian dari Pro.
+2155	Pilih aplikasi yang menarik Anda dari fokus. Pada waktu fokus aplikasi itu menunggu beberapa detik sebelum terbuka, dan Tetap buka selalu ada. Pro menambahkan jeda ketat, batas harian, jumlah aplikasi berapa pun, dan jeda menyenangkan: hitungan cepat, kalimat, napas pelan, atau menyebutkan alasan. Pengaturan: Pengaturan > Fokus dan kunci > Fokus.
+2156	Aplikasi terkunci dan kunci kuat
+2157	Kunci aplikasi yang memakan waktu Anda, seperti grup Sosial, pada jam yang Anda pilih, untuk satu jam berikutnya, atau selama jenis aktivitas seperti Belajar berlangsung. Buka kunci paksa dengan menunggu 30 detik dan mengetik kalimat; kunci ketat tidak dapat dibuka paksa. Kunci kuat membuat kunci berlaku dari mana pun aplikasi dibuka, dan memerlukan Akses penggunaan dan Tampilkan di atas aplikasi lain. Pengaturan: Pengaturan > Fokus dan kunci > Aplikasi terkunci.
+2158	Mode perpustakaan menjaga setiap alarm tetap senyap, hanya dengan getar. Aturan senyap mengatur dering ke berdering, getar, senyap, atau Jangan Ganggu menurut waktu atau jenis aktivitas. Pengaturan: Pengaturan > Fokus dan kunci > Mode perpustakaan dan senyap.
+2159	Wawasan dan laporan
+2160	Setiap hari mendapat skor, dengan waktu Anda menurut jenis aktivitas dan menurut aplikasi. Laporan hari ini gratis. Pro menambahkan setiap hari tersimpan, tampilan mingguan, analisis lebih dalam, saran, dan hari mana pun sebagai PDF untuk disimpan atau dibagikan. Pengaturan: buka tab Wawasan. Untuk melihat kapan Anda mengambil ponsel selama slot, nyalakan Pengaturan > Fokus dan kunci > Pemakaian ponsel dalam slot.
+2161	Cadangan dan pemulihan
+2162	Masuk dengan Google untuk mencadangkan rutinitas, pengaturan, tugas, dan laporan Anda ke ruang pribadi di Google Drive Anda sendiri. Pilih Harian, Mingguan, atau Bulanan; perubahan juga dicadangkan beberapa menit kemudian. Di ponsel baru, masuk dan ketuk Pulihkan. Pengaturan: buka tab Cadangan.
+2163	Tampilan, tema, dan bahasa
+2164	Pilih Terang, Malam, atau Otomatis untuk poster hari Anda, dan tampilan warna: Hijau kebiruan gratis dan Pro menambahkan sisanya. Anda juga dapat mengubah jam, waktu ponsel, dan jarak. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Pengaturan: Pengaturan > Layar utama > Tampilan layar utama, dan Pengaturan > Bahasa.
+2165	Gratis mencakup layar utama, alarm, tugas, laporan hari ini, satu aplikasi dijeda, dan satu aplikasi terkunci, dengan iklan kecil di beberapa layar dasbor. Pro menghapus iklan dan membuka target, setiap hari tersimpan, lebih banyak jeda dan kunci, rutinitas tambahan, dan semua tampilan warna. Bila ditawarkan, Anda dapat mencoba Pro dahulu: tonton beberapa video pendek dan semua di Pro terbuka selama sehari. Pengaturan: kartu Pro di bagian atas Pengaturan.
+2166	Izin dan laporan masalah
+2167	Alarm, wallpaper, dan kunci memerlukan beberapa izin: notifikasi, alarm tepat waktu, layar alarm di atas layar kunci, Akses penggunaan, dan Tampilkan di atas aplikasi lain. Daftar periksa menunjukkan apa yang kurang. Pengaturan: Pengaturan > Izin, atau Periksa pengaturan ponsel. Jika ada yang salah, salin laporan masalah dari Bantuan dan kirim ke pengembang.
+2168	Ubah rencana, hanya untuk hari ini
+2169	Istirahat, tugas, dan target
+2170	Jadikan milik Anda
+2171	Atur waktu bangun Anda dan bentuk hari menjadi slot: Belajar, Istirahat, Makan, dan lainnya. Hari selalu berjumlah 24 jam: perpanjang, tambah, atau hapus slot dan menitnya berasal dari, atau kembali ke, Tidur, yang tetap berada di antara 4 dan 12 jam. Bangun dan Tidur selalu ada, dan satu slot minimal 5 menit. Simpan satu rutinitas untuk hari kerja dan yang lain untuk akhir pekan, hari ujian, atau hanya besok. Buka dasbor untuk mengeditnya.
+2172	Saat slot dimulai, ketuk Ubah rencana. Ganti slot dengan hal lain, lanjutkan slot sebelumnya, atau tukar dengan slot lain, berdasarkan nama atau tempat dan waktu. Ubah beberapa menit saja, atau seluruh slot. Sisa slot kembali ke rencana tersimpan Anda, dan rutinitas tersimpan Anda tidak pernah diubah.
+2173	Ambil istirahat dengan − dan +, atau sampai slot berakhir, dan akhiri lebih awal saat Anda siap. Beri slot daftar tugasnya sendiri: tugas dapat berulang, dan tampil di layar utama Anda selama slot berjalan. Atur target harian untuk satu slot dan jaga rangkaiannya.
+2174	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi yang terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik kalimat. Gratis: satu kunci dengan satu aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Satu grup juga dapat terkunci hanya selama jenis aktivitas seperti Belajar, hanya bila jam dan aktivitas keduanya terpenuhi, atau dalam mode perpustakaan. Atur di pengaturan layar utama. Kunci kuat membuat setiap kunci berlaku dari mana pun aplikasi dibuka.
+2175	Pilih Terang, Malam, atau Otomatis untuk poster hari Anda, dan tampilan warna: Hijau kebiruan gratis dan Pro menambahkan sisanya. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Mode perpustakaan dan aturan senyap menjaga ponsel Anda senyap pada slot yang Anda pilih. Pengaturan > Panduan fitur menjelaskan setiap fitur dan cara mengaturnya.
+2176	Setiap fitur, dan cara mengaturnya
+2177	Seluruh slot
+2178	10 mnt
+2179	Baca bab 3
+2180	Soal latihan
+2181	Ulangi catatan
+2182	Target: 2 j Belajar
+2183	5 hari berturut-turut
+2184	Atur waktu
+2185	“{1}” berakhir pukul {2}. Hanya hari ini.
+2186	Ambil waktu dari
+2187	Berikan waktu ke
+2188	Lebih sedikit waktu
+2189	hingga {1} mnt
+2190	tidak ada
+2191	“{1}” tidak punya waktu untuk diberikan.
+2192	“{1}” tidak dapat mengambil waktu lebih.
+2193	“{1}” akan berakhir pukul {2} bukan {3}.
+2194	“{1}” menjadi {2} mnt.
+2195	Slot di antaranya bergeser {1} mnt lebih lambat.
+2196	Slot di antaranya bergeser {1} mnt lebih awal.
+2197	Terapkan
+2198	Slot ini tidak dapat diatur sekarang
+2199	“{1}” kini berakhir pukul {2}
+2200	Selesaikan “{1}”?
+2201	“{1}” seharusnya berakhir pukul {2}. “{3}” masih berakhir pukul {4}, jadi ia mendapat waktu yang tersisa.
+2202	Ya, selesaikan
+2203	Mulai “{1}”
+2204	Istirahat
+2205	Aktivitas baru
+2206	Mulai istirahat
+2207	Anda punya {1} mnt tersisa di “{2}”.
+2208	Istirahat sampai {1}. Lalu “{2}” mulai dan berakhir pukul {3}.
+2209	Istirahat sampai {1}.
+2210	Apa yang akan Anda lakukan?
+2211	Berapa lama
+2212	mnt dari waktu yang tersisa
+2213	mnt diambil dari “{1}”
+2214	Berlangsung {1} mnt, sampai {2}.
+2215	Lalu “{1}” mulai dan berakhir pukul {2} ({3} mnt).
+2216	Sebuah tugas butuh minimal {1} mnt.
+2217	Butuh minimal {1} mnt.
+2218	“{1}” berakhir sekarang.
+2219	Slot berlanjut setelahnya dan tetap berakhir seperti semula.
+2220	Kembali pukul {1}, saat slot ini berakhir.
+2221	Teruskan sampai waktu yang Anda pilih. Lalu “{1}” mulai.
+2222	“{1}” berlanjut sampai {2}. Lalu “{3}” mulai.
+2223	seluruh slot
+2224	{1} mnt dari sekarang
+2225	Istirahat dulu
+2226	Istirahatlah sebentar, lalu “{1}” mulai. Saya akan bertanya lagi saat itu.
+2227	Ganti
+2228	Tukar
+2229	Tukar nama
+2230	Tukar tempat
+2231	Ini hanya mengubah hari ini. Sisa slot kembali ke rencana tersimpan Anda.
+2232	Sedang istirahat
+2233	Mulai nanti
+2234	Sekarang
+2235	Berikutnya
+2236	Istirahat sampai {1}  ·  sisa {2}
+2237	Mulai pukul {1}  ·  dalam {2}
+2238	Mulai sekarang
+2239	Anda meminta mulai nanti
+2240	Hari Anda dimulai
+2241	Lewati “{1}”?
+2242	Ini dilewati untuk hari ini dan Anda pergi tidur. Rutinitas tersimpan Anda tidak berubah.
+2243	Ini dilewati untuk hari ini dan slot berikutnya mulai sekarang. Rutinitas tersimpan Anda tidak berubah.
+2244	Ini dilewati untuk hari ini dan “{1}” mulai sekarang. Rutinitas tersimpan Anda tidak berubah.
+2245	Subjenis
+2246	Ditukar dengan {1}
+2247	{1} selama {2} mnt, lalu kembali ke rencana
+2248	Warna aplikasi
+2249	Graphite & Amber
+2250	Putih & Hitam
+2251	Kaca gelap dengan ambar hangat
+2252	Terang dan bersih, dengan hitam
+2253	Pilih tampilan seluruh aplikasi. Wallpaper punya tampilan Terang, Malam, dan Otomatis sendiri, di bawah Tampilan layar utama.
+2254	Putih & Hitam termasuk dalam Pro.
+2255	Tampilan Putih & Hitam aplikasi
+2256	Pilih tampilan seluruh aplikasi: Graphite & Amber, kaca gelap dengan ambar hangat, atau Putih & Hitam, tampilan terang dengan hitam. Graphite & Amber gratis. Putih & Hitam termasuk dalam Pro, atau gratis selama sehari jika Anda menonton video singkat. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi.
+2257	Graphite & Amber, dipilih
+2258	Putih & Hitam, dipilih
+2259	Putih & Hitam, termasuk Pro
+2260	Graphite & Amber dan Putih & Hitam
+2261	Waktu mulai
+2262	Waktu selesai
+2263	Jam
+2264	Menit
+2265	Pilih tanggal
+2266	Bulan sebelumnya
+2267	Bulan berikutnya
+2268	Lebih awal, tanpa jawaban
+2269	Mulai sekarang
+2270	Lalu
+2271	Lalu: tidur
+2272	Mulai sekarang, atau ketuk untuk memilih.
+2273	Tidak ada ruang sebelum slot berikutnya
+2274	Anda tidak menjawab alarmnya. Mulai sekarang selama yang Anda pilih; “{1}” berlanjut setelahnya, dan sisa hari Anda tetap seperti semula.
+2275	“{1}” sampai {2}, lalu “{3}” sampai {4}.
+2276	Durasi penuhnya: {1}
+2277	“{1}” selama {2} mnt, lalu “{3}”
+2278	Senyap sampai 9:00
+2279	Alarm harian
+2280	Waktu ponsel dan batas aplikasi
+2281	Jeda dan kunci aplikasi
+2282	Ponsel senyap
+2283	Berbunyi saat tiap bagian hari Anda dimulai dan mengajukan satu pertanyaan singkat.
+2284	Lihat ke mana waktu ponsel Anda pergi, dan atur batas harian untuk aplikasi apa pun.
+2285	Jeda sebelum aplikasi yang menarik perhatian Anda, dan kunci saat Anda perlu fokus.
+2286	Seluruh hari Anda di layar utama dan layar kunci, tanpa yang lain.
+2287	Membisukan ponsel Anda pada jam dan slot yang Anda pilih.
+2288	notifikasi
+2289	alarm tepat waktu
+2290	alarm di layar kunci
+2291	baterai
+2292	aktivitas latar belakang
+2293	akses penggunaan
+2294	tampil di atas aplikasi lain
+2295	aplikasi layar utama
+2296	wallpaper
+2297	Izinkan alarm muncul di layar Anda
+2298	Berbunyi tepat pada menitnya
+2299	Buka alarm di atas layar kunci
+2300	Jaga Dinacharya tetap aktif
+2301	Lihat waktu penggunaan ponsel Anda
+2302	Tahan kunci di depan aplikasi lain
+2303	Izinkan Dinacharya membisukan ponsel Anda
+2304	Jadikan ini layar utama Anda
+2305	Taruh hari Anda di layar kunci
+2306	Dinacharya menampilkan setiap alarm sebagai notifikasi, juga di atas layar kunci. Jika Anda menolak, tidak ada yang bisa berbunyi.
+2307	Android hanya mengizinkan aplikasi berbunyi tepat pada menitnya jika Anda mengizinkannya. Tanpa itu, alarm bisa terlambat beberapa menit.
+2308	Saat ponsel Anda terkunci, pertanyaan terbuka sendiri, jadi Anda tidak perlu membuka kunci dulu. Jika dilewati, Anda mendapat notifikasi.
+2309	Sebagian ponsel menidurkan aplikasi untuk menghemat baterai, dan aplikasi yang tertidur melewatkan alarmnya. Atur penggunaan baterainya ke Tidak dibatasi.
+2310	Pembuat ponsel Anda punya aturan baterai sendiri yang dapat menutup aplikasi. Izinkan Dinacharya tetap berjalan di latar belakang.
+2311	Android hanya membagikan aplikasi mana yang terbuka, dan berapa lama, jika Anda mengizinkan akses penggunaan. Ini dibaca hanya di ponsel ini dan tidak pernah dikirim ke mana pun.
+2312	Agar kunci tetap bertahan saat aplikasi dibuka dari Terbaru atau notifikasi, Dinacharya menampilkan layar kuncinya di depan aplikasi itu.
+2313	Akses Jangan Ganggu membuat jam senyap benar-benar membisukan ponsel. Tanpanya, ponsel hanya bisa diatur ke getar.
+2314	Menekan Beranda lalu menampilkan hari Anda. Anda bisa kembali ke layar utama lama kapan saja di pengaturan Android.
+2315	Menampilkan hari Anda sebagai wallpaper, di layar kunci dan di aplikasi terbaru. Android meminta Anda mengonfirmasi sekali.
+2316	Izinkan notifikasi
+2317	Tunjukkan caranya
+2318	Pilih aplikasi layar utama
+2319	Atur wallpaper
+2320	Buka pengaturan
+2321	Perlu
+2322	Fitur
+2323	Apa yang Anda ingin Dinacharya lakukan?
+2324	Tambah atau perbaiki fitur
+2325	Aktifkan fitur dan Dinacharya hanya meminta yang dibutuhkan fitur itu.
+2326	Pilih hanya yang Anda mau. Dinacharya meminta izin ke ponsel Anda hanya saat fitur yang Anda pilih membutuhkannya, dan menjelaskan alasannya lebih dulu.
+2327	Mulai di sini
+2328	Meminta
+2329	Siapkan 1 fitur
+2330	Siapkan {1} fitur
+2331	Anda dapat menambah atau mengubah fitur apa pun nanti di Pengaturan.
+2332	Belum diizinkan. Anda bisa mencoba lagi, atau lewati untuk sekarang.
+2333	Lewati yang ini
+2334	Belum ada yang perlu disiapkan
+2335	Fitur Anda sudah siap
+2336	Tidak apa-apa. Tambahkan fitur apa pun nanti dari Pengaturan, dan Dinacharya hanya meminta yang diperlukan saat itu.
+2337	Inilah yang Anda pilih. Apa pun yang masih memerlukan pengaturan dapat diselesaikan sekarang atau nanti.
+2338	Siap
+2339	Perlu satu pengaturan lagi
+2340	1 fitur masih perlu diselesaikan
+2341	{1} fitur masih perlu diselesaikan
+2342	Anda memilihnya, dan masing-masing perlu satu pengaturan lagi. Masing-masing membuka halaman singkat yang menjelaskan kegunaannya.
+2343	Tambah atau perbaiki fitur
+2344	Semua yang Anda pilih sudah diatur
+2345	Tambahkan fitur lain kapan saja dari Pengaturan.
+2346	Fitur pilihan Anda yang masih perlu pengaturan tercantum di sini. Anda bisa menyelesaikannya sekarang atau kembali dari Pengaturan.
+2347	Pilih apa yang dilakukan Dinacharya. Ia hanya meminta ke ponsel Anda apa yang dibutuhkan tiap fitur
+2348	Alarm sedang berjalan
+2349	Dinacharya bukan aplikasi layar utama Anda
+2350	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Satu ketukan mengembalikan Dinacharya.
+2351	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan atau pemasangan ulang, saat aplikasi layar utama lain dipilih, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Jadikan Dinacharya Launcher aplikasi layar utama Anda lagi?
+2352	Di beberapa ponsel, menutup aplikasi dari Info aplikasi (Paksa berhenti) mengembalikan tombol Beranda ke peluncur bawaan ponsel. Buka Dinacharya dari ikonnya dan ketuk Atur untuk mengembalikannya.
+2353	+5 mnt
+2354	Berhenti
+2355	Menahan alarm di layar sampai Anda menjawab, dan membuka pertanyaan sendiri saat ponsel terkunci.
+2356	Menampilkan alarm sebagai spanduk di atas saat Anda memakai aplikasi lain, sehingga Anda bisa menjawab atau menghentikannya.
+2357	Muncul sebagai pertanyaan di atas layar kunci.
+2358	Muncul sebagai spanduk yang tetap ada sampai Anda menjawab.
+2359	Muncul sebagai pertanyaan di dalam aplikasi.
+2360	Sisa slot
+2361	Mulai sekarang, pukul {1}. Waktu sebelumnya tetap seperti semula.
+2362	Diubah untuk hari ini dari {1} ke {2}: {3}
+2363	Diubah untuk hari ini dari {1} ke {2}: {3}, lalu kembali ke rencana
+2364	Semua aplikasi Anda masih ada. Geser ke atas di layar utama untuk melihat daftarnya.
+2365	Rutinitas dan laporan Anda tetap di ponsel Anda. Tidak perlu mendaftar.
+2366	Anda bisa kembali ke layar utama lama kapan saja.
+2367	Telepon, panggilan darurat, Pengaturan, dan Dinacharya tidak pernah dikunci.
+2368	Jadikan aplikasi layar utama Anda, dan wallpaper. Anda bisa kembali ke yang lama kapan saja
+2369	Ini hari Anda. Kartu menunjukkan apa yang sedang berlangsung. Istirahat, Ubah rencana, dan Atur waktu hanya mengubah hari ini; rutinitas tersimpan Anda tetap seperti semula.
+2370	Ini rutinitas tersimpan Anda. Perubahan di sini bertahan sampai Anda mengubahnya lagi. Untuk mengubah hanya hari ini, gunakan Ubah rencana di Beranda.
+2371	Di sini Anda melihat bagaimana hari-hari Anda berjalan: apa yang selesai, apa yang terlewat, dan ke mana waktu ponsel Anda pergi.
+2372	Cadangan menyimpan rutinitas dan hari-hari Anda di Google Drive Anda sendiri, sehingga ponsel baru dapat melanjutkan dari tempat ponsel ini berhenti.
+2373	Tidak ada yang final di sini. Alarm, kunci, dan layar utama masing-masing punya bagian sendiri, dan masing-masing dapat diubah atau dimatikan.
+2374	Mengerti
+2375	tampilkan alarm
+2376	berbunyi tepat pada menitnya
+2377	terbuka di atas layar kunci
+2378	tetap aktif
+2379	tetap berjalan
+2380	lihat waktu penggunaan aplikasi
+2381	tampilkan kunci di atas aplikasi
+2382	membisukan ponsel
+2383	menjadi layar utama Anda
+2384	tampilkan hari Anda sebagai wallpaper
+2385	Apa yang terjadi selanjutnya
+2386	Android menampilkan kotak kecil. Ketuk Izinkan.
+2387	Panduan singkat menunjukkan di mana mengetuk, lalu Android membuka daftar baterainya.
+2388	Android menanyakan aplikasi layar utama mana yang dipakai. Pilih Dinacharya. Anda bisa mengubahnya kapan saja.
+2389	Android menampilkan pratinjau. Ketuk Atur wallpaper untuk mengonfirmasi.
+2390	Pengaturan ponsel Anda terbuka. Aktifkan Dinacharya, lalu tekan Kembali.
+2391	Android membuka halaman pengaturan. Temukan Dinacharya, aktifkan, lalu tekan Kembali.
+2392	Aktifkan alarm harian Anda
+2393	Satu hal lagi sebelum alarm dapat berbunyi
+2394	Saat bagian dari hari Anda dimulai, Anda mendengar alarm dan menjawab satu pertanyaan singkat: lanjut sesuai rencana, atau ubah. Tidak ada yang berbunyi sampai Anda mengaktifkannya.
+2395	Alarm aktif, tetapi ponsel Anda perlu persetujuan Anda dulu: {1}.
+2396	Aktifkan
+2397	Google Play
+2398	Beri nilai Dinacharya
+2399	Penilaian di Google Play membantu orang lain menemukan aplikasi ini. Hanya butuh beberapa detik.
+2400	Penilaian di Google Play membantu orang lain menemukan aplikasi ini. Hanya butuh beberapa detik
+2401	Beri nilai di Google Play
+2402	Google Play tidak dapat dibuka di ponsel ini
+2403	Pilih tampilan seluruh aplikasi: Gelap, kaca dengan ambar hangat; Terang, putih dengan hitam; atau Default sistem, yang mengikuti mode gelap ponsel Anda. Ketiganya gratis. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi.
+2404	Pilih tampilan seluruh aplikasi: Gelap, kaca dengan ambar hangat; Terang, putih dengan hitam; atau Default sistem, yang mengikuti mode gelap ponsel Anda. Ketiganya gratis. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi
+2405	Beri penilaian di Google Play
+2406	Default sistem
+2407	Mengikuti ponsel Anda
+2408	Default sistem mengikuti mode gelap ponsel Anda.
+2409	Default sistem mengikuti mode gelap ponsel Anda
+2410	Ketiganya gratis.
+2411	Ketiganya gratis
+2412	Kirim masukan
+2413	Ide, masalah, atau pertanyaan, ke pengembang lewat email
+2414	Kirim laporan masalah lewat email
+2415	Cara kerjanya, kirim atau salin laporan
+2416	Tidak ada aplikasi email di ponsel ini. Alamat dan pesan telah disalin: {1}
+2417	Tulis ke {1}
+2418	Kirim dengan
+2419	Jika terjadi masalah, buka Bantuan dan kirim laporan masalah ke pengembang lewat email, atau gunakan Kirim masukan.
+2420	Jika terjadi masalah, buka Bantuan dan kirim laporan masalah ke pengembang lewat email, atau gunakan Kirim masukan
+2421	Beberapa masalah telah dicatat. Kirim ke pengembang lewat email, atau salin.
+2422	Beberapa masalah telah dicatat. Kirim ke pengembang lewat email, atau salin
+2423	Kirim ke pengembang lewat email, atau salin.
+2424	Kirim ke pengembang lewat email, atau salin
+2425	Dukungan: {1}
+2426	Undang teman
+2427	Bagikan Dinacharya kepada teman. Saat teman memakai kode Anda dan mulai menggunakan aplikasi, Anda berdua mendapat hari Pro gratis.
+2428	Kode Anda
+2429	Bagikan
+2430	Salin
+2431	Yang Anda dapat
+2432	Teman 1 sampai {1}: masing-masing {2} hari Pro\nTeman {3} sampai {4}: masing-masing {5} hari\nHingga {6} hari seluruhnya
+2433	Seorang teman dihitung setelah ia memakai aplikasi pada dua hari berbeda. Setiap teman dapat memakai satu kode, di satu ponsel.
+2434	Punya kode dari teman?
+2435	Masukkan untuk mendapat 7 hari Pro gratis.
+2436	Kode
+2437	Pakai kode ini
+2438	Ketik kode teman Anda dulu.
+2439	Sebentar…
+2440	Kode Anda belum siap. Periksa koneksi dan coba lagi.
+2441	Aplikasi itu tidak ada di ponsel ini. Pilih yang lain.
+2442	Undang teman
+2443	Anda mendapat {1} hari Pro gratis
+2444	{1} dari {2} undangan terpakai
+2445	{1} menunggu teman memakai aplikasi
+2446	Sisa hari Pro gratis: {1}
+2447	Tidak dapat menjangkau server undangan. Coba lagi nanti.
+2448	Tidak berhasil. Silakan coba lagi.
+2449	Seorang teman bergabung: Anda mendapat {1} hari Pro gratis
+2450	Saya merencanakan hari dengan Dinacharya Launcher. Unduh dan pakai kode saya {1} untuk 7 hari Pro gratis: {2}
+2451	Bagikan kode Anda. Anda dan teman Anda mendapat hari Pro gratis
+2452	Mulai dari templat
+2453	Bagikan rutinitas ini
+2454	Bagikan hari saya sebagai gambar
+2455	Tempel rutinitas
+2456	Slot “{1}” diganti dan Anda dapat mengedit setiap slotnya. Anda bisa membatalkannya.
+2457	“{1}” kini mengikuti templat {2}.
+2458	Pakai
+2459	Rutinitas ini tidak dapat dibagikan
+2460	Salin dulu pesan rutinitas yang dibagikan (atau rutinitas Anda dari aplikasi web)
+2461	Rutinitas harian saya “{1}” di Dinacharya Launcher.\nUntuk memakainya: salin seluruh pesan ini, buka Dinacharya > Rutinitas > Alat lainnya > Tempel rutinitas.\n\n{2}\n\nUnduh aplikasinya: {3}
+2462	HARI SAYA
+2463	Rencanakan hari Anda. Gratis di Google Play.
+2464	+ {1} lagi
+2465	Gambar tidak dapat dibuat
+2466	Bagikan hari saya
+2467	UPSC Civil Services
+2468	Bangun pukul 5:00. Pengetahuan umum, mata pelajaran pilihan, menulis jawaban, peristiwa terkini, tryout.
+2469	SSC / Perbankan
+2470	Bangun pukul 5:30. Kuantitatif, penalaran, bahasa Inggris, wawasan umum, dan satu tryout setiap hari.
+2471	Ujian akhir (sekolah)
+2472	Bangun pukul 6:00. Sekolah, PR, belajar harian, dan mengulang.
+2473	JEE / NEET
+2474	Bangun pukul 5:30. Fisika, kimia, matematika atau biologi, latihan, dan tes.
+2475	Kuliah
+2476	Bangun pukul 6:30. Kuliah, belajar mandiri, olahraga, tugas, dan teman.
+2477	Pekerja profesional
+2478	Bangun pukul 6:00. Kerja mendalam, rapat, belajar, dan waktu bersama keluarga.
+2479	Yoga & pranayama
+2480	Koran & peristiwa terkini
+2481	Peristiwa terkini
+2482	Pengetahuan umum (GS)
+2483	Mata pelajaran pilihan
+2484	Menulis jawaban
+2485	Mengulang & catatan
+2486	Tryout atau soal tahun lalu
+2487	Tryout
+2488	Rencanakan besok
+2489	Olahraga atau lari
+2490	Latihan kuantitatif
+2491	Kuantitatif
+2492	Penalaran
+2493	Wawasan umum
+2494	Tryout lengkap
+2495	Teh & jalan kaki
+2496	Analisis tryout
+2497	Kosakata & mengulang
+2498	Sekolah
+2499	PR
+2500	Teh & bermain
+2501	Matematika & sains
+2502	Mengulang & latihan menulis
+2503	Fisika
+2504	Kimia
+2505	Matematika atau biologi
+2506	Latihan soal
+2507	Mengulang & catatan kesalahan
+2508	Bersiap & berangkat
+2509	Kuliah
+2510	Kuliah atau lab
+2511	Belajar mandiri
+2512	Olahraga atau latihan
+2513	Tugas & proyek
+2514	Tugas
+2515	Teman & hobi
+2516	Bersiap & berangkat kerja
+2517	Perjalanan
+2518	Kerja mendalam
+2519	Rapat & email
+2520	Jalan kaki
+2521	Perjalanan pulang
+2522	Belajar atau proyek sampingan
+2523	“{1}” sudah dimulai hari ini, jadi tidak dapat diubah di sini. Untuk mengubah hari ini, gunakan Ubah rencana di Beranda.
+2524	Rutinitas ketat aktif, jadi rutinitas hari ini tidak dapat diubah di sini. Untuk mengubah hari ini, gunakan Ubah rencana di Beranda.
+2525	MULAI BESOK
+2526	Hari ini tetap seperti semula. Perubahan dimulai besok.
+2527	Tersimpan
+2528	Rutinitas ketat
+2529	Slot yang sudah dimulai hari ini tidak dapat diubah dari tab Rutinitas: hari ini diubah dengan Ubah rencana di Beranda, yang menyimpan catatannya. Slot yang belum dimulai, dan semua hari lainnya, dapat diedit seperti biasa. Anda selalu dapat menyimpan perubahan mulai besok.
+2530	Kunci seluruh rutinitas hari ini
+2531	Saat ini aktif, tidak ada bagian dari hari yang sedang berjalan yang dapat diubah dari tab Rutinitas, sudah dimulai atau belum. Perubahan untuk besok dan seterusnya tidak pernah diblokir.
+2532	Ini rutinitas tersimpan Anda. Perubahan di sini bertahan sampai Anda mengubahnya lagi. Slot yang sudah dimulai hari ini tidak dapat diubah di sini: untuk mengubah hari ini, gunakan Ubah rencana di Beranda.
+2533	Simpan perubahan ini mulai besok?
+2534	Rutinitas ketat aktif
+2535	Rutinitas hari ini tidak dapat diubah dari sini. Perubahan Anda dapat dimulai besok, dan hari ini tetap persis seperti adanya.
+2536	“{1}” sudah dimulai hari ini, jadi hari ini tidak dapat diubah dari sini. Perubahan Anda dapat dimulai besok, dan hari ini tetap persis seperti adanya.
+2537	Hari ini tidak dapat diubah di sini
+2538	Perubahan Anda
+2539	Untuk mengubah hanya hari ini, gunakan Ubah rencana di Beranda.
+2540	Simpan mulai besok
+2541	Buang
+2542	Awal hari: {1} → {2}
+2543	Pengaturan awal hari diubah
+2544	Dihapus: {1}
+2545	Ditambahkan: {1}
+2546	{1}: {2} mnt → {3} mnt
+2547	{1}: pengaturan diubah
+2548	Urutan slot diubah
+2549	Rutinitas diubah
+2550	Khusus ujian
+2551	Sehari-hari
+2552	Sembunyikan
+2553	Pilih satu, lalu ubah slot mana pun yang Anda mau.
+2554	Bangun pukul {1}
+2555	Templat
+2556	Dari “{1}”
+2557	Kirim rutinitas saya
+2558	Pesan dengan kode untuk teman
+2559	Slot hari ini, siap untuk WhatsApp
+2560	Pakai kode yang dikirim seseorang kepada Anda
+2561	Mengganti slot “{1}”. Anda bisa membatalkannya.
+2562	Hari contoh
+2563	Hari yang menjadi awal aplikasi.
+2564	Disembunyikan untuk sementara. Akan muncul kembali sampai Anda membuat jadwal sendiri.
+2565	Seorang teman mengundang Anda
+2566	Pakai kodenya untuk mendapat 7 hari Pro gratis. Teman Anda juga mendapat hari Pro setelah Anda memakai aplikasi pada dua hari berbeda.
+2567	Dapatkan 7 hari Pro
+2568	Kode itu tidak valid.
+2569	Anda tidak dapat memakai kode Anda sendiri.
+2570	Ponsel ini sudah memakai kode undangan.
+2571	Terlalu banyak percobaan. Tunggu semenit lalu coba lagi.

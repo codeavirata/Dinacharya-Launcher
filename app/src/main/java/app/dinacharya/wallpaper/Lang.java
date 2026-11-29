@@ -40,6 +40,14 @@ final class Lang {
             {"bn", "বাংলা"},
             {"ta", "தமிழ்"},
             {"te", "తెలుగు"},
+            {"fr", "Français"},
+            {"it", "Italiano"},
+            {"ru", "Русский"},
+            {"de", "Deutsch"},
+            {"es", "Español"},
+            {"id", "Bahasa Indonesia"},
+            {"pt", "Português"},
+            {"ar", "العربية"},
     };
     /** The setting for "follow the phone". */
     static final String AUTO = "";
@@ -85,7 +93,9 @@ final class Lang {
     static String resolve(String setting) {
         if (setting != null && !setting.isEmpty() && has(setting)) return setting;
         try {
-            return has(Locale.getDefault().getLanguage()) ? Locale.getDefault().getLanguage() : "en";
+            String l = Locale.getDefault().getLanguage();
+            if ("in".equals(l)) l = "id";   // Android still reports Indonesian with its old code
+            return has(l) ? l : "en";
         } catch (RuntimeException e) {
             return "en";
         }

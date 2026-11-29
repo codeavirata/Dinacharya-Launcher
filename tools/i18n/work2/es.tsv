@@ -1,0 +1,2571 @@
+1	Error en la copia de seguridad
+2	No hay anuncios por ahora (código {1}). Se reintentará pronto.
+3	Cargando un anuncio…
+4	Quita los anuncios con Pro
+5	Alarma de prueba
+6	Si ves y oyes esto, tus alarmas funcionarán.
+7	Las alarmas funcionan en este teléfono.
+8	Una alarma real se ve así y pregunta si sigues el plan. No se ha cambiado nada en tu rutina.
+9	Detener la prueba
+10	Siguiente franja
+11	Empieza tu día. De {1} a {2}
+12	De {1} a {2}
+13	¿Sigues el plan?
+14	Sí, continuar como estaba previsto
+15	No, quiero cambiarlo
+16	¿Qué harás en su lugar?
+17	Esto solo cambia hoy. Tu rutina guardada se queda como está.
+18	Guardar el nuevo nombre para hoy
+19	Escribe un nombre o elige Quitar
+20	Cambiado para hoy: {1}
+21	Quitar para hoy
+22	Quitado para hoy
+23	Atrás
+24	Preguntando de nuevo
+25	Hora de dormir
+26	Hora de acostarse prevista: {1}
+27	¿Te vas a dormir o necesitas más tiempo?
+28	Me voy a dormir
+29	Necesito más tiempo
+30	¿Cuánto tiempo después quieres que te lo recuerde?
+31	o escribe los minutos
+32	{1} min
+33	Recordármelo
+34	Elige entre 1 y 360 minutos
+35	Volveré a preguntar a las {1}
+36	Me acuesto a las {1}
+37	, {1} después de tu plan
+38	Buenas noches. Te despertaré a las {1}.
+39	Poner la alarma
+40	¿A qué hora quieres despertarte?
+41	Horario normal
+42	Mover mi día más tarde
+43	Saltar las franjas que duermo
+44	Estos cambios son solo para mañana. Para cambiar tu rutina de forma permanente, edítala en la app.
+45	Buenas noches. Alarma puesta a las {1}
+46	Alarmas activadas
+47	No suena nada mientras esto esté desactivado.
+48	Notificaciones
+49	La pregunta de la alarma aparece aquí, también en la pantalla de bloqueo.
+50	Alarmas exactas
+51	Suena en el minuto en que empieza una franja, no unos minutos tarde.
+52	Pantalla de alarma sobre la pantalla de bloqueo
+53	Abre la pregunta sola cuando el teléfono está bloqueado.
+54	Ventana emergente de alarma permitida
+55	Muestra la pregunta encima mientras usas el teléfono.
+56	Sin límites de batería
+57	Evita que el teléfono ponga la app en reposo. Establece la batería en «Sin restricciones» en la página de información de la app.
+58	Permitir actividad en segundo plano
+59	Algunos teléfonos detienen las apps si no lo permites en sus propios ajustes.
+60	Busca Dinacharya Launcher y permite el inicio automático o la actividad en segundo plano.
+61	Abre Batería y elige Sin restricciones o Permitir actividad en segundo plano.
+62	Abre Ajustes, Aplicaciones, Dinacharya Launcher, Batería
+63	Alarmas
+64	Suena cuando empieza una franja de tu día
+65	Alarmas perdidas
+66	Así se ve una alarma. Toca para detenerla.
+67	De {1} a {2}. Toca para responder.
+68	¿Te vas a dormir o necesitas más tiempo?
+69	Alarmas (respaldo)
+70	Toca para responder.
+71	Pregunta de la hora de dormir
+72	Perdida: {1}
+73	La alarma sonó durante cinco minutos. Tu horario no cambió.
+74	Sueño
+75	No hay suficientes datos
+76	Excelente
+77	Bien
+78	Regular
+79	A mejorar
+80	{1}  (trabajo)
+81	Rutina de Dinacharya
+82	Cámara
+83	Teléfono
+84	Buscar
+85	Cancelar
+86	El archivo de copia de seguridad contiene una entrada inesperada.
+87	El archivo de copia de seguridad tiene demasiadas entradas.
+88	El archivo de copia de seguridad es demasiado grande.
+89	El archivo de copia de seguridad está dañado.
+90	Esto no es una copia de seguridad de Dinacharya Launcher.
+91	Esta copia de seguridad la hizo una versión más reciente de la app. Actualiza primero la app.
+92	La copia de seguridad no tiene ninguna rutina legible.
+93	No se pudo crear una carpeta para la copia de seguridad.
+94	No se pudo reemplazar el historial.
+95	No se pudieron guardar los ajustes restaurados.
+96	Copia de seguridad
+97	Tus días, a salvo en Google Drive
+98	Copia de seguridad en Google Drive
+99	Hacer copia
+100	Cuenta de Google
+101	Ajustes
+102	Hacer copia en Google Drive
+103	Hacer copia mediante
+104	Restaurar
+105	Restaurar desde Google Drive
+106	Otras formas de iniciar sesión
+107	Comprobar la configuración del inicio de sesión
+108	Iniciar sesión con un código
+109	Configuración del inicio de sesión con código (ID de cliente)
+110	Nunca
+111	Hoy
+112	Ayer
+113	Última copia: {1}
+114	Tamaño: {1}
+115	Toca Hacer copia para crear la primera.
+116	Inicia sesión para empezar a hacer copias.
+117	Trabajando…
+118	Sesión iniciada
+119	Cambiar de cuenta
+120	Cerrar sesión
+121	Sin iniciar sesión
+122	Iniciar sesión con Google
+123	Solo Wi-Fi
+124	Wi-Fi o datos móviles
+125	No se pudo iniciar sesión
+126	Comprobar configuración
+127	Cerrar
+128	Error al iniciar sesión.
+129	Aceptar
+130	Sesión iniciada como {1}
+131	¿Cambiar de cuenta de Google?
+132	Aquí se cierra tu sesión y luego eliges otra cuenta. Las copias que ya están en Drive se quedan allí.
+133	Cambiar
+134	¿Cerrar sesión?
+135	Las copias automáticas se detienen. Tus datos se quedan en este teléfono y la última copia se queda en tu Google Drive.
+136	Sesión cerrada
+137	Comprobación de la configuración del inicio de sesión
+138	Copiar valores
+139	Valores de inicio de sesión de Dinacharya
+140	Copiado
+141	No se pudo copiar
+142	Abrir Google Cloud
+143	Abre console.cloud.google.com en un navegador
+144	Código de Google
+145	El código está copiado. Esperándote…
+146	Abrir la página
+147	Abre {1} en un navegador
+148	Dijiste que no en Google. No se cambió nada.
+149	El código caducó. Inténtalo de nuevo.
+150	ID de cliente (…apps.googleusercontent.com)
+151	Secreto de cliente
+152	Configuración del inicio de sesión con código
+153	Guardar
+154	Hacen falta tanto el ID como el secreto
+155	Copia hecha ({1})
+156	Iniciar sesión de nuevo
+157	{1}\n\nInicia sesión de nuevo para seguir haciendo copias.
+158	Iniciar sesión
+159	Más tarde
+160	Todavía no hay ninguna copia en esta cuenta de Google.
+161	{1}\nTamaño: {2}
+162	Creada:
+163	Teléfono: {1}
+164	Informes diarios: {1}
+165	¿Restaurar esta copia?
+166	Copia encontrada
+167	{1}\n\nAl restaurar, las rutinas, los ajustes y el historial de este teléfono se reemplazan por los de la copia. Lo que hay ahora en este teléfono se guarda aparte dentro de la app, por si acaso.
+168	Ahora no
+169	Error al restaurar.
+170	{1}\n\nNo se cambió nada en este teléfono.
+171	No se pudo restaurar
+172	Restaurado. ¡Qué bueno verte de nuevo!
+173	Solo cuando toque «Hacer copia»
+174	Cada día
+175	Cada semana
+176	Cada mes
+177	Dejar que Dinacharya Launcher se ejecute en segundo plano
+178	Para que las alarmas nunca lleguen tarde, establece el uso de batería de Dinacharya Launcher en «Sin restricciones» (algunos teléfonos dicen «No optimizar» o «Sin restricción»).\n\n1. Toca «Abrir información de la app» más abajo.\n2. Toca Batería (o «Uso de batería de la app»).\n3. Elige Sin restricciones.\n\nLa lista general de batería de Android oculta Dinacharya Launcher hasta que cambies su filtro a «Todas las apps».
+179	Abrir información de la app
+180	Lista de batería
+181	Cambia el filtro a Todas las apps y luego busca Dinacharya Launcher.
+182	No has iniciado sesión en Google.
+183	No se pudo conectar con Google Drive{1}
+184	Error en la copia: {1}
+185	Google no aceptó el inicio de sesión. Inicia sesión de nuevo.
+186	No se pudo buscar la copia
+187	Error al subir
+188	Error al subir (sin ID de archivo)
+189	Error al descargar
+190	No se pudo eliminar la copia antigua
+191	No se pudo leer tu cuenta de Google
+192	todos los días guardados en Rendimiento
+193	la vista semanal en Rendimiento
+194	pausas para más de {1} apps
+195	pausas estrictas
+196	límites diarios en las pausas
+197	pausas lúdicas
+198	más de {1} bloqueo
+199	más de {1} apps en un bloqueo
+200	bloqueos estrictos
+201	rutinas de entre semana y de fin de semana
+202	objetivos diarios
+203	el aspecto de color Sunset
+204	el aspecto de color Ocean
+205	el aspecto de color Graphite
+206	Rendimiento: todos los días guardados
+207	Rendimiento: la vista semanal
+208	Pausas: más de {1} apps
+209	Pausas: estrictas
+210	Pausas: límites diarios
+211	Pausas: lúdicas (suma, frase, respiración, motivo)
+212	Bloqueos: más de un bloqueo
+213	Bloqueos: más de {1} apps en un bloqueo
+214	Bloqueos: estrictos
+215	Rutinas: entre semana, fin de semana, día de examen
+216	Objetivos: objetivos diarios con rachas
+217	Aspectos: Sunset
+218	Aspectos: Ocean
+219	Aspectos: Graphite
+220	Días guardados
+221	Vista semanal
+222	Más apps en pausa
+223	Pausas estrictas
+224	Límites diarios
+225	Pausas lúdicas
+226	Más bloqueos
+227	Más apps bloqueadas
+228	Bloqueos estrictos
+229	Rutinas
+230	Objetivos
+231	Aspecto Sunset
+232	Aspecto Ocean
+233	Aspecto Graphite
+234	Rendimiento
+235	Pausas
+236	Bloqueos
+237	Aspectos
+238	{1} ({2} durante 3 días, el resto durante un día)
+239	{1} durante {2}
+240	3 días
+241	un día
+242	todo en {1}
+243	{1} funciones Pro
+244	Abierto hasta las {1}
+245	Mantenido
+246	Cambiado
+247	Quitado
+248	Sin respuesta
+249	Sin seguimiento
+250	Adelantado
+251	El inicio de sesión con código no está configurado (falta el ID de cliente).
+252	Google rechazó el inicio de sesión: {1}
+253	Error al iniciar sesión: {1}
+254	No se pudo renovar el inicio de sesión de Google ({1})
+255	Mañana
+256	{1} empieza a las {2} en lugar de a las {3}
+257	(las franjas cubiertas por el sueño extra se eliminan)
+258	(la mañana se retrasa, la hora de dormir se mantiene)
+259	{1} se quita
+260	{1} se llama «{2}»
+261	Cambiado solo para hoy
+262	Tu rutina guardada no se toca. Estos cambios terminan solos.
+263	Deshacer los cambios de hoy
+264	Un aviso en cada franja
+265	Recordarme con una alarma
+266	Una alarma suena cuando empieza una franja. Para detenerla, dices si sigues según lo planeado o si quieres un cambio (un nombre nuevo para hoy, o quitar la franja). A la hora de dormir pregunta si vas a dormir y a qué hora quieres despertarte. Puedes desactivar franjas sueltas con la campana de la pestaña Rutina.
+267	Hacer sonar una alarma de prueba en 10 segundos
+268	La prueba funciona igual que una alarma real. Bloquea primero el teléfono para verla tal como será.
+269	¿Está listo el teléfono?
+270	Las alarmas están activadas
+271	Activa «Permitir configurar alarmas y recordatorios» para que las alarmas suenen en el minuto exacto.
+272	Las notificaciones están desactivadas para esta app, así que solo la oirás.
+273	Android no permite alarmas exactas, así que puede llegar con un poco de retraso.
+274	Alarma de prueba configurada
+275	Suena en 10 segundos. Para probarla como será de verdad, pulsa ahora el botón de encendido para bloquear el teléfono.{1}
+276	No se pudo abrir esa pantalla
+277	Abre Ajustes, Aplicaciones, Dinacharya Launcher, Alarmas y recordatorios
+278	Abre Ajustes, Aplicaciones, Dinacharya Launcher, Notificaciones
+279	Abre Ajustes, Aplicaciones, Dinacharya Launcher y permite las notificaciones a pantalla completa
+280	Elige Con aviso sonoro y permite la ventana emergente en pantalla.
+281	Las alarmas están desactivadas, así que no hay nada programado en Android.
+282	Programada en Android para las {1}
+283	(exacta).
+284	. Android puede entregarla con unos minutos de retraso.
+285	Ahora mismo no hay nada programado en Android.
+286	Una alarma programada para las {1} nunca llegó a la app. El teléfono estaba apagado o detuvo la app. Mira la lista de comprobación de arriba.
+287	Última alarma que Android entregó a la app: {1}
+288	(prueba)
+289	. El timbre empezó a sonar.
+290	. Android no quiso iniciar el servicio del timbre, así que se usó una notificación.
+291	. El timbre no empezó a sonar. Copia el informe del problema desde Ajustes > Ayuda y envíalo.
+292	Todavía no ha llegado ninguna alarma a la app. Prueba la alarma de prueba.
+293	Detalles de la alarma no disponibles.
+294	No hay ninguna alarma prevista (todas las franjas tienen la campana desactivada).
+295	Próxima alarma: {1}  ·  {2}
+296	Sin título
+297	Abrir
+298	Permitir
+299	Hábitos
+300	Lo que te dicen tus días
+301	Calculado en este teléfono a partir de tus propios días con reglas sencillas. Sin servicio de IA, nada sale del teléfono.
+302	Las notas aparecen después de tu primer día completo. Activa las alarmas y el acceso al uso para que la app pueda ver cómo fue el día.
+303	Nada que señalar. Sigue así.
+304	Abrir Rendimiento
+305	Sin límite diario
+306	{1} min al día
+307	{1} h
+308	{1} h {2} min
+309	{1} al día
+310	Una pausa te da un momento para decidir. Nunca te deja fuera: «Volver» siempre está ahí, y siempre hay una forma de entrar tras una espera más larga.
+311	Pausa corta ({1} segundos)
+312	Pausa estricta ({1} segundos)
+313	Sin pausa
+314	Cómo es la pausa
+315	Pausas lúdicas (una suma rápida, una frase, respirar, decir el motivo)
+316	Límite diario{1}
+317	Un límite diario
+318	Pausa a cualquier hora del día (una pausa estricta sigue aplicándose solo en las horas de concentración)
+319	Quitar
+320	Una pausa estricta
+321	Reglas de pausa para más de {1} apps
+322	Sin pausa para {1}
+323	Pausa configurada para {1}. Empieza la próxima vez que la abras desde la pantalla de inicio.
+324	Pausa estricta ({1} segundos){2}
+325	Reglas de pausa para todas las apps que quieras.
+326	Gratis: reglas de pausa para hasta {1} apps ({2} usadas). Pro no tiene límite.
+327	Las pausas estrictas se aplican en las horas de concentración: {1}.
+328	Con el bloqueo fuerte activado, las pausas se mantienen se abra la app desde donde se abra.
+329	Las pausas funcionan cuando abres una app desde esta pantalla de inicio. El bloqueo fuerte de los ajustes de inicio las mantiene en todas partes.
+330	30 min
+331	1 h
+332	2 h
+333	4 h
+334	8 h
+335	Este es un bloqueo estricto y está activo ahora, hasta las {1}. Un bloqueo estricto no se puede cambiar ni quitar mientras está activo.
+336	Nombre, por ejemplo Redes sociales
+337	Elegir apps
+338	Bloqueado entre
+339	En estos días
+340	Todos los días
+341	Entre semana
+342	Fines de semana
+343	Ninguno
+344	Bloquear ahora durante
+345	Desbloquear ahora
+346	Sin el modo estricto, aún puedes romper un bloqueo: espera 30 segundos y escribe una frase. Un bloqueo estricto no se puede romper ni cambiar mientras está activo. {1}
+347	Con el bloqueo fuerte activado, los bloqueos se mantienen se abra la app desde donde se abra.
+348	Los bloqueos se aplican cuando abres una app desde esta pantalla de inicio. El bloqueo fuerte de los ajustes de inicio los mantiene en todas partes.
+349	Desde las {1}
+350	hasta las {1}
+351	Sin horario diario. Usa Bloquear ahora o elige días.
+352	Bloqueado {1}, de {2} a {3}.
+353	(todo el día)
+354	(hasta la mañana siguiente)
+355	Bloqueado a mano hasta las {1} (quedan {2}).
+356	No bloqueado a mano.
+357	Eliminar
+358	Elige al menos una app
+359	Bloqueo de más de {1} apps (un grupo de apps)
+360	Apps bloqueadas
+361	Ese es el máximo de grupos posible
+362	Apps para bloquear (hasta {1} gratis)
+363	Apps del grupo
+364	Estricto: no hay forma de saltarlo hasta que termine
+365	Estricto: no hay forma de saltarlo (Pro)
+366	Grupo bloqueado
+367	Nuevo grupo bloqueado
+368	Bloquear apps
+369	Todavía no hay apps.
+370	y {1} más
+371	Hasta {1} apps en un grupo
+372	Apps para bloquear
+373	Listo
+374	Hoy la has usado {1}.\nTu límite es {2}.
+375	Ahora: {1}.\nEs una hora de concentración.
+376	Es una hora de concentración.
+377	Ahora: {1}.\n¿Es el mejor uso de los próximos minutos?
+378	Respira.\n¿Es esto lo que querías abrir?
+379	Bloqueo fuerte
+380	Se muestra mientras el bloqueo fuerte está activado
+381	El bloqueo fuerte está activado
+382	Mantiene bloqueadas y en pausa las apps. Toca para cambiar.
+383	un grupo bloqueado
+384	Bloqueado de forma estricta  ·
+385	Bloqueado  ·
+386	Volver
+387	Abrir de todos modos
+388	Abriendo la pantalla de bloqueo…
+389	Este bloqueo es estricto. No hay forma de saltarlo hasta que termine.
+390	Para romper este bloqueo, abre la app desde la pantalla de inicio de Dinacharya Launcher.
+391	Podrás abrirla en {1} s
+392	Ya puedes abrirla.
+393	Tu pantalla de inicio
+394	Cambiar el aspecto
+395	Buenas noches
+396	Buenos días
+397	Buenas tardes
+398	Buenas noches
+399	Sesión iniciada como {1}. Abrir Copia de seguridad.
+400	Sesión no iniciada. Abrir Copia de seguridad.
+401	Faltan {1} ajustes por hacer
+402	Configuración
+403	Falta 1 ajuste por hacer
+404	Abrir la guía de configuración
+405	Hacer el recorrido
+406	AHORA{1}
+407	{1} – {2}   ·   quedan {3}
+408	AHORA
+409	Tiempo libre
+410	Siguiente:  {1}  a las {2}  (en {3})
+411	Las alarmas están desactivadas
+412	No sonará nada hasta que las actives. Cuando empieza una franja, oyes una alarma y respondes: seguir según lo planeado o cambiarlo.
+413	Activar las alarmas
+414	Las alarmas necesitan tu atención
+415	Permitir: {1}.
+416	La alarma programada para las {1} nunca llegó a la app. Puede que el teléfono la esté deteniendo.
+417	Arreglar ahora
+418	Próxima alarma
+419	Ninguna prevista
+420	Todas las franjas tienen la campana desactivada.
+421	Prueba
+422	Consejo: permite el uso en segundo plano para que las alarmas nunca lleguen tarde. Toca para abrir.
+423	Objetivos de hoy
+424	Dinacharya Launcher se cerró de forma inesperada la última vez
+425	Lo sentimos. Toca Copiar detalles y envíaselos al desarrollador para que se pueda corregir.
+426	Copiar detalles
+427	Descartar
+428	Informe de problema de Dinacharya
+429	Detalles copiados
+430	Dinacharya Launcher ya no es tu app de inicio
+431	El botón de inicio ahora abre otro launcher. Esto pasa tras una actualización o una reinstalación, o cuando se elige otra app de inicio. ¿Quieres volver a hacer de Dinacharya Launcher tu app de inicio?
+432	Hacer que sea mi app de inicio
+433	No volver a preguntar
+434	Abre Ajustes, luego Aplicaciones, Apps predeterminadas, App de inicio
+435	Análisis
+436	Cómo van tus días
+437	Informes
+438	Cada día, guardado
+439	Rendimiento e informes
+440	No se pudo abrir Rendimiento
+441	Hoy hasta ahora
+442	Plan cumplido
+443	Concentración
+444	Objetivos diarios
+445	＋  Añadir un objetivo
+446	Tiempo por tipo hoy
+447	Tu plan tiene {1} de eso hoy.
+448	Previsto hoy: {1}.
+449	Añade primero un tipo de actividad (pestaña Rutina)
+450	Tipo
+451	Cada día, al menos
+452	Objetivo para {1}
+453	Nuevo objetivo diario
+454	Un objetivo necesita al menos 5 minutos
+455	Objetivo definido: {1}, {2} al día.
+456	Objetivo eliminado.
+457	Automático: {1}
+458	Automático (el idioma del teléfono)
+459	Idioma
+460	Eso solo configuró la pantalla de bloqueo. Abre de nuevo el paso del fondo de pantalla y elige también la pantalla de inicio.
+461	Hacer que sea tu app de inicio
+462	Desliza hacia arriba: todas las apps  ·  Toca: panel  ·  Mantén: ajustes
+463	No se encontró ninguna app de cámara
+464	No se encontró ninguna app de teléfono
+465	No se pudo abrir esa app.
+466	Buscar apps
+467	Abrir el panel
+468	Añadir una pausa
+469	Cambiar la pausa
+470	Ocultar de la lista
+471	Oculta. Puedes volver a mostrarla en los ajustes de la pantalla de inicio.
+472	Información de la app
+473	No se pudo abrir la información de la app.
+474	No se pudo iniciar la pantalla de inicio.\nTus apps están bien. Inténtalo de nuevo o elige otra app de inicio.
+475	Intentar de nuevo
+476	Cambiar la app de inicio
+477	Abrir Dinacharya Launcher
+478	Auto
+479	Oscuro
+480	Claro
+481	Pequeño
+482	Mediano
+483	Grande
+484	Enorme
+485	‹  Atrás
+486	Pantalla de inicio
+487	Nada
+488	Cambiar
+489	App de inicio
+490	Una pantalla de inicio más tranquila
+491	Dinacharya Launcher es tu app de inicio
+492	Todavía no es tu app de inicio
+493	Al pulsar Inicio aparece esta pantalla.
+494	Pulsa Probar para echar un vistazo primero.
+495	Establecer
+496	El fondo de pantalla de Dinacharya Launcher está activado
+497	Solo la pantalla de bloqueo lo tiene
+498	El fondo de pantalla todavía no está puesto
+499	Tu día aparece en la pantalla de inicio, la pantalla de bloqueo y las apps recientes.
+500	En la vista previa de Android, elige Pantalla de inicio (o ambas).
+501	Android te pide confirmar una vez.
+502	Probar ahora
+503	Un breve recorrido por lo que hace la app
+504	Empezar
+505	Revisar los ajustes del teléfono
+506	Permisos y ajustes que necesita la app
+507	Deslizamientos
+508	Atajos
+509	Deslizar a la izquierda
+510	Deslizar a la derecha
+511	Deslizar a la izquierda abre
+512	Deslizar a la derecha abre
+513	Aspecto
+514	Cómo se ve
+515	Cambiar lo que muestra la pantalla de inicio
+516	Colores de la lista de todas las apps y de la pantalla de pausa
+517	Tamaño del texto en la lista de todas las apps
+518	Abrir una app cuando solo coincide una
+519	Abrir el teclado en la lista de todas las apps
+520	Pausa estricta, {1} s
+521	Pausa corta, {1} s
+522	·  límite de {1} al día
+523	·  también fuera de las horas de concentración
+524	·  requiere Pro
+525	·  parte Pro desactivada
+526	Una pausa antes de que se abran las apps
+527	Pausa durante
+528	Pausa corta
+529	Pausa estricta
+530	Pausa estricta (Pro)
+531	Apps con pausa
+532	Editar
+533	Añadir una pausa para una app
+534	Añadir una pausa para
+535	Ver Pro
+536	Acceso al uso
+537	Necesario para contar los minutos de los límites diarios
+538	Grupos bloqueados
+539	Bloquear un grupo de apps durante un tiempo
+540	Bloquear apps durante un tiempo
+541	·  estricto
+542	·  solo se aplica {1}, requiere Pro
+543	·  parte estricta desactivada
+544	Añadir un grupo bloqueado
+545	Más de un bloqueo
+546	Mantener bloqueos y pausas en todas partes
+547	Permite que Dinacharya Launcher vea qué app está en primer plano
+548	Mostrar sobre otras apps
+549	Permite que la pantalla de bloqueo aparezca sobre una app
+550	Apps ocultas
+551	Apps que se mantienen fuera de la lista
+552	Volver a mostrar algunas
+553	En la pantalla de inicio
+554	Restablecer estos ajustes
+555	Hay un bloqueo estricto activo
+556	Los ajustes no se pueden restablecer mientras haya un bloqueo estricto activo. Termina a las {1}.
+557	¿Restablecer la pantalla de inicio?
+558	Esto borra los deslizamientos, el aspecto, las apps ocultas, las reglas de pausa y los grupos bloqueados. Tu rutina y los informes no se tocan.
+559	Restablecer
+560	Lun
+561	Mar
+562	Mié
+563	Jue
+564	Vie
+565	Sáb
+566	Dom
+567	Ningún día
+568	mañana {1}
+569	Bloqueado hasta las {1}
+570	Siguiente: {1}
+571	Sin programar
+572	Bloqueado de forma estricta  ·  {1}
+573	Bloqueado  ·  {1}
+574	Hasta las {1}
+575	Romper el bloqueo
+576	quedan {1}
+577	El bloqueo ha terminado.
+578	Abrir {1}
+579	Un bloqueo es una promesa que te haces a ti mismo. Espera un momento antes de romperlo.
+580	Escribe esto para romper el bloqueo
+581	Todavía no es igual. Revisa cada palabra.
+582	Escríbelo aquí
+583	Inicio
+584	Rutina
+585	Todo listo
+586	Pulsa el botón de inicio para ver tu día. Todo lo demás está aquí, en el panel: tu rutina, análisis, copia de seguridad y ajustes.
+587	Un paso más: haz de Dinacharya Launcher tu app de inicio, para que tu día sea lo que veas al pulsar Inicio. Todo lo demás está aquí, en el panel: tu rutina, análisis, copia de seguridad y ajustes.
+588	Quedarme aquí
+589	Ir a mi pantalla de inicio
+590	Tu pase por vídeo ha terminado
+591	DESHACER
+592	No se pudo guardar. Inténtalo de nuevo.
+593	Deshecho
+594	Tu pase para {1} ha terminado. {2} que creaste con él volvieron a la versión gratuita. Lo que tenías antes no se toca. Dinacharya Pro conserva estas cosas para siempre.
+595	{1} cambios
+596	1 cambio
+597	Espera
+598	Suma rápida
+599	Escribe una frase
+600	Respira
+601	Decir por qué
+602	Contar unos segundos
+603	Resolver una suma sencilla para abrir la app
+604	Escribir una frase corta a propósito
+605	Respirar despacio con un círculo en movimiento
+606	Elige por qué la abres
+607	Elijo abrir esta app
+608	Yo controlo mi tiempo
+609	Esto puede esperar unos minutos
+610	La abro a propósito
+611	Volveré a mi día
+612	La necesito para algo concreto
+613	Estoy aburrido
+614	Es solo un hábito
+615	Estoy evitando algo
+616	El aburrimiento pasa. Levántate y estírate un minuto, luego decide.
+617	Los hábitos se debilitan cuando los notas. Primero respira despacio una vez.
+618	Haz el paso más pequeño de tu tarea durante dos minutos. Luego decide.
+619	Abrir de todos modos en {1}
+620	Saltar el reto en {1}
+621	Saltar el reto
+622	Suma 1 de {1}
+623	Resuélvela para abrir
+624	Tu respuesta
+625	¡Correcto! Una más.
+626	Suma {1} de {2}
+627	No exactamente. Inténtalo de nuevo.
+628	Comprobar
+629	Escribe esto para abrirla
+630	Inspira
+631	Respiración 1 de {1}
+632	Espira
+633	Respiración {1} de {2}
+634	¿Por qué la abres?
+635	Abrir en {1}
+636	Abrirla
+637	Este teléfono no tiene cuadro de diálogo para guardar. Usa Compartir.
+638	no se pudo abrir el archivo
+639	PDF guardado
+640	No se pudo guardar el PDF: {1}
+641	sin carpeta
+642	Compartir informe
+643	No se pudo crear el PDF: {1}
+644	Semana
+645	Semana · Pro
+646	Días
+647	Leyendo tu día…
+648	La vista semanal forma parte de Pro
+649	El gráfico de la semana, tu puntuación media y los consejos que salen de él. Hoy y los últimos {1} días siguen siendo gratis.
+650	No se pudo leer el día: {1}
+651	Permite el acceso al uso para ver el tiempo de teléfono
+652	Guardar PDF
+653	Compartir PDF
+654	Todavía no hay días terminados. Después de tu primer día completo, aquí se guarda un informe y empieza el gráfico de la semana.
+655	Todavía no hay días guardados. Se guarda un informe en este teléfono cada vez que termina un día del horario.
+656	Teléfono {1}
+657	Teléfono sin medir
+658	·  con copia de seguridad
+659	·  aún sin copia de seguridad
+660	{1} h {2} min
+661	{1} min
+662	Las alarmas y los recordatorios aparecen aquí, también sobre la pantalla de bloqueo.
+663	Alarmas activadas
+664	Suena cuando empieza una franja de tu día y hace una pregunta.
+665	Activar
+666	Suena en el minuto en que empieza una franja, no con minutos de retraso.
+667	Tiempo de uso del teléfono (opcional)
+668	Muestra tu tiempo de teléfono y cuenta los límites diarios de las apps. Se lee solo en este teléfono.
+669	¿Atenuado o «Ajuste restringido»?
+670	Impide que el teléfono ponga la app en reposo. Pon la batería en Sin restricciones en la página de información de la app.
+671	Abrir la lista de batería de Android
+672	El fabricante de tu teléfono detiene las apps en segundo plano a menos que lo permitas.
+673	Haz de Dinacharya Launcher tu app de inicio
+674	Al pulsar Inicio ves tu día.
+675	Poner el fondo de pantalla de Dinacharya Launcher
+676	Solo la pantalla de bloqueo lo tiene. En la vista previa de Android, elige Pantalla de inicio (o ambas).
+677	Muestra tu día en la pantalla de bloqueo y en las apps recientes. Android te pide confirmar una vez.
+678	La pantalla de inicio de sesión de Google se cerró sin una cuenta. Si no la cerraste tú, Google todavía no acepta esta app. Toca «Comprobar configuración» para comparar esta app con tus ajustes de Google Cloud.
+679	Google dijo: {1}
+680	Google no reconoce esta app (error de desarrollador 10). El nombre del paquete o el SHA-1 registrado en Google Cloud no coincide con esta app, o el cliente de Android está en otro proyecto. Toca «Comprobar configuración».{1}
+681	Sin conexión a Internet. Inténtalo de nuevo cuando estés en línea.{1}
+682	{1}\n\n(Código {2}){3}
+683	Los servicios de Google Play no pueden hacer este inicio de sesión en este teléfono (código 17). Usa «Iniciar sesión con un código».{1}
+684	Error al iniciar sesión en Google (código {1}).{2}
+685	Error al iniciar sesión en Google{1}
+686	No se pudo iniciar el inicio de sesión de Google.
+687	Los servicios de Google Play de este teléfono no pudieron iniciar el inicio de sesión. Usa mejor «Iniciar sesión con un código».
+688	Google te pide que inicies sesión de nuevo. Abre Copia de seguridad y toca Iniciar sesión.
+689	Error al iniciar sesión en Google.
+690	El inicio de sesión de Google tardó demasiado. Se volverá a intentar más tarde.
+691	Interrumpido.
+692	Los servicios de Google Play no están disponibles en este teléfono.
+693	Alarma a las {1}. Duermes {2}.
+694	Mañana no cambia nada.
+695	Un retraso de más de {1} es demasiado largo para recuperarlo.
+696	Alarma a las {1}. Duermes las {2} completas.
+697	Cada franja se retrasa {1}. La hora de dormir sigue a las {2}.
+698	No hay suficiente descanso ni tiempo libre para devolver {1}. Elige otra opción.
+699	Ninguna franja necesita cambios.
+700	El sueño extra cubriría toda tu mañana. Elige otra opción.
+701	Las franjas posteriores mantienen sus horas normales.
+702	Tu día empieza con «{1}» a las {2}.
+703	{1}→{2} min
+704	Acortado: {1}.
+705	Eliminado: {1}.
+706	AJUSTADO PARA HOY
+707	DESPERTAR {1}   PRIMERA TAREA {2}   {3}
+708	CAMA
+709	FIN
+710	TELÉFONO HOY
+711	QUITADO
+712	SOLO HOY
+713	AHORA  ·  quedan {1}
+714	La compra no se completó. No se te ha cobrado.
+715	¡Gracias! Dinacharya Pro está activado.
+716	Tu pago está pendiente. Pro se activa en cuanto se complete.
+717	Pro no está disponible ahora mismo. Se vende a través de Google Play, así que instala la app desde allí, revisa tu conexión y vuelve a intentarlo.
+718	No se pudo abrir Google Play. Inténtalo de nuevo en un momento.
+719	Comprobando Google Play…
+720	Pantalla de inicio, alarmas, informes de hoy, copia de seguridad
+721	Todo
+722	Hoy y los últimos {1} días
+723	Todos los días guardados, la vista semanal y consejos
+724	Hasta {1} apps, una espera corta
+725	Cualquier número de apps, pausas estrictas, límites diarios y pausas lúdicas (una suma, una frase, respirar, decir el motivo)
+726	Pausa antes de una app
+727	Hasta {1} apps
+728	Grupos de apps, cualquier número de bloqueos y bloqueos estrictos
+729	Una rutina
+730	Rutinas de entre semana, de fin de semana y de día de examen
+731	Objetivos y totales por tipo
+732	No incluido
+733	Objetivos diarios con rachas
+734	Aspectos de color de la pantalla de inicio
+735	El primer aspecto
+736	Todos los aspectos
+737	Anuncios
+738	Pequeños anuncios en el panel
+739	Sin anuncios
+740	Tienes Pro. ¡Gracias!
+741	Una sola compra, sin suscripción. Se paga una vez a través de Google Play.
+742	Conseguir Pro por {1}
+743	Conseguir Pro
+744	El precio viene de Google Play. Aparece aquí cuando Play responde, y Pro solo se puede comprar en una copia de la app instalada desde Google Play.
+745	Activado para pruebas en este teléfono.
+746	Pruébalo primero
+747	Mira vídeos cortos y usa las funciones Pro durante un tiempo
+748	Elige una función y luego cuántos vídeos cortos ver: 1 vídeo abre solo esa función durante un día, 2 vídeos durante 3 días, 3 vídeos todo el grupo al que pertenece (todas las pausas, por ejemplo). Cada función tiene su propio vídeo y su propio tiempo, así que abrir una nunca abre otra. No se cobra nada. Cuando se acaba el tiempo, lo que configuraste con ella vuelve a la versión gratuita (Pro lo conserva para siempre).
+749	{1} forma parte de Pro.
+750	Abrirla gratis
+751	Qué es gratis y qué añade Pro
+752	Gratis:  {1}
+753	Pro:  {1}
+754	Restaurar mi compra
+755	Vinculada a tu cuenta de Google Play, así que vuelve en un teléfono nuevo. Los reembolsos siguen las reglas de Google Play. Si Pro termina alguna vez (por un reembolso, por ejemplo), no se quita nada de lo que creaste: una rutina, un bloqueo o una pausa que pase del límite gratuito sigue guardada y vuelve a funcionar con Pro. Un pase por vídeo es distinto: cuando se acaba su tiempo, lo que configuraste con él vuelve a la versión gratuita.
+756	{1} forma parte de Pro, que además quita los anuncios.
+757	{1} está abierto ahora. Para terminar, también necesitas: {2}. Tiene su propio vídeo, o forma parte de Pro, que además quita los anuncios.
+758	Parte de Pro
+759	{1}\n\nO mira vídeos cortos para usarlo gratis. Tú eliges cuántos:
+760	Cuando se acaba el tiempo, lo que configuraste con ello vuelve a la versión gratuita.
+761	Solo cuentan los vídeos que ves hasta el final, y parar antes conserva igualmente lo que ganaste. Cada cosa que abres tiene su propio vídeo y su propio tiempo.{1}
+762	Ver vídeos: abrir {1} gratis
+763	{1}: abierto hasta las {2}.
+764	Conservar {1} 3 días: ver 1 vídeo más
+765	Ese informe ya no está en el teléfono
+766	En tu copia de seguridad de Google Drive.
+767	Irá a tu copia de seguridad de Google Drive la próxima vez que se ejecute.
+768	Consejo: inicia sesión en Copia de seguridad para conservar cada día en tu Google Drive.
+769	Creado en tu teléfono por Dinacharya Launcher  ·  página {1} de {2}
+770	Tiempo por tipo de actividad, hasta ahora
+771	Tiempo por tipo de actividad
+772	Sugerencias para mañana
+773	HOY HASTA AHORA
+774	INFORME DIARIO
+775	De {1} a {2}   ·   {3}
+776	Actualizado {1}
+777	Cómo se calcula la puntuación
+778	{1} mantenidas, {2} cambiadas, {3} quitadas, {4} sin responder, de {5} franjas.
+779	Todavía no se ha respondido ninguna franja.
+780	Activa las alarmas para medir esto.
+781	Teléfono en uso durante el {1} % del tiempo de tareas ({2} de {3}).
+782	Todavía no hay suficiente tiempo de tareas.
+783	Permite el acceso al uso para medir esto.
+784	{1} de retraso
+785	{1}, dormiste {2} de {3} previstas.
+786	Puntual
+787	Medido después de la hora de dormir.
+788	Responde a la alarma de dormir para medir esto.
+789	Uso del teléfono
+790	El uso del teléfono no estaba disponible. Permite el acceso al uso en la app para incluirlo.
+791	{1} durante las tareas ({2} % de ese tiempo)
+792	{1} en la hora previa a dormir
+793	Barras: uso del teléfono cada hora.  Franja: tu plan por tipo.
+794	Apps más usadas
+795	Concentración en la pantalla de inicio
+796	veces que volviste tras la pausa
+797	veces que abriste la app de todos modos
+798	Más en pausa: {1}
+799	Tiempo planificado y cumplido
+800	Planificado
+801	{1} hasta ahora
+802	sin seguimiento
+803	Tarea
+804	Descanso
+805	Comida
+806	Personal
+807	No cumplido
+808	Media por día. Las franjas que cumpliste, o que no tenían alarma que te preguntara, cuentan como hechas.
+809	Las franjas que cumpliste, o que no tenían alarma que te preguntara, cuentan como hechas.
+810	·   se fue a dormir {1}
+811	·   despertar {1}
+812	Dormiste {1} de {2} previstas.
+813	Todavía sin registrar.
+814	Sin registrar. Responde a la alarma de dormir y la app lo seguirá.
+815	Pediste más tiempo {1} ({2} en total).
+816	Tu día, franja a franja
+817	HORA
+818	FRANJA
+819	ESTADO
+820	TELÉFONO
+821	ÚLTIMOS DÍAS
+822	Tu semana
+823	Puntuación media
+824	Teléfono por día
+825	Hora de dormir tardía, media
+826	Puntuación diaria
+827	Tiempo de teléfono por día
+828	Más fiable: {1}, cumplida el {2} % de las veces.
+829	Requiere atención: {1}, cumplida el {2} % de las veces.
+830	Días con una puntuación de 70 o más: {1} de {2}.
+831	Los hábitos aparecen tras unos días con respuestas.
+832	Sugerencias
+833	Abre Ajustes, Aplicaciones, Dinacharya Launcher
+834	Android retiene este ajuste
+835	Android bloquea algunos interruptores de una app instalada desde un archivo en lugar de Google Play. Es un desbloqueo que se hace una sola vez:\n\n1. Toca «Abrir información de la app» más abajo.\n2. Toca el menú ⋮ arriba a la derecha.\n3. Elige «Permitir ajustes restringidos» y confirma con tu PIN o tu huella.\n4. Vuelve atrás y activa el acceso al uso.\n\nSi ⋮ todavía no muestra esa opción, intenta primero activar una vez el acceso al uso: Android la muestra entonces.
+836	Turquesa
+837	Sunset
+838	Ocean
+839	Graphite
+840	Mi rutina
+841	Estudio
+842	Repaso
+843	Práctica
+844	Trabajo
+845	Siesta
+846	Ejercicio
+847	Lectura
+848	Tiempo en familia
+849	{1} h
+850	Despertar y asearse
+851	Yoga y estiramientos
+852	Desayuno
+853	Bloque de concentración de la mañana
+854	Descanso corto
+855	Lectura y apuntes
+856	Pausa para el té
+857	Problemas de práctica
+858	Almuerzo
+859	Siesta reparadora
+860	Trabajo en el proyecto
+861	Paseo y té
+862	Paseo de la tarde
+863	Cena
+864	Repaso y plan de mañana
+865	Familia y tiempo libre
+866	Relajación
+867	Inicio del día
+868	Fija una hora y el día la sigue
+869	Hora de despertar
+870	Hora de la primera tarea
+871	Me despierto a las
+872	Franjas
+873	Toca un nombre para cambiarlo, ⋮ para más opciones
+874	Mantén ≡ y arrastra para mover una franja. Desliza una franja a la izquierda para eliminarla, a la derecha para añadir una debajo. El día conserva su duración: los minutos solo pasan de una franja a otra.
+875	＋  Añadir franja
+876	Añadir descansos
+877	Pegar desde la app web
+878	Restablecer al ejemplo
+879	Tipos de actividad
+880	Dar un tipo a una franja
+881	Un tipo es una clase de actividad dentro de un género principal, por ejemplo Estudio dentro de Tarea. Elígelo en cualquier franja. La pantalla de inicio lo muestra bajo el nombre de la franja; los informes y los objetivos lo cuentan. Toca un tipo para quitarlo.
+882	Las campanas de las franjas de abajo no sonarán hasta que actives las alarmas.
+883	¿Activarlas para que las campanas de tus franjas suenen cuando empiece una franja?
+884	＋ Nuevo
+885	＋ Rutina de fin de semana
+886	¿Quieres un día distinto los fines de semana o los días de examen? Añade otra rutina y elige sus días.
+887	: usa {1}
+888	: usa esta rutina
+889	Aún no se usa ningún día: toca los días que deben seguirla.
+890	Cambiar nombre
+891	Cada día necesita una rutina. Elige otra rutina y luego toca este día para dársela.
+892	{1} ahora sigue «{2}».
+893	Rutinas de entre semana y de fin de semana
+894	Día de examen
+895	Fin de semana
+896	Copia de «{1}»
+897	Nombre
+898	Empezar desde
+899	Después puedes cambiar sus franjas y la hora de inicio, y elegir los días en que se usa.
+900	Nueva rutina
+901	Crear
+902	Cambiar el nombre de la rutina
+903	¿Eliminar «{1}»?
+904	Sus días vuelven a «{1}». Sus franjas se eliminan.
+905	«{1}» eliminada.
+906	mi primera tarea empieza a las
+907	Te pasas {1}. Tu sueño sobrepasa el siguiente despertar.
+908	Tiempo sin planificar: {1} de las 24 horas.
+909	Tus franjas suman exactamente 24 horas.
+910	Despertar {1}   ·   Primera tarea {2}   ·   {3}\n{4}
+911	Añade primero una franja de Tarea
+912	Tipo {1}. Toca para quitarlo.
+913	＋ Añadir
+914	Ninguna franja usa este tipo.
+915	Su objetivo diario también se elimina.
+916	¿Quitar «{1}»?
+917	«{1}» quitado.
+918	p. ej. Matemáticas
+919	Nombre del tipo
+920	Nuevo tipo de {1}
+921	Añadir
+922	Escribe un nombre para el tipo
+923	«{1}» ya estaba
+924	«{1}» añadido en {2}
+925	Arrastra para mover esta franja
+926	Nombre de la franja
+927	Duración. Toca para escribir los minutos.
+928	5 minutos menos. Mantén para 30.
+929	5 minutos más. Mantén para 30.
+930	Alarma activada para «{1}»
+931	Sin alarma para «{1}»
+932	Más: añadir debajo, nota, duplicar, eliminar
+933	Añadir una franja debajo
+934	Añadir una nota
+935	Editar la nota
+936	Duplicar (divide esta franja en dos)
+937	Las alarmas están desactivadas. Toca para activarlas.
+938	Alarma activada. Toca para desactivarla en esta franja.
+939	Alarma desactivada. Toca para activarla en esta franja.
+940	Minutos (de 1 a 1440)
+941	Duración de «{1}»
+942	Escribe un número de minutos
+943	Usa de 1 a 1440 minutos
+944	p. ej. Política, capítulo 4, y luego 20 preguntas de práctica
+945	Se muestra en esta franja y en su alarma.
+946	Nota para «{1}»
+947	Nota eliminada.
+948	Sin tipo
+949	＋ Nuevo tipo…
+950	«{1}» movida.
+951	Conserva al menos una franja
+952	Sus {1} se quedan en tu día. ¿Adónde deben ir?
+953	Repartirlos entre las otras franjas
+954	Esta franja es demasiado corta para dividirla
+955	Dividir «{1}» en dos franjas.
+956	Va justo después de «{1}». Tu día conserva la misma duración, así que su tiempo se toma de otras franjas.
+957	Nombre, p. ej. Deberes de mates
+958	Clase
+959	Tipo (opcional)
+960	o escribe un tipo nuevo
+961	Minutos
+962	Tomar los minutos de
+963	Esta franja: «{1}»
+964	La franja siguiente: «{1}»
+965	Todas las demás franjas (no Sueño)
+966	Aquí se pueden tomar hasta {1} min.
+967	Aquí no hay margen para tomar. Elige otra fuente.
+968	Añadir una franja
+969	Ponle un nombre a la franja, o elige un tipo.
+970	Escribe cuántos minutos dura.
+971	Necesita al menos 1 minuto.
+972	Solo se pueden tomar {1} min de ahí. Usa menos minutos u otra fuente.
+973	De ahí no hay margen para tomar. Elige otra fuente.
+974	No cabe. Prueba con menos minutos.
+975	las demás franjas
+976	Añadido «{1}», {2} min, tomados de {3}.
+977	No se encontraron tareas seguidas
+978	Ninguna tarea tiene tiempo de sobra para un descanso
+979	¿Restablecer «{1}»?
+980	Sus franjas se sustituyen por el día de ejemplo (despertar a las 5:30). Puedes deshacerlo.
+981	«{1}» restablecida al día de ejemplo.
+982	Copia primero tu rutina en la app web
+983	Rutina importada en «{1}».
+984	Deslizamientos, aspecto, reglas de pausa, apps ocultas
+985	Permisos y ajustes que necesita la app, con una marca para cada uno
+986	Aspecto de la pantalla de inicio y alarmas
+987	Aspecto de la pantalla de inicio
+988	Colores, reloj, tiempo de teléfono, espaciado
+989	Activadas o no, alarma de prueba, lista de comprobación del teléfono
+990	Permisos
+991	Lo que puede hacer la app, y por qué
+992	Soporte
+993	Ayuda e informe de problema
+994	Cómo funciona todo, copiar un informe
+995	Opciones de privacidad de los anuncios
+996	Cambia lo que aceptaste para los anuncios
+997	Acerca de
+998	Versión y desarrollador
+999	‹  Ajustes
+1000	Tema
+1001	Noche
+1002	Colores
+1003	En la pantalla de inicio
+1004	Reloj de 24 horas
+1005	Mostrar la hora
+1006	Mostrar el tiempo de pantalla de hoy
+1007	Permitir el acceso al uso
+1008	Mostrar la marca «Desarrollado por»
+1009	Espaciado
+1010	Espacio arriba
+1011	Espacio abajo
+1012	Añade espacio arriba si tu pantalla de bloqueo muestra un reloj grande, y abajo para el dock de apps.
+1013	Los colores {1}
+1014	El tiempo de pantalla se lee solo en este teléfono. No se envía nada a ninguna parte.
+1015	Para mostrar el tiempo de pantalla, Android necesita tu permiso. Toca el botón, busca Dinacharya Launcher en la lista y actívalo.
+1016	Dinacharya Pro ✓
+1017	Gracias por apoyar la app.
+1018	Este teléfono
+1019	Tiempo de teléfono en la pantalla de inicio y en los informes.
+1020	La pregunta de la alarma, también en la pantalla de bloqueo.
+1021	Suena en el minuto exacto en que empieza una franja.
+1022	Mantiene puntuales las alarmas y las copias en los teléfonos que detienen las apps.
+1023	{1} Todavía no permitido.
+1024	Abre los Ajustes del teléfono, luego Aplicaciones, Dinacharya Launcher
+1025	Ayuda
+1026	Guía rápida
+1027	Dinacharya Launcher es tu pantalla de inicio: sin apps, solo tu día, con la franja en la que estás resaltada. Toca tu día para abrir el panel, desliza hacia arriba para ver todas las apps, hacia abajo para las notificaciones, mantén pulsado para sus ajustes. Ajustes > Pantalla de inicio tiene el resto, y Hacer el recorrido lo muestra todo.
+1028	Elige una hora de inicio; cada franja la sigue. Arrastra ≡ para mover una franja, desliza a la izquierda para eliminar, a la derecha para añadir una debajo. Toca ⋮ en una franja para notas, duplicar y más.
+1029	En la pestaña Rutina, añade otra rutina y toca los días en que se usa. Las alarmas, la pantalla de inicio y los informes siguen cada día la que corresponde.
+1030	Entre semana y fines de semana
+1031	Activa las alarmas desde la tarjeta Alarmas de Inicio. Cuando una suena, di si sigues según lo planeado o cambias la franja para hoy. Si una no suena, abre Ajustes > Alarmas: la lista de comprobación muestra lo que falta, y Hacer sonar una alarma de prueba la prueba en 10 segundos.
+1032	En Análisis, fija un objetivo diario para un tipo como Estudio. Las franjas cumplidas de ese tipo lo llenan; los días seguidos forman una racha.
+1033	Deshacer
+1034	Tras eliminar, mover o añadir, aparece unos segundos una barra con Deshacer.
+1035	En Copia de seguridad, inicia sesión con Google y elige Diaria, Semanal o Mensual. Restaura en un teléfono nuevo desde la misma pestaña.
+1036	Informe de problema
+1037	Copiar el informe de problema
+1038	No se ha registrado ningún cierre inesperado.
+1039	No hay problemas gestionados.
+1040	Informe copiado
+1041	Versión {1}
+1042	Ajustes del teléfono
+1043	Te damos la bienvenida
+1044	Revisa los ajustes de tu teléfono
+1045	Preparemos tu teléfono
+1046	Unos ajustes para que las alarmas suenen a tiempo y la pantalla de inicio funcione. Cada uno abre una pantalla de Android y lleva un momento. Puedes omitir cualquiera.
+1047	Continuar
+1048	Omitir por ahora
+1049	Eso solo configuró la pantalla de bloqueo. Toca Establecer de nuevo y elige también la pantalla de inicio.
+1050	Todo está configurado.
+1051	Terminar
+1052	Quedan {1} pasos.
+1053	Queda 1 paso.
+1054	Siguiente paso
+1055	Configurarlo todo
+1056	Eso pasa de tu alarma: no quedaría nada de sueño.
+1057	Esto te cuesta {1} de sueño.
+1058	Dormir ahora: {1}. Después de {2}: {3}.
+1059	Son {1} menos de las {2} que planeaste.
+1060	Dormir menos de 6 horas hace más difícil el día de mañana.
+1061	Ya pospuesto {1} hoy. Con esto: {2}.
+1062	Abre Ajustes, Aplicaciones, Acceso especial, Mostrar sobre otras apps
+1063	Activado. Los bloqueos y las pausas se mantienen se abra la app desde donde se abra.
+1064	Casi activado: permite abajo el acceso al uso.
+1065	Casi activado: permite abajo Mostrar sobre otras apps.
+1066	Casi activado: permite las dos cosas de abajo.
+1067	Desactivado. Los bloqueos y las pausas funcionan cuando abres una app desde esta pantalla de inicio.
+1068	Activa las alarmas para que la app vea qué franjas cumples.
+1069	Permite el acceso al uso para ver tu tiempo de teléfono y las apps que lo componen.
+1070	Quitaste {1} en {2} de los últimos {3} días. Hazla más corta, o muévela a una hora más tranquila.
+1071	Cambiaste el nombre de {1} a {2} durante {3} días. Cámbialo en la rutina para que el plan coincida con tu día.
+1072	Te fuiste a dormir de media unas {1} tarde en las últimas {2} noches. Retrasa en la app la hora de dormir y de despertar, o empieza a relajarte antes.
+1073	Pasaste {1} con el teléfono durante {2} ({3} % del bloque). Deja el teléfono en otra habitación durante ese bloque.
+1074	Usaste el teléfono durante {1} en la hora previa a dormir. Una hora sin pantallas ayuda a conciliar el sueño.
+1075	{1} ocupó {2}, el {3} % de tu tiempo de teléfono. Ponle un límite diario en Ajustes > Pantalla de inicio, o en Bienestar digital de Android.
+1076	una app
+1077	La pantalla de inicio te pausó {1} veces y abriste la app de todos modos {2} veces; {3} fue la que más te atrajo. Ponla en Estricta, o dale un límite diario, en Ajustes > Pantalla de inicio.
+1078	Te frenaste {1} veces en la pantalla de inicio. Eso es la concentración funcionando.
+1079	{1} de tus 24 horas no están planificadas. Añade un bloque para ese tiempo.
+1080	Tus bloques suman {1} más de 24 horas. Acorta algo.
+1081	Solo el {1} % de tu tiempo despierto es descanso. Pausas cortas entre tareas ayudan a mantener la concentración.
+1082	Has cumplido {1} durante {2} días seguidos. Es un buen momento para tu trabajo más difícil.
+1083	Un día sólido. Mantén la misma rutina mañana.
+1084	Todavía no hay suficientes días para sugerencias. Mantén las alarmas activadas y vuelve a mirar en unos días.
+1085	＋  Añadir debajo
+1086	Eliminar  ✕
+1087	Tu día, en tu pantalla de inicio
+1088	Desliza hacia arriba para ver todas las apps
+1089	Deslizar y mantener pulsado
+1090	Una rutina que te encaja
+1091	Alarmas que preguntan
+1092	Una pausa antes de las distracciones
+1093	Bloquea apps durante un tiempo
+1094	Mira cómo van tus días
+1095	Copia de seguridad en tu propio Drive
+1096	Gratis, y Pro si quieres más
+1097	Tu día es el fondo de pantalla
+1098	Última comprobación
+1099	Sin iconos y sin desorden. Toda tu pantalla de inicio es tu día: la hora, la fecha y cada franja, con la que estás resaltada.
+1100	Todas las apps, en una lista sencilla sobre un suave desenfoque de tu día. Escribe para buscar. Desliza por la tira de la A a la Z para saltar a una letra. Mantén pulsada una app para añadir una pausa, ocultarla o abrir su información. Dinacharya Launcher también está en la lista: tócalo para el panel.
+1101	Toca tu día para abrir el panel. Desliza hacia abajo para las notificaciones. Desliza a la izquierda para la cámara y a la derecha para el teléfono: puedes cambiar ambos por cualquier app. Mantén pulsado en cualquier sitio para los ajustes.
+1102	Fija tu hora de despertar y organiza el día en franjas: Estudio, Descanso, Comidas y más. Mantén una rutina para entre semana y otras para fines de semana o días de examen. Abre el panel para editarlas.
+1103	Cada franja puede sonar cuando empieza y hacer una pregunta: ¿seguir o cambiar el plan? A la hora de dormir pregunta cuándo te fuiste a dormir, y si necesitas más tiempo te dice cuánto cuesta en sueño. La pregunta aparece sola, y otra vez cuando despiertas el teléfono o vuelves a la pantalla de inicio.
+1104	Elige las apps que te distraen. En las horas de concentración esperan unos segundos antes de abrirse, y siempre puedes abrirlas de todos modos. Gratis: dos apps. Pro: cualquier número, pausas estrictas, límites diarios y pausas lúdicas: una suma rápida, una frase para escribir, respiraciones lentas o decir por qué la abres.
+1105	Cierra las apps que se comen tu tiempo durante las horas que elijas: todos los días o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: bloquear dos apps. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Configúralo en los ajustes de inicio.
+1106	Una puntuación para cada día, el tiempo de teléfono por hora y por app, objetivos con rachas y sugerencias claras. Hoy y los últimos tres días son gratis, y cada uno se puede guardar como PDF. Pro añade todos los días guardados y la vista semanal.
+1107	Inicia sesión con Google para hacer copias en un espacio privado de tu propio Drive y restaurar en un teléfono nuevo. En ella van los ajustes de inicio, tus rutinas y tus informes.
+1108	El fondo de pantalla animado de Dinacharya Launcher muestra la hora, la fecha y cada franja de tu día, con la que estás resaltada, y se mantiene al día solo. Viene con la pantalla de inicio: Dinacharya Launcher le pide a Android que lo ponga y tú confirmas una vez, así también aparece en tu pantalla de bloqueo y en las apps recientes.
+1109	Todo lo que aún falta en la configuración aparece aquí. Puedes omitirlo ahora y volver desde Ajustes.
+1110	Omitir
+1111	Siguiente
+1112	{1} de {2}
+1113	Todo está configurado
+1114	Tu teléfono está listo.
+1115	Teléfono hoy  2 h 05 min
+1116	Despertar
+1117	Libros
+1118	Calculadora
+1119	Calendario
+1120	Reloj
+1121	Contactos
+1122	Drive
+1123	Desliza hacia arriba
+1124	para ver todas las apps
+1125	Todas las apps
+1126	El estudio empieza ahora
+1127	¿Sigues o cambias el plan?
+1128	Hora de dormir
+1129	¿Cuándo te fuiste a dormir?
+1130	App social
+1131	Ahora: Estudio.
+1132	¿Es el mejor uso de
+1133	los próximos minutos?
+1134	Abrir de todos modos en 7
+1135	Puntuación de hoy
+1136	Uso del teléfono por hora
+1137	Estudio  5 h 40 min de 6 h
+1138	Racha de 5 días
+1139	Tu propio Google Drive
+1140	privado, solo para ti
+1141	Diaria, semanal
+1142	o mensual
+1143	Restaurar en un
+1144	teléfono nuevo
+1145	Bloqueado  ·  Redes sociales
+1146	Hasta las 6:00
+1147	quedan 4 h 20 min
+1148	Muestra cuándo
+1149	se vuelve a abrir
+1150	Espera y luego escribe
+1151	una frase
+1152	Bloqueos estrictos (Pro)
+1153	no se pueden romper
+1154	Gratis
+1155	Informe de hoy
+1156	Últimos 3 días
+1157	2 apps en pausa
+1158	2 apps bloqueadas
+1159	Todos los días guardados
+1160	Vista semanal
+1161	Mensual o una vez, o un vídeo corto para un día
+1162	Hora, fecha
+1163	y tiempo de teléfono
+1164	La franja en la
+1165	que estás
+1166	Cada franja
+1167	de tu día
+1168	Parte de la
+1169	pantalla de inicio
+1170	¿Permitir el acceso al uso?
+1171	¿Atenuado?
+1172	Abre Ajustes, luego Aplicaciones, Acceso especial de apps, Acceso al uso
+1173	Lo que configuraste con ello vuelve entonces a la versión gratuita, a menos que consigas Pro.
+1174	Ya viene un vídeo en camino.
+1175	Eso no se puede mantener más tiempo.
+1176	Eso ya está abierto.
+1177	Has visto muchos vídeos hoy. Inténtalo mañana, o consigue Pro: abre todo y quita los anuncios.
+1178	Con eso basta por hoy
+1179	Los vídeos aún no están listos. Revisa tu conexión y vuelve a intentarlo en un momento.
+1180	No se pudo iniciar un vídeo. Inténtalo de nuevo en un momento.
+1181	Cargando un vídeo corto…
+1182	Cargando el siguiente vídeo…
+1183	No se pudo mostrar el vídeo. Inténtalo de nuevo dentro de un rato.
+1184	Ahora mismo no hay ningún vídeo que mostrar. Inténtalo de nuevo dentro de un rato. No se gastó nada y no se abrió nada.
+1185	Ningún vídeo ahora
+1186	No se encontró el siguiente vídeo. Conservas lo que ya ganaste.
+1187	Mira el vídeo entero para abrirlo. No se abrió nada.
+1188	No se pudo mostrar el vídeo. Inténtalo de nuevo dentro de un rato. No se abrió nada.
+1189	Vídeo {1} de {2} visto
+1190	{1} vídeos más
+1191	Siguiente vídeo
+1192	Parar aquí
+1193	No se pudo abrir. Inténtalo de nuevo.
+1194	Gracias por mirar.\n{1}
+1195	Este teléfono no tiene pantalla de fondos animados
+1196	Te damos la bienvenida a Dinacharya Launcher
+1197	Una pantalla de inicio tranquila hecha con tu rutina diaria: todo tu día, en directo, sin nada más. Alarmas que preguntan, una pausa o un bloqueo para las apps que te distraen, y un informe de cómo fue cada día.
+1198	Empezar
+1199	Lleva alrededor de un minuto. Cada paso se puede omitir.
+1200	Elige las apps que te distraen.
+1201	Cuando abres una, espera unos segundos primero, para que puedas volver atrás o seguir.
+1202	Cuando abres una desde esta pantalla de inicio, espera unos segundos primero, para que puedas volver atrás o seguir.
+1203	Nunca te deja fuera: «Abrir de todos modos» siempre está ahí.
+1204	Para mantenerlas se abran como se abran, activa abajo el bloqueo fuerte.
+1205	Pon las apps que se comen tu tiempo en un grupo, y luego bloquea el grupo durante las horas que elijas, los días que elijas, o solo durante la próxima hora.
+1206	Elige las apps que se comen tu tiempo, y luego bloquéalas durante las horas que elijas, los días que elijas, o solo durante la próxima hora.
+1207	Una app bloqueada no se abre hasta que termina el bloqueo.
+1208	Una app bloqueada no se abre desde esta pantalla de inicio hasta que termina el bloqueo.
+1209	Puedes romper un bloqueo esperando 30 segundos y escribiendo una frase; un bloqueo estricto (Pro) no se puede romper.
+1210	1 app está oculta de la lista de todas las apps y de la búsqueda.
+1211	{1} apps están ocultas de la lista de todas las apps y de la búsqueda.
+1212	1 pausa hoy
+1213	{1} pausas hoy
+1214	Volviste atrás {1} y abriste la app de todos modos {2}.
+1215	El informe del día conserva este recuento.
+1216	1 vez
+1217	{1} veces
+1218	Alarma a las {1}. Duermes {2} en lugar de {3}.
+1219	1 día anterior está guardado en este teléfono.
+1220	{1} días anteriores están guardados en este teléfono.
+1221	Abrir días anteriores a los últimos {1} días forma parte de Pro.
+1222	{1} de {2} de objetivo
+1223	{1} de {2} de objetivo ✓
+1224	{1} de {2} previstos
+1225	1 día cerrado
+1226	{1} días cerrados
+1227	Se creó «{1}» para sábado y domingo.
+1228	Se creó «{1}». Toca los días que deben usarla.
+1229	Hora de dormir {1}
+1230	El día termina a las {1}
+1231	1 franja la usa. Conserva su nombre y su hora y solo pierde el tipo.
+1232	{1} franjas la usan. Conservan su nombre y su hora y solo pierden el tipo.
+1233	Añadir a la franja de arriba: «{1}»
+1234	Añadir a la franja de abajo: «{1}»
+1235	«{1}» eliminada. Sus {2} min pasaron a «{3}».
+1236	«{1}» eliminada. Sus {2} min se repartieron.
+1237	1 descanso añadido, tomado de las tareas contiguas.
+1238	{1} descansos añadidos, tomados de las tareas contiguas.
+1239	1 hueco no tenía margen.
+1240	{1} huecos no tenían margen.
+1241	Sin anuncios, cada día y semana en los informes, más pausas y bloqueos, rutinas, objetivos, colores
+1242	Sin anuncios, cada día y semana en los informes, más pausas y bloqueos, rutinas, objetivos, colores. O prueba funciones gratis con vídeos cortos
+1243	Se usa 1 día. Toca un día para cambiar.
+1244	Se usa {1} días. Toca un día para cambiar.
+1245	{1} colores, seleccionado
+1246	{1} colores
+1247	Gratis: la pantalla de inicio, las alarmas, el informe de hoy y los últimos tres días, dos apps en pausa y dos apps bloqueadas.
+1248	Pro es un solo pago a través de Google Play, sin suscripción.
+1249	Pro es un solo pago de {1} a través de Google Play, sin suscripción.
+1250	Añade todos los días guardados y la vista semanal, pausas estrictas y lúdicas, límites diarios, grupos de apps bloqueadas y bloqueos estrictos, rutinas de entre semana y de fin de semana, objetivos, todos los aspectos de color y sin anuncios.
+1251	O mira vídeos cortos para abrir algunas de ellas durante un tiempo: 1 vídeo abre SOLO UNA durante un día, 2 vídeos durante 3 días, 3 vídeos todo el grupo al que pertenece.
+1252	Toca «Ver vídeos» donde veas «Parte de Pro», o en la pantalla de Pro.
+1253	Lo que configuraste con ello vuelve a la versión gratuita cuando se acaba el tiempo.
+1254	Dinacharya Launcher lee qué apps usaste y durante cuánto tiempo, para poder mostrar tu tiempo de teléfono en la pantalla de inicio y en tus informes, y contar los minutos de cualquier límite diario de una app que fijes en la pantalla de inicio.
+1255	Se lee solo en este teléfono. No se envía al desarrollador ni a nadie más. Si activas la copia de seguridad en Google Drive, tus informes guardados (incluidos los nombres de las apps que más usaste) van a tu propio espacio privado en tu propio Drive, y a ningún otro sitio.
+1256	A continuación se abren los ajustes de Android. Busca Dinacharya Launcher en la lista y actívalo. Puedes desactivarlo ahí en cualquier momento.
+1257	Si el interruptor aparece atenuado («Ajuste restringido»), toca «¿Atenuado?» para el desbloqueo único.
+1258	{1} está abierto ahora.
+1259	Mira un vídeo más para mantener {1} abierto 3 días.
+1260	Mira {1} vídeos más para mantener {2} abierto 3 días.
+1261	Mira un vídeo más para abrir {1} durante un día.
+1262	Mira {1} vídeos más para abrir {2} durante un día.
+1263	O para aquí y conserva lo que tienes.
+1264	1 vídeo
+1265	2 vídeos
+1266	3 vídeos
+1267	1 app
+1268	{1} apps
+1269	🔥 Racha de {1} días.
+1270	{1} h al día
+1271	{1} h {2} min al día
+1272	Tiempo de tareas
+1273	Tiempo de descanso
+1274	Tiempo de comidas
+1275	Tiempo personal
+1276	Tiempo de sueño
+1277	Horas
+1278	{1} durante 3 días
+1279	{1} durante un día
+1280	Lun {1}
+1281	Mar {1}
+1282	Mié {1}
+1283	Jue {1}
+1284	Vie {1}
+1285	Sáb {1}
+1286	Dom {1}
+1287	Pediste empezar más tarde. {1}
+1288	Tu día empieza. {1}
+1289	Empezar «{1}» ahora
+1290	Empezar «{1}» después de
+1291	Continuar «{1}» hasta las
+1292	Dentro de {1} min.
+1293	Empieza a las {1}.
+1294	{1}  ·  de {2} a {3}
+1295	Retrasar de todos modos {1} min
+1296	Tu descanso empezó a las {1}
+1297	¿Listo para volver a {1}?
+1298	Descanso ampliado hasta las {1}
+1299	¿Qué quieres hacer?
+1300	Empezar ahora
+1301	Empezar después
+1302	Empezar más tarde
+1303	Continuar la franja anterior hasta las
+1304	Seguir
+1305	Otro plan
+1306	Tu día ha empezado.
+1307	Es hora de empezar tu día
+1308	¿Listo para empezar tu día?
+1309	Empezar mi día
+1310	Empezar con un retraso de
+1311	Retrasar mi inicio
+1312	Antes de aplazarlo, lee esto.
+1313	Estoy en pie. Empezar mi día
+1314	Escribe esto para aplazar tu día
+1315	Tu descanso ha terminado
+1316	¿Listo para volver al trabajo?
+1317	Volver al trabajo
+1318	5 minutos más
+1319	Es hora de volver a {1}. Toca para responder.
+1320	Es hora de volver al trabajo. Toca para responder.
+1321	Buenos días. Toca para empezar el día o aplazarlo.
+1322	Es hora de empezar ahora. Toca para responder.
+1323	Preguntas de franja (silenciosas)
+1324	En 10 min
+1325	Alarmas con vibración (respaldo)
+1326	La alarma de despertar sonó media hora. Tu horario no se cambió.
+1327	Creado: {1}
+1328	vídeo:
+1329	vídeos:
+1330	Una notificación silenciosa muestra la pregunta en pantalla con los botones Empezar ahora y En 10 min, sin sonido ni vibración. Desactiva esto para no ver nada en absoluto en esas franjas. Cada franja tiene su propia opción: timbre, vibración, silencio o ninguna, bajo su campana en la pestaña Rutina.
+1331	Elige una franja como alarma de inicio del día desde su campana en la pestaña Rutina. Tiene que ser la primera alarma del día. Sigue sonando hasta que empieces el día o lo aplaces, y antes de poder aplazarlo lees una frase que elegiste.
+1332	Se muestra antes de aplazar el inicio:  «{1}»
+1333	Franjas sin sonido
+1334	Preguntarme por las franjas con notificación silenciosa
+1335	Alarma de inicio del día
+1336	Aplazar el inicio
+1337	Reto antes de aplazar
+1338	Sin reto
+1339	Resolver tres sumas rápidas
+1340	Tu propia frase para leer (opcional)
+1341	Déjalo vacío para usar las frases que vienen con la app, en tu idioma
+1342	Las apps se bloquean mientras está en marcha una franja de alguno de estos tipos, y se vuelven a abrir cuando termina. Un descanso, una franja que quitaste y el tiempo entre franjas no bloquean.
+1343	Cualquier {1}
+1344	Otro {1}
+1345	Bloquear también durante
+1346	Elegir tipos de actividad
+1347	Ocultar las apps mientras están bloqueadas
+1348	Una app bloqueada no aparece entonces en la lista de todas las apps ni en la búsqueda. Vuelve cuando termina el bloqueo.
+1349	No bloqueado por actividad.
+1350	Sin horario diario. Usa Bloquear ahora, elige días, o bloquea durante un tipo de actividad.
+1351	Sin horas diarias. Este grupo se bloquea durante los tipos de actividad de abajo.
+1352	app:
+1353	apps:
+1354	Bloquear durante
+1355	En descanso hasta las {1}
+1356	Dijiste que empezarías a las {1}
+1357	Pendientes  {1}/{2}
+1358	Disfruta tu descanso. De vuelta a las {1}
+1359	EN DESCANSO
+1360	Tócalo para añadir una lista de pendientes.
+1361	Tomar un descanso
+1362	Pendientes
+1363	Esta franja está quitada, así que no tiene lista de pendientes
+1364	Esta franja casi ha terminado
+1365	Hasta que termine esta franja
+1366	¿Cuánto dura el descanso?
+1367	Ahora no se puede tomar un descanso
+1368	Con apps  {1}   ·   Sin apps  {2}
+1369	🔥 Racha de {1} días.  {2}
+1370	Apps: {1}
+1371	{1}   ·   Sin apps  {2}
+1372	Pendientes de {1}
+1373	Solo en días con {1}
+1374	Objetivo definido: {1}, {2}  ·  {3}
+1375	＋  Objetivo de hoy
+1376	Menos de un minuto
+1377	Tiempo por tipo hasta ahora
+1378	contado hasta ahora
+1379	Franjas hasta ahora
+1380	Tiempo y apps en cada franja
+1381	Descanso
+1382	Inicio aplazado
+1383	Dado a la franja anterior
+1384	Continuada más allá de su fin
+1385	Toca para mostrar u ocultar las apps usadas en esta franja.
+1386	Teléfono hoy
+1387	Apps más usadas
+1388	Ninguna app usada
+1389	Cambiar el objetivo
+1390	Todos tus objetivos
+1391	·   cuenta hoy
+1392	·   hoy no
+1393	Solo hoy
+1394	Un día sí y otro no
+1395	En los días elegidos
+1396	Cualquier día con esta actividad
+1397	No queda nada en el horario de hoy para fijar un objetivo. Elige Cada día.
+1398	Añade primero una franja con un tipo de actividad (pestaña Rutina)
+1399	Con qué frecuencia
+1400	Actividad
+1401	Al menos
+1402	Lista de pendientes de hoy
+1403	Nuevo objetivo de hoy
+1404	Nuevo objetivo
+1405	Elige al menos un día
+1406	No hay otras actividades para elegir
+1407	Contar solo en los días con…
+1408	·  oculta sus apps
+1409	{1} y {2}
+1410	{1}, {2} y {3} más
+1411	·  y durante {1}
+1412	Se bloquea durante {1}
+1413	Mientras estás en: {1}
+1414	{1}Abrir días anteriores a los últimos {2} días forma parte de Pro.
+1415	EN DESCANSO  ·  vuelves a las {1}
+1416	+{1} más
+1417	Otro
+1418	Solo mañana
+1419	Solo un día
+1420	Solo para {1}. Después de ese día vuelve la rutina de siempre.
+1421	{1}. Cambia sus franjas abajo.
+1422	Rutina movida a {1}.
+1423	¿Eliminar la rutina de {1}?
+1424	Rutina de {1} eliminada.
+1425	Tipo {1}. Todas las clases lo conservan.
+1426	{1} franjas lo usan. Conservan su nombre y su hora y pasan a ser «Otro».
+1427	Cuando empiece esta franja: {1}. Toca para cambiar.
+1428	alarma de inicio del día, {1}
+1429	＋ Solo un día
+1430	Fecha
+1431	Una rutina para un día
+1432	Otra fecha…
+1433	Una rutina que se sigue en una sola fecha, y luego vuelve la de siempre.
+1434	Qué día
+1435	Después podrás cambiar sus franjas y la hora de inicio.
+1436	Ese día vuelve a seguir su rutina de siempre.
+1437	Tiempo por tipo
+1438	«Otro» se queda: lo usan las franjas sin un tipo propio
+1439	1 franja lo usa. Conserva su nombre y su hora y pasa a ser «Otro».
+1440	notificación con timbre
+1441	notificación con vibración
+1442	notificación silenciosa
+1443	sin notificación
+1444	Notificación con timbre
+1445	Notificación con vibración
+1446	Notificación silenciosa
+1447	Sin notificación
+1448	Esta es la alarma de inicio del día: toca para deshacer
+1449	Hacer de esta la alarma de inicio del día
+1450	Ya no es la alarma de inicio del día
+1451	La alarma de inicio del día tiene que ser la primera alarma del día. Primero pon las franjas anteriores en Sin notificación.
+1452	Una lista puede tener {1} elementos
+1453	Objetivo: {1}
+1454	Nada todavía. Añade lo que quieres lograr en esta franja.
+1455	Añadir un pendiente
+1456	Son solo para este día. Nada de aquí se repite mañana.
+1457	Gratis: la pantalla de inicio, las alarmas, el informe de hoy y de los últimos tres días, dos apps en pausa y dos apps bloqueadas. {1}Pro añade todos los días guardados y la vista semanal, pausas estrictas y lúdicas, límites diarios, grupos de apps bloqueadas y bloqueos estrictos, rutinas de entre semana y de fin de semana, objetivos, todos los aspectos de color y sin anuncios.{2}
+1458	{1} está abierto ahora.\n\n{2}\n\nO para aquí y conserva lo que tienes.
+1459	Bien empezado está medio hecho.
+1460	Pequeños pasos cada día suman un gran cambio.
+1461	Lo más difícil es levantarse. Ya lo hiciste.
+1462	Elige lo que más quieres por encima de lo que quieres ahora.
+1463	Tu yo del futuro te está mirando. Haz que se sienta orgulloso.
+1464	Empieza ahora. Podrás pulirlo después.
+1465	Una hora de concentración hoy vale más que diez buenas intenciones.
+1466	El descanso era para la noche. La mañana es para actuar.
+1467	No tienes que sentirte listo. Solo tienes que empezar.
+1468	Cada mañana es una página en blanco. Escribe algo que valga la pena leer.
+1469	Progreso, no perfección.
+1470	El día es de quienes lo empiezan.
+1471	Cinco minutos más de sueño no ayudan a tus objetivos. Cinco minutos de trabajo, sí.
+1472	Sé la persona que tu plan necesita hoy.
+1473	Despierta con un propósito y el día le hará sitio.
+1474	Elijo aplazar mi día
+1475	Mi plan me está esperando
+1476	Podría empezar ahora mismo
+1477	Estoy aplazando esto a propósito
+1478	Después es mi elección, no la del plan
+1479	horas
+1480	minutos
+1481	{1}, solo en días con {2}
+1482	Rutina de {1} reemplazada. Cambia sus franjas abajo.
+1483	Rutina creada para {1}. Cambia sus franjas abajo.
+1484	Vuelves a las {1}.
+1485	Vuelves a las {1}
+1486	, cuando termine esta franja
+1487	Otras opciones
+1488	Retrasar el inicio
+1489	Más tiempo
+1490	Descansar durante
+1491	Añadir este tiempo
+1492	Acerca de esta copia de seguridad
+1493	Con qué frecuencia y por qué red
+1494	Para un teléfono nuevo, o tras reinstalar
+1495	Un código corto, si la lista de cuentas no se abre
+1496	Falta permitir: {1}
+1497	Todo listo
+1498	Una vista previa y el botón para cambiar su aspecto
+1499	Tu lista de pendientes
+1500	{1} de {2} hechos
+1501	Empezar el descanso
+1502	1 franja  ·  {1}
+1503	{1} franjas  ·  {2}
+1504	1 tipo
+1505	{1} tipos
+1506	1 objetivo, con cómo se repite
+1507	{1} objetivos, con cómo se repiten
+1508	Uso del teléfono por hora y las apps más usadas
+1509	{1} apps tienen una pausa
+1510	1 app tiene una pausa
+1511	{1} apps están ocultas
+1512	1 app está oculta
+1513	{1} bloqueos
+1514	1 bloqueo
+1515	Ayuda y comprobaciones
+1516	Colores, tamaño del texto y el teclado en la lista de todas las apps
+1517	Una pausa antes de que se abran las apps: ninguna todavía
+1518	Cómo funciona
+1519	Cómo funcionan los bloqueos
+1520	Activado: los bloqueos y las pausas valen en todas partes
+1521	Desactivado: los bloqueos valen solo desde esta pantalla de inicio
+1522	Ninguna pausa hasta ahora hoy.
+1523	Menos
+1524	Más
+1525	Mantén pulsado ≡ y arrastra para mover una franja. Desliza una franja a la izquierda para eliminarla, a la derecha para añadir una debajo. Toca la flecha de una franja para su tipo, duración, alarma y más. El día conserva su duración: los minutos solo pasan de una franja a otra.
+1526	Cómo editar las franjas
+1527	Más herramientas
+1528	Estudio, Ejercicio, Comida y el resto, por clase
+1529	Detalles
+1530	detalles mostrados. Toca para ocultar.
+1531	detalles ocultos. Toca para mostrar.
+1532	expandido
+1533	contraído
+1534	Reloj, tiempo de pantalla del teléfono, la marca «Desarrollado por»
+1535	Espacio arriba y abajo
+1536	Nada anotado
+1537	Se anotaron algunos problemas
+1538	«{1}» no volverá en otros días. Donde ya está, se queda como está.
+1539	Hasta {1} cosas pueden repetirse
+1540	toca para dejar de repetir
+1541	¿Dejar de repetir esto?
+1542	Dejar de repetir
+1543	Conservarlo
+1544	Repetir
+1545	No se repite
+1546	Un pendiente es solo para este día, salvo que lo pongas a repetir con el botón ↻.
+1547	{1}–{2} de {3}
+1548	Elige un plan mensual o paga una vez para siempre. Se paga a través de Google Play.
+1549	Tu plan mensual está activo. Se renueva cada mes hasta que lo canceles en Google Play.
+1550	Plan mensual
+1551	Plan de por vida
+1552	{1} al mes
+1553	{1} una vez
+1554	Pro mientras estés suscrito. Se renueva cada mes; cancela cuando quieras en Google Play.
+1555	Paga una vez y conserva Pro para siempre.
+1556	Suscribirse al mes
+1557	Obtener Pro de por vida
+1558	Gestionar suscripción
+1559	Si compras el de por vida, cancela el plan mensual en Google Play para que no se renueve.
+1560	Pro es un plan mensual o un solo pago de por vida, a través de Google Play.
+1561	Pro cuesta {1} al mes, o {2} una vez para siempre, a través de Google Play.
+1562	Gratis con pequeños anuncios. Dinacharya Pro, mensual o de por vida, quita los anuncios y desbloquea los extras.
+1563	Volumen de la alarma
+1564	El volumen de la alarma del teléfono está al mínimo, así que una alarma no haría ruido.
+1565	Abre Ajustes, Sonido, y sube el volumen de la alarma
+1566	{1} de {2} sacudidas
+1567	0 de {1} sacudidas
+1568	Para apagar esta alarma, resuelve tres sumas rápidas.
+1569	Para apagar esta alarma, haz una pausa corta y respira.
+1570	Para apagar esta alarma, sacude el teléfono.
+1571	Para apagar esta alarma, escribe una frase corta.
+1572	Otra cita
+1573	Tomarse el día libre
+1574	Disfruta tu día libre.
+1575	Escribe esto para empezar tu día
+1576	Hacer una pausa corta
+1577	La alarma se detiene cuando termina la última respiración. Salir de esta pantalla reinicia las respiraciones.
+1578	Este teléfono no detecta las sacudidas, así que aquí tienes tres sumas en su lugar.
+1579	Sacude el teléfono
+1580	Sujétalo con firmeza y sacúdelo arriba y abajo. La alarma se detiene tras la última sacudida.
+1581	¿Planificar tu día?
+1582	Tu día está libre
+1583	¿Planificar tu día ahora, más tarde, o dejarlo así?
+1584	Ninguna alarma suena hasta que vuelvas a planificar tu día.
+1585	Planificar ahora
+1586	Dejarlo
+1587	Disfruta tu día libre. Tus alarmas vuelven mañana.
+1588	Tu día está libre. Planifícalo ahora, más tarde, o déjalo así. Toca para responder.
+1589	Ninguna alarma sonará durante el resto de hoy. La franja en curso termina ahora, y las franjas que quedan cuentan como libres. Mañana empieza como siempre.
+1590	En {1} horas
+1591	Esta noche, {1}
+1592	¿Tomarte libre el resto de hoy?
+1593	Tomar libre
+1594	No se pudo dejar el día libre
+1595	Tu día está libre, así que no sonará ninguna alarma hasta que lo vuelvas a planificar. ¿Planificarlo ahora, más tarde, o dejarlo así?
+1596	En 1 hora
+1597	Pregúntamelo otra vez
+1598	«{1}» iba a terminar a las {2}. Termínala ahora, y «{3}» empieza antes. Sigue terminando a las {4}, así que recibe el tiempo que quedaba.
+1599	Empezar «{1}» dentro de un rato
+1600	¿Terminar «{1}» antes?
+1601	Vuelves a las {1}, y «{2}» continúa.
+1602	«{1}» empieza a las {2}.
+1603	Empezar «{1}» más tarde
+1604	«{1}» ha empezado
+1605	Disfruta tu descanso. «{1}» continúa a las {2}
+1606	«{1}» empieza a las {2}
+1607	esta franja
+1608	la siguiente franja
+1609	La siguiente franja
+1610	Tomar un descanso primero
+1611	Tomarte libre el resto de hoy
+1612	Eso no se puede hacer ahora
+1613	Elige una franja como alarma de inicio del día desde su campana en la pestaña Rutina. Tiene que ser la primera alarma del día. Sigue sonando hasta que empieces el día, lo aplaces o te tomes el día libre. Antes de poder apagarla se te puede pedir que resuelvas una suma, hagas una pausa, sacudas el teléfono o escribas una frase, y ves una cita motivadora.
+1614	Tomarte el día libre silencia todas las alarmas el resto de hoy. Se te pregunta si quieres planificar el día ahora, más tarde o dejarlo así.
+1615	Cita de hoy:  «{1}»{2}
+1616	Para apagar la alarma y empezar el día
+1617	Solo toca Empezar mi día
+1618	Hacer una pausa corta (cuatro respiraciones lentas)
+1619	Sacudir el teléfono
+1620	La alarma sigue sonando hasta que lo hagas. Un teléfono que no detecta sacudidas pide las sumas en su lugar.
+1621	Mostrar una cita motivadora
+1622	Ofrecer «Tomarte el día libre»
+1623	Bloqueada solo mientras está en marcha una franja de {1}, {2} de {3} a {4}.
+1624	Bloqueada en las horas de arriba, y también siempre que esté en marcha una franja de {1}.
+1625	Bloqueada {1}, de {2} a {3}, pero solo durante los tipos de actividad de abajo.
+1626	Solo cuando se cumplen las dos cosas: las horas de arriba y estos tipos de actividad
+1627	Bloquear también en modo biblioteca
+1628	Mientras el modo biblioteca está activado, estas apps también están bloqueadas, digan lo que digan las horas y los tipos de actividad.
+1629	Se bloquea durante {1}, {2}
+1630	Bloqueada hasta que se desactive el modo biblioteca
+1631	·  y en modo biblioteca
+1632	Se bloquea en modo biblioteca
+1633	El modo biblioteca está activado
+1634	Hasta que se desactive el modo biblioteca
+1635	Descanso hasta las {1}   ·   quedan {2}
+1636	Luego vuelves a {1}, que termina a las {2}
+1637	Empieza a las {1}   ·   en {2}
+1638	Iba a empezar a las {1}, y termina a las {2}
+1639	Empezó tarde, a las {1} en lugar de a las {2}
+1640	Empezó antes, a las {1} en lugar de a las {2}
+1641	Continuó, así que termina a las {1} en lugar de a las {2}
+1642	Terminó antes, a las {1} en lugar de a las {2}
+1643	DÍA LIBRE
+1644	EMPIEZA MÁS TARDE
+1645	Disfruta tu día libre
+1646	Ninguna alarma sonará hasta que planifiques el día otra vez, o hasta mañana.
+1647	Planificar el día
+1648	Volver a mi horario
+1649	Tu horario ha vuelto. Las alarmas suenan otra vez.
+1650	Terminar antes
+1651	Modo biblioteca
+1652	Activado
+1653	Desactivado
+1654	Cada alarma solo vibra, sin sonido.
+1655	Mantiene todas las alarmas en silencio, solo con vibración, para la biblioteca, una clase o un examen.
+1656	Desactivar
+1657	1 hora
+1658	2 horas
+1659	4 horas
+1660	Activado hasta las {1}
+1661	Desactivado. Siguiente: {1}
+1662	Activado hasta que lo desactives
+1663	Para la biblioteca, una clase o un examen. Mientras el modo biblioteca está activado, cada alarma de la app solo vibra, sin sonido: la alarma de inicio del día, las alarmas de las franjas, la pregunta de la hora de dormir y los temporizadores de descanso. Las preguntas siguen apareciendo, y los grupos de apps configurados para bloquearse en modo biblioteca están bloqueados.
+1664	Funciona desde las {1} hasta la mañana siguiente, hasta las {2}.
+1665	Activarlo solo a horas fijas
+1666	Desactivado, según el reloj
+1667	Elige al menos un día, o nunca se activa.
+1668	Inicio retrasado
+1669	Día libre
+1670	Haz el horario del resto de hoy y luego guárdalo
+1671	EMPIEZA A LAS  {1}
+1672	MODO BIBLIOTECA
+1673	DÍA LIBRE  ·  sin alarmas
+1674	EMPEZÓ TARDE
+1675	DURÓ MÁS
+1676	EMPEZÓ ANTES
+1677	TERMINÓ ANTES
+1678	Abre Google Play, luego tu foto de perfil, Pagos y suscripciones, Suscripciones.
+1679	{1} (compilación {2})
+1680	Estoy despierto y listo para empezar
+1681	Hoy hago lo que planeé
+1682	Empiezo mi día a propósito
+1683	Un buen día empieza ahora mismo
+1684	Me levanto y empiezo
+1685	{1}, de {2} a {3}.
+1686	{1}, de {2} a {3}
+1687	El viaje de mil millas comienza con un solo paso.
+1688	No importa lo despacio que vayas, siempre que no te detengas.
+1689	Levántate, despierta y no pares hasta alcanzar la meta.
+1690	Sueña, sueña, sueña. Los sueños se transforman en pensamientos y los pensamientos se convierten en acción.
+1691	Si quieres brillar como el sol, primero arde como el sol.
+1692	Mira este día, porque es la vida, la vida misma de la vida.
+1693	Al amanecer, cuando te cueste salir de la cama, dite: tengo que ir a trabajar como ser humano.
+1694	Empieza a vivir de inmediato y cuenta cada día por separado como una vida aparte.
+1695	Mientras aplazamos, la vida pasa a toda prisa.
+1696	La madrugada tiene oro en la boca.
+1697	Puedes retrasarte, pero el tiempo no.
+1698	El tiempo perdido nunca se recupera.
+1699	La energía y la persistencia lo conquistan todo.
+1700	Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito.
+1701	Haz lo que puedas, con lo que tengas, donde estés.
+1702	Siempre parece imposible hasta que se hace.
+1703	El valor no es la ausencia de miedo, sino el triunfo sobre él.
+1704	Empieza donde estás. Usa lo que tienes. Haz lo que puedas.
+1705	Haz de cada día tu obra maestra.
+1706	El éxito es la suma de pequeños esfuerzos repetidos día tras día.
+1707	Cómo pasamos nuestros días es, por supuesto, cómo pasamos nuestra vida.
+1708	No mires el reloj; haz lo que él hace. Sigue adelante.
+1709	La disciplina es el puente entre las metas y los logros.
+1710	La única manera de hacer un gran trabajo es amar lo que haces.
+1711	Las pequeñas obras hechas valen más que las grandes obras planeadas.
+1712	Lo que haces hoy puede mejorar todos tus mañanas.
+1713	Dentro de un año quizá desees haber empezado hoy.
+1714	Debemos usar el tiempo como una herramienta, no como un sofá.
+1715	La clave no es priorizar lo que hay en tu agenda, sino agendar tus prioridades.
+1716	Cada día es una pequeña vida.
+1717	Con el nuevo día llegan nuevas fuerzas y nuevos pensamientos.
+1718	El propio sol es débil cuando sale, y reúne fuerza y valor a medida que avanza el día.
+1719	Nada funcionará a menos que tú lo hagas.
+1720	La felicidad depende de nosotros mismos.
+1721	y
+1722	Cada franja puede sonar cuando empieza y hacer una pregunta: ¿seguir o cambiar el plan? A la hora de dormir pregunta cuándo te dormiste y, si necesitas más tiempo, te dice lo que cuesta en sueño. La pregunta aparece sola, y otra vez cuando despiertas el teléfono o vuelves a la pantalla de inicio. La alarma de inicio del día puede pedir una suma, una pausa corta, una sacudida o una frase antes de detenerse, y muestra una cita motivadora. ¿Terminaste antes? Toca Terminar en Inicio para descansar, empezar la siguiente franja o comenzar algo nuevo. ¿Necesitas más o menos tiempo? Toca Ajustar el tiempo. El modo biblioteca mantiene todas las alarmas en silencio, solo con vibración.
+1723	Cierra las apps que se comen tu tiempo durante las horas que elijas: cada día o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: bloquea dos apps. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Un grupo también puede bloquearse solo mientras está en marcha un tipo de actividad como Estudio, solo cuando se cumplen las horas y la actividad, o en modo biblioteca. Configúralo en los ajustes de inicio.
+1724	Bloquear por
+1725	Hora
+1726	Hora + actividad
+1727	Hora o actividad
+1728	Bloqueada en las horas que fijes, hagas lo que hagas.
+1729	Bloqueada siempre que esté en marcha una franja de los tipos que elijas, a cualquier hora.
+1730	Bloqueada solo cuando está en marcha una franja de los tipos que elijas dentro de las horas que fijes.
+1731	Bloqueada en las horas que fijes, y también siempre que esté en marcha una franja de los tipos que elijas.
+1732	Más opciones
+1733	Todavía no hay tipos de actividad elegidos.
+1734	Un descanso, una franja que te tomaste libre y el tiempo entre franjas no bloquean.
+1735	Elige al menos un tipo de actividad
+1736	Bloqueada mientras está en marcha una franja de {1}.
+1737	Uso del teléfono en las franjas
+1738	Desactivado. Marcar el uso del teléfono que no forma parte de la actividad de una franja
+1739	Activado. Cada app cuenta como uso del teléfono
+1740	Activado. Apps elegidas para 1 actividad
+1741	Activado. Apps elegidas para {1} actividades
+1742	Mira cuándo coges el teléfono durante una franja. La pantalla de inicio lo marca con las horas exactas y los informes lo cuentan. Las apps que eliges para una actividad forman parte de ella y nunca se marcan.
+1743	Mostrar el uso del teléfono durante las franjas
+1744	Necesario para ver qué apps se usan, y cuándo
+1745	Apps que forman parte de una actividad
+1746	Elige para cada actividad las apps que necesita (una app de notas para Estudio, por ejemplo). Cualquier otra app usada durante la franja de esa actividad se marca. Esta app siempre forma parte de la franja.
+1747	Todavía no hay apps elegidas
+1748	1 actividad tiene apps
+1749	{1} actividades tienen apps
+1750	No hay apps elegidas
+1751	Elegir
+1752	Hasta {1} apps para una actividad
+1753	Apps para {1}
+1754	Hasta {1} actividades pueden tener apps
+1755	Esto borra los deslizamientos, el aspecto, las apps ocultas, las reglas de pausa, los grupos bloqueados y las opciones de uso del teléfono. Tu rutina y tus informes no se tocan.
+1756	Análisis de franjas
+1757	Cómo fue cada franja
+1758	Aún no ha transcurrido ninguna franja, así que no hay nada que ver.
+1759	La concentración es la parte del tiempo de una franja sin otro uso del teléfono. Las apps elegidas para una actividad no cuentan en su contra.
+1760	Tiempo dedicado
+1761	Otro uso del teléfono
+1762	Concentración más larga
+1763	Por franja
+1764	Por actividad
+1765	seleccionado
+1766	no seleccionado
+1767	Aún no ha transcurrido ninguna actividad.
+1768	1 franja más no ha empezado o se tomó libre.
+1769	{1} franjas más no han empezado o se tomaron libres.
+1770	concentración
+1771	{1} % de concentración
+1772	El uso del teléfono no estaba disponible
+1773	Dedicado {1} de {2}
+1774	En la franja
+1775	Cronología
+1776	Ningún otro uso del teléfono en esta franja.
+1777	Las marcas rojas muestran otro uso del teléfono.
+1778	Otro uso del teléfono, con las horas exactas
+1779	Mostrando los últimos {1} de {2}.
+1780	Las horas exactas no se guardaron para este día.
+1781	Apps usadas en esta franja
+1782	Tiempo en franjas
+1783	Interrupciones
+1784	Apps usadas en estas franjas
+1785	Teléfono en total
+1786	{1} del tiempo de teléfono fue en apps elegidas para esta actividad.
+1787	Cronología de la franja: ningún otro uso del teléfono
+1788	Cronología de la franja: 1 tramo de otro uso del teléfono
+1789	Cronología de la franja: {1} tramos de otro uso del teléfono
+1790	Dedicado {1}
+1791	Ningún otro uso del teléfono
+1792	Concentración más larga {1}
+1793	Otro uso del teléfono {1}
+1794	Dedicado {1}  ·  Ningún otro uso del teléfono
+1795	Dedicado {1}  ·  Otro uso del teléfono {2}
+1796	Concentración, franja por franja
+1797	{1}  +{2} más
+1798	Lo que noté
+1799	Prueba esto
+1800	Observa
+1801	Configurar
+1802	{1} necesitan atención
+1803	{1} van bien
+1804	{1} aún sin configurar
+1805	Una franja que sueles tomarte libre
+1806	Una franja que sueles renombrar
+1807	Acostarse tarde
+1808	Teléfono durante una tarea
+1809	Teléfono antes de dormir
+1810	Una app se lleva más tiempo
+1811	Pausas que se saltan
+1812	Te detuviste a ti mismo
+1813	Tiempo sin planificar
+1814	Un plan demasiado largo
+1815	Poco tiempo para descansar
+1816	Un hábito que funciona
+1817	Un día sólido
+1818	Aún no hay suficientes días
+1819	Te tomaste libre {1} en {2} de los últimos {3} días.
+1820	Renombraste {1} a {2} durante {3} días.
+1821	Te fuiste a dormir de media unos {1} tarde en las últimas {2} noches.
+1822	Pasaste {1} en el teléfono durante {2} ({3} % del bloque).
+1823	Usaste el teléfono {1} en la hora antes de dormir.
+1824	{1} se llevó {2}, el {3} % de tu tiempo de teléfono.
+1825	La pantalla de inicio te pausó {1} veces y abriste la app de todos modos {2} veces; {3} fue la que más te atrajo.
+1826	Te detuviste {1} veces en la pantalla de inicio.
+1827	{1} de tus 24 horas no están planificadas.
+1828	Tus bloques suman {1} más de 24 horas.
+1829	Solo el {1} % de tu tiempo despierto es descanso.
+1830	Has mantenido {1} durante {2} días seguidos.
+1831	Un día sólido.
+1832	Aún no hay suficientes días para sugerencias.
+1833	Hazlo más corto, o muévelo a una hora más tranquila.
+1834	Cámbialo en la rutina para que el plan encaje con tu día.
+1835	Retrasa en la app la hora de dormir y de despertar, o empieza a relajarte antes.
+1836	Deja el teléfono en otra habitación durante ese bloque.
+1837	Una hora sin pantalla ayuda a conciliar el sueño.
+1838	Ponle un límite diario en Ajustes > Pantalla de inicio, o en Bienestar digital de Android.
+1839	Ponla en Estricta, o dale un límite diario, en Ajustes > Pantalla de inicio.
+1840	Eso es concentración funcionando.
+1841	Añade un bloque para ese momento.
+1842	Acorta algo.
+1843	Las pausas cortas entre tareas ayudan a mantenerte concentrado.
+1844	Es un buen lugar para tu trabajo más difícil.
+1845	Mantén la misma rutina mañana.
+1846	Deja las alarmas activadas y vuelve a mirar en unos días.
+1847	SIN USO DEL TELÉFONO  ·  concentrado {1}
+1848	TELÉFONO EN USO AHORA  ·  {1} hasta ahora
+1849	USO DEL TELÉFONO  ·  {1}
+1850	Concentrado durante {1} desde entonces
+1851	teléfono {1}
+1852	Mira {1} vídeos cortos y todo Pro se abre durante 24 horas. No se cobra nada. Cuando acaba el día, lo que configuraste con él vuelve a la versión gratuita.
+1853	Gratis y Pro
+1854	Todo lo que hace la app, lado a lado. Abre un grupo para ver lo que da cada versión.
+1855	Todo tu día y el informe de hoy
+1856	Todo, y sin anuncios
+1857	Pruébalo, o quédatelo
+1858	Tienes Pro
+1859	Probar Pro gratis un día
+1860	Todo lo de esta lista está abierto para ti, y no hay anuncios.
+1861	Ver los planes Pro
+1862	pausas para más de {1}
+1863	más de {1} en un bloqueo
+1864	Pausas: más de {1}
+1865	Bloqueos: más de {1} en un bloqueo
+1866	objetivos
+1867	el análisis más profundo en Rendimiento
+1868	Objetivos: un objetivo para una franja, con sus propios pendientes
+1869	Rendimiento: análisis de franjas, hábitos, uso del teléfono en franjas
+1870	Análisis más profundo
+1871	todo en Pro
+1872	Notas sacadas de tus últimos días: dónde se te escapa el día, qué va bien y una cosa que probar. Parte de Pro.
+1873	Reglas de pausa para más de {1}
+1874	Gratis: una regla de pausa para {1} ({2} usada). Pro no tiene límite.
+1875	Cada franja de {1}
+1876	Bloquear más de {1} (un grupo de apps)
+1877	Apps que bloquear ({1} gratis)
+1878	hora alcanzada
+1879	Fijar un objetivo
+1880	Cualquier día con esta franja
+1881	Añade primero una franja a tu rutina (pestaña Rutina)
+1882	Franja
+1883	Lista de pendientes (opcional)
+1884	La lista está llena
+1885	Eso ya está en la lista
+1886	Uso del teléfono en franjas · Pro
+1887	Tus opciones se conservan y vuelven a funcionar con Pro.
+1888	Días · Pro
+1889	El gráfico de la semana, tu puntuación media y los consejos que se derivan de ella. El informe de hoy sigue siendo gratis.
+1890	Los días guardados forman parte de Pro
+1891	Abre el informe de cualquier día pasado, con su análisis de franjas y un PDF para guardar o compartir. El informe de hoy sigue siendo gratis.
+1892	Gratis: {1}. Pro: cualquier cantidad, estrictas y lúdicas
+1893	Gratis: {1}, {2}. Pro: grupos y bloqueos estrictos
+1894	Incluido
+1895	Pantalla de inicio y fondo animado de tu día
+1896	Alarmas de franja que hacen una pregunta
+1897	Alarma de inicio del día, terminar antes, descansos, modo biblioteca
+1898	Copia de seguridad en tu propio Google Drive
+1899	Pantalla de inicio y alarmas
+1900	Todo gratis
+1901	Una lista de pendientes para cada franja
+1902	Pendientes que se repiten cada día o en días elegidos
+1903	Pendientes
+1904	Informe de hoy, con un PDF para guardar o compartir
+1905	Cada día guardado
+1906	La vista semanal y sus consejos
+1907	Análisis de franjas: concentración y uso del teléfono, franja por franja
+1908	Tarjetas de hábitos
+1909	Gratis: el informe de hoy. Pro: cada día y el análisis más profundo
+1910	Un objetivo para una franja de tu rutina
+1911	Una lista de pendientes dentro de un objetivo, acorde con la de la franja
+1912	Rachas para los objetivos
+1913	Pro: un objetivo para una franja, con sus propios pendientes
+1914	Apps con una pausa antes de abrirse
+1915	Cualquier cantidad
+1916	Pausas lúdicas: una suma, una frase, respiración, por qué
+1917	Bloqueos por un tiempo
+1918	Tantos como quieras
+1919	Apps en un bloqueo
+1920	Grupos de apps
+1921	Bloqueos estrictos que no se pueden romper
+1922	Rutinas de entre semana, de fin de semana y de un solo día
+1923	Aspectos de color
+1924	Anuncios pequeños
+1925	Rutinas y aspectos
+1926	Gratis: una rutina y un aspecto. Pro: todos, y sin anuncios
+1927	Ver {1} vídeos cortos
+1928	Mira {1} vídeos cortos y todo Pro se abre durante 24 horas: cada día guardado y la semana en Rendimiento, el análisis más profundo, más pausas y bloqueos, rutinas, objetivos y los aspectos de color. No se cobra nada. Cuando acaba el día, lo que configuraste con él vuelve a la versión gratuita (Pro lo conserva para siempre).
+1929	Todo lo que hace la app, Gratis y Pro lado a lado, en grupos que abres de uno en uno.
+1930	Comparar Gratis y Pro
+1931	{1}\n\nO mira {2} vídeos cortos y usa todo Pro gratis durante un día.
+1932	Solo cuentan los vídeos que ves hasta el final, y los que viste hoy siguen contando si paras. Cuando acaba el día, todo se cierra de nuevo y lo que configuraste con Pro vuelve a la versión gratuita.
+1933	Todo en Pro: abierto hasta las {1}.
+1934	Sin anuncios, cada día guardado y análisis más profundo, objetivos, más pausas y bloqueos, rutinas, colores. O mira {1} vídeos cortos para un día gratis de Pro
+1935	Sin anuncios, cada día guardado y análisis más profundo, objetivos, más pausas y bloqueos, rutinas, colores
+1936	Análisis de franjas · Pro
+1937	Objetivo · {1}
+1938	Un objetivo sin pendientes lo marcas tú, o lo marca el tiempo cuando se alcanza su meta. Un objetivo con pendientes está hecho cuando lo están todos. Los objetivos y sus pendientes se fijan en Análisis.
+1939	Objetivos de esta franja
+1940	Gratis: la pantalla de inicio, las alarmas, los pendientes, el informe de hoy, una app en pausa y una app bloqueada. {1}Pro añade objetivos con sus propios pendientes, cada día guardado y el análisis más profundo, más pausas y bloqueos, más rutinas, todos los aspectos de color y sin anuncios.{2}
+1941	O mira {1} vídeos cortos y todo Pro se abre durante un día. Lo que configuraste con él vuelve a la versión gratuita cuando acaba el día. La última pantalla lo muestra todo lado a lado.
+1942	Elige las apps que te distraen. Durante las horas de concentración esperan unos segundos antes de abrirse, y siempre puedes abrirlas de todos modos. Gratis: una app. Pro: cualquier cantidad, pausas estrictas, límites diarios y pausas lúdicas: una suma rápida, una frase que escribir, respiraciones lentas, o decir por qué la abres.
+1943	Cierra las apps que se comen tu tiempo durante las horas que elijas: cada día o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: un bloqueo con una app. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Un grupo también puede bloquearse solo mientras está en marcha un tipo de actividad como Estudio, solo cuando se cumplen las horas y la actividad, o en modo biblioteca. Configúralo en los ajustes de inicio.
+1944	Una puntuación para hoy, el tiempo de teléfono por hora y por app, y sugerencias claras, con un PDF para guardar o compartir. El informe de hoy es gratis. Pro añade cada día guardado, la vista semanal, el análisis franja por franja y las tarjetas de hábitos, y los objetivos: fija uno para una franja, dale su propia lista de pendientes y sigue la racha.
+1945	Alarmas y pendientes
+1946	1 app en pausa
+1947	1 app bloqueada
+1948	Objetivos con pendientes
+1949	Más rutinas
+1950	Mensual o una vez, o 3 vídeos cortos para un día
+1951	Mira {1} vídeos más para abrir todo Pro durante un día.
+1952	{1}\n\nO para aquí: los vídeos que viste hoy siguen contando.
+1953	{1} más abren todo Pro durante un día.
+1954	Todo está ya abierto.
+1955	Mira un vídeo más para abrir todo Pro durante un día.
+1956	Uno más abre todo Pro durante un día.
+1957	Mira {1} vídeos: todo Pro gratis durante un día
+1958	Mira {1}: todo Pro gratis durante un día
+1959	{1} de {2} vídeos vistos hoy
+1960	Sin lista de pendientes, el objetivo es un pendiente de su franja: márcalo, o se marca solo cuando se alcanza el tiempo. Con una lista, el objetivo se marca solo cuando todos los pendientes están hechos. La misma lista aparece en los pendientes de la franja.
+1961	Un objetivo cuenta en los días cuyo horario tiene la franja. Las franjas conservadas cuentan para él. Los días seguidos en que lo alcanzas forman una racha.
+1962	Fija una meta diaria para una franja de tu rutina, por ejemplo 2 horas para Estudio de la mañana, con su propia lista de pendientes, y míralo llenarse a lo largo del día.
+1963	Gratis: una regla de pausa para {1} app. Pro añade pausas estrictas, límites diarios, pausas lúdicas (una suma, una frase, respiración), tantas apps como quieras, y quita los anuncios.
+1964	Gratis: un bloqueo que sostiene {1} app. Pro añade grupos de apps, tantos bloqueos como quieras y bloqueos estrictos.
+1965	Mira cuándo coges el teléfono durante una franja, con las horas exactas, y marca las apps que pertenecen a una actividad para que nunca se cuenten en tu contra. Los informes lo muestran luego franja por franja.
+1966	Concentración y uso del teléfono franja por franja, con una cronología y las horas exactas, y lo mismo por actividad. El informe de hoy de arriba sigue siendo gratis.
+1967	{1} pendientes
+1968	1 pendiente
+1969	Lista de pendientes
+1970	1 vídeo más
+1971	Mira 2 vídeos más: todo Pro gratis durante un día
+1972	Mira 1 vídeo más: todo Pro gratis durante un día
+1973	Saltar esta franja, empezar «{1}» ahora
+1974	, {1} antes de tu plan
+1975	Saltar esta franja e irse a dormir
+1976	Saltar esta franja, empezar la siguiente ahora
+1977	La siguiente franja ha empezado
+1978	Dormir temprano
+1979	¿Te vas a dormir temprano?
+1980	Todavía no
+1981	Alarma perdida
+1982	Esta alarma no sonó porque Android había cerrado la app. Ahora está programada de nuevo.
+1983	Se cerró desde Información de la app (Forzar detención).
+1984	Android la detuvo cuando se cambió de usuario.
+1985	Falló.
+1986	Dejó de responder y Android la cerró.
+1987	Android la cerró para liberar memoria.
+1988	Android la cerró porque se cambió un permiso.
+1989	Se cerró para actualizarse.
+1990	Android la cerró porque se desactivó o se activó.
+1991	Android la cerró por usar demasiado el teléfono.
+1992	No pudo iniciarse.
+1993	Android la cerró porque se detuvo algo que necesita.
+1994	Android la finalizó.
+1995	Se cerró.
+1996	Android borra todas las alarmas de una app cuando se cierra de esta manera, así que las alarmas y el fondo animado desaparecieron hasta que volviste. Ahora están de nuevo en su sitio.
+1997	Android conserva las alarmas de una app que se detiene de esta manera. Se han comprobado y están en su sitio.
+1998	El sueño iba a empezar a las {1}. Si te vas a dormir ahora, «{2}» termina aquí y tu alarma de despertar sigue como estaba planeada.
+1999	Tu día iba a empezar a las {1}. Empiézalo ahora, y «{2}» empieza antes. Sigue terminando a las {3}, así que recibe el tiempo que quedaba.
+2000	¿Despertar temprano?
+2001	¿Irte a dormir temprano?
+2002	la primera franja
+2003	Empezar mi día ahora
+2004	Despertar temprano
+2005	{1} empieza a las {2} en lugar de a las {3} (te despertaste temprano)
+2006	Android cerró la app y borró la alarma programada para las {1}. Ahora está programada de nuevo.
+2007	La última vez que Android cerró la app: {1}
+2008	Android quita un fondo animado cuando la app se cierra desde Información de la app. La pantalla de inicio sigue mostrando tu día. Recupera el fondo para la pantalla de bloqueo y las apps recientes.
+2009	Fondo de pantalla
+2010	El fondo de tu día ha desaparecido
+2011	Solo la pantalla de bloqueo muestra tu día
+2012	El fondo de tu día no está establecido
+2013	Muestra tu día en la pantalla de bloqueo y en las apps recientes. Android te pide confirmar una vez.
+2014	Recuperarlo
+2015	Recuperar el fondo de tu día
+2016	Establecer el fondo de tu día
+2017	Activado. Todavía no hay nada bloqueado ni en pausa, así que no se vigila nada.
+2018	Aún no se mantiene: permite abajo el acceso al uso.
+2019	Aún no se mantiene: permite abajo Mostrar sobre otras apps.
+2020	Aún no se mantiene: permite abajo las dos cosas.
+2021	Activado: todavía no hay nada bloqueado ni en pausa
+2022	Necesita tu permiso: los bloqueos solo se mantienen desde esta pantalla de inicio
+2023	Los bloqueos se mantienen desde donde se abra la app.
+2024	Las pausas valen desde donde se abra la app.
+2025	Por ahora los bloqueos solo se mantienen cuando abres una app desde esta pantalla de inicio.
+2026	Por ahora las pausas solo funcionan cuando abres una app desde esta pantalla de inicio.
+2027	Permite las dos cosas en la tarjeta Bloqueo fuerte de los ajustes de inicio y se mantienen en todas partes.
+2028	Haz que tus bloqueos se mantengan en todas partes
+2029	Tus bloqueos solo se mantienen en la pantalla de inicio
+2030	Una app aún se puede abrir desde Recientes o Información de la app.
+2031	Permite lo que pide Android, y un bloqueo se mantiene desde donde se abra la app.
+2032	Mantenerlos en todas partes
+2033	¿Permitir mostrar sobre otras apps?
+2034	Para mantener un bloqueo cuando una app se abre desde Recientes, Información de la app o una notificación, Dinacharya Launcher muestra su pantalla de bloqueo delante de esa app.
+2035	Android te pide que lo permitas.
+2036	Para mantener un bloqueo cuando una app se abre desde Recientes, Información de la app o una notificación, también necesita ver qué app está delante.
+2037	Solo el nombre de esa app se compara con tu propia lista de apps bloqueadas.
+2038	No se guarda ni se envía nada.
+2039	Un bloqueo que solo funciona cuando abres una app desde esta pantalla de inicio es fácil de eludir: abre la app desde Recientes o Información de la app.
+2040	Con el bloqueo fuerte activado, Dinacharya Launcher también mantiene una app abierta desde Recientes, Información de la app, una notificación, un widget u otra app de inicio, y una app que ya está abierta cuando empieza un bloqueo.
+2041	Se inicia sola en cuanto algo está bloqueado o en pausa.
+2042	El teléfono, los Ajustes, el teclado y las pantallas del sistema nunca se bloquean.
+2043	Muestra una pequeña notificación mientras funciona.
+2044	Solo mira el nombre de la app que está delante, en este teléfono, y no guarda ni envía nada.
+2045	Si tu teléfono detiene las apps en segundo plano para ahorrar batería y el bloqueo deja de mantenerse, permite que Dinacharya Launcher se ejecute en segundo plano en los ajustes de batería del teléfono.
+2046	El bloqueo fuerte está activado, así que un bloqueo también mantiene una app abierta desde Recientes, Información de la app, una notificación, un widget u otra app de inicio, y una que está abierta cuando empieza el bloqueo.
+2047	Por ahora un bloqueo solo se mantiene cuando abres una app desde esta pantalla de inicio.
+2048	Permite las dos cosas en la tarjeta Bloqueo fuerte de abajo y también mantiene una app abierta desde Recientes, Información de la app, una notificación, un widget u otra app de inicio, y una que está abierta cuando empieza el bloqueo.
+2049	Los bloqueos funcionan cuando abres una app desde esta pantalla de inicio.
+2050	No pueden detener una app que ya está abierta, ni una abierta desde Recientes, una notificación u otra app de inicio.
+2051	El bloqueo fuerte de abajo sí.
+2052	Para mantenerlos se abran como se abran, permite las dos cosas en la tarjeta Bloqueo fuerte de abajo.
+2053	Sin el modo estricto, aún puedes romper un bloqueo: espera 30 segundos y escribe una frase.
+2054	Un bloqueo estricto no se puede romper ni cambiar mientras se mantiene.
+2055	Hoy ya es un día libre
+2056	＋  Objetivo de mañana
+2057	Nombre del objetivo (opcional)
+2058	Nuevo objetivo de mañana
+2059	El horario de mañana no tiene ninguna franja para fijar un objetivo. Añade primero una franja en la pestaña Rutina.
+2060	Cómo se usa tu propia frase
+2061	Se muestra como cita
+2062	Se escribe para dejar el día libre
+2063	Se escribe para empezar el día
+2064	Se escribe para ambos
+2065	Una frase que escribes se usa solo donde ese reto está en modo de escritura, y se corta a 80 letras.
+2066	Tu propia frase (opcional)
+2067	Escribirás:  «{1}»
+2068	¿Para cuándo?
+2069	Progreso
+2070	Todos los objetivos cumplidos
+2071	{1} de {2} objetivos
+2072	Faltan {1}
+2073	Cambiar el plan
+2074	Continuar «{1}»
+2075	Seguir hasta las
+2076	Luego «{1}» empieza, a las {2}.
+2077	Esto ocupa el lugar de la franja por hoy. Las franjas de antes y después se quedan como están.
+2078	Esto cambia esta franja solo por hoy. Las franjas de antes y después se quedan como están.
+2079	Guardar por hoy
+2080	Escribe primero un nombre
+2081	Vibrar
+2082	Silencio
+2083	Acceso a No molestar
+2084	Abrir ajustes
+2085	Abre el acceso a No molestar en los ajustes de tu teléfono
+2086	Silencio durante
+2087	Modo biblioteca y silencio
+2088	Modo silencio
+2089	El modo biblioteca está desactivado
+2090	sin reglas de silencio
+2091	1 regla de silencio
+2092	{1} reglas de silencio
+2093	1 regla
+2094	{1} reglas
+2095	Haz que el teléfono suene, vibre, se ponga en silencio o active No molestar por sí solo: a ciertas horas en los días que elijas, durante un tipo de actividad (como Estudio), o solo cuando se cumplen ambas cosas. Cuando una regla termina, el teléfono vuelve a como estaba, salvo que lo hayas cambiado tú mientras tanto. Si las reglas se solapan, gana la más silenciosa.
+2096	Todavía no hay reglas de silencio.
+2097	Añadir una regla de silencio
+2098	Ese es el máximo de reglas que puedes tener
+2099	Necesario para Silencio y No molestar. Hasta entonces el teléfono solo vibra
+2100	Timbre
+2101	NM
+2102	No molestar
+2103	Nombre, por ejemplo Hora de estudio
+2104	El teléfono
+2105	Cuándo
+2106	Entre las
+2107	También en modo biblioteca
+2108	Nueva regla de silencio
+2109	Regla de silencio
+2110	El timbre se sube para sonar mientras la regla se mantiene.
+2111	El timbre está apagado: sin sonido ni vibración.
+2112	No molestar (solo prioritarias): las notificaciones de otras apps se retienen, y las llamadas de las personas que tu teléfono permite siguen sonando.
+2113	El timbre solo vibra mientras la regla se mantiene.
+2114	Se mantiene siempre que esté en marcha una franja de los tipos que elijas, a cualquier hora.
+2115	Se mantiene solo cuando está en marcha una franja de los tipos que elijas dentro de las horas que fijes.
+2116	Se mantiene en las horas que fijes, hagas lo que hagas.
+2117	Un descanso, una franja que te tomaste libre y el tiempo entre franjas no cuentan.
+2118	Para quedar en silencio total o usar No molestar, Android necesita tu permiso para cambiarlo. Dinacharya Launcher solo lo usa para esto y nunca lee tus notificaciones. Hasta que lo permitas, el teléfono solo vibra.
+2119	Durante
+2120	o
+2121	modo biblioteca
+2122	Sigue activado según el reloj hasta las {1}. Desactiva las horas fijas para detenerlo.
+2123	Modo biblioteca y reglas de silencio para el timbre
+2124	Sin respuesta
+2125	SIN RESPUESTA
+2126	Todavía no hay respuesta. La franja empieza cuando respondas.
+2127	Cambiar el plan de esta franja
+2128	Elige una. Esto cambia solo hoy. Tu rutina guardada se queda como está.
+2129	Reemplazar la franja
+2130	Continuar la franja anterior
+2131	Intercambiar la franja con
+2132	Intercambiar nombres (las horas se quedan)
+2133	Intercambiar lugares y horas
+2134	El resto de la franja vuelve a tu plan guardado.
+2135	¿Cambiar esta rutina o crear una nueva?
+2136	Cambiar esta rutina
+2137	Crear una rutina nueva
+2138	El sueño queda ahora fuera de 4 a 12 horas.
+2139	Los minutos se toman de las franjas justo debajo de esta, así que el día sigue siendo de 24 horas.
+2140	Guía de funciones
+2141	Cada función
+2142	Toca una función para leer qué hace y cómo configurarla. El botón de debajo abre el lugar correcto.
+2143	Pantalla de inicio y fondo
+2144	Tu día es tu pantalla de inicio: la hora, la fecha y cada franja, con la franja en curso resaltada. Desliza hacia arriba para ver todas las apps, hacia abajo para las notificaciones, a la izquierda para la cámara y a la derecha para el teléfono. Configúralo: en Ajustes > Pantalla de inicio, hazla tu app de inicio y confirma el fondo una vez. Acceso directo cambia los deslizamientos izquierdo y derecho, Lista de apps cambia la lista, y Apps ocultas mantiene apps fuera de ella.
+2145	Rutina y franjas
+2146	Tu rutina es una lista de franjas que siempre suma 24 horas. Toca una franja para cambiar su nombre, tipo, subtipo y duración. Alarga, añade o elimina una franja y los minutos salen del Sueño, o vuelven a él, que se mantiene entre 4 y 12 horas. Despertar y Sueño siempre están, y una franja dura al menos 5 minutos. Configúralo: abre la pestaña Rutina y elige tu hora de inicio. Arrastra ≡ para mover una franja, desliza a la izquierda para eliminarla, a la derecha para añadir una debajo.
+2147	Rutinas de fin de semana, de examen y de un día
+2148	Mantén una rutina distinta para los fines de semana, los días de examen, o solo para mañana. Las alarmas, la pantalla de inicio y los informes siguen la correcta cada día. Configúralo: en la pestaña Rutina, añade otra rutina y toca los días en que se usa, o añade una rutina para un día. Las rutinas adicionales forman parte de Pro.
+2149	Cada franja puede sonar, vibrar, mostrar una notificación silenciosa o no hacer nada cuando empieza, y pregunta si continúas o cambias el plan. La alarma de inicio del día sigue sonando hasta que empieces tu día, con un reto opcional. A la hora de dormir pregunta cuándo te dormiste de verdad. Configúralo: activa las alarmas desde la tarjeta Alarmas de Inicio y luego abre Ajustes > Alarmas. La lista de comprobación muestra lo que falte, y la alarma de prueba suena en 10 segundos.
+2150	Cuando una franja empieza, o desde la tarjeta de Inicio, toca Cambiar el plan y elige: reemplazar la franja por otra cosa (elige su tipo y subtipo), continuar la franja anterior, o intercambiarla con otra franja, por nombre o por lugar y hora. Cambia solo unos minutos, o la franja entera. El resto de la franja vuelve a tu plan guardado. Configúralo: no hay nada que activar, y tu rutina guardada no cambia.
+2151	Descansos y terminar antes
+2152	Toma un descanso con − y +, o hasta que termine la franja, y toca Volver al trabajo para terminarlo. Para terminar una franja antes, toca Terminar: descansa, empieza la siguiente franja ahora o comienza una actividad nueva. Para cambiar cuánto dura la franja de hoy, toca Ajustar el tiempo y toma los minutos de una franja posterior, o dáselos a una. Configúralo: todo esto está bajo la franja en curso, en la pestaña Inicio.
+2153	Pendientes y objetivos
+2154	Dale a una franja su propia lista de pendientes. Las tareas pueden repetirse y aparecen en tu pantalla de inicio mientras la franja está en marcha. Un objetivo diario para una franja se llena a medida que conservas franjas de ese tipo, y los días seguidos forman una racha. Configúralo: añade tareas bajo la franja en la pestaña Inicio, y fija objetivos en la pestaña Análisis con el botón +. Los objetivos forman parte de Pro.
+2155	Elige las apps que te distraen. Durante las horas de concentración esperan unos segundos antes de abrirse, y Abrir de todos modos siempre está ahí. Pro añade pausas estrictas, límites diarios, cualquier cantidad de apps y pausas lúdicas: una suma rápida, una frase, respiraciones lentas, o decir por qué. Configúralo: Ajustes > Concentración y bloqueos > Concentración.
+2156	Apps bloqueadas y bloqueo fuerte
+2157	Bloquea las apps que se comen tu tiempo, como un grupo Social, durante las horas que elijas, durante la próxima hora, o mientras está en marcha un tipo de actividad como Estudio. Rompe un bloqueo esperando 30 segundos y escribiendo una frase; los bloqueos estrictos no se pueden romper. El bloqueo fuerte hace que los bloqueos se mantengan desde donde se abra una app, y necesita Acceso al uso y Mostrar sobre otras apps. Configúralo: Ajustes > Concentración y bloqueos > Apps bloqueadas.
+2158	El modo biblioteca mantiene todas las alarmas en silencio, solo con vibración. Las reglas de silencio ponen el timbre en sonar, vibrar, silencio o No molestar según la hora o el tipo de actividad. Configúralo: Ajustes > Concentración y bloqueos > Modo biblioteca y silencio.
+2159	Análisis e informes
+2160	Cada día recibe una puntuación, con tu tiempo por tipo de actividad y por app. El informe de hoy es gratis. Pro añade cada día guardado, la vista semanal, un análisis más profundo, sugerencias y cualquier día como PDF para guardar o compartir. Configúralo: abre la pestaña Análisis. Para ver cuándo coges el teléfono durante una franja, activa Ajustes > Concentración y bloqueos > Uso del teléfono en franjas.
+2161	Copia de seguridad y restauración
+2162	Inicia sesión con Google para guardar una copia de tus rutinas, ajustes, pendientes e informes en un espacio privado de tu propio Google Drive. Elige Diaria, Semanal o Mensual; un cambio también se guarda unos minutos después. En un teléfono nuevo, inicia sesión y toca Restaurar. Configúralo: abre la pestaña Copia de seguridad.
+2163	Aspecto, tema e idioma
+2164	Elige Claro, Noche o Auto para el póster de tu día, y un aspecto de color: Turquesa es gratis y Pro añade el resto. También puedes cambiar el reloj, el tiempo de teléfono y el espaciado. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. Configúralo: Ajustes > Pantalla de inicio > Aspecto de la pantalla de inicio, y Ajustes > Idioma.
+2165	Gratis incluye la pantalla de inicio, las alarmas, los pendientes, el informe de hoy, una app en pausa y una app bloqueada, con un pequeño anuncio en algunas pantallas del panel. Pro quita los anuncios y abre los objetivos, cada día guardado, más pausas y bloqueos, rutinas adicionales y todos los aspectos de color. Cuando se ofrece, puedes probar Pro primero: mira unos vídeos cortos y todo Pro se abre durante un día. Configúralo: la tarjeta Pro en la parte de arriba de Ajustes.
+2166	Permisos e informe de problemas
+2167	Las alarmas, el fondo y los bloqueos necesitan algunos permisos: notificaciones, alarmas exactas, la pantalla de alarma sobre la pantalla de bloqueo, Acceso al uso y Mostrar sobre otras apps. La lista de comprobación muestra lo que falta. Configúralo: Ajustes > Permisos, o Revisar los ajustes del teléfono. Si algo va mal, copia el informe de problemas desde Ayuda y envíalo al desarrollador.
+2168	Cambiar el plan, solo por hoy
+2169	Descansos, pendientes y objetivos
+2170	Hazlo tuyo
+2171	Fija tu hora de despertar y organiza el día en franjas: Estudio, Descanso, Comidas y más. El día siempre suma 24 horas: alarga, añade o elimina una franja y los minutos salen del Sueño, o vuelven a él, que se mantiene entre 4 y 12 horas. Despertar y Sueño siempre están, y una franja dura al menos 5 minutos. Mantén una rutina para los días de entre semana y otras para los fines de semana, los días de examen, o solo para mañana. Abre el panel para editarlas.
+2172	Cuando una franja empieza, toca Cambiar el plan. Reemplaza la franja por otra cosa, sigue con la franja anterior, o intercámbiala con otra franja, por nombre o por lugar y hora. Cambia solo unos minutos, o la franja entera. El resto de la franja vuelve a tu plan guardado, y tu rutina guardada nunca cambia.
+2173	Toma un descanso con − y +, o hasta que termine la franja, y termínalo antes cuando estés listo. Dale a una franja su propia lista de pendientes: las tareas pueden repetirse y aparecen en tu pantalla de inicio mientras la franja está en marcha. Fija un objetivo diario para una franja y mantén una racha.
+2174	Cierra las apps que se comen tu tiempo durante las horas que elijas: cada día o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: un bloqueo con una app. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Un grupo también puede bloquearse solo mientras está en marcha un tipo de actividad como Estudio, solo cuando se cumplen las horas y la actividad, o en modo biblioteca. Configúralo en los ajustes de inicio. El bloqueo fuerte hace que cada bloqueo se mantenga desde donde se abra una app.
+2175	Elige Claro, Noche o Auto para el póster de tu día, y un aspecto de color: Turquesa es gratis y Pro añade el resto. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. El modo biblioteca y las reglas de silencio mantienen tu teléfono en silencio en las franjas que elijas. Ajustes > Guía de funciones explica cada función y cómo configurarla.
+2176	Cada función, y cómo configurarla
+2177	Franja entera
+2178	10 min
+2179	Leer el capítulo 3
+2180	Preguntas de práctica
+2181	Repasar los apuntes
+2182	Objetivo: 2 h de Estudio
+2183	5 días seguidos
+2184	Ajustar el tiempo
+2185	«{1}» termina a las {2}. Solo hoy.
+2186	Tomar el tiempo de
+2187	Dar el tiempo a
+2188	Menos tiempo
+2189	hasta {1} min
+2190	ninguno
+2191	«{1}» no tiene tiempo que dar.
+2192	«{1}» no puede tomar más tiempo.
+2193	«{1}» terminará a las {2} en lugar de a las {3}.
+2194	«{1}» pasa a ser de {2} min.
+2195	Las franjas intermedias se mueven {1} min más tarde.
+2196	Las franjas intermedias se mueven {1} min antes.
+2197	Aplicar
+2198	Esta franja no se puede ajustar ahora
+2199	«{1}» ahora termina a las {2}
+2200	¿Terminar «{1}»?
+2201	«{1}» iba a terminar a las {2}. «{3}» sigue terminando a las {4}, así que recibe el tiempo que queda.
+2202	Sí, terminar
+2203	Empezar «{1}»
+2204	Descansar
+2205	Nueva actividad
+2206	Empezar el descanso
+2207	Te quedan {1} min en «{2}».
+2208	Descanso hasta las {1}. Luego «{2}» empieza y termina a las {3}.
+2209	Descanso hasta las {1}.
+2210	¿Qué vas a hacer?
+2211	Cuánto tiempo
+2212	min del tiempo que queda
+2213	min tomados de «{1}»
+2214	Dura {1} min, hasta las {2}.
+2215	Luego «{1}» empieza y termina a las {2} ({3} min).
+2216	Una tarea necesita al menos {1} min.
+2217	Necesita al menos {1} min.
+2218	«{1}» termina ahora.
+2219	La franja sigue después y mantiene su final.
+2220	De vuelta a las {1}, cuando termine esta franja.
+2221	Sigue hasta la hora que elijas. Luego empieza «{1}».
+2222	«{1}» sigue hasta las {2}. Luego empieza «{3}».
+2223	franja completa
+2224	en {1} min
+2225	Descansar primero
+2226	Descansa un rato y luego empieza «{1}». Te preguntaré otra vez entonces.
+2227	Reemplazar
+2228	Intercambiar
+2229	Intercambiar nombres
+2230	Intercambiar lugares
+2231	Esto cambia solo hoy. El resto de la franja vuelve a tu plan guardado.
+2232	En descanso
+2233	Empieza más tarde
+2234	Ahora
+2235	A continuación
+2236	Descanso hasta las {1}  ·  quedan {2}
+2237	Empieza a las {1}  ·  en {2}
+2238	Empieza ahora
+2239	Pediste empezar más tarde
+2240	Tu día empieza
+2241	¿Saltar «{1}»?
+2242	Se omite por hoy y te vas a dormir. Tu rutina guardada no cambia.
+2243	Se omite por hoy y la siguiente franja empieza ahora. Tu rutina guardada no cambia.
+2244	Se omite por hoy y «{1}» empieza ahora. Tu rutina guardada no cambia.
+2245	Subtipo
+2246	Intercambiado con {1}
+2247	{1} durante {2} min, luego vuelta al plan
+2248	Colores de la app
+2249	Graphite & Amber
+2250	Blanco y negro
+2251	Cristal oscuro con ámbar cálido
+2252	Claro y limpio, con negro
+2253	Elige cómo se ve toda la app. El fondo de pantalla tiene su propio aspecto Claro, Noche y Automático, en Aspecto de la pantalla de inicio.
+2254	Blanco y negro forma parte de Pro.
+2255	El aspecto Blanco y negro de la app
+2256	Elige cómo se ve toda la app: Graphite & Amber, cristal oscuro con ámbar cálido, o Blanco y negro, un aspecto claro con negro. Graphite & Amber es gratis. Blanco y negro forma parte de Pro, o es gratis un día si ves los vídeos cortos. El fondo de pantalla mantiene su propio aspecto Claro, Noche y Automático. Para configurarlo: Ajustes > Colores de la app.
+2257	Graphite & Amber, seleccionado
+2258	Blanco y negro, seleccionado
+2259	Blanco y negro, parte de Pro
+2260	Graphite & Amber y Blanco y negro
+2261	Hora de inicio
+2262	Hora de fin
+2263	Hora
+2264	Minuto
+2265	Elige una fecha
+2266	Mes anterior
+2267	Mes siguiente
+2268	Antes, sin respuesta
+2269	Empezar ahora
+2270	Luego
+2271	Luego: dormir
+2272	Empieza ahora o toca para elegir.
+2273	No hay espacio antes de la siguiente franja
+2274	No respondiste a su alarma. Empiézala ahora durante el tiempo que quieras; «{1}» sigue después y el resto de tu día queda como está.
+2275	«{1}» hasta las {2}, luego «{3}» hasta las {4}.
+2276	Su duración completa: {1}
+2277	«{1}» durante {2} min, luego «{3}»
+2278	Silencio hasta las 9:00
+2279	Alarmas del día
+2280	Tiempo de teléfono y límites de apps
+2281	Pausar y bloquear apps
+2282	Teléfono en silencio
+2283	Suena cuando empieza cada parte de tu día y hace una pregunta rápida.
+2284	Mira en qué se va el tiempo de tu teléfono y fija un límite diario para cualquier app.
+2285	Una pausa antes de las apps que te distraen, y un bloqueo cuando necesitas concentrarte.
+2286	Todo tu día en la pantalla de inicio y en la de bloqueo, sin nada más.
+2287	Silencia tu teléfono en las horas y franjas que elijas.
+2288	notificaciones
+2289	alarmas exactas
+2290	alarma en la pantalla de bloqueo
+2291	batería
+2292	actividad en segundo plano
+2293	acceso al uso
+2294	mostrar sobre otras apps
+2295	app de inicio
+2296	fondo de pantalla
+2297	Deja que las alarmas aparezcan en tu pantalla
+2298	Suena en el minuto exacto
+2299	Abre la alarma sobre la pantalla de bloqueo
+2300	Mantén Dinacharya activa
+2301	Ve tu tiempo de uso del teléfono
+2302	Mantén los bloqueos delante de otras apps
+2303	Deja que Dinacharya silencie tu teléfono
+2304	Hazla tu pantalla de inicio
+2305	Pon tu día en la pantalla de bloqueo
+2306	Dinacharya muestra cada alarma como una notificación, también sobre la pantalla de bloqueo. Si dices que no, nada puede sonar.
+2307	Android deja que una app suene en el minuto exacto solo si lo permites. Sin eso, una alarma puede llegar con minutos de retraso.
+2308	Cuando tu teléfono está bloqueado, la pregunta se abre sola, así que no tienes que desbloquearlo antes. Si la omites, recibes una notificación.
+2309	Algunos teléfonos duermen las apps para ahorrar batería, y una app dormida pierde su alarma. Pon su uso de batería en Sin restricciones.
+2310	El fabricante de tu teléfono tiene sus propias reglas de batería que pueden cerrar apps. Permite que Dinacharya siga funcionando en segundo plano.
+2311	Android comparte qué app está abierta, y por cuánto tiempo, solo si permites el acceso al uso. Se lee solo en este teléfono y nunca se envía a ningún sitio.
+2312	Para que un bloqueo siga funcionando cuando se abre una app desde Recientes o una notificación, Dinacharya muestra su pantalla de bloqueo delante de esa app.
+2313	El acceso a No molestar permite que las horas de silencio silencien de verdad el teléfono. Sin él, el teléfono solo se puede poner en vibración.
+2314	Al pulsar Inicio verás tu día. Puedes volver a tu pantalla de inicio anterior en cualquier momento desde los ajustes de Android.
+2315	Muestra tu día como fondo de pantalla, en la pantalla de bloqueo y en las apps recientes. Android te pide confirmar una vez.
+2316	Permitir notificaciones
+2317	Muéstrame cómo
+2318	Elegir app de inicio
+2319	Poner el fondo de pantalla
+2320	Abrir el ajuste
+2321	Necesita
+2322	Funciones
+2323	¿Qué quieres que haga Dinacharya?
+2324	Añadir o arreglar una función
+2325	Activa una función y Dinacharya pide solo lo que esa función necesita.
+2326	Elige solo lo que quieras. Dinacharya pide un permiso a tu teléfono solo cuando una función que elijas lo necesita, y antes te dice por qué.
+2327	Empieza aquí
+2328	Pide
+2329	Configurar 1 función
+2330	Configurar {1} funciones
+2331	Puedes añadir o cambiar cualquier función más tarde en Ajustes.
+2332	Aún no permitido. Puedes volver a intentarlo u omitir esto por ahora.
+2333	Omitir esta
+2334	Aún nada que configurar
+2335	Tus funciones están listas
+2336	No pasa nada. Añade cualquier función más tarde desde Ajustes y Dinacharya pedirá solo lo que necesite entonces.
+2337	Esto es lo que elegiste. Lo que aún necesite un ajuste puedes terminarlo ahora o más tarde.
+2338	Listo
+2339	Necesita un ajuste más
+2340	1 función por terminar
+2341	{1} funciones por terminar
+2342	Las elegiste y cada una necesita un ajuste más. Cada una abre una página corta que explica para qué sirve.
+2343	Añadir o arreglar funciones
+2344	Todo lo que elegiste está configurado
+2345	Añade más funciones en cualquier momento desde Ajustes.
+2346	Aquí aparece una función elegida que aún necesita un ajuste. Puedes terminarla ahora o volver desde Ajustes.
+2347	Elige qué hace Dinacharya. Solo pide a tu teléfono lo que cada función necesita
+2348	Alarma en curso
+2349	Dinacharya no es tu app de inicio
+2350	El botón Inicio ahora abre otro launcher. Pasa después de una actualización, o en algunos teléfonos cuando la app se cierra desde Información de la app (Forzar detención). Un toque devuelve Dinacharya a su sitio.
+2351	El botón Inicio ahora abre otro launcher. Pasa después de una actualización o una reinstalación, cuando se elige otra app de inicio, o en algunos teléfonos cuando la app se cierra desde Información de la app (Forzar detención). ¿Volver a hacer de Dinacharya Launcher tu app de inicio?
+2352	En algunos teléfonos, cerrar la app desde Información de la app (Forzar detención) devuelve el botón Inicio al launcher del teléfono. Abre Dinacharya desde su icono y toca Establecer para recuperarla.
+2353	+5 min
+2354	Detener
+2355	Mantiene la alarma en pantalla hasta que respondas, y abre la pregunta sola cuando el teléfono está bloqueado.
+2356	Muestra la alarma como un banner arriba mientras usas otra app, para que puedas responder o detenerla.
+2357	Apareció como la pregunta sobre la pantalla de bloqueo.
+2358	Apareció como un banner que se queda hasta que respondas.
+2359	Apareció como la pregunta dentro de la app.
+2360	Resto de la franja
+2361	Empieza ahora, a las {1}. El tiempo anterior queda como estaba.
+2362	Cambiado por hoy de {1} a {2}: {3}
+2363	Cambiado por hoy de {1} a {2}: {3}, luego vuelta al plan
+2364	Todas tus apps siguen ahí. Desliza hacia arriba en la pantalla de inicio para ver la lista.
+2365	Tu rutina y tus informes se quedan en tu teléfono. No hace falta registrarse.
+2366	Puedes volver a tu pantalla de inicio anterior en cualquier momento.
+2367	El teléfono, las llamadas de emergencia, Ajustes y Dinacharya nunca se bloquean.
+2368	Hazla tu app de inicio y tu fondo de pantalla. Puedes volver a la anterior en cualquier momento
+2369	Este es tu día. La tarjeta muestra lo que hay ahora. Descanso, Cambiar plan y Ajustar hora cambian solo hoy; tu rutina guardada se queda como está.
+2370	Esta es tu rutina guardada. Un cambio aquí se mantiene hasta que lo cambies de nuevo. Para cambiar solo hoy, usa Cambiar plan en Inicio.
+2371	Aquí ves cómo fueron tus días: lo que se hizo, lo que se perdió y en qué se fue el tiempo de tu teléfono.
+2372	Una copia de seguridad guarda tu rutina y tus días en tu propio Google Drive, para que un teléfono nuevo continúe donde este se quedó.
+2373	Nada aquí es definitivo. Las alarmas, los bloqueos y la pantalla de inicio tienen cada uno su sección, y cada uno puede cambiarse o desactivarse.
+2374	Entendido
+2375	mostrar alarmas
+2376	sonar en el minuto exacto
+2377	abrirse sobre la pantalla de bloqueo
+2378	mantenerse activa
+2379	seguir funcionando
+2380	ver el tiempo de uso de las apps
+2381	mostrar bloqueos sobre las apps
+2382	silenciar el teléfono
+2383	ser tu pantalla de inicio
+2384	mostrar tu día como fondo de pantalla
+2385	Qué pasa después
+2386	Android muestra un cuadro pequeño. Toca Permitir.
+2387	Una guía corta muestra dónde tocar y luego Android abre su lista de batería.
+2388	Android pregunta qué app de inicio usar. Elige Dinacharya. Puedes cambiarla cuando quieras.
+2389	Android muestra una vista previa. Toca Establecer fondo para confirmar.
+2390	Se abren los ajustes de tu teléfono. Activa Dinacharya y luego pulsa Atrás.
+2391	Android abre una página de ajustes. Busca Dinacharya, actívala y luego pulsa Atrás.
+2392	Activa las alarmas de tu día
+2393	Una cosa más antes de que puedan sonar las alarmas
+2394	Cuando empieza una parte de tu día oyes una alarma y respondes una pregunta rápida: seguir como estaba previsto o cambiar. Nada suena hasta que las actives.
+2395	Las alarmas están activadas, pero tu teléfono necesita antes tu visto bueno: {1}.
+2396	Activar
+2397	Google Play
+2398	Valorar Dinacharya
+2399	Una valoración en Google Play ayuda a otras personas a encontrar la app. Lleva unos segundos.
+2400	Una valoración en Google Play ayuda a otras personas a encontrar la app. Lleva unos segundos
+2401	Valorar en Google Play
+2402	No se pudo abrir Google Play en este teléfono
+2403	Elige cómo se ve toda la app: Oscuro, cristal con ámbar cálido; Claro, blanco con negro; o Predeterminado del sistema, que sigue el modo oscuro de tu teléfono. Los tres son gratis. El fondo de pantalla mantiene su propio aspecto Claro, Noche y Automático. Para configurarlo: Ajustes > Colores de la app.
+2404	Elige cómo se ve toda la app: Oscuro, cristal con ámbar cálido; Claro, blanco con negro; o Predeterminado del sistema, que sigue el modo oscuro de tu teléfono. Los tres son gratis. El fondo de pantalla mantiene su propio aspecto Claro, Noche y Automático. Para configurarlo: Ajustes > Colores de la app
+2405	Dale una valoración en Google Play
+2406	Predeterminado del sistema
+2407	Sigue a tu teléfono
+2408	Predeterminado del sistema sigue el modo oscuro de tu teléfono.
+2409	Predeterminado del sistema sigue el modo oscuro de tu teléfono
+2410	Los tres son gratis.
+2411	Los tres son gratis
+2412	Enviar comentarios
+2413	Ideas, problemas o preguntas, al desarrollador por correo
+2414	Enviar informe de problemas por correo
+2415	Cómo funcionan las cosas, enviar o copiar un informe
+2416	No hay app de correo en este teléfono. Se copiaron la dirección y el mensaje: {1}
+2417	Escribir a {1}
+2418	Enviar con
+2419	Si algo sale mal, abre Ayuda y envía por correo el informe de problemas al desarrollador, o usa Enviar comentarios.
+2420	Si algo sale mal, abre Ayuda y envía por correo el informe de problemas al desarrollador, o usa Enviar comentarios
+2421	Se anotaron algunos problemas. Envíaselos por correo al desarrollador o cópialos.
+2422	Se anotaron algunos problemas. Envíaselos por correo al desarrollador o cópialos
+2423	Envíaselos por correo al desarrollador o cópialos.
+2424	Envíaselos por correo al desarrollador o cópialos
+2425	Soporte: {1}
+2426	Invitar amigos
+2427	Comparte Dinacharya con tus amigos. Cuando un amigo usa tu código y empieza a usar la app, los dos recibís días de Pro gratis.
+2428	Tu código
+2429	Compartir
+2430	Copiar
+2431	Lo que ganas
+2432	Amigos 1 a {1}: {2} días de Pro cada uno\nAmigos {3} a {4}: {5} días cada uno\nHasta {6} días en total
+2433	Un amigo cuenta una vez que ha usado la app en dos días distintos. Cada amigo puede usar un código, en un teléfono.
+2434	¿Tienes el código de un amigo?
+2435	Escríbelo para obtener 7 días de Pro gratis.
+2436	Código
+2437	Usar este código
+2438	Escribe primero el código de tu amigo.
+2439	Un momento…
+2440	Tu código aún no está listo. Revisa tu conexión e inténtalo de nuevo.
+2441	Esa app no está en este teléfono. Elige otra.
+2442	Invitar a un amigo
+2443	Conseguiste {1} días de Pro gratis
+2444	{1} de {2} invitaciones usadas
+2445	{1} esperando a que el amigo use la app
+2446	Días de Pro gratis restantes: {1}
+2447	No se pudo conectar con el servidor de invitaciones. Inténtalo de nuevo más tarde.
+2448	No funcionó. Inténtalo de nuevo.
+2449	Un amigo se unió: ganaste {1} días de Pro gratis
+2450	Planifico mi día con Dinacharya Launcher. Consíguela y usa mi código {1} para 7 días de Pro gratis: {2}
+2451	Comparte tu código. Tú y tu amigo recibís días de Pro gratis
+2452	Empezar desde una plantilla
+2453	Compartir esta rutina
+2454	Compartir mi día como imagen
+2455	Pegar una rutina
+2456	Las franjas de «{1}» se reemplazan y puedes editar cada una. Puedes deshacerlo.
+2457	«{1}» ahora sigue la plantilla {2}.
+2458	Usarla
+2459	No se pudo compartir esta rutina
+2460	Copia primero un mensaje de rutina compartida (o tu rutina desde la app web)
+2461	Mi rutina diaria «{1}» en Dinacharya Launcher.\nPara usarla: copia todo este mensaje, abre Dinacharya > Rutina > Más herramientas > Pegar una rutina.\n\n{2}\n\nConsigue la app: {3}
+2462	MI DÍA
+2463	Planifica tu día. Gratis en Google Play.
+2464	+ {1} más
+2465	No se pudo crear la imagen
+2466	Compartir mi día
+2467	UPSC Civil Services
+2468	Despertar a las 5:00. Estudios generales, asignatura optativa, redacción de respuestas, actualidad, simulacros.
+2469	SSC / Banca
+2470	Despertar a las 5:30. Cuantitativo, razonamiento, inglés, cultura general y un simulacro diario.
+2471	Exámenes finales (escuela)
+2472	Despertar a las 6:00. Escuela, deberes, estudio diario y repaso.
+2473	JEE / NEET
+2474	Despertar a las 5:30. Física, química, matemáticas o biología, práctica y pruebas.
+2475	Universidad
+2476	Despertar a las 6:30. Clases, estudio por cuenta propia, ejercicio, trabajos y amigos.
+2477	Profesional en activo
+2478	Despertar a las 6:00. Trabajo profundo, reuniones, aprendizaje y tiempo en familia.
+2479	Yoga y pranayama
+2480	Periódico y actualidad
+2481	Actualidad
+2482	Estudios generales (GS)
+2483	Asignatura optativa
+2484	Redacción de respuestas
+2485	Repaso y apuntes
+2486	Simulacro o preguntas de años anteriores
+2487	Simulacro
+2488	Planificar mañana
+2489	Ejercicio o carrera
+2490	Práctica cuantitativa
+2491	Cuantitativo
+2492	Razonamiento
+2493	Cultura general
+2494	Simulacro completo
+2495	Té y paseo
+2496	Análisis del simulacro
+2497	Vocabulario y repaso
+2498	Escuela
+2499	Deberes
+2500	Té y juegos
+2501	Matemáticas y ciencias
+2502	Repaso y práctica de escritura
+2503	Física
+2504	Química
+2505	Matemáticas o biología
+2506	Práctica de problemas
+2507	Repaso y registro de errores
+2508	Arreglarse y trayecto
+2509	Clases
+2510	Clases o laboratorio
+2511	Estudio por cuenta propia
+2512	Deporte o ejercicio
+2513	Trabajos y proyectos
+2514	Trabajos
+2515	Amigos y aficiones
+2516	Arreglarse y desplazarse
+2517	Trayecto
+2518	Trabajo profundo
+2519	Reuniones y correo
+2520	Paseo
+2521	Trayecto de vuelta
+2522	Aprendizaje o proyecto personal
+2523	«{1}» ya empezó hoy, así que no se puede cambiar aquí. Para cambiar hoy, usa Cambiar plan en Inicio.
+2524	La rutina estricta está activada, así que la rutina de hoy no se puede cambiar aquí. Para cambiar hoy, usa Cambiar plan en Inicio.
+2525	DESDE MAÑANA
+2526	Hoy queda como estaba. El cambio empieza mañana.
+2527	Guardado
+2528	Rutina estricta
+2529	Una franja que ya empezó hoy no se puede cambiar desde la pestaña Rutina: hoy se cambia con Cambiar plan en Inicio, que guarda un registro. Las franjas que aún no han empezado, y todos los demás días, se pueden editar como siempre. Siempre puedes guardar un cambio desde mañana.
+2530	Bloquear toda la rutina de hoy
+2531	Con esto activado, nada del día en curso se puede cambiar desde la pestaña Rutina, haya empezado o no. Los cambios para mañana y después nunca se bloquean.
+2532	Esta es tu rutina guardada. Un cambio aquí se mantiene hasta que lo cambies de nuevo. Una franja que ya empezó hoy no se puede cambiar aquí: para cambiar hoy, usa Cambiar plan en Inicio.
+2533	¿Guardar este cambio desde mañana?
+2534	La rutina estricta está activada
+2535	La rutina de hoy no se puede cambiar desde aquí. Tu cambio puede empezar mañana, y hoy queda exactamente como está.
+2536	«{1}» ya empezó hoy, así que hoy no se puede cambiar desde aquí. Tu cambio puede empezar mañana, y hoy queda exactamente como está.
+2537	Hoy no se puede cambiar aquí
+2538	Tu cambio
+2539	Para cambiar solo hoy, usa Cambiar plan en Inicio.
+2540	Guardar desde mañana
+2541	Descartar
+2542	Inicio del día: {1} → {2}
+2543	Ajuste del inicio del día modificado
+2544	Eliminado: {1}
+2545	Añadido: {1}
+2546	{1}: {2} min → {3} min
+2547	{1}: ajustes modificados
+2548	Orden de las franjas modificado
+2549	Rutina modificada
+2550	Para exámenes
+2551	Para todos los días
+2552	Ocultar
+2553	Elige una y luego cambia las franjas que quieras.
+2554	Despierta a las {1}
+2555	Plantillas
+2556	De «{1}»
+2557	Enviar mi rutina
+2558	Un mensaje con un código para amigos
+2559	Las franjas de hoy, listas para WhatsApp
+2560	Usar un código que alguien te envió
+2561	Reemplaza las franjas de «{1}». Puedes deshacerlo.
+2562	Día de ejemplo
+2563	El día con el que empieza la app.
+2564	Oculto por ahora. Vuelve hasta que hagas tu propio horario.
+2565	Un amigo te invitó
+2566	Usa su código para obtener 7 días de Pro gratis. Tu amigo también gana días de Pro cuando hayas usado la app en dos días distintos.
+2567	Obtener 7 días de Pro
+2568	Ese código no es válido.
+2569	No puedes usar tu propio código.
+2570	Este teléfono ya usó un código de invitación.
+2571	Demasiados intentos. Espera un minuto e inténtalo de nuevo.

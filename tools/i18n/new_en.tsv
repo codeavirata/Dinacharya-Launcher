@@ -1,0 +1,2571 @@
+1	Backup failed
+2	No ad right now (code {1}). Trying again soon.
+3	Loading an ad…
+4	Remove ads with Pro
+5	Test alarm
+6	If you can see and hear this, your alarms will work.
+7	Alarms are working on this phone.
+8	A real alarm looks like this and asks if you are continuing with the schedule. Nothing in your routine was changed.
+9	Stop the test
+10	Next slot
+11	Your day starts. {1} to {2}
+12	{1} to {2}
+13	Are you continuing with the schedule?
+14	Yes, continue as planned
+15	No, I want to change it
+16	What will you do instead?
+17	This changes today only. Your saved routine stays as it is.
+18	Save new name for today
+19	Type a name, or choose Take it off
+20	Changed for today: {1}
+21	Take it off for today
+22	Taken off for today
+23	Back
+24	Asking again
+25	Time to sleep
+26	Planned bedtime {1}
+27	Are you going to sleep, or will it take more time?
+28	I am going to sleep
+29	It will take more time
+30	Remind me again after how long?
+31	or type minutes
+32	{1} min
+33	Remind me
+34	Pick between 1 and 360 minutes
+35	I will ask again at {1}
+36	Going to sleep at {1}
+37	, {1} after your plan
+38	Good night. I will wake you at {1}.
+39	Set the alarm
+40	When do you want to wake up?
+41	Normal schedule
+42	Shift my day later
+43	Skip the slots I sleep through
+44	These changes are for tomorrow only. To change your routine for good, edit it in the app.
+45	Good night. Alarm set for {1}
+46	Alarms switched on
+47	Nothing rings while this is off.
+48	Notifications
+49	The alarm question appears here, also on the lock screen.
+50	Exact alarms
+51	Rings on the minute a slot starts, not a few minutes late.
+52	Alarm screen over the lock screen
+53	Opens the question by itself when the phone is locked.
+54	Alarm pop-up allowed
+55	Shows the question on top while you use the phone.
+56	No battery limits
+57	Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.
+58	Allow background activity
+59	Some phones stop apps unless you allow this in their own settings.
+60	Find Dinacharya Launcher and allow auto-start or background activity.
+61	Open Battery, and choose Unrestricted or Allow background activity.
+62	Open Settings, Apps, Dinacharya Launcher, Battery
+63	Alarms
+64	Rings when a slot of your day starts
+65	Missed alarms
+66	This is how an alarm looks. Tap to stop it.
+67	{1} to {2}. Tap to answer.
+68	Going to sleep, or will it take more time?
+69	Alarms (backup)
+70	Tap to answer.
+71	Bedtime question
+72	Missed: {1}
+73	The alarm rang for five minutes. Your schedule was not changed.
+74	Sleep
+75	Not enough data
+76	Excellent
+77	Good
+78	Fair
+79	Needs work
+80	{1}  (work)
+81	Dinacharya routine
+82	Camera
+83	Phone
+84	Search
+85	Cancel
+86	The backup file contains an unexpected entry.
+87	The backup file has too many entries.
+88	The backup file is too large.
+89	The backup file is damaged.
+90	This is not a Dinacharya Launcher backup.
+91	This backup was made by a newer version of the app. Update the app first.
+92	The backup has no readable routine.
+93	Could not make a folder for the backup.
+94	Could not replace the history.
+95	Could not save the restored settings.
+96	Backup
+97	Your days, safe in Google Drive
+98	Google Drive backup
+99	Back up
+100	Google Account
+101	Settings
+102	Back up to Google Drive
+103	Back up using
+104	Restore
+105	Restore from Google Drive
+106	Other ways to sign in
+107	Check sign-in setup
+108	Sign in with a code
+109	Code sign-in setup (client ID)
+110	Never
+111	Today
+112	Yesterday
+113	Last backup: {1}
+114	Size: {1}
+115	Tap Back up to make the first one.
+116	Sign in to start backing up.
+117	Working…
+118	Signed in
+119	Switch account
+120	Sign out
+121	Not signed in
+122	Sign in with Google
+123	Wi-Fi only
+124	Wi-Fi or mobile data
+125	Could not sign in
+126	Check setup
+127	Close
+128	Sign-in failed.
+129	OK
+130	Signed in as {1}
+131	Switch Google account?
+132	You are signed out here, then you pick another account. Backups already in Drive stay there.
+133	Switch
+134	Sign out?
+135	Automatic backups stop. Your data stays on this phone, and the last backup stays in your Google Drive.
+136	Signed out
+137	Sign-in setup check
+138	Copy values
+139	Dinacharya sign-in values
+140	Copied
+141	Could not copy
+142	Open Google Cloud
+143	Open console.cloud.google.com in a browser
+144	Google code
+145	The code is copied. Waiting for you…
+146	Open the page
+147	Open {1} in a browser
+148	You said no at Google. Nothing was changed.
+149	The code ran out. Try again.
+150	Client ID (…apps.googleusercontent.com)
+151	Client secret
+152	Code sign-in setup
+153	Save
+154	Both the ID and the secret are needed
+155	Backed up ({1})
+156	Sign in again
+157	{1}\n\nSign in again to keep backing up.
+158	Sign in
+159	Later
+160	There is no backup in this Google account yet.
+161	{1}\nSize: {2}
+162	Made:
+163	Phone: {1}
+164	Day reports: {1}
+165	Restore this backup?
+166	Backup found
+167	{1}\n\nRestoring replaces the routines, settings and history on this phone with the backup. What is on this phone now is kept aside inside the app, just in case.
+168	Not now
+169	Restore failed.
+170	{1}\n\nNothing on this phone was changed.
+171	Could not restore
+172	Restored. Welcome back!
+173	Only when I tap “Back up”
+174	Daily
+175	Weekly
+176	Monthly
+177	Let Dinacharya Launcher run in the background
+178	So alarms are never late, set Dinacharya Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Launcher until you switch its filter to “All apps”.
+179	Open app info
+180	Battery list
+181	Switch the filter to All apps, then find Dinacharya Launcher.
+182	Not signed in to Google.
+183	Could not reach Google Drive{1}
+184	Backup failed: {1}
+185	Google did not accept the sign-in. Please sign in again.
+186	Could not look for the backup
+187	Upload failed
+188	Upload failed (no file id)
+189	Download failed
+190	Could not delete the old backup
+191	Could not read your Google account
+192	every saved day in Performance
+193	the week view in Performance
+194	pauses for more than {1} apps
+195	strict pauses
+196	daily limits on pauses
+197	playful pauses
+198	more than {1} lock
+199	more than {1} apps in a lock
+200	strict locks
+201	weekday and weekend routines
+202	daily goals
+203	the Sunset colour look
+204	the Ocean colour look
+205	the Graphite colour look
+206	Performance: every saved day
+207	Performance: the week view
+208	Pauses: more than {1} apps
+209	Pauses: strict
+210	Pauses: daily limits
+211	Pauses: playful (sum, sentence, breathing, why)
+212	Locks: more than one lock
+213	Locks: more than {1} apps in a lock
+214	Locks: strict
+215	Routines: weekday, weekend, exam day
+216	Goals: daily goals with streaks
+217	Looks: Sunset
+218	Looks: Ocean
+219	Looks: Graphite
+220	Saved days
+221	Week view
+222	More paused apps
+223	Strict pauses
+224	Daily limits
+225	Playful pauses
+226	More locks
+227	More locked apps
+228	Strict locks
+229	Routines
+230	Goals
+231	Sunset look
+232	Ocean look
+233	Graphite look
+234	Performance
+235	Pauses
+236	Locks
+237	Looks
+238	{1} ({2} for 3 days, the rest for a day)
+239	{1} for {2}
+240	3 days
+241	a day
+242	everything in {1}
+243	{1} Pro features
+244	Open until {1}
+245	Kept
+246	Changed
+247	Taken off
+248	No answer
+249	Not tracked
+250	Ahead
+251	Code sign-in is not set up (no client ID).
+252	Google refused the sign-in: {1}
+253	Sign-in failed: {1}
+254	Could not renew the Google sign-in ({1})
+255	Tomorrow
+256	{1} starts at {2} instead of {3}
+257	(slots covered by the extra sleep are dropped)
+258	(the morning moves later, bedtime stays)
+259	{1} is taken off
+260	{1} is called “{2}”
+261	Changed for today only
+262	Your saved routine is untouched. These end by themselves.
+263	Undo today’s changes
+264	A nudge at every slot
+265	Remind me with an alarm
+266	An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.
+267	Ring a test alarm in 10 seconds
+268	The test goes the same way as a real alarm. Lock the phone first to see it as it will be.
+269	Is the phone ready?
+270	Alarms are on
+271	Switch on “Allow setting alarms and reminders” so alarms ring on the minute.
+272	Notifications are off for this app, so you will only hear it.
+273	Android is not allowing exact alarms, so it may come a little late.
+274	Test alarm set
+275	It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}
+276	Could not open that screen
+277	Open Settings, Apps, Dinacharya Launcher, Alarms and reminders
+278	Open Settings, Apps, Dinacharya Launcher, Notifications
+279	Open Settings, Apps, Dinacharya Launcher, and allow full screen notifications
+280	Choose Alerting, and allow pop-up on screen.
+281	Alarms are off, so nothing is set in Android.
+282	Set in Android for {1}
+283	(exact).
+284	. Android may deliver it a few minutes late.
+285	Nothing is set in Android right now.
+286	An alarm set for {1} never reached the app. The phone was off, or it stopped the app. See the checklist above.
+287	Last alarm Android gave the app: {1}
+288	(test)
+289	. Ringing started.
+290	. Android would not start the ringing service, so a notification was used.
+291	. Ringing did not start. Copy the problem report from Settings > Help and send it.
+292	No alarm has reached the app yet. Try the test alarm.
+293	Alarm details unavailable.
+294	No alarm is planned (all slots have their bell switched off).
+295	Next alarm: {1}  ·  {2}
+296	Untitled
+297	Open
+298	Allow
+299	Habits
+300	What your days are telling you
+301	Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.
+302	Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.
+303	Nothing to flag. Keep going.
+304	Open Performance
+305	No daily limit
+306	{1} min a day
+307	{1} h
+308	{1} h {2} min
+309	{1} a day
+310	A pause gives you a moment to decide. It never locks you out: Go back is always there, and so is a way in after a longer wait.
+311	Short pause ({1} seconds)
+312	Strict pause ({1} seconds)
+313	No pause
+314	How the pause goes
+315	Playful pauses (a quick sum, a sentence, breathing, saying why)
+316	Daily limit{1}
+317	A daily limit
+318	Pause at any time of day (a strict pause still only applies in focus times)
+319	Remove
+320	A strict pause
+321	Pause rules for more than {1} apps
+322	No pause for {1}
+323	Pause set for {1}. It starts the next time you open it from the home screen.
+324	Strict pause ({1} seconds){2}
+325	Pause rules for as many apps as you like.
+326	Free: pause rules for up to {1} apps ({2} used). Pro has no limit.
+327	Strict pauses apply in focus times: {1}.
+328	With the strong lock on, pauses hold wherever the app is opened from.
+329	Pauses work when you open an app from this home screen. The strong lock in the home settings holds them everywhere.
+330	30 min
+331	1 h
+332	2 h
+333	4 h
+334	8 h
+335	This is a strict lock and it is holding now, until {1}. A strict lock cannot be changed or removed while it holds.
+336	Name, for example Social
+337	Choose apps
+338	Locked between
+339	On these days
+340	Every day
+341	Weekdays
+342	Weekends
+343	None
+344	Lock now for
+345	Unlock now
+346	Without strict, you can still break a lock: wait 30 seconds and type a sentence. A strict lock cannot be broken, and cannot be changed while it holds. {1}
+347	With the strong lock on, locks hold wherever the app is opened from.
+348	Locks apply when you open an app from this home screen. The strong lock in the home settings holds them everywhere.
+349	From {1}
+350	to {1}
+351	No daily schedule. Use Lock now, or pick days.
+352	Locked {1}, {2} to {3}.
+353	(the whole day)
+354	(into the next morning)
+355	Locked by hand until {1} ({2} left).
+356	Not locked by hand.
+357	Delete
+358	Choose at least one app
+359	Locking more than {1} apps (a group of apps)
+360	Locked apps
+361	That is the most groups there can be
+362	Apps to lock (up to {1} free)
+363	Apps in the group
+364	Strict: no way past until it ends
+365	Strict: no way past (Pro)
+366	Locked group
+367	New locked group
+368	Lock apps
+369	No apps yet.
+370	and {1} more
+371	Up to {1} apps in a group
+372	Apps to lock
+373	Done
+374	You have used it for {1} today.\nYour limit is {2}.
+375	Right now: {1}.\nThis is a focus time.
+376	This is a focus time.
+377	Right now: {1}.\nIs this the best use of the next few minutes?
+378	Take a breath.\nIs this what you meant to open?
+379	Strong lock
+380	Shown while the strong lock is on
+381	Strong lock is on
+382	Holding locked and paused apps. Tap to change.
+383	a locked group
+384	Strictly locked  ·
+385	Locked  ·
+386	Go back
+387	Open anyway
+388	Opening the lock screen…
+389	This lock is strict. There is no way past it until it ends.
+390	To break this lock, open the app from the Dinacharya Launcher home screen.
+391	You can open it in {1} s
+392	You can open it now.
+393	Your home screen
+394	Change the look
+395	Good night
+396	Good morning
+397	Good afternoon
+398	Good evening
+399	Signed in as {1}. Open Backup.
+400	Not signed in. Open Backup.
+401	{1} settings still to do
+402	Setup
+403	1 setting still to do
+404	Open the setup guide
+405	Take the tour
+406	NOW{1}
+407	{1} – {2}   ·   {3} left
+408	NOW
+409	Free time
+410	Next:  {1}  at {2}  (in {3})
+411	Alarms are off
+412	Nothing will ring until you turn them on. When a slot starts you hear an alarm and answer: continue as planned, or change it.
+413	Turn on alarms
+414	Alarms need your attention
+415	Allow: {1}.
+416	The alarm set for {1} never reached the app. The phone may be stopping it.
+417	Fix now
+418	Next alarm
+419	None planned
+420	Every slot has its bell off.
+421	Test
+422	Tip: allow background use so alarms are never late. Tap to open.
+423	Today's goals
+424	Dinacharya Launcher closed unexpectedly last time
+425	Sorry about that. Tap Copy details and send them to the developer so it can be fixed.
+426	Copy details
+427	Dismiss
+428	Dinacharya problem report
+429	Details copied
+430	Dinacharya Launcher is not your home app any more
+431	The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Launcher your home app again?
+432	Make it my home app
+433	Stop asking
+434	Open Settings, then Apps, Default apps, Home app
+435	Insights
+436	How your days are going
+437	Reports
+438	Every day, saved
+439	Performance and reports
+440	Could not open Performance
+441	Today so far
+442	Plan kept
+443	Focus
+444	Daily goals
+445	＋  Add a goal
+446	Time by type today
+447	Your plan has {1} of it today.
+448	Planned today: {1}.
+449	Add an activity type first (Routine tab)
+450	Type
+451	Every day, at least
+452	Goal for {1}
+453	New daily goal
+454	A goal needs at least 5 minutes
+455	Goal set: {1}, {2} a day.
+456	Goal removed.
+457	Automatic: {1}
+458	Automatic (the phone's language)
+459	Language
+460	That set the lock screen only. Open the wallpaper step again and choose the home screen too.
+461	Make this your home app
+462	Swipe up: all apps  ·  Tap: dashboard  ·  Hold: settings
+463	No camera app found
+464	No phone app found
+465	That app could not be opened.
+466	Search apps
+467	Open the dashboard
+468	Add a pause
+469	Change the pause
+470	Hide from the list
+471	Hidden. You can show it again in the home screen settings.
+472	App info
+473	Could not open the app info.
+474	The home screen could not start.\nYour apps are fine. Try again, or pick another home app.
+475	Try again
+476	Change home app
+477	Open Dinacharya Launcher
+478	Auto
+479	Dark
+480	Light
+481	Small
+482	Medium
+483	Large
+484	Huge
+485	‹  Back
+486	Home screen
+487	Nothing
+488	Change
+489	Home app
+490	A calmer home screen
+491	Dinacharya Launcher is your home app
+492	Not your home app yet
+493	Pressing Home shows this screen.
+494	Press Try it to look first.
+495	Set
+496	The Dinacharya Launcher wallpaper is on
+497	Only the lock screen has it
+498	Wallpaper not in place yet
+499	Your day shows on the home screen, lock screen and recent apps.
+500	On Android’s preview, choose Home screen (or both).
+501	Android asks you to confirm once.
+502	Try it now
+503	A short walk through what the app does
+504	Start
+505	Check phone settings
+506	Permissions and settings the app needs
+507	Swipes
+508	Shortcuts
+509	Swipe left
+510	Swipe right
+511	Swipe left opens
+512	Swipe right opens
+513	Look
+514	How it looks
+515	Change what the home screen shows
+516	Colours of the list of all apps and the pause screen
+517	Text size in the list of all apps
+518	Open an app when only one matches
+519	Open the keyboard in the list of all apps
+520	Strict pause, {1} s
+521	Short pause, {1} s
+522	·  limit {1} a day
+523	·  also outside focus times
+524	·  needs Pro
+525	·  Pro part off
+526	A pause before apps open
+527	Pause during
+528	Short pause
+529	Strict pause
+530	Strict pause (Pro)
+531	Apps with a pause
+532	Edit
+533	Add a pause for an app
+534	Add a pause for
+535	See Pro
+536	Usage access
+537	Needed to count the minutes for daily limits
+538	Locked groups
+539	Lock a group of apps for a time
+540	Lock apps for a time
+541	·  strict
+542	·  only {1} held, needs Pro
+543	·  strict part off
+544	Add a locked group
+545	More than one lock
+546	Hold locks and pauses everywhere
+547	Lets Dinacharya Launcher see which app is in front
+548	Display over other apps
+549	Lets the lock screen appear over an app
+550	Hidden apps
+551	Apps kept out of the list
+552	Show some again
+553	At the home screen
+554	Reset these settings
+555	A strict lock is holding
+556	The settings cannot be reset while a strict lock holds. It ends at {1}.
+557	Reset the home screen?
+558	This clears the swipes, the look, the hidden apps, the pause rules and the locked groups. Your routine and reports are not touched.
+559	Reset
+560	Mon
+561	Tue
+562	Wed
+563	Thu
+564	Fri
+565	Sat
+566	Sun
+567	No days
+568	tomorrow {1}
+569	Locked until {1}
+570	Next: {1}
+571	Not scheduled
+572	Strictly locked  ·  {1}
+573	Locked  ·  {1}
+574	Until {1}
+575	Break the lock
+576	{1} left
+577	The lock has ended.
+578	Open {1}
+579	A lock is a promise to yourself. Wait a moment before you break it.
+580	Type this to break the lock
+581	Not the same yet. Check each word.
+582	Type it here
+583	Home
+584	Routine
+585	You’re all set
+586	Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.
+587	One more step: make Dinacharya Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.
+588	Stay here
+589	Go to my home screen
+590	Your video pass has ended
+591	UNDO
+592	Could not save. Please try again.
+593	Undone
+594	Your pass for {1} has ended. {2} you made with it went back to the free version. What you had before is untouched. Dinacharya Pro keeps such things for good.
+595	{1} changes
+596	1 change
+597	Wait
+598	Quick sum
+599	Type a sentence
+600	Breathe
+601	Say why
+602	Count down a few seconds
+603	Solve a simple sum to open the app
+604	Type a short sentence on purpose
+605	Take slow breaths with a moving circle
+606	Pick why you are opening it
+607	I choose to open this app
+608	I am in control of my time
+609	This can wait a few minutes
+610	I am opening this on purpose
+611	I will come back to my day
+612	I need it for something specific
+613	I am bored
+614	It is just a habit
+615	I am avoiding something
+616	Boredom passes. Stand up and stretch for a minute, then decide.
+617	Habits fade once you notice them. Take one slow breath first.
+618	Do the smallest next step of your task for two minutes. Then decide.
+619	Open anyway in {1}
+620	Skip the challenge in {1}
+621	Skip the challenge
+622	Sum 1 of {1}
+623	Solve it to open
+624	Your answer
+625	Right! One more.
+626	Sum {1} of {2}
+627	Not quite. Try again.
+628	Check
+629	Type this to open it
+630	Breathe in
+631	Breath 1 of {1}
+632	Breathe out
+633	Breath {1} of {2}
+634	Why are you opening it?
+635	Open in {1}
+636	Open it
+637	This phone has no save dialog. Use Share instead.
+638	could not open the file
+639	PDF saved
+640	Could not save the PDF: {1}
+641	no folder
+642	Share report
+643	Could not make the PDF: {1}
+644	Week
+645	Week · Pro
+646	Days
+647	Reading your day…
+648	The weekly view is part of Pro
+649	The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.
+650	Could not read the day: {1}
+651	Allow usage access to see phone time
+652	Save PDF
+653	Share PDF
+654	No finished days yet. After your first full day, a report is saved here and the week chart starts.
+655	No saved days yet. A report is saved on this phone each time a schedule day ends.
+656	Phone {1}
+657	Phone not measured
+658	·  backed up
+659	·  not backed up yet
+660	{1}h {2}m
+661	{1}m
+662	Alarms and reminders show up here, also over the lock screen.
+663	Alarms on
+664	Rings when a slot of your day starts and asks one question.
+665	Turn on
+666	Rings on the minute a slot starts, not minutes late.
+667	Phone-use time (optional)
+668	Shows your phone time and counts daily app limits. Read on this phone only.
+669	Greyed out or “Restricted setting”?
+670	Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.
+671	Open Android’s battery list
+672	Your phone's maker stops apps in the background unless you allow it.
+673	Make Dinacharya Launcher your home app
+674	Pressing Home shows your day.
+675	Put the Dinacharya Launcher wallpaper in place
+676	Only the lock screen has it. On Android’s preview, choose Home screen (or both).
+677	Shows your day on the lock screen and in recent apps. Android asks you to confirm once.
+678	Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.
+679	Google said: {1}
+680	Google does not recognise this app (developer error 10). The package name or SHA-1 registered in Google Cloud does not match this app, or the Android client is in another project. Tap “Check setup”.{1}
+681	No internet connection. Try again when you are online.{1}
+682	{1}\n\n(Code {2}){3}
+683	Google Play services cannot do this sign-in on this phone (code 17). Use “Sign in with a code”.{1}
+684	Google sign-in failed (code {1}).{2}
+685	Google sign-in failed{1}
+686	Google sign-in could not start.
+687	This phone's Google Play services could not start the sign-in. Use “Sign in with a code” instead.
+688	Google needs you to sign in again. Open Backup and tap Sign in.
+689	Google sign-in failed.
+690	Google sign-in took too long. Will try again later.
+691	Interrupted.
+692	Google Play services are not available on this phone.
+693	Alarm at {1}. You sleep {2}.
+694	Nothing changes tomorrow.
+695	A delay over {1} is too long to make up.
+696	Alarm at {1}. You sleep the full {2}.
+697	Every slot moves {1} later. Bedtime stays at {2}.
+698	Not enough rest or free time to give back {1}. Pick another option.
+699	No slot needs changing.
+700	The extra sleep would cover your whole morning. Pick another option.
+701	Later slots keep their normal times.
+702	Your day starts with "{1}" at {2}.
+703	{1}→{2} min
+704	Shortened: {1}.
+705	Dropped: {1}.
+706	ADJUSTED FOR TODAY
+707	WAKE {1}   FIRST TASK {2}   {3}
+708	BED
+709	END
+710	PHONE TODAY
+711	TAKEN OFF
+712	TODAY ONLY
+713	NOW  ·  {1} left
+714	The purchase did not go through. You were not charged.
+715	Thank you! Dinacharya Pro is on.
+716	Your payment is pending. Pro turns on as soon as it goes through.
+717	Pro is not available right now. It is sold through Google Play, so install the app from there, check your connection and try again.
+718	Could not open Google Play. Try again in a moment.
+719	Checking Google Play…
+720	Home screen, alarms, reports of today, backup
+721	Everything
+722	Today and the last {1} days
+723	Every saved day, the weekly view and tips
+724	Up to {1} apps, a short wait
+725	Any number of apps, strict pauses, daily limits, and playful pauses (a sum, a sentence, breathing, say why)
+726	Pause before an app
+727	Up to {1} apps
+728	Groups of apps, any number of locks, and strict locks
+729	One routine
+730	Weekday, weekend and exam-day routines
+731	Goals and type totals
+732	Not included
+733	Daily goals with streaks
+734	Colour looks of the home screen
+735	The first look
+736	All the looks
+737	Ads
+738	Small ads in the dashboard
+739	No ads
+740	You have Pro. Thank you!
+741	One purchase, no subscription. Paid once through Google Play.
+742	Get Pro for {1}
+743	Get Pro
+744	The price comes from Google Play. It shows here once Play answers, and Pro can only be bought in a copy of the app that was installed from Google Play.
+745	Switched on for testing on this phone.
+746	Try it first
+747	Watch short videos, use Pro features for a while
+748	Pick a feature, then choose how many short videos to watch: 1 video opens just that feature for a day, 2 videos for 3 days, 3 videos the whole group it is in (all the pauses, say). Each feature has its own video and its own time, so opening one never opens another. Nothing is charged. When the time is up, what you set up with it goes back to the free version (Pro keeps it for good).
+749	{1} is part of Pro.
+750	Open it free
+751	What is free, and what Pro adds
+752	Free:  {1}
+753	Pro:  {1}
+754	Restore my purchase
+755	Tied to your Google Play account, so it comes back on a new phone. Refunds follow Google Play's rules. If Pro ever ends (a refund, say), nothing you made is taken away: a routine, a lock or a pause that goes past the free limit stays saved and starts working again with Pro. A video pass is different: when its time is up, what you set up with it goes back to the free version.
+756	{1} is part of Pro, which also removes the ads.
+757	{1} is open now. To finish, you also need: {2}. It has its own video, or it is part of Pro, which also removes the ads.
+758	Part of Pro
+759	{1}\n\nOr watch short videos to use it free. You choose how many:
+760	When the time is up, what you set up with it goes back to the free version.
+761	Only the videos you watch to the end count, and stopping early still keeps what you earned. Each thing you open has its own video and its own time.{1}
+762	Watch videos: open {1} free
+763	{1}: open until {2}.
+764	Keep {1} for 3 days: watch 1 more video
+765	That report is no longer on the phone
+766	In your Google Drive backup.
+767	Goes into your Google Drive backup next time it runs.
+768	Tip: sign in under Backup to keep every day in your Google Drive.
+769	Made on your phone by Dinacharya Launcher  ·  page {1} of {2}
+770	Time by activity type, so far
+771	Time by activity type
+772	Suggestions for tomorrow
+773	TODAY SO FAR
+774	DAILY REPORT
+775	{1} to {2}   ·   {3}
+776	Updated {1}
+777	How the score is made
+778	{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.
+779	No slot has been answered yet.
+780	Turn on alarms to measure this.
+781	Phone in use for {1}% of task time ({2} of {3}).
+782	Not enough task time yet.
+783	Allow usage access to measure this.
+784	{1} late
+785	{1}, slept {2} of a planned {3}.
+786	On time
+787	Measured after bedtime.
+788	Answer the bedtime alarm to measure this.
+789	Phone use
+790	Phone use was not available. Allow usage access in the app to include it.
+791	{1} during task time ({2}% of it)
+792	{1} in the hour before bed
+793	Bars: phone use each hour.  Strip: your plan by type.
+794	Top apps
+795	Focus at the home screen
+796	times you went back after the pause
+797	times you opened the app anyway
+798	Paused most: {1}
+799	Time planned and kept
+800	Planned
+801	{1} so far
+802	not tracked
+803	Task
+804	Rest
+805	Meal
+806	Personal
+807	Not kept
+808	Average per day. Slots you kept, or that had no alarm to ask you, count as done.
+809	Slots you kept, or that had no alarm to ask you, count as done.
+810	·   went to sleep {1}
+811	·   wake-up {1}
+812	Slept {1} of a planned {2}.
+813	Not recorded yet.
+814	Not recorded. Answer the bedtime alarm and the app will track it.
+815	You asked for more time {1} ({2} in all).
+816	Your day, slot by slot
+817	TIME
+818	SLOT
+819	STATUS
+820	PHONE
+821	LAST DAYS
+822	Your week
+823	Average score
+824	Phone per day
+825	Late to bed, average
+826	Daily score
+827	Phone time per day
+828	Most reliable: {1}, kept {2}% of the time.
+829	Needs attention: {1}, kept {2}% of the time.
+830	Days with a score of 70 or more: {1} of {2}.
+831	Habits appear after a few answered days.
+832	Suggestions
+833	Open Settings, Apps, Dinacharya Launcher
+834	Android is holding this setting back
+835	Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.
+836	Teal
+837	Sunset
+838	Ocean
+839	Graphite
+840	My routine
+841	Study
+842	Revision
+843	Practice
+844	Work
+845	Nap
+846	Exercise
+847	Reading
+848	Family time
+849	{1}h
+850	Wake up & freshen up
+851	Yoga & stretching
+852	Breakfast
+853	Morning focus block
+854	Short break
+855	Reading & notes
+856	Tea break
+857	Practice problems
+858	Lunch
+859	Power nap
+860	Project work
+861	Walk & tea
+862	Evening walk
+863	Dinner
+864	Review & plan tomorrow
+865	Family & free time
+866	Wind down
+867	Start of day
+868	Set one time, the day follows
+869	Wake-up time
+870	First task time
+871	I wake up at
+872	Slots
+873	Tap a name to rename it, ⋮ for more
+874	Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. The day keeps its length: minutes only move from one slot to another.
+875	＋  Add slot
+876	Add rests
+877	Paste from web app
+878	Reset to sample
+879	Activity types
+880	Give a slot a type
+881	A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.
+882	The bells on the slots below will not ring until you turn alarms on.
+883	Turn them on so the bells on your slots ring when a slot starts?
+884	＋ New
+885	＋ Weekend routine
+886	Want a different day on weekends or exam days? Add another routine and pick its days.
+887	: uses {1}
+888	: uses this routine
+889	Not used on any day yet: tap the days that should follow it.
+890	Rename
+891	Every day needs a routine. Pick another routine, then tap this day to give it to that one.
+892	{1} now follows “{2}”.
+893	Weekday and weekend routines
+894	Exam day
+895	Weekend
+896	Copy of “{1}”
+897	Name
+898	Start from
+899	You can change its slots and start time after, and pick the days it is used on.
+900	New routine
+901	Create
+902	Rename routine
+903	Delete “{1}”?
+904	Its days go back to “{1}”. Its slots are deleted.
+905	Deleted “{1}”.
+906	my first task starts at
+907	Over by {1}. Your sleep runs past the next wake-up.
+908	Unplanned time: {1} of the 24 hours.
+909	Your slots add up to exactly 24 hours.
+910	Wake-up {1}   ·   First task {2}   ·   {3}\n{4}
+911	Add a Task slot first
+912	Type {1}. Tap to remove.
+913	＋ Add
+914	No slot uses this type.
+915	Its daily goal is removed too.
+916	Remove “{1}”?
+917	Removed “{1}”.
+918	e.g. Maths
+919	Type name
+920	New {1} type
+921	Add
+922	Write a name for the type
+923	“{1}” was already there
+924	Added “{1}” under {2}
+925	Drag to move this slot
+926	Slot name
+927	Length. Tap to type the minutes.
+928	5 minutes shorter. Hold for 30.
+929	5 minutes longer. Hold for 30.
+930	Alarm on for “{1}”
+931	No alarm for “{1}”
+932	More: add below, note, duplicate, delete
+933	Add a slot below
+934	Add a note
+935	Edit the note
+936	Duplicate (splits this slot in two)
+937	Alarms are off. Tap to turn them on.
+938	Alarm on. Tap to switch off for this slot.
+939	Alarm off. Tap to switch on for this slot.
+940	Minutes (1 to 1440)
+941	Length of “{1}”
+942	Write a number of minutes
+943	Use 1 to 1440 minutes
+944	e.g. Polity chapter 4, then 20 practice questions
+945	Shown on this slot and on its alarm.
+946	Note for “{1}”
+947	Note removed.
+948	No type
+949	＋ New type…
+950	Moved “{1}”.
+951	Keep at least one slot
+952	Its {1} stay in your day. Where should they go?
+953	Share them out over the other slots
+954	This slot is too short to split
+955	Split “{1}” into two slots.
+956	It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.
+957	Name, e.g. Maths homework
+958	Kind
+959	Type (optional)
+960	or write a new type
+961	Minutes
+962	Take the minutes from
+963	This slot: “{1}”
+964	The next slot: “{1}”
+965	All the other slots (not Sleep)
+966	Up to {1} min can be taken from here.
+967	There is no room to take from here. Pick another source.
+968	Add a slot
+969	Give the slot a name, or pick a type.
+970	Write how many minutes it takes.
+971	It needs at least 1 minute.
+972	Only {1} min can be taken from there. Use fewer minutes or another source.
+973	There is no room to take from there. Pick another source.
+974	That did not fit. Try fewer minutes.
+975	the other slots
+976	Added “{1}”, {2} min, taken from {3}.
+977	No back-to-back tasks found
+978	No task has time to spare for a rest
+979	Reset “{1}”?
+980	Its slots are replaced with the sample day (wake-up 5:30 AM). You can undo this.
+981	“{1}” reset to the sample day.
+982	Copy your routine in the web app first
+983	Routine imported into “{1}”.
+984	Swipes, look, pause rules, hidden apps
+985	Permissions and settings the app needs, with a tick for each
+986	Home screen look and alarms
+987	Home screen look
+988	Colours, clock, phone time, spacing
+989	On or off, test alarm, phone checklist
+990	Permissions
+991	What the app may do, and why
+992	Support
+993	Help and problem report
+994	How things work, copy a report
+995	Ad privacy choices
+996	Change what you agreed to for ads
+997	About
+998	Version and developer
+999	‹  Settings
+1000	Theme
+1001	Night
+1002	Colours
+1003	On the home screen
+1004	24-hour clock
+1005	Show the time
+1006	Show phone screen time today
+1007	Allow usage access
+1008	Show “Developed by” mark
+1009	Spacing
+1010	Space at top
+1011	Space at bottom
+1012	Add top space if your lock screen shows a big clock, and bottom space for the app dock.
+1013	The {1} colours
+1014	Screen time is read on this phone only. Nothing is sent anywhere.
+1015	To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.
+1016	Dinacharya Pro ✓
+1017	Thank you for supporting the app.
+1018	This phone
+1019	Phone time on the home screen and in reports.
+1020	The alarm question, also on the lock screen.
+1021	Rings at the exact minute a slot starts.
+1022	Keeps alarms and backups on time on phones that stop apps.
+1023	{1} Not allowed yet.
+1024	Open the phone's Settings, then Apps, Dinacharya Launcher
+1025	Help
+1026	Quick guide
+1027	Dinacharya Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.
+1028	Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.
+1029	On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.
+1030	Weekdays and weekends
+1031	Turn alarms on from the Alarms card on Home. When one rings, say if you continue as planned or change the slot for today. If one does not ring, open Settings > Alarms: the checklist shows what is missing, and Ring a test alarm tries it in 10 seconds.
+1032	On Insights, set a daily goal for a type such as Study. Kept slots of that type fill it up; days in a row make a streak.
+1033	Undo
+1034	After deleting, moving or adding, a bar with Undo appears for a few seconds.
+1035	On Backup, sign in with Google and choose Daily, Weekly or Monthly. Restore on a new phone from the same tab.
+1036	Problem report
+1037	Copy problem report
+1038	No crash recorded.
+1039	No handled problems.
+1040	Report copied
+1041	Version {1}
+1042	Phone settings
+1043	Welcome
+1044	Check your phone settings
+1045	Let’s get your phone ready
+1046	A few settings so the alarms ring on time and the home screen works. Each one opens Android’s own screen and takes a moment. You can skip any of them.
+1047	Continue
+1048	Skip for now
+1049	That set the lock screen only. Tap Set again and choose the home screen too.
+1050	Everything is set.
+1051	Finish
+1052	{1} steps left.
+1053	1 step left.
+1054	Next step
+1055	Set up everything
+1056	That is past your alarm: there would be no sleep left.
+1057	This costs you {1} of sleep.
+1058	Sleep now: {1}. After {2}: {3}.
+1059	That is {1} short of the {2} you planned.
+1060	Under 6 hours of sleep makes tomorrow harder.
+1061	Already snoozed {1} today. With this: {2}.
+1062	Open Settings, Apps, Special access, Display over other apps
+1063	On. Locks and pauses are held wherever an app opens from.
+1064	Almost on: allow Usage access below.
+1065	Almost on: allow Display over other apps below.
+1066	Almost on: allow the two things below.
+1067	Off. Locks and pauses work when you open an app from this home screen.
+1068	Turn on alarms so the app can see which slots you keep.
+1069	Allow usage access to see your phone time and the apps behind it.
+1070	You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.
+1071	You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.
+1072	You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.
+1073	You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.
+1074	You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.
+1075	{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.
+1076	an app
+1077	The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.
+1078	You stopped yourself {1} times at the home screen. That is focus working.
+1079	{1} of your 24 hours are not planned. Add a block for that time.
+1080	Your blocks add up to {1} more than 24 hours. Shorten something.
+1081	Only {1}% of your awake time is rest. Short breaks between tasks help you stay focused.
+1082	You have kept {1} for {2} days in a row. It is a good place for your hardest work.
+1083	A solid day. Keep the same routine tomorrow.
+1084	Not enough days yet for suggestions. Keep the alarms on and check back in a few days.
+1085	＋  Add below
+1086	Delete  ✕
+1087	Your day, on your home screen
+1088	Swipe up for every app
+1089	Swipe and press
+1090	A routine that fits you
+1091	Alarms that ask
+1092	A pause before distractions
+1093	Lock apps for a while
+1094	See how your days go
+1095	Back up to your own Drive
+1096	Free, and Pro if you want more
+1097	Your day is the wallpaper
+1098	Last check
+1099	No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.
+1100	Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Launcher is in the list too: tap it for the dashboard.
+1101	Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.
+1102	Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.
+1103	Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.
+1104	Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.
+1105	Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.
+1106	A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.
+1107	Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.
+1108	The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.
+1109	Anything still missing from the setup is listed here. You can skip it now and come back from Settings.
+1110	Skip
+1111	Next
+1112	{1} of {2}
+1113	Everything is set
+1114	Your phone is ready.
+1115	Phone today  2h 05m
+1116	Wake up
+1117	Books
+1118	Calculator
+1119	Calendar
+1120	Clock
+1121	Contacts
+1122	Drive
+1123	Swipe up
+1124	for every app
+1125	All apps
+1126	Study starts now
+1127	Are you continuing, or changing the plan?
+1128	Bedtime
+1129	When did you go to sleep?
+1130	Social app
+1131	Right now: Study.
+1132	Is this the best use of
+1133	the next few minutes?
+1134	Open anyway in 7
+1135	Today's score
+1136	Phone use by hour
+1137	Study  5h 40m of 6h
+1138	5-day streak
+1139	Your own Google Drive
+1140	private to you
+1141	Daily, weekly
+1142	or monthly
+1143	Restore on a
+1144	new phone
+1145	Locked  ·  Social
+1146	Until 6:00 AM
+1147	4h 20m left
+1148	Shows when it
+1149	opens again
+1150	Wait, then type
+1151	a sentence
+1152	Strict locks (Pro)
+1153	can't be broken
+1154	Free
+1155	Today's report
+1156	Last 3 days
+1157	2 paused apps
+1158	2 locked apps
+1159	All saved days
+1160	Weekly view
+1161	Monthly or once, or a short video for a day
+1162	Time, date
+1163	and phone time
+1164	The slot you
+1165	are in
+1166	Every slot
+1167	of your day
+1168	Part of the
+1169	home screen
+1170	Allow usage access?
+1171	Greyed out?
+1172	Open Settings, then Apps, Special app access, Usage access
+1173	What you set up with it goes back to the free version then, unless you get Pro.
+1174	A video is already on its way.
+1175	That cannot be kept longer.
+1176	That is open already.
+1177	You have watched a lot of videos today. Try again tomorrow, or get Pro: it opens everything and removes the ads.
+1178	That is plenty for today
+1179	Videos are not ready yet. Check your connection and try again in a moment.
+1180	A video could not be started. Try again in a moment.
+1181	Getting a short video…
+1182	Getting the next video…
+1183	The video could not be shown. Try again in a little while.
+1184	There is no video to show at the moment. Try again in a little while. Nothing was used up and nothing was opened.
+1185	No video right now
+1186	The next video could not be found. You keep what you already earned.
+1187	Watch the whole video to open it. Nothing was opened.
+1188	The video could not be shown. Try again in a little while. Nothing was opened.
+1189	Video {1} of {2} watched
+1190	{1} more videos
+1191	Next video
+1192	Stop here
+1193	It could not be opened. Please try again.
+1194	Thank you for watching.\n{1}
+1195	This phone has no live wallpaper screen
+1196	Welcome to Dinacharya Launcher
+1197	A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.
+1198	Get started
+1199	It takes about a minute. Every step can be skipped.
+1200	Pick apps that pull you away.
+1201	When you open one, it waits a few seconds first, so you can go back or carry on.
+1202	When you open one from this home screen, it waits a few seconds first, so you can go back or carry on.
+1203	It never locks you out: Open anyway is always there.
+1204	To hold them whichever way they open, turn on the strong lock below.
+1205	Put the apps that eat your time in a group, then lock the group for hours you choose, on the days you choose, or just for the next hour.
+1206	Pick the apps that eat your time, then lock them for hours you choose, on the days you choose, or just for the next hour.
+1207	A locked app does not open until the lock ends.
+1208	A locked app does not open from this home screen until the lock ends.
+1209	You can break a lock by waiting 30 seconds and typing a sentence; a strict lock (Pro) cannot be broken.
+1210	1 app is hidden from the list of all apps and from search.
+1211	{1} apps are hidden from the list of all apps and from search.
+1212	1 pause today
+1213	{1} pauses today
+1214	You went back {1} and opened the app anyway {2}.
+1215	The day report keeps this count.
+1216	1 time
+1217	{1} times
+1218	Alarm at {1}. You sleep {2} instead of {3}.
+1219	1 older day is saved on this phone.
+1220	{1} older days are saved on this phone.
+1221	Opening days older than the last {1} days is part of Pro.
+1222	{1} of {2} goal
+1223	{1} of {2} goal ✓
+1224	{1} of {2} planned
+1225	1 closed day
+1226	{1} closed days
+1227	Made “{1}” for Saturday and Sunday.
+1228	Made “{1}”. Tap the days that should use it.
+1229	Bedtime {1}
+1230	Day ends {1}
+1231	1 slot uses it. It keeps its name and time and just loses the type.
+1232	{1} slots use it. They keep their name and time and just lose the type.
+1233	Add to the slot above: “{1}”
+1234	Add to the slot below: “{1}”
+1235	Deleted “{1}”. Its {2} min went to “{3}”.
+1236	Deleted “{1}”. Its {2} min were shared out.
+1237	1 rest added, taken from the tasks next to them.
+1238	{1} rests added, taken from the tasks next to them.
+1239	1 gap had no room.
+1240	{1} gaps had no room.
+1241	No ads, every day and week in reports, more pauses and locks, routines, goals, colours
+1242	No ads, every day and week in reports, more pauses and locks, routines, goals, colours. Or try features free with short videos
+1243	Used on 1 day. Tap a day to change.
+1244	Used on {1} days. Tap a day to change.
+1245	{1} colours, selected
+1246	{1} colours
+1247	Free: the home screen, alarms, today's report and the last three days, two paused apps and two locked apps.
+1248	Pro is one payment through Google Play, with no subscription.
+1249	Pro is one payment of {1} through Google Play, with no subscription.
+1250	It adds every saved day and the weekly view, strict and playful pauses, daily limits, groups of locked apps and strict locks, weekday and weekend routines, goals, every colour look, and no ads.
+1251	Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.
+1252	Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.
+1253	What you set up with it goes back to the free version when the time is up.
+1254	Dinacharya Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.
+1255	It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.
+1256	Next, Android's settings open. Find Dinacharya Launcher in the list and switch it on. You can switch it off there at any time.
+1257	If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.
+1258	{1} is open now.
+1259	Watch one more video to keep {1} open for 3 days.
+1260	Watch {1} more videos to keep {2} open for 3 days.
+1261	Watch one more video to open {1} for a day.
+1262	Watch {1} more videos to open {2} for a day.
+1263	Or stop here and keep what you have.
+1264	1 video
+1265	2 videos
+1266	3 videos
+1267	1 app
+1268	{1} apps
+1269	🔥 {1}-day streak.
+1270	{1} h a day
+1271	{1} h {2} min a day
+1272	Task time
+1273	Rest time
+1274	Meal time
+1275	Personal time
+1276	Sleep time
+1277	Hours
+1278	{1} for 3 days
+1279	{1} for a day
+1280	Mon {1}
+1281	Tue {1}
+1282	Wed {1}
+1283	Thu {1}
+1284	Fri {1}
+1285	Sat {1}
+1286	Sun {1}
+1287	You asked to start later. {1}
+1288	Your day starts. {1}
+1289	Start “{1}” now
+1290	Start “{1}” after
+1291	Continue “{1}” until
+1292	{1} min from now.
+1293	Starts at {1}.
+1294	{1}  ·  {2} to {3}
+1295	Still delay by {1} min
+1296	Your break started at {1}
+1297	Ready to get back to {1}?
+1298	Break extended until {1}
+1299	What would you like to do?
+1300	Start now
+1301	Start after
+1302	Start later
+1303	Continue the slot before until
+1304	Keep going
+1305	Other plan
+1306	Your day has started.
+1307	Time to start your day
+1308	Ready to start your day?
+1309	Start my day
+1310	Start with a delay of
+1311	Delay my start
+1312	Before you put it off, read this.
+1313	I am up. Start my day
+1314	Type this to put your day off
+1315	Your break is over
+1316	Ready to get back to work?
+1317	Back to work
+1318	5 more minutes
+1319	Time to get back to {1}. Tap to answer.
+1320	Time to get back to work. Tap to answer.
+1321	Good morning. Tap to start the day or put it off.
+1322	Time to start now. Tap to answer.
+1323	Slot questions (silent)
+1324	In 10 min
+1325	Vibrating alarms (backup)
+1326	The wake-up alarm rang for half an hour. Your schedule was not changed.
+1327	Made: {1}
+1328	video:
+1329	videos:
+1330	A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.
+1331	Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.
+1332	Shown before you put the start off:  “{1}”
+1333	Slots without a sound
+1334	Ask me about slots set to a silent notification
+1335	Start-of-day alarm
+1336	Put the start off by
+1337	Challenge before putting it off
+1338	No challenge
+1339	Solve three quick sums
+1340	Your own line to read (optional)
+1341	Leave empty to use the lines that come with the app, in your language
+1342	The apps are locked while a slot of one of these types is going on, and open again when it ends. A break, a slot you took off, and the time between slots do not lock.
+1343	Any {1}
+1344	Other {1}
+1345	Also lock during
+1346	Choose activity types
+1347	Hide the apps while they are locked
+1348	A locked app then does not show in the list of all apps or in search. It comes back when the lock ends.
+1349	Not locked by activity.
+1350	No daily schedule. Use Lock now, pick days, or lock during an activity type.
+1351	No daily times. This group locks during the activity types below.
+1352	app:
+1353	apps:
+1354	Lock during
+1355	On a break until {1}
+1356	You said you would start at {1}
+1357	To-do  {1}/{2}
+1358	Enjoy your break. Back at {1}
+1359	ON A BREAK
+1360	Tap it to add a to-do list for it.
+1361	Take a break
+1362	To-do
+1363	This slot is taken off, so it has no to-do list
+1364	This slot is almost over
+1365	Until this slot ends
+1366	How long a break?
+1367	A break cannot be taken now
+1368	On apps  {1}   ·   Without apps  {2}
+1369	🔥 {1}-day streak.  {2}
+1370	Apps: {1}
+1371	{1}   ·   Without apps  {2}
+1372	To-do for {1}
+1373	Only on days with {1}
+1374	Goal set: {1}, {2}  ·  {3}
+1375	＋  Goal for today
+1376	Under a minute
+1377	Time by type so far
+1378	counted so far
+1379	Slots so far
+1380	Time and apps in each slot
+1381	Break
+1382	Start put off
+1383	Given to the slot before
+1384	Carried on past its end
+1385	Tap to show or hide the apps used in this slot.
+1386	Phone today
+1387	Apps used most
+1388	No app used
+1389	Change the goal
+1390	All your goals
+1391	·   counts today
+1392	·   not today
+1393	Today only
+1394	Every other day
+1395	On chosen days
+1396	Any day with this activity
+1397	Nothing is left in today's schedule to set a goal for. Pick Every day instead.
+1398	Add a slot with an activity type first (Routine tab)
+1399	How often
+1400	Activity
+1401	At least
+1402	To-do list for today
+1403	New goal for today
+1404	New goal
+1405	Pick at least one day
+1406	There are no other activities to choose from
+1407	Count it only on days with…
+1408	·  hides its apps
+1409	{1} and {2}
+1410	{1}, {2} and {3} more
+1411	·  and during {1}
+1412	Locks during {1}
+1413	While you are on: {1}
+1414	{1}Opening days older than the last {2} days is part of Pro.
+1415	ON A BREAK  ·  back at {1}
+1416	+{1} more
+1417	Other
+1418	Tomorrow only
+1419	One day only
+1420	Only for {1}. After that day the usual routine comes back.
+1421	{1}. Change its slots below.
+1422	Routine moved to {1}.
+1423	Delete the routine for {1}?
+1424	Deleted the routine for {1}.
+1425	Type {1}. Every kind keeps it.
+1426	{1} slots use it. They keep their name and time and become “Other”.
+1427	When this slot starts: {1}. Tap to change.
+1428	start-of-day alarm, {1}
+1429	＋ One day only
+1430	Date
+1431	A routine for one day
+1432	Another date…
+1433	A routine that is followed on one date only, then the usual one comes back.
+1434	Which day
+1435	You can change its slots and start time after.
+1436	That day follows its usual routine again.
+1437	Time by type
+1438	“Other” stays: slots with no type of their own use it
+1439	1 slot uses it. It keeps its name and time and becomes “Other”.
+1440	notification with ring
+1441	notification with vibration
+1442	silent notification
+1443	no notification
+1444	Notification with ring
+1445	Notification with vibration
+1446	Silent notification
+1447	No notification
+1448	This is the start-of-day alarm: tap to undo
+1449	Make this the start-of-day alarm
+1450	Not the start-of-day alarm any more
+1451	The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.
+1452	A list can hold {1} items
+1453	Goal: {1}
+1454	Nothing yet. Add what you want to get done in this slot.
+1455	Add a to-do
+1456	These are for this day only. Nothing here repeats tomorrow.
+1457	Free: the home screen, alarms, today's report and the last three days, two paused apps and two locked apps. {1}It adds every saved day and the weekly view, strict and playful pauses, daily limits, groups of locked apps and strict locks, weekday and weekend routines, goals, every colour look, and no ads.{2}
+1458	{1} is open now.\n\n{2}\n\nOr stop here and keep what you have.
+1459	Well begun is half done.
+1460	Small steps every day add up to big change.
+1461	The hardest part is getting up. You have already done it.
+1462	Choose what you want most over what you want right now.
+1463	Your future self is watching. Make them proud.
+1464	Start now. You can polish it later.
+1465	One focused hour today beats ten good intentions.
+1466	Rest was for the night. The morning is for action.
+1467	You do not have to feel ready. You only have to begin.
+1468	Every morning is a fresh page. Write something worth reading.
+1469	Progress, not perfection.
+1470	The day belongs to those who start it.
+1471	Five more minutes of sleep will not help your goals. Five minutes of work will.
+1472	Be the person your plan needs today.
+1473	Wake up with a purpose and the day will make room for it.
+1474	I am choosing to put my day off
+1475	My plan is waiting for me
+1476	I could start right now
+1477	I am putting this off on purpose
+1478	Later is my choice, not the plan
+1479	hours
+1480	minutes
+1481	{1}, only on days with {2}
+1482	Replaced the routine for {1}. Change its slots below.
+1483	Made a routine for {1}. Change its slots below.
+1484	Back at {1}.
+1485	Back at {1}
+1486	, when this slot ends
+1487	Other options
+1488	Delay the start
+1489	More time
+1490	Rest for
+1491	Add this time
+1492	About this backup
+1493	How often, and over which network
+1494	For a new phone, or after reinstalling
+1495	A short code, if the account list does not open
+1496	Still to allow: {1}
+1497	All set
+1498	A preview, and the button to change its look
+1499	Your to-do list
+1500	{1} of {2} done
+1501	Start the break
+1502	1 slot  ·  {1}
+1503	{1} slots  ·  {2}
+1504	1 type
+1505	{1} types
+1506	1 goal, with how it repeats
+1507	{1} goals, with how they repeat
+1508	Phone use by hour, and the apps used most
+1509	{1} apps have a pause
+1510	1 app has a pause
+1511	{1} apps are hidden
+1512	1 app is hidden
+1513	{1} locks
+1514	1 lock
+1515	Help and checks
+1516	Colours, text size and the keyboard in the list of all apps
+1517	A pause before apps open: none yet
+1518	How it works
+1519	How locks work
+1520	On: holds locks and pauses everywhere
+1521	Off: locks hold only from this home screen
+1522	No pauses so far today.
+1523	Less
+1524	More
+1525	Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.
+1526	How to edit slots
+1527	More tools
+1528	Study, Exercise, Meal and the rest, by kind
+1529	Details
+1530	details shown. Tap to hide.
+1531	details hidden. Tap to show.
+1532	expanded
+1533	collapsed
+1534	Clock, phone screen time, the “Developed by” mark
+1535	Space at the top and at the bottom
+1536	Nothing written down
+1537	Some problems were written down
+1538	“{1}” will not come back on other days. Where it already is stays as it is.
+1539	Up to {1} things can repeat
+1540	tap to stop repeating
+1541	Stop repeating this?
+1542	Stop repeating
+1543	Keep it
+1544	Repeat
+1545	Does not repeat
+1546	A to-do is for this day only, unless you set it to repeat with the ↻ button.
+1547	{1}–{2} of {3}
+1548	Choose a monthly plan or pay once for life. Paid through Google Play.
+1549	Your monthly plan is active. It renews every month until you cancel it in Google Play.
+1550	Monthly plan
+1551	Lifetime plan
+1552	{1} a month
+1553	{1} once
+1554	Pro for as long as you subscribe. Renews every month; cancel any time in Google Play.
+1555	Pay once and keep Pro for good.
+1556	Subscribe monthly
+1557	Get lifetime Pro
+1558	Manage subscription
+1559	If you buy lifetime, cancel the monthly plan in Google Play so it does not renew.
+1560	Pro is a monthly plan or one payment for life, through Google Play.
+1561	Pro is {1} a month, or {2} once for life, through Google Play.
+1562	Free with small ads. Dinacharya Pro, monthly or for life, removes the ads and unlocks the extras.
+1563	Alarm volume
+1564	The phone's alarm volume is turned right down, so an alarm would not make a sound.
+1565	Open Settings, Sound, and turn the alarm volume up
+1566	{1} of {2} shakes
+1567	0 of {1} shakes
+1568	To turn this alarm off, solve three quick sums.
+1569	To turn this alarm off, take a short pause and breathe.
+1570	To turn this alarm off, shake your phone.
+1571	To turn this alarm off, type a short sentence.
+1572	Another quote
+1573	Take the day off
+1574	Enjoy your day off.
+1575	Type this to start your day
+1576	Take a short pause
+1577	The alarm stops when the last breath is done. Leaving this screen starts the breaths again.
+1578	This phone cannot tell when it is shaken, so here are three sums instead.
+1579	Shake your phone
+1580	Hold it firmly and shake it up and down. The alarm stops after the last shake.
+1581	Plan your day?
+1582	Your day is off
+1583	Plan your day now, later, or leave it?
+1584	No alarm rings until you plan your day again.
+1585	Plan now
+1586	Leave it
+1587	Enjoy your day off. Your alarms are back tomorrow.
+1588	Your day is off. Plan it now, later, or leave it. Tap to answer.
+1589	No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.
+1590	In {1} hours
+1591	This evening, {1}
+1592	Take the rest of today off?
+1593	Take it off
+1594	The day could not be taken off
+1595	Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?
+1596	In 1 hour
+1597	Ask me again
+1598	“{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.
+1599	Start “{1}” after a while
+1600	Finish “{1}” early?
+1601	Back at {1}, and “{2}” goes on.
+1602	“{1}” starts at {2}.
+1603	Start “{1}” later
+1604	“{1}” has started
+1605	Enjoy your break. “{1}” goes on at {2}
+1606	“{1}” starts at {2}
+1607	this slot
+1608	the next slot
+1609	The next slot
+1610	Take a break first
+1611	Take the rest of today off
+1612	That cannot be done now
+1613	Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.
+1614	Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.
+1615	Today’s quote:  “{1}”{2}
+1616	To turn the alarm off and start the day
+1617	Just tap Start my day
+1618	Take a short pause (four slow breaths)
+1619	Shake the phone
+1620	The alarm keeps ringing until it is done. A phone that cannot sense a shake asks for the sums instead.
+1621	Show a motivating quote
+1622	Offer “Take the day off”
+1623	Locked only while a {1} slot is going on, {2} from {3} to {4}.
+1624	Locked in the times above, and also whenever a {1} slot is going on.
+1625	Locked {1}, {2} to {3}, but only during the activity types below.
+1626	Only when both hold: the times above and these activity types
+1627	Also lock in library mode
+1628	While library mode is on, these apps are locked too, whatever the times and activity types say.
+1629	Locks during {1}, {2}
+1630	Locked until library mode is switched off
+1631	·  and in library mode
+1632	Locks in library mode
+1633	Library mode is on
+1634	Until library mode is switched off
+1635	Break until {1}   ·   {2} left
+1636	Then back to {1}, which ends at {2}
+1637	Starts at {1}   ·   in {2}
+1638	It was to start at {1}, and ends at {2}
+1639	Started late, at {1} instead of {2}
+1640	Started early, at {1} instead of {2}
+1641	Carried on, so it ends at {1} instead of {2}
+1642	Finished early, at {1} instead of {2}
+1643	DAY OFF
+1644	STARTING LATER
+1645	Enjoy your day off
+1646	No alarm will ring until you plan the day again, or tomorrow.
+1647	Plan the day
+1648	Back to my schedule
+1649	Your schedule is back. The alarms ring again.
+1650	Finish early
+1651	Library mode
+1652	On
+1653	Off
+1654	Every alarm only vibrates, with no sound.
+1655	Keeps every alarm silent, with vibration only, for the library, a class or an exam.
+1656	Turn off
+1657	1 hour
+1658	2 hours
+1659	4 hours
+1660	On until {1}
+1661	Off. Next: {1}
+1662	On until you switch it off
+1663	For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.
+1664	It runs from {1} into the next morning, until {2}.
+1665	Turn it on by itself at fixed hours
+1666	Off, by the clock
+1667	Pick at least one day, or it never comes on.
+1668	Delayed start
+1669	Day off
+1670	Make the schedule for the rest of today, then save it
+1671	STARTS AT  {1}
+1672	LIBRARY MODE
+1673	DAY OFF  ·  no alarms
+1674	STARTED LATE
+1675	RAN LONGER
+1676	STARTED EARLY
+1677	FINISHED EARLY
+1678	Open Google Play, then your profile picture, Payments and subscriptions, Subscriptions.
+1679	{1} (build {2})
+1680	I am awake and ready to begin
+1681	Today I do what I planned
+1682	I start my day on purpose
+1683	A good day begins right now
+1684	I rise and I start
+1685	{1}, {2} to {3}.
+1686	{1}, {2} to {3}
+1687	The journey of a thousand miles begins with a single step.
+1688	It does not matter how slowly you go as long as you do not stop.
+1689	Arise, awake, and stop not till the goal is reached.
+1690	Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.
+1691	If you want to shine like a sun, first burn like a sun.
+1692	Look to this day, for it is life, the very life of life.
+1693	At dawn, when you have trouble getting out of bed, tell yourself: I have to go to work as a human being.
+1694	Begin at once to live, and count each separate day as a separate life.
+1695	While we are postponing, life speeds by.
+1696	The early morning has gold in its mouth.
+1697	You may delay, but time will not.
+1698	Lost time is never found again.
+1699	Energy and persistence conquer all things.
+1700	We are what we repeatedly do. Excellence, then, is not an act, but a habit.
+1701	Do what you can, with what you have, where you are.
+1702	It always seems impossible until it is done.
+1703	Courage is not the absence of fear, but the triumph over it.
+1704	Start where you are. Use what you have. Do what you can.
+1705	Make each day your masterpiece.
+1706	Success is the sum of small efforts, repeated day in and day out.
+1707	How we spend our days is, of course, how we spend our lives.
+1708	Do not watch the clock; do what it does. Keep going.
+1709	Discipline is the bridge between goals and accomplishment.
+1710	The only way to do great work is to love what you do.
+1711	Small deeds done are better than great deeds planned.
+1712	What you do today can improve all your tomorrows.
+1713	A year from now you may wish you had started today.
+1714	We must use time as a tool, not as a couch.
+1715	The key is not to prioritize what is on your schedule, but to schedule your priorities.
+1716	Each day is a little life.
+1717	With the new day comes new strength and new thoughts.
+1718	The sun itself is weak when it first rises, and gathers strength and courage as the day goes on.
+1719	Nothing will work unless you do.
+1720	Happiness depends upon ourselves.
+1721	and
+1722	Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.
+1723	Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.
+1724	Lock by
+1725	Time
+1726	Time + activity
+1727	Time or activity
+1728	Locked at the hours you set, whatever you are doing.
+1729	Locked whenever a slot of the types you pick is going on, at any hour.
+1730	Locked only when a slot of the types you pick is going on inside the hours you set.
+1731	Locked in the hours you set, and also whenever a slot of the types you pick is going on.
+1732	More options
+1733	No activity types chosen yet.
+1734	A break, a slot you took off and the time between slots do not lock.
+1735	Choose at least one activity type
+1736	Locked while a {1} slot is going on.
+1737	Phone use in slots
+1738	Off. Mark the phone use that is not part of a slot's activity
+1739	On. Every app counts as phone use
+1740	On. Apps chosen for 1 activity
+1741	On. Apps chosen for {1} activities
+1742	See when you pick up the phone during a slot. The home screen marks it with the exact times and the reports count it. Apps you choose for an activity are part of it and are never marked.
+1743	Show phone use during slots
+1744	Needed to see which apps are used, and when
+1745	Apps that are part of an activity
+1746	Choose for each activity the apps it needs (a notes app for Study, say). Any other app used during that activity's slot is marked. This app is always part of the slot.
+1747	No apps chosen yet
+1748	1 activity has apps
+1749	{1} activities have apps
+1750	No apps chosen
+1751	Choose
+1752	Up to {1} apps for one activity
+1753	Apps for {1}
+1754	Up to {1} activities can have apps
+1755	This clears the swipes, the look, the hidden apps, the pause rules, the locked groups and the phone use choices. Your routine and reports are not touched.
+1756	Slot analysis
+1757	How each slot went
+1758	No slot has run yet, so there is nothing to look at.
+1759	Focus is the share of a slot's time with no other phone use. Apps chosen for an activity do not count against it.
+1760	Time devoted
+1761	Other phone use
+1762	Longest focus
+1763	By slot
+1764	By activity
+1765	selected
+1766	not selected
+1767	No activity has run yet.
+1768	1 other slot has not started or was taken off.
+1769	{1} other slots have not started or were taken off.
+1770	focus
+1771	{1}% focus
+1772	Phone use was not available
+1773	Devoted {1} of {2}
+1774	In the slot
+1775	Timeline
+1776	No other phone use in this slot.
+1777	Red marks show other phone use.
+1778	Other phone use, with the exact times
+1779	Showing the latest {1} of {2}.
+1780	The exact times were not saved for this day.
+1781	Apps used in this slot
+1782	Time in slots
+1783	Interruptions
+1784	Apps used in these slots
+1785	Phone in total
+1786	{1} of the phone time was in apps chosen for this activity.
+1787	Timeline of the slot: no other phone use
+1788	Timeline of the slot: 1 stretch of other phone use
+1789	Timeline of the slot: {1} stretches of other phone use
+1790	Devoted {1}
+1791	No other phone use
+1792	Longest focus {1}
+1793	Other phone use {1}
+1794	Devoted {1}  ·  No other phone use
+1795	Devoted {1}  ·  Other phone use {2}
+1796	Focus, slot by slot
+1797	{1}  +{2} more
+1798	What I noticed
+1799	Try this
+1800	Watch
+1801	Set up
+1802	{1} need attention
+1803	{1} going well
+1804	{1} not set up yet
+1805	A slot you often take off
+1806	A slot you often rename
+1807	Late to bed
+1808	Phone during a task
+1809	Phone before bed
+1810	One app takes the most
+1811	Pauses that are skipped
+1812	You stopped yourself
+1813	Time that is not planned
+1814	A plan that is too long
+1815	Little time to rest
+1816	A habit that works
+1817	A solid day
+1818	Not enough days yet
+1819	You took off {1} on {2} of the last {3} days.
+1820	You renamed {1} to {2} on {3} days.
+1821	You went to sleep about {1} late on average over the last {2} nights.
+1822	You spent {1} on your phone during {2} ({3}% of the block).
+1823	You used the phone for {1} in the hour before bed.
+1824	{1} took {2}, {3}% of your phone time.
+1825	The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.
+1826	You stopped yourself {1} times at the home screen.
+1827	{1} of your 24 hours are not planned.
+1828	Your blocks add up to {1} more than 24 hours.
+1829	Only {1}% of your awake time is rest.
+1830	You have kept {1} for {2} days in a row.
+1831	A solid day.
+1832	Not enough days yet for suggestions.
+1833	Make it shorter, or move it to a quieter time.
+1834	Change it in the routine so the plan matches your day.
+1835	Move bedtime and wake-up later in the app, or start winding down earlier.
+1836	Keep the phone in another room for that block.
+1837	A screen-free hour helps you fall asleep.
+1838	Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.
+1839	Make it Strict, or give it a daily limit, in Settings > Home screen.
+1840	That is focus working.
+1841	Add a block for that time.
+1842	Shorten something.
+1843	Short breaks between tasks help you stay focused.
+1844	It is a good place for your hardest work.
+1845	Keep the same routine tomorrow.
+1846	Keep the alarms on and check back in a few days.
+1847	NO PHONE USE  ·  focused {1}
+1848	PHONE IN USE NOW  ·  {1} so far
+1849	PHONE USE  ·  {1}
+1850	Focused for {1} since
+1851	phone {1}
+1852	Watch {1} short videos and everything in Pro is open for 24 hours. Nothing is charged. When the day is up, what you set up with it goes back to the free version.
+1853	Free and Pro
+1854	Everything the app does, side by side. Open a group to see what each one gives.
+1855	Your whole day, and today's report
+1856	Everything, and no ads
+1857	Try it, or keep it
+1858	You have Pro
+1859	Try Pro free for a day
+1860	Everything in this list is open for you, and there are no ads.
+1861	See Pro plans
+1862	pauses for more than {1}
+1863	more than {1} in a lock
+1864	Pauses: more than {1}
+1865	Locks: more than {1} in a lock
+1866	goals
+1867	the deeper analysis in Performance
+1868	Goals: a goal for a slot, with its own to-dos
+1869	Performance: slot analysis, habits, phone use in slots
+1870	Deeper analysis
+1871	everything in Pro
+1872	Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.
+1873	Pause rules for more than {1}
+1874	Free: a pause rule for {1} ({2} used). Pro has no limit.
+1875	Every {1} slot
+1876	Locking more than {1} (a group of apps)
+1877	Apps to lock ({1} free)
+1878	time reached
+1879	Setting a goal
+1880	Any day with this slot
+1881	Add a slot to your routine first (Routine tab)
+1882	Slot
+1883	To-do list (optional)
+1884	The list is full
+1885	That is on the list already
+1886	Phone use in slots · Pro
+1887	Your choices are kept and work again with Pro.
+1888	Days · Pro
+1889	The week chart, your average score and the tips that come from it. Today's report stays free.
+1890	Saved days are part of Pro
+1891	Open the report of any past day, with its slot analysis and a PDF to save or share. Today's report stays free.
+1892	Free: {1}. Pro: any number, strict and playful
+1893	Free: {1}, {2}. Pro: groups and strict locks
+1894	Included
+1895	Home screen and live wallpaper of your day
+1896	Slot alarms that ask one question
+1897	Start-of-day alarm, finish early, breaks, library mode
+1898	Backup to your own Google Drive
+1899	Home screen and alarms
+1900	All free
+1901	A to-do list for every slot
+1902	To-dos that repeat every day or on chosen days
+1903	To-dos
+1904	Today's report, with a PDF to save or share
+1905	Every saved day
+1906	The week view and its tips
+1907	Slot analysis: focus and phone use, slot by slot
+1908	Habit cards
+1909	Free: today's report. Pro: every day and the deeper analysis
+1910	A goal for a slot of your routine
+1911	A to-do list inside a goal, in step with the slot's
+1912	Streaks for goals
+1913	Pro: a goal for a slot, with its own to-dos
+1914	Apps with a pause before they open
+1915	Any number
+1916	Playful pauses: a sum, a sentence, breathing, why
+1917	Locks for a time
+1918	As many as you like
+1919	Apps in a lock
+1920	Groups of apps
+1921	Strict locks that cannot be broken
+1922	Weekday, weekend and one-day routines
+1923	Colour looks
+1924	Small ads
+1925	Routines and looks
+1926	Free: one routine and one look. Pro: all of them, and no ads
+1927	Watch {1} short videos
+1928	Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).
+1929	Everything the app does, Free and Pro side by side, in groups you open one at a time.
+1930	Compare Free and Pro
+1931	{1}\n\nOr watch {2} short videos and use everything in Pro free for a day.
+1932	Only the videos you watch to the end count, and the ones you watched today stay counted if you stop. When the day is up, everything closes again and what you set up with Pro goes back to the free version.
+1933	Everything in Pro: open until {1}.
+1934	No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, colours. Or watch {1} short videos for a free day of Pro
+1935	No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, colours
+1936	Slot analysis · Pro
+1937	Goal · {1}
+1938	A goal with no to-dos is ticked by you, or by the time when its target is reached. A goal with to-dos is done when all of them are. Goals and their to-dos are set in Insights.
+1939	Goals of this slot
+1940	Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every colour look, and no ads.{2}
+1941	Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.
+1942	Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.
+1943	Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.
+1944	A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.
+1945	Alarms and to-dos
+1946	1 paused app
+1947	1 locked app
+1948	Goals with to-dos
+1949	More routines
+1950	Monthly or once, or 3 short videos for a day
+1951	Watch {1} more videos to open everything in Pro for a day.
+1952	{1}\n\nOr stop here: the videos you watched today stay counted.
+1953	{1} more open everything in Pro for a day.
+1954	Everything is open already.
+1955	Watch one more video to open everything in Pro for a day.
+1956	One more opens everything in Pro for a day.
+1957	Watch {1} videos: everything in Pro free for a day
+1958	Watch {1}: everything in Pro free for a day
+1959	{1} of {2} videos watched today
+1960	Without a to-do list, the goal is a to-do of its slot: tick it, or it ticks itself when the time is reached. With one, the goal ticks only when every to-do is done. The same list shows in the slot's to-dos.
+1961	A goal counts on days whose schedule has the slot. Kept slots count towards it. Days in a row you reach it make a streak.
+1962	Set a daily target for a slot of your routine, for example 2 hours for Morning study, with its own to-do list, and see it fill up through the day.
+1963	Free: a pause rule for {1} app. Pro adds strict pauses, daily limits, playful pauses (a sum, a sentence, breathing), as many apps as you like, and removes the ads.
+1964	Free: one lock that holds {1} app. Pro adds groups of apps, as many locks as you like, and strict locks.
+1965	See when you pick up the phone during a slot, with the exact times, and mark the apps that belong to an activity so they are never counted against you. The reports then show it slot by slot.
+1966	Focus and phone use slot by slot, with a timeline and the exact times, and the same by activity. Today's report above stays free.
+1967	{1} to-dos
+1968	1 to-do
+1969	To-do list
+1970	1 more video
+1971	Watch 2 more videos: everything in Pro free for a day
+1972	Watch 1 more video: everything in Pro free for a day
+1973	Skip this slot, start “{1}” now
+1974	, {1} before your plan
+1975	Skip this slot and go to sleep
+1976	Skip this slot, start the next one now
+1977	The next slot has started
+1978	Early sleep
+1979	Going to sleep early?
+1980	Not yet
+1981	Missed alarm
+1982	This alarm did not ring because Android had closed the app. It is set again now.
+1983	It was closed from App info (Force stop).
+1984	Android stopped it when the user was switched.
+1985	It crashed.
+1986	It stopped answering and Android closed it.
+1987	Android closed it to free memory.
+1988	Android closed it because a permission was changed.
+1989	It was closed to be updated.
+1990	Android closed it because it was switched off or on.
+1991	Android closed it for using too much of the phone.
+1992	It could not start.
+1993	Android closed it because something it needs stopped.
+1994	Android ended it.
+1995	It was closed.
+1996	Android clears every alarm of an app when it is closed this way, so the alarms and the live wallpaper were gone until you came back. They are in place again now.
+1997	Android keeps the alarms of an app that stops this way. They have been checked and are in place.
+1998	Sleep was to begin at {1}. If you go to sleep now, “{2}” ends here and your wake-up alarm stays as planned.
+1999	Your day was to start at {1}. Start it now, and “{2}” begins early. It still ends at {3}, so it gets the time that was left.
+2000	Wake up early?
+2001	Go to sleep early?
+2002	the first slot
+2003	Start my day now
+2004	Early wake
+2005	{1} starts at {2} instead of {3} (you woke early)
+2006	Android closed the app and cleared the alarm set for {1}. It is set again now.
+2007	Last time Android ended the app: {1}
+2008	Android removes a live wallpaper when the app is closed from App info. The home screen still shows your day. Bring the wallpaper back for the lock screen and recent apps.
+2009	Wallpaper
+2010	Your day wallpaper is gone
+2011	Only the lock screen has your day
+2012	Your day wallpaper is not set
+2013	It shows your day on the lock screen and in recent apps. Android asks you to confirm once.
+2014	Bring it back
+2015	Bring back your day wallpaper
+2016	Set your day wallpaper
+2017	On. Nothing is locked or paused yet, so nothing is being watched.
+2018	Not holding yet: allow Usage access below.
+2019	Not holding yet: allow Display over other apps below.
+2020	Not holding yet: allow the two things below.
+2021	On: nothing is locked or paused yet
+2022	Needs your permission: locks hold only from this home screen
+2023	Locks hold wherever the app is opened from.
+2024	Pauses hold wherever the app is opened from.
+2025	For now locks hold only when you open an app from this home screen.
+2026	For now pauses work only when you open an app from this home screen.
+2027	Allow the two things in the Strong lock card in the home settings and they hold everywhere.
+2028	Make your locks hold everywhere
+2029	Your locks hold only on the home screen
+2030	An app can still be opened from Recents or App info.
+2031	Allow what Android asks for, and a lock holds wherever the app is opened from.
+2032	Hold them everywhere
+2033	Allow display over other apps?
+2034	To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Launcher shows its lock screen in front of that app.
+2035	Android asks you to allow this.
+2036	To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.
+2037	Only the name of that app is compared with your own list of locked apps.
+2038	Nothing is saved or sent.
+2039	A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.
+2040	With the strong lock on, Dinacharya Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.
+2041	It starts by itself as soon as something is locked or paused.
+2042	The phone, Settings, the keyboard and system screens are never blocked.
+2043	It shows a small notification while it runs.
+2044	It looks only at the name of the app in front, on this phone, and keeps and sends nothing.
+2045	If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Launcher to run in the background in the phone's battery settings.
+2046	The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.
+2047	For now a lock holds only when you open an app from this home screen.
+2048	Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.
+2049	Locks work when you open an app from this home screen.
+2050	They cannot stop an app that is already open, or one opened from Recents, a notification or another home app.
+2051	The strong lock below does.
+2052	To hold them whichever way they open, allow the two things in the Strong lock card below.
+2053	Without strict, you can still break a lock: wait 30 seconds and type a sentence.
+2054	A strict lock cannot be broken, and cannot be changed while it holds.
+2055	Today is already a day off
+2056	＋  Goal for tomorrow
+2057	Goal name (optional)
+2058	New goal for tomorrow
+2059	Tomorrow's schedule has no slot to set a goal for. Add a slot in the Routine tab first.
+2060	How your own line is used
+2061	Shown as the quote
+2062	Typed to put the day off
+2063	Typed to start the day
+2064	Typed for both
+2065	A line you type is used only where that challenge is set to typing, and is cut at 80 letters.
+2066	Your own line (optional)
+2067	You will type:  “{1}”
+2068	When is it for?
+2069	Progress
+2070	All goals done
+2071	{1} of {2} goals
+2072	{1} to go
+2073	Change plan
+2074	Continue “{1}”
+2075	Keep going until
+2076	Then “{1}” starts, at {2}.
+2077	This takes the place of the slot for today. The slots before and after it stay as they are.
+2078	This changes this slot for today only. The slots before and after it stay as they are.
+2079	Save for today
+2080	Type a name first
+2081	Vibrate
+2082	Silent
+2083	Do Not Disturb access
+2084	Open settings
+2085	Open Do Not Disturb access in your phone's settings
+2086	Quiet during
+2087	Library and Quiet mode
+2088	Quiet mode
+2089	Library mode is off
+2090	no quiet rules
+2091	1 quiet rule
+2092	{1} quiet rules
+2093	1 rule
+2094	{1} rules
+2095	Make the phone ring, vibrate, go silent or switch on Do Not Disturb by itself: at hours on days you choose, during an activity type (like Study), or only when both hold. When a rule ends, the phone goes back to how it was, unless you changed it yourself meanwhile. If rules overlap, the quietest wins.
+2096	No quiet rules yet.
+2097	Add a quiet rule
+2098	That is the most rules you can have
+2099	Needed for Silent and Do Not Disturb. Until then the phone only vibrates
+2100	Ring
+2101	DND
+2102	Do Not Disturb
+2103	Name, for example Study time
+2104	The phone
+2105	When
+2106	Between
+2107	Also in library mode
+2108	New quiet rule
+2109	Quiet rule
+2110	The ringer is turned up to ring while the rule holds.
+2111	The ringer is turned off: no sound and no vibration.
+2112	Do Not Disturb (priority only): notifications of other apps are held back, and calls from people your phone allows still ring.
+2113	The ringer only vibrates while the rule holds.
+2114	Holds whenever a slot of the types you pick is going on, at any hour.
+2115	Holds only when a slot of the types you pick is going on inside the hours you set.
+2116	Holds at the hours you set, whatever you are doing.
+2117	A break, a slot you took off and the time between slots do not count.
+2118	To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.
+2119	During
+2120	or
+2121	library mode
+2122	Still on by the clock until {1}. Turn off the fixed hours to stop it.
+2123	Library mode, and quiet rules for the ringer
+2124	No response
+2125	NO RESPONSE
+2126	No answer yet. The slot starts when you answer.
+2127	Change the plan for this slot
+2128	Pick one. This changes today only. Your saved routine stays as it is.
+2129	Replace slot
+2130	Continue previous slot
+2131	Swap slot with
+2132	Swap names (times stay)
+2133	Swap places and times
+2134	The rest of the slot goes back to your saved plan.
+2135	Change this routine, or make a new one?
+2136	Change this routine
+2137	Make a new routine
+2138	Sleep is now outside 4 to 12 hours.
+2139	The minutes are taken from the slots right below this one, so the day stays 24 hours.
+2140	Feature guide
+2141	Every feature
+2142	Tap a feature to read what it does and how to set it up. The button under it opens the right place.
+2143	Home screen and wallpaper
+2144	Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.
+2145	Routine and slots
+2146	Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.
+2147	Weekend, exam and one-day routines
+2148	Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.
+2149	Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.
+2150	When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.
+2151	Breaks and finishing early
+2152	Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.
+2153	To-dos and goals
+2154	Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.
+2155	Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.
+2156	Locked apps and the strong lock
+2157	Lock the apps that eat your time, such as a Social group, for hours you choose, for the next hour, or while an activity type such as Study is on. Break a lock by waiting 30 seconds and typing a sentence; strict locks cannot be broken. The strong lock makes locks hold wherever an app is opened from, and needs Usage access and Display over other apps. Set it up: Settings > Focus and locks > Locked apps.
+2158	Library mode keeps every alarm silent, with only vibration. Quiet rules set the ringer to ring, vibrate, silent or Do Not Disturb by time or by activity type. Set it up: Settings > Focus and locks > Library and Quiet mode.
+2159	Insights and reports
+2160	Every day gets a score, with your time by activity type and by app. Today's report is free. Pro adds every saved day, the weekly view, deeper analysis, suggestions, and any day as a PDF to save or share. Set it up: open the Insights tab. To see when you pick up the phone during a slot, turn on Settings > Focus and locks > Phone use in slots.
+2161	Backup and restore
+2162	Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.
+2163	Look, theme and language
+2164	Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil and Telugu. Set it up: Settings > Home screen > Home screen look, and Settings > Language.
+2165	Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.
+2166	Permissions and problem report
+2167	Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.
+2168	Change the plan, just for today
+2169	Breaks, to-dos and goals
+2170	Make it yours
+2171	Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. The day always adds up to 24 hours: lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Keep one routine for weekdays and others for weekends, exam days, or just tomorrow. Open the dashboard to edit them.
+2172	When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.
+2173	Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.
+2174	Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.
+2175	Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil and Telugu. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.
+2176	Every feature, and how to set it up
+2177	Whole slot
+2178	10 min
+2179	Read chapter 3
+2180	Practice questions
+2181	Revise notes
+2182	Goal: 2 h of Study
+2183	5 days in a row
+2184	Adjust time
+2185	“{1}” ends at {2}. Today only.
+2186	Take the time from
+2187	Give the time to
+2188	Less time
+2189	up to {1} min
+2190	none
+2191	“{1}” has no time to give.
+2192	“{1}” cannot take more time.
+2193	“{1}” will end at {2} instead of {3}.
+2194	“{1}” becomes {2} min.
+2195	The slots in between move {1} min later.
+2196	The slots in between move {1} min earlier.
+2197	Apply
+2198	This slot cannot be adjusted now
+2199	“{1}” now ends at {2}
+2200	Finish “{1}”?
+2201	“{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.
+2202	Yes, finish
+2203	Start “{1}”
+2204	Take a rest
+2205	New activity
+2206	Start rest
+2207	You have {1} min left in “{2}”.
+2208	Rest until {1}. Then “{2}” starts and ends at {3}.
+2209	Rest until {1}.
+2210	What will you do?
+2211	How long
+2212	min from the time left
+2213	min taken from “{1}”
+2214	It lasts {1} min, until {2}.
+2215	Then “{1}” starts and ends at {2} ({3} min).
+2216	A task needs at least {1} min.
+2217	It needs at least {1} min.
+2218	“{1}” ends now.
+2219	The slot goes on after it and keeps its end.
+2220	Back at {1}, when this slot ends.
+2221	Keep it going until a time you choose. Then “{1}” starts.
+2222	“{1}” goes on until {2}. Then “{3}” starts.
+2223	whole slot
+2224	{1} min from now
+2225	Rest first
+2226	Rest for a while, then “{1}” starts. I will ask again then.
+2227	Replace
+2228	Swap
+2229	Swap names
+2230	Swap places
+2231	This changes today only. The rest of the slot goes back to your saved plan.
+2232	On a break
+2233	Starting later
+2234	Now
+2235	Next up
+2236	Break until {1}  ·  {2} left
+2237	Starts at {1}  ·  in {2}
+2238	Starting now
+2239	You asked to start later
+2240	Your day starts
+2241	Skip “{1}”?
+2242	It is left out for today and you go to sleep. Your saved routine does not change.
+2243	It is left out for today and the next slot starts now. Your saved routine does not change.
+2244	It is left out for today and “{1}” starts now. Your saved routine does not change.
+2245	Sub type
+2246	Swapped with {1}
+2247	{1} for {2} min, then back to the plan
+2248	App colours
+2249	Graphite & Amber
+2250	White & Black
+2251	Dark glass with warm amber
+2252	Light and clean, with black
+2253	Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.
+2254	White & Black is part of Pro.
+2255	The White & Black look of the app
+2256	Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.
+2257	Graphite & Amber, selected
+2258	White & Black, selected
+2259	White & Black, part of Pro
+2260	Graphite & Amber and White & Black
+2261	Start time
+2262	End time
+2263	Hour
+2264	Minute
+2265	Pick a date
+2266	Earlier month
+2267	Later month
+2268	Earlier, no answer
+2269	Start it now
+2270	Then
+2271	Then: sleep
+2272	Start now, or tap to choose.
+2273	There is no room for it before the next slot
+2274	You did not answer its alarm. Start it now for as long as you choose; “{1}” carries on after it, and the rest of your day stays as it is.
+2275	“{1}” until {2}, then “{3}” until {4}.
+2276	Its full length: {1}
+2277	“{1}” for {2} min, then “{3}”
+2278	Quiet until 9:00
+2279	Day alarms
+2280	Phone time and app limits
+2281	Pause and lock apps
+2282	Quiet phone
+2283	Rings when each part of your day begins and asks one quick question.
+2284	See where your phone time goes, and set a daily limit for any app.
+2285	A pause before the apps that pull you away, and a lock when you need to focus.
+2286	Your whole day on the home screen and lock screen, with nothing else on it.
+2287	Silences your phone for the hours and slots you choose.
+2288	notifications
+2289	exact alarms
+2290	lock-screen alarm
+2291	battery
+2292	background activity
+2293	usage access
+2294	display over apps
+2295	home app
+2296	wallpaper
+2297	Let alarms appear on your screen
+2298	Ring on the exact minute
+2299	Open the alarm over the lock screen
+2300	Keep Dinacharya awake
+2301	See your phone-use time
+2302	Hold locks in front of other apps
+2303	Let Dinacharya silence your phone
+2304	Make this your home screen
+2305	Put your day on the lock screen
+2306	Dinacharya shows each alarm as a notification, also over the lock screen. If you say no, nothing can ring.
+2307	Android lets an app ring on the minute only if you allow it. Without it, an alarm can come minutes late.
+2308	When your phone is locked, the question opens by itself, so you do not have to unlock first. Skip it and you get a notification instead.
+2309	Some phones put apps to sleep to save battery, and a sleeping app misses its alarm. Set its battery use to Unrestricted.
+2310	Your phone’s maker has its own battery rules that can close apps. Allow Dinacharya to keep running in the background.
+2311	Android shares which app is open, and for how long, only if you allow usage access. It is read on this phone only and never sent anywhere.
+2312	So a lock still holds when an app is opened from Recents or a notification, Dinacharya shows its lock screen in front of that app.
+2313	Do Not Disturb access lets quiet hours truly silence the phone. Without it, the phone can only be set to vibrate.
+2314	Pressing Home then shows your day. You can go back to your old home screen in Android’s settings at any time.
+2315	Shows your day as the wallpaper, on the lock screen and in recent apps. Android asks you to confirm once.
+2316	Allow notifications
+2317	Show me how
+2318	Choose home app
+2319	Set the wallpaper
+2320	Open the setting
+2321	Needs
+2322	Features
+2323	What would you like Dinacharya to do?
+2324	Add or fix a feature
+2325	Turn on a feature and Dinacharya asks only for what that feature needs.
+2326	Choose only what you want. Dinacharya asks your phone for a permission only when a feature you choose needs it, and tells you why first.
+2327	Start here
+2328	Asks for
+2329	Set up 1 feature
+2330	Set up {1} features
+2331	You can add or change any feature later in Settings.
+2332	Not allowed yet. You can try again, or skip this for now.
+2333	Skip this one
+2334	Nothing to set up yet
+2335	Your features are ready
+2336	That is fine. Add any feature later from Settings, and Dinacharya asks only for what it needs then.
+2337	Here is what you chose. Anything that still needs a setting can be finished now or later.
+2338	Ready
+2339	Needs one more setting
+2340	1 feature still to finish
+2341	{1} features still to finish
+2342	You chose these, and each needs one more setting. Each opens a short page that says what it is for.
+2343	Add or fix features
+2344	Everything you chose is set
+2345	Add more features any time from Settings.
+2346	A feature you chose that still needs a setting is listed here. You can finish it now or come back from Settings.
+2347	Choose what Dinacharya does. It asks your phone only for what each feature needs
+2348	Alarm in progress
+2349	Dinacharya is not your home app
+2350	The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.
+2351	The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Launcher your home app again?
+2352	On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.
+2353	+5 min
+2354	Stop
+2355	Keeps the alarm on screen until you answer it, and opens the question by itself when the phone is locked.
+2356	Shows the alarm as a banner on top while you use another app, so you can answer or stop it.
+2357	It showed as the question over the lock screen.
+2358	It showed as a banner that stays until you answer it.
+2359	It showed as the question inside the app.
+2360	Rest of the slot
+2361	Starts now, at {1}. The time before stays as it was.
+2362	Changed for today from {1} to {2}: {3}
+2363	Changed for today from {1} to {2}: {3}, then back to the plan
+2364	All your apps are still there. Swipe up on the home screen for the list.
+2365	Your routine and reports stay on your phone. No sign-up is needed.
+2366	You can switch back to your old home screen any time.
+2367	Phone, emergency calls, Settings and Dinacharya are never locked.
+2368	Make it your home app, and the wallpaper. You can switch back to your old one any time
+2369	This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.
+2370	This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.
+2371	Here you see how your days went: what was done, what was missed, and where your phone time went.
+2372	A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.
+2373	Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.
+2374	Got it
+2375	show alarms
+2376	ring on the minute
+2377	open over the lock screen
+2378	stay awake
+2379	keep running
+2380	see app use time
+2381	show locks over apps
+2382	silence the phone
+2383	be your home screen
+2384	show your day as wallpaper
+2385	What happens next
+2386	Android shows a small box. Tap Allow.
+2387	A short guide shows where to tap, then Android opens its battery list.
+2388	Android asks which home app to use. Choose Dinacharya. You can change it back any time.
+2389	Android shows a preview. Tap Set wallpaper to confirm.
+2390	Your phone’s settings open. Switch Dinacharya on, then press Back.
+2391	Android opens a settings page. Find Dinacharya, switch it on, then press Back.
+2392	Switch on your day alarms
+2393	One more thing before alarms can ring
+2394	When a part of your day begins you hear an alarm and answer one quick question: carry on as planned, or change it. Nothing rings until you switch them on.
+2395	Alarms are on, but your phone needs your OK first: {1}.
+2396	Switch on
+2397	Google Play
+2398	Rate Dinacharya
+2399	A rating on Google Play helps other people find the app. It takes a few seconds.
+2400	A rating on Google Play helps other people find the app. It takes a few seconds
+2401	Rate on Google Play
+2402	Google Play could not be opened on this phone
+2403	Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.
+2404	Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours
+2405	Give it a rating on Google Play
+2406	System default
+2407	Follows your phone
+2408	System default follows your phone's dark mode.
+2409	System default follows your phone's dark mode
+2410	All three are free.
+2411	All three are free
+2412	Send feedback
+2413	Ideas, problems or questions, to the developer by email
+2414	Email problem report
+2415	How things work, send or copy a report
+2416	No email app on this phone. The address and the message were copied: {1}
+2417	Write to {1}
+2418	Send with
+2419	If something goes wrong, open Help and email the problem report to the developer, or use Send feedback.
+2420	If something goes wrong, open Help and email the problem report to the developer, or use Send feedback
+2421	Some problems were written down. Email them to the developer, or copy them.
+2422	Some problems were written down. Email them to the developer, or copy them
+2423	Email them to the developer, or copy them.
+2424	Email them to the developer, or copy them
+2425	Support: {1}
+2426	Invite friends
+2427	Share Dinacharya with friends. When a friend uses your code and starts using the app, you both get free Pro days.
+2428	Your code
+2429	Share
+2430	Copy
+2431	What you earn
+2432	Friends 1 to {1}: {2} days of Pro each\nFriends {3} to {4}: {5} days each\nUp to {6} days in all
+2433	A friend counts once they have used the app on two different days. Each friend can use one code, on one phone.
+2434	Have a friend's code?
+2435	Enter it to get 7 days of free Pro.
+2436	Code
+2437	Use this code
+2438	Type your friend's code first.
+2439	One moment…
+2440	Your code is not ready yet. Check your connection and try again.
+2441	That app is not on this phone. Choose another one.
+2442	Invite a friend
+2443	You got {1} days of free Pro
+2444	{1} of {2} invites used
+2445	{1} waiting for the friend to use the app
+2446	Free Pro days left: {1}
+2447	Could not reach the invite server. Please try again later.
+2448	That did not work. Please try again.
+2449	A friend joined: you earned {1} free Pro days
+2450	I plan my day with Dinacharya Launcher. Get it and use my code {1} for 7 days of free Pro: {2}
+2451	Share your code. You and your friend get free Pro days
+2452	Start from a template
+2453	Share this routine
+2454	Share my day as a picture
+2455	Paste a routine
+2456	The slots of “{1}” are replaced and you can edit every one. You can undo this.
+2457	“{1}” now follows the {2} template.
+2458	Use it
+2459	This routine could not be shared
+2460	Copy a shared routine message (or your routine from the web app) first
+2461	My daily routine “{1}” on Dinacharya Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}
+2462	MY DAY
+2463	Plan your day. Free on Google Play.
+2464	+ {1} more
+2465	The picture could not be made
+2466	Share my day
+2467	UPSC Civil Services
+2468	Wake at 5:00. GS, optional, answer writing, current affairs, mock tests.
+2469	SSC / Banking
+2470	Wake at 5:30. Quant, reasoning, English, GA and a daily mock.
+2471	Board exams (school)
+2472	Wake at 6:00. School, homework, daily study and revision.
+2473	JEE / NEET
+2474	Wake at 5:30. Physics, chemistry, maths or biology, practice and tests.
+2475	College
+2476	Wake at 6:30. Classes, self-study, workout, assignments and friends.
+2477	Working professional
+2478	Wake at 6:00. Deep work, meetings, learning and family time.
+2479	Yoga & pranayama
+2480	Newspaper & current affairs
+2481	Current affairs
+2482	GS study
+2483	Optional subject
+2484	Answer writing
+2485	Revision & notes
+2486	Mock test or PYQs
+2487	Mock test
+2488	Plan tomorrow
+2489	Exercise or run
+2490	Quant practice
+2491	Quant
+2492	Reasoning
+2493	General awareness
+2494	Full mock test
+2495	Tea & walk
+2496	Mock analysis
+2497	Vocabulary & revision
+2498	School
+2499	Homework
+2500	Tea & play
+2501	Maths & Science
+2502	Revision & writing practice
+2503	Physics
+2504	Chemistry
+2505	Maths or Biology
+2506	Problem practice
+2507	Revision & error log
+2508	Get ready & travel
+2509	Classes
+2510	Classes or lab
+2511	Self-study
+2512	Sports or workout
+2513	Assignments & projects
+2514	Assignments
+2515	Friends & hobbies
+2516	Get ready & commute
+2517	Commute
+2518	Deep work
+2519	Meetings & email
+2520	Walk
+2521	Commute home
+2522	Learning or side project
+2523	“{1}” has already started today, so it can't be changed here. To change today, use Change plan on Home.
+2524	Strict routine is on, so today's routine can't be changed here. To change today, use Change plan on Home.
+2525	FROM TOMORROW
+2526	Today stays as it was. The change starts tomorrow.
+2527	Saved
+2528	Strict routine
+2529	A slot that has already started today cannot be changed from the Routine tab: today is changed with Change plan on Home, which keeps a record of it. Slots that have not started yet, and every other day, can be edited as usual. You can always save a change from tomorrow.
+2530	Lock all of today's routine
+2531	With this on, nothing of the day that is running can be changed from the Routine tab, started or not. Changes for tomorrow and later are never blocked.
+2532	This is your saved routine. A change here stays until you change it again. A slot that has already started today cannot be changed here: to change today, use Change plan on Home.
+2533	Save this change from tomorrow?
+2534	Strict routine is on
+2535	Today's routine can't be changed from here. Your change can start tomorrow, and today stays exactly as it is.
+2536	“{1}” has already started today, so today can't be changed from here. Your change can start tomorrow, and today stays exactly as it is.
+2537	Today can't be changed here
+2538	Your change
+2539	To change only today, use Change plan on Home.
+2540	Save from tomorrow
+2541	Discard
+2542	Start of day: {1} → {2}
+2543	Start of day setting changed
+2544	Deleted: {1}
+2545	Added: {1}
+2546	{1}: {2} min → {3} min
+2547	{1}: settings changed
+2548	Order of slots changed
+2549	Routine changed
+2550	Exam Specific
+2551	Everyday
+2552	Hide
+2553	Pick one, then change any slot you like.
+2554	Wakes at {1}
+2555	Templates
+2556	From “{1}”
+2557	Send my routine
+2558	A message with a code for friends
+2559	Today's slots, ready for WhatsApp
+2560	Use a code someone sent you
+2561	Replaces the slots of “{1}”. You can undo it.
+2562	Sample day
+2563	The day the app begins with.
+2564	Hidden for now. It comes back until you make your own schedule.
+2565	A friend invited you
+2566	Use their code to get 7 days of free Pro. Your friend also earns Pro days once you have used the app on two different days.
+2567	Get 7 days of Pro
+2568	That code is not valid.
+2569	You cannot use your own code.
+2570	This phone has already used an invite code.
+2571	Too many tries. Please wait a minute and try again.

@@ -803,7 +803,8 @@ left out of it on purpose).
 
 ## Languages
 
-**Settings > Language** (or the line on the welcome screen) lets the person pick **English, हिन्दी, मराठी, ગુજરાતી, বাংলা, தமிழ் or తెలుగు**;
+**Settings > Language** (or the line on the welcome screen) lets the person pick **English, हिन्दी, मराठी, ગુજરાતી, বাংলা, தமிழ், తెలుగు, Français, Italiano, Русский, Deutsch, Español, Bahasa Indonesia, Português or العربية**;
+Arabic (Modern Standard) lays the screens out right to left (the layout direction follows the language, `supportsRtl` is on);
 the default, **Automatic**, follows the phone's language when the app has it and is English otherwise. The change shows at once.
 Numbers, times and dates stay in 0-9 so a schedule reads the same everywhere. Names (Dinacharya, Pro, Google, Drive), the app names
 on the phone and anything the person typed (slot titles, notes, group names) are never translated. "© 2026 | Developed by Code Avirata" stays in English.
@@ -815,7 +816,7 @@ bullets, commas and brackets and each piece is looked up. A pattern like `{1} ap
 somebody's words ("Social apps"). `Lang` (Android) applies it to every screen, dialog, toast and notification as they appear.
 Sentences are written whole in the program (never glued from pieces) because word order differs between languages.
 
-**The translations were written by Claude, not by native speakers. Expect some awkward or wrong wording and have a native speaker
+**The translations were written by Claude, not by native speakers (the eight European, Indonesian and Arabic files are in `tools/i18n`: `new_en.tsv` is the English source, `work2/<code>.tsv` the translations, `glossary2.md` the shared terms, `python3 tools/i18n/build2.py --check` validates and `python3 tools/i18n/build2.py` writes `assets/lang/<code>.tsv`; Portuguese is Brazilian, Spanish uses the informal tú, French the formal vous). Expect some awkward or wrong wording and have a native speaker
 read them before a Play release.** To correct a word, edit the `.tsv` (or the matching `tools/i18n/work/<code>.txt` line and run
 `python3 tools/i18n/build.py`, which rebuilds the six files; building replaces hand edits in the `.tsv`). `python3 tools/i18n/extract.py
 app/src/main/java/app/dinacharya/wallpaper units.json` followed by `python3 tools/i18n/build.py --check units.json` lists English text in
@@ -1491,7 +1492,7 @@ close the app: they are written down and that one job is skipped.
   opens strict pauses and nothing else; strict pauses on a third app needs its own video(s) and is not covered by a pass for
   "pauses for more than two apps". A reward is given only after an ad was actually shown and its reward fired; a failed or
   closed ad opens nothing and costs nothing, and the messages and toasts say what was really opened.
-- **Languages:** English, हिन्दी, मराठी, ગુજરાતી, বাংলা, தமிழ், తెలుగు (see "Languages").
+- **Languages:** English, हिन्दी, मराठी, ગુજરાતી, বাংলা, தமிழ், తెలుగు, Français, Italiano, Русский, Deutsch, Español, Bahasa Indonesia, Português, العربية (see "Languages").
 - **The all-apps list opens the keyboard** with the cursor in the search box (can be turned off).
 - Translated text must be whole sentences, so a few messages in the program were rewritten (the video dialog, the tour's Pro
   page, a streak tip, "Used on N days").
