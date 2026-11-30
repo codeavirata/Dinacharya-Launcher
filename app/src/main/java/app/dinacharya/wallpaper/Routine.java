@@ -26,6 +26,8 @@ public final class Routine {
     public static final int ALERT_SILENT = 0, ALERT_RING = 1, ALERT_VIBRATE = 2, ALERT_NONE = 3;
     /** Saved texts hold the alert plus this when the slot is the wake-up slot. */
     private static final int WAKE_FLAG = 10;
+    /** Added to the alert column of a slot that is the hidden Free time of an empty day. */
+    private static final int QUIET_FLAG = 100;
     public static final int MAX_SUB_LEN = 24;
     public static final int MAX_QUOTE_LEN = 200;
     /** The activity type every kind of slot always has, and the one a slot gets when no other was chosen. */
@@ -59,6 +61,12 @@ public final class Routine {
         public String sub = OTHER;
         /** Your own note for this slot, such as the topics to cover. May hold line breaks. */
         public String note = "";
+        /**
+         * The Free time that a new empty day starts with: a real slot (so the day stays 24 hours and Sleep stays within its limits) that is
+         * not drawn and not counted in the reports. At most one. It only ever shrinks, and it is removed for good once it is used up
+         * (see {@link SlotOps#settleFree}).
+         */
+        public boolean quiet;
 
         // Set only on the temporary copy made for one day; never saved.
         /** Index of this block in the saved routine, or -1 for a block made up for the day. */
@@ -94,6 +102,7 @@ public final class Routine {
             b.alarm = alarm;
             b.alert = alert;
             b.wake = wake;
+            b.quiet = quiet;
             b.sub = sub;
             b.note = note;
             b.src = src;
@@ -616,6 +625,7 @@ public final class Routine {
             c.alarm = b.alarm;
             c.alert = b.alert;
             c.wake = b.wake;
+            c.quiet = b.quiet;
             c.sub = b.sub;
             c.note = b.note;
             o.blocks.add(c);
@@ -655,6 +665,7 @@ public final class Routine {
             c.alarm = b.alarm;
             c.alert = b.alert;
             c.wake = b.wake;
+            c.quiet = b.quiet;
             c.sub = b.sub;
             c.note = b.note;
             o.blocks.add(c);
@@ -663,13 +674,21 @@ public final class Routine {
         return o;
     }
 
-    /** The length of the wake-up slot that a new, bare routine begins with. */
+    /** The length of the wake-up slot that a new, empty day begins with. */
     public static final int BARE_WAKE_MINS = 30;
+    /** The Sleep of an empty day when the routine it follows has none: 8 hours. */
+    public static final int BARE_SLEEP_MINS = 480;
+    /** An empty day's Sleep is at most this long (11 hours 50), so it can still take the last minutes of the Free time. */
+    public static final int BARE_SLEEP_MAX = SlotOps.SLEEP_MAX - 10;
+    /** The name of the hidden slot an empty day keeps between the wake-up and Sleep. */
+    public static final String FREE_TITLE = "Free time";
 
     /**
-     * Builds, without adding it anywhere, a routine that holds only the wake-up alarm and Sleep. The day begins at the same time as
-     * {@code like}'s; Sleep takes the rest of the 24 hours, so every slot the person adds after the first gives its time to Sleep
-     * and the day stays 24 hours (see {@link SlotOps}).
+     * Builds, without adding it anywhere, an empty day: the wake-up alarm, Sleep and, between them, a hidden Free time slot that takes
+     * the rest of the 24 hours. The day begins at the same time as {@code like}'s, and Sleep is as long as {@code like}'s Sleep (kept
+     * within 4 to 11 hours 50; 8 hours when there is none), so Sleep is never longer than the app allows. Every slot the person adds
+     * takes its time from the Free time first (see {@link SlotOps}); once the Free time is used up it is gone and the day is an
+     * ordinary one.
      */
     private Routine bare(String name, Routine like) {
         Routine o = new Routine();
@@ -677,11 +696,19 @@ public final class Routine {
         o.name = cleanName(name);
         o.mode = MODE_WAKE;
         o.anchor = like.compute().start;
+        int sleepMins = BARE_SLEEP_MINS;
+        for (Block lb : like.blocks) if (lb.kind == SLEEP) sleepMins = lb.mins;
+        sleepMins = Math.max(SlotOps.SLEEP_MIN, Math.min(BARE_SLEEP_MAX, sleepMins));
         Block wake = new Block(PERSONAL, "Wake up & freshen up", BARE_WAKE_MINS);
         wake.sub = "Personal";
         wake.wake = true;
         o.blocks.add(wake);
-        Block sleep = new Block(SLEEP, "Sleep", 1440 - BARE_WAKE_MINS);
+        Block free = new Block(PERSONAL, FREE_TITLE, 1440 - BARE_WAKE_MINS - sleepMins);
+        free.sub = "Personal";
+        free.quiet = true;
+        free.setAlert(ALERT_NONE);
+        o.blocks.add(free);
+        Block sleep = new Block(SLEEP, "Sleep", sleepMins);
         sleep.sub = "Sleep";
         o.blocks.add(sleep);
         return o;
@@ -972,12 +999,45 @@ public final class Routine {
         for (int i = 0; i < n; i++) {
             Block b = blocks.get(i);
             s.slots.add(new Slot(b, s.start + offs[i], s.start + offs[i] + b.mins));
-            s.byKind[b.kind] += b.mins;
+            if (!b.quiet) s.byKind[b.kind] += b.mins;   // the hidden Free time of an empty day is not counted in any kind
         }
         s.firstTaskStart = ft >= 0 ? s.slots.get(ft).start : -1;
         s.hasSleep = si >= 0;
         s.bedStart = si >= 0 ? s.slots.get(si).start : s.start + t;
         return s;
+    }
+
+    /** True when the schedule has the hidden Free time of an empty day. */
+    public static boolean hasQuiet(Schedule s) {
+        for (Slot sl : s.slots) if (sl.block.quiet) return true;
+        return false;
+    }
+
+    /**
+     * The same day without the hidden Free time, for drawing a list of slots: every slot keeps its own start and end (so Sleep still
+     * starts at bedtime and the time before it is a plain gap), and the day's totals are unchanged. Returns {@code s} itself when there
+     * is no Free time.
+     */
+    public static Schedule withoutQuiet(Schedule s) {
+        if (!hasQuiet(s)) return s;
+        Schedule o = new Schedule();
+        for (Slot sl : s.slots) if (!sl.block.quiet) o.slots.add(sl);
+        System.arraycopy(s.byKind, 0, o.byKind, 0, s.byKind.length);
+        o.start = s.start;
+        o.total = s.total;
+        o.mode = s.mode;
+        o.firstTaskStart = s.firstTaskStart;
+        o.bedStart = s.bedStart;
+        o.hasSleep = s.hasSleep;
+        return o;
+    }
+
+    /** Where slot {@code index} of {@code s} is in {@link #withoutQuiet}'s list: -1 for none, or when it is the hidden Free time itself. */
+    public static int visibleIndex(Schedule s, int index) {
+        if (index < 0 || index >= s.slots.size() || s.slots.get(index).block.quiet) return -1;
+        int k = 0;
+        for (int i = 0; i < index; i++) if (!s.slots.get(i).block.quiet) k++;
+        return k;
     }
 
     /** Places a clock minute (0..1439) inside the schedule's day, which runs [start, start + 1440). */
@@ -1291,7 +1351,7 @@ public final class Routine {
 
     /** What the saved text holds for a block's alert: the mode, plus 10 for the wake-up slot. */
     private static int alertCode(Block b) {
-        return clampAlert(b.alert) + (b.wake ? WAKE_FLAG : 0);
+        return clampAlert(b.alert) + (b.wake ? WAKE_FLAG : 0) + (b.quiet ? QUIET_FLAG : 0);
     }
 
     private static int clampAlert(int a) {
@@ -1305,6 +1365,10 @@ public final class Routine {
             v = Integer.parseInt(field.trim());
         } catch (NumberFormatException e) {
             v = ALERT_RING;
+        }
+        if (v >= QUIET_FLAG) {
+            b.quiet = true;
+            v -= QUIET_FLAG;
         }
         boolean wake = v >= WAKE_FLAG;
         if (wake) v -= WAKE_FLAG;
@@ -1386,6 +1450,7 @@ public final class Routine {
             nb.alarm = b.alarm;
             nb.alert = b.alert;
             nb.wake = b.wake;
+            nb.quiet = b.quiet;
             nb.sub = b.sub;
             nb.note = b.note;
             blocks.add(nb);

@@ -49,6 +49,7 @@ public final class DayCardLayout {
     public static List<Row> rows(Routine.Schedule sc, boolean h24) {
         List<Row> l = new ArrayList<>();
         for (Routine.Slot s : sc.slots) {
+            if (s.block.quiet) continue;   // the hidden Free time of an empty day is not a line
             String t = s.block.title == null || s.block.title.trim().isEmpty() ? Routine.KIND_NAMES[s.block.kind] : s.block.title.trim();
             l.add(new Row(Routine.formatTime(s.start, h24), t, s.block.kind, s.block.mins, false));
         }

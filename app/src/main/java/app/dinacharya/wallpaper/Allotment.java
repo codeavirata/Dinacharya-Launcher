@@ -23,7 +23,7 @@ public final class Allotment {
     /** Minutes per kind of slot (task, rest, meal, personal, sleep). */
     public static int[] byKind(Routine r) {
         int[] out = new int[Routine.KIND_NAMES.length];
-        for (Routine.Block b : r.blocks) out[Math.max(0, Math.min(out.length - 1, b.kind))] += b.mins;
+        for (Routine.Block b : r.blocks) if (!b.quiet) out[Math.max(0, Math.min(out.length - 1, b.kind))] += b.mins;   // the hidden Free time is not counted
         return out;
     }
 
@@ -34,6 +34,7 @@ public final class Allotment {
     public static List<Item> bySub(Routine r) {
         List<Item> items = new ArrayList<>();
         for (Routine.Block b : r.blocks) {
+            if (b.quiet) continue;   // the hidden Free time is not counted
             String sub = b.sub == null || b.sub.isEmpty() ? Routine.OTHER : b.sub;
             Item hit = null;
             for (Item it : items) {

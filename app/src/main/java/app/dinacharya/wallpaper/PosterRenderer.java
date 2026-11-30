@@ -516,6 +516,10 @@ final class PosterRenderer {
 
     private void list(Canvas c, int w, float u, float listTop, float bottom, Palette pal,
                       Routine.Schedule sc, Routine r, int cur, int tt, boolean withLive) {
+        if (Routine.hasQuiet(sc)) {   // the hidden Free time of an empty day is not a row: the day is drawn without it
+            cur = Routine.visibleIndex(sc, cur);
+            sc = Routine.withoutQuiet(sc);
+        }
         int n = sc.slots.size();
         if (n == 0) return;
         float avail = (bottom - listTop) / u;
@@ -1127,6 +1131,10 @@ final class PosterRenderer {
     }
 
     private void skyList(Canvas c, int st, float listTop, float bottom, Routine.Schedule sc, Routine r, int cur, int tt, boolean withLive) {
+        if (Routine.hasQuiet(sc)) {   // the hidden Free time of an empty day is not a row: the day is drawn without it
+            cur = Routine.visibleIndex(sc, cur);
+            sc = Routine.withoutQuiet(sc);
+        }
         int n = sc.slots.size();
         skyEnd = listTop;
         if (n == 0) return;

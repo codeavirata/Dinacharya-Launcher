@@ -20,7 +20,56 @@ public final class SlotOps {
     /** Sleep is never shorter than 4 hours or longer than 12 hours. */
     public static final int SLEEP_MIN = 240, SLEEP_MAX = 720;
 
+    /** The hidden Free time of an empty day is never left shorter than this: it is removed instead and its minutes go to Sleep. */
+    public static final int FREE_MIN = 10;
+
     private SlotOps() {
+    }
+
+    /** Index of the hidden Free time slot of an empty day, or -1 when the routine has none (every ordinary routine, or one that used it up). */
+    public static int freeIndex(Routine r) {
+        for (int i = 0; i < r.blocks.size(); i++) if (r.blocks.get(i).quiet) return i;
+        return -1;
+    }
+
+    /** Minutes of hidden Free time the routine still has (0 when none). */
+    public static int freeMins(Routine r) {
+        int f = freeIndex(r);
+        return f < 0 ? 0 : r.blocks.get(f).mins;
+    }
+
+    /**
+     * The one rule for the hidden Free time: it can be used up completely, and when 1 to 9 minutes of it would be left it is used up:
+     * the slot is removed and those minutes go to Sleep (or, when Sleep could not take them without passing 12 hours, to the slot just
+     * before Sleep). Once removed it never comes back, and the routine is an ordinary one. Called after every change of minutes.
+     */
+    public static void settleFree(Routine r) {
+        int f = freeIndex(r);
+        if (f < 0 || r.blocks.get(f).mins >= FREE_MIN) return;
+        int left = r.blocks.get(f).mins;
+        r.blocks.remove(f);
+        if (left <= 0) return;
+        if (hasSleep(r)) {
+            Routine.Block sleep = r.blocks.get(r.blocks.size() - 1);
+            int give = Math.min(left, Math.max(0, SLEEP_MAX - sleep.mins));
+            sleep.mins += give;
+            left -= give;
+        }
+        if (left > 0 && !r.blocks.isEmpty()) {
+            int idx = hasSleep(r) && r.blocks.size() >= 2 ? r.blocks.size() - 2 : r.blocks.size() - 1;
+            r.blocks.get(idx).mins += left;
+        }
+    }
+
+    /** Takes {@code need} minutes for a new or longer slot: from the hidden Free time first, then from Sleep. Returns false if they do not cover it. */
+    private static boolean takeForGrowth(Routine r, int need) {
+        int f = freeIndex(r);
+        int fromFree = f < 0 ? 0 : Math.min(need, r.blocks.get(f).mins);
+        int fromSleep = need - fromFree;
+        if (fromSleep > sleepCanGive(r)) return false;
+        if (fromFree > 0) r.blocks.get(f).mins -= fromFree;
+        if (fromSleep > 0) r.blocks.get(r.blocks.size() - 1).mins -= fromSleep;
+        return true;
     }
 
     /** True when the routine ends with its Sleep slot. */
@@ -29,11 +78,11 @@ public final class SlotOps {
         return n >= 2 && r.blocks.get(n - 1).kind == Routine.SLEEP;
     }
 
-    /** The wake-up slot (the first) and the Sleep slot (the last) are permanent: they cannot be deleted or moved. */
+    /** The wake-up slot (the first), the Sleep slot (the last) and the hidden Free time are permanent: they cannot be deleted or moved by hand. */
     public static boolean isPermanent(Routine r, int i) {
         int n = r.blocks.size();
         if (i < 0 || i >= n) return false;
-        return i == 0 || (i == n - 1 && r.blocks.get(i).kind == Routine.SLEEP);
+        return i == 0 || (i == n - 1 && r.blocks.get(i).kind == Routine.SLEEP) || r.blocks.get(i).quiet;
     }
 
     /** Minutes Sleep can give away and still be 4 hours. */
@@ -55,7 +104,7 @@ public final class SlotOps {
     /** Whether Sleep has room for the minutes of slot i (it stays 12 hours or less). Always true when there is no Sleep slot. */
     public static boolean canDeleteNow(Routine r, int i) {
         if (!canDelete(r, i)) return false;
-        return !hasSleep(r) || r.blocks.get(i).mins <= sleepCanTake(r);
+        return !hasSleep(r) || freeIndex(r) >= 0 || r.blocks.get(i).mins <= sleepCanTake(r);
     }
 
     /** The slot that gets the minutes for the given choice, or -1 for "spread over the others". */
@@ -75,8 +124,13 @@ public final class SlotOps {
         int oldStart = r.compute().start;
         int freed = r.blocks.get(i).mins;
         if (hasSleep(r)) {
-            if (freed > sleepCanTake(r)) return false;
-            r.blocks.get(r.blocks.size() - 1).mins += freed;
+            int f = freeIndex(r);
+            if (f >= 0) {   // while the empty day still has its Free time, the minutes go back to it
+                r.blocks.get(f).mins += freed;
+            } else {
+                if (freed > sleepCanTake(r)) return false;
+                r.blocks.get(r.blocks.size() - 1).mins += freed;
+            }
             r.blocks.remove(i);
             normalizeAnchor(r, oldStart);
             return true;
@@ -142,7 +196,7 @@ public final class SlotOps {
         int n = r.blocks.size();
         if (after < 0 || after >= n) return 0;
         int src = lender(r, after, from);
-        if (src >= 0) return Math.max(0, r.blocks.get(src).mins - MIN_MINS);
+        if (src >= 0) return Math.max(0, r.blocks.get(src).mins - (r.blocks.get(src).quiet ? 0 : MIN_MINS));
         int cap = 0;
         for (Routine.Block b : eligibleLenders(r)) cap += Math.max(0, b.mins - MIN_MINS);
         return cap;
@@ -160,6 +214,7 @@ public final class SlotOps {
      * inserted block, or null (and changes nothing) when there is not enough room.
      */
     public static Routine.Block insertAfter(Routine r, int after, Routine.Block nb, int from) {
+        if (after >= 0 && after < r.blocks.size() && r.blocks.get(after).quiet) after--;   // a new slot goes before the hidden Free time, not after it
         int need = nb.mins;
         if (need < 1 || need > maxNewMinutes(r, after, from)) return null;
         int oldStart = r.compute().start;
@@ -170,6 +225,7 @@ public final class SlotOps {
             takeSpread(eligibleLenders(r), need);
         }
         r.blocks.add(after + 1, nb);
+        settleFree(r);
         normalizeAnchor(r, oldStart);
         return nb;
     }
@@ -265,8 +321,8 @@ public final class SlotOps {
         if (hasSleep(r)) {
             int n = r.blocks.size();
             Routine.Block b = r.blocks.get(i);
-            if (i == n - 1) return Math.min(SLEEP_MAX, b.mins + Math.max(0, r.blocks.get(n - 2).mins - MIN_MINS));
-            return b.mins + sleepCanGive(r);
+            if (i == n - 1) return Math.min(SLEEP_MAX, b.mins + Math.max(0, r.blocks.get(n - 2).mins - (r.blocks.get(n - 2).quiet ? 0 : MIN_MINS)));
+            return b.mins + sleepCanGive(r) + (b.quiet ? 0 : freeMins(r));
         }
         int cap = r.blocks.get(i).mins;
         for (int k = 0; k < r.blocks.size(); k++) {
@@ -318,7 +374,7 @@ public final class SlotOps {
         Routine.Block b = r.blocks.get(i);
         if (i == n - 1) {
             Routine.Block above = r.blocks.get(n - 2);
-            int hi = Math.min(SLEEP_MAX, b.mins + Math.max(0, above.mins - MIN_MINS));
+            int hi = Math.min(SLEEP_MAX, b.mins + Math.max(0, above.mins - (above.quiet ? 0 : MIN_MINS)));
             int lo = Math.max(SLEEP_MIN, b.mins - (1440 - above.mins));
             int w = Math.max(Math.min(lo, b.mins), Math.min(Math.max(hi, b.mins), want));
             if (w != want) out.capped = true;
@@ -326,14 +382,24 @@ public final class SlotOps {
             b.mins = w;
         } else {
             Routine.Block sleep = r.blocks.get(n - 1);
+            int f = b.quiet ? -1 : freeIndex(r);
             int delta = want - b.mins;
-            int room = delta > 0 ? sleepCanGive(r) : sleepCanTake(r);
+            // Longer: the minutes come from the hidden Free time first, then from Sleep. Shorter: they go to the Free time while there is one.
+            int room = delta > 0 ? sleepCanGive(r) + (f >= 0 ? r.blocks.get(f).mins : 0) : (f >= 0 ? 1440 : sleepCanTake(r));
             int move = Math.min(Math.abs(delta), room);
             if (move < Math.abs(delta)) out.capped = true;
-            int d = delta > 0 ? move : -move;
-            b.mins += d;
-            sleep.mins -= d;
+            if (delta > 0) {
+                int fromFree = f >= 0 ? Math.min(move, r.blocks.get(f).mins) : 0;
+                if (fromFree > 0) r.blocks.get(f).mins -= fromFree;
+                sleep.mins -= move - fromFree;
+                b.mins += move;
+            } else if (move > 0) {
+                if (f >= 0) r.blocks.get(f).mins += move;
+                else sleep.mins += move;
+                b.mins -= move;
+            }
         }
+        settleFree(r);
         out.applied = b.mins;
         out.sleepWarn = sleepOutOfRange(r);
         return out;
@@ -355,7 +421,7 @@ public final class SlotOps {
     /** The longest slot that can be added after slot {@code after}: every other slot can spare down to 5 minutes. */
     public static int maxAddMinutes(Routine r, int after) {
         if (after < 0 || after >= r.blocks.size()) return 0;
-        if (hasSleep(r)) return after >= r.blocks.size() - 1 ? 0 : Math.min(1435, sleepCanGive(r));
+        if (hasSleep(r)) return after >= r.blocks.size() - 1 ? 0 : Math.min(1435, sleepCanGive(r) + freeMins(r));
         int cap = 0;
         for (Routine.Block b : r.blocks) cap += Math.max(0, b.mins - MIN_MINS);
         return Math.min(1435, cap);
@@ -366,13 +432,15 @@ public final class SlotOps {
      * then from the slots above (nearest first), so the day keeps its length. Returns null if it does not fit.
      */
     public static Routine.Block insertBelow(Routine r, int after, Routine.Block nb) {
+        if (after >= 0 && after < r.blocks.size() && r.blocks.get(after).quiet) after--;   // a new slot goes before the hidden Free time, not after it
         int need = nb.mins;
         if (need < 1 || need > maxAddMinutes(r, after)) return null;
         int oldStart = r.compute().start;
         int n = r.blocks.size();
         if (hasSleep(r)) {
-            r.blocks.get(n - 1).mins -= need;
+            takeForGrowth(r, need);   // the hidden Free time first, then Sleep; maxAddMinutes has checked that they cover it
             r.blocks.add(after + 1, nb);
+            settleFree(r);
             normalizeAnchor(r, oldStart);
             return nb;
         }

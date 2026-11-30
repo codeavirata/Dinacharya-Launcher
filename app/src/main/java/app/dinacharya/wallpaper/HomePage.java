@@ -279,7 +279,7 @@ final class HomePage extends Page {
         int next = -1;
         for (int i = 0; i < p.sc.slots.size(); i++) {
             Routine.Slot s = p.sc.slots.get(i);
-            if (s.start > p.tt && !s.block.skipped && !s.block.isGap()) {
+            if (s.start > p.tt && !s.block.skipped && !s.block.isGap() && !s.block.quiet) {
                 next = i;
                 break;
             }

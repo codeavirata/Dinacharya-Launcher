@@ -196,7 +196,7 @@ public final class Suggestions {
         }
         int rest = 0, tasks = 0, awake = 0;
         for (Routine.Block b : base.blocks) {
-            if (b.kind == Routine.SLEEP) continue;
+            if (b.kind == Routine.SLEEP || b.quiet) continue;   // the hidden Free time of an empty day is not awake time spent
             awake += b.mins;
             if (b.kind == Routine.REST) rest += b.mins;
             if (b.kind == Routine.TASK) tasks += b.mins;

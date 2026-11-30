@@ -484,7 +484,7 @@ final class RoutinePage extends Page {
         final Spinner from = new GlassSpinner(a);
         // The first choice, and the one a recurring routine starts on, is a day with only the wake-up alarm and Sleep; the rest are copies
         List<String> names = new ArrayList<>();
-        names.add("Wake-up and sleep only");
+        names.add("Empty day");
         for (Routine r : m.all()) names.add("Copy of “" + r.name + "”");
         final int firstTemplate = names.size();   // from here on, the ready-made templates
         for (int t = 0; t < RoutineTemplates.count(); t++) names.add("Template: " + RoutineTemplates.name(t));
@@ -609,7 +609,7 @@ final class RoutinePage extends Page {
         box.addView(dateBox, wide(0));
         box.addView(label("Based on", 12, Ui.MUTED, true), wrap(14));
         box.addView(from, wide(0));
-        box.addView(label("You can add its slots and change its start time after. Each slot you add takes its time from Sleep.", 12, Ui.MUTED, false), wide(8));
+        box.addView(label("You can add its slots and change its start time after. A slot you add takes its time from the free time of the day first, then from Sleep.", 12, Ui.MUTED, false), wide(8));
 
         LinearLayout titleRow = row();
         titleRow.setPadding(dp(22), dp(6), dp(22), 0);
@@ -622,7 +622,7 @@ final class RoutinePage extends Page {
                 .setCustomTitle(titleRow)
                 .setView(box)
                 .setPositiveButton("Create routine", (dlg, w) -> {
-                    int src = Math.max(0, from.getSelectedItemPosition());   // 0: wake-up and sleep only; k: a copy of routine k - 1; after the copies, a ready-made template
+                    int src = Math.max(0, from.getSelectedItemPosition());   // 0: an empty day; k: a copy of routine k - 1; after the copies, a ready-made template
                     if (oneTime[0]) {
                         createOneTime(m, today, date[0], src);
                     } else {
@@ -969,6 +969,7 @@ final class RoutinePage extends Page {
         rowRefresh.clear();
         Routine r = sched();
         for (int i = 0; i < r.blocks.size(); i++) {
+            if (r.blocks.get(i).quiet) continue;   // the hidden Free time of an empty day is not drawn
             final int index = i;
             SwipeRow row = new SwipeRow(a, buildRow(r, i));
             row.setListener(new SwipeRow.Listener() {
@@ -1386,14 +1387,16 @@ final class RoutinePage extends Page {
             a.toastText("Sleep can be at most 12 hours. Shorten this slot first, or delete a shorter one.");
             return;
         }
-        String where = SlotOps.hasSleep(r) ? "Its " + Routine.formatDuration(b.mins) + " will be added to Sleep, so the day stays 24 hours."
+        final boolean toFree = SlotOps.freeMins(r) > 0;   // an empty day still has its free time: the minutes go back to it
+        String where = SlotOps.hasSleep(r) ? "Its " + Routine.formatDuration(b.mins) + (toFree ? " will go back to the free time of the day, so the day stays 24 hours."
+                : " will be added to Sleep, so the day stays 24 hours.")
                 : "Its " + Routine.formatDuration(b.mins) + " stay in your day.";
         final int mode = SlotOps.hasSleep(r) ? SlotOps.TO_BELOW : (i == 0 ? SlotOps.TO_BELOW : SlotOps.TO_ABOVE);
         new DBuilder(a)
                 .setTitle("Delete “" + nameOf(b) + "”?")
                 .setMessage(where)
                 .setPositiveButton("Delete", (d, w) -> deleteAnimated(i, mode, "Deleted “" + nameOf(b) + "”. Its " + b.mins
-                        + (SlotOps.hasSleep(r) ? " min went to Sleep." : " min stayed in your day.")))
+                        + (SlotOps.hasSleep(r) ? (toFree ? " min went back to the free time of the day." : " min went to Sleep.") : " min stayed in your day.")))
                 .setNegativeButton("Cancel", null)
                 .show();
     }
@@ -1452,13 +1455,14 @@ final class RoutinePage extends Page {
     private int defaultAddAfter() {
         Routine r = sched();
         int n = r.blocks.size();
-        if (n >= 2 && r.blocks.get(n - 1).kind == Routine.SLEEP) return n - 2;
+        if (n >= 2 && r.blocks.get(n - 1).kind == Routine.SLEEP) return r.blocks.get(n - 2).quiet && n >= 3 ? n - 3 : n - 2;   // before the hidden Free time
         return Math.max(0, n - 1);
     }
 
-    private void showAddDialog(final int after) {
+    private void showAddDialog(int afterRow) {
         final Routine r = sched();
         final int n = r.blocks.size();
+        final int after = afterRow > 0 && afterRow < n && r.blocks.get(afterRow).quiet ? afterRow - 1 : afterRow;   // never after the hidden Free time
         if (busy || after < 0 || after >= n) return;
         if (SlotOps.hasSleep(r) && after >= n - 1) {
             showAddDialog(n - 2);
@@ -1510,7 +1514,9 @@ final class RoutinePage extends Page {
         box.addView(err, wide(4));
         final Runnable updateInfo = () -> {
             int max = SlotOps.maxAddMinutes(r, after);
-            info.setText(Lang.tr("The minutes are taken from Sleep, so the day stays 24 hours. Sleep stays between 4 and 12 hours.") + " " + max + " min");
+            info.setText(Lang.tr(SlotOps.freeMins(r) > 0
+                    ? "The minutes are taken from the free time of the day first, then from Sleep, so the day stays 24 hours. Sleep stays between 4 and 12 hours."
+                    : "The minutes are taken from Sleep, so the day stays 24 hours. Sleep stays between 4 and 12 hours.") + " " + max + " min");
             err.setText("");
         };
         updateInfo.run();
@@ -1744,9 +1750,11 @@ final class RoutinePage extends Page {
 
     private void updateTimes(Routine.Schedule sc) {
         boolean h24 = main().fmt24;
-        for (int i = 0; i < rowLabels.size() && i < sc.slots.size(); i++) {
+        int shown = 0;   // the rows drawn: every slot but the hidden Free time
+        for (int i = 0; i < sc.slots.size() && shown < rowLabels.size(); i++) {
             Routine.Slot s = sc.slots.get(i);
-            TextView[] t = rowLabels.get(i);
+            if (s.block.quiet) continue;
+            TextView[] t = rowLabels.get(shown++);
             t[0].setText(Routine.formatTime(s.start, h24));
             t[1].setText("to " + Routine.formatTime(s.end, h24));
             t[2].setText(Routine.formatDuration(s.block.mins));

@@ -50,7 +50,7 @@ public final class GoalSlots {
         List<String> seen = new ArrayList<>();
         if (blocks == null) return out;
         for (Routine.Block b : blocks) {
-            if (b == null || b.skipped || b.kind == Routine.SLEEP) continue;
+            if (b == null || b.skipped || b.quiet || b.kind == Routine.SLEEP) continue;   // the hidden Free time is not offered
             String name = Routine.savedTitle(b);
             if (name.isEmpty()) continue;
             String key = b.kind + "#" + name.toLowerCase(Locale.ROOT);

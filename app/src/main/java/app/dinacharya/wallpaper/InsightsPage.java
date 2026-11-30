@@ -531,7 +531,7 @@ final class InsightsPage extends Page {
         LocalDate today = todayOf(a);
         List<Routine.Block> blocks = new ArrayList<>();
         Plan.DayPlan p = Plan.resolve(m, Store.overrides(a, m), System.currentTimeMillis(), Store.zone());
-        for (Routine.Slot sl : p.sc.slots) blocks.add(sl.block);
+        for (Routine.Slot sl : p.sc.slots) if (!sl.block.quiet) blocks.add(sl.block);
         List<Routine.Goal> counting = m.forDay(today).goalsFor(today, blocks);
         Expander.Part listPart = Expander.more(a, card, "All your goals", "ins_goal_list", false);
         listPart.setSummary(m.goals.size() == 1 ? "1 goal, with how it repeats" : m.goals.size() + " goals, with how they repeat");
@@ -881,7 +881,7 @@ final class InsightsPage extends Page {
         List<Routine.Block> blocks = new ArrayList<>();
         if (mode == 0) {
             for (Routine.Slot s : plan.sc.slots) {
-                if (s.block.skipped || s.block.kind == Routine.SLEEP || s.end <= plan.tt) continue;
+                if (s.block.skipped || s.block.quiet || s.block.kind == Routine.SLEEP || s.end <= plan.tt) continue;
                 blocks.add(s.block);
             }
         } else {
@@ -940,7 +940,7 @@ final class InsightsPage extends Page {
         Set<String> present = new LinkedHashSet<>();
         if (mode == 0) {
             for (Routine.Slot s : plan.sc.slots) {
-                if (s.block.skipped || s.block.kind == Routine.SLEEP || s.end <= plan.tt) continue;
+                if (s.block.skipped || s.block.quiet || s.block.kind == Routine.SLEEP || s.end <= plan.tt) continue;
                 present.add(s.block.kind + ":" + s.block.sub.toLowerCase(java.util.Locale.ROOT));
             }
         } else {

@@ -51,7 +51,7 @@ public final class ReportAssembler {
         r.schedule = p.routine.serialize();
         // the goals that count on this day: by their rule, and only for types this day's schedule has
         List<Routine.Block> dayBlocks = new ArrayList<>();
-        for (Routine.Slot sl : p.sc.slots) dayBlocks.add(sl.block);
+        for (Routine.Slot sl : p.sc.slots) if (!sl.block.quiet) dayBlocks.add(sl.block);   // the hidden Free time of an empty day is not counted
         r.goals.addAll(p.routine.goalsFor(p.day, dayBlocks));
 
         List<Ev> dayEv = new ArrayList<>();
@@ -61,6 +61,7 @@ public final class ReportAssembler {
         List<long[]> offPeriods = DayOff.periods(dayEv);
         for (int i = 0; i < p.sc.slots.size(); i++) {
             Routine.Block b = p.sc.slots.get(i).block;
+            if (b.quiet) continue;   // the hidden Free time of an empty day is not a row of the report
             DayReport.Row row = new DayReport.Row();
             row.kind = b.kind;
             row.plannedMin = b.mins;
