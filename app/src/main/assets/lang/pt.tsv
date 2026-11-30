@@ -446,7 +446,7 @@ Time by type today	Tempo por tipo hoje
 Your plan has {1} of it today.	Seu plano tem {1} disso hoje.
 Planned today: {1}.	Planejado hoje: {1}.
 Add an activity type first (Routine tab)	Adicione primeiro um tipo de atividade (aba Rotina)
-Type	Tipo
+Category	Tipo
 Every day, at least	Todos os dias, pelo menos
 Goal for {1}	Meta para {1}
 New daily goal	Nova meta diária
@@ -953,8 +953,7 @@ This slot is too short to split	Este bloco é curto demais para dividir
 Split “{1}” into two slots.	Dividir “{1}” em dois blocos.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	Ele vai logo depois de “{1}”. Seu dia mantém a mesma duração, então o tempo dele é tirado de outros blocos.
 Name, e.g. Maths homework	Nome, ex.: Lição de matemática
-Kind	Gênero
-Type (optional)	Tipo (opcional)
+Activity type (optional)	Tipo (opcional)
 or write a new type	ou escreva um novo tipo
 Minutes	Minutos
 Take the minutes from	Tirar os minutos de
@@ -1588,7 +1587,7 @@ In {1} hours	Em {1} horas
 This evening, {1}	Hoje à noite, {1}
 Take the rest of today off?	Tirar folga no resto de hoje?
 Take it off	Tirar folga
-The day could not be taken off	Não foi possível tirar o dia de folga
+Could not take the rest of today off	Não foi possível tirar o dia de folga
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Seu dia está de folga, então nenhum alarme tocará até você planejá-lo de novo. Planejar agora, depois, ou deixar assim?
 In 1 hour	Em 1 hora
 Ask me again	Perguntar de novo
@@ -2238,7 +2237,7 @@ Skip “{1}”?	Pular «{1}»?
 It is left out for today and you go to sleep. Your saved routine does not change.	Ele fica de fora hoje e você vai dormir. Sua rotina salva não muda.
 It is left out for today and the next slot starts now. Your saved routine does not change.	Ele fica de fora hoje e o próximo bloco começa agora. Sua rotina salva não muda.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	Ele fica de fora hoje e «{1}» começa agora. Sua rotina salva não muda.
-Sub type	Subtipo
+Activity type	Subtipo
 Swapped with {1}	Trocado com {1}
 {1} for {2} min, then back to the plan	{1} por {2} min, depois de volta ao plano
 App colours	Cores do app

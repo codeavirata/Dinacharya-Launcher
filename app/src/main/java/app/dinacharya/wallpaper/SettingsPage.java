@@ -108,7 +108,7 @@ final class SettingsPage extends Page {
         homeItem(home, Glyph.PERSON, "Hidden apps", "Apps kept out of the list of all apps", LauncherSettingsActivity.SEC_HOME, "hidden");
         item(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone use, spacing", LOOK);
         LinearLayout focus = Ui.section(a, body, "Focus and locks", null);
-        homeItem(focus, Glyph.TARGET, "Focus", "A short wait before apps open", LauncherSettingsActivity.SEC_FOCUS, "pauses");
+        homeItem(focus, Glyph.TARGET, "App pauses", "A short wait before apps open", LauncherSettingsActivity.SEC_FOCUS, "pauses");
         homeItem(focus, Glyph.SHIELD, "Locked apps", "Lock apps for a time", LauncherSettingsActivity.SEC_FOCUS, "locks");
         homeItem(focus, Glyph.BELL, "Library and Quiet mode", "Library mode, and quiet rules for the ringer", LauncherSettingsActivity.SEC_FOCUS, "quiet");
         homeItem(focus, Glyph.ROUTINE, "Phone use in slots", "See when you pick up the phone during a slot", LauncherSettingsActivity.SEC_FOCUS, "use");
@@ -302,10 +302,30 @@ final class SettingsPage extends Page {
         return (a.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
+    /** The part of the look page that is showing: 0 Look, 1 Display, 2 Sleep screen. It is kept while the app is open. */
+    private static int lookTab;
+
+    /**
+     * Home screen look, in three parts picked with the switch at the top, none of them folded away: Look (the live preview, the
+     * theme, the colours and the background), Display (what the home screen shows, and its spacing) and Sleep screen.
+     */
     private void look() {
         header("Home screen look");
         final Routine r = a.routine();
 
+        Segmented tabs = new Segmented(a, new String[]{Lang.tr("Look"), Lang.tr("Display"), Lang.tr("Sleep screen")});
+        body.addView(tabs, Ui.wide(a, 4));
+        final LinearLayout lookBox = new LinearLayout(a);
+        lookBox.setOrientation(LinearLayout.VERTICAL);
+        final LinearLayout displayBox = new LinearLayout(a);
+        displayBox.setOrientation(LinearLayout.VERTICAL);
+        final LinearLayout sleepBox = new LinearLayout(a);
+        sleepBox.setOrientation(LinearLayout.VERTICAL);
+        body.addView(lookBox, Ui.wide(a, 0));
+        body.addView(displayBox, Ui.wide(a, 0));
+        body.addView(sleepBox, Ui.wide(a, 0));
+
+        // ---- Look: the live preview, theme, colours, background
         if (preview == null) {
             preview = new PosterView(a);
             preview.setElevation(a.dp(3));
@@ -317,9 +337,12 @@ final class SettingsPage extends Page {
         int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
         LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
         plp.gravity = Gravity.CENTER_HORIZONTAL;
-        body.addView(preview, plp);
+        lookBox.addView(preview, plp);
+        LinearLayout.LayoutParams cap = Ui.wrap(a, 6);
+        cap.gravity = Gravity.CENTER_HORIZONTAL;
+        lookBox.addView(Ui.label(a, "Live preview", 12, Ui.MUTED, false), cap);
 
-        LinearLayout card = Ui.section(a, body, "Theme", null);
+        LinearLayout card = Ui.section(a, lookBox, "Theme", null);
         Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"});
         themeSeg.pick(r.theme, false);
         themeSeg.setListener(i -> {
@@ -336,11 +359,10 @@ final class SettingsPage extends Page {
         rebuildSwatches();
 
         // The background behind the schedule: Simple (free), Day sky and Scenic (Pro)
-        bgPicker = new BackgroundPicker(a, Ui.section(a, body, "Background", null));
+        bgPicker = new BackgroundPicker(a, Ui.section(a, lookBox, "Background", null));
 
-        final Accordion lookParts = new Accordion();   // only one of the cards below is open at a time
-        LinearLayout show = lookParts.add(Expander.card(a, body, "On the home screen", null, "Clock, phone use, the “Developed by” mark",
-                "look_show", false)).body;
+        // ---- Display: what the home screen shows, and its spacing
+        LinearLayout show = Ui.section(a, displayBox, "On the home screen", null);
         show.addView(Ui.toggle(a, "24-hour clock", r.fmt24, (b, on) -> {
             r.fmt24 = on;
             a.persist();
@@ -369,14 +391,26 @@ final class SettingsPage extends Page {
         }), Ui.wide(a, 0));
         refreshAccess();
 
-        LinearLayout space = lookParts.add(Expander.card(a, body, "Spacing", null, "Space at the top and at the bottom", "look_space", false)).body;
+        LinearLayout space = Ui.section(a, displayBox, "Spacing", null);
         addSlider(space, "Space at top", r.topPct, true);
         addSlider(space, "Space at bottom", r.bottomPct, false);
         space.addView(Ui.label(a, "Add top space if your lock screen shows a big clock, and bottom space for the app dock.",
                 12, Ui.MUTED, false), Ui.wide(a, 4));
-        LinearLayout sleep = lookParts.add(Expander.card(a, body, "Sleep screen", null, "Your day's report on the wallpaper while you sleep", "look_sleep", false)).body;
-        new SleepPicker(a, sleep);
+
+        // ---- Sleep screen
+        new SleepPicker(a, Ui.section(a, sleepBox, "Sleep screen", null));
+
+        tabs.setListener(i -> showLookTab(i, lookBox, displayBox, sleepBox));
+        tabs.pick(lookTab, false);
+        showLookTab(lookTab, lookBox, displayBox, sleepBox);
         a.addFooter(body);
+    }
+
+    private void showLookTab(int tab, View lookBox, View displayBox, View sleepBox) {
+        lookTab = tab;
+        lookBox.setVisibility(tab == 0 ? View.VISIBLE : View.GONE);
+        displayBox.setVisibility(tab == 1 ? View.VISIBLE : View.GONE);
+        sleepBox.setVisibility(tab == 2 ? View.VISIBLE : View.GONE);
     }
 
     private GradientDrawable ring(int fill, int stroke, float radiusDp, float strokeDp) {

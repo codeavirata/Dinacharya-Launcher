@@ -446,7 +446,7 @@ Time by type today	இன்று வகை வாரியாக நேரம�
 Your plan has {1} of it today.	உங்கள் திட்டத்தில் இன்று இதில் {1} உள்ளது.
 Planned today: {1}.	இன்று அமைத்தது: {1}.
 Add an activity type first (Routine tab)	முதலில் ஒரு செயல்பாட்டு வகையைச் சேர்க்கவும் (வழக்கம் தாவல்)
-Type	வகை
+Category	வகை
 Every day, at least	ஒவ்வொரு நாளும், குறைந்தது
 Goal for {1}	{1}க்கான இலக்கு
 New daily goal	புதிய தினசரி இலக்கு
@@ -953,8 +953,7 @@ This slot is too short to split	இந்த ஸ்லாட்டைப் ப�
 Split “{1}” into two slots.	“{1}” ஐ இரண்டு ஸ்லாட்களாகப் பிரி.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	இது “{1}” க்கு உடனே பிறகு வரும். உங்கள் நாளின் நீளம் மாறாது, எனவே இதன் நேரம் மற்ற ஸ்லாட்களிலிருந்து எடுக்கப்படும்.
 Name, e.g. Maths homework	பெயர், எ.கா. கணித வீட்டுப்பாடம்
-Kind	பிரிவு
-Type (optional)	வகை (விருப்பம்)
+Activity type (optional)	வகை (விருப்பம்)
 or write a new type	அல்லது புதிய வகையை எழுதுங்கள்
 Minutes	நிமிடங்கள்
 Take the minutes from	நிமிடங்களை எங்கிருந்து எடுப்பது
@@ -1588,7 +1587,7 @@ In {1} hours	{1} மணி நேரத்தில்
 This evening, {1}	இன்று மாலை, {1}
 Take the rest of today off?	இன்றைய மீதமுள்ள நேரத்தை விடுப்பாக எடுக்கலாமா?
 Take it off	விடுப்பு எடு
-The day could not be taken off	விடுப்பு எடுக்க முடியவில்லை
+Could not take the rest of today off	விடுப்பு எடுக்க முடியவில்லை
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	இன்று விடுமுறை என்பதால், நீங்கள் மீண்டும் திட்டமிடும் வரை எந்த அலாரமும் ஒலிக்காது. இப்போது திட்டமிடலாமா, பிறகா, அல்லது விட்டுவிடலாமா?
 In 1 hour	1 மணி நேரத்தில்
 Ask me again	மீண்டும் கேள்
@@ -2273,7 +2272,7 @@ Skip “{1}”?	“{1}” ஐத் தவிர்க்கவா?
 It is left out for today and you go to sleep. Your saved routine does not change.	இது இன்றைக்கு விடப்படும், நீங்கள் தூங்கச் செல்வீர்கள். உங்கள் சேமித்த அன்றாட அட்டவணை மாறாது.
 It is left out for today and the next slot starts now. Your saved routine does not change.	இது இன்றைக்கு விடப்படும், அடுத்த ஸ்லாட் இப்போதே தொடங்கும். உங்கள் சேமித்த அன்றாட அட்டவணை மாறாது.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	இது இன்றைக்கு விடப்படும், “{1}” இப்போதே தொடங்கும். உங்கள் சேமித்த அன்றாட அட்டவணை மாறாது.
-Sub type	துணை வகை
+Activity type	துணை வகை
 Swapped with {1}	{1} உடன் மாற்றப்பட்டது
 {1} for {2} min, then back to the plan	{1}, {2} நிமிடத்துக்கு, பிறகு திட்டத்துக்குத் திரும்பும்
 App colours	ஆப் நிறங்கள்

@@ -701,7 +701,7 @@ final class SleepArt {
     /** What became of the slots: kept, changed, taken off, no answer. Returns the y below it. */
     private float legend(float y) {
         if (d.total == 0) return y;
-        String[] name = {d.kept + " " + Lang.tr("kept"), d.changed + " " + Lang.tr("changed"), d.off + " " + Lang.tr("taken off"), d.noAnswer + " " + Lang.tr("no answer")};
+        String[] name = {d.kept + " " + Lang.tr("kept"), d.changed + " " + Lang.tr("changed"), d.off + " " + Lang.tr("skipped"), d.noAnswer + " " + Lang.tr("no answer")};
         int[] count = {d.kept, d.changed, d.off, d.noAnswer};
         float x = 24;
         float top = y;

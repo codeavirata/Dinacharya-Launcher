@@ -446,7 +446,7 @@ Time by type today	الوقت حسب النوع اليوم
 Your plan has {1} of it today.	في خطتك {1} من ذلك اليوم.
 Planned today: {1}.	المخطط اليوم: {1}.
 Add an activity type first (Routine tab)	أضف نوع نشاط أولًا (تبويب الروتين)
-Type	النوع
+Category	النوع
 Every day, at least	كل يوم، على الأقل
 Goal for {1}	هدف لـ {1}
 New daily goal	هدف يومي جديد
@@ -953,8 +953,7 @@ This slot is too short to split	هذه الفترة أقصر من أن تُقس�
 Split “{1}” into two slots.	تقسيم «{1}» إلى فترتين.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	تأتي مباشرة بعد «{1}». يحتفظ يومك بالطول نفسه، لذا يؤخذ وقتها من فترات أخرى.
 Name, e.g. Maths homework	الاسم، مثل: واجب الرياضيات
-Kind	النوع الرئيسي
-Type (optional)	النوع (اختياري)
+Activity type (optional)	النوع (اختياري)
 or write a new type	أو اكتب نوعًا جديدًا
 Minutes	الدقائق
 Take the minutes from	أخذ الدقائق من
@@ -1588,7 +1587,7 @@ In {1} hours	بعد {1} ساعات
 This evening, {1}	هذا المساء، {1}
 Take the rest of today off?	أخذ بقية اليوم إجازة؟
 Take it off	خذ إجازة
-The day could not be taken off	تعذّر جعل اليوم إجازة
+Could not take the rest of today off	تعذّر جعل اليوم إجازة
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	يومك إجازة، فلن يرنّ أي منبّه حتى تخطّط له مرة أخرى. هل تخطّط له الآن أم لاحقًا أم تتركه؟
 In 1 hour	بعد ساعة واحدة
 Ask me again	اسألني مرة أخرى
@@ -2238,7 +2237,7 @@ Skip “{1}”?	تخطّي «{1}»؟
 It is left out for today and you go to sleep. Your saved routine does not change.	يُستبعد لليوم وتذهب إلى النوم. ولا يتغير روتينك المحفوظ.
 It is left out for today and the next slot starts now. Your saved routine does not change.	يُستبعد لليوم وتبدأ الفترة التالية الآن. ولا يتغير روتينك المحفوظ.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	يُستبعد لليوم ويبدأ «{1}» الآن. ولا يتغير روتينك المحفوظ.
-Sub type	النوع الفرعي
+Activity type	النوع الفرعي
 Swapped with {1}	بُدّلت مع {1}
 {1} for {2} min, then back to the plan	{1} لمدة {2} د، ثم العودة إلى الخطة
 App colours	ألوان التطبيق

@@ -75,7 +75,7 @@ With JDK 17 and the Android SDK installed (`ANDROID_HOME` set), run `./gradlew a
 
 1. Open **Dinacharya**. The first time, a **welcome** screen ("Get started") leads into a **setup** that starts by asking what you want
    Dinacharya to do, so nothing is asked for that you did not choose. Five **features** are offered, each with a small animated
-   picture of what it does (still pictures when the phone has animations turned off): **Day alarms**, **Phone time and app limits**,
+   picture of what it does (still pictures when the phone has animations turned off): **Day alarms**, **Phone use and app limits**,
    **Pause and lock apps**, **Home screen and wallpaper** and **Quiet phone**. Under each one it lists, in plain words, what the
    phone will be asked to allow. You tick the ones you want and tap **Set up N features**; the setup then goes through only what
    those need, one page each, with a picture of what the step is for, why it is needed and what happens without it, and checks
@@ -109,14 +109,14 @@ and is read out by a screen reader as "expanded" or "collapsed". The app remembe
 - **Home:** the home-screen preview is closed to begin with. The Now card keeps the break and to-do buttons, and **Your to-do list** opens under it.
 - **Routine:** a slot card shows one line (type · length · alarm); the arrow opens its type, kind, length buttons, alarm and ⋮ menu.
   **Time by type**, **How to edit slots** and **Activity types** are closed to begin with.
-- **Insights:** a goal row shows its name and streak, and opens to its plan, its apps and its buttons. **Slots so far**, **Phone today**,
+- **Insights:** a goal row shows its name and streak, and opens to its plan, its apps and its buttons. **Slots so far**, **Phone use today**,
   **Time by type today**, **All your goals** and **Habits** are closed to begin with, each with a one-line summary. **Habits** (Pro) is a short list of cards
   (one thing noticed on each, with a colour stripe, a title and a badge: **Good**, **Watch** or **Set up**); a card opens to **What I noticed** and
   **Try this**, and opening one closes the one that was open.
 - **Backup:** **Settings**, **Restore**, **Other ways to sign in** and the long note about the backup are closed to begin with.
-- **Settings:** in **Home screen**, **Focus**, **Phone use in slots**, **Locked apps**, **Strong lock**, **Hidden apps**, **Swipes**, **Look** and **Today** each
-  show a summary and open on tap, with the long explanations under **How it works**. Alarms has **Slots without a sound**,
-  **Start-of-day alarm** and **Is the phone ready?**; Help has one fold-out per topic.
+- **Settings:** in **Home screen**, **Strong lock**, **Hidden apps**, **Swipes** and **Look** each
+  show a summary and open on tap, with the long explanations under **How it works**. **Focus and locks** is an overview of four tiles (**App pauses**, **Locked groups**, **Library and Quiet mode**, **Phone use in slots**), each with its state at a glance (for example "None set", "0 groups", "Off"), then **Today** and **Add a locked group**; a tile opens its section on a page of its own and Back returns to the overview. A line in Settings opens its section directly, and Back leaves the page. Alarms has **Slots without a sound**,
+  **Wake-up alarm** and **Is the phone ready?**; Help has one fold-out per topic.
 - At an alarm, the choices open under their button, one at a time.
 
 Nothing was removed: every setting is where it was, one tap further.
@@ -146,7 +146,7 @@ while it is running and the preview you just confirmed for two minutes; an old n
 (Force stop) makes Android remove a live wallpaper and cancel every alarm of the app, and Android tells the app nothing about it.**
 The app cannot prevent that; it finds out the next time it starts and puts both back (see "If Android closes the app" under Alarms).
 This is why the recent-apps screen shows your day instead of another picture. **At midnight** the old schedule scrolls up and out while the next day rises from below, and it has
-fully taken its place by your wake-up time, so the day on the screen is never stale. Its colours, clock, phone time and
+fully taken its place by your wake-up time, so the day on the screen is never stale. Its colours, clock, phone use and
 spacing are in **Settings > Home screen look** in the dashboard (also reached from **Settings > Home screen >
 Look > Change what the home screen shows**). **Auto, Dark, Light** in the home settings colour the list of all
 apps and the pause screen, not the day.
@@ -196,7 +196,7 @@ apps, then **Lock by** with a choice of three, and under it only the settings fo
   whole day) and the days (**Every day**, **Weekdays**, **Weekends**, or tap single days). This is the choice a new group starts with.
 - **Activity**: locked whenever a slot of the types you pick is going on, at any hour, for example *Social* while a *Study* slot runs. Tap
   **Choose activity types** and tick any of "Any task", "Any rest"… or single types such as Study or Exercise (Other is there too). There are
-  no hours to set. Back-to-back slots of the same type are one stretch. A break, a slot taken off, and the gap between slots do not lock, and
+  no hours to set. Back-to-back slots of the same type are one stretch. A break, a skipped slot, and the gap between slots do not lock, and
   the lock screen says "While you are on: Study".
 - **Time + activity**: locked only when **both** hold, for example *Social* on weekdays 09:00 to 17:00 **but only while a Study slot is going
   on in those hours**. You set the hours and days and pick the types.
@@ -297,7 +297,7 @@ Under the slot that is going on, the **Now** card on **Home** has two buttons.
 **Every day**, **Every other day** or **On chosen days** (day buttons appear). It goes back to "does not repeat" after each item you add.
 A repeating item shows "↻ every day · tap to stop repeating"; tapping it asks if it should stop. Each day gets a fresh, unticked copy.
 An item added to a slot's list comes back in the first slot of that day with the same name and kind (so it follows a renamed
-or moved slot, but not a slot that was taken off). Stopping a repeat keeps the
+or moved slot, but not a slot that was skipped). Stopping a repeat keeps the
 copies that already exist. Up to 20 things can repeat. A to-do that does not repeat is for that day only.
 
 **On the live wallpaper** the lists are drawn under the slot while it runs, in the colours of your theme, and the rest of the home
@@ -328,7 +328,7 @@ have to do anything.
 - **Take the rest of today off**: see "Taking a day off" below.
 
 The break and "after a while" buttons are not shown when there is no room for at least 5 minutes. There is no "finish early" in a slot
-that was taken off, one that was carried on or cut, or when fewer than 3 minutes are left. A slot after the next that was taken off is passed over: the
+that was skipped, one that was carried on or cut, or when fewer than 3 minutes are left. A slot after the next that was skipped is passed over: the
 next slot that is on begins. **Every slot can be finished early**, sleep and the slot before it too, and the button says what it does:
 
 - **Finish early** in an ordinary slot, as above.
@@ -345,8 +345,8 @@ Home shows "Started early". A skip is not offered on the bedtime question (sleep
 
 ### Taking a day off
 
-There are two ways in: the **Take the rest of today off** button of **Finish early**, and, on the **start-of-day alarm**, the button
-**Take the day off** (it is there when **Offer "Take the day off"** is on in **Settings > Alarms > Start-of-day alarm**, which it is by
+There are two ways in: the **Take the rest of today off** button of **Finish early**, and, on the **wake-up alarm**, the button
+**Take the day off** (it is there when **Offer "Take the day off"** is on in **Settings > Alarms > Wake-up alarm**, which it is by
 default). Either way the app first asks you to confirm. After that:
 
 - The slot going on ends now, and **every alarm of today is silent**: no slot alarm, no bedtime question, no break timer and no
@@ -369,18 +369,16 @@ default). Either way the app first asks you to confirm. After that:
 *(Making a second routine is part of Dinacharya Pro; the first routine is free and a routine
 that already exists is never taken away.)*
 
-At the top of the **Routine** tab you see your routines as chips. Tap **＋ Weekend routine** (or
-**＋ New**) to make another one. It starts with only your **wake-up alarm** and **Sleep** (the day begins when the first routine's does, and Sleep takes the rest of the 24 hours; every slot you add takes its time from Sleep). To start from a copy of an existing routine instead, choose it under **Start from**. A routine called
-"Weekend" is used on Saturday and Sunday straight away. Under the chips, the days in colour use
+At the top of the **Routine** tab you see your routines as chips, and one **＋ New routine** button. It opens one sheet:
+
+- **Schedule:** **Recurring** (a routine for the days you tick) or **One-time** (a routine for one date).
+- **Recurring:** a **Name**, and **Repeat on** with a chip for each day, Mon to Sun. The days you tick follow the new routine; the days you do not tick keep the routine they had. When the first extra routine is made, Saturday and Sunday are ticked and it is called "Weekend". If the name says "Weekend" and no day is ticked, Saturday and Sunday are used.
+- **One-time:** the **Date** (**Today**, **Tomorrow** or **Choose date…**). There is no name: the routine is listed under the chips by its date, and it is removed automatically once the date has passed (**Delete** removes it earlier). A date can have only one; making another for the same date replaces it (with an Undo). Alarms, the home screen, the wallpaper, reports and goals all follow it on that date.
+- **Based on** (both): **Wake-up and sleep only** (a new routine starts with only your **wake-up alarm** and **Sleep**; the day begins when the first routine's does, Sleep takes the rest of the 24 hours, and every slot you add takes its time from Sleep) or **Copy of** any existing routine. A recurring routine starts on the first choice; a one-time routine starts as a copy of the routine that date would follow, so a single day that is almost like the usual one needs only a few changes.
+
+Making a second routine, or a one-time one, is the same Pro item (**Routines**). Under the chips, the days in colour use
 the selected routine: tap a day to give it to this routine. Long-press a chip (or tap **Rename**)
 to rename it; **Delete** sends its days back to the first routine.
-
-**A routine for one day.** For a day that is not like the others (an exam, a trip, a day off) tap **＋ One day only** next to
-the chips, choose **Today**, **Tomorrow** or **Another date…**, and which routine to copy. The day follows that routine and
-nothing else changes: it is listed under the chips with its date, you edit its slots like any routine, and it disappears
-by itself once the date has passed (**Delete** removes it earlier). A date can have only one; making another for the same date
-replaces it (with an Undo). Alarms, the home screen, the wallpaper, reports and goals all follow it on that date. Making one is
-part of the same Pro item as extra routines.
 
 Each routine has its own start time and slots; the look, activity types and goals are shared.
 Under **Start of day**, **Time by type** shows how the day is shared out: one bar with a slice for each type in its colour, then
@@ -473,9 +471,9 @@ and on the live wallpaper.
   had none (**Without apps**). Tap a slot to see each app, its breaks, the time its start was put off and time given to or taken
   from the slots next to it.
 - **Daily goals:** each goal with its bar, the apps used while it was going on and the time without any app.
-- **Phone today:** the hours with an app in use and the top apps.
+- **Phone use today:** the hours with an app in use and the top apps.
 
-App times need Usage access (see "Clock and phone time"). Without it the app lists are empty and the slot times still show.
+App times need Usage access (see "Clock and phone use"). Without it the app lists are empty and the slot times still show.
 
 ## Colours
 
@@ -486,11 +484,21 @@ In **Settings > Home screen look**, tap **Teal**, **Sunset**, **Ocean** or **Gra
 **Light / Night / Auto** this gives eight looks, used on the home screen, the previews and the
 slot colour bars. **Show "Developed by" mark** turns the small mark on the home screen on or off.
 
+### The Home screen look page
+
+**Settings > Home screen look** has a switch at the top with three parts, none of them folded away:
+
+- **Look:** a live preview, then **Theme** (Light, Night or Auto), **Colours** and **Background** (Simple, Day sky and Scenic, each drawn as your own day looks now, with a **PRO** mark on the ones that need Pro).
+- **Display:** **24-hour clock**, **Show the time**, **Show phone use today** (with the way to allow usage access), **Show "Developed by" mark**, and **Spacing** (**Space at top** and **Space at bottom**).
+- **Sleep screen:** what the wallpaper shows from bedtime to your wake-up alarm, with four large previews, two to a row: **Starry sky**, **Dusk hills** (Pro), **Aurora** (Pro) and **Off**.
+
+The part you were on is remembered while the app is open. Every switch and choice does what it did before; only the layout changed.
+
 ### Background behind the schedule
 
 *(Simple is free and is the one every install has. **Day sky** and **Scenic** are part of Dinacharya Pro. A choice already made is kept if a pass ends: Simple is shown meanwhile.)*
 
-In **Settings > Home screen look > Background**, three tiles, each drawn as your own day looks now: **Simple** (the flat poster), **Day sky** (a quiet, professional sky band with the sun and two hills, the schedule on a white sheet below) and **Scenic** (a landscape of mountains, forest and a lake, the schedule on frosted cards over it).
+In **Settings > Home screen look > Background**, three tiles, each drawn as your own day looks now: **Simple** (the plain, flat look), **Day sky** (a quiet, professional sky band with the sun and two hills, the schedule on a white sheet below) and **Scenic** (a landscape of mountains, forest and a lake, the schedule on frosted cards over it).
 
 - The sun crosses the sky from about 5:30 AM to 9:30 PM and the sky changes colour with the time (dawn, morning, noon, afternoon, dusk), with stars late in the evening. It is redrawn once a minute, like the rest of the wallpaper.
 - **Teal, Sunset, Ocean and Graphite** colour the sky, the sheet and the accents. Graphite has a calm slate sky.
@@ -499,13 +507,13 @@ In **Settings > Home screen look > Background**, three tiles, each drawn as your
 - The choice is kept with the phone's other settings, not in the routine (like the Sleep screen), so a routine backup is unchanged.
 - In the code: `DaySky` (the rules, colours, sizes; no Android classes; `DaySkyTest`, 110 checks), `DayBackground` (the saved choice and the Pro check), `SkyScene` (the sky, sun, hills and landscape), `PosterRenderer.drawSky` (the schedule on top), `BackgroundPicker` (the choice in Settings). Not done: moving clouds, mist and water shimmer, and real frosted blur (the cards are translucent instead). The words are the same as on Simple.
 
-## Clock and phone time
+## Clock and phone use
 
 Both are on by default and can be switched off in **Settings > Home screen look**.
 
 - **Time:** a large clock on the left, in 12-hour or 24-hour form. It needs no permission.
   If you switch the clock off, the date moves back to the left.
-- **Phone today:** the time the screen has been on with an app in front of you, with a bar for
+- **Phone use today:** the time the screen has been on with an app in front of you, with a bar for
   each hour. Android only shares this with apps you allow, so tap **Allow usage access** in the
   app, find **Dinacharya** in the list and switch it on. Until then there is no phone panel. It is optional.
   **If the switch is greyed out and says "Restricted setting":** Android 13 and later lock some switches for an app
@@ -523,11 +531,11 @@ may differ by a few minutes, because each phone maker measures slightly differen
 
 From the moment the **Sleep** slot starts until it ends (your wake-up time), the live wallpaper shows how your day went instead of the day poster. A day with no Sleep slot never shows it.
 
-- **What it shows:** the clock (it follows **Show the time** and **24-hour clock**), the day's score, plan kept, focus and sleep, a ribbon of the day's slots (kept, changed, taken off, no answer), the three apps used most with their share of the phone time, **Social media** and **Calls**, one tip for tomorrow, the wake-up time with the time left to sleep, and "Tap for the full report".
+- **What it shows:** the clock (it follows **Show the time** and **24-hour clock**), the day's score, plan kept, focus and sleep, a ribbon of the day's slots (kept, changed, skipped, no answer), the three apps used most with their share of the phone use, **Social media** and **Calls**, one tip for tomorrow, the wake-up time with the time left to sleep, and "Tap for the full report".
 - **Social media** adds up the apps Android lists as social, a few well-known ones (WhatsApp, Instagram, Facebook, Snapchat, Telegram, X, TikTok and others) and every app in your own home-screen group named **Social** or **Social media**. **Calls** is the time the Phone app (and the in-call screen) was on screen: the call log is not read (Google Play restricts that permission). These need Usage access; without it a short note takes their place and focus shows "no data".
 - **Choosing the screen:** **Settings > Home screen look > Sleep screen**, each shown as it will look (from a made-up day). **Starry sky** (Teal colours) is free and is the one a new install has. **Dusk hills** (Sunset colours) and **Aurora** (Ocean colours) are part of Pro, or of the pass for that colour look; if a pass ends, the free Starry sky is shown and the choice is kept. **Off** keeps the day poster at night. The choice is kept with the phone's other settings, not in the routine, so a routine backup is unchanged.
 - **Always dark:** the sleep screen uses the night colours of its look, whatever **Light / Night / Auto** says for the poster.
-- **A tap on the home screen** while it shows opens **Performance > Today** (the full report) instead of the dashboard. The dashboard is still in the app list.
+- **A tap on the home screen** while it shows opens **Insights > Today** (the full report) instead of the dashboard. The dashboard is still in the app list.
 - **Moving parts:** the stars twinkle and a shooting star crosses the sky now and then, about ten frames a second, only while the wallpaper is on screen and the Sleep slot is running. With Android's animations off, or battery saver on, the sky stands still. The pictures are rebuilt once a minute; the day's figures are read in the background and kept for ten minutes.
 - It shows wherever the live wallpaper is set, so also on the lock screen (Android's own clock is drawn over it there).
 - Not translated yet: the words on it are English in every language.
@@ -538,7 +546,7 @@ From the moment the **Sleep** slot starts until it ends (your wake-up time), the
 Alarms are **off until you switch them on**. On **Home** the **Alarms** card says "Alarms are off";
 tap **Turn on alarms**. (The same switch is **Settings > Alarms > Remind me with an alarm**.) The app
 then walks you through what Android needs: first **notifications**, then the **exact alarms** setting,
-where Android opens its own screen: switch Dinacharya on and come back. Each slot has a bell (🔔) on
+where Android opens its own screen: switch Dinacharya on and come back. Each slot has an alarm switch (🔔) on
 the Routine tab; tap it to choose what the slot does when it starts (see "What a slot does when it starts"). A slot's note is
 shown on its alarm.
 
@@ -555,7 +563,7 @@ When a slot starts, the alarm rings (it uses your default alarm sound) and asks:
 
 - **Continue as planned**, or
 - **Change**: type a new name for this slot, or **Take it off**. This is for today only. A slot
-  that is taken off keeps its time and is shown struck through, so the other slots stay put.
+  that is skipped keeps its time and is shown struck through, so the other slots stay put.
 
 The question is asked one thing at a time. The screen shows the slot, a short line, and one big button, **Start "slot" now**.
 Under it are two quiet choices that open when tapped (one open at a time, so the screen never fills up): **Start later** and
@@ -566,9 +574,9 @@ Under it are two quiet choices that open when tapped (one open at a time, so the
   not counted as worked, and the app asks again when the time is up;
 - **Start later** > **Continue "previous slot" until** a time (the current time plus 10 minutes to begin with, moved with − and +). The
   slot before keeps going and this one starts later. The later start is cut so it never reaches into the slot after this one;
-- **Skip this slot, start "next slot" now** (under the two quiet choices, and on the start-of-day screen for the first slot of the day): the slot is taken off for
+- **Skip this slot, start "next slot" now** (under the two quiet choices, and on the wake-up screen for the first slot of the day): the slot is skipped for
   today and the next slot begins at once. It keeps its planned end, so it gets the time of the skipped slot, and the rest of the day stays where it was. Its own alarm at the
-  planned time stays quiet. When the next slot is sleep the button reads **Skip this slot and go to sleep** and opens the bedtime question. On the start-of-day screen, if
+  planned time stays quiet. When the next slot is sleep the button reads **Skip this slot and go to sleep** and opens the bedtime question. On the wake-up screen, if
   you chose a way to turn that alarm off (sums, a pause, a shake, a sentence), skipping asks for it too;
 - **Other options** > **Other plan**, which is the old **Change** (a new name for today);
 - **Other options** > **Take it off for today**.
@@ -590,12 +598,12 @@ What the app does about it: every time it starts (the home screen coming up, the
 every three hours) it **sets the next alarm again, checks that Android still holds it, and checks the wallpaper**. It also asks Android why it was last closed (Android 11
 and later). When an alarm that was set never reached the app, you get a **Missed alarm** notification ("This alarm did not ring because Android had closed the app. It is set
 again now."), the Alarms card on Home says "Android closed the app and cleared the alarm set for …", and **Settings > Alarms** (the diagnosis) shows when and how Android last
-ended the app. Changing the routine, the bell of a slot or the day's schedule saves and sets the alarms at once. The one thing to do yourself: after a Force stop, open the app
+ended the app. Changing the routine, the alarm switch of a slot or the day's schedule saves and sets the alarms at once. The one thing to do yourself: after a Force stop, open the app
 once. If you are never sure, **Settings > Alarms > Ring a test alarm in 10 seconds** shows whether alarms work.
 
 ### What a slot does when it starts
 
-Tap the bell on a slot to choose one of four things, one for each slot:
+Tap the alarm switch on a slot to choose one of four things, one for each slot:
 
 1. **Notification with ring** (the alarm, as before),
 2. **Notification with vibration** (no sound, the phone vibrates and the question opens),
@@ -604,12 +612,12 @@ Tap the bell on a slot to choose one of four things, one for each slot:
 
 **Slots without a sound.** In **Settings > Alarms** the switch **Ask me about slots set to a silent notification** is on by default.
 When it is on, a slot with a silent notification still asks what you are doing, so the app knows your answer; switch it off
-and those slots show nothing. A slot you left out before (bell off) is a silent notification now, so what you had keeps working
+and those slots show nothing. A slot you left out before (alarm off) is a silent notification now, so what you had keeps working
 and the question is there, as you asked for.
 
-### The start-of-day alarm
+### The wake-up alarm
 
-In a new routine the **first slot is the start-of-day alarm already**. On a phone that had the app before, the first slot is made the start-of-day alarm once, the first time this version opens, if none was chosen (the bell on that slot takes it off again). To choose another slot, open its bell: **Make this the start-of-day alarm**. There can be only one, it has to
+In a new routine the **first slot is the wake-up alarm already**. On a phone that had the app before, the first slot is made the wake-up alarm once, the first time this version opens, if none was chosen (the alarm switch on that slot takes it off again). To choose another slot, open its bell: **Make this the wake-up alarm**. There can be only one, it has to
 ring or vibrate, and it has to be the first alarm of the day, so the slots before it must be set to **No notification** first (the app tells
 you if it cannot). It then works like this:
 
@@ -620,7 +628,7 @@ you if it cannot). It then works like this:
   your own line from **Settings > Alarms > Your own line to read**.
 - **Challenge before putting it off** (Settings > Alarms): none, three quick sums, or a sentence to type. The challenge only
   guards the delay; starting the day is always one tap. (This one is for people who tend to press delay in their sleep.)
-- **To turn the alarm off** (Settings > Alarms > Start-of-day alarm): you choose how the alarm is switched off. **Just tap Start my
+- **To turn the alarm off** (Settings > Alarms > Wake-up alarm): you choose how the alarm is switched off. **Just tap Start my
   day** (the default), **three quick sums**, **Take a short pause (four slow breaths)**, **Shake the phone**, or **type a short
   sentence**. The alarm keeps ringing until the task is done, and the screen tells you what to do:
   - *Sums*: three small sums, each answered right before the next.
@@ -675,14 +683,14 @@ with an **Undo** button. Editing the saved routine in the app clears them.
    force-stopped it.
    The one-tap "allow background" pop-up is deliberately not used: Google Play only accepts it for a few kinds
    of app (chat, safety, automation), not alarms.
-5. **Sound.** An alarm tries the phone's alarm tone, then its notification tone, then its ringtone, then a built-in beep, so a missing or unreadable tone can never leave it silent; the vibration is tagged as an alarm so the phone does not mute it. If Android refuses to run the ringing service, the backup notification repeats its sound and vibration until you answer it, or until 5 minutes have passed (30 for the start-of-day alarm), and then stops by itself. The checklist's **Alarm volume** line catches the alarm volume being turned right down and opens the phone's Sound settings.
+5. **Sound.** An alarm tries the phone's alarm tone, then its notification tone, then its ringtone, then a built-in beep, so a missing or unreadable tone can never leave it silent; the vibration is tagged as an alarm so the phone does not mute it. If Android refuses to run the ringing service, the backup notification repeats its sound and vibration until you answer it, or until 5 minutes have passed (30 for the wake-up alarm), and then stops by itself. The checklist's **Alarm volume** line catches the alarm volume being turned right down and opens the phone's Sound settings.
 6. If the phone never delivered an alarm, the Home card says so, and **Settings > Help > Copy problem
    report** includes when the last alarm was set, fired and rang, which tells us where it stopped.
 
 ### Library mode
 
 For the library, a class or an exam. While **library mode** is on, **every alarm of the app only vibrates, with no sound**: the
-start-of-day alarm, the slot alarms, the bedtime question and the break and later-start timers. The questions are still asked (on
+wake-up alarm, the slot alarms, the bedtime question and the break and later-start timers. The questions are still asked (on
 the screen and in the notification), and a slot set to a silent notification or to no notification stays that way. It is looked at at
 the moment an alarm rings, so switching library mode on or off between an alarm being set and ringing is always right.
 
@@ -699,7 +707,7 @@ Optional (part of Pro), and **off** until you switch it on. It shows, on the liv
 and how much of the slot you really gave to the activity.
 
 **Switch it on:** Settings > **Phone use in slots** > **Show phone use during slots**. It needs **Usage access** (the same permission as the
-phone time on Home); the card shows whether it is allowed and takes you to the place to allow it. With the switch off the wallpaper shows nothing
+phone use on Home); the card shows whether it is allowed and takes you to the place to allow it. With the switch off the wallpaper shows nothing
 about phone use and nothing in the app behaves differently from before.
 
 **Choose the apps that belong to an activity.** Under **Apps that are part of an activity** every activity type of your routine is listed
@@ -723,25 +731,25 @@ every slot** while the switch is on (looking at your day is not a distraction).
   phone use in a slot, as before.
 - **Reset these settings** (at the end of Settings) also clears these choices. Your routine and reports are never touched.
 
-## Performance, reports and PDF
+## Insights, reports and PDF
 
-Open **Insights > Performance and reports**.
+Open **Insights > Reports > Open reports**.
 
 - **Today:** the report so far. This is the only report in Free (with its PDF).
-- **Week** (Pro): score trend, phone time per day, best and weakest slots and suggestions.
+- **Week** (Pro): score trend, phone use per day, best and weakest slots and suggestions.
 - **Days** (Pro): every saved day. Tap one to read the full report.
 
 In Free, **Days** and **Week** show a short note and a "Pro" button (or the free-day offer) instead of the list; the **How each slot went** analysis, the habit cards
 in Insights and the **Phone use in slots** choices show as locked lines the same way. Anything already chosen under Phone use in slots is kept and works again with Pro.
 
 When a schedule day ends (from one wake-up to the next), its report is saved on the phone. It
-shows each slot as kept, changed, taken off, no answer or not tracked; phone use by hour laid
+shows each slot as kept, changed, skipped, no answer or not tracked; phone use by hour laid
 over your plan; the top 5 apps; phone use inside task slots and in the hour before bed; sleep
 planned against actual; planned against kept time; and suggestions.
 
 **Score (0 to 100)** = Plan kept 40% + Focus 35% + Sleep 25%.
 
-- Plan kept: kept counts 1, changed counts half, taken off or no answer count 0.
+- Plan kept: kept counts 1, changed counts half, skipped or no answer count 0.
 - Focus: how little of your task time went on the phone (35% of task time on the phone scores 0).
   Needs at least 10 minutes of task time. When **Phone use in slots** is on, time in the apps chosen for
   the activity does not count against it.
@@ -855,7 +863,7 @@ real put-together sentences (the video buttons, reports, the Pro page) come out 
 ## Dinacharya Pro and ads
 
 **Free:** the home screen, the tour, one routine with every slot feature, alarms, bedtime flow, a **to-do list for every slot** (also repeating
-to-dos), **today's report** (score, phone time by hour and app, suggestions, and a PDF of it), backup and restore, the default Teal colours,
+to-dos), **today's report** (score, phone use by hour and app, suggestions, and a PDF of it), backup and restore, the default Teal colours,
 a short pause for **one app** and one lock on **one app**. The free version shows one small banner ad at the bottom of the dashboard's
 **Home** and **Insights** tabs and of the report screen. There are never ads on the home screen, the all-apps list,
 an alarm, the pause and lock screens or in a PDF.
@@ -876,7 +884,7 @@ deleted. What Free cannot use is kept and works again with Pro (the pause and lo
 **third** opens **everything in Pro for 24 hours**: there is one offer, with one button, and no choosing of items. Each video watched to the end
 counts at once, so stopping after one or two keeps them for the rest of that day (a message between videos says how many are left and offers
 **Stop here**); the next morning the count starts again. A video that cannot be found never costs the ones already counted. The offer is made in
-the "Part of Pro" message that appears wherever a Pro item is tapped (under the Days and Week tabs and the analysis in Performance, in goals, and in the pause and lock sections
+the "Part of Pro" message that appears wherever a Pro item is tapped (under the Days and Week tabs and the analysis in Insights, in goals, and in the pause and lock sections
 of the home settings), on the **Pro screen** ("Try Pro free for a day") and on the last page of the tour. While the day runs, the Pro screen says
 "Everything in Pro: open until ..." and the offer is not shown again; when it is over, it is offered again. At most 12 videos a day are offered
 (`AdLayers.DAILY_CAP`). The rule classes take a mask with one bit per item (`DayPass.has(mask, item)`; the pass opens all 17 items: saved
@@ -1042,7 +1050,7 @@ In **Focus and locks > Library and Quiet mode > Quiet mode**: rules that set the
   - and **Also in library mode**, so the rule holds whenever library mode is on.
 - **Ring** turns the ringer up. **Vibrate** and **Silent** only turn it down (a ringer that is quieter already is left alone). **DND** switches
   Do Not Disturb on (priority only): notifications of other apps are held back and calls from people the phone allows still ring.
-- When rules overlap the quietest wins (Ring, Vibrate, Silent, DND). A break, a slot taken off and the gaps between slots do not count.
+- When rules overlap the quietest wins (Ring, Vibrate, Silent, DND). A break, a skipped slot and the gaps between slots do not count.
 - When no rule holds any more, the phone goes back to how it was, unless you changed the ringer yourself meanwhile. Do Not Disturb that you had
   on already is never touched. Up to 10 rules.
 - **Silent** and **DND** need **Do Not Disturb access**; it is asked when you save such a rule, and without it the phone only vibrates. Nothing else
@@ -1135,7 +1143,7 @@ Build 21 added tests for the day as it really goes (`LiveDayTest`, 116 checks): 
 off, a break is taken, the slot before is carried on, a slot starts or ends early, or the day is taken off (and that the saved plan is never changed); the
 alarms that must not ring on a day off, in a break or before a later start; when "Finish early" is offered and what each answer does; the reports for early
 starts and early finishes; and library mode (when it is on, when it ends, fixed hours that run past midnight). `WakeLockTest` (113 checks) covers the locks by time, by activity type and by both together, and in library mode, the quotes (a different one
-each day, "another quote", your own line), the shake counter (the count, a sensor that never reports), the start-of-day settings and how a day off is shown in
+each day, "another quote", your own line), the shake counter (the count, a sensor that never reports), the wake-up settings and how a day off is shown in
 reports. `LangFilesTest` also checks that the new sentences (breaks, late and early starts, lock lines, library mode, day off), all 49 quotes and the sentences to type come out with no English left in all six languages, and that the sentences to start the day have no comma or full stop to mistype.
 These are logic tests of the pure-Java part; the screens, the alarm ringing in vibrate-only, the phone's sensor and ringer, and the lock-screen display have **not**
 run on a phone.
@@ -1148,12 +1156,12 @@ language checks cover the new sentences in all six languages. The wallpaper mark
 dropdowns of the analysis (and the switch between By slot and By activity), the habit cards and the arrows that turn **have not been seen on a phone**: they compile
 against the Android library, but their layout, sizes and animation are untested.
 
-Build 24 added `SlotGoalTest` (a goal for one slot: which days and slots it counts, a slot renamed or taken off, a goal with no to-dos ticked by hand or by time and
+Build 24 added `SlotGoalTest` (a goal for one slot: which days and slots it counts, a slot renamed or skipped, a goal with no to-dos ticked by hand or by time and
 not un-tickable once time did it, a goal with to-dos struck only when all are done, the to-do list of a slot as Home, the to-do box and the wallpaper build it, one tick
 everywhere, older goals for a whole type, saving, loading and damaged lines) and `PlanScreenTest` (the Free and Pro table agrees with the limits the app enforces, and the
 slot choices of the goal editor). `PassLedgerTest`, `PassResetTest`, `LauncherTest`, `GuardTest` and `LockTypeTest` were brought to the new rules: three videos open everything for a day and then it all goes back,
 one paused app and one locked app in Free, today's report only. `LangFilesTest` checks the new sentences in all six languages. The wallpaper poster with goal headings and
-their to-dos and the PDF were drawn to images and looked at. The new screens (the Free and Pro page, the goal editor with its to-do list, the locked notes in Performance,
+their to-dos and the PDF were drawn to images and looked at. The new screens (the Free and Pro page, the goal editor with its to-do list, the locked notes in Insights,
 the to-do rows with headings) compile against the Android library but **have not been seen on a phone**.
 
 Build 26 extended `GuardTest`: the lock follows the settings (nothing runs while nothing is locked, a lock or a pause starts it, switching it off by hand stops it, an old saved config now loads with it on),
@@ -1161,8 +1169,8 @@ which permission is asked first and when the next one is, and the ways round the
 already open, another launcher, an app whose group hides it from the list). `LangFilesTest` checks the new sentences in the six languages.
 
 Build 25 added `AlarmWatchTest` (when an alarm counts as missed or lost, which ways of closing the app clear the alarms, when the wallpaper counts as in place or lost and when it is asked
-for again), `AlarmChainTest` (the alarm planner followed day after day through eleven routine options, with slots taken off and a day off: the alarms come forward in time, once each,
-and the start-of-day alarm is there every morning; the marks of slots started early are dropped when the schedule changes) and `EarlySkipTest` (a day that starts early: the plan of both
+for again), `AlarmChainTest` (the alarm planner followed day after day through eleven routine options, with skipped slots and a day off: the alarms come forward in time, once each,
+and the wake-up alarm is there every morning; the marks of slots started early are dropped when the schedule changes) and `EarlySkipTest` (a day that starts early: the plan of both
 days, the alarms and the bedtime choices; Finish early, Early sleep and Early wake offered in every slot; skipping a slot, also over slots that are off, the first slot and the one before
 sleep; the report and the history). A fuzz run of random routines through the alarm planner found nothing wrong. The new screens and flows (the skip button, Early sleep, Early wake, the
 wallpaper chip and card, the Missed alarm notification) compile against the Android library but **have not been seen on a phone**, and Force stop could not be tried.
@@ -1196,6 +1204,13 @@ and problem report**. Problems in background work (reports, backup, phone-time r
 close the app: they are written down and that one job is skipped.
 
 ### Version notes
+
+**1.0, build 95: one vocabulary, one New routine sheet, a clearer Home screen look and Focus and locks**
+- **One vocabulary on every screen.** The same thing now has the same name everywhere: **Wake-up alarm** (it was start-of-day, wake-up and first alarm), the **alarm switch** on a slot (it was a bell), **Category** (Task, Rest, Meal, Personal, Sleep) and **Activity type** (never "sub type"), **Break** for pausing a slot (**Rest** stays only a category), **Insights** for both the tab and its screen (it was Performance), **Phone use** (it was phone time, screen time and phone today), **Skipped** for a slot dropped for today (it was taken off), **Started late** and **Today only** in sentence case, **Wallpaper** for the live picture and **Home screen** for the launcher (no more "poster"), and **Charcoal & Amber** for the app's dark colours (the wallpaper look keeps **Graphite**). The English side of every translation file was renamed with it, so the translations are kept; a native speaker should still look at them. New words in the screens below are in English until they are translated. `VocabularyTest` reads every string in the app and fails when a retired word comes back.
+- **One New routine sheet** replaces **＋ Weekend routine**, **＋ New** and **＋ One day only**: a **Recurring** or **One-time** switch, **Repeat on** day chips or a **Date** (Today, Tomorrow, Choose date…), and **Based on**. Nothing about how routines are kept changed. See "Weekday, weekend and other routines".
+- **Home screen look** is three parts with a switch (Look, Display, Sleep screen), nothing folded away, the Sleep screen previews larger. See "The Home screen look page".
+- **Focus and locks** is an overview of four tiles with their state, with each section on a page of its own and a Back to the overview. The locked-group editor keeps all its choices; its headings are now small section labels.
+- Checked by compiling, by the tests (`VocabularyTest` new, `BareRoutineTest` extended for one-time and day-chip routines; 63 suites in all) and by reading the screens' code. **The new screens (the New routine sheet, the three look parts, the Focus and locks overview) have been compile-checked but not yet run on a phone.** The pictures made on a desktop use a different font from a phone's.
 
 **1.0, build 94: day backgrounds for the schedule, and a new routine starts with wake-up and sleep**
 - **Two new backgrounds behind the schedule, both Pro:** **Day sky** and **Scenic**, chosen in **Settings > Home screen look > Background** (Simple, the flat poster, stays free and is the default, so nobody sees a change unless they choose). The sun moves across the sky through the day, the four colours drive the sky (Graphite has a slate one), and Night changes only the schedule panel. See "Background behind the schedule". The Pro pass has 17 items now (the two backgrounds are items 16 and 17; a video for one opens only that one).
@@ -1377,7 +1392,7 @@ close the app: they are written down and that one job is skipped.
 - **Phone use in slots** (optional, Settings > Phone use in slots, off to begin with): choose the apps that belong to each activity; any other
   phone use during a slot is marked on the live wallpaper with the exact times and in the reports. See "Phone use in slots".
 - **Slot analysis** on the report (and in the PDF): for each slot and each activity, the focus, the time devoted, the other phone use with exact times, the
-  longest focus and the apps used. See "Performance, reports and PDF".
+  longest focus and the apps used. See "Insights, reports and PDF".
 - **Habits** in Insights is now a short list of cards that open one at a time (what I noticed, try this), not a long block of text.
 - The Focus part of the score and the suggestions count only other phone use when apps are chosen and the switch is on; otherwise nothing changed.
 - Everything else is as in build 22. New texts were translated into the six languages by the developer: please read them once on a phone.

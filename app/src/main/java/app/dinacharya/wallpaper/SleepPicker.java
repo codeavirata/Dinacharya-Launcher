@@ -25,16 +25,16 @@ final class SleepPicker {
     private static final int TW = 360, TH = 780;
 
     private final MainActivity a;
-    private final LinearLayout row;
+    private final LinearLayout grid;
     private final Bitmap[] thumbs = new Bitmap[4];
 
     SleepPicker(MainActivity host, LinearLayout body) {
         a = host;
         body.addView(Ui.label(a, "From bedtime until your wake-up alarm, the wallpaper shows how your day went: the score, your slots, the apps you used most, "
                 + "social media and calls. Tap the home screen then to open the full report.", 13, Ui.MUTED, false), Ui.wide(a, 8));
-        row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        body.addView(row, Ui.wide(a, 14));
+        grid = new LinearLayout(a);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        body.addView(grid, Ui.wide(a, 14));
         body.addView(Ui.label(a, "The previews show a sample day, not yours. Dusk hills and Aurora are part of Pro. Off keeps your day wallpaper on the wallpaper at night.",
                 12, Ui.MUTED, false), Ui.wide(a, 10));
         fill();
@@ -50,9 +50,15 @@ final class SleepPicker {
     }
 
     private void fill() {
-        row.removeAllViews();
+        grid.removeAllViews();
         int current = SleepScreen.effective(a);
+        LinearLayout row = null;
         for (int i = 0; i < 4; i++) {
+            if (i % 2 == 0) {   // two tiles to a line, so each preview is large enough to read
+                row = new LinearLayout(a);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                grid.addView(row, Ui.wide(a, i == 0 ? 0 : 10));
+            }
             final int id = i;
             boolean selected = current == id;
             boolean locked = !selected && !SleepScreen.allowed(a, id);
@@ -75,12 +81,11 @@ final class SleepPicker {
             });
             tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            String name = SleepReport.NAMES[i] + (selected ? " ✓" : locked ? " 🔒" : "");
-            tile.addView(Ui.label(a, name, 12, selected ? Ui.TEAL_DARK : Ui.INK, selected), Ui.wrap(a, 6));
+            tile.addView(Ui.tileName(a, SleepReport.NAMES[i], selected, locked, 13), Ui.wrap(a, 6));
             tile.setContentDescription(SleepReport.NAMES[i] + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(id));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) lp.leftMargin = a.dp(8);
+            if (i % 2 == 1) lp.leftMargin = a.dp(10);
             row.addView(tile, lp);
         }
     }

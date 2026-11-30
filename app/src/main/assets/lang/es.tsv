@@ -446,7 +446,7 @@ Time by type today	Tiempo por tipo hoy
 Your plan has {1} of it today.	Tu plan tiene {1} de eso hoy.
 Planned today: {1}.	Previsto hoy: {1}.
 Add an activity type first (Routine tab)	Añade primero un tipo de actividad (pestaña Rutina)
-Type	Tipo
+Category	Tipo
 Every day, at least	Cada día, al menos
 Goal for {1}	Objetivo para {1}
 New daily goal	Nuevo objetivo diario
@@ -953,8 +953,7 @@ This slot is too short to split	Esta franja es demasiado corta para dividirla
 Split “{1}” into two slots.	Dividir «{1}» en dos franjas.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	Va justo después de «{1}». Tu día conserva la misma duración, así que su tiempo se toma de otras franjas.
 Name, e.g. Maths homework	Nombre, p. ej. Deberes de mates
-Kind	Clase
-Type (optional)	Tipo (opcional)
+Activity type (optional)	Tipo (opcional)
 or write a new type	o escribe un tipo nuevo
 Minutes	Minutos
 Take the minutes from	Tomar los minutos de
@@ -1588,7 +1587,7 @@ In {1} hours	En {1} horas
 This evening, {1}	Esta noche, {1}
 Take the rest of today off?	¿Tomarte libre el resto de hoy?
 Take it off	Tomar libre
-The day could not be taken off	No se pudo dejar el día libre
+Could not take the rest of today off	No se pudo dejar el día libre
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Tu día está libre, así que no sonará ninguna alarma hasta que lo vuelvas a planificar. ¿Planificarlo ahora, más tarde, o dejarlo así?
 In 1 hour	En 1 hora
 Ask me again	Pregúntamelo otra vez
@@ -2238,7 +2237,7 @@ Skip “{1}”?	¿Saltar «{1}»?
 It is left out for today and you go to sleep. Your saved routine does not change.	Se omite por hoy y te vas a dormir. Tu rutina guardada no cambia.
 It is left out for today and the next slot starts now. Your saved routine does not change.	Se omite por hoy y la siguiente franja empieza ahora. Tu rutina guardada no cambia.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	Se omite por hoy y «{1}» empieza ahora. Tu rutina guardada no cambia.
-Sub type	Subtipo
+Activity type	Subtipo
 Swapped with {1}	Intercambiado con {1}
 {1} for {2} min, then back to the plan	{1} durante {2} min, luego vuelta al plan
 App colours	Colores de la app

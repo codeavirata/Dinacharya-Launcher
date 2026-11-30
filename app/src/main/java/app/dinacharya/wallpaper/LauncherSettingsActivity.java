@@ -22,8 +22,10 @@ import java.util.Set;
 
 /**
  * The home screen and focus pages of Settings. {@link #SEC_HOME} holds the home app, the swipes, the app list and the hidden apps;
- * {@link #SEC_FOCUS} holds the pauses, the locks (with the strong lock that makes them hold everywhere) and the phone use in slots.
- * Each page is a row of cards of which only one is open at a time; Settings opens the page with the card the person chose.
+ * {@link #SEC_FOCUS} holds the pauses, the locks (with the strong lock that makes them hold everywhere), the quiet rules and the phone
+ * use in slots. The home page is a row of cards of which only one is open at a time. The focus page is an overview of four tiles, each
+ * with its state at a glance; a tile opens its section on a page of its own, and Back returns to the overview. Settings opens the focus
+ * page straight on the section the person chose.
  */
 public class LauncherSettingsActivity extends LangActivity {
     static final String EXTRA_SECTION = "section";
@@ -44,7 +46,17 @@ public class LauncherSettingsActivity extends LangActivity {
     private int section = SEC_HOME;
     private Accordion cards = new Accordion();
     private final List<String> cardIds = new ArrayList<>();
+    private final List<Expander.Part> cardParts = new ArrayList<>();
     private String openId;
+    /** Where the cards are built: the page itself, or (on the focus page) a spare layout from which the page takes the one it shows. */
+    private LinearLayout host;
+    /** The section of the focus page that is showing, or null for the overview. */
+    private String detailId;
+    /** True when the section was opened from the overview, so that Back returns there; false when Settings opened it directly. */
+    private boolean fromOverview;
+    private boolean scrollTop;
+    private TextView backView;
+    private TextView titleView;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -52,15 +64,18 @@ public class LauncherSettingsActivity extends LangActivity {
         CrashLog.install(this);
         section = getIntent().getIntExtra(EXTRA_SECTION, SEC_HOME) == SEC_FOCUS ? SEC_FOCUS : SEC_HOME;
         openId = getIntent().getStringExtra(EXTRA_CARD);
+        if (section == SEC_FOCUS) detailId = openId;   // opened from Settings on one section: Back leaves the page
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
 
         TextView back = Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
         back.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 4));
-        back.setOnClickListener(v -> finish());
+        back.setOnClickListener(v -> goBack());
+        backView = back;
         root.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", 22, Ui.INK, true);
         title.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 8));
+        titleView = title;
         root.addView(title);
 
         sv = new ScrollView(this);
@@ -71,6 +86,9 @@ public class LauncherSettingsActivity extends LangActivity {
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         Insets.pad(root);
         setContentView(root);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
+        }
 
         final AppSource source = new AppSource(this);
         new Thread(() -> {
@@ -96,6 +114,25 @@ public class LauncherSettingsActivity extends LangActivity {
     protected void onDestroy() {
         ui.removeCallbacks(passTimer);
         super.onDestroy();
+    }
+
+    /** Back: from a section of the focus page to its overview; from anywhere else, out of the page. */
+    private void goBack() {
+        if (section == SEC_FOCUS && detailId != null && fromOverview) {
+            detailId = null;
+            fromOverview = false;
+            scrollTop = true;
+            render();
+            return;
+        }
+        finish();
+    }
+
+    // Android 13 and later send Back to a callback (and Android 16 stops calling onBackPressed); earlier versions still call this.
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        goBack();
     }
 
     /** Draws the page again just after the running pass ends, so the pause and lock cards go back to the free version. */
@@ -193,8 +230,9 @@ public class LauncherSettingsActivity extends LangActivity {
 
     /** A card of the page: it joins the row, so opening it closes the one that was open. */
     private Expander.Part card(String id, String title, String summary) {
-        Expander.Part p = cards.add(Expander.card(this, body, title, null, summary, null, false));
+        Expander.Part p = cards.add(Expander.card(this, host, title, null, summary, null, false));
         cardIds.add(id);
+        cardParts.add(p);
         return p;
     }
 
@@ -211,32 +249,140 @@ public class LauncherSettingsActivity extends LangActivity {
         String ended = PassSettle.takeMessage(this);
         if (ended != null) Lang.toast(this, ended, Toast.LENGTH_LONG).show();
         armPassTimer();
-        int y = sv.getScrollY();
+        int y = scrollTop ? 0 : sv.getScrollY();
+        scrollTop = false;
         body.removeAllViews();
         cards = new Accordion();
         cardIds.clear();
+        cardParts.clear();
+        host = body;
         if (section == SEC_FOCUS) {
             final int open = Pro.open(this);   // what is open now: everything with Pro, or the one item a video opened
+            host = new LinearLayout(this);   // the four sections are built here; the page shows the overview, or the one section chosen
+            host.setOrientation(LinearLayout.VERTICAL);
             focusCard(open);
             lockCard(open);
             quietCard();
             useCard();
-            todayCard();
+            host = body;
+            int idx = cardIds.indexOf(detailId);
+            if (idx < 0) {
+                detailId = null;
+                fromOverview = false;
+                showOverview(open);
+            } else {
+                showSection(idx, open);
+            }
         } else {
             homeAppCard();
             gesturesCard();
             lookCard();
             hiddenCard();
             resetCard();
+            int idx = cardIds.indexOf(openId);
+            if (idx < 0 && cardIds.size() == 1) idx = 0;
+            cards.onChanged(() -> openId = cards.open() >= 0 && cards.open() < cardIds.size() ? cardIds.get(cards.open()) : null);
+            cards.show(idx);
         }
-        int idx = cardIds.indexOf(openId);
-        if (idx < 0 && cardIds.size() == 1) idx = 0;
-        cards.onChanged(() -> openId = cards.open() >= 0 && cards.open() < cardIds.size() ? cardIds.get(cards.open()) : null);
-        cards.show(idx);
         body.addView(Ui.rule(this), Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 1), 28));
         body.addView(new BrandMark(this), Ui.wide(this, 8));
         final int keep = y;
         sv.post(() -> sv.scrollTo(0, keep));
+    }
+
+    // ------------------------------------------------------------------ the focus page: overview and sections
+
+    /** The name of a section of the focus page, as on its tile and as the heading of its page. */
+    private String sectionTitle(String id, int open) {
+        switch (id) {
+            case "pauses": return "App pauses";
+            case "locks": return DayPass.has(open, DayPass.LOCK_MORE) ? "Locked groups" : "Locked apps";
+            case "quiet": return "Library and Quiet mode";
+            default: return "Phone use in slots";
+        }
+    }
+
+    /** The state of a section in a word or two, for its tile. */
+    private String sectionChip(String id) {
+        switch (id) {
+            case "pauses":
+                return cfg.rules.isEmpty() ? "None set" : cfg.rules.size() == 1 ? "1 app" : cfg.rules.size() + " apps";
+            case "locks":
+                return cfg.groups.size() == 1 ? "1 group" : cfg.groups.size() + " groups";
+            case "quiet": {
+                int rules = Store.quiet(this).rules.size();
+                if (Store.library(this).on(System.currentTimeMillis(), Store.zone())) return "Library on";
+                return rules == 0 ? "Off" : rules == 1 ? "1 quiet rule" : rules + " quiet rules";
+            }
+            default:
+                if (!Limits.analysisAllowed(Pro.has(this, DayPass.ANALYSIS))) return "Pro";
+                return cfg.trackUse ? "On" : "Off";
+        }
+    }
+
+    private View tile(final String id, int glyph, String title, String about, String chip) {
+        LinearLayout t = new LinearLayout(this);
+        t.setOrientation(LinearLayout.VERTICAL);
+        t.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
+        t.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 22, Ui.RIPPLE));
+        Glyph g = new Glyph(this, glyph, Ui.TEAL_DARK);
+        g.setBackground(Ui.box(this, Ui.TONAL, 0, 12));
+        g.setPadding(Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
+        t.addView(g, new LinearLayout.LayoutParams(Ui.dp(this, 38), Ui.dp(this, 38)));
+        t.addView(Ui.label(this, title, 15, Ui.INK, true), Ui.wrap(this, 10));
+        TextView words = Ui.label(this, about, 12, Ui.MUTED, false);
+        t.addView(words, Ui.wide(this, 2));
+        TextView state = Ui.label(this, chip, 11, "Pro".equals(chip) ? Ui.AMBER : Ui.TEAL_DARK, true);
+        state.setPadding(Ui.dp(this, 8), Ui.dp(this, 3), Ui.dp(this, 8), Ui.dp(this, 3));
+        state.setBackground(Ui.box(this, "Pro".equals(chip) ? Ui.AMBER_SOFT : Ui.TONAL, 0, 10));
+        t.addView(state, Ui.wrap(this, 10));
+        t.setContentDescription(Lang.tr(title) + ", " + Lang.tr(chip));
+        t.setOnClickListener(v -> {
+            detailId = id;
+            fromOverview = true;
+            scrollTop = true;
+            render();
+        });
+        return t;
+    }
+
+    /** Four tiles with their state, today's count, and a way to add a locked group. */
+    private void showOverview(int open) {
+        backView.setText(Lang.tr("‹  Back"));
+        titleView.setText(Lang.tr("Focus and locks"));
+        body.addView(note("Decide which apps can interrupt your day."), Ui.wide(this, 2));
+        String[] ids = {"pauses", "locks", "quiet", "use"};
+        int[] glyphs = {Glyph.TARGET, Glyph.SHIELD, Glyph.BELL, Glyph.ROUTINE};
+        String[] about = {"A short wait before apps open", "Lock apps for a time", "Library mode, and quiet rules for the ringer",
+                "See when you pick up the phone during a slot"};
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout row = null;
+        for (int i = 0; i < ids.length; i++) {
+            if (i % 2 == 0) {
+                row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                grid.addView(row, Ui.wide(this, i == 0 ? 0 : 10));
+            }
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            if (i % 2 == 1) lp.leftMargin = Ui.dp(this, 10);
+            row.addView(tile(ids[i], glyphs[i], sectionTitle(ids[i], open), about[i], sectionChip(ids[i])), lp);
+        }
+        body.addView(grid, Ui.wide(this, 14));
+        todaySection(open);
+    }
+
+    /** One section on a page of its own: the card built for it, opened, with its heading as the page title. */
+    private void showSection(int idx, int open) {
+        String id = cardIds.get(idx);
+        backView.setText(Lang.tr(fromOverview ? "‹  Focus and locks" : "‹  Back"));
+        titleView.setText(Lang.tr(sectionTitle(id, open)));
+        View wrapper = host.getChildAt(idx);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) wrapper.getLayoutParams();
+        host.removeView(wrapper);
+        body.addView(wrapper, lp);
+        cardParts.get(idx).root.getChildAt(0).setVisibility(View.GONE);   // its name is the title of the page now
+        cards.show(idx);
     }
 
     private void homeAppCard() {
@@ -359,7 +505,7 @@ public class LauncherSettingsActivity extends LangActivity {
     }
 
     private void focusCard(final int open) {
-        LinearLayout c = card("pauses", "Focus",
+        LinearLayout c = card("pauses", "App pauses",
                 cfg.rules.isEmpty() ? "A pause before apps open: none yet"
                         : cfg.rules.size() == 1 ? "1 app has a pause" : cfg.rules.size() + " apps have a pause").body;
         final Accordion focusParts = new Accordion();   // "How it works" and "Pause during": one open at a time
@@ -578,14 +724,7 @@ public class LauncherSettingsActivity extends LangActivity {
             addRow(c, row(g.name, sb.toString(), "Edit", () ->
                     GroupDialog.show(this, Ui.dialogTheme(), cfg, g, visibleApps(), Pro.open(this), clock24, this::render)), 2);
         }
-        Button add = Ui.button(this, more ? "Add a locked group" : "Lock apps", false, v -> {
-            final int now = Pro.open(this);
-            if (!DayPass.has(now, DayPass.LOCK_MORE) && cfg.groups.size() >= LockRules.FREE_GROUPS) {
-                ProPrompt.show(this, DayPass.LOCK_MORE, "More than one lock", Ui.dialogTheme(), this::render);
-                return;
-            }
-            GroupDialog.show(this, Ui.dialogTheme(), cfg, null, visibleApps(), now, clock24, this::render);
-        });
+        Button add = Ui.button(this, more ? "Add a locked group" : "Lock apps", false, v -> addLockedGroup());
         addRow(c, add, 10);
         holdsEverywhere(c, lockHow);
         if (!Pro.get(this).owned()) {
@@ -706,7 +845,8 @@ public class LauncherSettingsActivity extends LangActivity {
                 .show();
     }
 
-    private void todayCard() {
+    /** Today's pauses, and the way to add a locked group, under the tiles of the overview. */
+    private void todaySection(final int open) {
         int pauses = 0, back = 0, opened = 0;
         try {
             long start = LocalDate.now(Store.zone()).atStartOfDay(Store.zone()).toInstant().toEpochMilli();
@@ -719,15 +859,40 @@ public class LauncherSettingsActivity extends LangActivity {
         } catch (RuntimeException e) {
             CrashLog.note(this, "home screen today", e);
         }
-        LinearLayout c = card("today", "Today",
-                pauses == 0 ? "No pauses so far today." : pauses == 1 ? "1 pause today" : pauses + " pauses today").body;
+        LinearLayout c = Ui.section(this, body, "Today", null);
         if (pauses == 0) {
-            addRow(c, note("No pauses so far today."), 6);
+            addRow(c, note("No pauses so far today."), 4);
         } else {
-            addRow(c, Ui.label(this, pauses == 1 ? "1 pause today" : pauses + " pauses today", 16, Ui.INK, true), 6);
+            addRow(c, Ui.label(this, pauses == 1 ? "1 pause today" : pauses + " pauses today", 16, Ui.INK, true), 4);
             addRow(c, note("You went back " + times(back) + " and opened the app anyway " + times(opened)
                     + ". The day report keeps this count."), 4);
         }
+        c.addView(Ui.rule(this), Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 1), 12));
+        boolean more = DayPass.has(open, DayPass.LOCK_MORE);
+        LinearLayout add = new LinearLayout(this);
+        add.setOrientation(LinearLayout.VERTICAL);
+        add.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 4));
+        add.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 14, Ui.RIPPLE));
+        add.addView(Ui.label(this, more ? "Add a locked group" : "Lock apps", 15, Ui.INK, true));
+        add.addView(Ui.label(this, "Choose apps, hours and days", 12, Ui.MUTED, false));
+        add.setOnClickListener(v -> addLockedGroup());
+        c.addView(add, Ui.wide(this, 0));
+    }
+
+    /** Makes a new locked group (asks for Pro first when the free lock is already in use). */
+    private void addLockedGroup() {
+        final int now = Pro.open(this);
+        if (!DayPass.has(now, DayPass.LOCK_MORE) && cfg.groups.size() >= LockRules.FREE_GROUPS) {
+            ProPrompt.show(this, DayPass.LOCK_MORE, "More than one lock", Ui.dialogTheme(), this::render);
+            return;
+        }
+        boolean h24 = false;
+        try {
+            h24 = Store.load(this).fmt24;
+        } catch (RuntimeException ignored) {
+            // the 12-hour clock is the fallback
+        }
+        GroupDialog.show(this, Ui.dialogTheme(), cfg, null, visibleApps(), now, h24, this::render);
     }
 
     private void resetCard() {

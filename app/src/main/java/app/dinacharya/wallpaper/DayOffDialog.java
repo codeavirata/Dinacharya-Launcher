@@ -55,7 +55,7 @@ final class DayOffDialog {
         box.addView(Glass.main(a, "Take it off", v -> {
             sheet.dismiss();
             if (!SlotActions.takeDayOff(a, 0L)) {
-                Lang.toast(a, "The day could not be taken off", android.widget.Toast.LENGTH_SHORT).show();
+                Lang.toast(a, "Could not take the rest of today off", android.widget.Toast.LENGTH_SHORT).show();
                 return;
             }
             if (taken != null) taken.run();

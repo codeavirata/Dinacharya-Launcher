@@ -446,7 +446,7 @@ Time by type today	આજે પ્રકાર પ્રમાણે સમય
 Your plan has {1} of it today.	તમારી યોજનામાં આજે આનો {1} છે.
 Planned today: {1}.	આજે નક્કી: {1}.
 Add an activity type first (Routine tab)	પહેલાં એક પ્રવૃત્તિ પ્રકાર ઉમેરો (દિનચર્યા ટૅબ)
-Type	પ્રકાર
+Category	પ્રકાર
 Every day, at least	દરરોજ, ઓછામાં ઓછું
 Goal for {1}	{1} માટે લક્ષ્ય
 New daily goal	નવું દૈનિક લક્ષ્ય
@@ -953,8 +953,7 @@ This slot is too short to split	આ સ્લૉટ વહેંચવા મા
 Split “{1}” into two slots.	“{1}” ના બે સ્લૉટ કરો.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	તે “{1}” પછી તરત આવે છે. તમારા દિવસની લંબાઈ એ જ રહે છે, તેથી તેનો સમય બીજા સ્લૉટમાંથી લેવાય છે.
 Name, e.g. Maths homework	નામ, જેમ કે ગણિતનું હોમવર્ક
-Kind	શ્રેણી
-Type (optional)	પ્રકાર (વૈકલ્પિક)
+Activity type (optional)	પ્રકાર (વૈકલ્પિક)
 or write a new type	અથવા નવો પ્રકાર લખો
 Minutes	મિનિટ
 Take the minutes from	મિનિટ અહીંથી લો
@@ -1588,7 +1587,7 @@ In {1} hours	{1} કલાકમાં
 This evening, {1}	આજે સાંજે, {1}
 Take the rest of today off?	આજનો બાકીનો દિવસ રજા લેવી છે?
 Take it off	રજા લો
-The day could not be taken off	રજા લઈ શકાઈ નહીં
+Could not take the rest of today off	રજા લઈ શકાઈ નહીં
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	આજે રજા છે, તેથી તમે દિવસનું ફરીથી આયોજન ન કરો ત્યાં સુધી કોઈ એલાર્મ વાગશે નહીં. હમણાં આયોજન કરવું, પછી કરવું કે રહેવા દેવું?
 In 1 hour	1 કલાકમાં
 Ask me again	મને ફરી પૂછો
@@ -2273,7 +2272,7 @@ Skip “{1}”?	“{1}” છોડીએ?
 It is left out for today and you go to sleep. Your saved routine does not change.	તે આજ માટે છૂટી જાય છે અને તમે સૂવા જાઓ છો. તમારી સાચવેલી દિનચર્યા બદલાતી નથી.
 It is left out for today and the next slot starts now. Your saved routine does not change.	તે આજ માટે છૂટી જાય છે અને આગલો સ્લૉટ હમણાં શરૂ થાય છે. તમારી સાચવેલી દિનચર્યા બદલાતી નથી.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	તે આજ માટે છૂટી જાય છે અને “{1}” હમણાં શરૂ થાય છે. તમારી સાચવેલી દિનચર્યા બદલાતી નથી.
-Sub type	પેટા પ્રકાર
+Activity type	પેટા પ્રકાર
 Swapped with {1}	{1} સાથે અદલાબદલી કરી
 {1} for {2} min, then back to the plan	{1}, {2} મિનિટ માટે, પછી યોજના પર પાછા
 App colours	એપના રંગો

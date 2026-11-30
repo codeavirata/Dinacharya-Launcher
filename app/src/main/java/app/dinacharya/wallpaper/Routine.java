@@ -663,15 +663,15 @@ public final class Routine {
         return o;
     }
 
-    /** The length of the start-of-day slot that a new, bare routine begins with. */
+    /** The length of the wake-up slot that a new, bare routine begins with. */
     public static final int BARE_WAKE_MINS = 30;
 
     /**
-     * Adds another routine that holds only the start-of-day alarm and Sleep, and returns it. The day begins at the same time as
+     * Builds, without adding it anywhere, a routine that holds only the wake-up alarm and Sleep. The day begins at the same time as
      * {@code like}'s; Sleep takes the rest of the 24 hours, so every slot the person adds after the first gives its time to Sleep
      * and the day stays 24 hours (see {@link SlotOps}).
      */
-    public Routine addBare(String name, Routine like) {
+    private Routine bare(String name, Routine like) {
         Routine o = new Routine();
         o.subs.clear();
         o.name = cleanName(name);
@@ -684,9 +684,45 @@ public final class Routine {
         Block sleep = new Block(SLEEP, "Sleep", 1440 - BARE_WAKE_MINS);
         sleep.sub = "Sleep";
         o.blocks.add(sleep);
+        return o;
+    }
+
+    /** Adds another routine that holds only the wake-up alarm and Sleep, and returns it. */
+    public Routine addBare(String name, Routine like) {
+        Routine o = bare(name, like);
         others.add(o);
         syncSubs();
         return o;
+    }
+
+    /**
+     * Makes a one-time routine for {@code date} that holds only the wake-up alarm and Sleep, like {@link #addBare}. A date has one
+     * one-time routine: an earlier one for the same date is replaced. Returns the new one.
+     */
+    public Routine addTempBare(LocalDate date, String name, Routine like) {
+        for (int i = temps.size() - 1; i >= 0; i--) if (date.equals(temps.get(i).tempDate)) temps.remove(i);
+        Routine o = bare(name, like);
+        o.tempDate = date;
+        temps.add(o);
+        temps.sort((x, y) -> x.tempDate.compareTo(y.tempDate));
+        syncSubs();
+        return o;
+    }
+
+    /**
+     * Gives the days ticked in {@code days} (index 0 is Monday) to routine number {@code k} (0 is this one). Days not ticked keep
+     * the routine they follow. Returns how many days changed hands.
+     */
+    public int giveDays(int k, boolean[] days) {
+        if (k < 0 || k > others.size() || days == null) return 0;
+        int n = 0;
+        for (int d = 0; d < 7 && d < days.length; d++) {
+            if (days[d] && dayUse[d] != k) {
+                dayUse[d] = k;
+                n++;
+            }
+        }
+        return n;
     }
 
     /** Removes routine number k (k >= 1). Days that used it go back to the main routine. */

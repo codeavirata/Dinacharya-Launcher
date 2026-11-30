@@ -446,7 +446,7 @@ Time by type today	Zeit nach Art heute
 Your plan has {1} of it today.	Dein Plan hat heute {1} davon.
 Planned today: {1}.	Heute geplant: {1}.
 Add an activity type first (Routine tab)	Füge zuerst eine Aktivitätsart hinzu (Tab Routine)
-Type	Art
+Category	Art
 Every day, at least	Jeden Tag mindestens
 Goal for {1}	Ziel für {1}
 New daily goal	Neues Tagesziel
@@ -953,8 +953,7 @@ This slot is too short to split	Dieser Slot ist zu kurz zum Teilen
 Split “{1}” into two slots.	„{1}“ in zwei Slots teilen.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	Er kommt direkt nach „{1}“. Dein Tag bleibt gleich lang, daher wird seine Zeit anderen Slots entnommen.
 Name, e.g. Maths homework	Name, z. B. Mathe-Hausaufgaben
-Kind	Hauptart
-Type (optional)	Art (optional)
+Activity type (optional)	Art (optional)
 or write a new type	oder schreibe eine neue Art
 Minutes	Minuten
 Take the minutes from	Minuten entnehmen von
@@ -1588,7 +1587,7 @@ In {1} hours	In {1} Stunden
 This evening, {1}	Heute Abend, {1}
 Take the rest of today off?	Den Rest von heute freinehmen?
 Take it off	Freinehmen
-The day could not be taken off	Der Tag konnte nicht freigenommen werden
+Could not take the rest of today off	Der Tag konnte nicht freigenommen werden
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Dein Tag ist frei, also klingelt kein Wecker, bis du ihn wieder planst. Jetzt planen, später, oder so lassen?
 In 1 hour	In 1 Stunde
 Ask me again	Frag mich nochmal
@@ -2238,7 +2237,7 @@ Skip “{1}”?	„{1}“ überspringen?
 It is left out for today and you go to sleep. Your saved routine does not change.	Es wird für heute weggelassen und du gehst schlafen. Deine gespeicherte Routine ändert sich nicht.
 It is left out for today and the next slot starts now. Your saved routine does not change.	Es wird für heute weggelassen und der nächste Slot beginnt jetzt. Deine gespeicherte Routine ändert sich nicht.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	Es wird für heute weggelassen und „{1}“ beginnt jetzt. Deine gespeicherte Routine ändert sich nicht.
-Sub type	Untertyp
+Activity type	Untertyp
 Swapped with {1}	Getauscht mit {1}
 {1} for {2} min, then back to the plan	{1} für {2} Min., dann zurück zum Plan
 App colours	App-Farben

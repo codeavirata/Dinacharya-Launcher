@@ -446,7 +446,7 @@ Time by type today	আজ ধরন অনুযায়ী সময়
 Your plan has {1} of it today.	আপনার পরিকল্পনায় আজ এর {1} আছে।
 Planned today: {1}.	আজ ঠিক করা: {1}।
 Add an activity type first (Routine tab)	আগে একটি কাজের ধরন যোগ করুন (রুটিন ট্যাব)
-Type	ধরন
+Category	ধরন
 Every day, at least	প্রতিদিন, অন্তত
 Goal for {1}	{1}-এর লক্ষ্য
 New daily goal	নতুন দৈনিক লক্ষ্য
@@ -953,8 +953,7 @@ This slot is too short to split	এই স্লটটি ভাগ করার
 Split “{1}” into two slots.	“{1}”-কে দুটি স্লটে ভাগ করুন।
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	এটি “{1}”-এর ঠিক পরে বসে। আপনার দিনের দৈর্ঘ্য একই থাকে, তাই এর সময় অন্য স্লট থেকে নেওয়া হয়।
 Name, e.g. Maths homework	নাম, যেমন অঙ্কের হোমওয়ার্ক
-Kind	শ্রেণি
-Type (optional)	ধরন (ঐচ্ছিক)
+Activity type (optional)	ধরন (ঐচ্ছিক)
 or write a new type	অথবা নতুন ধরন লিখুন
 Minutes	মিনিট
 Take the minutes from	যেখান থেকে মিনিট নেওয়া হবে
@@ -1588,7 +1587,7 @@ In {1} hours	{1} ঘণ্টা পরে
 This evening, {1}	আজ সন্ধ্যায়, {1}
 Take the rest of today off?	আজকের বাকি দিনটা ছুটি নেবেন?
 Take it off	ছুটি নিন
-The day could not be taken off	ছুটি নেওয়া গেল না
+Could not take the rest of today off	ছুটি নেওয়া গেল না
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	আজ ছুটি, তাই আপনি আবার পরিকল্পনা না করা পর্যন্ত কোনো অ্যালার্ম বাজবে না। এখন পরিকল্পনা করবেন, পরে করবেন, নাকি থাক?
 In 1 hour	1 ঘণ্টা পরে
 Ask me again	আমাকে আবার জিজ্ঞাসা করুন
@@ -2273,7 +2272,7 @@ Skip “{1}”?	“{1}” বাদ দেবেন?
 It is left out for today and you go to sleep. Your saved routine does not change.	এটি আজকের জন্য বাদ যায় এবং আপনি ঘুমাতে যান। আপনার সংরক্ষিত রুটিন বদলায় না।
 It is left out for today and the next slot starts now. Your saved routine does not change.	এটি আজকের জন্য বাদ যায় এবং পরের স্লট এখনই শুরু হয়। আপনার সংরক্ষিত রুটিন বদলায় না।
 It is left out for today and “{1}” starts now. Your saved routine does not change.	এটি আজকের জন্য বাদ যায় এবং “{1}” এখনই শুরু হয়। আপনার সংরক্ষিত রুটিন বদলায় না।
-Sub type	উপ-ধরন
+Activity type	উপ-ধরন
 Swapped with {1}	{1}-এর সাথে বদল হয়েছে
 {1} for {2} min, then back to the plan	{1}, {2} মিনিটের জন্য, তারপর পরিকল্পনায় ফিরে
 App colours	অ্যাপের রং

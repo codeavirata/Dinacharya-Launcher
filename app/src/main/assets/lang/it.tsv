@@ -446,7 +446,7 @@ Time by type today	Tempo per tipo oggi
 Your plan has {1} of it today.	Il tuo piano ne prevede {1} oggi.
 Planned today: {1}.	Previsto oggi: {1}.
 Add an activity type first (Routine tab)	Aggiungi prima un tipo di attività (scheda Routine)
-Type	Tipo
+Category	Tipo
 Every day, at least	Ogni giorno, almeno
 Goal for {1}	Obiettivo per {1}
 New daily goal	Nuovo obiettivo giornaliero
@@ -953,8 +953,7 @@ This slot is too short to split	Questo slot è troppo breve per essere diviso
 Split “{1}” into two slots.	Dividi «{1}» in due slot.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	Va subito dopo «{1}». La tua giornata mantiene la stessa durata, quindi il suo tempo viene preso da altri slot.
 Name, e.g. Maths homework	Nome, ad es. Compiti di matematica
-Kind	Genere
-Type (optional)	Tipo (facoltativo)
+Activity type (optional)	Tipo (facoltativo)
 or write a new type	oppure scrivi un nuovo tipo
 Minutes	Minuti
 Take the minutes from	Prendi i minuti da
@@ -1588,7 +1587,7 @@ In {1} hours	Tra {1} ore
 This evening, {1}	Stasera, {1}
 Take the rest of today off?	Prendere libero il resto di oggi?
 Take it off	Prendi libero
-The day could not be taken off	Non è stato possibile liberare la giornata
+Could not take the rest of today off	Non è stato possibile liberare la giornata
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	La tua giornata è libera, quindi nessuna sveglia suonerà finché non la pianifichi di nuovo. Pianificarla adesso, più tardi, o lasciarla così?
 In 1 hour	Tra 1 ora
 Ask me again	Chiedimelo di nuovo
@@ -2238,7 +2237,7 @@ Skip “{1}”?	Saltare «{1}»?
 It is left out for today and you go to sleep. Your saved routine does not change.	Viene escluso per oggi e vai a dormire. La tua routine salvata non cambia.
 It is left out for today and the next slot starts now. Your saved routine does not change.	Viene escluso per oggi e lo slot successivo inizia ora. La tua routine salvata non cambia.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	Viene escluso per oggi e «{1}» inizia ora. La tua routine salvata non cambia.
-Sub type	Sottotipo
+Activity type	Sottotipo
 Swapped with {1}	Scambiato con {1}
 {1} for {2} min, then back to the plan	{1} per {2} min, poi di nuovo al piano
 App colours	Colori dell'app

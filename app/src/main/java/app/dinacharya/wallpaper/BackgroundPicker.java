@@ -79,8 +79,7 @@ final class BackgroundPicker {
             });
             tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            String name = DaySky.NAMES[i] + (selected ? " ✓" : locked ? " 🔒" : "");
-            tile.addView(Ui.label(a, name, 12, selected ? Ui.TEAL_DARK : Ui.INK, selected), Ui.wrap(a, 6));
+            tile.addView(Ui.tileName(a, DaySky.NAMES[i], selected, locked, 12), Ui.wrap(a, 6));
             tile.setContentDescription(DaySky.NAMES[i] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);

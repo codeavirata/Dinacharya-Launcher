@@ -345,6 +345,28 @@ final class Ui {
         box.post(() -> box.setLayoutTransition(new LayoutTransition()));
     }
 
+    /** The small "PRO" mark that goes beside the name of something that needs Pro. */
+    static TextView proPill(Context c) {
+        TextView t = label(c, "PRO", 10, AMBER, true);
+        t.setPadding(dp(c, 6), dp(c, 1), dp(c, 6), dp(c, 1));
+        t.setBackground(box(c, AMBER_SOFT, 0, 8));
+        return t;
+    }
+
+    /** The name under a tile: the words, a tick when it is the chosen one, and the "PRO" mark when it needs Pro and is not yet unlocked. */
+    static LinearLayout tileName(Context c, String name, boolean selected, boolean pro, float sp) {
+        LinearLayout row = new LinearLayout(c);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER);
+        row.addView(label(c, name + (selected ? " ✓" : ""), sp, selected ? TEAL_DARK : INK, selected));
+        if (pro) {
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.leftMargin = dp(c, 6);
+            row.addView(proPill(c), p);
+        }
+        return row;
+    }
+
     /** A heading for a part of the page that is not a card (the routine list). */
     static void heading(Context c, LinearLayout page, String eyebrow, String title) {
         page.addView(eyebrow(c, eyebrow), wrap(c, 26));

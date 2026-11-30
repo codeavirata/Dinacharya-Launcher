@@ -1,6 +1,6 @@
 package app.dinacharya.wallpaper;
 
-/** A new routine starts with only the start-of-day alarm and Sleep, begins when the main routine does, and slots added to it take their time from Sleep. */
+/** A new routine starts with only the wake-up alarm and Sleep, begins when the main routine does, and slots added to it take their time from Sleep. */
 public class BareRoutineTest {
     static int fails = 0;
     static void ok(String n, boolean v) { System.out.println((v ? "PASS " : "FAIL ") + n); if (!v) fails++; }
@@ -37,6 +37,29 @@ public class BareRoutineTest {
         ok("Sleep gave its time and the day is still 24 hours", b.blocks.get(2).kind == Routine.SLEEP && b.blocks.get(2).mins == 1440 - 30 - 120 && b.totalMinutes() == 1440);
         ok("the wake-up time did not move", b.compute().start == 6 * 60 + 15);
         ok("Sleep can be given up to its 4-hour floor: about 19 hours of slots fit", SlotOps.maxAddMinutes(b, 1) > 0);
+
+        // a one-time routine can start bare too, and a date keeps one only
+        java.time.LocalDate day = java.time.LocalDate.of(2026, 12, 5);
+        int temps = m.temps.size();
+        Routine tb1 = m.addTempBare(day, "Sat 5 Dec", m);
+        ok("a bare one-time routine is listed under its date with the wake-up alarm and Sleep", m.temps.size() == temps + 1 && tb1.tempDate.equals(day)
+                && tb1.blocks.size() == 2 && tb1.blocks.get(0).wake && tb1.blocks.get(1).kind == Routine.SLEEP && tb1.totalMinutes() == 1440
+                && tb1.compute().start == m.compute().start && !m.others.contains(tb1));
+        Routine tb2 = m.addTempBare(day, "Again", m);
+        ok("a second one for the same date replaces the first", m.temps.size() == temps + 1 && m.tempFor(day) == tb2 && tb2 != tb1);
+        ok("a bare one-time routine is saved and read back", Routine.parse(m.serialize()).tempFor(day) != null
+                && Routine.parse(m.serialize()).tempFor(day).blocks.size() == 2);
+
+        // days ticked in the sheet go to the routine; the others stay as they were
+        Routine d = Routine.sample();
+        Routine we = d.addBare("Weekend", d);
+        int k = d.others.size();
+        d.dayUse[2] = 0;
+        int moved = d.giveDays(k, new boolean[]{false, false, false, false, false, true, true});
+        ok("Saturday and Sunday now follow it, the other days do not change", moved == 2 && d.dayUse[5] == k && d.dayUse[6] == k && d.dayUse[0] == 0 && d.dayUse[2] == 0 && d.routineAt(k) == we);
+        ok("giving the same days again changes nothing", d.giveDays(k, new boolean[]{false, false, false, false, false, true, true}) == 0);
+        ok("a day that followed another routine moves to the new one", d.addBare("Gym", d) != null && d.giveDays(d.others.size(), new boolean[]{false, false, false, false, false, true, false}) == 1 && d.dayUse[5] == d.others.size() && d.dayUse[6] == k);
+        ok("no days ticked, or a routine that does not exist, changes nothing", d.giveDays(1, new boolean[7]) == 0 && d.giveDays(99, new boolean[]{true, true, true, true, true, true, true}) == 0 && d.giveDays(-1, null) == 0);
 
         // a copy still copies
         Routine c = m.addOther("Copy", m);

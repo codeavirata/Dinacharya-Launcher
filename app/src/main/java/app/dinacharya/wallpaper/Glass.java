@@ -674,9 +674,9 @@ final class Glass {
             List<String> names = new ArrayList<>();
             for (int k = 0; k < Routine.SLEEP; k++) names.add(Routine.KIND_NAMES[k]);
             kind = curKind >= 0 && curKind < Routine.SLEEP ? curKind : Routine.TASK;
-            view.addView(eyebrow(c, "Type", FAINT));
+            view.addView(eyebrow(c, "Category", FAINT));
             view.addView(kinds.view, wide(c, 8));
-            view.addView(eyebrow(c, "Sub type", FAINT), wide(c, 16));
+            view.addView(eyebrow(c, "Activity type", FAINT), wide(c, 16));
             view.addView(subs.view, wide(c, 8));
             kinds.set(names, kind, i -> {
                 kind = i;

@@ -141,9 +141,9 @@ final class ChangePlanUi {
             }
             kind = curKind >= 0 && curKind < Routine.SLEEP ? curKind : Routine.TASK;
             at = kind;
-            view.addView(Ui.label(c, "Type", 12, Ui.MUTED, true), Ui.wide(c, 10));
+            view.addView(Ui.label(c, "Category", 12, Ui.MUTED, true), Ui.wide(c, 10));
             view.addView(kinds.view, Ui.wide(c, 4));
-            view.addView(Ui.label(c, "Sub type", 12, Ui.MUTED, true), Ui.wide(c, 10));
+            view.addView(Ui.label(c, "Activity type", 12, Ui.MUTED, true), Ui.wide(c, 10));
             view.addView(subs.view, Ui.wide(c, 4));
             kinds.set(names, at, () -> {
                 kind = kinds.selected();

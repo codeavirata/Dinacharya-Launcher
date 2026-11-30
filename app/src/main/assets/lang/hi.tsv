@@ -446,7 +446,7 @@ Time by type today	आज प्रकार के अनुसार समय
 Your plan has {1} of it today.	आपकी योजना में आज इसका {1} है।
 Planned today: {1}.	आज तय: {1}।
 Add an activity type first (Routine tab)	पहले एक गतिविधि प्रकार जोड़ें (दिनचर्या टैब)
-Type	प्रकार
+Category	प्रकार
 Every day, at least	हर दिन, कम से कम
 Goal for {1}	{1} के लिए लक्ष्य
 New daily goal	नया रोज़ का लक्ष्य
@@ -953,8 +953,7 @@ This slot is too short to split	यह स्लॉट बाँटने के
 Split “{1}” into two slots.	“{1}” को दो स्लॉट में बाँटें।
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	यह “{1}” के ठीक बाद आता है। आपके दिन की लंबाई वही रहती है, इसलिए इसका समय दूसरे स्लॉट से लिया जाता है।
 Name, e.g. Maths homework	नाम, जैसे गणित का होमवर्क
-Kind	क़िस्म
-Type (optional)	प्रकार (वैकल्पिक)
+Activity type (optional)	प्रकार (वैकल्पिक)
 or write a new type	या नया प्रकार लिखें
 Minutes	मिनट
 Take the minutes from	मिनट यहाँ से लें
@@ -1588,7 +1587,7 @@ In {1} hours	{1} घंटे में
 This evening, {1}	आज शाम, {1}
 Take the rest of today off?	आज का बाकी दिन छुट्टी लें?
 Take it off	छुट्टी लें
-The day could not be taken off	छुट्टी नहीं ली जा सकी
+Could not take the rest of today off	छुट्टी नहीं ली जा सकी
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	आज की छुट्टी है, इसलिए जब तक आप दिन फिर से प्लान नहीं करते, कोई अलार्म नहीं बजेगा। अभी प्लान करें, बाद में करें या रहने दें?
 In 1 hour	1 घंटे में
 Ask me again	मुझसे फिर पूछें
@@ -2273,7 +2272,7 @@ Skip “{1}”?	“{1}” छोड़ें?
 It is left out for today and you go to sleep. Your saved routine does not change.	यह आज के लिए छूट जाता है और आप सोने जाते हैं। आपकी सहेजी दिनचर्या नहीं बदलती।
 It is left out for today and the next slot starts now. Your saved routine does not change.	यह आज के लिए छूट जाता है और अगला स्लॉट अभी शुरू होता है। आपकी सहेजी दिनचर्या नहीं बदलती।
 It is left out for today and “{1}” starts now. Your saved routine does not change.	यह आज के लिए छूट जाता है और “{1}” अभी शुरू होता है। आपकी सहेजी दिनचर्या नहीं बदलती।
-Sub type	उप-प्रकार
+Activity type	उप-प्रकार
 Swapped with {1}	{1} से बदला गया
 {1} for {2} min, then back to the plan	{1}, {2} मिनट के लिए, फिर योजना पर वापस
 App colours	ऐप के रंग

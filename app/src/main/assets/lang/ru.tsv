@@ -446,7 +446,7 @@ Time by type today	Время по видам сегодня
 Your plan has {1} of it today.	В вашем плане на сегодня: {1}.
 Planned today: {1}.	Запланировано на сегодня: {1}.
 Add an activity type first (Routine tab)	Сначала добавьте вид занятия (вкладка «Распорядок»)
-Type	Вид
+Category	Вид
 Every day, at least	Каждый день не менее
 Goal for {1}	Цель для «{1}»
 New daily goal	Новая ежедневная цель
@@ -953,8 +953,7 @@ This slot is too short to split	Этот слот слишком коротки�
 Split “{1}” into two slots.	Разделить «{1}» на два слота.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	Он встаёт сразу после «{1}». Длина вашего дня не меняется, поэтому его время берётся из других слотов.
 Name, e.g. Maths homework	Название, напр. Домашнее задание по математике
-Kind	Тип
-Type (optional)	Вид (необязательно)
+Activity type (optional)	Вид (необязательно)
 or write a new type	или напишите новый вид
 Minutes	Минуты
 Take the minutes from	Взять минуты из
@@ -1588,7 +1587,7 @@ In {1} hours	Через {1} ч
 This evening, {1}	Сегодня вечером, {1}
 Take the rest of today off?	Взять отгул на остаток сегодняшнего дня?
 Take it off	Взять отгул
-The day could not be taken off	Не удалось сделать день выходным
+Could not take the rest of today off	Не удалось сделать день выходным
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	У вас выходной, поэтому будильник не прозвенит, пока вы снова не спланируете день. Спланировать сейчас, позже или оставить как есть?
 In 1 hour	Через 1 час
 Ask me again	Спросить ещё раз
@@ -2238,7 +2237,7 @@ Skip “{1}”?	Пропустить «{1}»?
 It is left out for today and you go to sleep. Your saved routine does not change.	Он исключён на сегодня, и вы ложитесь спать. Сохранённый распорядок не меняется.
 It is left out for today and the next slot starts now. Your saved routine does not change.	Он исключён на сегодня, и следующий слот начинается сейчас. Сохранённый распорядок не меняется.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	Он исключён на сегодня, и «{1}» начинается сейчас. Сохранённый распорядок не меняется.
-Sub type	Подтип
+Activity type	Подтип
 Swapped with {1}	Поменялось с {1}
 {1} for {2} min, then back to the plan	{1} на {2} мин, затем возврат к плану
 App colours	Цвета приложения

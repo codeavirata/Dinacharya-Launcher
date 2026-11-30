@@ -384,8 +384,7 @@ final class RoutinePage extends Page {
         }
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(WRAP, WRAP);
         np.rightMargin = dp(8);
-        chipsBox.addView(outlineChip(m.hasWeek() ? "＋ New" : "＋ Weekend routine", v -> askNewRoutine()), np);
-        chipsBox.addView(outlineChip("＋ One day only", v -> askNewTemp()));
+        chipsBox.addView(outlineChip("＋ New routine", v -> askNewRoutine()), np);
 
         daysBox.removeAllViews();
         routineActions.removeAllViews();
@@ -450,134 +449,214 @@ final class RoutinePage extends Page {
         a.undoable(Routine.DAY_SHORT[d] + " now follows “" + m.routineAt(m.dayUse[d]).name + "”.", snap);
     }
 
-    private void askNewRoutine() {
-        if (!a.requirePro(DayPass.ROUTINES, "Weekday and weekend routines", this::askNewRoutine)) return;
-        final Routine m = main();
-        final EditText name = new EditText(a);
-        name.setSingleLine(true);
-        name.setText(m.hasWeek() ? "Exam day" : "Weekend");
-        name.setSelectAllOnFocus(true);
-        name.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Routine.MAX_NAME_LEN)});
-        final Spinner from = new GlassSpinner(a);
-        // The first choice, and the one it starts on, is a day with only the wake-up alarm and Sleep; the rest are copies
-        List<String> names = new ArrayList<>();
-        names.add("Only wake-up and sleep");
-        for (Routine r : m.all()) names.add("Copy of “" + r.name + "”");
-        ArrayAdapter<String> ad = Lang.adapter(a, android.R.layout.simple_spinner_item, names);
-        ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        from.setAdapter(ad);
-        from.setSelection(0);
-        LinearLayout box = column();
-        box.setPadding(dp(22), dp(8), dp(22), 0);
-        box.addView(label("Name", 12, Ui.MUTED, true));
-        box.addView(name, wide(0));
-        box.addView(label("Start from", 12, Ui.MUTED, true), wrap(10));
-        box.addView(from, wide(0));
-        box.addView(label("You can add its slots and change its start time after, and pick the days it is used on. A new routine starts with your wake-up "
-                + "alarm and Sleep; each slot you add takes its time from Sleep.", 12, Ui.MUTED, false), wide(8));
-        new DBuilder(a)
-                .setTitle("New routine")
-                .setView(box)
-                .setPositiveButton("Create", (dlg, w) -> {
-                    String snap = a.snapshot();
-                    if (m.name.equals("My routine")) m.name = "Weekdays";
-                    int src = Math.max(0, from.getSelectedItemPosition());
-                    if (src == 0) m.addBare(name.getText().toString(), m);
-                    else m.addOther(name.getText().toString(), m.routineAt(src - 1));
-                    sel = m.others.size();
-                    boolean weekend = name.getText().toString().toLowerCase(java.util.Locale.ROOT).contains("weekend");
-                    if (weekend) {
-                        if (m.dayUse[5] == 0) m.dayUse[5] = sel;
-                        if (m.dayUse[6] == 0) m.dayUse[6] = sel;
-                    }
-                    changed();
-                    a.undoable(weekend ? "Made “" + m.routineAt(sel).name + "” for Saturday and Sunday."
-                            : "Made “" + m.routineAt(sel).name + "”. Tap the days that should use it.", snap);
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
-    }
-
     /** Which routine a date would follow without a temporary one: the main routine, or one of the others. */
     private int usualFor(LocalDate d) {
         return main().useOn(d);
     }
 
-    /** Makes a temporary routine for today, tomorrow or a picked date. */
-    private void askNewTemp() {
-        if (!a.requirePro(DayPass.ROUTINES, "A routine for one day", this::askNewTemp)) return;
+    /**
+     * The one place a routine is made. The sheet asks for the name, what it starts from, and whether it is recurring (on the days
+     * ticked) or one-time (on a date, removed afterwards). Weekly routines are kept in {@code others}, one-time ones in {@code temps}.
+     */
+    private void askNewRoutine() {
+        if (!a.requirePro(DayPass.ROUTINES, "Weekday, weekend and one-time routines", this::askNewRoutine)) return;
         final Routine m = main();
         final LocalDate today = LocalDate.now(Store.zone());
+        final boolean[] oneTime = {false};
+        final boolean[] days = new boolean[7];
+        if (!m.hasWeek()) {   // the first extra routine is most often the weekend, which the name below says too
+            days[5] = true;
+            days[6] = true;
+        }
         final LocalDate[] date = {today.plusDays(1)};
+        final int[] dateChoice = {1};   // 0 today, 1 tomorrow, 2 a date picked from the calendar
+        final boolean[] touchedFrom = {false};
+
+        final EditText name = new EditText(a);
+        name.setSingleLine(true);
+        name.setText(m.hasWeek() ? "Exam day" : "Weekend");
+        name.setSelectAllOnFocus(true);
+        name.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Routine.MAX_NAME_LEN)});
+
         final Spinner from = new GlassSpinner(a);
-        final List<String> names = new ArrayList<>();
+        // The first choice, and the one a recurring routine starts on, is a day with only the wake-up alarm and Sleep; the rest are copies
+        List<String> names = new ArrayList<>();
+        names.add("Wake-up and sleep only");
         for (Routine r : m.all()) names.add("Copy of “" + r.name + "”");
         ArrayAdapter<String> ad = Lang.adapter(a, android.R.layout.simple_spinner_item, names);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         from.setAdapter(ad);
-        from.setSelection(Math.min(usualFor(date[0]), names.size() - 1));
-        final RadioGroup when = new RadioGroup(a);
-        final RadioButton rToday = new RadioButton(a);
-        rToday.setId(View.generateViewId());
-        rToday.setText("Today");
-        when.addView(rToday);
-        final RadioButton rTomorrow = new RadioButton(a);
-        rTomorrow.setId(View.generateViewId());
-        rTomorrow.setText("Tomorrow");
-        when.addView(rTomorrow);
-        final RadioButton rPick = new RadioButton(a);
-        rPick.setId(View.generateViewId());
-        rPick.setText("Another date…");
-        when.addView(rPick);
-        when.check(rTomorrow.getId());
-        final TextView pickedText = label("", 13, Ui.MUTED, false);
-        when.setOnCheckedChangeListener((g, id) -> {
-            if (id == rToday.getId()) date[0] = today;
-            else if (id == rTomorrow.getId()) date[0] = today.plusDays(1);
-            else {
-                try {
-                    DateSheet.show(a, 0, "Pick a date", today, today, day -> {
-                        date[0] = day;
-                        pickedText.setText(dateText(date[0]));
-                        from.setSelection(Math.min(usualFor(date[0]), names.size() - 1));
+        from.setSelection(0);
+        from.setOnTouchListener((v, e) -> {
+            touchedFrom[0] = true;
+            return false;
+        });
+
+        final LinearLayout nameBox = column();
+        nameBox.addView(label("Name", 12, Ui.MUTED, true), wrap(0));
+        nameBox.addView(name, wide(0));
+
+        final LinearLayout daysBox = column();
+        final LinearLayout daysRow = row();
+        daysBox.addView(label("Repeat on", 12, Ui.MUTED, true), wrap(14));
+        daysBox.addView(daysRow, wide(6));
+        daysBox.addView(label("Days that follow another routine move to this one.", 12, Ui.MUTED, false), wide(6));
+
+        final LinearLayout dateBox = column();
+        final LinearLayout dateRow = row();
+        dateBox.addView(label("Date", 12, Ui.MUTED, true), wrap(14));
+        dateBox.addView(dateRow, wide(6));
+        dateBox.addView(label("It is removed automatically afterwards, and the usual routine comes back.", 12, Ui.MUTED, false), wide(6));
+
+        final Runnable drawDays = new Runnable() {
+            @Override
+            public void run() {
+                daysRow.removeAllViews();
+                for (int k = 0; k < 7; k++) {
+                    final int day = k;
+                    TextView c = chip(Lang.tr(Routine.DAY_SHORT[k]), days[k], Ui.SOFT, v -> {
+                        days[day] = !days[day];
+                        run();
                     });
-                } catch (RuntimeException e) {
-                    CrashLog.note(a, "date picker", e);
+                    c.setPadding(dp(2), dp(10), dp(2), dp(10));
+                    c.setTextSize(13);
+                    c.setContentDescription(Routine.DAY_SHORT[k] + (days[k] ? ", on" : ", off"));
+                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, WRAP, 1f);
+                    if (k > 0) p.leftMargin = dp(5);
+                    daysRow.addView(c, p);
                 }
             }
-            if (id != rPick.getId()) pickedText.setText("");
-            from.setSelection(Math.min(usualFor(date[0]), names.size() - 1));
+        };
+
+        final Runnable fromFollowsDate = () -> {
+            if (!touchedFrom[0]) from.setSelection(oneTime[0] ? 1 + Math.min(usualFor(date[0]), m.all().size() - 1) : 0);
+        };
+
+        final Runnable drawDates = new Runnable() {
+            @Override
+            public void run() {
+                dateRow.removeAllViews();
+                String[] text = {"Today", "Tomorrow", dateChoice[0] == 2 ? dateText(date[0]) : "Choose date…"};
+                for (int k = 0; k < 3; k++) {
+                    final int which = k;
+                    TextView c = chip(Lang.tr(text[k]), dateChoice[0] == k, Ui.SOFT, v -> {
+                        if (which == 2) {
+                            try {
+                                DateSheet.show(a, 0, "Pick a date", date[0], today, day -> {
+                                    date[0] = day;
+                                    dateChoice[0] = day.equals(today) ? 0 : day.equals(today.plusDays(1)) ? 1 : 2;
+                                    run();
+                                    fromFollowsDate.run();
+                                });
+                            } catch (RuntimeException e) {
+                                CrashLog.note(a, "date picker", e);
+                            }
+                            return;
+                        }
+                        dateChoice[0] = which;
+                        date[0] = which == 0 ? today : today.plusDays(1);
+                        run();
+                        fromFollowsDate.run();
+                    });
+                    c.setPadding(dp(6), dp(10), dp(6), dp(10));
+                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, WRAP, 1f);
+                    if (k > 0) p.leftMargin = dp(6);
+                    dateRow.addView(c, p);
+                }
+            }
+        };
+
+        final Segmented schedule = new Segmented(a, new String[]{Lang.tr("Recurring"), Lang.tr("One-time")});
+        schedule.setListener(i -> {
+            oneTime[0] = i == 1;
+            nameBox.setVisibility(oneTime[0] ? View.GONE : View.VISIBLE);
+            daysBox.setVisibility(oneTime[0] ? View.GONE : View.VISIBLE);
+            dateBox.setVisibility(oneTime[0] ? View.VISIBLE : View.GONE);
+            fromFollowsDate.run();
         });
+        schedule.pick(0, false);
+        dateBox.setVisibility(View.GONE);
+        drawDays.run();
+        drawDates.run();
+
         LinearLayout box = column();
         box.setPadding(dp(22), dp(8), dp(22), 0);
-        box.addView(label("A routine that is followed on one date only, then the usual one comes back.", 13, Ui.MUTED, false));
-        box.addView(label("Which day", 12, Ui.MUTED, true), wrap(12));
-        box.addView(when, wide(0));
-        box.addView(pickedText, wide(2));
-        box.addView(label("Start from", 12, Ui.MUTED, true), wrap(10));
+        box.addView(label("Schedule", 12, Ui.MUTED, true), wrap(0));
+        box.addView(schedule, wide(6));
+        box.addView(nameBox, wide(14));
+        box.addView(daysBox, wide(0));
+        box.addView(dateBox, wide(0));
+        box.addView(label("Based on", 12, Ui.MUTED, true), wrap(14));
         box.addView(from, wide(0));
-        box.addView(label("You can change its slots and start time after.", 12, Ui.MUTED, false), wide(8));
+        box.addView(label("You can add its slots and change its start time after. Each slot you add takes its time from Sleep.", 12, Ui.MUTED, false), wide(8));
+
+        LinearLayout titleRow = row();
+        titleRow.setPadding(dp(22), dp(6), dp(22), 0);
+        titleRow.addView(label("New routine", 20, Ui.INK, true));
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(WRAP, WRAP);
+        pp.leftMargin = dp(10);
+        titleRow.addView(Ui.proPill(a), pp);
+
         new DBuilder(a)
-                .setTitle("A routine for one day")
+                .setCustomTitle(titleRow)
                 .setView(box)
-                .setPositiveButton("Create", (dlg, w) -> {
-                    LocalDate d = date[0];
-                    if (d.isBefore(today)) d = today;
-                    String snap = a.snapshot();
-                    int src = Math.max(0, Math.min(from.getSelectedItemPosition(), m.all().size() - 1));
-                    boolean had = m.tempFor(d) != null;
-                    Routine t = m.addTemp(d, dateText(d), m.all().get(src));
-                    // Changes made to that day's slots (renamed, taken off) belonged to the routine it followed before.
-                    Overrides ov = Store.overrides(a, m);
-                    ov.clearEdits(d);
-                    Store.saveOverrides(a, m, ov);
-                    sel = TEMP_BASE + m.temps.indexOf(t);
-                    changed();
-                    a.undoable(had ? "Replaced the routine for " + dateText(d) + ". Change its slots below."
-                            : "Made a routine for " + dateText(d) + ". Change its slots below.", snap);
+                .setPositiveButton("Create routine", (dlg, w) -> {
+                    int src = Math.max(0, from.getSelectedItemPosition());   // 0: wake-up and sleep only; k: a copy of routine k - 1
+                    if (oneTime[0]) {
+                        createOneTime(m, today, date[0], src);
+                    } else {
+                        createRecurring(m, name.getText().toString(), src, days);
+                    }
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    /** A routine for the days ticked (or, named "Weekend" with none ticked, for Saturday and Sunday). */
+    private void createRecurring(Routine m, String name, int src, boolean[] days) {
+        String snap = a.snapshot();
+        if (m.name.equals("My routine")) m.name = "Weekdays";
+        if (src == 0) m.addBare(name, m);
+        else m.addOther(name, m.routineAt(src - 1));
+        sel = m.others.size();
+        boolean[] use = days.clone();
+        boolean any = false;
+        for (boolean b : use) any |= b;
+        boolean named = false;
+        if (!any && name.toLowerCase(java.util.Locale.ROOT).contains("weekend")) {   // the name says it, and only days still on the main routine
+            named = true;
+            use[5] = m.dayUse[5] == 0;
+            use[6] = m.dayUse[6] == 0;
+        }
+        int moved = m.giveDays(sel, use);
+        changed();
+        String made = "Made “" + m.routineAt(sel).name + "”";
+        a.undoable(moved == 0 ? made + ". Tap the days that should use it."
+                : made + " for " + daysText(use) + (named ? "." : ". Other days keep their routine."), snap);
+    }
+
+    /** "Sat and Sun", "Mon, Wed and Fri": the days ticked, in words. */
+    private static String daysText(boolean[] on) {
+        List<String> l = new ArrayList<>();
+        for (int d = 0; d < 7; d++) if (on[d]) l.add(Routine.DAY_SHORT[d]);
+        if (l.size() == 1) return l.get(0);
+        return String.join(", ", l.subList(0, l.size() - 1)) + " and " + l.get(l.size() - 1);
+    }
+
+    /** A routine for one date, removed once the date has passed. A date has one: a new one replaces the old, and Undo brings it back. */
+    private void createOneTime(Routine m, LocalDate today, LocalDate when, int src) {
+        LocalDate d = when.isBefore(today) ? today : when;
+        String snap = a.snapshot();
+        boolean had = m.tempFor(d) != null;
+        Routine t = src == 0 ? m.addTempBare(d, dateText(d), m) : m.addTemp(d, dateText(d), m.routineAt(src - 1));
+        // Changes made to that day's slots (renamed, skipped) belonged to the routine it followed before.
+        Overrides ov = Store.overrides(a, m);
+        ov.clearEdits(d);
+        Store.saveOverrides(a, m, ov);
+        sel = TEMP_BASE + m.temps.indexOf(t);
+        changed();
+        a.undoable(had ? "Replaced the routine for " + dateText(d) + ". Change its slots below."
+                : "Made a routine for " + dateText(d) + ". Change its slots below.", snap);
     }
 
     private void askTempDate() {
@@ -764,8 +843,8 @@ final class RoutinePage extends Page {
                 TextView c = chip(s.name, false, (col & 0x00FFFFFF) | 0x3D000000, v -> confirmRemoveType(s));
                 c.setCompoundDrawablePadding(dp(8));
                 c.setCompoundDrawablesWithIntrinsicBounds(dotDrawable(col), null, null, null);
-                c.setContentDescription(Routine.isOther(s.name) ? "Type " + s.name + ". Every category keeps it."
-                        : "Type " + s.name + ". Tap to remove.");
+                c.setContentDescription(Routine.isOther(s.name) ? "Activity type " + s.name + ". Every category keeps it."
+                        : "Activity type " + s.name + ". Tap to remove.");
                 LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(WRAP, WRAP);
                 p.rightMargin = dp(8);
                 chips.addView(c, p);
@@ -1367,10 +1446,10 @@ final class RoutinePage extends Page {
         name.setSingleLine(true);
         name.setFilters(new InputFilter[]{new InputFilter.LengthFilter(80)});
         box.addView(name, wide(8));
-        box.addView(label("Kind", 12, Ui.MUTED, true), wrap(8));
+        box.addView(label("Category", 12, Ui.MUTED, true), wrap(8));
         final Spinner kind = kindSpinner();
         box.addView(kind, wide(0));
-        box.addView(label("Type (optional)", 12, Ui.MUTED, true), wrap(8));
+        box.addView(label("Activity type (optional)", 12, Ui.MUTED, true), wrap(8));
         final Spinner sub = new GlassSpinner(a);
         final List<Routine.Sub> subOpts = new ArrayList<>();
         box.addView(sub, wide(0));

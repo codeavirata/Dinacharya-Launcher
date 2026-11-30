@@ -446,7 +446,7 @@ Time by type today	ఈ రోజు రకం వారీగా సమయం
 Your plan has {1} of it today.	మీ ప్లాన్‌లో ఈ రోజు దీనిలో {1} ఉంది.
 Planned today: {1}.	ఈ రోజు నిర్ణయించినది: {1}.
 Add an activity type first (Routine tab)	ముందుగా ఒక కార్యకలాప రకాన్ని జోడించండి (దినచర్య ట్యాబ్)
-Type	రకం
+Category	రకం
 Every day, at least	ప్రతిరోజు, కనీసం
 Goal for {1}	{1} కోసం లక్ష్యం
 New daily goal	కొత్త రోజువారీ లక్ష్యం
@@ -953,8 +953,7 @@ This slot is too short to split	ఈ స్లాట్ విభజించడ�
 Split “{1}” into two slots.	“{1}” ను రెండు స్లాట్‌లుగా విభజించండి.
 It goes right after “{1}”. Your day stays the same length, so its time is taken from other slots.	ఇది “{1}” తర్వాత వెంటనే వస్తుంది. మీ రోజు నిడివి మారదు, కాబట్టి దీని సమయం ఇతర స్లాట్‌ల నుండి తీసుకోబడుతుంది.
 Name, e.g. Maths homework	పేరు, ఉదా. గణితం హోమ్‌వర్క్
-Kind	వర్గం
-Type (optional)	రకం (ఐచ్ఛికం)
+Activity type (optional)	రకం (ఐచ్ఛికం)
 or write a new type	లేదా కొత్త రకాన్ని రాయండి
 Minutes	నిమిషాలు
 Take the minutes from	నిమిషాలను ఎక్కడి నుండి తీసుకోవాలి
@@ -1588,7 +1587,7 @@ In {1} hours	{1} గంటల్లో
 This evening, {1}	ఈ సాయంత్రం, {1}
 Take the rest of today off?	ఈ రోజు మిగిలిన సమయం సెలవు తీసుకోవాలా?
 Take it off	సెలవు తీసుకోండి
-The day could not be taken off	సెలవు తీసుకోలేకపోయాం
+Could not take the rest of today off	సెలవు తీసుకోలేకపోయాం
 Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	ఈ రోజు సెలవు కాబట్టి, మీరు మళ్లీ ప్లాన్ చేసే వరకు ఏ అలారం మోగదు. ఇప్పుడే ప్లాన్ చేయాలా, తర్వాతా, లేక వదిలేయాలా?
 In 1 hour	1 గంటలో
 Ask me again	మళ్లీ అడగండి
@@ -2273,7 +2272,7 @@ Skip “{1}”?	“{1}” ను దాటవేయాలా?
 It is left out for today and you go to sleep. Your saved routine does not change.	ఇది ఈ రోజుకు వదిలివేయబడుతుంది, మీరు నిద్రకు వెళ్తారు. మీరు సేవ్ చేసిన దినచర్య మారదు.
 It is left out for today and the next slot starts now. Your saved routine does not change.	ఇది ఈ రోజుకు వదిలివేయబడుతుంది, తదుపరి స్లాట్ ఇప్పుడే ప్రారంభమవుతుంది. మీరు సేవ్ చేసిన దినచర్య మారదు.
 It is left out for today and “{1}” starts now. Your saved routine does not change.	ఇది ఈ రోజుకు వదిలివేయబడుతుంది, “{1}” ఇప్పుడే ప్రారంభమవుతుంది. మీరు సేవ్ చేసిన దినచర్య మారదు.
-Sub type	ఉప రకం
+Activity type	ఉప రకం
 Swapped with {1}	{1} తో మార్చబడింది
 {1} for {2} min, then back to the plan	{1}, {2} నిమిషాలు, తర్వాత ప్లాన్‌కు తిరిగి
 App colours	యాప్ రంగులు

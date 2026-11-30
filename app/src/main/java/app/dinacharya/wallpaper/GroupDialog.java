@@ -95,12 +95,16 @@ final class GroupDialog {
         name.setSingleLine(true);
         name.setText(d.name);
         name.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        name.setVisibility(DayPass.has(open[0], DayPass.LOCK_MORE) ? View.VISIBLE : View.GONE);
-        box.addView(name, Ui.wide(c, 0));
+        final boolean named0 = DayPass.has(open[0], DayPass.LOCK_MORE);
+        name.setVisibility(named0 ? View.VISIBLE : View.GONE);
+        final TextView nameLabel = Ui.eyebrow(c, Lang.tr("Name"));
+        nameLabel.setVisibility(named0 ? View.VISIBLE : View.GONE);
+        box.addView(nameLabel, Ui.wrap(c, 0));
+        box.addView(name, Ui.wide(c, 4));
 
         // ---- apps
-        final TextView appsLabel = Ui.label(c, appsLabelText(open[0]), 14, Ui.MUTED, true);
-        box.addView(appsLabel, Ui.wide(c, 14));
+        final TextView appsLabel = Ui.eyebrow(c, Lang.tr(appsLabelText(open[0])));
+        box.addView(appsLabel, Ui.wide(c, 18));
         final TextView appsText = Ui.label(c, "", 14, Ui.INK, false);
         box.addView(appsText, Ui.wide(c, 4));
         Button choose = Ui.button(c, "Choose apps", false, v -> chooseApps(a, theme, apps, d, open, () -> onUnlocked[0].run(), () -> setApps(appsText, apps, d)));
@@ -110,7 +114,7 @@ final class GroupDialog {
         final Runnable[] redraw = new Runnable[1];
 
         // ---- how it locks: by time, by activity, or by both together
-        box.addView(Ui.label(c, "Lock by", 14, Ui.MUTED, true), Ui.wide(c, 16));
+        box.addView(Ui.eyebrow(c, Lang.tr("Lock by")), Ui.wide(c, 20));
         final int[] ways = d.by == LockMode.EITHER
                 ? new int[]{LockMode.TIME, LockMode.ACTIVITY, LockMode.BOTH, LockMode.EITHER}   // the fourth only for a lock made before this choice
                 : new int[]{LockMode.TIME, LockMode.ACTIVITY, LockMode.BOTH};
@@ -146,7 +150,7 @@ final class GroupDialog {
         // ---- the hours and days (a lock by time, and by time with activity)
         final LinearLayout timePanel = new LinearLayout(c);
         timePanel.setOrientation(LinearLayout.VERTICAL);
-        timePanel.addView(Ui.label(c, "Locked between", 14, Ui.MUTED, true), Ui.wide(c, 8));
+        timePanel.addView(Ui.eyebrow(c, Lang.tr("Locked between")), Ui.wide(c, 14));
         LinearLayout times = new LinearLayout(c);
         times.setOrientation(LinearLayout.HORIZONTAL);
         final Button from = Ui.button(c, "", false, null);
@@ -166,7 +170,7 @@ final class GroupDialog {
         times.addView(from, l1);
         times.addView(to, l2);
         timePanel.addView(times, Ui.wide(c, 4));
-        timePanel.addView(Ui.label(c, "On these days", 14, Ui.MUTED, true), Ui.wide(c, 12));
+        timePanel.addView(Ui.eyebrow(c, Lang.tr("On these days")), Ui.wide(c, 18));
         final LinearLayout dayRow = new LinearLayout(c);
         dayRow.setOrientation(LinearLayout.HORIZONTAL);
         timePanel.addView(dayRow, Ui.wide(c, 4));
@@ -190,7 +194,7 @@ final class GroupDialog {
         // ---- the activity types (a lock by activity, and by time with activity)
         final LinearLayout typePanel = new LinearLayout(c);
         typePanel.setOrientation(LinearLayout.VERTICAL);
-        typePanel.addView(Ui.label(c, "Activity types", 14, Ui.MUTED, true), Ui.wide(c, 8));
+        typePanel.addView(Ui.eyebrow(c, Lang.tr("Activity types")), Ui.wide(c, 14));
         final TextView duringText = Ui.label(c, "", 14, Ui.INK, false);
         typePanel.addView(duringText, Ui.wide(c, 4));
         typePanel.addView(Ui.button(c, "Choose activity types", false, v -> chooseTypes(a, theme, d, () -> redraw[0].run())), Ui.wide(c, 6));
@@ -225,7 +229,7 @@ final class GroupDialog {
         box.addView(moreBody, Ui.wide(c, 0));
 
         // lock now
-        moreBody.addView(Ui.label(c, "Lock now for", 14, Ui.MUTED, true), Ui.wide(c, 4));
+        moreBody.addView(Ui.eyebrow(c, Lang.tr("Lock now for")), Ui.wide(c, 8));
         LinearLayout nowRow = new LinearLayout(c);
         nowRow.setOrientation(LinearLayout.HORIZONTAL);
         final TextView nowNote = Ui.label(c, "", 13, Ui.MUTED, false);
@@ -306,7 +310,8 @@ final class GroupDialog {
         onUnlocked[0] = () -> {
             open[0] = Pro.open(a);
             name.setVisibility(DayPass.has(open[0], DayPass.LOCK_MORE) ? View.VISIBLE : View.GONE);
-            appsLabel.setText(appsLabelText(open[0]));
+            nameLabel.setVisibility(name.getVisibility());
+            appsLabel.setText(Lang.tr(appsLabelText(open[0])).toUpperCase(java.util.Locale.ROOT));
             strict.setText(strictText(open[0]));
             dlg.setTitle(titleText(open[0], existing != null));
         };
