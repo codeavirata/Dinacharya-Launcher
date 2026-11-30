@@ -221,15 +221,16 @@ final class PosterRenderer {
         Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
         float listTop = header(c, w, u, h * r.topPct / 100f, pal, head.sc, r, cal, screen, head.adjusted);
         float bottom = h - h * r.bottomPct / 100f;
-        if (r.showMark) {
-            mark(c, w, u, bottom - 22 * u, pal);
-            bottom -= 58 * u;
-        }
+        float markY = bottom - 22 * u;
+        if (r.showMark) bottom -= 58 * u;
         if (change == null) {
             float end = list(c, w, u, listTop, bottom, pal, day.sc, r, day.cur, day.tt, true);
-            fillVoid(c, w, u, end, r.showMark ? bottom + 25f * u : bottom, pal, day.sc, day.tt, r.fmt24);
+            boolean hills = scene(c, w, end + 20 * u, bottom, h, cal.get(Calendar.HOUR_OF_DAY), pal, false, day.sc, day.tt, r.fmt24);
+            // The credit goes on last, so the hills do not cover it; over the hills it is light.
+            if (r.showMark) mark(c, w, u, markY, hills ? new Palette(pal.bg, pal.card, 0xFFFFFFFF, 0xCCFFFFFF, pal.line, pal.accent, pal.accentInk, pal.k, pal.t) : pal);
             return;
         }
+        if (r.showMark) mark(c, w, u, markY, pal);
         // The old schedule goes up and out under the header; the new one comes up from below and, by the wake-up time,
         // fills the list area exactly where the new day will be drawn.
         float span = (bottom - listTop) + 24 * u;
@@ -597,82 +598,121 @@ final class PosterRenderer {
         return lo > 0 || hi < n - 1 ? bottom : tops[cnt - 1] + hs[cnt - 1];
     }
 
+    private static int mixc(int a, int b, float t) {
+        int r = (int) (((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
+        int g = (int) (((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
+        int bl = (int) ((a & 255) * (1 - t) + (b & 255) * t);
+        return 0xFF000000 | (r << 16) | (g << 8) | bl;
+    }
+
     /**
-     * The empty space under a day with few slots: the path of the sun from the wake-up to bedtime, a dot on it for each slot, and the time
-     * left to bedtime (or to the wake-up while Sleep goes on) under it. Drawn only when the space is big enough, so it goes as slots are added.
+     * The empty space under a day with few slots: a morning scene. A greeting for the hour, the path of the sun from the wake-up to bedtime
+     * with the sun where the time is now, clouds, three hills, and three tiles (time awake, time left to bedtime, tonight's Sleep). It is
+     * drawn between {@code top} and {@code bottom} on a canvas {@code w} wide whose hills run on down to {@code hillsTo}; only when the
+     * space is big enough, and smaller as the space gets smaller, so it goes as slots are added. Returns whether it was drawn.
      */
-    private void fillVoid(Canvas c, int w, float u, float top, float bottom, Palette pal, Routine.Schedule sc, int tt, boolean h24) {   // between the end of the last row and the top of the mark
-        if (!DayPath.fits(bottom - top, u)) return;
+    private boolean scene(Canvas c, float w, float top, float bottom, float hillsTo, int hour, Palette pal, boolean onDark,
+                          Routine.Schedule sc, int tt, boolean h24) {
+        float f = w / 1080f;
+        if (!DayPath.fits(bottom - top, f)) return false;
         if (Routine.hasQuiet(sc)) sc = Routine.withoutQuiet(sc);
-        DayPath path = DayPath.of(sc, tt);
-        if (path == null) return;
-        float space = bottom - top;
-        // The whole drawing sits in the middle of the space: the same distance from the Sleep card above as from the mark below.
-        float above = 34f * u;                                   // the sun's glow at the top of the path
-        float below = (path.onlyBasics ? 175f : 85f) * u;        // from the horizon to the last line under it
-        float rad = Math.min(380f * u, space - above - below - 80f * u);
+        DayPath dp = DayPath.of(sc, tt);
+        if (dp == null) return false;
+        float s = Math.min(1f, (bottom - top) / (1250f * f));
+        float u = f * s;                                  // one unit of the 1080-wide design
+        float y0 = top + ((bottom - top) - 1160f * u) / 2f;
         float cx = w / 2f;
-        float cy = top + (space - (above + rad + below)) / 2f + above + rad;   // the horizon
-        rect2.set(cx - rad, cy - rad, cx + rad, cy + rad);
+        boolean dark = ((pal.bg >> 16) & 255) + ((pal.bg >> 8) & 255) + (pal.bg & 255) < 3 * 110;
+        int ink = onDark ? 0xFFFFFFFF : pal.ink;
+        int mut = onDark ? 0xE6FFFFFF : pal.muted;
         p.setShader(null);
-        // The path: dotted for the day ahead, a line for the part gone.
+
+        // The glow of the sun.
+        float gy = y0 + 520f * u;
         p.setStyle(Paint.Style.FILL);
-        p.setColor((pal.muted & 0x00FFFFFF) | 0x99000000);
+        p.setShader(new RadialGradient(cx, gy, 430f * u, dp.night ? 0x14FFB02E : 0x5CFFC46B, 0x00FFC46B, Shader.TileMode.CLAMP));
+        c.drawCircle(cx, gy, 430f * u, p);
+        p.setShader(null);
+
+        // The greeting.
+        text(c, DayPath.greeting(hour, dp.night), cx, y0 + 62f * u, 56f * u, ink, BOLD, Paint.Align.CENTER, 0f);
+        String sub;
+        if (dp.toWake || dp.night && tt < dp.wakeAt) sub = "Your day starts at " + Routine.formatTime(dp.wakeAt, h24);
+        else if (dp.night) sub = "Rest well, the day is done";
+        else if (dp.awake < 180) sub = "Your day has just begun";
+        else sub = Math.round(100f * dp.sun) + "% of your day is done";
+        text(c, sub, cx, y0 + 122f * u, 38f * u, mut, REG, Paint.Align.CENTER, 0f);
+
+        // The path of the sun and the sun.
+        float cy = y0 + 620f * u;
+        float rad = 330f * u;
+        p.setColor((pal.muted & 0x00FFFFFF) | (onDark ? 0xB0000000 : 0x99000000));
+        if (onDark) p.setColor(0xB0FFFFFF);
         for (int d = 0; d <= 180; d += 6) {
             double a = Math.toRadians(180 + d);
             c.drawCircle(cx + rad * (float) Math.cos(a), cy + rad * (float) Math.sin(a), 5f * u, p);
         }
-        float sunDeg = 180f * path.sun;
-        if (!path.night && sunDeg > 0.5f) {
-            p.setStyle(Paint.Style.STROKE);
-            p.setStrokeCap(Paint.Cap.ROUND);
-            p.setStrokeWidth(6f * u);
-            p.setColor(pal.accent);
-            c.drawArc(rect2, 180f, sunDeg, false, p);
-        }
-        // The horizon.
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeCap(Paint.Cap.ROUND);
-        p.setStrokeWidth(3.5f * u);
-        p.setColor(pal.line);
-        c.drawLine(cx - rad - 50f * u, cy, cx + rad + 50f * u, cy, p);
-        // A dot for each slot.
-        p.setStyle(Paint.Style.FILL);
-        for (DayPath.Mark m : path.marks) {
-            double a = Math.toRadians(180 + 180f * m.at);
-            float x = cx + rad * (float) Math.cos(a);
-            float y = cy + rad * (float) Math.sin(a);
-            p.setColor(pal.card);
-            c.drawCircle(x, y, 15f * u, p);
-            p.setColor(pal.k[Math.max(0, Math.min(pal.k.length - 1, m.kind))]);
-            c.drawCircle(x, y, 10f * u, p);
-        }
-        // The sun (a pale disc while it is night: it waits at the end of the path).
-        double sa = Math.toRadians(180 + sunDeg);
+        double sa = Math.toRadians(180 + 180f * dp.sun);
         float sx = cx + rad * (float) Math.cos(sa);
         float sy = cy + rad * (float) Math.sin(sa);
-        if (path.night) {
+        if (dp.night) {
             p.setColor((pal.muted & 0x00FFFFFF) | 0x66000000);
-            c.drawCircle(sx, sy, 22f * u, p);
+            c.drawCircle(sx, sy, 30f * u, p);
         } else {
-            p.setColor(0x40FFB02E);
+            p.setColor(0x4DFFB02E);
             c.drawCircle(sx, sy, 62f * u, p);
             p.setColor(0xFFFFB02E);
-            c.drawCircle(sx, sy, 32f * u, p);
+            c.drawCircle(sx, sy, 34f * u, p);
         }
-        // The wake-up and bedtime under the ends of the path.
-        float tsize = 30f * u;
-        text(c, Routine.formatTime(path.wakeAt, h24), cx - rad, cy + 52f * u, tsize, pal.muted, MED, Paint.Align.CENTER, 0f);
-        text(c, Routine.formatTime(path.bedAt, h24), cx + rad, cy + 52f * u, tsize, pal.muted, MED, Paint.Align.CENTER, 0f);
-        // The time left.
-        String left = Routine.formatDuration(path.remaining);
-        float size = Math.min(80f * u, rad * 0.4f);
-        text(c, left, cx, cy - rad * 0.22f, size, pal.ink, BOLD, Paint.Align.CENTER, 0f);
-        text(c, path.toWake ? "until wake-up" : "until bed", cx, cy - rad * 0.22f + 46f * u, 32f * u, pal.muted, REG, Paint.Align.CENTER, 0.02f);
-        if (path.onlyBasics) {
-            String hint = fit("Add slots in Routine to plan this day", 30f * u, REG, w - 160f * u);
-            text(c, hint, cx, cy + 150f * u, 30f * u, pal.muted, REG, Paint.Align.CENTER, 0.01f);
+
+        // Clouds.
+        int cloud = dark ? 0x38FFFFFF : 0xCCFFFFFF;
+        float[][] clouds = {{250f, 250f, 150f}, {760f, 180f, 120f}, {640f, 400f, 90f}};
+        p.setColor(cloud);
+        for (float[] k : clouds) {
+            float[][] puffs = {{0f, 0f, 1f}, {0.45f, -0.18f, 1.2f}, {0.9f, 0f, 0.9f}};
+            for (float[] q : puffs) {
+                float x = (k[0] + q[0] * k[2]) * u;
+                float y = y0 + (k[1] + q[1] * k[2]) * u;
+                rect.set(x - 28f * q[2] * u, y - 22f * q[2] * u, x + 28f * q[2] * u, y + 22f * q[2] * u);
+                c.drawRoundRect(rect, 22f * q[2] * u, 22f * q[2] * u, p);
+            }
         }
+
+        // Three hills in the colour of the look, running down to the bottom of the screen.
+        int[] hill = {mixc(pal.accent, pal.bg, 0.68f), mixc(pal.accent, pal.bg, 0.42f), mixc(pal.accent, pal.bg, dark ? 0.55f : 0.18f)};
+        float[][] shape = {{700f, 38f, 0.5f}, {790f, 34f, 2.0f}, {880f, 30f, 4.0f}};
+        for (int i = 0; i < 3; i++) {
+            path.reset();
+            path.moveTo(0f, hillsTo);
+            for (int x = 0; x <= 1080; x += 20) path.lineTo(x * f, y0 + (shape[i][0] + shape[i][1] * (float) Math.sin(x / 170f + shape[i][2])) * u);
+            path.lineTo(w, hillsTo);
+            path.close();
+            p.setColor(hill[i]);
+            c.drawPath(path, p);
+        }
+
+        // Three tiles.
+        String[] big = {Routine.formatDuration(dp.awake), Routine.formatDuration(dp.remaining), Routine.formatDuration(dp.sleepMins)};
+        String[] small = {"awake", dp.toWake ? "until wake-up" : "until bed", "sleep tonight"};
+        for (int i = 0; i < 3; i++) {
+            float x0 = (110f + i * 305f) * u + (w - 1080f * u) / 2f;
+            rect.set(x0, y0 + 1010f * u, x0 + 250f * u, y0 + 1160f * u);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor((pal.card & 0x00FFFFFF) | 0xEB000000);
+            c.drawRoundRect(rect, 34f * u, 34f * u, p);
+            String b = big[i];
+            float size = 46f * u;
+            while (size > 22f * u && measure(b, size, BOLD, 0f) > 222f * u) size -= 2f * u;
+            text(c, b, x0 + 125f * u, y0 + 1010f * u + 70f * u, size, pal.ink, BOLD, Paint.Align.CENTER, 0f);
+            String sm = fit(small[i], 28f * u, REG, 232f * u);
+            text(c, sm, x0 + 125f * u, y0 + 1010f * u + 124f * u, 28f * u, pal.muted, REG, Paint.Align.CENTER, 0f);
+        }
+        if (dp.onlyBasics) {
+            String hint = fit("Add slots in Routine to plan this day", 30f * u, REG, w - 100f * u);
+            text(c, hint, cx, y0 + 1215f * u, 30f * u, 0xE6FFFFFF, REG, Paint.Align.CENTER, 0.01f);
+        }
+        return true;
     }
 
     private void row(Canvas c, int w, float u, float unit, float top, float h, float timeRight, float railX,
@@ -1035,6 +1075,8 @@ final class PosterRenderer {
             float bottom = hh - hh * r.bottomPct / 100f - (r.showMark ? 26f : 0f);
             if (change == null) {
                 skyList(c, st, listTop, bottom, day.sc, r, day.cur, day.tt, true);
+                // A day with few slots leaves room under them: the morning scene fills it (the credit stays under the list)
+                scene(c, DaySky.W, skyEnd + (r.showMark ? 34f : 10f), bottom + (r.showMark ? 14f : 0f), hh, cal.get(Calendar.HOUR_OF_DAY), skyPal, scenic, day.sc, day.tt, r.fmt24);
             } else {
                 // The old schedule goes up and out under the header; the new one comes up from below.
                 float span = (bottom - listTop) + 8f;
