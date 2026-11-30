@@ -99,9 +99,12 @@ final class SettingsPage extends Page {
         item(general, Glyph.PALETTE, "App colours", coloursName(Ui.chosenColours(a)), COLOURS);
         itemAction(general, Glyph.HELP, "Take the tour", "A short walk through what the app does",
                 () -> a.startActivity(new Intent(a, TourActivity.class)));
+        itemAction(general, Glyph.TARGET, "Guided walkthrough", "Step by step, on your own screens", a::startWalkthrough);
+        a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
         itemAction(general, Glyph.SHIELD, "Features", "Choose what Dinacharya does. It asks your phone only for what each feature needs",
                 () -> a.startActivity(new Intent(a, SetupActivity.class).putExtra(SetupActivity.EXTRA_REVIEW, true)));
         LinearLayout home = Ui.section(a, body, "Home screen", null);
+        a.mark("homeapp", home);   // for the guided walkthrough
         homeItem(home, Glyph.HOME, "Home app", "Make it your home app, and the wallpaper. You can switch back to your old one any time", LauncherSettingsActivity.SEC_HOME, "home");
         homeItem(home, Glyph.GEAR, "Shortcut", "What swiping left and right opens", LauncherSettingsActivity.SEC_HOME, "swipes");
         homeItem(home, Glyph.CHART, "App list", "Colours, text size and the keyboard in the list of all apps", LauncherSettingsActivity.SEC_HOME, "list");

@@ -463,6 +463,7 @@ final class HomePage extends Page {
         final Routine.Block b = p.sc.slots.get(p.cur).block;
         final boolean onBreak = b.live == Routine.LIVE_BREAK;
         final boolean waiting = b.live == Routine.LIVE_WAIT;
+        a.mark("now", card);   // for the guided walkthrough
         if (waiting) addWaitChoices(card, saved, p);
         final EarlyFinish.Offer offer = waiting ? null : EarlyFinish.of(p, nextDayOf(p), now);
         List<View> mains = new ArrayList<>();
@@ -491,7 +492,9 @@ final class HomePage extends Page {
                 final long partStart = partStartOf(saved, b, saved.tt);
                 final boolean beganEarly = b.live == Routine.LIVE_EARLY || (b.partMs > 0L && p.slotStartMs(p.cur) < b.partMs);
                 final boolean allowPrev = !beganEarly && b.live != Routine.LIVE_CARRIED && partBeforeRan(saved, p, b, saved.tt);
-                chips.addView(Glass.chip(a, "Change plan", v -> askNewName(saved.day.toString(), owner.src, owner.title, 0L, partStart, allowPrev, false)));
+                View changeChip = Glass.chip(a, "Change plan", v -> askNewName(saved.day.toString(), owner.src, owner.title, 0L, partStart, allowPrev, false));
+                a.mark("change", changeChip);   // for the guided walkthrough
+                chips.addView(changeChip);
             }
         }
         final int sIdx = partIndex(saved, b, saved.tt);

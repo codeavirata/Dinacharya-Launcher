@@ -45,6 +45,13 @@ public class MainActivity extends LangActivity {
     private Routine routine;
     ExtraSections extras;
     private final Page[] pages = new Page[5];
+    /** The screen the pages and the bottom bar sit in: the guided walkthrough draws over it. */
+    private FrameLayout shellRoot;
+    private Walkthrough walk;
+    /** What the system bars (and the keyboard) take: left, top, right, bottom. The root consumes the insets, so the screens over it read them from here. */
+    private final int[] room = new int[4];
+    /** Places on the pages that the guided walkthrough can point at, by name (see {@link WalkSteps}). They are held weakly: a page that is made again marks its new views. */
+    private final java.util.Map<String, java.lang.ref.WeakReference<View>> marks = new java.util.HashMap<>();
     private final Glyph[] tabIcons = new Glyph[5];
     private final TextView[] tabLabels = new TextView[5];
     private final View[] tabPills = new View[5];
@@ -373,7 +380,43 @@ public class MainActivity extends LangActivity {
     }
 
     /** Back: close a sub-page, else go to Home, else leave the app. */
+    // ------------------------------------------------------------------ the guided walkthrough
+
+    /** Says that {@code v} is the place called {@code id} on its page, for the guided walkthrough. */
+    void mark(String id, View v) {
+        marks.put(id, new java.lang.ref.WeakReference<>(v));
+    }
+
+    /** The place called {@code id} if it is on the screen now (its tab is showing and it has a size), otherwise null. */
+    View marked(String id) {
+        java.lang.ref.WeakReference<View> r = marks.get(id);
+        View v = r == null ? null : r.get();
+        return v != null && v.isShown() && v.getWidth() > 0 && v.getHeight() > 0 ? v : null;
+    }
+
+    /** What the system bars take now: left, top, right, bottom. */
+    int[] room() {
+        return room;
+    }
+
+    /** Starts the guided walkthrough on the first step. */
+    void startWalkthrough() {
+        if (shellRoot == null) return;
+        if (walk == null) walk = new Walkthrough(this, shellRoot);
+        walk.start();
+    }
+
+    /** Brings the Settings tab back to its menu, where the walkthrough's last steps are. */
+    void settingsMenu() {
+        Page p = pages[TAB_SETTINGS];
+        if (p instanceof SettingsPage) ((SettingsPage) p).open(SettingsPage.MENU);
+    }
+
     private void handleBack() {
+        if (walk != null && walk.active()) {   // the walkthrough closes first
+            walk.stop();
+            return;
+        }
         if (Glass.back(this)) return;   // a sheet over the screen closes first
         if (tab >= 0 && pages[tab].onBack()) return;
         if (tab != TAB_HOME) {
@@ -567,6 +610,7 @@ public class MainActivity extends LangActivity {
 
     private void buildShell() {
         FrameLayout root = new FrameLayout(this);
+        shellRoot = root;
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         content = new SwipeFrame(this);
@@ -634,6 +678,11 @@ public class MainActivity extends LangActivity {
 
         final FrameLayout.LayoutParams undoLp = ulp;
         Insets.watch(root, (l, t, r, b) -> {
+            room[0] = l;
+            room[1] = t;
+            room[2] = r;
+            room[3] = b;
+            if (walk != null) walk.roomChanged();
             content.setPadding(l, t, r, 0);
             navWrap.setPadding(dp(12) + l, dp(4), dp(12) + r, dp(6) + b);
             undoLp.bottomMargin = dp(84) + b;

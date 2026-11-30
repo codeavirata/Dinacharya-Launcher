@@ -231,6 +231,7 @@ final class RoutinePage extends Page {
 
         // Which routine, and on which days.
         LinearLayout pick = Ui.section(a, body, "Routines", null);
+        a.mark("routines", pick);   // for the guided walkthrough
         HorizontalScrollView hs = new HorizontalScrollView(a);
         hs.setHorizontalScrollBarEnabled(false);
         chipsBox = row();
@@ -243,6 +244,7 @@ final class RoutinePage extends Page {
 
         // Start of day for the routine being edited.
         LinearLayout start = Ui.section(a, body, "Start of day", "Set one time, the day follows");
+        a.mark("startday", start);
         modeSeg = new Segmented(a, new String[]{"Wake-up time", "First task time"});
         modeSeg.setListener(i -> setMode(i == 1 ? Routine.MODE_TASK : Routine.MODE_WAKE));
         start.addView(modeSeg, wide(14));
@@ -275,6 +277,7 @@ final class RoutinePage extends Page {
                 button("Add rests", false, v -> addRests())), wide(12));
         rowsBox = column();
         body.addView(rowsBox, wide(2));
+        a.mark("slots", rowsBox);
         dragger = new RowDragger(rowsBox, scroll, dp(10), dp(80), dp(30), (from, to) -> moveSlot(from, to));
         // Activity types (shared by all routines).
         LinearLayout types = Expander.card(a, body, "Activity types", "Give a slot a type", "Study, Exercise, Meal and the rest, by category",
@@ -968,6 +971,7 @@ final class RoutinePage extends Page {
         card.setGravity(Gravity.NO_GRAVITY);
         card.setBackground(Ui.box(a, Ui.SURFACE, 0, 18));
         card.setPadding(0, 0, dp(10), 0);
+        if (index == 0) a.mark("firstslot", card);   // for the guided walkthrough
 
         View bar = new View(a);
         bar.setBackground(Ui.box(a, kindColor(b.kind), 0, 3));

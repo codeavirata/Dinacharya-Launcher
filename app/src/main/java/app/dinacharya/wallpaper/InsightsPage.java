@@ -136,6 +136,7 @@ final class InsightsPage extends Page {
 
         // Today so far: the score, and where the time went.
         LinearLayout card = Ui.section(a, todayBox, "Today so far", null);
+        a.mark("today", card);   // for the guided walkthrough
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);

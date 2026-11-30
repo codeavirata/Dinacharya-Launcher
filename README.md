@@ -99,6 +99,24 @@ With JDK 17 and the Android SDK installed (`ANDROID_HOME` set), run `./gradlew a
    (a new person sees **Exam Specific** first: UPSC, SSC / Banking, Board exams, JEE / NEET as tiles with the shape of each day. The round buttons at the top of the tab are **Templates** (all the ready-made days and the sample day) and **Share** (send your routine, share your day as a picture, paste a routine a friend shared or one made in the web planner)).
 3. Optional: turn on alarms (**Settings > Alarms**), set goals (**Insights**) and sign in to back
    up (**Backup**).
+4. Optional: **Settings > General > Guided walkthrough** shows the app on your own screens in ten steps (see "The guided walkthrough").
+
+### The guided walkthrough
+
+**Settings > General > Guided walkthrough** (next to **Take the tour**: the tour is pictures, the walkthrough is your real screens). The screen dims, a ring of light goes round the place a step is about, and a short card says what it is for, with **Back**, **Next** and **Skip**. Each step moves to its own tab and scrolls its place into view. The ten steps:
+
+1. **Home: Your day, right now.** The Now card: Finish, Break, Adjust time, Change plan, To-do.
+2. **Routine: One time sets the day.** The wake-up time, and that the day always adds up to 24 hours.
+3. **Routine: Shape the day in slots.** Rename, move (hold ≡), delete (swipe left), add below (swipe right).
+4. **Home: Change today only.** The Change plan chip: Replace, Continue or Swap, and the saved routine is not touched.
+5. **Routine: A routine for each kind of day.** **New routine**: Recurring on chosen days, or One-time.
+6. **Routine: Alarms that ask.** The first slot, the wake-up alarm, and the alarm switch inside a slot.
+7. **Insights: See how the day went.** The score, time by activity type and goals.
+8. **Backup: Keep it safe.** Google Drive backup and restore.
+9. **Settings: Make it your home screen.** The home app, look, app pauses and locks.
+10. **Settings: Replay it any time.** Where this row is.
+
+The screen under it cannot be touched while it is up, so nothing is changed by accident; Back (the phone's) closes it. A step whose place is not on the screen that day (the Now card, say, at a moment with no slot going on) is shown without the ring, so the walkthrough never gets stuck. It changes nothing, saves nothing and needs no permission. In the code: `WalkSteps` (the steps and the way through them; no Android classes; `WalkStepsTest`), `Walkthrough` (the dim screen, the ring and the card), and `MainActivity.mark` (each screen says where its places are).
 
 ## A calmer layout: parts that open and close
 
@@ -1204,6 +1222,11 @@ and problem report**. Problems in background work (reports, backup, phone-time r
 close the app: they are written down and that one job is skipped.
 
 ### Version notes
+
+**1.0, build 96: the guided walkthrough**
+- **Guided walkthrough** in **Settings > General**: ten steps on the real Home, Routine, Insights, Backup and Settings screens, with a ring round the place, a short card and Back / Next / Skip. It is opt-in (nothing changes in the first run), changes nothing and saves nothing. See "The guided walkthrough".
+- Step 4 rings the **Change plan** chip on the Now card instead of opening the Change plan sheet as the mock-up showed, because the sheet needs a slot that is running and the walkthrough has to work at any hour.
+- Checked by compiling and by the tests (`WalkStepsTest` new: the ten steps, the way through them, that each place a step points at is marked on the right screen; `VocabularyTest` also reads the new words; 64 suites in all). **Not yet run on a phone:** the ring, the card's position and the scrolling are drawn by Android views that were compile-checked and read, not seen.
 
 **1.0, build 95: one vocabulary, one New routine sheet, a clearer Home screen look and Focus and locks**
 - **One vocabulary on every screen.** The same thing now has the same name everywhere: **Wake-up alarm** (it was start-of-day, wake-up and first alarm), the **alarm switch** on a slot (it was a bell), **Category** (Task, Rest, Meal, Personal, Sleep) and **Activity type** (never "sub type"), **Break** for pausing a slot (**Rest** stays only a category), **Insights** for both the tab and its screen (it was Performance), **Phone use** (it was phone time, screen time and phone today), **Skipped** for a slot dropped for today (it was taken off), **Started late** and **Today only** in sentence case, **Wallpaper** for the live picture and **Home screen** for the launcher (no more "poster"), and **Charcoal & Amber** for the app's dark colours (the wallpaper look keeps **Graphite**). The English side of every translation file was renamed with it, so the translations are kept; a native speaker should still look at them. New words in the screens below are in English until they are translated. `VocabularyTest` reads every string in the app and fails when a retired word comes back.

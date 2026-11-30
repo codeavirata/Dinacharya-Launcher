@@ -61,6 +61,7 @@ final class BackupPage extends Page {
         title("Backup", "Your days, safe in Google Drive");
 
         LinearLayout top = Ui.section(a, body, "Google Drive backup", null);
+        a.mark("backup", top);   // for the guided walkthrough
         LinearLayout head = new LinearLayout(a);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
