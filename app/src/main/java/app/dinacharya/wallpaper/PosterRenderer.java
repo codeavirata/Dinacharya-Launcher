@@ -227,7 +227,7 @@ final class PosterRenderer {
         }
         if (change == null) {
             float end = list(c, w, u, listTop, bottom, pal, day.sc, r, day.cur, day.tt, true);
-            fillVoid(c, w, u, end + 40f * u, bottom, pal, day.sc, day.tt);
+            fillVoid(c, w, u, end + 30f * u, bottom, pal, day.sc, day.tt, r.fmt24);
             return;
         }
         // The old schedule goes up and out under the header; the new one comes up from below and, by the wake-up time,
@@ -598,52 +598,79 @@ final class PosterRenderer {
     }
 
     /**
-     * The empty space under a day with few slots: the 24-hour ring of the day, with the time left to bedtime (or to the wake-up while Sleep
-     * goes on) inside it. Drawn only when the space is big enough, so it goes as slots are added.
+     * The empty space under a day with few slots: the path of the sun from the wake-up to bedtime, a dot on it for each slot, and the time
+     * left to bedtime (or to the wake-up while Sleep goes on) under it. Drawn only when the space is big enough, so it goes as slots are added.
      */
-    private void fillVoid(Canvas c, int w, float u, float top, float bottom, Palette pal, Routine.Schedule sc, int tt) {
-        if (!DayRing.fits(bottom - top, u)) return;
+    private void fillVoid(Canvas c, int w, float u, float top, float bottom, Palette pal, Routine.Schedule sc, int tt, boolean h24) {
+        if (!DayPath.fits(bottom - top, u)) return;
         if (Routine.hasQuiet(sc)) sc = Routine.withoutQuiet(sc);
-        DayRing ring = DayRing.of(sc, tt);
-        if (ring == null) return;
+        DayPath path = DayPath.of(sc, tt);
+        if (path == null) return;
         float space = bottom - top;
-        float rad = Math.min(250f * u, (space - 150f * u) / 2f);
-        float thick = Math.max(20f * u, rad * 0.2f);
+        float rad = Math.min(380f * u, space - 290f * u);
         float cx = w / 2f;
-        float cy = top + space * 0.47f;
-        float rm = rad - thick / 2f;   // the middle of the band
-        rect2.set(cx - rm, cy - rm, cx + rm, cy + rm);
+        float cy = top + 40f * u + rad;   // the horizon
+        rect2.set(cx - rad, cy - rad, cx + rad, cy + rad);
         p.setShader(null);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeCap(Paint.Cap.BUTT);
-        p.setStrokeWidth(thick);
-        p.setColor((pal.line & 0x00FFFFFF) | 0x80000000);
-        c.drawArc(rect2, 0, 360, false, p);
-        for (DayRing.Arc a : ring.arcs) {
-            float gap = Math.min(1.6f, a.sweep / 3f);
-            p.setColor(pal.k[Math.max(0, Math.min(pal.k.length - 1, a.kind))]);
-            c.drawArc(rect2, a.start - 90f + gap / 2f, a.sweep - gap, false, p);
-        }
-        double ang = Math.toRadians(ring.nowAngle - 90f);
-        float dx = cx + rm * (float) Math.cos(ang);
-        float dy = cy + rm * (float) Math.sin(ang);
+        // The path: dotted for the day ahead, a line for the part gone.
         p.setStyle(Paint.Style.FILL);
-        p.setColor(pal.ink);
-        c.drawCircle(dx, dy, thick * 0.78f, p);
-        p.setColor(pal.card);
-        c.drawCircle(dx, dy, thick * 0.34f, p);
-        String left = Routine.formatDuration(ring.remaining);
-        float size = Math.min(rad * 0.46f, 88f * u);
-        float room = (rad - thick) * 1.7f;
-        while (size > 30f * u && measure(left, size, BOLD, 0f) > room) size -= 2f * u;
-        text(c, left, cx, cy + size * 0.22f, size, pal.ink, BOLD, Paint.Align.CENTER, 0f);
-        text(c, ring.toWake ? "until wake-up" : "until bed", cx, cy + size * 0.22f + 44f * u, 32f * u, pal.muted, REG, Paint.Align.CENTER, 0.02f);
-        if (ring.onlyBasics) {
+        p.setColor((pal.muted & 0x00FFFFFF) | 0x99000000);
+        for (int d = 0; d <= 180; d += 6) {
+            double a = Math.toRadians(180 + d);
+            c.drawCircle(cx + rad * (float) Math.cos(a), cy + rad * (float) Math.sin(a), 5f * u, p);
+        }
+        float sunDeg = 180f * path.sun;
+        if (!path.night && sunDeg > 0.5f) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeWidth(6f * u);
+            p.setColor(pal.accent);
+            c.drawArc(rect2, 180f, sunDeg, false, p);
+        }
+        // The horizon.
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeWidth(3.5f * u);
+        p.setColor(pal.line);
+        c.drawLine(cx - rad - 50f * u, cy, cx + rad + 50f * u, cy, p);
+        // A dot for each slot.
+        p.setStyle(Paint.Style.FILL);
+        for (DayPath.Mark m : path.marks) {
+            double a = Math.toRadians(180 + 180f * m.at);
+            float x = cx + rad * (float) Math.cos(a);
+            float y = cy + rad * (float) Math.sin(a);
+            p.setColor(pal.card);
+            c.drawCircle(x, y, 15f * u, p);
+            p.setColor(pal.k[Math.max(0, Math.min(pal.k.length - 1, m.kind))]);
+            c.drawCircle(x, y, 10f * u, p);
+        }
+        // The sun (a pale disc while it is night: it waits at the end of the path).
+        double sa = Math.toRadians(180 + sunDeg);
+        float sx = cx + rad * (float) Math.cos(sa);
+        float sy = cy + rad * (float) Math.sin(sa);
+        if (path.night) {
+            p.setColor((pal.muted & 0x00FFFFFF) | 0x66000000);
+            c.drawCircle(sx, sy, 22f * u, p);
+        } else {
+            p.setColor(0x40FFB02E);
+            c.drawCircle(sx, sy, 62f * u, p);
+            p.setColor(0xFFFFB02E);
+            c.drawCircle(sx, sy, 32f * u, p);
+        }
+        // The wake-up and bedtime under the ends of the path.
+        float tsize = 30f * u;
+        text(c, Routine.formatTime(path.wakeAt, h24), cx - rad, cy + 52f * u, tsize, pal.muted, MED, Paint.Align.CENTER, 0f);
+        text(c, Routine.formatTime(path.bedAt, h24), cx + rad, cy + 52f * u, tsize, pal.muted, MED, Paint.Align.CENTER, 0f);
+        // The time left.
+        String left = Routine.formatDuration(path.remaining);
+        float size = Math.min(80f * u, rad * 0.4f);
+        text(c, left, cx, cy - rad * 0.22f, size, pal.ink, BOLD, Paint.Align.CENTER, 0f);
+        text(c, path.toWake ? "until wake-up" : "until bed", cx, cy - rad * 0.22f + 46f * u, 32f * u, pal.muted, REG, Paint.Align.CENTER, 0.02f);
+        if (path.onlyBasics) {
             String hint = fit("Add slots in Routine to plan this day", 30f * u, REG, w - 160f * u);
-            text(c, hint, cx, cy + rad + 78f * u, 30f * u, pal.muted, REG, Paint.Align.CENTER, 0.01f);
+            text(c, hint, cx, cy + 150f * u, 30f * u, pal.muted, REG, Paint.Align.CENTER, 0.01f);
         }
     }
-
 
     private void row(Canvas c, int w, float u, float unit, float top, float h, float timeRight, float railX,
                      float cardL, float cardR, Palette pal, Routine r, Routine.Slot sl,

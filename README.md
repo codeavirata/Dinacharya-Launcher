@@ -1223,10 +1223,10 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
-**1.0, build 99: a 24-hour ring fills the empty space of a day with few slots**
-- On the **Simple** wallpaper look (free, the default), a day with only a few slots left most of the screen empty. The space under the slots now holds a **24-hour ring**: one arc per slot in its category colour, starting at the top with the first slot, a dot for the time now, and the time left to bedtime inside it ("until bed", or "until wake-up" while Sleep goes on). On a day that is only the wake-up and Sleep it also says "Add slots in Routine to plan this day".
-- It is drawn only when the room under the last slot is big enough, so it shrinks away as slots are added and never appears on a full day or while the list scrolls. A hidden Free time is an empty stretch of the track. Day sky and Scenic (Pro) are unchanged.
-- Checked by compiling and the tests (`DayRingTest` new; 67 suites in all) and by drawing the real code on a desktop for 2, 3 and 4 slots, a full day, the night look, another colour and a small screen (different font from a phone's). **Not yet seen on a phone.** The ring's words are English in every language for now.
+**1.0, build 99: a sun path fills the empty space of a day with few slots**
+- On the **Simple** wallpaper look (free, the default), a day with only a few slots left most of the screen empty. The space under the slots now holds the **path of the sun**: a half circle from the wake-up (left) to bedtime (right), a sun where the time is now, a dot on the path for each slot in its category colour, the wake-up and bedtime times under its ends, and the time left inside it ("until bed", or "until wake-up" while Sleep goes on). Before the wake-up and from bedtime on, the sun waits at the end of the path as a pale disc. On a day that is only the wake-up and Sleep it also says "Add slots in Routine to plan this day". The © Developed by mark stays at the bottom of the screen.
+- It is drawn only when the room under the last slot is big enough, so it goes away as slots are added and never appears on a full day, while the list scrolls or while the plan changes day. A hidden Free time is not a dot. Day sky and Scenic (Pro) are unchanged.
+- Checked by compiling and the tests (`DayPathTest` new; 67 suites in all) and by drawing the real code on a desktop for 2, 3 and 4 slots, a full day, the night look, another colour and a small screen (different font from a phone's). **Not yet seen on a phone.** The words are English in every language for now.
 
 **1.0, build 98: an empty new routine no longer stretches Sleep to 23 hours**
 - **Cause:** a new routine with only the wake-up alarm and Sleep gave Sleep the other 23 hours 30 minutes, past the app's own 4 to 12 hour limit for Sleep.
