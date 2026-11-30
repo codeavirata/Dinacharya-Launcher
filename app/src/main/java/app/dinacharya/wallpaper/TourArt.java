@@ -182,7 +182,7 @@ final class TourArt extends View {
             float pw = ph * 0.52f, l = cx - pw / 2 + pw * 0.09f, rr = cx + pw / 2 - pw * 0.09f;
             text("10:42", l, top + ph * 0.1f, pw * 0.17f, WHITE, 0, false, true);
             text("Tue 20 Oct", rr, top + ph * 0.1f, pw * 0.07f, MUTED, 2, false, false);
-            text("Phone today  2h 05m", l, top + ph * 0.155f, pw * 0.06f, MUTED, 0, false, false);
+            text("Phone use today  2h 05m", l, top + ph * 0.155f, pw * 0.06f, MUTED, 0, false, false);
             String[] names = {"Wake up", "Study", "Rest", "Meal", "Study", "Rest", "Sleep"};
             int[] cols = {AMBER, TEAL, LILAC, CORAL, TEAL, LILAC, BLUE};
             float t0 = top + ph * 0.21f, rowH = ph * 0.105f;
@@ -497,7 +497,7 @@ final class TourArt extends View {
             float y1 = top + ph * 0.085f;
             arrow(tx - 6 * d, y1, edge, y1, WHITE);
             text("Time, date", tx, y1 + 4 * d, 13 * d, WHITE, 0, true, false);
-            text("and phone time", tx, y1 + 20 * d, 12 * d, MUTED, 0, false, false);
+            text("and phone use", tx, y1 + 20 * d, 12 * d, MUTED, 0, false, false);
             // the slot you are in
             float y2 = t0 + rowH * 1.5f;
             arrow(tx - 6 * d, y2, edge, y2, TEAL);

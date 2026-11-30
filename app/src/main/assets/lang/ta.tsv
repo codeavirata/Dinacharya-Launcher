@@ -20,7 +20,7 @@ Save new name for today	இன்றைக்கான புதிய பெய
 Type a name, or choose Take it off	ஒரு பெயரை உள்ளிடுங்கள், அல்லது “நீக்கு” என்பதைத் தேர்ந்தெடுங்கள்
 Changed for today: {1}	இன்றைக்கு மாற்றப்பட்டது: {1}
 Take it off for today	இன்றைக்கு நீக்கு
-Taken off for today	இன்றைக்கு நீக்கப்பட்டது
+Skipped for today	இன்றைக்கு நீக்கப்பட்டது
 Back	பின்னே
 Asking again	மீண்டும் கேட்கிறது
 Time to sleep	உறங்கும் நேரம்
@@ -190,8 +190,8 @@ Upload failed (no file id)	பதிவேற்றம் தோல்விய�
 Download failed	பதிவிறக்கம் தோல்வியடைந்தது
 Could not delete the old backup	பழைய காப்புப்பிரதியை நீக்க முடியவில்லை
 Could not read your Google account	உங்கள் Google கணக்கைப் படிக்க முடியவில்லை
-every saved day in Performance	செயல்திறனில் சேமித்த ஒவ்வொரு நாளும்
-the week view in Performance	செயல்திறனில் வாரக் காட்சி
+every saved day in Insights	செயல்திறனில் சேமித்த ஒவ்வொரு நாளும்
+the week view in Insights	செயல்திறனில் வாரக் காட்சி
 pauses for more than {1} apps	{1} ஆப்களுக்கு மேல் இடைநிறுத்தங்கள்
 strict pauses	கண்டிப்பான இடைநிறுத்தங்கள்
 daily limits on pauses	இடைநிறுத்தங்களுக்கான தினசரி வரம்புகள்
@@ -204,8 +204,8 @@ daily goals	தினசரி இலக்குகள்
 the Sunset colour look	சன்செட் வண்ணத் தோற்றம்
 the Ocean colour look	ஓஷன் வண்ணத் தோற்றம்
 the Graphite colour look	கிராஃபைட் வண்ணத் தோற்றம்
-Performance: every saved day	செயல்திறன்: சேமித்த ஒவ்வொரு நாளும்
-Performance: the week view	செயல்திறன்: வாரக் காட்சி
+Insights: every saved day	செயல்திறன்: சேமித்த ஒவ்வொரு நாளும்
+Insights: the week view	செயல்திறன்: வாரக் காட்சி
 Pauses: more than {1} apps	இடைநிறுத்தங்கள்: {1} ஆப்களுக்கு மேல்
 Pauses: strict	இடைநிறுத்தங்கள்: கண்டிப்பானவை
 Pauses: daily limits	இடைநிறுத்தங்கள்: தினசரி வரம்புகள்
@@ -232,7 +232,7 @@ Goals	இலக்குகள்
 Sunset look	சூரியாஸ்தமனம் தோற்றம்
 Ocean look	கடல் தோற்றம்
 Graphite look	கிராஃபைட் தோற்றம்
-Performance	செயல்திறன்
+Insights	செயல்திறன்
 Pauses	இடைநிறுத்தங்கள்
 Locks	லாக்குகள்
 Looks	தோற்றங்கள்
@@ -245,7 +245,7 @@ everything in {1}	{1}-இல் உள்ள அனைத்தும்
 Open until {1}	{1} வரை திறந்திருக்கும்
 Kept	கடைப்பிடித்தது
 Changed	மாற்றியது
-Taken off	நீக்கியது
+Skipped	நீக்கியது
 No answer	பதில் இல்லை
 Not tracked	பதிவாகவில்லை
 Ahead	முன்னே
@@ -257,14 +257,14 @@ Tomorrow	நாளை
 {1} starts at {2} instead of {3}	{1} {3}க்குப் பதிலாக {2}க்குத் தொடங்குகிறது
 (slots covered by the extra sleep are dropped)	(கூடுதல் உறக்கத்தில் வரும் ஸ்லாட்கள் நீக்கப்படும்)
 (the morning moves later, bedtime stays)	(காலை தாமதமாகும், உறக்க நேரம் அப்படியே இருக்கும்)
-{1} is taken off	{1} நீக்கப்பட்டது
+{1} is skipped	{1} நீக்கப்பட்டது
 {1} is called “{2}”	{1}-இன் பெயர் “{2}”
 Changed for today only	இன்றைக்கு மட்டும் மாற்றப்பட்டது
 Your saved routine is untouched. These end by themselves.	சேமித்த உங்கள் வழக்கம் தொடப்படவில்லை. இந்த மாற்றங்கள் தானாகவே முடிந்துவிடும்.
 Undo today’s changes	இன்றைய மாற்றங்களை மீட்டெடு
 A nudge at every slot	ஒவ்வொரு ஸ்லாட்டிலும் ஒரு மென்மையான நினைவூட்டல்
 Remind me with an alarm	அலாரத்தால் எனக்கு நினைவூட்டு
-An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.	ஸ்லாட் தொடங்கும்போது அலாரம் ஒலிக்கும். அதை நிறுத்த, திட்டமிட்டபடி தொடர்கிறீர்களா அல்லது மாற்றம் வேண்டுமா (இன்றைக்கு புதிய பெயர், அல்லது ஸ்லாட்டை நீக்குதல்) என்று சொல்கிறீர்கள். உறங்கும் நேரத்தில், நீங்கள் உறங்கப் போகிறீர்களா, எப்போது எழ வேண்டும் என்று கேட்கும். தினசரி வழக்கம் தாவலில் உள்ள மணியால் தனித்தனி ஸ்லாட்களின் அலாரத்தை அணைக்கலாம்.
+An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the alarm switch on the Routine tab.	ஸ்லாட் தொடங்கும்போது அலாரம் ஒலிக்கும். அதை நிறுத்த, திட்டமிட்டபடி தொடர்கிறீர்களா அல்லது மாற்றம் வேண்டுமா (இன்றைக்கு புதிய பெயர், அல்லது ஸ்லாட்டை நீக்குதல்) என்று சொல்கிறீர்கள். உறங்கும் நேரத்தில், நீங்கள் உறங்கப் போகிறீர்களா, எப்போது எழ வேண்டும் என்று கேட்கும். தினசரி வழக்கம் தாவலில் உள்ள மணியால் தனித்தனி ஸ்லாட்களின் அலாரத்தை அணைக்கலாம்.
 Ring a test alarm in 10 seconds	10 விநாடிகளில் சோதனை அலாரத்தை ஒலிக்கச் செய்
 The test goes the same way as a real alarm. Lock the phone first to see it as it will be.	சோதனை உண்மையான அலாரம் போலவே நடக்கும். அது உண்மையில் எப்படி இருக்கும் என்று பார்க்க முதலில் ஃபோனைப் பூட்டுங்கள்.
 Is the phone ready?	ஃபோன் தயாரா?
@@ -292,7 +292,7 @@ Last alarm Android gave the app: {1}	\nAndroid ஆப்பிற்கு வ�
 . Ringing did not start. Copy the problem report from Settings > Help and send it.	ஒலிக்கத் தொடங்கவில்லை. அமைப்புகள் > உதவியிலிருந்து சிக்கல் அறிக்கையை நகலெடுத்து அனுப்புங்கள்.
 No alarm has reached the app yet. Try the test alarm.	\nஇதுவரை எந்த அலாரமும் ஆப்பை அடையவில்லை. சோதனை அலாரத்தை முயற்சிக்கவும்.
 Alarm details unavailable.	அலாரம் தகவல் கிடைக்கவில்லை.
-No alarm is planned (all slots have their bell switched off).	எந்த அலாரமும் அமைக்கப்படவில்லை (எல்லா ஸ்லாட்களின் மணியும் அணைந்துள்ளது).
+No alarm is planned (all slots have their alarm switched off).	எந்த அலாரமும் அமைக்கப்படவில்லை (எல்லா ஸ்லாட்களின் மணியும் அணைந்துள்ளது).
 Next alarm: {1}  ·  {2}	அடுத்த அலாரம்: {1}  ·  {2}
 Untitled	தலைப்பு இல்லை
 Open	திற
@@ -302,7 +302,7 @@ What your days are telling you	உங்கள் நாட்கள் உங�
 Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.	உங்கள் சொந்த நாட்களிலிருந்து, எளிய விதிகளுடன், இந்த ஃபோனிலேயே உருவாக்கப்படுகிறது. AI சேவை இல்லை, ஃபோனிலிருந்து எதுவும் வெளியே செல்லாது.
 Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.	முதல் முழு நாள் முடிந்ததும் குறிப்புகள் தோன்றும். அலாரங்கள் மற்றும் பயன்பாட்டு அணுகலை இயக்குங்கள், அப்போதுதான் ஆப் உங்கள் நாள் எப்படி சென்றது என்று பார்க்க முடியும்.
 Nothing to flag. Keep going.	சொல்ல எதுவும் இல்லை. தொடருங்கள்.
-Open Performance	செயல்திறனைத் திற
+Open Insights	செயல்திறனைத் திற
 No daily limit	தினசரி வரம்பு இல்லை
 {1} min a day	ஒரு நாளுக்கு {1} நிமிடம்
 {1} h	{1} மணி
@@ -418,7 +418,7 @@ The alarm set for {1} never reached the app. The phone may be stopping it.	{1}�
 Fix now	இப்போதே சரிசெய்
 Next alarm	அடுத்த அலாரம்
 None planned	எதுவும் அமைக்கப்படவில்லை
-Every slot has its bell off.	ஒவ்வொரு ஸ்லாட்டின் மணியும் அணைந்துள்ளது.
+Every slot has its alarm off.	ஒவ்வொரு ஸ்லாட்டின் மணியும் அணைந்துள்ளது.
 Test	சோதனை
 Tip: allow background use so alarms are never late. Tap to open.	குறிப்பு: அலாரங்கள் ஒருபோதும் தாமதமாக ஒலிக்காமல் இருக்க, பின்னணிப் பயன்பாட்டை அனுமதியுங்கள். திறக்க தட்டவும்.
 Today's goals	இன்றைய இலக்குகள்
@@ -433,12 +433,10 @@ The Home button now opens another launcher. This happens after an update or a re
 Make it my home app	இதை என் முகப்பு ஆப்பாக்கு
 Stop asking	மீண்டும் கேட்காதே
 Open Settings, then Apps, Default apps, Home app	அமைப்புகள், பிறகு ஆப்கள், இயல்புநிலை ஆப்கள், முகப்பு ஆப் என்பதைத் திறக்கவும்
-Insights	இன்சைட்ஸ்
 How your days are going	உங்கள் நாட்கள் எப்படிப் போகின்றன
 Reports	அறிக்கை
 Every day, saved	ஒவ்வொரு நாளும், சேமிக்கப்பட்டது
-Performance and reports	செயல்திறன் மற்றும் அறிக்கைகள்
-Could not open Performance	செயல்திறனைத் திறக்க முடியவில்லை
+Could not open Insights	செயல்திறனைத் திறக்க முடியவில்லை
 Today so far	இன்று இதுவரை
 Plan kept	திட்டத்தைப் பின்பற்றினீர்கள்
 Focus	ஃபோகஸ்
@@ -649,7 +647,7 @@ Reading your day…	உங்கள் நாள் படிக்கப்ப�
 The weekly view is part of Pro	வாராந்திரக் காட்சி Pro-வின் பகுதி
 The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.	வாரத்தின் வரைபடம், உங்கள் சராசரி மதிப்பெண் மற்றும் அதிலிருந்து வரும் குறிப்புகள். இன்றும் கடந்த {1} நாட்களும் இலவசம்.
 Could not read the day: {1}	நாளைப் படிக்க முடியவில்லை: {1}
-Allow usage access to see phone time	ஃபோன் நேரத்தைப் பார்க்க பயன்பாட்டு அணுகலை அனுமதியுங்கள்
+Allow usage access to see phone use	ஃபோன் நேரத்தைப் பார்க்க பயன்பாட்டு அணுகலை அனுமதியுங்கள்
 Save PDF	PDF சேமி
 Share PDF	PDF பகிர்
 No finished days yet. After your first full day, a report is saved here and the week chart starts.	இன்னும் முடிந்த நாள் எதுவும் இல்லை. முதல் முழு நாளுக்குப் பிறகு ஒரு அறிக்கை இங்கே சேமிக்கப்படும், வார வரைபடம் தொடங்கும்.
@@ -709,8 +707,7 @@ WAKE {1}   FIRST TASK {2}   {3}	எழுதல் {1}   முதல் வே�
 BED	உறக்கம்
 END	முடிவு
 PHONE TODAY	இன்று ஃபோன்
-TAKEN OFF	நீக்கப்பட்டது
-TODAY ONLY	இன்று மட்டும்
+Today only	இன்று மட்டும்
 NOW  ·  {1} left	இப்போது  ·  {1} மீதம்
 The purchase did not go through. You were not charged.	வாங்குதல் நடக்கவில்லை. உங்களிடம் கட்டணம் வசூலிக்கப்படவில்லை.
 Thank you! Dinacharya Pro is on.	நன்றி! Dinacharya Pro இயக்கத்தில் உள்ளது.
@@ -776,7 +773,7 @@ DAILY REPORT	தினசரி அறிக்கை
 {1} to {2}   ·   {3}	{1} முதல் {2} வரை   ·   {3}
 Updated {1}	{1}க்கு புதுப்பிக்கப்பட்டது
 How the score is made	மதிப்பெண் எப்படி உருவாகிறது
-{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.	{5} ஸ்லாட்களில் {1} கடைப்பிடிக்கப்பட்டன, {2} மாற்றப்பட்டன, {3} நீக்கப்பட்டன, {4}க்கு பதில் இல்லை.
+{1} kept, {2} changed, {3} skipped, {4} not answered, out of {5} slots.	{5} ஸ்லாட்களில் {1} கடைப்பிடிக்கப்பட்டன, {2} மாற்றப்பட்டன, {3} நீக்கப்பட்டன, {4}க்கு பதில் இல்லை.
 No slot has been answered yet.	இதுவரை எந்த ஸ்லாட்டுக்கும் பதில் அளிக்கப்படவில்லை.
 Turn on alarms to measure this.	இதை அளக்க அலாரங்களை இயக்குங்கள்.
 Phone in use for {1}% of task time ({2} of {3}).	வேலை நேரத்தில் {1}% ஃபோன் பயன்படுத்தப்பட்டது ({3}ல் {2}).
@@ -825,7 +822,7 @@ Average score	சராசரி மதிப்பெண்
 Phone per day	ஒரு நாளுக்கு ஃபோன்
 Late to bed, average	தாமதமாக உறங்குதல், சராசரி
 Daily score	தினசரி மதிப்பெண்
-Phone time per day	ஒரு நாளுக்கு ஃபோன் நேரம்
+Phone use per day	ஒரு நாளுக்கு ஃபோன் நேரம்
 Most reliable: {1}, kept {2}% of the time.	மிகவும் நம்பகமானது: {1}, {2}% நேரம் கடைப்பிடிக்கப்பட்டது.
 Needs attention: {1}, kept {2}% of the time.	கவனம் தேவை: {1}, {2}% நேரம் கடைப்பிடிக்கப்பட்டது.
 Days with a score of 70 or more: {1} of {2}.	70 அல்லது அதற்கு மேல் மதிப்பெண் பெற்ற நாட்கள்: {2}ல் {1}.
@@ -879,9 +876,9 @@ Paste from web app	வலை ஆப்பிலிருந்து ஒட்�
 Reset to sample	மாதிரிக்கு மீட்டமை
 Activity types	செயல்பாட்டு வகைகள்
 Give a slot a type	ஸ்லாட்டுக்கு ஒரு வகை கொடுங்கள்
-A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	வகை என்பது ஒரு முதன்மை வகைக்குள் இருக்கும் செயல்பாட்டின் ஒரு வகையாகும், எடுத்துக்காட்டாக வேலைக்குள் படிப்பு. எந்த ஸ்லாட்டிலும் அதைத் தேர்ந்தெடுக்கலாம். முகப்புத் திரை அதை ஸ்லாட்டின் பெயருக்குக் கீழே காட்டும்; அறிக்கைகளும் இலக்குகளும் அதைக் கணக்கிடும். ஒரு வகையை நீக்க அதைத் தட்டவும்.
-The bells on the slots below will not ring until you turn alarms on.	அலாரங்களை இயக்கும் வரை கீழுள்ள ஸ்லாட்களின் மணிகள் ஒலிக்காது.
-Turn them on so the bells on your slots ring when a slot starts?	ஸ்லாட் தொடங்கும்போது உங்கள் ஸ்லாட்களின் மணிகள் ஒலிக்க அவற்றை இயக்கவா?
+An activity type is a kind of activity inside a category, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	வகை என்பது ஒரு முதன்மை வகைக்குள் இருக்கும் செயல்பாட்டின் ஒரு வகையாகும், எடுத்துக்காட்டாக வேலைக்குள் படிப்பு. எந்த ஸ்லாட்டிலும் அதைத் தேர்ந்தெடுக்கலாம். முகப்புத் திரை அதை ஸ்லாட்டின் பெயருக்குக் கீழே காட்டும்; அறிக்கைகளும் இலக்குகளும் அதைக் கணக்கிடும். ஒரு வகையை நீக்க அதைத் தட்டவும்.
+The alarms on the slots below will not ring until you turn alarms on.	அலாரங்களை இயக்கும் வரை கீழுள்ள ஸ்லாட்களின் மணிகள் ஒலிக்காது.
+Turn them on so the alarms on your slots ring when a slot starts?	ஸ்லாட் தொடங்கும்போது உங்கள் ஸ்லாட்களின் மணிகள் ஒலிக்க அவற்றை இயக்கவா?
 ＋ New	＋ புதியது
 ＋ Weekend routine	＋ வார இறுதி வழக்கம்
 Want a different day on weekends or exam days? Add another routine and pick its days.	வார இறுதிகளில் அல்லது தேர்வு நாட்களில் வேறு நாள் வேண்டுமா? இன்னொரு வழக்கத்தைச் சேர்த்து அதன் நாட்களைத் தேர்ந்தெடுங்கள்.
@@ -986,7 +983,7 @@ Swipes, look, pause rules, hidden apps	ஸ்வைப்கள், தோற்
 Permissions and settings the app needs, with a tick for each	ஆப்புக்குத் தேவையான அனுமதிகளும் அமைப்புகளும், ஒவ்வொன்றுக்கும் ஒரு டிக்குடன்
 Home screen look and alarms	முகப்புத் திரைத் தோற்றமும் அலாரங்களும்
 Home screen look	முகப்புத் திரைத் தோற்றம்
-Colours, clock, phone time, spacing	நிறங்கள், கடிகாரம், ஃபோன் நேரம், இடைவெளி
+Colours, clock, phone use, spacing	நிறங்கள், கடிகாரம், ஃபோன் நேரம், இடைவெளி
 On or off, test alarm, phone checklist	இயக்கம் அல்லது நிறுத்தம், சோதனை அலாரம், ஃபோன் சரிபார்ப்புப் பட்டியல்
 Permissions	அனுமதிகள்
 What the app may do, and why	ஆப் என்ன செய்யலாம், ஏன்
@@ -1004,7 +1001,7 @@ Colours	நிறங்கள்
 On the home screen	முகப்புத் திரையில்
 24-hour clock	24 மணி நேரக் கடிகாரம்
 Show the time	நேரத்தைக் காட்டு
-Show phone screen time today	இன்றைய ஃபோன் திரை நேரத்தைக் காட்டு
+Show phone use today	இன்றைய ஃபோன் திரை நேரத்தைக் காட்டு
 Allow usage access	பயன்பாட்டு அணுகலை அனுமதி
 Show “Developed by” mark	“Developed by” குறியைக் காட்டு
 Spacing	இடைவெளி
@@ -1012,12 +1009,12 @@ Space at top	மேலே உள்ள இடம்
 Space at bottom	கீழே உள்ள இடம்
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	உங்கள் பூட்டுத் திரையில் பெரிய கடிகாரம் தெரிந்தால் மேலே இடம் கூட்டுங்கள், ஆப் டாக்குக்குக் கீழே இடம்.
 The {1} colours	{1} நிறங்கள்
-Screen time is read on this phone only. Nothing is sent anywhere.	திரை நேரம் இந்த ஃபோனில் மட்டுமே படிக்கப்படுகிறது. எதுவும் எங்கும் அனுப்பப்படுவதில்லை.
-To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	திரை நேரத்தைக் காட்ட Android க்கு உங்கள் சம்மதம் தேவை. பொத்தானைத் தட்டி, பட்டியலில் Dinacharya Launcher ஐக் கண்டுபிடித்து இயக்குங்கள்.
+Phone use is read on this phone only. Nothing is sent anywhere.	திரை நேரம் இந்த ஃபோனில் மட்டுமே படிக்கப்படுகிறது. எதுவும் எங்கும் அனுப்பப்படுவதில்லை.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	திரை நேரத்தைக் காட்ட Android க்கு உங்கள் சம்மதம் தேவை. பொத்தானைத் தட்டி, பட்டியலில் Dinacharya Launcher ஐக் கண்டுபிடித்து இயக்குங்கள்.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	ஆப்பை ஆதரித்ததற்கு நன்றி.
 This phone	இந்த ஃபோன்
-Phone time on the home screen and in reports.	முகப்புத் திரையிலும் அறிக்கைகளிலும் ஃபோன் நேரம்.
+Phone use on the home screen and in reports.	முகப்புத் திரையிலும் அறிக்கைகளிலும் ஃபோன் நேரம்.
 The alarm question, also on the lock screen.	அலாரக் கேள்வி, பூட்டுத் திரையிலும்.
 Rings at the exact minute a slot starts.	ஸ்லாட் தொடங்கும் சரியான நிமிடத்தில் ஒலிக்கும்.
 Keeps alarms and backups on time on phones that stop apps.	ஆப்களை நிறுத்தும் ஃபோன்களில் அலாரங்களையும் காப்புப்பிரதிகளையும் சரியான நேரத்தில் வைத்திருக்கும்.
@@ -1067,13 +1064,13 @@ Almost on: allow Display over other apps below.	கிட்டத்தட்�
 Almost on: allow the two things below.	கிட்டத்தட்ட இயக்கத்தில்: கீழே உள்ள இரண்டையும் அனுமதியுங்கள்.
 Off. Locks and pauses work when you open an app from this home screen.	அணைந்துள்ளது. இந்த முகப்புத் திரையிலிருந்து ஆப்பைத் திறக்கும்போது மட்டுமே லாக்குகளும் இடைநிறுத்தங்களும் வேலை செய்யும்.
 Turn on alarms so the app can see which slots you keep.	நீங்கள் எந்த ஸ்லாட்களைப் பின்பற்றுகிறீர்கள் என்பதை ஆப் பார்க்க அலாரங்களை இயக்குங்கள்.
-Allow usage access to see your phone time and the apps behind it.	உங்கள் ஃபோன் நேரத்தையும் அதன் பின்னுள்ள ஆப்களையும் பார்க்க பயன்பாட்டு அணுகலை அனுமதியுங்கள்.
+Allow usage access to see your phone use and the apps behind it.	உங்கள் ஃபோன் நேரத்தையும் அதன் பின்னுள்ள ஆப்களையும் பார்க்க பயன்பாட்டு அணுகலை அனுமதியுங்கள்.
 You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.	கடந்த {3} நாட்களில் {2} நாட்கள் நீங்கள் {1} ஐத் தவிர்த்தீர்கள். அதைச் சிறியதாக்குங்கள், அல்லது அமைதியான நேரத்திற்கு மாற்றுங்கள்.
 You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.	{3} நாட்கள் நீங்கள் {1} இன் பெயரை {2} என மாற்றினீர்கள். திட்டம் உங்கள் நாளுடன் பொருந்த வழக்கத்தில் அதை மாற்றுங்கள்.
 You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.	கடந்த {2} இரவுகளில் சராசரியாக சுமார் {1} தாமதமாக உறங்கினீர்கள். ஆப்பில் உறங்கும் நேரத்தையும் எழும் நேரத்தையும் தள்ளி வையுங்கள், அல்லது உறங்கத் தயாராவதை முன்னதாகத் தொடங்குங்கள்.
 You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.	{2} நேரத்தில் நீங்கள் ஃபோனில் {1} செலவழித்தீர்கள் (தொகுதியின் {3}%). அந்தத் தொகுதிக்கு ஃபோனை வேறு அறையில் வையுங்கள்.
 You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.	உறங்குவதற்கு முந்தைய மணி நேரத்தில் ஃபோனை {1} பயன்படுத்தினீர்கள். திரையில்லாத ஒரு மணி நேரம் உறக்கம் வர உதவும்.
-{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} {2} எடுத்தது, உங்கள் ஃபோன் நேரத்தில் {3}%. அமைப்புகள் > முகப்புத் திரையில், அல்லது Android இன் டிஜிட்டல் வெல்பீயிங்கில் அதற்குத் தினசரி வரம்பை அமையுங்கள்.
+{1} took {2}, {3}% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} {2} எடுத்தது, உங்கள் ஃபோன் நேரத்தில் {3}%. அமைப்புகள் > முகப்புத் திரையில், அல்லது Android இன் டிஜிட்டல் வெல்பீயிங்கில் அதற்குத் தினசரி வரம்பை அமையுங்கள்.
 an app	ஒரு ஆப்
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.	முகப்புத் திரை உங்களை {1} முறை நிறுத்தியது, நீங்கள் இருந்தாலும் {2} முறை ஆப்பைத் திறந்தீர்கள்; {3} உங்களை அதிகம் இழுத்தது. அமைப்புகள் > முகப்புத் திரையில் அதைக் கண்டிப்பானதாக்குங்கள், அல்லது தினசரி வரம்பு கொடுங்கள்.
 You stopped yourself {1} times at the home screen. That is focus working.	முகப்புத் திரையில் நீங்கள் உங்களை {1} முறை நிறுத்திக்கொண்டீர்கள். அதுவே கவனம் வேலை செய்வது.
@@ -1104,7 +1101,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	ஒவ்வொரு ஸ்லாட்டும் தொடங்கும்போது ஒலித்து ஒரு கேள்வி கேட்கலாம்: தொடர்வதா, திட்டத்தை மாற்றுவதா? உறங்கும் நேரத்தில் நீங்கள் எப்போது உறங்கினீர்கள் என்று கேட்கும், உங்களுக்கு மேலும் நேரம் தேவைப்பட்டால் அது உறக்கத்தில் என்ன விலை என்று சொல்லும். கேள்வி தானாகவே வரும், ஃபோனை எழுப்பும்போதோ முகப்புத் திரைக்குத் திரும்பும்போதோ மீண்டும் வரும்.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	உங்களை இழுக்கும் ஆப்களைத் தேர்ந்தெடுங்கள். கவன நேரத்தில் அவை திறக்கும் முன் சில விநாடிகள் காத்திருக்கும், நீங்கள் எப்போதும் அவற்றை இருந்தாலும் திறக்கலாம். இலவசம்: இரண்டு ஆப்கள். Pro: எத்தனை வேண்டுமானாலும், கண்டிப்பான இடைநிறுத்தங்கள், தினசரி வரம்புகள், மற்றும் விளையாட்டான இடைநிறுத்தங்கள்: ஒரு விரைவுக் கூட்டல், தட்டச்சு செய்ய ஒரு வாக்கியம், மெதுவான மூச்சுகள், அல்லது ஏன் திறக்கிறீர்கள் என்று சொல்வது.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	உங்கள் நேரத்தைத் தின்னும் ஆப்களை நீங்கள் தேர்ந்தெடுக்கும் மணிகளுக்கு மூடுங்கள்: ஒவ்வொரு நாளும் அல்லது சில நாட்கள், அல்லது அடுத்த ஒரு மணி நேரத்திற்கு மட்டும். லாக் செய்த ஆப் பட்டியலில் சாம்பல் நிறத்தில் இருக்கும், அது எப்போது மீண்டும் திறக்கும் என்பதை பூட்டுத் திரை காட்டும். அரை நிமிடம் காத்திருந்து ஒரு வாக்கியம் தட்டச்சு செய்து லாக்கை உடைக்கலாம். இலவசம்: இரண்டு ஆப்களை லாக் செய்யலாம். Pro: ஆப்களின் குழுக்கள், எத்தனை லாக்குகள் வேண்டுமானாலும், உடைக்க முடியாத கண்டிப்பான லாக்குகள். முகப்பு அமைப்புகளில் அமையுங்கள்.
-A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	ஒவ்வொரு நாளுக்கும் ஒரு மதிப்பெண், மணி வாரியாகவும் ஆப் வாரியாகவும் ஃபோன் நேரம், தொடர்ச்சியுடன் இலக்குகள், எளிய பரிந்துரைகள். இன்றும் கடந்த மூன்று நாட்களும் இலவசம், ஒவ்வொன்றையும் PDF ஆகச் சேமிக்கலாம். Pro இல் சேமித்த ஒவ்வொரு நாளும் வாரக் காட்சியும் சேரும்.
+A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	ஒவ்வொரு நாளுக்கும் ஒரு மதிப்பெண், மணி வாரியாகவும் ஆப் வாரியாகவும் ஃபோன் நேரம், தொடர்ச்சியுடன் இலக்குகள், எளிய பரிந்துரைகள். இன்றும் கடந்த மூன்று நாட்களும் இலவசம், ஒவ்வொன்றையும் PDF ஆகச் சேமிக்கலாம். Pro இல் சேமித்த ஒவ்வொரு நாளும் வாரக் காட்சியும் சேரும்.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	உங்கள் சொந்த Drive இல் உள்ள தனிப்பட்ட இடத்தில் காப்புப்பிரதி எடுக்க Google மூலம் உள்நுழையுங்கள், புதிய ஃபோனில் மீட்டெடுங்கள். முகப்பு அமைப்புகள், உங்கள் வழக்கங்கள், உங்கள் அறிக்கைகள் எல்லாம் அதில் உள்ளன.
 The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Dinacharya Launcher-இன் நேரடி வால்பேப்பர் நேரம், தேதி மற்றும் உங்கள் நாளின் ஒவ்வொரு ஸ்லாட்டையும் காட்டுகிறது, நீங்கள் இருக்கும் ஸ்லாட்டைச் சிறப்பித்து, தன்னைத் தானே புதுப்பித்துக்கொள்கிறது. இது முகப்புத் திரையுடன் வருகிறது: Dinacharya Launcher அதை அமைக்கும்படி Android ஐக் கேட்கும், நீங்கள் ஒருமுறை உறுதிசெய்கிறீர்கள், அதனால் இது உங்கள் பூட்டுத் திரையிலும் சமீபத்திய ஆப்களிலும் தெரியும்.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	அமைப்பில் இன்னும் விடுபட்டவை இங்கே பட்டியலிடப்பட்டுள்ளன. இப்போது தவிர்த்துவிட்டு அமைப்புகளிலிருந்து திரும்பி வரலாம்.
@@ -1113,7 +1110,7 @@ Next	அடுத்து
 {1} of {2}	{2} இல் {1}
 Everything is set	எல்லாம் அமைக்கப்பட்டது
 Your phone is ready.	உங்கள் ஃபோன் தயார்.
-Phone today  2h 05m	இன்று ஃபோன்  2ம 05நி
+Phone use today  2h 05m	இன்று ஃபோன்  2ம 05நி
 Wake up	எழுந்திரு
 Books	புத்தகங்கள்
 Calculator	கால்குலேட்டர்
@@ -1161,7 +1158,7 @@ All saved days	சேமித்த எல்லா நாட்களும்
 Weekly view	வாரக் காட்சி
 Monthly or once, or a short video for a day	மாதத்திற்கு அல்லது ஒருமுறை, அல்லது ஒரு நாளுக்கு ஒரு சிறு வீடியோ
 Time, date	நேரம், தேதி
-and phone time	மற்றும் ஃபோன் நேரம்
+and phone use	மற்றும் ஃபோன் நேரம்
 The slot you	நீங்கள் இருக்கும்
 are in	ஸ்லாட்
 Every slot	உங்கள் நாளின்
@@ -1328,12 +1325,12 @@ The wake-up alarm rang for half an hour. Your schedule was not changed.	எழ�
 Made: {1}	உருவாக்கியது: {1}
 video:	 வீடியோ: 
 videos:	 வீடியோக்கள்: 
-A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.	ஒலியற்ற அறிவிப்பு கேள்வியைத் திரையில் காட்டும்; “இப்போதே தொடங்கு” மற்றும் “10 நிமிடத்தில்” பொத்தான்கள் இருக்கும் — ஒலியும் இல்லை, அதிர்வும் இல்லை. அந்த ஸ்லாட்களுக்கு எதுவுமே தெரியக்கூடாது என்றால் இதை அணைக்கவும். ஒவ்வொரு ஸ்லாட்டுக்கும் அதன் சொந்தத் தேர்வு உண்டு: ஒலி, அதிர்வு, ஒலியற்றது அல்லது எதுவுமில்லை — வழக்கம் தாவலில் அதன் மணியின் கீழ்.
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	வழக்கம் தாவலில் ஒரு ஸ்லாட்டின் மணியிலிருந்து அதை உங்கள் நாள்-தொடக்க அலாரமாகத் தேர்ந்தெடுக்கவும். அது நாளின் முதல் அலாரமாக இருக்க வேண்டும். நீங்கள் நாளைத் தொடங்கும் வரை அல்லது தள்ளிவைக்கும் வரை அது ஒலித்துக்கொண்டே இருக்கும்; தள்ளிவைக்கும் முன் நீங்கள் தேர்ந்தெடுத்த ஒரு வரியைப் படிக்க வேண்டும்.
+A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its alarm switch on the Routine tab.	ஒலியற்ற அறிவிப்பு கேள்வியைத் திரையில் காட்டும்; “இப்போதே தொடங்கு” மற்றும் “10 நிமிடத்தில்” பொத்தான்கள் இருக்கும் — ஒலியும் இல்லை, அதிர்வும் இல்லை. அந்த ஸ்லாட்களுக்கு எதுவுமே தெரியக்கூடாது என்றால் இதை அணைக்கவும். ஒவ்வொரு ஸ்லாட்டுக்கும் அதன் சொந்தத் தேர்வு உண்டு: ஒலி, அதிர்வு, ஒலியற்றது அல்லது எதுவுமில்லை — வழக்கம் தாவலில் அதன் மணியின் கீழ்.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	வழக்கம் தாவலில் ஒரு ஸ்லாட்டின் மணியிலிருந்து அதை உங்கள் நாள்-தொடக்க அலாரமாகத் தேர்ந்தெடுக்கவும். அது நாளின் முதல் அலாரமாக இருக்க வேண்டும். நீங்கள் நாளைத் தொடங்கும் வரை அல்லது தள்ளிவைக்கும் வரை அது ஒலித்துக்கொண்டே இருக்கும்; தள்ளிவைக்கும் முன் நீங்கள் தேர்ந்தெடுத்த ஒரு வரியைப் படிக்க வேண்டும்.
 Shown before you put the start off:  “{1}”	தொடக்கத்தைத் தள்ளிவைக்கும் முன் காட்டப்படும்:  “{1}”
 Slots without a sound	ஒலியற்ற ஸ்லாட்கள்
 Ask me about slots set to a silent notification	ஒலியற்ற அறிவிப்பு அமைக்கப்பட்ட ஸ்லாட்கள் பற்றி என்னிடம் கேள்
-Start-of-day alarm	நாள்-தொடக்க அலாரம்
+Wake-up alarm	நாள்-தொடக்க அலாரம்
 Put the start off by	தொடக்கத்தை இவ்வளவு தள்ளிவை
 Challenge before putting it off	தள்ளிவைக்கும் முன் சவால்
 No challenge	சவால் இல்லை
@@ -1361,7 +1358,7 @@ ON A BREAK	இடைவேளையில்
 Tap it to add a to-do list for it.	இதற்கான செய்ய வேண்டியவை பட்டியலைச் சேர்க்க இதைத் தட்டவும்.
 Take a break	இடைவேளை எடு
 To-do	செய்ய வேண்டியவை
-This slot is taken off, so it has no to-do list	இந்த ஸ்லாட் நீக்கப்பட்டது, அதனால் இதற்குப் பட்டியல் இல்லை
+This slot is skipped, so it has no to-do list	இந்த ஸ்லாட் நீக்கப்பட்டது, அதனால் இதற்குப் பட்டியல் இல்லை
 This slot is almost over	இந்த ஸ்லாட் கிட்டத்தட்ட முடிந்துவிட்டது
 Until this slot ends	இந்த ஸ்லாட் முடியும் வரை
 How long a break?	எவ்வளவு நேர இடைவேளை?
@@ -1384,14 +1381,13 @@ Start put off	தொடக்கம் தள்ளிவைக்கப்ப�
 Given to the slot before	முந்தைய ஸ்லாட்டுக்குக் கொடுக்கப்பட்டது
 Carried on past its end	முடிவுக்குப் பிறகும் தொடர்ந்தது
 Tap to show or hide the apps used in this slot.	இந்த ஸ்லாட்டில் பயன்படுத்திய ஆப்களைக் காட்ட அல்லது மறைக்கத் தட்டவும்.
-Phone today	இன்று போன்
+Phone use today	இன்று போன்
 Apps used most	அதிகம் பயன்படுத்திய ஆப்கள்
 No app used	எந்த ஆப்பும் பயன்படுத்தப்படவில்லை
 Change the goal	இலக்கை மாற்று
 All your goals	உங்கள் எல்லா இலக்குகளும்
 ·   counts today	   ·   இன்று கணக்கில் வரும்
 ·   not today	   ·   இன்று இல்லை
-Today only	இன்று மட்டும்
 Every other day	ஒருநாள் விட்டு ஒருநாள்
 On chosen days	தேர்ந்தெடுத்த நாட்களில்
 Any day with this activity	இந்தச் செயல்பாடு உள்ள எந்த நாளும்
@@ -1423,10 +1419,10 @@ Only for {1}. After that day the usual routine comes back.	{1} க்கு ம�
 Routine moved to {1}.	வழக்கம் {1} க்கு நகர்த்தப்பட்டது.
 Delete the routine for {1}?	{1} க்கான வழக்கத்தை நீக்கவா?
 Deleted the routine for {1}.	{1} க்கான வழக்கம் நீக்கப்பட்டது.
-Type {1}. Every kind keeps it.	வகை {1}. ஒவ்வொரு வகையும் இதை வைத்திருக்கும்.
+Type {1}. Every category keeps it.	வகை {1}. ஒவ்வொரு வகையும் இதை வைத்திருக்கும்.
 {1} slots use it. They keep their name and time and become “Other”.	{1} ஸ்லாட்கள் இதைப் பயன்படுத்துகின்றன. அவை தங்கள் பெயரையும் நேரத்தையும் வைத்துக்கொண்டு “பிற” ஆகிவிடும்.
 When this slot starts: {1}. Tap to change.	இந்த ஸ்லாட் தொடங்கும்போது: {1}. மாற்றத் தட்டவும்.
-start-of-day alarm, {1}	நாள்-தொடக்க அலாரம், {1}
+wake-up alarm, {1}	நாள்-தொடக்க அலாரம், {1}
 ＋ One day only	＋ ஒரு நாள் மட்டும்
 Date	தேதி
 A routine for one day	ஒரு நாளுக்கான வழக்கம்
@@ -1446,10 +1442,10 @@ Notification with ring	ஒலியுடன் அறிவிப்பு
 Notification with vibration	அதிர்வுடன் அறிவிப்பு
 Silent notification	ஒலியற்ற அறிவிப்பு
 No notification	அறிவிப்பு இல்லை
-This is the start-of-day alarm: tap to undo	இது நாள்-தொடக்க அலாரம்: செயல்தவிர்க்கத் தட்டவும்
-Make this the start-of-day alarm	இதை நாள்-தொடக்க அலாரமாக்கு
-Not the start-of-day alarm any more	இனி நாள்-தொடக்க அலாரம் அல்ல
-The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.	நாள்-தொடக்க அலாரம் நாளின் முதல் அலாரமாக இருக்க வேண்டும். முதலில் இதற்கு முந்தைய ஸ்லாட்களை “அறிவிப்பு இல்லை” என அமைக்கவும்.
+This is the wake-up alarm: tap to undo	இது நாள்-தொடக்க அலாரம்: செயல்தவிர்க்கத் தட்டவும்
+Make this the wake-up alarm	இதை நாள்-தொடக்க அலாரமாக்கு
+Not the wake-up alarm any more	இனி நாள்-தொடக்க அலாரம் அல்ல
+The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.	நாள்-தொடக்க அலாரம் நாளின் முதல் அலாரமாக இருக்க வேண்டும். முதலில் இதற்கு முந்தைய ஸ்லாட்களை “அறிவிப்பு இல்லை” என அமைக்கவும்.
 A list can hold {1} items	ஒரு பட்டியலில் {1} உருப்படிகள் வைக்கலாம்
 Goal: {1}	இலக்கு: {1}
 Nothing yet. Add what you want to get done in this slot.	இன்னும் எதுவும் இல்லை. இந்த ஸ்லாட்டில் நீங்கள் செய்ய விரும்புவதைச் சேர்க்கவும்.
@@ -1526,13 +1522,13 @@ More	கூட்டு
 Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.	ஸ்லாட்டை நகர்த்த ≡ ஐ அழுத்திப் பிடித்து இழுக்கவும். ஸ்லாட்டை நீக்க இடப்பக்கம் ஸ்வைப் செய்யவும், அதன் கீழே புதியதைச் சேர்க்க வலப்பக்கம். ஸ்லாட்டின் வகை, நீளம், அலாரம் மற்றும் பலவற்றைப் பார்க்க அதன் அம்புக்குறியைத் தட்டவும். நாளின் நீளம் மாறாது: நிமிடங்கள் ஒரு ஸ்லாட்டிலிருந்து இன்னொன்றுக்கு மட்டுமே நகரும்.
 How to edit slots	ஸ்லாட்டுகளை எப்படி மாற்றுவது
 More tools	மேலும் கருவிகள்
-Study, Exercise, Meal and the rest, by kind	படிப்பு, உடற்பயிற்சி, உணவு மற்றும் மற்றவை, வகை வாரியாக
+Study, Exercise, Meal and the rest, by category	படிப்பு, உடற்பயிற்சி, உணவு மற்றும் மற்றவை, வகை வாரியாக
 Details	விவரங்கள்
 details shown. Tap to hide.	விவரங்கள் காட்டப்படுகின்றன. மறைக்கத் தட்டவும்.
 details hidden. Tap to show.	விவரங்கள் மறைக்கப்பட்டுள்ளன. காட்டத் தட்டவும்.
 expanded	விரிவாக்கப்பட்டது
 collapsed	சுருக்கப்பட்டது
-Clock, phone screen time, the “Developed by” mark	கடிகாரம், ஃபோன் திரை நேரம், “Developed by” குறி
+Clock, phone use, the “Developed by” mark	கடிகாரம், ஃபோன் திரை நேரம், “Developed by” குறி
 Space at the top and at the bottom	மேலேயும் கீழேயும் இடைவெளி
 Nothing written down	எதுவும் பதிவாகவில்லை
 Some problems were written down	சில சிக்கல்கள் பதிவாகியுள்ளன
@@ -1587,7 +1583,7 @@ Plan now	இப்போது திட்டமிடு
 Leave it	விட்டுவிடு
 Enjoy your day off. Your alarms are back tomorrow.	விடுமுறையை அனுபவியுங்கள். உங்கள் அலாரங்கள் நாளை முதல் மீண்டும் வேலை செய்யும்.
 Your day is off. Plan it now, later, or leave it. Tap to answer.	இன்று விடுமுறை. இப்போது திட்டமிடுங்கள், பிறகு செய்யுங்கள் அல்லது விட்டுவிடுங்கள். பதிலளிக்கத் தட்டவும்.
-No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.	இன்றைய மீதமுள்ள நேரத்தில் எந்த அலாரமும் ஒலிக்காது. நடப்பில் உள்ள ஸ்லாட் இப்போது முடியும், வரவிருக்கும் ஸ்லாட்கள் விடுப்பாகக் கணக்கிடப்படும். நாளை வழக்கம்போல் தொடங்கும்.
+No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. Tomorrow starts as usual.	இன்றைய மீதமுள்ள நேரத்தில் எந்த அலாரமும் ஒலிக்காது. நடப்பில் உள்ள ஸ்லாட் இப்போது முடியும், வரவிருக்கும் ஸ்லாட்கள் விடுப்பாகக் கணக்கிடப்படும். நாளை வழக்கம்போல் தொடங்கும்.
 In {1} hours	{1} மணி நேரத்தில்
 This evening, {1}	இன்று மாலை, {1}
 Take the rest of today off?	இன்றைய மீதமுள்ள நேரத்தை விடுப்பாக எடுக்கலாமா?
@@ -1611,7 +1607,7 @@ The next slot	அடுத்த ஸ்லாட்
 Take a break first	முதலில் இடைவேளை எடு
 Take the rest of today off	இன்றைய மீதமுள்ள நேரத்தை விடுப்பாக எடு
 That cannot be done now	இதை இப்போது செய்ய முடியாது
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	வழக்கம் தாவலில் ஒரு ஸ்லாட்டின் மணியிலிருந்து அதை உங்கள் நாள்-தொடக்க அலாரமாகத் தேர்ந்தெடுக்கவும். அது நாளின் முதல் அலாரமாக இருக்க வேண்டும். நீங்கள் நாளைத் தொடங்கும் வரை, தள்ளிவைக்கும் வரை அல்லது அன்றைய நாளை விடுப்பாக எடுக்கும் வரை அது ஒலித்துக்கொண்டே இருக்கும். அதை நிறுத்தும் முன் ஒரு கணக்கைப் போடவோ, சிறிது இடைநிறுத்தவோ, ஃபோனைக் குலுக்கவோ அல்லது ஒரு வாக்கியத்தைத் தட்டச்சு செய்யவோ கேட்கப்படலாம்; மேலும் ஊக்கமளிக்கும் ஒரு மேற்கோளையும் காண்பீர்கள்.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	வழக்கம் தாவலில் ஒரு ஸ்லாட்டின் மணியிலிருந்து அதை உங்கள் நாள்-தொடக்க அலாரமாகத் தேர்ந்தெடுக்கவும். அது நாளின் முதல் அலாரமாக இருக்க வேண்டும். நீங்கள் நாளைத் தொடங்கும் வரை, தள்ளிவைக்கும் வரை அல்லது அன்றைய நாளை விடுப்பாக எடுக்கும் வரை அது ஒலித்துக்கொண்டே இருக்கும். அதை நிறுத்தும் முன் ஒரு கணக்கைப் போடவோ, சிறிது இடைநிறுத்தவோ, ஃபோனைக் குலுக்கவோ அல்லது ஒரு வாக்கியத்தைத் தட்டச்சு செய்யவோ கேட்கப்படலாம்; மேலும் ஊக்கமளிக்கும் ஒரு மேற்கோளையும் காண்பீர்கள்.
 Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.	விடுப்பு எடுத்தால் இன்றைய மீதமுள்ள நேரத்தின் எல்லா அலாரங்களும் அமைதியாகும். பிறகு நாளை இப்போது திட்டமிடவா, பிறகா, அல்லது விட்டுவிடவா என்று கேட்கப்படும்.
 Today’s quote:  “{1}”{2}	இன்றைய மேற்கோள்:  “{1}”{2}
 To turn the alarm off and start the day	அலாரத்தை நிறுத்தி நாளைத் தொடங்க
@@ -1661,7 +1657,7 @@ Turn off	அணை
 On until {1}	{1} வரை இயக்கத்தில்
 Off. Next: {1}	அணைந்துள்ளது. அடுத்தது: {1}
 On until you switch it off	நீங்கள் நிறுத்தும் வரை இயக்கத்தில்
-For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	நூலகம், வகுப்பு அல்லது தேர்வுக்காக. நூலக பயன்முறை இயக்கத்தில் இருக்கும்போது, ஆப்பின் ஒவ்வொரு அலாரமும் அதிர்வு மட்டுமே தரும், ஒலி இருக்காது: நாள்-தொடக்க அலாரம், ஸ்லாட் அலாரங்கள், தூங்கும் கேள்வி மற்றும் இடைவேளை டைமர்கள். கேள்விகள் இன்னும் தோன்றும், நூலக பயன்முறையில் லாக் செய்ய அமைக்கப்பட்ட ஆப் குழுக்கள் லாக் ஆகும்.
+For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	நூலகம், வகுப்பு அல்லது தேர்வுக்காக. நூலக பயன்முறை இயக்கத்தில் இருக்கும்போது, ஆப்பின் ஒவ்வொரு அலாரமும் அதிர்வு மட்டுமே தரும், ஒலி இருக்காது: நாள்-தொடக்க அலாரம், ஸ்லாட் அலாரங்கள், தூங்கும் கேள்வி மற்றும் இடைவேளை டைமர்கள். கேள்விகள் இன்னும் தோன்றும், நூலக பயன்முறையில் லாக் செய்ய அமைக்கப்பட்ட ஆப் குழுக்கள் லாக் ஆகும்.
 It runs from {1} into the next morning, until {2}.	இது {1} முதல் அடுத்த நாள் காலை {2} வரை நீடிக்கும்.
 Turn it on by itself at fixed hours	குறிப்பிட்ட நேரங்களில் தானாக இயக்கு
 Off, by the clock	அணைந்துள்ளது, நேரப்படி
@@ -1672,7 +1668,7 @@ Make the schedule for the rest of today, then save it	இன்றைய மீ�
 STARTS AT  {1}	{1}-க்குத் தொடக்கம்
 LIBRARY MODE	நூலக பயன்முறை
 DAY OFF  ·  no alarms	விடுமுறை  ·  அலாரம் இல்லை
-STARTED LATE	தாமதமாகத் தொடக்கம்
+Started late	தாமதமாகத் தொடக்கம்
 RAN LONGER	நீண்டது
 STARTED EARLY	முன்கூட்டியே தொடக்கம்
 FINISHED EARLY	முன்கூட்டியே முடிவு
@@ -1720,7 +1716,7 @@ The sun itself is weak when it first rises, and gathers strength and courage as 
 Nothing will work unless you do.	நீங்கள் உழைக்காவிட்டால் எதுவும் வேலை செய்யாது.
 Happiness depends upon ourselves.	மகிழ்ச்சி நம்மையே சார்ந்தது.
 and	மற்றும்
-Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	ஒவ்வொரு ஸ்லாட்டும் தொடங்கும்போது ஒலித்து ஒரு கேள்வி கேட்கலாம்: தொடர்வதா, திட்டத்தை மாற்றுவதா? உறங்கும் நேரத்தில் நீங்கள் எப்போது உறங்கினீர்கள் என்று கேட்கும், உங்களுக்கு மேலும் நேரம் தேவைப்பட்டால் அது உறக்கத்தில் என்ன விலை என்று சொல்லும். கேள்வி தானாகவே வரும், ஃபோனை எழுப்பும்போதோ முகப்புத் திரைக்குத் திரும்பும்போதோ மீண்டும் வரும். நாள்-தொடக்க அலாரம் நிற்கும் முன் ஒரு கணக்கு, சிறு இடைநிறுத்தம், ஃபோனைக் குலுக்குதல் அல்லது ஒரு வாக்கியத்தைக் கேட்கலாம்; ஒரு ஊக்கமளிக்கும் மேற்கோளையும் காட்டும். முன்பே முடிந்துவிட்டதா? முகப்பில் “முடி” என்பதைத் தட்டி ஓய்வெடுங்கள், அடுத்த ஸ்லாட்டைத் தொடங்குங்கள் அல்லது புதிதாக ஏதாவது தொடங்குங்கள். நேரம் கூடவோ குறையவோ வேண்டுமா? “நேரத்தை சரிசெய்” என்பதைத் தட்டுங்கள். நூலக பயன்முறை ஒவ்வொரு அலாரத்தையும் அமைதியாக்கி, அதிர்வு மட்டும் தரும்.
+Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	ஒவ்வொரு ஸ்லாட்டும் தொடங்கும்போது ஒலித்து ஒரு கேள்வி கேட்கலாம்: தொடர்வதா, திட்டத்தை மாற்றுவதா? உறங்கும் நேரத்தில் நீங்கள் எப்போது உறங்கினீர்கள் என்று கேட்கும், உங்களுக்கு மேலும் நேரம் தேவைப்பட்டால் அது உறக்கத்தில் என்ன விலை என்று சொல்லும். கேள்வி தானாகவே வரும், ஃபோனை எழுப்பும்போதோ முகப்புத் திரைக்குத் திரும்பும்போதோ மீண்டும் வரும். நாள்-தொடக்க அலாரம் நிற்கும் முன் ஒரு கணக்கு, சிறு இடைநிறுத்தம், ஃபோனைக் குலுக்குதல் அல்லது ஒரு வாக்கியத்தைக் கேட்கலாம்; ஒரு ஊக்கமளிக்கும் மேற்கோளையும் காட்டும். முன்பே முடிந்துவிட்டதா? முகப்பில் “முடி” என்பதைத் தட்டி ஓய்வெடுங்கள், அடுத்த ஸ்லாட்டைத் தொடங்குங்கள் அல்லது புதிதாக ஏதாவது தொடங்குங்கள். நேரம் கூடவோ குறையவோ வேண்டுமா? “நேரத்தை சரிசெய்” என்பதைத் தட்டுங்கள். நூலக பயன்முறை ஒவ்வொரு அலாரத்தையும் அமைதியாக்கி, அதிர்வு மட்டும் தரும்.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	உங்கள் நேரத்தைத் தின்னும் ஆப்களை நீங்கள் தேர்ந்தெடுக்கும் மணிகளுக்கு மூடுங்கள்: ஒவ்வொரு நாளும் அல்லது சில நாட்கள், அல்லது அடுத்த ஒரு மணி நேரத்திற்கு மட்டும். லாக் செய்த ஆப் பட்டியலில் சாம்பல் நிறத்தில் இருக்கும், அது எப்போது மீண்டும் திறக்கும் என்பதை பூட்டுத் திரை காட்டும். அரை நிமிடம் காத்திருந்து ஒரு வாக்கியம் தட்டச்சு செய்து லாக்கை உடைக்கலாம். இலவசம்: இரண்டு ஆப்களை லாக் செய்யலாம். Pro: ஆப்களின் குழுக்கள், எத்தனை லாக்குகள் வேண்டுமானாலும், உடைக்க முடியாத கண்டிப்பான லாக்குகள். ஒரு குழு படிப்பு போன்ற செயல்பாட்டு வகை நடக்கும்போது மட்டும், நேரமும் செயல்பாடும் இரண்டும் பொருந்தும்போது மட்டும், அல்லது நூலக பயன்முறையிலும் லாக் ஆகலாம். முகப்பு அமைப்புகளில் அமையுங்கள்.
 Lock by	லாக் செய்யும் முறை
 Time	நேரம்
@@ -1766,8 +1762,8 @@ By activity	செயல்பாடு வாரியாக
 selected	தேர்ந்தெடுக்கப்பட்டது
 not selected	தேர்ந்தெடுக்கப்படவில்லை
 No activity has run yet.	இன்னும் எந்தச் செயல்பாடும் நடக்கவில்லை.
-1 other slot has not started or was taken off.	மேலும் 1 ஸ்லாட் தொடங்கவில்லை அல்லது நீக்கப்பட்டது.
-{1} other slots have not started or were taken off.	மேலும் {1} ஸ்லாட்டுகள் தொடங்கவில்லை அல்லது நீக்கப்பட்டன.
+1 other slot has not started or was skipped.	மேலும் 1 ஸ்லாட் தொடங்கவில்லை அல்லது நீக்கப்பட்டது.
+{1} other slots have not started or were skipped.	மேலும் {1} ஸ்லாட்டுகள் தொடங்கவில்லை அல்லது நீக்கப்பட்டன.
 focus	ஃபோகஸ்
 {1}% focus	{1}% ஃபோகஸ்
 Phone use was not available	ஃபோன் பயன்பாட்டுத் தகவல் கிடைக்கவில்லை
@@ -1784,7 +1780,7 @@ Time in slots	ஸ்லாட்டுகளில் நேரம்
 Interruptions	இடையூறுகள்
 Apps used in these slots	இந்த ஸ்லாட்டுகளில் பயன்படுத்திய ஆப்கள்
 Phone in total	மொத்த ஃபோன் பயன்பாடு
-{1} of the phone time was in apps chosen for this activity.	ஃபோன் நேரத்தில் {1} இந்தச் செயல்பாட்டுக்குத் தேர்ந்தெடுத்த ஆப்களில் இருந்தது.
+{1} of the phone use was in apps chosen for this activity.	ஃபோன் நேரத்தில் {1} இந்தச் செயல்பாட்டுக்குத் தேர்ந்தெடுத்த ஆப்களில் இருந்தது.
 Timeline of the slot: no other phone use	ஸ்லாட்டின் காலவரிசை: வேறு ஃபோன் பயன்பாடு இல்லை
 Timeline of the slot: 1 stretch of other phone use	ஸ்லாட்டின் காலவரிசை: பிற ஃபோன் பயன்பாட்டின் 1 கட்டம்
 Timeline of the slot: {1} stretches of other phone use	ஸ்லாட்டின் காலவரிசை: பிற ஃபோன் பயன்பாட்டின் {1} கட்டங்கள்
@@ -1822,7 +1818,7 @@ You renamed {1} to {2} on {3} days.	{3} நாட்கள் {1}-ஐ {2} என
 You went to sleep about {1} late on average over the last {2} nights.	கடந்த {2} இரவுகளில் சராசரியாக சுமார் {1} தாமதமாகத் தூங்கினீர்கள்.
 You spent {1} on your phone during {2} ({3}% of the block).	{2} நேரத்தில் ஃபோனில் {1} செலவிட்டீர்கள் (பிளாக்கில் {3}%).
 You used the phone for {1} in the hour before bed.	தூங்கும் முன் ஒரு மணி நேரத்தில் ஃபோனை {1} பயன்படுத்தினீர்கள்.
-{1} took {2}, {3}% of your phone time.	{1} ஆப் {2} எடுத்துக்கொண்டது, அதாவது உங்கள் ஃபோன் நேரத்தில் {3}%.
+{1} took {2}, {3}% of your phone use.	{1} ஆப் {2} எடுத்துக்கொண்டது, அதாவது உங்கள் ஃபோன் நேரத்தில் {3}%.
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.	முகப்புத் திரை உங்களை {1} முறை இடைநிறுத்தியது; இருந்தும் நீங்கள் {2} முறை ஆப்பைத் திறந்தீர்கள்; {3} உங்களை அதிகமாக இழுத்தது.
 You stopped yourself {1} times at the home screen.	முகப்புத் திரையில் உங்களை நீங்களே {1} முறை தடுத்துக்கொண்டீர்கள்.
 {1} of your 24 hours are not planned.	உங்கள் 24 மணி நேரத்தில் {1} திட்டமிடப்படவில்லை.
@@ -1865,9 +1861,9 @@ more than {1} in a lock	ஒரு லாக்கில் {1}க்கு ம�
 Pauses: more than {1}	இடைநிறுத்தங்கள்: {1}க்கு மேல்
 Locks: more than {1} in a lock	லாக்குகள்: ஒரு லாக்கில் {1}க்கு மேல்
 goals	இலக்குகள்
-the deeper analysis in Performance	செயல்திறனில் ஆழமான பகுப்பாய்வு
+the deeper analysis in Insights	செயல்திறனில் ஆழமான பகுப்பாய்வு
 Goals: a goal for a slot, with its own to-dos	இலக்குகள்: ஒரு ஸ்லாட்டுக்கான இலக்கு, அதன் சொந்த செய்ய வேண்டியவை பட்டியலுடன்
-Performance: slot analysis, habits, phone use in slots	செயல்திறன்: ஸ்லாட் பகுப்பாய்வு, பழக்கங்கள், ஸ்லாட்களில் போன் பயன்பாடு
+Insights: slot analysis, habits, phone use in slots	செயல்திறன்: ஸ்லாட் பகுப்பாய்வு, பழக்கங்கள், ஸ்லாட்களில் போன் பயன்பாடு
 Deeper analysis	ஆழமான பகுப்பாய்வு
 everything in Pro	Pro-வில் உள்ள அனைத்தும்
 Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.	உங்கள் கடந்த நாட்களிலிருந்து எடுக்கப்பட்ட குறிப்புகள்: நாள் எங்கே நழுவுகிறது, எது நன்றாகப் போகிறது, முயன்று பார்க்க ஒரு விஷயம். Pro-வின் ஒரு பகுதி.
@@ -1895,7 +1891,7 @@ Free: {1}, {2}. Pro: groups and strict locks	இலவசம்: {1}, {2}. Pro: 
 Included	உள்ளடக்கம்
 Home screen and live wallpaper of your day	உங்கள் நாளின் முகப்புத் திரையும் நேரடி வால்பேப்பரும்
 Slot alarms that ask one question	ஒரு கேள்வி கேட்கும் ஸ்லாட் அலாரங்கள்
-Start-of-day alarm, finish early, breaks, library mode	நாள் தொடக்க அலாரம், முன்கூட்டியே முடித்தல், இடைவேளைகள், நூலக பயன்முறை
+Wake-up alarm, finish early, breaks, library mode	நாள் தொடக்க அலாரம், முன்கூட்டியே முடித்தல், இடைவேளைகள், நூலக பயன்முறை
 Backup to your own Google Drive	உங்கள் சொந்த Google Drive-இல் காப்புப் பிரதி
 Home screen and alarms	முகப்புத் திரை மற்றும் அலாரங்கள்
 All free	அனைத்தும் இலவசம்
@@ -1926,7 +1922,7 @@ Small ads	சிறு விளம்பரங்கள்
 Routines and looks	வழக்கங்களும் தோற்றங்களும்
 Free: one routine and one look. Pro: all of them, and no ads	இலவசம்: ஒரு வழக்கமும் ஒரு தோற்றமும். Pro: அனைத்தும், விளம்பரங்கள் இல்லாமல்
 Watch {1} short videos	{1} சிறு வீடியோக்களைப் பாருங்கள்
-Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	{1} சிறு வீடியோக்களைப் பாருங்கள், 24 மணி நேரத்துக்கு Pro-வில் உள்ள அனைத்தும் திறக்கும்: சேமித்த ஒவ்வொரு நாளும் செயல்திறனில் வாரமும், ஆழமான பகுப்பாய்வு, கூடுதல் இடைநிறுத்தங்களும் லாக்குகளும், வழக்கங்கள், இலக்குகள் மற்றும் நிறத் தோற்றங்கள். எந்தக் கட்டணமும் வசூலிக்கப்படாது. நாள் முடிந்ததும், அதன் மூலம் நீங்கள் அமைத்தவை இலவசப் பதிப்புக்குத் திரும்பும் (Pro அவற்றை நிரந்தரமாக வைத்திருக்கும்).
+Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	{1} சிறு வீடியோக்களைப் பாருங்கள், 24 மணி நேரத்துக்கு Pro-வில் உள்ள அனைத்தும் திறக்கும்: சேமித்த ஒவ்வொரு நாளும் செயல்திறனில் வாரமும், ஆழமான பகுப்பாய்வு, கூடுதல் இடைநிறுத்தங்களும் லாக்குகளும், வழக்கங்கள், இலக்குகள் மற்றும் நிறத் தோற்றங்கள். எந்தக் கட்டணமும் வசூலிக்கப்படாது. நாள் முடிந்ததும், அதன் மூலம் நீங்கள் அமைத்தவை இலவசப் பதிப்புக்குத் திரும்பும் (Pro அவற்றை நிரந்தரமாக வைத்திருக்கும்).
 Everything the app does, Free and Pro side by side, in groups you open one at a time.	ஆப் செய்யும் அனைத்தும், இலவசமும் Pro-வும் அருகருகே, ஒரு நேரத்தில் ஒன்றாகத் திறக்கும் குழுக்களில்.
 Compare Free and Pro	இலவசம் மற்றும் Pro-வை ஒப்பிடுங்கள்
 {1}\n\nOr watch {2} short videos and use everything in Pro free for a day.	{1}\n\nஅல்லது {2} சிறு வீடியோக்களைப் பார்த்து, ஒரு நாளுக்கு Pro-வில் உள்ள அனைத்தையும் இலவசமாகப் பயன்படுத்துங்கள்.
@@ -1942,7 +1938,7 @@ Free: the home screen, alarms, to-dos, today's report, one paused app and one lo
 Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.	அல்லது {1} சிறு வீடியோக்களைப் பாருங்கள், ஒரு நாளுக்கு Pro-வில் உள்ள அனைத்தும் திறக்கும். நாள் முடிந்ததும் அதன் மூலம் நீங்கள் அமைத்தவை இலவசப் பதிப்புக்குத் திரும்பும். கடைசித் திரை அனைத்தையும் அருகருகே காட்டுகிறது.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	உங்களைத் திசைதிருப்பும் ஆப்களைத் தேர்ந்தெடுங்கள். கவன நேரத்தில் அவை திறக்கும் முன் சில வினாடிகள் காத்திருக்கும், நீங்கள் விரும்பினால் அப்போதும் திறக்கலாம். இலவசம்: ஒரு ஆப். Pro: எத்தனை வேண்டுமானாலும், கண்டிப்பான இடைநிறுத்தங்கள், தினசரி வரம்புகள், விளையாட்டான இடைநிறுத்தங்கள்: ஒரு விரைவுக் கூட்டல், தட்டச்சு செய்ய ஒரு வாக்கியம், மெதுவான மூச்சு, அல்லது ஏன் திறக்கிறீர்கள் என்று சொல்வது.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	உங்கள் நேரத்தை உண்ணும் ஆப்களை நீங்கள் தேர்ந்த மணி நேரங்களுக்கு மூடுங்கள்: தினமும் அல்லது சில நாட்களில், அல்லது அடுத்த ஒரு மணி நேரத்துக்கு மட்டும். லாக் செய்த ஆப் பட்டியலில் மங்கலாகத் தெரியும், அது எப்போது மீண்டும் திறக்கும் என்பதை லாக் திரை காட்டும். அரை நிமிடம் காத்திருந்து ஒரு வாக்கியத்தைத் தட்டச்சு செய்து லாக்கை உடைக்கலாம். இலவசம்: ஒரு ஆப் கொண்ட ஒரு லாக். Pro: ஆப்களின் குழுக்கள், நீங்கள் விரும்பும் அளவு லாக்குகள், உடைக்க முடியாத கண்டிப்பான லாக்குகள். படிப்பு போன்ற ஒரு செயல்பாட்டு வகை நடக்கும்போது மட்டும், அல்லது மணி நேரமும் செயல்பாடும் இரண்டும் பொருந்தும்போது மட்டும், அல்லது நூலக பயன்முறையில் ஒரு குழு லாக் ஆகலாம். இதை முகப்பு அமைப்புகளில் அமையுங்கள்.
-A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	இன்றைய மதிப்பெண், மணி வாரியாகவும் ஆப் வாரியாகவும் போன் நேரம், எளிய பரிந்துரைகள், சேமிக்க அல்லது பகிர ஒரு PDF உடன். இன்றைய அறிக்கை இலவசம். Pro-வில் சேமித்த ஒவ்வொரு நாளும், வாரக் காட்சி, ஸ்லாட் வாரியான பகுப்பாய்வு மற்றும் பழக்க அட்டைகள், இலக்குகள் சேரும்: ஒரு ஸ்லாட்டுக்கு ஒரு இலக்கை வையுங்கள், அதற்குச் சொந்த செய்ய வேண்டியவை பட்டியலைக் கொடுங்கள், தொடர்ச்சியைப் பாருங்கள்.
+A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	இன்றைய மதிப்பெண், மணி வாரியாகவும் ஆப் வாரியாகவும் போன் நேரம், எளிய பரிந்துரைகள், சேமிக்க அல்லது பகிர ஒரு PDF உடன். இன்றைய அறிக்கை இலவசம். Pro-வில் சேமித்த ஒவ்வொரு நாளும், வாரக் காட்சி, ஸ்லாட் வாரியான பகுப்பாய்வு மற்றும் பழக்க அட்டைகள், இலக்குகள் சேரும்: ஒரு ஸ்லாட்டுக்கு ஒரு இலக்கை வையுங்கள், அதற்குச் சொந்த செய்ய வேண்டியவை பட்டியலைக் கொடுங்கள், தொடர்ச்சியைப் பாருங்கள்.
 Alarms and to-dos	அலாரங்களும் செய்ய வேண்டியவை பட்டியல்களும்
 1 paused app	இடைநிறுத்தம் உள்ள 1 ஆப்
 1 locked app	லாக் செய்த 1 ஆப்
@@ -2167,7 +2163,6 @@ Continue previous slot	முந்தைய ஸ்லாட்டைத் த�
 Swap slot with	இந்த ஸ்லாட்டை மாற்றிக்கொள்
 Swap names (times stay)	பெயர்களை மாற்று (நேரம் அப்படியே)
 Swap places and times	இடமும் நேரமும் மாற்று
-Save for today	இன்றைக்குச் சேமி
 The rest of the slot goes back to your saved plan.	ஸ்லாட்டின் மீதி உங்கள் சேமித்த திட்டத்துக்குத் திரும்பும்.
 Change this routine, or make a new one?	இந்த நடைமுறையை மாற்றவா, புதிதாக உருவாக்கவா?
 Change this routine	இந்த நடைமுறையை மாற்று
@@ -2180,13 +2175,13 @@ Tap a feature to read what it does and how to set it up. The button under it ope
 Home screen and wallpaper	முகப்புத் திரையும் வால்பேப்பரும்
 Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.	உங்கள் நாளே உங்கள் முகப்புத் திரை: நேரம், தேதி, ஒவ்வொரு ஸ்லாட்டும், நீங்கள் இருக்கும் ஸ்லாட் தனியாகத் தெரியும். மேலே ஸ்வைப் செய்தால் எல்லா ஆப்கள், கீழே ஸ்வைப் செய்தால் அறிவிப்புகள், இடப்புறம் ஸ்வைப் செய்தால் கேமரா, வலப்புறம் ஸ்வைப் செய்தால் ஃபோன். அமைக்க: அமைப்புகள் > முகப்புத் திரையில் இதை உங்கள் முகப்பு ஆப்பாக்கி, வால்பேப்பரை ஒருமுறை உறுதிசெய்யுங்கள். குறுக்குவழி இடது-வலது ஸ்வைப்களை மாற்றும், ஆப் பட்டியல் பட்டியலை மாற்றும், மறைக்கப்பட்ட ஆப்கள் ஆப்களைப் பட்டியலிலிருந்து விலக்கி வைக்கும்.
 Routine and slots	வழக்கமும் ஸ்லாட்டுகளும்
-Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	உங்கள் வழக்கம் எப்போதும் 24 மணிநேரமாக இருக்கும் ஸ்லாட்டுகளின் பட்டியல். ஸ்லாட்டைத் தட்டி அதன் பெயர், வகை, துணை வகை, நீளத்தை மாற்றுங்கள். ஸ்லாட்டை நீட்டினால், சேர்த்தால் அல்லது நீக்கினால் நிமிடங்கள் உறக்கத்திலிருந்து எடுக்கப்படும் அல்லது உறக்கத்திற்குத் திரும்பும்; உறக்கம் 4 முதல் 12 மணிநேரத்துக்குள் இருக்கும். எழுதல், உறக்கம் எப்போதும் இருக்கும்; ஒரு ஸ்லாட் குறைந்தது 5 நிமிடம். அமைக்க: வழக்கம் தாவலைத் திறந்து தொடக்க நேரத்தைத் தேர்ந்தெடுங்கள். ஸ்லாட்டை நகர்த்த ≡ ஐ இழுக்கவும், நீக்க இடப்புறம் ஸ்வைப் செய்யவும், கீழே ஒன்றைச் சேர்க்க வலப்புறம் ஸ்வைப் செய்யவும்.
+Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	உங்கள் வழக்கம் எப்போதும் 24 மணிநேரமாக இருக்கும் ஸ்லாட்டுகளின் பட்டியல். ஸ்லாட்டைத் தட்டி அதன் பெயர், வகை, துணை வகை, நீளத்தை மாற்றுங்கள். ஸ்லாட்டை நீட்டினால், சேர்த்தால் அல்லது நீக்கினால் நிமிடங்கள் உறக்கத்திலிருந்து எடுக்கப்படும் அல்லது உறக்கத்திற்குத் திரும்பும்; உறக்கம் 4 முதல் 12 மணிநேரத்துக்குள் இருக்கும். எழுதல், உறக்கம் எப்போதும் இருக்கும்; ஒரு ஸ்லாட் குறைந்தது 5 நிமிடம். அமைக்க: வழக்கம் தாவலைத் திறந்து தொடக்க நேரத்தைத் தேர்ந்தெடுங்கள். ஸ்லாட்டை நகர்த்த ≡ ஐ இழுக்கவும், நீக்க இடப்புறம் ஸ்வைப் செய்யவும், கீழே ஒன்றைச் சேர்க்க வலப்புறம் ஸ்வைப் செய்யவும்.
 Weekend, exam and one-day routines	வார இறுதி, தேர்வு மற்றும் ஒரு நாள் வழக்கங்கள்
 Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.	வார இறுதி, தேர்வு நாட்கள் அல்லது நாளைக்கு மட்டும் வேறு வழக்கம் வைத்துக்கொள்ளுங்கள். அலாரங்கள், முகப்புத் திரை, அறிக்கைகள் ஒவ்வொரு நாளும் சரியான வழக்கத்தைப் பின்பற்றும். அமைக்க: வழக்கம் தாவலில் இன்னொரு வழக்கத்தைச் சேர்த்து, அது பயன்படும் நாட்களைத் தட்டுங்கள், அல்லது ஒரு நாளுக்கான வழக்கத்தைச் சேருங்கள். கூடுதல் வழக்கங்கள் Pro-வின் பகுதி.
-Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	ஒவ்வொரு ஸ்லாட்டும் தொடங்கும்போது ஒலிக்கலாம், அதிரலாம், அமைதியான அறிவிப்பைக் காட்டலாம் அல்லது எதுவும் செய்யாமலிருக்கலாம்; நீங்கள் திட்டப்படி தொடர்கிறீர்களா அல்லது மாற்றுகிறீர்களா என்றும் கேட்கும். நாள் தொடக்க அலாரம், நீங்கள் நாளைத் தொடங்கும் வரை ஒலித்துக்கொண்டே இருக்கும், விரும்பினால் ஒரு சிறிய சவாலுடன். உறங்கும் நேரத்தில் நீங்கள் உண்மையில் எப்போது உறங்கினீர்கள் என்று கேட்கும். அமைக்க: முகப்பிலுள்ள அலாரம் கார்டில் அலாரங்களை இயக்கி, பிறகு அமைப்புகள் > அலாரங்கள் திறங்கள். சரிபார்ப்புப் பட்டியல் எது குறைகிறது என்று காட்டும்; சோதனை அலாரம் 10 விநாடிகளில் ஒலிக்கும்.
-When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	ஸ்லாட் தொடங்கும்போது, அல்லது முகப்பிலுள்ள கார்டிலிருந்து, திட்டத்தை மாற்று என்பதைத் தட்டி ஒன்றைத் தேர்ந்தெடுங்கள்: ஸ்லாட்டை வேறொன்றால் மாற்றுங்கள் (அதன் வகையும் துணை வகையும் தேர்ந்தெடுங்கள்), முந்தைய ஸ்லாட்டைத் தொடருங்கள், அல்லது வேறொரு ஸ்லாட்டுடன் இடமாற்றுங்கள், பெயரால் அல்லது இடம் மற்றும் நேரத்தால். சில நிமிடங்களை மட்டும் மாற்றலாம், அல்லது முழு ஸ்லாட்டையும். ஸ்லாட்டின் மீதி உங்கள் சேமித்த திட்டத்துக்குத் திரும்பும். அமைக்க: எதையும் இயக்கத் தேவையில்லை; உங்கள் சேமித்த வழக்கம் மாறாது.
+Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	ஒவ்வொரு ஸ்லாட்டும் தொடங்கும்போது ஒலிக்கலாம், அதிரலாம், அமைதியான அறிவிப்பைக் காட்டலாம் அல்லது எதுவும் செய்யாமலிருக்கலாம்; நீங்கள் திட்டப்படி தொடர்கிறீர்களா அல்லது மாற்றுகிறீர்களா என்றும் கேட்கும். நாள் தொடக்க அலாரம், நீங்கள் நாளைத் தொடங்கும் வரை ஒலித்துக்கொண்டே இருக்கும், விரும்பினால் ஒரு சிறிய சவாலுடன். உறங்கும் நேரத்தில் நீங்கள் உண்மையில் எப்போது உறங்கினீர்கள் என்று கேட்கும். அமைக்க: முகப்பிலுள்ள அலாரம் கார்டில் அலாரங்களை இயக்கி, பிறகு அமைப்புகள் > அலாரங்கள் திறங்கள். சரிபார்ப்புப் பட்டியல் எது குறைகிறது என்று காட்டும்; சோதனை அலாரம் 10 விநாடிகளில் ஒலிக்கும்.
+When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	ஸ்லாட் தொடங்கும்போது, அல்லது முகப்பிலுள்ள கார்டிலிருந்து, திட்டத்தை மாற்று என்பதைத் தட்டி ஒன்றைத் தேர்ந்தெடுங்கள்: ஸ்லாட்டை வேறொன்றால் மாற்றுங்கள் (அதன் வகையும் துணை வகையும் தேர்ந்தெடுங்கள்), முந்தைய ஸ்லாட்டைத் தொடருங்கள், அல்லது வேறொரு ஸ்லாட்டுடன் இடமாற்றுங்கள், பெயரால் அல்லது இடம் மற்றும் நேரத்தால். சில நிமிடங்களை மட்டும் மாற்றலாம், அல்லது முழு ஸ்லாட்டையும். ஸ்லாட்டின் மீதி உங்கள் சேமித்த திட்டத்துக்குத் திரும்பும். அமைக்க: எதையும் இயக்கத் தேவையில்லை; உங்கள் சேமித்த வழக்கம் மாறாது.
 Breaks and finishing early	இடைவேளையும் முன்கூட்டியே முடிப்பதும்
-Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	− மற்றும் + மூலம் இடைவேளை எடுங்கள், அல்லது ஸ்லாட் முடியும் வரை; அதை முடிக்க வேலைக்குத் திரும்பு என்பதைத் தட்டுங்கள். ஒரு ஸ்லாட்டை முன்கூட்டியே முடிக்க முடி என்பதைத் தட்டுங்கள்: ஓய்வெடுங்கள், அடுத்த ஸ்லாட்டை இப்போதே தொடங்குங்கள் அல்லது புதிய செயலைத் தொடங்குங்கள். இன்று ஸ்லாட் எவ்வளவு நேரம் நடக்கும் என்பதை மாற்ற நேரத்தை சரிசெய் என்பதைத் தட்டி, நிமிடங்களை பின்வரும் ஸ்லாட்டிலிருந்து எடுங்கள் அல்லது அதற்குக் கொடுங்கள். அமைக்க: இவை அனைத்தும் முகப்புத் தாவலில் நடப்பிலுள்ள ஸ்லாட்டின் கீழே உள்ளன.
+Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	− மற்றும் + மூலம் இடைவேளை எடுங்கள், அல்லது ஸ்லாட் முடியும் வரை; அதை முடிக்க வேலைக்குத் திரும்பு என்பதைத் தட்டுங்கள். ஒரு ஸ்லாட்டை முன்கூட்டியே முடிக்க முடி என்பதைத் தட்டுங்கள்: ஓய்வெடுங்கள், அடுத்த ஸ்லாட்டை இப்போதே தொடங்குங்கள் அல்லது புதிய செயலைத் தொடங்குங்கள். இன்று ஸ்லாட் எவ்வளவு நேரம் நடக்கும் என்பதை மாற்ற நேரத்தை சரிசெய் என்பதைத் தட்டி, நிமிடங்களை பின்வரும் ஸ்லாட்டிலிருந்து எடுங்கள் அல்லது அதற்குக் கொடுங்கள். அமைக்க: இவை அனைத்தும் முகப்புத் தாவலில் நடப்பிலுள்ள ஸ்லாட்டின் கீழே உள்ளன.
 To-dos and goals	செய்ய வேண்டியவையும் இலக்குகளும்
 Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.	ஒவ்வொரு ஸ்லாட்டுக்கும் அதன் சொந்த செய்ய வேண்டியவை பட்டியல் வைத்துக்கொள்ளுங்கள். பணிகள் திரும்பத் திரும்ப வரலாம்; ஸ்லாட் நடக்கும்போது அவை உங்கள் முகப்புத் திரையில் தெரியும். ஸ்லாட்டின் தினசரி இலக்கு, அந்த வகை ஸ்லாட்டுகளை நிறைவு செய்யும்போது நிரம்பும்; தொடர்ச்சியான நாட்கள் தொடர் வரிசையை உருவாக்கும். அமைக்க: முகப்புத் தாவலில் ஸ்லாட்டின் கீழ் பணிகளைச் சேருங்கள்; இன்சைட்ஸ் தாவலில் + பொத்தானால் இலக்குகளை அமையுங்கள். இலக்குகள் Pro-வின் பகுதி.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.	உங்களை வழிதவறச் செய்யும் ஆப்களைத் தேர்ந்தெடுங்கள். ஃபோகஸ் நேரத்தில் அவை திறக்கும் முன் சில விநாடிகள் காத்திருக்கும்; இருந்தாலும் திற எப்போதும் உண்டு. Pro-வில் கண்டிப்பான இடைநிறுத்தங்கள், தினசரி வரம்புகள், எத்தனை ஆப்களும், விளையாட்டான இடைநிறுத்தங்களும் கிடைக்கும்: ஒரு சிறிய கூட்டல், ஒரு வாக்கியம், மெதுவான சுவாசம், அல்லது காரணம் சொல்வது. அமைக்க: அமைப்புகள் > ஃபோகஸ் மற்றும் லாக் > ஃபோகஸ்.
@@ -2198,7 +2193,7 @@ Every day gets a score, with your time by activity type and by app. Today's repo
 Backup and restore	காப்புப்பிரதியும் மீட்டெடுப்பும்
 Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.	உங்கள் வழக்கங்கள், அமைப்புகள், செய்ய வேண்டியவை பட்டியல்கள், அறிக்கைகளை உங்கள் சொந்த Google Drive-இன் தனிப்பட்ட இடத்தில் காப்புப்பிரதி எடுக்க Google மூலம் உள்நுழையுங்கள். தினமும், வாரந்தோறும் அல்லது மாதந்தோறும் தேர்ந்தெடுங்கள்; மாற்றத்துக்குச் சில நிமிடங்கள் கழித்தும் காப்புப்பிரதி எடுக்கப்படும். புதிய ஃபோனில் உள்நுழைந்து மீட்டெடு என்பதைத் தட்டுங்கள். அமைக்க: காப்புப்பிரதி தாவலைத் திறங்கள்.
 Look, theme and language	தோற்றம், தீம், மொழி
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	உங்கள் நாள் போஸ்டருக்கு லைட், இரவு அல்லது தானியங்கி என்பதைத் தேர்ந்தெடுங்கள்; மேலும் நிறத் தோற்றம்: டீல் இலவசம், மற்றவை Pro-வில் கிடைக்கும். கடிகாரம், ஃபோன் நேரம், இடைவெளியையும் மாற்றலாம். ஆப் ஆங்கிலம், இந்தி, மராத்தி, குஜராத்தி, வங்காளம், தமிழ், தெலுங்கு, பிரெஞ்சு, இத்தாலியன், ரஷ்யன், ஜெர்மன், ஸ்பானிஷ், இந்தோனேசியன், போர்ச்சுகீசியம் மற்றும் அரபியில் இயங்கும். அமைக்க: அமைப்புகள் > முகப்புத் திரை > முகப்புத் திரைத் தோற்றம், மற்றும் அமைப்புகள் > மொழி.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	உங்கள் நாள் போஸ்டருக்கு லைட், இரவு அல்லது தானியங்கி என்பதைத் தேர்ந்தெடுங்கள்; மேலும் நிறத் தோற்றம்: டீல் இலவசம், மற்றவை Pro-வில் கிடைக்கும். கடிகாரம், ஃபோன் நேரம், இடைவெளியையும் மாற்றலாம். ஆப் ஆங்கிலம், இந்தி, மராத்தி, குஜராத்தி, வங்காளம், தமிழ், தெலுங்கு, பிரெஞ்சு, இத்தாலியன், ரஷ்யன், ஜெர்மன், ஸ்பானிஷ், இந்தோனேசியன், போர்ச்சுகீசியம் மற்றும் அரபியில் இயங்கும். அமைக்க: அமைப்புகள் > முகப்புத் திரை > முகப்புத் திரைத் தோற்றம், மற்றும் அமைப்புகள் > மொழி.
 Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	இலவசப் பதிப்பில் முகப்புத் திரை, அலாரங்கள், செய்ய வேண்டியவை, இன்றைய அறிக்கை, இடைநிறுத்திய ஒரு ஆப், லாக் செய்த ஒரு ஆப் கிடைக்கும்; டாஷ்போர்டின் சில திரைகளில் ஒரு சிறிய விளம்பரம் இருக்கும். Pro விளம்பரங்களை நீக்கி, இலக்குகள், சேமித்த ஒவ்வொரு நாள், கூடுதல் இடைநிறுத்தங்களும் லாக்குகளும், கூடுதல் வழக்கங்கள், எல்லா நிறங்களையும் திறக்கும். வழங்கப்படும்போது முதலில் Pro-வை முயன்று பார்க்கலாம்: சில குறுகிய வீடியோக்களைப் பாருங்கள், ஒரு நாளுக்கு Pro-வின் எல்லாமே திறக்கும். அமைக்க: அமைப்புகளின் மேலுள்ள Pro கார்டு.
 Permissions and problem report	அனுமதிகளும் சிக்கல் அறிக்கையும்
 Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.	அலாரங்கள், வால்பேப்பர், லாக்குகளுக்குச் சில அனுமதிகள் தேவை: அறிவிப்புகள், துல்லியமான அலாரங்கள், லாக் திரைக்கு மேல் அலாரம் திரை, பயன்பாட்டு அணுகல், பிற ஆப்களின் மேல் காட்டு. சரிபார்ப்புப் பட்டியல் எது குறைகிறது என்று காட்டும். அமைக்க: அமைப்புகள் > அனுமதிகள், அல்லது ஃபோன் அமைப்புகளைச் சரிபார். ஏதாவது தவறினால் உதவியிலிருந்து சிக்கல் அறிக்கையை நகலெடுத்து டெவலப்பருக்கு அனுப்புங்கள்.
@@ -2209,7 +2204,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.	ஸ்லாட் தொடங்கும்போது திட்டத்தை மாற்று என்பதைத் தட்டுங்கள். ஸ்லாட்டை வேறொன்றால் மாற்றுங்கள், முந்தைய ஸ்லாட்டைத் தொடருங்கள், அல்லது வேறொரு ஸ்லாட்டுடன் இடமாற்றுங்கள், பெயரால் அல்லது இடம் மற்றும் நேரத்தால். சில நிமிடங்களை மட்டும் மாற்றலாம், அல்லது முழு ஸ்லாட்டையும். ஸ்லாட்டின் மீதி உங்கள் சேமித்த திட்டத்துக்குத் திரும்பும்; உங்கள் சேமித்த வழக்கம் ஒருபோதும் மாறாது.
 Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.	− மற்றும் + மூலம் இடைவேளை எடுங்கள், அல்லது ஸ்லாட் முடியும் வரை; தயாரானதும் முன்கூட்டியே முடியுங்கள். ஒவ்வொரு ஸ்லாட்டுக்கும் சொந்த செய்ய வேண்டியவை பட்டியல் வையுங்கள்: பணிகள் திரும்ப வரலாம், ஸ்லாட் நடக்கும்போது உங்கள் முகப்புத் திரையில் தெரியும். ஸ்லாட்டுக்கு தினசரி இலக்கு அமைத்து தொடர் வரிசையைத் தொடருங்கள்.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.	உங்கள் நேரத்தைத் தின்னும் ஆப்களை நீங்கள் தேர்ந்த மணிநேரங்களுக்கு மூடுங்கள்: தினமும் அல்லது சில நாட்களில், அல்லது அடுத்த ஒரு மணிநேரத்துக்கு மட்டும். லாக் செய்த ஆப் பட்டியலில் மங்கலாகத் தெரியும்; லாக் திரை அது மீண்டும் எப்போது திறக்கும் என்று காட்டும். அரை நிமிடம் காத்திருந்து ஒரு வாக்கியத்தைத் தட்டச்சு செய்து லாக்கை உடைக்கலாம். இலவசம்: ஒரு ஆப்புடன் ஒரு லாக். Pro: ஆப் குழுக்கள், எத்தனை லாக்குகளும், உடைக்க முடியாத கண்டிப்பான லாக்குகளும். படிப்பு போன்ற செயல்பாட்டு வகை நடக்கும்போது மட்டும், அல்லது மணிநேரமும் செயல்பாடும் இரண்டும் பொருந்தும்போது மட்டும், அல்லது நூலக பயன்முறையில் ஒரு குழு லாக் ஆகலாம். முகப்பு அமைப்புகளில் இதை அமையுங்கள். ஸ்ட்ராங் லாக், ஆப் எங்கிருந்து திறக்கப்பட்டாலும் ஒவ்வொரு லாக்கையும் தாங்கும்.
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	உங்கள் நாள் போஸ்டருக்கு லைட், இரவு அல்லது தானியங்கி என்பதைத் தேர்ந்தெடுங்கள்; மேலும் நிறத் தோற்றம்: டீல் இலவசம், மற்றவை Pro-வில் கிடைக்கும். ஆப் ஆங்கிலம், இந்தி, மராத்தி, குஜராத்தி, வங்காளம், தமிழ், தெலுங்கு, பிரெஞ்சு, இத்தாலியன், ரஷ்யன், ஜெர்மன், ஸ்பானிஷ், இந்தோனேசியன், போர்ச்சுகீசியம் மற்றும் அரபியில் இயங்கும். நூலக பயன்முறையும் அமைதி விதிகளும் நீங்கள் தேர்ந்த ஸ்லாட்டுகளில் ஃபோனை அமைதியாக வைக்கும். அமைப்புகள் > அம்ச வழிகாட்டி ஒவ்வொரு அம்சத்தையும் அதை எப்படி அமைப்பதையும் விளக்கும்.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	உங்கள் நாள் போஸ்டருக்கு லைட், இரவு அல்லது தானியங்கி என்பதைத் தேர்ந்தெடுங்கள்; மேலும் நிறத் தோற்றம்: டீல் இலவசம், மற்றவை Pro-வில் கிடைக்கும். ஆப் ஆங்கிலம், இந்தி, மராத்தி, குஜராத்தி, வங்காளம், தமிழ், தெலுங்கு, பிரெஞ்சு, இத்தாலியன், ரஷ்யன், ஜெர்மன், ஸ்பானிஷ், இந்தோனேசியன், போர்ச்சுகீசியம் மற்றும் அரபியில் இயங்கும். நூலக பயன்முறையும் அமைதி விதிகளும் நீங்கள் தேர்ந்த ஸ்லாட்டுகளில் ஃபோனை அமைதியாக வைக்கும். அமைப்புகள் > அம்ச வழிகாட்டி ஒவ்வொரு அம்சத்தையும் அதை எப்படி அமைப்பதையும் விளக்கும்.
 Every feature, and how to set it up	ஒவ்வொரு அம்சமும், அதை எப்படி அமைப்பதும்
 Whole slot	முழு ஸ்லாட்
 10 min	10 நிமிடம்
@@ -2238,7 +2233,6 @@ Finish “{1}”?	“{1}” ஐ முடிக்கவா?
 “{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.	“{1}” {2} மணிக்கு முடிய வேண்டியது. “{3}” அப்படியும் {4} மணிக்கே முடியும், அதனால் மீதமுள்ள நேரம் அதற்குக் கிடைக்கும்.
 Yes, finish	ஆம், முடி
 Start “{1}”	“{1}” ஐத் தொடங்கு
-Take a rest	ஓய்வு எடு
 New activity	புதிய செயல்
 Start rest	ஓய்வைத் தொடங்கு
 You have {1} min left in “{2}”.	“{2}” இல் {1} நிமிடம் மீதமுள்ளது.
@@ -2259,7 +2253,7 @@ Keep it going until a time you choose. Then “{1}” starts.	நீங்கள
 “{1}” goes on until {2}. Then “{3}” starts.	“{1}” {2} வரை தொடரும். பிறகு “{3}” தொடங்கும்.
 whole slot	முழு ஸ்லாட்
 {1} min from now	இப்போதிலிருந்து {1} நிமிடம் கழித்து
-Rest first	முதலில் ஓய்வு
+Break first	முதலில் ஓய்வு
 Rest for a while, then “{1}” starts. I will ask again then.	சிறிது நேரம் ஓய்வெடுங்கள், பிறகு “{1}” தொடங்கும். அப்போது மீண்டும் கேட்பேன்.
 Replace	மாற்று
 Swap	மாற்றிக்கொள்
@@ -2283,18 +2277,18 @@ Sub type	துணை வகை
 Swapped with {1}	{1} உடன் மாற்றப்பட்டது
 {1} for {2} min, then back to the plan	{1}, {2} நிமிடத்துக்கு, பிறகு திட்டத்துக்குத் திரும்பும்
 App colours	ஆப் நிறங்கள்
-Graphite & Amber	கிராஃபைட் மற்றும் அம்பர்
+Charcoal & Amber	கிராஃபைட் மற்றும் அம்பர்
 White & Black	வெள்ளை மற்றும் கருப்பு
 Dark glass with warm amber	சூடான அம்பருடன் இருண்ட கண்ணாடி போன்ற தோற்றம்
 Light and clean, with black	இலகுவான, தூய்மையான, கருப்புடன்
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள். வால்பேப்பருக்குத் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றம் உண்டு; அது முகப்புத் திரைத் தோற்றத்தில் உள்ளது.
 White & Black is part of Pro.	வெள்ளை மற்றும் கருப்பு Pro-வின் பகுதி.
 The White & Black look of the app	ஆப்பின் வெள்ளை மற்றும் கருப்புத் தோற்றம்
-Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: கிராஃபைட் மற்றும் அம்பர், சூடான அம்பருடன் இருண்ட கண்ணாடி போன்ற தோற்றம்; அல்லது வெள்ளை மற்றும் கருப்பு, கருப்புடன் இலகுவான தோற்றம். கிராஃபைட் மற்றும் அம்பர் இலவசம். வெள்ளை மற்றும் கருப்பு Pro-வின் பகுதி, அல்லது சிறிய வீடியோக்களைப் பார்த்தால் ஒரு நாளுக்கு இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் நிறங்கள்.
-Graphite & Amber, selected	கிராஃபைட் மற்றும் அம்பர், தேர்ந்தெடுக்கப்பட்டது
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: கிராஃபைட் மற்றும் அம்பர், சூடான அம்பருடன் இருண்ட கண்ணாடி போன்ற தோற்றம்; அல்லது வெள்ளை மற்றும் கருப்பு, கருப்புடன் இலகுவான தோற்றம். கிராஃபைட் மற்றும் அம்பர் இலவசம். வெள்ளை மற்றும் கருப்பு Pro-வின் பகுதி, அல்லது சிறிய வீடியோக்களைப் பார்த்தால் ஒரு நாளுக்கு இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் நிறங்கள்.
+Charcoal & Amber, selected	கிராஃபைட் மற்றும் அம்பர், தேர்ந்தெடுக்கப்பட்டது
 White & Black, selected	வெள்ளை மற்றும் கருப்பு, தேர்ந்தெடுக்கப்பட்டது
 White & Black, part of Pro	வெள்ளை மற்றும் கருப்பு, Pro-வின் பகுதி
-Graphite & Amber and White & Black	கிராஃபைட் மற்றும் அம்பர், வெள்ளை மற்றும் கருப்பு
+Charcoal & Amber and White & Black	கிராஃபைட் மற்றும் அம்பர், வெள்ளை மற்றும் கருப்பு
 Start time	தொடங்கும் நேரம்
 End time	முடியும் நேரம்
 Hour	மணி
@@ -2314,11 +2308,11 @@ Its full length: {1}	இதன் முழு நீளம்: {1}
 “{1}” for {2} min, then “{3}”	“{1}” {2} நிமிடங்களுக்கு, பிறகு “{3}”
 Quiet until 9:00	9:00 வரை அமைதி
 Day alarms	நாளின் அலாரங்கள்
-Phone time and app limits	ஃபோன் நேரமும் ஆப் வரம்புகளும்
+Phone use and app limits	ஃபோன் நேரமும் ஆப் வரம்புகளும்
 Pause and lock apps	ஆப்களுக்கு இடைநிறுத்தமும் லாக்கும்
 Quiet phone	அமைதியான ஃபோன்
 Rings when each part of your day begins and asks one quick question.	உங்கள் நாளின் ஒவ்வொரு பகுதியும் தொடங்கும்போது ஒலித்து, ஒரு சிறு கேள்வி கேட்கும்.
-See where your phone time goes, and set a daily limit for any app.	உங்கள் ஃபோன் நேரம் எங்கே செல்கிறது என்று பார்த்து, எந்த ஆப்புக்கும் தினசரி வரம்பை அமைக்கலாம்.
+See where your phone use goes, and set a daily limit for any app.	உங்கள் ஃபோன் நேரம் எங்கே செல்கிறது என்று பார்த்து, எந்த ஆப்புக்கும் தினசரி வரம்பை அமைக்கலாம்.
 A pause before the apps that pull you away, and a lock when you need to focus.	உங்களை இழுத்துச் செல்லும் ஆப்களுக்கு முன் ஓர் இடைநிறுத்தம், கவனம் தேவைப்படும்போது ஒரு லாக்.
 Your whole day on the home screen and lock screen, with nothing else on it.	உங்கள் முழு நாளும் முகப்புத் திரையிலும் லாக் திரையிலும், வேறு எதுவும் இல்லாமல்.
 Silences your phone for the hours and slots you choose.	நீங்கள் தேர்ந்தெடுக்கும் மணிநேரங்களுக்கும் ஸ்லாட்களுக்கும் ஃபோனை அமைதியாக்கும்.
@@ -2405,7 +2399,7 @@ Phone, emergency calls, Settings and Dinacharya are never locked.	தொலை�
 Make it your home app, and the wallpaper. You can switch back to your old one any time	இதை உங்கள் முகப்பு ஆப்ஸாக்குங்கள், வால்பேப்பரையும். எப்போது வேண்டுமானாலும் பழையதற்குத் திரும்பலாம்
 This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.	இது உங்கள் நாள். அட்டையில் இப்போது என்ன நடக்கிறது என்று தெரியும். அதில் இடைவேளை, திட்டத்தை மாற்று, நேரத்தை சரிசெய் ஆகியவை இன்றைக்கு மட்டும் மாற்றும்; சேமித்த வழக்கம் அப்படியே இருக்கும்.
 This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.	இது உங்கள் சேமித்த வழக்கம். இங்கே செய்யும் மாற்றம் நீங்கள் மீண்டும் மாற்றும் வரை இருக்கும். இன்றைக்கு மட்டும் மாற்ற, முகப்பில் திட்டத்தை மாற்று பயன்படுத்துங்கள்.
-Here you see how your days went: what was done, what was missed, and where your phone time went.	உங்கள் நாட்கள் எப்படிப் போயின என்பதை இங்கே காணலாம்: என்ன முடிந்தது, எது விடுபட்டது, தொலைபேசி நேரம் எங்கே சென்றது.
+Here you see how your days went: what was done, what was missed, and where your phone use went.	உங்கள் நாட்கள் எப்படிப் போயின என்பதை இங்கே காணலாம்: என்ன முடிந்தது, எது விடுபட்டது, தொலைபேசி நேரம் எங்கே சென்றது.
 A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.	காப்புப்பிரதி உங்கள் வழக்கத்தையும் நாட்களையும் உங்கள் சொந்த Google Drive-இல் வைக்கும்; புதிய தொலைபேசி இது நின்ற இடத்திலிருந்து தொடங்கலாம்.
 Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.	இங்கே எதுவும் இறுதியானது அல்ல. அலாரம், பூட்டுகள், முகப்புத் திரை ஒவ்வொன்றுக்கும் தனிப் பகுதி உண்டு; ஒவ்வொன்றையும் மாற்றலாம் அல்லது அணைக்கலாம்.
 Got it	புரிந்தது

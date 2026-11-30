@@ -23,7 +23,7 @@ final class Features {
     static String title(int f) {
         switch (f) {
             case FeaturePlan.F_ALARMS: return "Day alarms";
-            case FeaturePlan.F_USAGE: return "Phone time and app limits";
+            case FeaturePlan.F_USAGE: return "Phone use and app limits";
             case FeaturePlan.F_FOCUS: return "Pause and lock apps";
             case FeaturePlan.F_HOME: return "Home screen and wallpaper";
             case FeaturePlan.F_QUIET: return "Quiet phone";
@@ -34,7 +34,7 @@ final class Features {
     static String tagline(int f) {
         switch (f) {
             case FeaturePlan.F_ALARMS: return "Rings when each part of your day begins and asks one quick question.";
-            case FeaturePlan.F_USAGE: return "See where your phone time goes, and set a daily limit for any app.";
+            case FeaturePlan.F_USAGE: return "See where your phone use goes, and set a daily limit for any app.";
             case FeaturePlan.F_FOCUS: return "A pause before the apps that pull you away, and a lock when you need to focus.";
             case FeaturePlan.F_HOME: return "Your whole day on the home screen and lock screen, with nothing else on it.";
             case FeaturePlan.F_QUIET: return "Silences your phone for the hours and slots you choose.";

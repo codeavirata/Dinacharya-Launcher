@@ -6,7 +6,7 @@ import java.util.List;
 /** What one day looked like: the plan as it ran, phone use, sleep, a score and suggestions. */
 public final class DayReport {
     public static final int KEPT = 0, CHANGED = 1, SKIPPED = 2, UNANSWERED = 3, UNTRACKED = 4, UPCOMING = 5;
-    public static final String[] STATUS_NAMES = {"Kept", "Changed", "Taken off", "No answer", "Not tracked", "Ahead"};
+    public static final String[] STATUS_NAMES = {"Kept", "Changed", "Skipped", "No answer", "Not tracked", "Ahead"};
 
     private static final String MAGIC = "DINAREPORT1";
 

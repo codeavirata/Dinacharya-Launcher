@@ -35,7 +35,7 @@ final class SleepPicker {
         row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         body.addView(row, Ui.wide(a, 14));
-        body.addView(Ui.label(a, "The previews show a sample day, not yours. Dusk hills and Aurora are part of Pro. Off keeps your day poster on the wallpaper at night.",
+        body.addView(Ui.label(a, "The previews show a sample day, not yours. Dusk hills and Aurora are part of Pro. Off keeps your day wallpaper on the wallpaper at night.",
                 12, Ui.MUTED, false), Ui.wide(a, 10));
         fill();
         load();

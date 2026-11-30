@@ -50,7 +50,7 @@ final class InsightsPage extends Page {
 
     @Override
     String hint() {
-        return "Here you see how your days went: what was done, what was missed, and where your phone time went.";
+        return "Here you see how your days went: what was done, what was missed, and where your phone use went.";
     }
 
     @Override
@@ -77,11 +77,11 @@ final class InsightsPage extends Page {
         LinearLayout rep = Ui.section(a, body, "Reports", "Every day, saved");
         rep.addView(a.note("When a day ends its report is saved on this phone: score, phone use by hour and app, time per type, "
                 + "sleep and every slot. Open any day to save or share it as a PDF."), Ui.wide(a, 4));
-        rep.addView(Ui.button(a, "Performance and reports", true, v -> {
+        rep.addView(Ui.button(a, "Open reports", true, v -> {
             try {
                 a.startActivity(new Intent(a, PerformanceActivity.class));
             } catch (RuntimeException e) {
-                a.toastText("Could not open Performance");
+                a.toastText("Could not open Insights");
             }
         }), Ui.wide(a, 12));
         a.addFooter(body);
@@ -302,7 +302,7 @@ final class InsightsPage extends Page {
     /** Phone use through the day by hour, and the apps used most. */
     private void addPhone(DayReport today, Routine m) {
         if (!today.phoneKnown) return;
-        LinearLayout card = Expander.card(a, phoneBox, "Phone today", Routine.formatDuration((int) (today.phoneMs / 60000L)),
+        LinearLayout card = Expander.card(a, phoneBox, "Phone use today", Routine.formatDuration((int) (today.phoneMs / 60000L)),
                 "Phone use by hour, and the apps used most", "ins_phone", false).body;
         String[] marks = new String[24];
         for (int i = 0; i < 24; i += 6) marks[i] = Routine.formatTime(minuteOf(today.startMs + i * 3600000L), m.fmt24);

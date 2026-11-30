@@ -106,7 +106,7 @@ final class SettingsPage extends Page {
         homeItem(home, Glyph.GEAR, "Shortcut", "What swiping left and right opens", LauncherSettingsActivity.SEC_HOME, "swipes");
         homeItem(home, Glyph.CHART, "App list", "Colours, text size and the keyboard in the list of all apps", LauncherSettingsActivity.SEC_HOME, "list");
         homeItem(home, Glyph.PERSON, "Hidden apps", "Apps kept out of the list of all apps", LauncherSettingsActivity.SEC_HOME, "hidden");
-        item(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone time, spacing", LOOK);
+        item(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone use, spacing", LOOK);
         LinearLayout focus = Ui.section(a, body, "Focus and locks", null);
         homeItem(focus, Glyph.TARGET, "Focus", "A short wait before apps open", LauncherSettingsActivity.SEC_FOCUS, "pauses");
         homeItem(focus, Glyph.SHIELD, "Locked apps", "Lock apps for a time", LauncherSettingsActivity.SEC_FOCUS, "locks");
@@ -274,7 +274,7 @@ final class SettingsPage extends Page {
         if (sel) title.addView(Ui.label(a, "✓", 14, Ui.TEAL_DARK, true));
         tile.addView(title, Ui.wide(a, 9));
         tile.addView(Ui.label(a, which == Ui.COLOURS_SYSTEM ? "Follows your phone" : which == Ui.COLOURS_PAPER ? "White & Black"
-                : which == Ui.COLOURS_LEMON ? "Lemon & Black" : "Graphite & Amber",
+                : which == Ui.COLOURS_LEMON ? "Lemon & Black" : "Charcoal & Amber",
                 12, Ui.MUTED, false), Ui.wide(a, 2));
         tile.setContentDescription(sel ? name + ", selected" : name);
         tile.setOnClickListener(v -> {
@@ -339,7 +339,7 @@ final class SettingsPage extends Page {
         bgPicker = new BackgroundPicker(a, Ui.section(a, body, "Background", null));
 
         final Accordion lookParts = new Accordion();   // only one of the cards below is open at a time
-        LinearLayout show = lookParts.add(Expander.card(a, body, "On the home screen", null, "Clock, phone screen time, the “Developed by” mark",
+        LinearLayout show = lookParts.add(Expander.card(a, body, "On the home screen", null, "Clock, phone use, the “Developed by” mark",
                 "look_show", false)).body;
         show.addView(Ui.toggle(a, "24-hour clock", r.fmt24, (b, on) -> {
             r.fmt24 = on;
@@ -351,7 +351,7 @@ final class SettingsPage extends Page {
             a.persist();
             a.previewChanged();
         }), Ui.wide(a, 0));
-        show.addView(Ui.toggle(a, "Show phone screen time today", r.showScreen, (b, on) -> {
+        show.addView(Ui.toggle(a, "Show phone use today", r.showScreen, (b, on) -> {
             r.showScreen = on;
             a.persist();
             if (on) preview.refreshScreen();
@@ -475,8 +475,8 @@ final class SettingsPage extends Page {
         boolean on = a.routine().showScreen;
         accessBtn.setVisibility(ok || !on ? View.GONE : View.VISIBLE);
         accessNote.setVisibility(on ? View.VISIBLE : View.GONE);
-        accessNote.setText(ok ? "Screen time is read on this phone only. Nothing is sent anywhere."
-                : "To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.");
+        accessNote.setText(ok ? "Phone use is read on this phone only. Nothing is sent anywhere."
+                : "To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.");
     }
 
     private void openUsageAccess() {
@@ -516,7 +516,7 @@ final class SettingsPage extends Page {
         header("Alarms");
         a.extras.buildAlarms(body);
         a.extras.refresh();
-        body.addView(a.note("Each slot has a bell on the Routine tab: switch it off for slots that should not ring."), Ui.wide(a, 12));
+        body.addView(a.note("Each slot has an alarm switch on the Routine tab: switch it off for slots that should not ring."), Ui.wide(a, 12));
         a.addFooter(body);
     }
 
@@ -546,7 +546,7 @@ final class SettingsPage extends Page {
             // assume no
         }
         LinearLayout card = Ui.section(a, body, "This phone", null);
-        perm(card, "Usage access", "Phone time on the home screen and in reports.", usage, () -> openUsageAccess());
+        perm(card, "Usage access", "Phone use on the home screen and in reports.", usage, () -> openUsageAccess());
         perm(card, "Notifications", "The alarm question, also on the lock screen.", notif, () -> {
             Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
             i.putExtra(Settings.EXTRA_APP_PACKAGE, a.getPackageName());
@@ -719,7 +719,7 @@ final class SettingsPage extends Page {
                         + "Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.",
                 "Open", homeSettings(LauncherSettingsActivity.SEC_HOME, "home"));
         no = topic(card, parts, no, "Routine and slots",
-                "Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. "
+                "Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. "
                         + "Wake-up and Sleep are always there, and a slot is at least 5 minutes. "
                         + "Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.",
                 "Open", () -> a.go(MainActivity.TAB_ROUTINE));
@@ -728,15 +728,15 @@ final class SettingsPage extends Page {
                         + "Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.",
                 "Open", () -> a.go(MainActivity.TAB_ROUTINE));
         no = topic(card, parts, no, "Alarms",
-                "Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. "
+                "Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. "
                         + "Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.",
                 "Open", () -> show(ALARMS));
         no = topic(card, parts, no, "Change plan",
-                "When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. "
+                "When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. "
                         + "Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.",
                 null, null);
         no = topic(card, parts, no, "Breaks and finishing early",
-                "Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. "
+                "Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. "
                         + "To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. "
                         + "Set it up: all of these are under the slot that is going on, on the Home tab.",
                 "Open", () -> a.go(MainActivity.TAB_HOME));
@@ -765,7 +765,7 @@ final class SettingsPage extends Page {
                         + "Set it up: open the Backup tab.",
                 "Open", () -> a.go(MainActivity.TAB_BACKUP));
         no = topic(card, parts, no, "Look, theme and language",
-                "Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "
+                "Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "
                         + "Set it up: Settings > Home screen > Home screen look, and Settings > Language.",
                 "Home screen look", () -> show(LOOK),
                 "Language", () -> LanguageDialog.show(a, Ui.dialogTheme()));

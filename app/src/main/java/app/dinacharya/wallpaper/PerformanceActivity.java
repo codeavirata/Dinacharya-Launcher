@@ -31,7 +31,7 @@ public class PerformanceActivity extends LangActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
 
-        TextView title = Ui.label(this, "Performance", 22, Ui.INK, true);
+        TextView title = Ui.label(this, "Insights", 22, Ui.INK, true);
         title.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 4));
         root.addView(title);
 
@@ -144,7 +144,7 @@ public class PerformanceActivity extends LangActivity {
     private void showToday(final DayReport r, boolean h24) {
         body.removeAllViews();
         if (!r.phoneKnown) {
-            Button grant = Ui.button(this, "Allow usage access to see phone time", false,
+            Button grant = Ui.button(this, "Allow usage access to see phone use", false,
                     v -> UsageAccess.ask(this));
             body.addView(grant, Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 4));
             ((LinearLayout.LayoutParams) grant.getLayoutParams()).setMargins(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 8));

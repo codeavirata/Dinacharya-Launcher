@@ -197,7 +197,7 @@ final class SlotSheets {
                 EarlyDialog.run(a, o, SlotActions.EARLY_NOW, 0, changed);
             }), Glass.wide(a, 22));
             if (fc.rest) {
-                first.addView(Glass.glass(a, "Take a rest", v -> restStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
+                first.addView(Glass.glass(a, "Take a break", v -> restStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
             }
             if (fc.newActivity) {
                 first.addView(Glass.glass(a, "New activity", v -> activityStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
@@ -208,7 +208,7 @@ final class SlotSheets {
         sheet.show();
     }
 
-    /** "Take a rest": the time that was left is rested for a while, and then the next slot starts. */
+    /** "Take a break": the time that was left is rested for a while, and then the next slot starts. */
     private static void restStep(final Activity a, final Glass.Sheet sheet, final View back, final EarlyFinish.Offer o, final Runnable changed) {
         final boolean h24 = Store.load(a).fmt24;
         final String next = o.titleNext.isEmpty() ? "the next slot" : o.titleNext;
@@ -229,7 +229,7 @@ final class SlotSheets {
         }), Glass.wide(a, 22));
         box.addView(Glass.quiet(a, "Back", v -> sheet.step("Finish “" + named(o.titleCur, Routine.TASK) + "”?", null, back)), Glass.wide(a, 4));
         draw.run();
-        sheet.step("Take a rest", "You have " + o.roomMin + " min left in “" + named(o.titleCur, Routine.TASK) + "”.", box);
+        sheet.step("Take a break", "You have " + o.roomMin + " min left in “" + named(o.titleCur, Routine.TASK) + "”.", box);
     }
 
     /** "New activity": something else begins now, in the time that was left and, if needed, in time taken from the next slot. */
@@ -443,7 +443,7 @@ final class SlotSheets {
         sheet.show();
     }
 
-    /** "Rest first": the slot starts after a rest of the minutes chosen with the round buttons; the alarm asks again then. */
+    /** "Break first": the slot starts after a rest of the minutes chosen with the round buttons; the alarm asks again then. */
     static void restFirstSheet(final Activity a, final String slotTitle, int initial, int room, final java.util.function.IntConsumer go) {
         if (room < SlotPlay.STEP) {
             say(a, "This slot is almost over");
@@ -451,7 +451,7 @@ final class SlotSheets {
         }
         final boolean h24 = Store.load(a).fmt24;
         final String title = slotTitle == null || slotTitle.isEmpty() ? "The slot" : slotTitle;
-        final Glass.Sheet sheet = new Glass.Sheet(a, "Rest first", "Rest for a while, then “" + title + "” starts. I will ask again then.");
+        final Glass.Sheet sheet = new Glass.Sheet(a, "Break first", "Rest for a while, then “" + title + "” starts. I will ask again then.");
         final Glass.Stepper st = new Glass.Stepper(a, initial, SlotPlay.STEP, room, SlotPlay.STEP, "min", null);
         final TextView caption = Glass.note(a, "");
         final Runnable draw = () -> caption.setText("Rest until " + clock(System.currentTimeMillis() + st.value() * 60000L, h24) + ".");

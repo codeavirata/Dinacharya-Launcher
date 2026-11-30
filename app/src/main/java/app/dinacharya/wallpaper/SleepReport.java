@@ -229,7 +229,7 @@ public final class SleepReport {
         r.planKept = 88;
         r.focus = 74;
         r.sleep = 86;
-        r.tips.add("Keep the phone out of reach during Study. Most of today's phone time came after 8 pm.");
+        r.tips.add("Keep the phone out of reach during Study. Most of today's phone use came after 8 pm.");
         List<Use> uses = new ArrayList<>();
         uses.add(new Use("YouTube", 58 * min, false, false));
         uses.add(new Use("WhatsApp", 41 * min, true, false));

@@ -34,7 +34,7 @@ final class LibrarySettings {
         this.part = part;
         LinearLayout body = part.body;
         body.addView(Ui.label(a, "For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no "
-                + "sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, "
+                + "sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, "
                 + "and groups of apps set to lock in library mode are locked.", 13, Ui.MUTED, false), Ui.wide(a, 4));
         status = Ui.label(a, "", 15, Ui.INK, true);
         body.addView(status, Ui.wide(a, 10));

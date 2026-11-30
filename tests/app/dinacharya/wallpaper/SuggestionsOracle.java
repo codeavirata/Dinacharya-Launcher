@@ -41,7 +41,7 @@ public final class SuggestionsOracle {
 
         // Setup first: without these the app cannot measure much.
         if (ref != null && !ref.alarmsOn) tips.add("Turn on alarms so the app can see which slots you keep.");
-        if (ref != null && !ref.phoneKnown) tips.add("Allow usage access to see your phone time and the apps behind it.");
+        if (ref != null && !ref.phoneKnown) tips.add("Allow usage access to see your phone use and the apps behind it.");
 
         // Slots you often take off or rename.
         Map<String, int[]> skipped = new HashMap<>();
@@ -123,7 +123,7 @@ public final class SuggestionsOracle {
             DayReport.App top = ref.apps.get(0);
             if (top.ms >= 60 * 60000L && top.ms >= 0.4 * ref.phoneMs) {
                 tips.add(top.name + " took " + dur(top.ms) + ", " + Math.round(100.0 * top.ms / ref.phoneMs)
-                        + "% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.");
+                        + "% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.");
             }
         }
         // The home screen's focus pauses.

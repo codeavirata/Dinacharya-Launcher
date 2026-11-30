@@ -20,7 +20,7 @@ Save new name for today	আজকের জন্য নতুন নাম স�
 Type a name, or choose Take it off	একটি নাম লিখুন, অথবা “সরিয়ে দিন” বেছে নিন
 Changed for today: {1}	আজকের জন্য বদলানো হয়েছে: {1}
 Take it off for today	আজকের জন্য সরিয়ে দিন
-Taken off for today	আজকের জন্য সরানো হয়েছে
+Skipped for today	আজকের জন্য সরানো হয়েছে
 Back	পিছনে
 Asking again	আবার জিজ্ঞেস করা হচ্ছে
 Time to sleep	ঘুমের সময়
@@ -190,8 +190,8 @@ Upload failed (no file id)	আপলোড ব্যর্থ (ফাইল ID �
 Download failed	ডাউনলোড ব্যর্থ
 Could not delete the old backup	পুরনো ব্যাকআপ মোছা যায়নি
 Could not read your Google account	আপনার Google অ্যাকাউন্ট পড়া যায়নি
-every saved day in Performance	পারফরম্যান্সে প্রতিটি সংরক্ষিত দিন
-the week view in Performance	পারফরম্যান্সে সপ্তাহের দৃশ্য
+every saved day in Insights	পারফরম্যান্সে প্রতিটি সংরক্ষিত দিন
+the week view in Insights	পারফরম্যান্সে সপ্তাহের দৃশ্য
 pauses for more than {1} apps	{1}-এর বেশি অ্যাপের জন্য বিরতি
 strict pauses	কঠোর বিরতি
 daily limits on pauses	বিরতির দৈনিক সীমা
@@ -204,8 +204,8 @@ daily goals	দৈনিক লক্ষ্য
 the Sunset colour look	সানসেট কালার লুক
 the Ocean colour look	ওশন কালার লুক
 the Graphite colour look	গ্র্যাফাইট কালার লুক
-Performance: every saved day	পারফরম্যান্স: প্রতিটি সংরক্ষিত দিন
-Performance: the week view	পারফরম্যান্স: সপ্তাহের দৃশ্য
+Insights: every saved day	পারফরম্যান্স: প্রতিটি সংরক্ষিত দিন
+Insights: the week view	পারফরম্যান্স: সপ্তাহের দৃশ্য
 Pauses: more than {1} apps	বিরতি: {1}-এর বেশি অ্যাপ
 Pauses: strict	বিরতি: কঠোর
 Pauses: daily limits	বিরতি: দৈনিক সীমা
@@ -232,7 +232,7 @@ Goals	লক্ষ্য
 Sunset look	সূর্যাস্ত লুক
 Ocean look	সমুদ্র লুক
 Graphite look	গ্রাফাইট লুক
-Performance	পারফরম্যান্স
+Insights	পারফরম্যান্স
 Pauses	বিরতি
 Locks	লক
 Looks	লুক
@@ -245,7 +245,7 @@ everything in {1}	{1}-এর সবকিছু
 Open until {1}	{1} পর্যন্ত খোলা
 Kept	মানা হয়েছে
 Changed	বদলানো হয়েছে
-Taken off	সরানো হয়েছে
+Skipped	সরানো হয়েছে
 No answer	উত্তর নেই
 Not tracked	নথিভুক্ত নয়
 Ahead	এগিয়ে
@@ -257,14 +257,14 @@ Tomorrow	আগামীকাল
 {1} starts at {2} instead of {3}	{1} {3}-এর বদলে {2}-এ শুরু হয়
 (slots covered by the extra sleep are dropped)	(বাড়তি ঘুমের মধ্যে পড়া স্লট বাদ যায়)
 (the morning moves later, bedtime stays)	(সকাল দেরিতে হয়, ঘুমের সময় একই থাকে)
-{1} is taken off	{1} সরিয়ে দেওয়া হয়েছে
+{1} is skipped	{1} সরিয়ে দেওয়া হয়েছে
 {1} is called “{2}”	{1}-এর নাম “{2}”
 Changed for today only	শুধু আজকের জন্য বদলানো হয়েছে
 Your saved routine is untouched. These end by themselves.	আপনার সংরক্ষিত রুটিন অক্ষত আছে। এই বদলগুলো নিজে থেকেই শেষ হয়ে যায়।
 Undo today’s changes	আজকের বদল ফিরিয়ে নিন
 A nudge at every slot	প্রতিটি স্লটে একটি মৃদু মনে করিয়ে দেওয়া
 Remind me with an alarm	অ্যালার্ম দিয়ে আমাকে মনে করিয়ে দিন
-An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.	স্লট শুরু হলে অ্যালার্ম বাজে। থামাতে আপনি জানান পরিকল্পনা মতো চলবেন নাকি বদল চান (আজকের জন্য নতুন নাম, অথবা স্লট সরিয়ে দেওয়া)। ঘুমের সময় এটি জিজ্ঞেস করে আপনি ঘুমাতে যাচ্ছেন কি না এবং কখন উঠতে চান। রুটিন ট্যাবের ঘণ্টা দিয়ে আপনি আলাদা আলাদা স্লটের অ্যালার্ম বন্ধ করতে পারেন।
+An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the alarm switch on the Routine tab.	স্লট শুরু হলে অ্যালার্ম বাজে। থামাতে আপনি জানান পরিকল্পনা মতো চলবেন নাকি বদল চান (আজকের জন্য নতুন নাম, অথবা স্লট সরিয়ে দেওয়া)। ঘুমের সময় এটি জিজ্ঞেস করে আপনি ঘুমাতে যাচ্ছেন কি না এবং কখন উঠতে চান। রুটিন ট্যাবের ঘণ্টা দিয়ে আপনি আলাদা আলাদা স্লটের অ্যালার্ম বন্ধ করতে পারেন।
 Ring a test alarm in 10 seconds	10 সেকেন্ডে টেস্ট অ্যালার্ম বাজান
 The test goes the same way as a real alarm. Lock the phone first to see it as it will be.	টেস্টটি আসল অ্যালার্মের মতোই চলে। আসল রূপে দেখতে আগে ফোন লক করুন।
 Is the phone ready?	ফোন কি তৈরি?
@@ -292,7 +292,7 @@ Last alarm Android gave the app: {1}	\nAndroid অ্যাপকে যে শ�
 . Ringing did not start. Copy the problem report from Settings > Help and send it.	বাজা শুরু হয়নি। সেটিংস > সাহায্য থেকে সমস্যার রিপোর্ট কপি করে পাঠান।
 No alarm has reached the app yet. Try the test alarm.	\nএখনও কোনো অ্যালার্ম অ্যাপ পর্যন্ত পৌঁছায়নি। টেস্ট অ্যালার্ম চেষ্টা করুন।
 Alarm details unavailable.	অ্যালার্মের তথ্য পাওয়া যাচ্ছে না।
-No alarm is planned (all slots have their bell switched off).	কোনো অ্যালার্ম ঠিক করা নেই (সব স্লটের ঘণ্টা বন্ধ)।
+No alarm is planned (all slots have their alarm switched off).	কোনো অ্যালার্ম ঠিক করা নেই (সব স্লটের ঘণ্টা বন্ধ)।
 Next alarm: {1}  ·  {2}	পরের অ্যালার্ম: {1}  ·  {2}
 Untitled	শিরোনামহীন
 Open	খুলুন
@@ -302,7 +302,7 @@ What your days are telling you	আপনার দিনগুলো আপন�
 Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.	আপনার নিজের দিনগুলো থেকে, সহজ নিয়মে, এই ফোনেই তৈরি হয়। কোনো AI পরিষেবা নেই, ফোন থেকে কিছু বাইরে যায় না।
 Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.	প্রথম পুরো দিন শেষ হলে নোট দেখা যাবে। অ্যালার্ম ও ব্যবহারের অ্যাক্সেস চালু করুন, যাতে অ্যাপ দেখতে পারে দিনটি কেমন গেল।
 Nothing to flag. Keep going.	বলার মতো কিছু নেই। চালিয়ে যান।
-Open Performance	পারফরম্যান্স খুলুন
+Open Insights	পারফরম্যান্স খুলুন
 No daily limit	দৈনিক কোনো সীমা নেই
 {1} min a day	দিনে {1} মিনিট
 {1} h	{1} ঘণ্টা
@@ -418,7 +418,7 @@ The alarm set for {1} never reached the app. The phone may be stopping it.	{1}-�
 Fix now	এখনই ঠিক করুন
 Next alarm	পরের অ্যালার্ম
 None planned	কিছু ঠিক করা নেই
-Every slot has its bell off.	প্রতিটি স্লটের ঘণ্টা বন্ধ।
+Every slot has its alarm off.	প্রতিটি স্লটের ঘণ্টা বন্ধ।
 Test	টেস্ট
 Tip: allow background use so alarms are never late. Tap to open.	পরামর্শ: ব্যাকগ্রাউন্ড ব্যবহারের অনুমতি দিন, যাতে অ্যালার্ম কখনও দেরিতে না বাজে। খুলতে ট্যাপ করুন।
 Today's goals	আজকের লক্ষ্য
@@ -433,12 +433,10 @@ The Home button now opens another launcher. This happens after an update or a re
 Make it my home app	এটিকে আমার হোম অ্যাপ করুন
 Stop asking	আর জিজ্ঞাসা করবেন না
 Open Settings, then Apps, Default apps, Home app	সেটিংস, তারপর অ্যাপ, ডিফল্ট অ্যাপ, হোম অ্যাপ খুলুন
-Insights	ইনসাইটস
 How your days are going	আপনার দিনগুলো কেমন যাচ্ছে
 Reports	রিপোর্ট
 Every day, saved	প্রতিদিন, সংরক্ষিত
-Performance and reports	পারফরম্যান্স ও রিপোর্ট
-Could not open Performance	পারফরম্যান্স খোলা যায়নি
+Could not open Insights	পারফরম্যান্স খোলা যায়নি
 Today so far	আজ এখন পর্যন্ত
 Plan kept	পরিকল্পনা মেনেছেন
 Focus	ফোকাস
@@ -649,7 +647,7 @@ Reading your day…	আপনার দিন পড়া হচ্ছে…
 The weekly view is part of Pro	সাপ্তাহিক ভিউ Pro-এর অংশ
 The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.	সপ্তাহের চার্ট, আপনার গড় স্কোর এবং তা থেকে পাওয়া টিপস। আজ ও গত {1} দিন বিনামূল্যে থাকে।
 Could not read the day: {1}	দিনটি পড়া যায়নি: {1}
-Allow usage access to see phone time	ফোনের সময় দেখতে ব্যবহারের অ্যাক্সেস দিন
+Allow usage access to see phone use	ফোনের সময় দেখতে ব্যবহারের অ্যাক্সেস দিন
 Save PDF	PDF সংরক্ষণ করুন
 Share PDF	PDF শেয়ার করুন
 No finished days yet. After your first full day, a report is saved here and the week chart starts.	এখনও কোনো পুরো দিন শেষ হয়নি। প্রথম পুরো দিনের পর একটি রিপোর্ট এখানে সংরক্ষিত হয় এবং সপ্তাহের চার্ট শুরু হয়।
@@ -709,8 +707,7 @@ WAKE {1}   FIRST TASK {2}   {3}	জাগা {1}   প্রথম কাজ {2}
 BED	ঘুম
 END	শেষ
 PHONE TODAY	আজ ফোন
-TAKEN OFF	বাদ দেওয়া
-TODAY ONLY	শুধু আজ
+Today only	শুধু আজ
 NOW  ·  {1} left	এখন  ·  {1} বাকি
 The purchase did not go through. You were not charged.	কেনাকাটা সম্পূর্ণ হয়নি। আপনার কাছ থেকে কোনো টাকা নেওয়া হয়নি।
 Thank you! Dinacharya Pro is on.	ধন্যবাদ! Dinacharya Pro চালু হয়েছে।
@@ -776,7 +773,7 @@ DAILY REPORT	দৈনিক রিপোর্ট
 {1} to {2}   ·   {3}	{1} থেকে {2}   ·   {3}
 Updated {1}	{1}-এ আপডেট হয়েছে
 How the score is made	স্কোর কীভাবে তৈরি হয়
-{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.	{5}টি স্লটের মধ্যে {1}টি রাখা হয়েছে, {2}টি বদলেছে, {3}টি বাদ গেছে, {4}টির উত্তর দেওয়া হয়নি।
+{1} kept, {2} changed, {3} skipped, {4} not answered, out of {5} slots.	{5}টি স্লটের মধ্যে {1}টি রাখা হয়েছে, {2}টি বদলেছে, {3}টি বাদ গেছে, {4}টির উত্তর দেওয়া হয়নি।
 No slot has been answered yet.	এখনও কোনো স্লটের উত্তর দেওয়া হয়নি।
 Turn on alarms to measure this.	এটি মাপতে অ্যালার্ম চালু করুন।
 Phone in use for {1}% of task time ({2} of {3}).	কাজের সময়ের {1}% ফোন ব্যবহার হয়েছে ({3}-এর মধ্যে {2})।
@@ -825,7 +822,7 @@ Average score	গড় স্কোর
 Phone per day	দিনপ্রতি ফোন
 Late to bed, average	দেরিতে শোয়া, গড়
 Daily score	দৈনিক স্কোর
-Phone time per day	দিনপ্রতি ফোন সময়
+Phone use per day	দিনপ্রতি ফোন সময়
 Most reliable: {1}, kept {2}% of the time.	সবচেয়ে নির্ভরযোগ্য: {1}, {2}% সময় রাখা হয়েছে।
 Needs attention: {1}, kept {2}% of the time.	মনোযোগ দরকার: {1}, {2}% সময় রাখা হয়েছে।
 Days with a score of 70 or more: {1} of {2}.	70 বা তার বেশি স্কোরের দিন: {2}-এর মধ্যে {1}।
@@ -879,9 +876,9 @@ Paste from web app	ওয়েব অ্যাপ থেকে পেস্ট 
 Reset to sample	নমুনায় রিসেট করুন
 Activity types	কার্যকলাপের ধরন
 Give a slot a type	স্লটকে একটি ধরন দিন
-A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	ধরন হলো কোনো মূল শ্রেণির ভেতরের কার্যকলাপের একটি রকম, যেমন কাজের ভেতরে পড়াশোনা। যেকোনো স্লটে এটি বেছে নিন। হোম স্ক্রিন এটি স্লটের নামের নিচে দেখায়; রিপোর্ট ও লক্ষ্য এটি গণনা করে। কোনো ধরন সরাতে সেটিতে ট্যাপ করুন।
-The bells on the slots below will not ring until you turn alarms on.	অ্যালার্ম চালু না করা পর্যন্ত নিচের স্লটগুলোর ঘণ্টা বাজবে না।
-Turn them on so the bells on your slots ring when a slot starts?	স্লট শুরু হলে আপনার স্লটের ঘণ্টা বাজার জন্য সেগুলো চালু করবেন?
+An activity type is a kind of activity inside a category, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	ধরন হলো কোনো মূল শ্রেণির ভেতরের কার্যকলাপের একটি রকম, যেমন কাজের ভেতরে পড়াশোনা। যেকোনো স্লটে এটি বেছে নিন। হোম স্ক্রিন এটি স্লটের নামের নিচে দেখায়; রিপোর্ট ও লক্ষ্য এটি গণনা করে। কোনো ধরন সরাতে সেটিতে ট্যাপ করুন।
+The alarms on the slots below will not ring until you turn alarms on.	অ্যালার্ম চালু না করা পর্যন্ত নিচের স্লটগুলোর ঘণ্টা বাজবে না।
+Turn them on so the alarms on your slots ring when a slot starts?	স্লট শুরু হলে আপনার স্লটের ঘণ্টা বাজার জন্য সেগুলো চালু করবেন?
 ＋ New	＋ নতুন
 ＋ Weekend routine	＋ সপ্তাহান্তের রুটিন
 Want a different day on weekends or exam days? Add another routine and pick its days.	সপ্তাহান্ত বা পরীক্ষার দিনের জন্য আলাদা দিন চান? আরেকটি রুটিন যোগ করুন এবং তার দিনগুলো বেছে নিন।
@@ -986,7 +983,7 @@ Swipes, look, pause rules, hidden apps	সোয়াইপ, লুক, বি�
 Permissions and settings the app needs, with a tick for each	অ্যাপের দরকারি অনুমতি ও সেটিংস, প্রতিটির পাশে টিক সহ
 Home screen look and alarms	হোম স্ক্রিনের লুক ও অ্যালার্ম
 Home screen look	হোম স্ক্রিনের লুক
-Colours, clock, phone time, spacing	রং, ঘড়ি, ফোনের সময়, ফাঁক
+Colours, clock, phone use, spacing	রং, ঘড়ি, ফোনের সময়, ফাঁক
 On or off, test alarm, phone checklist	চালু বা বন্ধ, টেস্ট অ্যালার্ম, ফোনের চেকলিস্ট
 Permissions	অনুমতি
 What the app may do, and why	অ্যাপ কী করতে পারে, এবং কেন
@@ -1004,7 +1001,7 @@ Colours	রং
 On the home screen	হোম স্ক্রিনে
 24-hour clock	24 ঘণ্টার ঘড়ি
 Show the time	সময় দেখান
-Show phone screen time today	আজকের ফোনের স্ক্রিন টাইম দেখান
+Show phone use today	আজকের ফোনের স্ক্রিন টাইম দেখান
 Allow usage access	ইউসেজ অ্যাক্সেসের অনুমতি দিন
 Show “Developed by” mark	“Developed by” চিহ্ন দেখান
 Spacing	ফাঁক
@@ -1012,12 +1009,12 @@ Space at top	উপরের ফাঁকা জায়গা
 Space at bottom	নিচের ফাঁকা জায়গা
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	আপনার লক স্ক্রিনে বড় ঘড়ি দেখালে উপরে ফাঁকা জায়গা বাড়ান, আর অ্যাপ ডকের জন্য নিচে।
 The {1} colours	{1} রং
-Screen time is read on this phone only. Nothing is sent anywhere.	স্ক্রিন টাইম শুধু এই ফোনেই পড়া হয়। কিছুই কোথাও পাঠানো হয় না।
-To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	স্ক্রিন টাইম দেখাতে Android-এর আপনার অনুমতি দরকার। বোতামে ট্যাপ করুন, তালিকায় Dinacharya Launcher খুঁজে সেটি চালু করুন।
+Phone use is read on this phone only. Nothing is sent anywhere.	স্ক্রিন টাইম শুধু এই ফোনেই পড়া হয়। কিছুই কোথাও পাঠানো হয় না।
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	স্ক্রিন টাইম দেখাতে Android-এর আপনার অনুমতি দরকার। বোতামে ট্যাপ করুন, তালিকায় Dinacharya Launcher খুঁজে সেটি চালু করুন।
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	অ্যাপটিকে সমর্থন করার জন্য ধন্যবাদ।
 This phone	এই ফোন
-Phone time on the home screen and in reports.	হোম স্ক্রিনে ও রিপোর্টে ফোনের সময়।
+Phone use on the home screen and in reports.	হোম স্ক্রিনে ও রিপোর্টে ফোনের সময়।
 The alarm question, also on the lock screen.	অ্যালার্মের প্রশ্ন, লক স্ক্রিনেও।
 Rings at the exact minute a slot starts.	স্লট শুরু হওয়ার ঠিক মিনিটে বাজে।
 Keeps alarms and backups on time on phones that stop apps.	যেসব ফোন অ্যাপ বন্ধ করে দেয় সেখানে অ্যালার্ম ও ব্যাকআপ ঠিক সময়ে রাখে।
@@ -1067,13 +1064,13 @@ Almost on: allow Display over other apps below.	প্রায় চালু:
 Almost on: allow the two things below.	প্রায় চালু: নিচের দুটি জিনিসের অনুমতি দিন।
 Off. Locks and pauses work when you open an app from this home screen.	বন্ধ। এই হোম স্ক্রিন থেকে অ্যাপ খুললেই শুধু লক ও বিরতি কাজ করে।
 Turn on alarms so the app can see which slots you keep.	অ্যালার্ম চালু করুন, যাতে অ্যাপ দেখতে পারে আপনি কোন স্লটগুলো মেনে চলেন।
-Allow usage access to see your phone time and the apps behind it.	আপনার ফোনের সময় এবং তার পেছনের অ্যাপগুলো দেখতে ইউসেজ অ্যাক্সেসের অনুমতি দিন।
+Allow usage access to see your phone use and the apps behind it.	আপনার ফোনের সময় এবং তার পেছনের অ্যাপগুলো দেখতে ইউসেজ অ্যাক্সেসের অনুমতি দিন।
 You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.	গত {3} দিনের মধ্যে {2} দিন আপনি {1} বাদ দিয়েছেন। এটি ছোট করুন, অথবা শান্ত কোনো সময়ে সরিয়ে নিন।
 You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.	আপনি {3} দিন {1}-এর নাম বদলে {2} করেছেন। রুটিনে এটি বদলান, যাতে পরিকল্পনা আপনার দিনের সঙ্গে মেলে।
 You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.	গত {2} রাতে আপনি গড়ে প্রায় {1} দেরিতে ঘুমিয়েছেন। অ্যাপে ঘুমানো ও ওঠার সময় পিছিয়ে দিন, অথবা ঘুমের প্রস্তুতি আরও আগে শুরু করুন।
 You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.	{2}-এর সময় আপনি ফোনে {1} কাটিয়েছেন (ব্লকের {3}%)। সেই ব্লকে ফোন অন্য ঘরে রাখুন।
 You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.	ঘুমানোর আগের ঘণ্টায় আপনি {1} ফোন ব্যবহার করেছেন। স্ক্রিনহীন এক ঘণ্টা ঘুম আসতে সাহায্য করে।
-{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} নিয়েছে {2}, আপনার ফোনের সময়ের {3}%। সেটিংস > হোম স্ক্রিনে, অথবা Android-এর ডিজিটাল ওয়েলবিইং-এ এর জন্য দৈনিক সীমা ঠিক করুন।
+{1} took {2}, {3}% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} নিয়েছে {2}, আপনার ফোনের সময়ের {3}%। সেটিংস > হোম স্ক্রিনে, অথবা Android-এর ডিজিটাল ওয়েলবিইং-এ এর জন্য দৈনিক সীমা ঠিক করুন।
 an app	একটি অ্যাপ
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.	হোম স্ক্রিন আপনাকে {1} বার থামিয়েছে এবং আপনি তবুও {2} বার অ্যাপ খুলেছেন; {3} আপনাকে সবচেয়ে বেশি টেনেছে। সেটিংস > হোম স্ক্রিনে এটিকে কঠোর করুন, অথবা দৈনিক সীমা দিন।
 You stopped yourself {1} times at the home screen. That is focus working.	আপনি হোম স্ক্রিনে {1} বার নিজেকে থামিয়েছেন। এটাই ফোকাসের কাজ।
@@ -1104,7 +1101,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	প্রতিটি স্লট শুরু হলে বাজতে পারে এবং একটি প্রশ্ন করতে পারে: চালিয়ে যাবেন, নাকি পরিকল্পনা বদলাবেন? ঘুমানোর সময় এটি জিজ্ঞেস করে আপনি কখন ঘুমিয়েছিলেন, আর আপনার আরও সময় লাগলে ঘুমের কতটা খরচ হবে তা জানায়। প্রশ্নটি নিজে থেকেই আসে, এবং ফোন জাগালে বা হোম স্ক্রিনে ফিরে এলে আবার আসে।
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	যে অ্যাপগুলো আপনাকে সরিয়ে নেয় সেগুলো বেছে নিন। ফোকাসের সময় সেগুলো খোলার আগে কয়েক সেকেন্ড অপেক্ষা করে, আর আপনি সবসময় তবুও খুলতে পারেন। বিনামূল্যে: দুটি অ্যাপ। Pro: যেকোনো সংখ্যক, কঠোর বিরতি, দৈনিক সীমা, আর মজার বিরতি: একটি দ্রুত যোগফল, টাইপ করার একটি বাক্য, ধীর শ্বাস, অথবা কেন খুলছেন তা বলা।
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	যে অ্যাপগুলো আপনার সময় খেয়ে ফেলে সেগুলো আপনার বেছে নেওয়া ঘণ্টার জন্য বন্ধ করুন: প্রতিদিন বা কয়েক দিন, অথবা শুধু পরের এক ঘণ্টার জন্য। লক করা অ্যাপ তালিকায় ধূসর দেখায়, আর লক স্ক্রিন দেখায় সেটি আবার কখন খুলবে। আধ মিনিট অপেক্ষা করে একটি বাক্য টাইপ করে আপনি লক ভাঙতে পারেন। বিনামূল্যে: দুটি অ্যাপ লক করুন। Pro: অ্যাপের গ্রুপ, যত খুশি লক, আর কঠোর লক যা ভাঙা যায় না। এটি হোম সেটিংসে সেট করুন।
-A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	প্রতিটি দিনের স্কোর, ঘণ্টা ও অ্যাপ অনুযায়ী ফোনের সময়, স্ট্রিকসহ লক্ষ্য, আর সহজ পরামর্শ। আজ ও গত তিন দিন বিনামূল্যে, এবং প্রতিটি PDF হিসেবে সংরক্ষণ করা যায়। Pro-তে প্রতিটি সংরক্ষিত দিন ও সাপ্তাহিক ভিউ যোগ হয়।
+A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	প্রতিটি দিনের স্কোর, ঘণ্টা ও অ্যাপ অনুযায়ী ফোনের সময়, স্ট্রিকসহ লক্ষ্য, আর সহজ পরামর্শ। আজ ও গত তিন দিন বিনামূল্যে, এবং প্রতিটি PDF হিসেবে সংরক্ষণ করা যায়। Pro-তে প্রতিটি সংরক্ষিত দিন ও সাপ্তাহিক ভিউ যোগ হয়।
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	নিজের Drive-এর ব্যক্তিগত জায়গায় ব্যাকআপ নিতে Google দিয়ে সাইন ইন করুন, আর নতুন ফোনে রিস্টোর করুন। হোম সেটিংস, আপনার রুটিন ও আপনার রিপোর্ট সবই এতে আছে।
 The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Dinacharya Launcher-র লাইভ ওয়ালপেপার সময়, তারিখ ও আপনার দিনের প্রতিটি স্লট দেখায়, আপনি যে স্লটে আছেন সেটি হাইলাইট করে, এবং নিজেকে হালনাগাদ রাখে। এটি হোম স্ক্রিনের সঙ্গে আসে: Dinacharya Launcher Android-কে এটি বসাতে বলে আর আপনি একবার নিশ্চিত করেন, তাই এটি আপনার লক স্ক্রিনে ও সাম্প্রতিক অ্যাপেও দেখা যায়।
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	সেটআপে এখনো যা বাকি আছে তা এখানে তালিকায় আছে। আপনি এখন এটি বাদ দিয়ে পরে সেটিংস থেকে ফিরে আসতে পারেন।
@@ -1113,7 +1110,7 @@ Next	পরবর্তী
 {1} of {2}	{2}টির মধ্যে {1}
 Everything is set	সবকিছু সেট
 Your phone is ready.	আপনার ফোন তৈরি।
-Phone today  2h 05m	আজ ফোন  2ঘ 05মি
+Phone use today  2h 05m	আজ ফোন  2ঘ 05মি
 Wake up	ঘুম থেকে উঠুন
 Books	বই
 Calculator	ক্যালকুলেটর
@@ -1161,7 +1158,7 @@ All saved days	সব সংরক্ষিত দিন
 Weekly view	সাপ্তাহিক ভিউ
 Monthly or once, or a short video for a day	প্রতি মাসে বা একবার, অথবা একদিনের জন্য একটি ছোট ভিডিও
 Time, date	সময়, তারিখ
-and phone time	এবং ফোনের সময়
+and phone use	এবং ফোনের সময়
 The slot you	আপনি যে
 are in	স্লটে আছেন
 Every slot	আপনার দিনের
@@ -1328,12 +1325,12 @@ The wake-up alarm rang for half an hour. Your schedule was not changed.	ঘু�
 Made: {1}	তৈরি: {1}
 video:	 ভিডিও: 
 videos:	 ভিডিও: 
-A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.	শব্দহীন বিজ্ঞপ্তি প্রশ্নটি পর্দায় দেখায়, “এখনই শুরু করুন” ও “10 মিনিটে” বোতাম সহ — কোনো শব্দ নেই, কম্পনও নেই। ওই স্লটগুলোর জন্য কিছুই না দেখতে চাইলে এটি বন্ধ করুন। প্রতিটি স্লটের নিজস্ব পছন্দ আছে: রিং, কম্পন, শব্দহীন বা কিছুই না — রুটিন ট্যাবে তার ঘণ্টার নিচে।
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	রুটিন ট্যাবে কোনো স্লটের ঘণ্টা থেকে সেটিকে আপনার দিন-শুরুর অ্যালার্ম হিসেবে বেছে নিন। এটি দিনের প্রথম অ্যালার্ম হতে হবে। আপনি দিন শুরু না করা বা পিছিয়ে না দেওয়া পর্যন্ত এটি বাজতে থাকে, আর পিছিয়ে দেওয়ার আগে আপনাকে আপনার বেছে নেওয়া একটি লাইন পড়তে হয়।
+A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its alarm switch on the Routine tab.	শব্দহীন বিজ্ঞপ্তি প্রশ্নটি পর্দায় দেখায়, “এখনই শুরু করুন” ও “10 মিনিটে” বোতাম সহ — কোনো শব্দ নেই, কম্পনও নেই। ওই স্লটগুলোর জন্য কিছুই না দেখতে চাইলে এটি বন্ধ করুন। প্রতিটি স্লটের নিজস্ব পছন্দ আছে: রিং, কম্পন, শব্দহীন বা কিছুই না — রুটিন ট্যাবে তার ঘণ্টার নিচে।
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	রুটিন ট্যাবে কোনো স্লটের ঘণ্টা থেকে সেটিকে আপনার দিন-শুরুর অ্যালার্ম হিসেবে বেছে নিন। এটি দিনের প্রথম অ্যালার্ম হতে হবে। আপনি দিন শুরু না করা বা পিছিয়ে না দেওয়া পর্যন্ত এটি বাজতে থাকে, আর পিছিয়ে দেওয়ার আগে আপনাকে আপনার বেছে নেওয়া একটি লাইন পড়তে হয়।
 Shown before you put the start off:  “{1}”	শুরু পিছিয়ে দেওয়ার আগে দেখানো হবে:  “{1}”
 Slots without a sound	শব্দহীন স্লট
 Ask me about slots set to a silent notification	শব্দহীন বিজ্ঞপ্তি দেওয়া স্লট নিয়ে আমাকে জিজ্ঞাসা করুন
-Start-of-day alarm	দিন-শুরুর অ্যালার্ম
+Wake-up alarm	দিন-শুরুর অ্যালার্ম
 Put the start off by	শুরু এতটা পিছিয়ে দিন
 Challenge before putting it off	পিছিয়ে দেওয়ার আগে চ্যালেঞ্জ
 No challenge	কোনো চ্যালেঞ্জ নয়
@@ -1361,7 +1358,7 @@ ON A BREAK	ব্রেকে
 Tap it to add a to-do list for it.	এর জন্য করণীয় তালিকা যোগ করতে এতে ট্যাপ করুন।
 Take a break	ব্রেক নিন
 To-do	করণীয় তালিকা
-This slot is taken off, so it has no to-do list	এই স্লট সরিয়ে দেওয়া হয়েছে, তাই এর কোনো করণীয় তালিকা নেই
+This slot is skipped, so it has no to-do list	এই স্লট সরিয়ে দেওয়া হয়েছে, তাই এর কোনো করণীয় তালিকা নেই
 This slot is almost over	এই স্লট প্রায় শেষ
 Until this slot ends	এই স্লট শেষ হওয়া পর্যন্ত
 How long a break?	কতক্ষণের ব্রেক?
@@ -1384,14 +1381,13 @@ Start put off	শুরু পিছিয়েছে
 Given to the slot before	আগের স্লটকে দেওয়া হয়েছে
 Carried on past its end	শেষের পরেও চলেছে
 Tap to show or hide the apps used in this slot.	এই স্লটে ব্যবহৃত অ্যাপ দেখাতে বা লুকাতে ট্যাপ করুন।
-Phone today	আজ ফোন
+Phone use today	আজ ফোন
 Apps used most	সবচেয়ে বেশি ব্যবহৃত অ্যাপ
 No app used	কোনো অ্যাপ ব্যবহার হয়নি
 Change the goal	লক্ষ্য বদলান
 All your goals	আপনার সব লক্ষ্য
 ·   counts today	   ·   আজ গোনা হবে
 ·   not today	   ·   আজ নয়
-Today only	শুধু আজ
 Every other day	একদিন অন্তর
 On chosen days	বেছে নেওয়া দিনগুলোতে
 Any day with this activity	এই কাজ আছে এমন যেকোনো দিন
@@ -1423,10 +1419,10 @@ Only for {1}. After that day the usual routine comes back.	শুধু {1}-এ�
 Routine moved to {1}.	রুটিন {1}-এ সরানো হয়েছে।
 Delete the routine for {1}?	{1}-এর রুটিন মুছবেন?
 Deleted the routine for {1}.	{1}-এর রুটিন মুছে ফেলা হয়েছে।
-Type {1}. Every kind keeps it.	ধরন {1}। প্রতিটি শ্রেণি এটি রাখে।
+Type {1}. Every category keeps it.	ধরন {1}। প্রতিটি শ্রেণি এটি রাখে।
 {1} slots use it. They keep their name and time and become “Other”.	{1}টি স্লট এটি ব্যবহার করে। সেগুলো নিজের নাম ও সময় রাখে এবং “অন্যান্য” হয়ে যায়।
 When this slot starts: {1}. Tap to change.	এই স্লট শুরু হলে: {1}। বদলাতে ট্যাপ করুন।
-start-of-day alarm, {1}	দিন-শুরুর অ্যালার্ম, {1}
+wake-up alarm, {1}	দিন-শুরুর অ্যালার্ম, {1}
 ＋ One day only	＋ শুধু একটি দিন
 Date	তারিখ
 A routine for one day	একটি দিনের রুটিন
@@ -1446,10 +1442,10 @@ Notification with ring	রিং সহ বিজ্ঞপ্তি
 Notification with vibration	কম্পন সহ বিজ্ঞপ্তি
 Silent notification	শব্দহীন বিজ্ঞপ্তি
 No notification	কোনো বিজ্ঞপ্তি নয়
-This is the start-of-day alarm: tap to undo	এটি দিন-শুরুর অ্যালার্ম: পূর্বাবস্থায় ফেরাতে ট্যাপ করুন
-Make this the start-of-day alarm	এটিকে দিন-শুরুর অ্যালার্ম করুন
-Not the start-of-day alarm any more	আর দিন-শুরুর অ্যালার্ম নয়
-The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.	দিন-শুরুর অ্যালার্ম দিনের প্রথম অ্যালার্ম হতে হবে। আগে এর আগের স্লটগুলো “কোনো বিজ্ঞপ্তি নয়” করুন।
+This is the wake-up alarm: tap to undo	এটি দিন-শুরুর অ্যালার্ম: পূর্বাবস্থায় ফেরাতে ট্যাপ করুন
+Make this the wake-up alarm	এটিকে দিন-শুরুর অ্যালার্ম করুন
+Not the wake-up alarm any more	আর দিন-শুরুর অ্যালার্ম নয়
+The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.	দিন-শুরুর অ্যালার্ম দিনের প্রথম অ্যালার্ম হতে হবে। আগে এর আগের স্লটগুলো “কোনো বিজ্ঞপ্তি নয়” করুন।
 A list can hold {1} items	একটি তালিকায় {1}টি জিনিস রাখা যায়
 Goal: {1}	লক্ষ্য: {1}
 Nothing yet. Add what you want to get done in this slot.	এখনও কিছু নেই। এই স্লটে যা করতে চান তা যোগ করুন।
@@ -1526,13 +1522,13 @@ More	বেশি
 Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.	স্লট সরাতে ≡ চেপে ধরে টানুন। স্লট মুছতে বাঁয়ে সোয়াইপ করুন, আর তার নিচে নতুন স্লট যোগ করতে ডানে। স্লটের ধরন, দৈর্ঘ্য, অ্যালার্ম আর আরও কিছু দেখতে তার তীরচিহ্নে ট্যাপ করুন। দিনের দৈর্ঘ্য একই থাকে: মিনিট শুধু এক স্লট থেকে অন্য স্লটে যায়।
 How to edit slots	স্লট কীভাবে বদলাবেন
 More tools	আরও টুল
-Study, Exercise, Meal and the rest, by kind	পড়াশোনা, ব্যায়াম, খাবার ও বাকি সব, ধরন অনুযায়ী
+Study, Exercise, Meal and the rest, by category	পড়াশোনা, ব্যায়াম, খাবার ও বাকি সব, ধরন অনুযায়ী
 Details	বিবরণ
 details shown. Tap to hide.	বিবরণ দেখানো হচ্ছে। লুকাতে ট্যাপ করুন।
 details hidden. Tap to show.	বিবরণ লুকানো আছে। দেখাতে ট্যাপ করুন।
 expanded	খোলা
 collapsed	বন্ধ
-Clock, phone screen time, the “Developed by” mark	ঘড়ি, ফোনের স্ক্রিন টাইম, “Developed by” চিহ্ন
+Clock, phone use, the “Developed by” mark	ঘড়ি, ফোনের স্ক্রিন টাইম, “Developed by” চিহ্ন
 Space at the top and at the bottom	উপরে ও নিচে ফাঁকা জায়গা
 Nothing written down	কিছু লেখা হয়নি
 Some problems were written down	কিছু সমস্যা লেখা হয়েছে
@@ -1587,7 +1583,7 @@ Plan now	এখনই পরিকল্পনা করুন
 Leave it	থাক
 Enjoy your day off. Your alarms are back tomorrow.	ছুটির দিনটি উপভোগ করুন। আপনার অ্যালার্ম আগামীকাল থেকে আবার চালু হবে।
 Your day is off. Plan it now, later, or leave it. Tap to answer.	আজ ছুটি। এখন পরিকল্পনা করুন, পরে করুন বা থাক। উত্তর দিতে ট্যাপ করুন।
-No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.	আজকের বাকি দিনে কোনো অ্যালার্ম বাজবে না। চলমান স্লট এখনই শেষ হবে, আর পরের স্লটগুলো ছুটি হিসেবে গণ্য হবে। আগামীকাল যথারীতি শুরু হবে।
+No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. Tomorrow starts as usual.	আজকের বাকি দিনে কোনো অ্যালার্ম বাজবে না। চলমান স্লট এখনই শেষ হবে, আর পরের স্লটগুলো ছুটি হিসেবে গণ্য হবে। আগামীকাল যথারীতি শুরু হবে।
 In {1} hours	{1} ঘণ্টা পরে
 This evening, {1}	আজ সন্ধ্যায়, {1}
 Take the rest of today off?	আজকের বাকি দিনটা ছুটি নেবেন?
@@ -1611,7 +1607,7 @@ The next slot	পরের স্লট
 Take a break first	আগে ব্রেক নিন
 Take the rest of today off	আজকের বাকি দিনটা ছুটি নিন
 That cannot be done now	এটি এখন করা যাবে না
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	রুটিন ট্যাবে কোনো স্লটের ঘণ্টা থেকে সেটিকে আপনার দিন-শুরুর অ্যালার্ম হিসেবে বেছে নিন। এটি দিনের প্রথম অ্যালার্ম হতে হবে। আপনি দিন শুরু না করা, পিছিয়ে না দেওয়া বা দিনের ছুটি না নেওয়া পর্যন্ত এটি বাজতে থাকে। বন্ধ করার আগে আপনাকে একটি অঙ্ক কষতে, একটু থামতে, ফোন ঝাঁকাতে বা একটি বাক্য টাইপ করতে বলা হতে পারে, আর আপনি একটি অনুপ্রেরণামূলক উক্তি দেখেন।
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	রুটিন ট্যাবে কোনো স্লটের ঘণ্টা থেকে সেটিকে আপনার দিন-শুরুর অ্যালার্ম হিসেবে বেছে নিন। এটি দিনের প্রথম অ্যালার্ম হতে হবে। আপনি দিন শুরু না করা, পিছিয়ে না দেওয়া বা দিনের ছুটি না নেওয়া পর্যন্ত এটি বাজতে থাকে। বন্ধ করার আগে আপনাকে একটি অঙ্ক কষতে, একটু থামতে, ফোন ঝাঁকাতে বা একটি বাক্য টাইপ করতে বলা হতে পারে, আর আপনি একটি অনুপ্রেরণামূলক উক্তি দেখেন।
 Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.	ছুটি নিলে আজকের বাকি দিনের সব অ্যালার্ম বন্ধ হয়ে যায়। তারপর আপনাকে জিজ্ঞাসা করা হয়, দিনের পরিকল্পনা এখন করবেন, পরে করবেন, নাকি থাক।
 Today’s quote:  “{1}”{2}	আজকের উক্তি:  “{1}”{2}
 To turn the alarm off and start the day	অ্যালার্ম বন্ধ করে দিন শুরু করতে
@@ -1661,7 +1657,7 @@ Turn off	বন্ধ করুন
 On until {1}	{1} পর্যন্ত চালু
 Off. Next: {1}	বন্ধ। পরেরটি: {1}
 On until you switch it off	আপনি বন্ধ না করা পর্যন্ত চালু
-For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	লাইব্রেরি, ক্লাস বা পরীক্ষার জন্য। লাইব্রেরি মোড চালু থাকলে অ্যাপের প্রতিটি অ্যালার্ম শুধু কাঁপে, কোনো শব্দ হয় না: দিন-শুরুর অ্যালার্ম, স্লটের অ্যালার্ম, ঘুমানোর প্রশ্ন আর ব্রেকের টাইমার। প্রশ্নগুলো তবুও দেখা যায়, আর লাইব্রেরি মোডে লক করার জন্য সেট করা অ্যাপের গ্রুপ লক থাকে।
+For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	লাইব্রেরি, ক্লাস বা পরীক্ষার জন্য। লাইব্রেরি মোড চালু থাকলে অ্যাপের প্রতিটি অ্যালার্ম শুধু কাঁপে, কোনো শব্দ হয় না: দিন-শুরুর অ্যালার্ম, স্লটের অ্যালার্ম, ঘুমানোর প্রশ্ন আর ব্রেকের টাইমার। প্রশ্নগুলো তবুও দেখা যায়, আর লাইব্রেরি মোডে লক করার জন্য সেট করা অ্যাপের গ্রুপ লক থাকে।
 It runs from {1} into the next morning, until {2}.	এটি {1} থেকে পরের সকাল {2} পর্যন্ত চলে।
 Turn it on by itself at fixed hours	নির্দিষ্ট সময়ে নিজে থেকে চালু করুন
 Off, by the clock	বন্ধ, সময় অনুযায়ী
@@ -1672,7 +1668,7 @@ Make the schedule for the rest of today, then save it	আজকের বাক�
 STARTS AT  {1}	{1}-এ শুরু
 LIBRARY MODE	লাইব্রেরি মোড
 DAY OFF  ·  no alarms	ছুটি  ·  কোনো অ্যালার্ম নেই
-STARTED LATE	দেরিতে শুরু
+Started late	দেরিতে শুরু
 RAN LONGER	বেশি সময় চলেছে
 STARTED EARLY	আগে শুরু
 FINISHED EARLY	আগে শেষ
@@ -1720,7 +1716,7 @@ The sun itself is weak when it first rises, and gathers strength and courage as 
 Nothing will work unless you do.	আপনি কাজ না করলে কিছুই কাজ করবে না।
 Happiness depends upon ourselves.	সুখ আমাদের নিজেদের ওপরই নির্ভর করে।
 and	এবং
-Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	প্রতিটি স্লট শুরু হলে বাজতে পারে এবং একটি প্রশ্ন করতে পারে: চালিয়ে যাবেন, নাকি পরিকল্পনা বদলাবেন? ঘুমানোর সময় এটি জিজ্ঞেস করে আপনি কখন ঘুমিয়েছিলেন, আর আপনার আরও সময় লাগলে ঘুমের কতটা খরচ হবে তা জানায়। প্রশ্নটি নিজে থেকেই আসে, এবং ফোন জাগালে বা হোম স্ক্রিনে ফিরে এলে আবার আসে। দিন-শুরুর অ্যালার্ম বন্ধ হওয়ার আগে তা একটি অঙ্ক, একটু থামা, ফোন ঝাঁকানো বা একটি বাক্য চাইতে পারে, আর একটি অনুপ্রেরণামূলক উক্তি দেখায়। আগেই শেষ হয়ে গেল? হোমে “শেষ করুন”-এ ট্যাপ করুন এবং বিশ্রাম নিন, পরের স্লট শুরু করুন বা নতুন কিছু শুরু করুন। সময় কম বা বেশি লাগবে? “সময় সমন্বয় করুন”-এ ট্যাপ করুন। লাইব্রেরি মোড প্রতিটি অ্যালার্ম নিঃশব্দ রাখে, শুধু ভাইব্রেশন থাকে।
+Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	প্রতিটি স্লট শুরু হলে বাজতে পারে এবং একটি প্রশ্ন করতে পারে: চালিয়ে যাবেন, নাকি পরিকল্পনা বদলাবেন? ঘুমানোর সময় এটি জিজ্ঞেস করে আপনি কখন ঘুমিয়েছিলেন, আর আপনার আরও সময় লাগলে ঘুমের কতটা খরচ হবে তা জানায়। প্রশ্নটি নিজে থেকেই আসে, এবং ফোন জাগালে বা হোম স্ক্রিনে ফিরে এলে আবার আসে। দিন-শুরুর অ্যালার্ম বন্ধ হওয়ার আগে তা একটি অঙ্ক, একটু থামা, ফোন ঝাঁকানো বা একটি বাক্য চাইতে পারে, আর একটি অনুপ্রেরণামূলক উক্তি দেখায়। আগেই শেষ হয়ে গেল? হোমে “শেষ করুন”-এ ট্যাপ করুন এবং বিশ্রাম নিন, পরের স্লট শুরু করুন বা নতুন কিছু শুরু করুন। সময় কম বা বেশি লাগবে? “সময় সমন্বয় করুন”-এ ট্যাপ করুন। লাইব্রেরি মোড প্রতিটি অ্যালার্ম নিঃশব্দ রাখে, শুধু ভাইব্রেশন থাকে।
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	যে অ্যাপগুলো আপনার সময় খেয়ে ফেলে সেগুলো আপনার বেছে নেওয়া ঘণ্টার জন্য বন্ধ করুন: প্রতিদিন বা কয়েক দিন, অথবা শুধু পরের এক ঘণ্টার জন্য। লক করা অ্যাপ তালিকায় ধূসর দেখায়, আর লক স্ক্রিন দেখায় সেটি আবার কখন খুলবে। আধ মিনিট অপেক্ষা করে একটি বাক্য টাইপ করে আপনি লক ভাঙতে পারেন। বিনামূল্যে: দুটি অ্যাপ লক করুন। Pro: অ্যাপের গ্রুপ, যত খুশি লক, আর কঠোর লক যা ভাঙা যায় না। কোনো গ্রুপ শুধু পড়াশোনার মতো কোনো কাজের ধরন চলার সময়, শুধু ঘণ্টা আর কাজ দুটোই প্রযোজ্য হলে, অথবা লাইব্রেরি মোডেও লক হতে পারে। এটি হোম সেটিংসে সেট করুন।
 Lock by	লক করার উপায়
 Time	সময়
@@ -1766,8 +1762,8 @@ By activity	কাজ অনুযায়ী
 selected	বাছা হয়েছে
 not selected	বাছা হয়নি
 No activity has run yet.	এখনও কোনো কাজ হয়নি।
-1 other slot has not started or was taken off.	আরও 1টি স্লট শুরু হয়নি বা বাদ দেওয়া হয়েছিল।
-{1} other slots have not started or were taken off.	আরও {1}টি স্লট শুরু হয়নি বা বাদ দেওয়া হয়েছিল।
+1 other slot has not started or was skipped.	আরও 1টি স্লট শুরু হয়নি বা বাদ দেওয়া হয়েছিল।
+{1} other slots have not started or were skipped.	আরও {1}টি স্লট শুরু হয়নি বা বাদ দেওয়া হয়েছিল।
 focus	ফোকাস
 {1}% focus	{1}% ফোকাস
 Phone use was not available	ফোন ব্যবহারের তথ্য পাওয়া যায়নি
@@ -1784,7 +1780,7 @@ Time in slots	স্লটে সময়
 Interruptions	বাধা
 Apps used in these slots	এই স্লটগুলোতে ব্যবহার করা অ্যাপ
 Phone in total	মোট ফোন ব্যবহার
-{1} of the phone time was in apps chosen for this activity.	ফোনের সময়ের {1} এই কাজের জন্য বাছা অ্যাপে ছিল।
+{1} of the phone use was in apps chosen for this activity.	ফোনের সময়ের {1} এই কাজের জন্য বাছা অ্যাপে ছিল।
 Timeline of the slot: no other phone use	স্লটের সময়রেখা: অন্য কোনো ফোন ব্যবহার নেই
 Timeline of the slot: 1 stretch of other phone use	স্লটের সময়রেখা: অন্য ফোন ব্যবহারের 1টি পর্ব
 Timeline of the slot: {1} stretches of other phone use	স্লটের সময়রেখা: অন্য ফোন ব্যবহারের {1}টি পর্ব
@@ -1822,7 +1818,7 @@ You renamed {1} to {2} on {3} days.	আপনি {3} দিন {1}-এর না
 You went to sleep about {1} late on average over the last {2} nights.	গত {2} রাতে আপনি গড়ে প্রায় {1} দেরিতে ঘুমিয়েছেন।
 You spent {1} on your phone during {2} ({3}% of the block).	{2}-এর সময় আপনি ফোনে {1} কাটিয়েছেন (ব্লকের {3}%)।
 You used the phone for {1} in the hour before bed.	ঘুমের আগের এক ঘণ্টায় আপনি {1} ফোন ব্যবহার করেছেন।
-{1} took {2}, {3}% of your phone time.	{1} নিয়েছে {2}, অর্থাৎ আপনার ফোনের সময়ের {3}%।
+{1} took {2}, {3}% of your phone use.	{1} নিয়েছে {2}, অর্থাৎ আপনার ফোনের সময়ের {3}%।
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.	হোম স্ক্রিন আপনাকে {1} বার থামিয়েছে এবং আপনি তবুও {2} বার অ্যাপ খুলেছেন; {3} আপনাকে সবচেয়ে বেশি টেনেছে।
 You stopped yourself {1} times at the home screen.	আপনি হোম স্ক্রিনে নিজেকে {1} বার থামিয়েছেন।
 {1} of your 24 hours are not planned.	আপনার 24 ঘণ্টার মধ্যে {1} পরিকল্পনা করা নেই।
@@ -1865,9 +1861,9 @@ more than {1} in a lock	একটি লকে {1}-এর বেশি
 Pauses: more than {1}	বিরতি: {1}-এর বেশি
 Locks: more than {1} in a lock	লক: একটি লকে {1}-এর বেশি
 goals	লক্ষ্য
-the deeper analysis in Performance	পারফরম্যান্সে গভীর বিশ্লেষণ
+the deeper analysis in Insights	পারফরম্যান্সে গভীর বিশ্লেষণ
 Goals: a goal for a slot, with its own to-dos	লক্ষ্য: একটি স্লটের লক্ষ্য, নিজস্ব করণীয় তালিকা সহ
-Performance: slot analysis, habits, phone use in slots	পারফরম্যান্স: স্লট বিশ্লেষণ, অভ্যাস, স্লটে ফোনের ব্যবহার
+Insights: slot analysis, habits, phone use in slots	পারফরম্যান্স: স্লট বিশ্লেষণ, অভ্যাস, স্লটে ফোনের ব্যবহার
 Deeper analysis	গভীর বিশ্লেষণ
 everything in Pro	Pro-র সবকিছু
 Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.	আপনার গত কয়েক দিন থেকে বের করা নোট: দিন কোথায় পিছলে যায়, কী ভালো চলছে, আর চেষ্টা করার মতো একটি বিষয়। Pro-র অংশ।
@@ -1895,7 +1891,7 @@ Free: {1}, {2}. Pro: groups and strict locks	বিনামূল্যে: {1}
 Included	অন্তর্ভুক্ত
 Home screen and live wallpaper of your day	আপনার দিনের হোম স্ক্রিন ও লাইভ ওয়ালপেপার
 Slot alarms that ask one question	যে স্লট অ্যালার্ম একটি প্রশ্ন করে
-Start-of-day alarm, finish early, breaks, library mode	দিন শুরুর অ্যালার্ম, আগে শেষ করা, ব্রেক, লাইব্রেরি মোড
+Wake-up alarm, finish early, breaks, library mode	দিন শুরুর অ্যালার্ম, আগে শেষ করা, ব্রেক, লাইব্রেরি মোড
 Backup to your own Google Drive	আপনার নিজের Google Drive-এ ব্যাকআপ
 Home screen and alarms	হোম স্ক্রিন ও অ্যালার্ম
 All free	সব বিনামূল্যে
@@ -1926,7 +1922,7 @@ Small ads	ছোট বিজ্ঞাপন
 Routines and looks	রুটিন ও রঙের চেহারা
 Free: one routine and one look. Pro: all of them, and no ads	বিনামূল্যে: একটি রুটিন ও একটি চেহারা। Pro: সবগুলো, আর কোনো বিজ্ঞাপন নেই
 Watch {1} short videos	{1}টি ছোট ভিডিও দেখুন
-Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	{1}টি ছোট ভিডিও দেখুন, আর 24 ঘণ্টার জন্য Pro-র সবকিছু খুলে যায়: প্রতিটি সংরক্ষিত দিন ও পারফরম্যান্সে সপ্তাহ, গভীর বিশ্লেষণ, আরও বিরতি ও লক, রুটিন, লক্ষ্য এবং রঙের চেহারা। কোনো টাকা কাটা হয় না। দিন শেষ হলে, এর মাধ্যমে আপনি যা সেট করেছিলেন তা বিনামূল্যের সংস্করণে ফিরে যায় (Pro তা চিরকালের জন্য রাখে)।
+Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	{1}টি ছোট ভিডিও দেখুন, আর 24 ঘণ্টার জন্য Pro-র সবকিছু খুলে যায়: প্রতিটি সংরক্ষিত দিন ও পারফরম্যান্সে সপ্তাহ, গভীর বিশ্লেষণ, আরও বিরতি ও লক, রুটিন, লক্ষ্য এবং রঙের চেহারা। কোনো টাকা কাটা হয় না। দিন শেষ হলে, এর মাধ্যমে আপনি যা সেট করেছিলেন তা বিনামূল্যের সংস্করণে ফিরে যায় (Pro তা চিরকালের জন্য রাখে)।
 Everything the app does, Free and Pro side by side, in groups you open one at a time.	অ্যাপ যা যা করে, বিনামূল্যে ও Pro পাশাপাশি, এমন গ্রুপে যা আপনি একবারে একটি করে খোলেন।
 Compare Free and Pro	বিনামূল্যে ও Pro তুলনা করুন
 {1}\n\nOr watch {2} short videos and use everything in Pro free for a day.	{1}\n\nঅথবা {2}টি ছোট ভিডিও দেখুন আর একদিনের জন্য Pro-র সবকিছু বিনামূল্যে ব্যবহার করুন।
@@ -1942,7 +1938,7 @@ Free: the home screen, alarms, to-dos, today's report, one paused app and one lo
 Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.	অথবা {1}টি ছোট ভিডিও দেখুন, আর একদিনের জন্য Pro-র সবকিছু খুলে যায়। দিন শেষ হলে এর মাধ্যমে আপনি যা সেট করেছিলেন তা বিনামূল্যের সংস্করণে ফিরে যায়। শেষ স্ক্রিন সবকিছু পাশাপাশি দেখায়।
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	যে অ্যাপগুলো আপনাকে সরিয়ে নেয় সেগুলো বেছে নিন। ফোকাসের সময় সেগুলো খোলার আগে কয়েক সেকেন্ড অপেক্ষা করে, আর আপনি চাইলে তবু খুলতে পারেন। বিনামূল্যে: একটি অ্যাপ। Pro: যত খুশি, কঠোর বিরতি, দৈনিক সীমা এবং মজার বিরতি: একটি দ্রুত যোগ, টাইপ করার একটি বাক্য, ধীর শ্বাস, অথবা কেন খুলছেন তা বলা।
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	যে অ্যাপগুলো আপনার সময় খায় সেগুলো আপনার বেছে নেওয়া ঘণ্টার জন্য বন্ধ করুন: প্রতিদিন বা কিছু দিনে, অথবা শুধু পরের এক ঘণ্টার জন্য। লক করা অ্যাপ তালিকায় ধূসর দেখায়, আর লক স্ক্রিন দেখায় সেটি আবার কখন খুলবে। আধ মিনিট অপেক্ষা করে এবং একটি বাক্য টাইপ করে আপনি লক ভাঙতে পারেন। বিনামূল্যে: একটি অ্যাপ সহ একটি লক। Pro: অ্যাপের গ্রুপ, যত খুশি লক, আর কঠোর লক যা ভাঙা যায় না। পড়াশোনার মতো কোনো কাজের ধরন চলার সময়ই, অথবা ঘণ্টা ও কাজ দুটোই মিললে, অথবা লাইব্রেরি মোডে গ্রুপ লক হতে পারে। এটি হোম সেটিংসে সেট করুন।
-A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	আজকের স্কোর, ঘণ্টা ও অ্যাপ ধরে ফোনের সময়, আর সহজ পরামর্শ, সংরক্ষণ বা শেয়ার করার জন্য PDF সহ। আজকের রিপোর্ট বিনামূল্যে। Pro-তে যোগ হয় প্রতিটি সংরক্ষিত দিন, সাপ্তাহিক ভিউ, স্লট ধরে বিশ্লেষণ ও অভ্যাস কার্ড, এবং লক্ষ্য: কোনো স্লটের জন্য একটি লক্ষ্য রাখুন, তাকে নিজস্ব করণীয় তালিকা দিন, আর ধারাবাহিকতা দেখুন।
+A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	আজকের স্কোর, ঘণ্টা ও অ্যাপ ধরে ফোনের সময়, আর সহজ পরামর্শ, সংরক্ষণ বা শেয়ার করার জন্য PDF সহ। আজকের রিপোর্ট বিনামূল্যে। Pro-তে যোগ হয় প্রতিটি সংরক্ষিত দিন, সাপ্তাহিক ভিউ, স্লট ধরে বিশ্লেষণ ও অভ্যাস কার্ড, এবং লক্ষ্য: কোনো স্লটের জন্য একটি লক্ষ্য রাখুন, তাকে নিজস্ব করণীয় তালিকা দিন, আর ধারাবাহিকতা দেখুন।
 Alarms and to-dos	অ্যালার্ম ও করণীয় তালিকা
 1 paused app	বিরতি দেওয়া 1টি অ্যাপ
 1 locked app	লক করা 1টি অ্যাপ
@@ -2179,13 +2175,13 @@ Tap a feature to read what it does and how to set it up. The button under it ope
 Home screen and wallpaper	হোম স্ক্রিন ও ওয়ালপেপার
 Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.	আপনার দিনই আপনার হোম স্ক্রিন: সময়, তারিখ ও প্রতিটি স্লট, আর আপনি যে স্লটে আছেন সেটি আলাদা করে দেখায়। ওপরে সোয়াইপ করলে সব অ্যাপ, নিচে সোয়াইপ করলে বিজ্ঞপ্তি, বাঁয়ে সোয়াইপ করলে ক্যামেরা আর ডানে সোয়াইপ করলে ফোন। সেট করতে: সেটিংস > হোম স্ক্রিনে এটিকে আপনার হোম অ্যাপ করুন এবং ওয়ালপেপার একবার নিশ্চিত করুন। শর্টকাট বাঁ-ডান সোয়াইপ বদলায়, অ্যাপ তালিকা তালিকা বদলায়, আর লুকানো অ্যাপ অ্যাপগুলোকে তালিকার বাইরে রাখে।
 Routine and slots	রুটিন ও স্লট
-Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	আপনার রুটিন স্লটের একটি তালিকা যা সবসময় 24 ঘণ্টা হয়। স্লটে ট্যাপ করে তার নাম, ধরন, উপ-ধরন ও সময় বদলান। স্লট বড় করলে, যোগ করলে বা মুছলে মিনিট ঘুম থেকে নেওয়া হয় বা ঘুমে ফিরে যায়, আর ঘুম 4 থেকে 12 ঘণ্টার মধ্যে থাকে। ঘুম থেকে ওঠা ও ঘুম সবসময় থাকে, আর একটি স্লট কমপক্ষে 5 মিনিটের হয়। সেট করতে: রুটিন ট্যাব খুলে শুরুর সময় বেছে নিন। স্লট সরাতে ≡ টানুন, মুছতে বাঁয়ে সোয়াইপ করুন, আর নিচে একটি যোগ করতে ডানে সোয়াইপ করুন।
+Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	আপনার রুটিন স্লটের একটি তালিকা যা সবসময় 24 ঘণ্টা হয়। স্লটে ট্যাপ করে তার নাম, ধরন, উপ-ধরন ও সময় বদলান। স্লট বড় করলে, যোগ করলে বা মুছলে মিনিট ঘুম থেকে নেওয়া হয় বা ঘুমে ফিরে যায়, আর ঘুম 4 থেকে 12 ঘণ্টার মধ্যে থাকে। ঘুম থেকে ওঠা ও ঘুম সবসময় থাকে, আর একটি স্লট কমপক্ষে 5 মিনিটের হয়। সেট করতে: রুটিন ট্যাব খুলে শুরুর সময় বেছে নিন। স্লট সরাতে ≡ টানুন, মুছতে বাঁয়ে সোয়াইপ করুন, আর নিচে একটি যোগ করতে ডানে সোয়াইপ করুন।
 Weekend, exam and one-day routines	সপ্তাহান্ত, পরীক্ষা ও এক দিনের রুটিন
 Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.	সপ্তাহান্ত, পরীক্ষার দিন বা শুধু আগামীকালের জন্য আলাদা রুটিন রাখুন। অ্যালার্ম, হোম স্ক্রিন ও রিপোর্ট প্রতিদিন সঠিক রুটিন অনুযায়ী চলে। সেট করতে: রুটিন ট্যাবে আরেকটি রুটিন যোগ করুন এবং যেসব দিনে সেটি চলবে সেগুলোতে ট্যাপ করুন, বা এক দিনের জন্য রুটিন যোগ করুন। অতিরিক্ত রুটিন Pro-র অংশ।
-Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	প্রতিটি স্লট শুরুর সময় বাজতে পারে, কাঁপতে পারে, নীরব বিজ্ঞপ্তি দেখাতে পারে বা কিছুই না করতে পারে, আর জিজ্ঞেস করে আপনি পরিকল্পনা মেনে চলছেন নাকি বদলাচ্ছেন। দিন শুরুর অ্যালার্ম আপনি দিন শুরু না করা পর্যন্ত বাজতে থাকে, চাইলে একটি ছোট চ্যালেঞ্জসহ। ঘুমানোর সময় সেটি জিজ্ঞেস করে আপনি সত্যিই কখন ঘুমিয়েছেন। সেট করতে: হোমের অ্যালার্ম কার্ড থেকে অ্যালার্ম চালু করুন, তারপর সেটিংস > অ্যালার্ম খুলুন। চেকলিস্ট দেখায় কী বাকি আছে, আর টেস্ট অ্যালার্ম 10 সেকেন্ডে বাজে।
-When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	স্লট শুরু হলে, বা হোমের কার্ড থেকে, পরিকল্পনা বদলান-এ ট্যাপ করে একটি বেছে নিন: স্লটটি অন্য কিছু দিয়ে বদলান (তার ধরন ও উপ-ধরন বাছুন), আগের স্লট চালিয়ে যান, বা অন্য স্লটের সঙ্গে অদলবদল করুন, নাম ধরে বা জায়গা ও সময় ধরে। শুধু কয়েক মিনিট বদলান, বা পুরো স্লট। স্লটের বাকি অংশ আপনার সংরক্ষিত পরিকল্পনায় ফিরে যায়। সেট করতে: কিছু চালু করার দরকার নেই, আর আপনার সংরক্ষিত রুটিন বদলায় না।
+Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	প্রতিটি স্লট শুরুর সময় বাজতে পারে, কাঁপতে পারে, নীরব বিজ্ঞপ্তি দেখাতে পারে বা কিছুই না করতে পারে, আর জিজ্ঞেস করে আপনি পরিকল্পনা মেনে চলছেন নাকি বদলাচ্ছেন। দিন শুরুর অ্যালার্ম আপনি দিন শুরু না করা পর্যন্ত বাজতে থাকে, চাইলে একটি ছোট চ্যালেঞ্জসহ। ঘুমানোর সময় সেটি জিজ্ঞেস করে আপনি সত্যিই কখন ঘুমিয়েছেন। সেট করতে: হোমের অ্যালার্ম কার্ড থেকে অ্যালার্ম চালু করুন, তারপর সেটিংস > অ্যালার্ম খুলুন। চেকলিস্ট দেখায় কী বাকি আছে, আর টেস্ট অ্যালার্ম 10 সেকেন্ডে বাজে।
+When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	স্লট শুরু হলে, বা হোমের কার্ড থেকে, পরিকল্পনা বদলান-এ ট্যাপ করে একটি বেছে নিন: স্লটটি অন্য কিছু দিয়ে বদলান (তার ধরন ও উপ-ধরন বাছুন), আগের স্লট চালিয়ে যান, বা অন্য স্লটের সঙ্গে অদলবদল করুন, নাম ধরে বা জায়গা ও সময় ধরে। শুধু কয়েক মিনিট বদলান, বা পুরো স্লট। স্লটের বাকি অংশ আপনার সংরক্ষিত পরিকল্পনায় ফিরে যায়। সেট করতে: কিছু চালু করার দরকার নেই, আর আপনার সংরক্ষিত রুটিন বদলায় না।
 Breaks and finishing early	ব্রেক ও আগে শেষ করা
-Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	− ও + দিয়ে ব্রেক নিন, বা স্লট শেষ না হওয়া পর্যন্ত, আর শেষ করতে কাজে ফিরুন-এ ট্যাপ করুন। কোনো স্লট আগে শেষ করতে শেষ করুন-এ ট্যাপ করুন: বিশ্রাম নিন, পরের স্লট এখনই শুরু করুন বা নতুন কাজ শুরু করুন। আজ স্লট কতক্ষণ চলবে তা বদলাতে সময় সমন্বয় করুন-এ ট্যাপ করুন এবং মিনিট পরের কোনো স্লট থেকে নিন বা তাকে দিন। সেট করতে: এই সবই হোম ট্যাবে চলমান স্লটের নিচে আছে।
+Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	− ও + দিয়ে ব্রেক নিন, বা স্লট শেষ না হওয়া পর্যন্ত, আর শেষ করতে কাজে ফিরুন-এ ট্যাপ করুন। কোনো স্লট আগে শেষ করতে শেষ করুন-এ ট্যাপ করুন: বিশ্রাম নিন, পরের স্লট এখনই শুরু করুন বা নতুন কাজ শুরু করুন। আজ স্লট কতক্ষণ চলবে তা বদলাতে সময় সমন্বয় করুন-এ ট্যাপ করুন এবং মিনিট পরের কোনো স্লট থেকে নিন বা তাকে দিন। সেট করতে: এই সবই হোম ট্যাবে চলমান স্লটের নিচে আছে।
 To-dos and goals	করণীয় তালিকা ও লক্ষ্য
 Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.	প্রতিটি স্লটের নিজস্ব করণীয় তালিকা রাখুন। কাজ পুনরাবৃত্তি হতে পারে, আর স্লট চলার সময় সেগুলো আপনার হোম স্ক্রিনে দেখা যায়। স্লটের দৈনিক লক্ষ্য ওই ধরনের স্লট সম্পন্ন করলে ভরে ওঠে, আর টানা দিন স্ট্রিক তৈরি করে। সেট করতে: হোম ট্যাবে স্লটের নিচে কাজ যোগ করুন, আর ইনসাইটস ট্যাবে + বোতাম দিয়ে লক্ষ্য ঠিক করুন। লক্ষ্য Pro-র অংশ।
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.	যে অ্যাপগুলো আপনাকে ভুলিয়ে দেয় সেগুলো বেছে নিন। ফোকাসের সময় সেগুলো খোলার আগে কয়েক সেকেন্ড অপেক্ষা করে, আর তবুও খুলুন সবসময় থাকে। Pro-তে কঠোর বিরতি, দৈনিক সীমা, যত খুশি অ্যাপ ও মজার বিরতি মেলে: একটি ছোট যোগ, একটি বাক্য, ধীর শ্বাস, বা কারণ বলা। সেট করতে: সেটিংস > ফোকাস ও লক > ফোকাস।
@@ -2197,7 +2193,7 @@ Every day gets a score, with your time by activity type and by app. Today's repo
 Backup and restore	ব্যাকআপ ও রিস্টোর
 Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.	আপনার রুটিন, সেটিংস, করণীয় তালিকা ও রিপোর্টের ব্যাকআপ আপনার নিজের Google Drive-এর ব্যক্তিগত জায়গায় রাখতে Google দিয়ে সাইন ইন করুন। প্রতিদিন, প্রতি সপ্তাহে বা প্রতি মাসে বেছে নিন; পরিবর্তনের কয়েক মিনিট পরেও ব্যাকআপ হয়ে যায়। নতুন ফোনে সাইন ইন করে রিস্টোর করুন-এ ট্যাপ করুন। সেট করতে: ব্যাকআপ ট্যাব খুলুন।
 Look, theme and language	লুক, থিম ও ভাষা
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	আপনার দিনের পোস্টারের জন্য লাইট, রাত বা অটো বেছে নিন, আর রঙের লুক: টিল বিনামূল্যে এবং বাকিগুলো Pro-তে মেলে। ঘড়ি, ফোনের সময় ও ফাঁকও বদলাতে পারেন। অ্যাপটি ইংরেজি, হিন্দি, মারাঠি, গুজরাতি, বাংলা, তামিল, তেলুগু, ফরাসি, ইতালীয়, রুশ, জার্মান, স্প্যানিশ, ইন্দোনেশীয়, পর্তুগিজ ও আরবিতে চলে। সেট করতে: সেটিংস > হোম স্ক্রিন > হোম স্ক্রিনের লুক, এবং সেটিংস > ভাষা।
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	আপনার দিনের পোস্টারের জন্য লাইট, রাত বা অটো বেছে নিন, আর রঙের লুক: টিল বিনামূল্যে এবং বাকিগুলো Pro-তে মেলে। ঘড়ি, ফোনের সময় ও ফাঁকও বদলাতে পারেন। অ্যাপটি ইংরেজি, হিন্দি, মারাঠি, গুজরাতি, বাংলা, তামিল, তেলুগু, ফরাসি, ইতালীয়, রুশ, জার্মান, স্প্যানিশ, ইন্দোনেশীয়, পর্তুগিজ ও আরবিতে চলে। সেট করতে: সেটিংস > হোম স্ক্রিন > হোম স্ক্রিনের লুক, এবং সেটিংস > ভাষা।
 Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	বিনামূল্যে হোম স্ক্রিন, অ্যালার্ম, করণীয় তালিকা, আজকের রিপোর্ট, একটি বিরতি দেওয়া অ্যাপ ও একটি লক করা অ্যাপ মেলে, আর ড্যাশবোর্ডের কিছু স্ক্রিনে একটি ছোট বিজ্ঞাপন থাকে। Pro বিজ্ঞাপন সরায় এবং লক্ষ্য, প্রতিটি সংরক্ষিত দিন, আরও বিরতি ও লক, অতিরিক্ত রুটিন ও সব রং খুলে দেয়। যখন সুযোগ থাকে, আগে Pro চেষ্টা করে দেখতে পারেন: কয়েকটি ছোট ভিডিও দেখুন আর এক দিনের জন্য Pro-র সবকিছু খুলে যায়। সেট করতে: সেটিংসের উপরের Pro কার্ড।
 Permissions and problem report	অনুমতি ও সমস্যার রিপোর্ট
 Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.	অ্যালার্ম, ওয়ালপেপার ও লকের জন্য কিছু অনুমতি লাগে: বিজ্ঞপ্তি, নির্দিষ্ট সময়ের অ্যালার্ম, লক স্ক্রিনের উপরে অ্যালার্ম স্ক্রিন, ব্যবহারের অ্যাক্সেস ও অন্য অ্যাপের উপরে দেখান। চেকলিস্ট দেখায় কী বাকি আছে। সেট করতে: সেটিংস > অনুমতি, বা ফোনের সেটিংস দেখুন। কিছু ভুল হলে সাহায্য থেকে সমস্যার রিপোর্ট কপি করে ডেভেলপারকে পাঠান।
@@ -2208,7 +2204,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.	স্লট শুরু হলে পরিকল্পনা বদলান-এ ট্যাপ করুন। স্লটটি অন্য কিছু দিয়ে বদলান, আগের স্লট চালিয়ে যান, বা অন্য স্লটের সঙ্গে অদলবদল করুন, নাম ধরে বা জায়গা ও সময় ধরে। শুধু কয়েক মিনিট বদলান, বা পুরো স্লট। স্লটের বাকি অংশ আপনার সংরক্ষিত পরিকল্পনায় ফিরে যায়, আর আপনার সংরক্ষিত রুটিন কখনও বদলায় না।
 Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.	− ও + দিয়ে ব্রেক নিন, বা স্লট শেষ না হওয়া পর্যন্ত, আর তৈরি হলে আগে শেষ করুন। প্রতিটি স্লটের নিজস্ব করণীয় তালিকা রাখুন: কাজ পুনরাবৃত্তি হতে পারে আর স্লট চলার সময় আপনার হোম স্ক্রিনে দেখা যায়। স্লটের দৈনিক লক্ষ্য ঠিক করুন এবং স্ট্রিক ধরে রাখুন।
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.	যে অ্যাপগুলো আপনার সময় খায় সেগুলো আপনার বেছে নেওয়া ঘণ্টার জন্য বন্ধ করুন: প্রতিদিন বা কিছু দিন, বা শুধু পরের এক ঘণ্টার জন্য। লক করা অ্যাপ তালিকায় ঝাপসা দেখায়, আর লক স্ক্রিন বলে কখন সেটি আবার খুলবে। আধা মিনিট অপেক্ষা করে একটি বাক্য টাইপ করে আপনি লক ভাঙতে পারেন। বিনামূল্যে: একটি অ্যাপসহ একটি লক। Pro: অ্যাপের গ্রুপ, যত খুশি লক, আর কঠোর লক যা ভাঙা যায় না। কোনো গ্রুপ শুধু তখনই লক হতে পারে যখন পড়াশোনার মতো কাজের ধরন চলছে, বা যখন ঘণ্টা ও কাজ দুটোই মেলে, বা লাইব্রেরি মোডে। হোম সেটিংসে এটি সেট করুন। স্ট্রং লক অ্যাপ যেখান থেকেই খোলা হোক প্রতিটি লক ধরে রাখে।
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	আপনার দিনের পোস্টারের জন্য লাইট, রাত বা অটো বেছে নিন, আর রঙের লুক: টিল বিনামূল্যে এবং বাকিগুলো Pro-তে মেলে। অ্যাপটি ইংরেজি, হিন্দি, মারাঠি, গুজরাতি, বাংলা, তামিল, তেলুগু, ফরাসি, ইতালীয়, রুশ, জার্মান, স্প্যানিশ, ইন্দোনেশীয়, পর্তুগিজ ও আরবিতে চলে। লাইব্রেরি মোড ও শান্ত নিয়ম আপনার বেছে নেওয়া স্লটে ফোন নীরব রাখে। সেটিংস > ফিচার গাইড প্রতিটি ফিচার ও তা সেট করার উপায় বুঝিয়ে দেয়।
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	আপনার দিনের পোস্টারের জন্য লাইট, রাত বা অটো বেছে নিন, আর রঙের লুক: টিল বিনামূল্যে এবং বাকিগুলো Pro-তে মেলে। অ্যাপটি ইংরেজি, হিন্দি, মারাঠি, গুজরাতি, বাংলা, তামিল, তেলুগু, ফরাসি, ইতালীয়, রুশ, জার্মান, স্প্যানিশ, ইন্দোনেশীয়, পর্তুগিজ ও আরবিতে চলে। লাইব্রেরি মোড ও শান্ত নিয়ম আপনার বেছে নেওয়া স্লটে ফোন নীরব রাখে। সেটিংস > ফিচার গাইড প্রতিটি ফিচার ও তা সেট করার উপায় বুঝিয়ে দেয়।
 Every feature, and how to set it up	প্রতিটি ফিচার, আর কীভাবে সেট করবেন
 Whole slot	পুরো স্লট
 10 min	10 মিনিট
@@ -2237,7 +2233,6 @@ Finish “{1}”?	“{1}” শেষ করবেন?
 “{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.	“{1}” {2}-এ শেষ হওয়ার কথা ছিল। “{3}” তবু {4}-এই শেষ হবে, তাই সে বাকি সময়টা পাবে।
 Yes, finish	হ্যাঁ, শেষ করুন
 Start “{1}”	“{1}” শুরু করুন
-Take a rest	বিশ্রাম নিন
 New activity	নতুন কাজ
 Start rest	বিশ্রাম শুরু করুন
 You have {1} min left in “{2}”.	“{2}”-এ {1} মিনিট বাকি আছে।
@@ -2258,7 +2253,7 @@ Keep it going until a time you choose. Then “{1}” starts.	আপনার �
 “{1}” goes on until {2}. Then “{3}” starts.	“{1}” {2} পর্যন্ত চলবে। তারপর “{3}” শুরু হবে।
 whole slot	পুরো স্লট
 {1} min from now	এখন থেকে {1} মিনিট পরে
-Rest first	আগে বিশ্রাম
+Break first	আগে বিশ্রাম
 Rest for a while, then “{1}” starts. I will ask again then.	কিছুক্ষণ বিশ্রাম নিন, তারপর “{1}” শুরু হবে। আমি তখন আবার জিজ্ঞাসা করব।
 Replace	বদলান
 Swap	অদলবদল
@@ -2282,18 +2277,18 @@ Sub type	উপ-ধরন
 Swapped with {1}	{1}-এর সাথে বদল হয়েছে
 {1} for {2} min, then back to the plan	{1}, {2} মিনিটের জন্য, তারপর পরিকল্পনায় ফিরে
 App colours	অ্যাপের রং
-Graphite & Amber	গ্রাফাইট ও অ্যাম্বার
+Charcoal & Amber	গ্রাফাইট ও অ্যাম্বার
 White & Black	সাদা ও কালো
 Dark glass with warm amber	উষ্ণ অ্যাম্বারের সঙ্গে গাঢ় কাচের মতো লুক
 Light and clean, with black	হালকা ও পরিষ্কার, কালোর সঙ্গে
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	পুরো অ্যাপ কেমন দেখাবে তা বেছে নিন। ওয়ালপেপারের নিজস্ব লাইট, রাত ও অটো লুক আছে, যা হোম স্ক্রিনের লুকে পাবেন।
 White & Black is part of Pro.	সাদা ও কালো Pro-এর অংশ।
 The White & Black look of the app	অ্যাপের সাদা ও কালো লুক
-Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	পুরো অ্যাপ কেমন দেখাবে তা বেছে নিন: গ্রাফাইট ও অ্যাম্বার, উষ্ণ অ্যাম্বারের সঙ্গে গাঢ় কাচের মতো লুক, অথবা সাদা ও কালো, কালোর সঙ্গে হালকা লুক। গ্রাফাইট ও অ্যাম্বার বিনামূল্যে। সাদা ও কালো Pro-এর অংশ, অথবা ছোট ভিডিও দেখলে একদিনের জন্য বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, রাত ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপের রং।
-Graphite & Amber, selected	গ্রাফাইট ও অ্যাম্বার, বেছে নেওয়া
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	পুরো অ্যাপ কেমন দেখাবে তা বেছে নিন: গ্রাফাইট ও অ্যাম্বার, উষ্ণ অ্যাম্বারের সঙ্গে গাঢ় কাচের মতো লুক, অথবা সাদা ও কালো, কালোর সঙ্গে হালকা লুক। গ্রাফাইট ও অ্যাম্বার বিনামূল্যে। সাদা ও কালো Pro-এর অংশ, অথবা ছোট ভিডিও দেখলে একদিনের জন্য বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, রাত ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপের রং।
+Charcoal & Amber, selected	গ্রাফাইট ও অ্যাম্বার, বেছে নেওয়া
 White & Black, selected	সাদা ও কালো, বেছে নেওয়া
 White & Black, part of Pro	সাদা ও কালো, Pro-এর অংশ
-Graphite & Amber and White & Black	গ্রাফাইট ও অ্যাম্বার, এবং সাদা ও কালো
+Charcoal & Amber and White & Black	গ্রাফাইট ও অ্যাম্বার, এবং সাদা ও কালো
 Start time	শুরুর সময়
 End time	শেষের সময়
 Hour	ঘণ্টা
@@ -2313,11 +2308,11 @@ Its full length: {1}	এর পূর্ণ দৈর্ঘ্য: {1}
 “{1}” for {2} min, then “{3}”	“{1}” {2} মিনিটের জন্য, তারপর “{3}”
 Quiet until 9:00	9:00 পর্যন্ত শান্ত
 Day alarms	দিনের অ্যালার্ম
-Phone time and app limits	ফোনের সময় ও অ্যাপের সীমা
+Phone use and app limits	ফোনের সময় ও অ্যাপের সীমা
 Pause and lock apps	অ্যাপে বিরতি ও লক
 Quiet phone	শান্ত ফোন
 Rings when each part of your day begins and asks one quick question.	আপনার দিনের প্রতিটি অংশ শুরু হলে বাজে এবং একটি ছোট প্রশ্ন করে।
-See where your phone time goes, and set a daily limit for any app.	দেখুন আপনার ফোনের সময় কোথায় যায়, আর যেকোনো অ্যাপের জন্য দৈনিক সীমা ঠিক করুন।
+See where your phone use goes, and set a daily limit for any app.	দেখুন আপনার ফোনের সময় কোথায় যায়, আর যেকোনো অ্যাপের জন্য দৈনিক সীমা ঠিক করুন।
 A pause before the apps that pull you away, and a lock when you need to focus.	যে অ্যাপগুলো আপনাকে টেনে নিয়ে যায় সেগুলোর আগে একটি বিরতি, আর মন দিতে হলে একটি লক।
 Your whole day on the home screen and lock screen, with nothing else on it.	আপনার পুরো দিন হোম স্ক্রিন ও লক স্ক্রিনে, আর কিছু নয়।
 Silences your phone for the hours and slots you choose.	আপনার বেছে নেওয়া ঘণ্টা ও স্লটে ফোনকে শান্ত রাখে।
@@ -2404,7 +2399,7 @@ Phone, emergency calls, Settings and Dinacharya are never locked.	ফোন, জ
 Make it your home app, and the wallpaper. You can switch back to your old one any time	এটিকে আপনার হোম অ্যাপ করুন, সঙ্গে ওয়ালপেপারও। যে কোনো সময় পুরোনোটিতে ফিরতে পারবেন
 This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.	এটি আপনার দিন। কার্ডে দেখা যায় এখন কী চলছে। তাতে ব্রেক, পরিকল্পনা বদলান ও সময় সমন্বয় করুন শুধু আজকের জন্য বদলায়; আপনার সংরক্ষিত রুটিন যেমন আছে তেমনই থাকে।
 This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.	এটি আপনার সংরক্ষিত রুটিন। এখানে করা বদল আবার না বদলানো পর্যন্ত থাকে। শুধু আজকের জন্য বদলাতে হোমে পরিকল্পনা বদলান ব্যবহার করুন।
-Here you see how your days went: what was done, what was missed, and where your phone time went.	এখানে দেখতে পাবেন আপনার দিনগুলো কেমন কেটেছে: কী হয়েছে, কী বাদ গেছে, আর ফোনের সময় কোথায় গেছে।
+Here you see how your days went: what was done, what was missed, and where your phone use went.	এখানে দেখতে পাবেন আপনার দিনগুলো কেমন কেটেছে: কী হয়েছে, কী বাদ গেছে, আর ফোনের সময় কোথায় গেছে।
 A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.	ব্যাকআপ আপনার রুটিন ও দিনগুলো আপনার নিজের Google Drive-এ রাখে, যাতে নতুন ফোন এই ফোনের থামার জায়গা থেকেই শুরু করতে পারে।
 Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.	এখানে কিছুই চূড়ান্ত নয়। অ্যালার্ম, লক ও হোম স্ক্রিনের প্রত্যেকটির নিজস্ব অংশ আছে, আর প্রত্যেকটি বদলানো বা বন্ধ করা যায়।
 Got it	বুঝেছি

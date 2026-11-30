@@ -692,7 +692,7 @@ final class HomePage extends Page {
         if (index < 0 || index >= p.sc.slots.size()) return;
         Routine.Block b = p.sc.slots.get(index).block;
         if (b.src < 0 || b.skipped) {
-            a.toastText("This slot is taken off, so it has no to-do list");
+            a.toastText("This slot is skipped, so it has no to-do list");
             return;
         }
         List<Routine.Block> blocks = blocksOf(p);
@@ -782,7 +782,7 @@ final class HomePage extends Page {
                 words.addView(Ui.label(a, e == null ? "None planned" : a.extras.when(e.timeMs)
                         + "  \u00b7  " + (e.title.isEmpty() ? "Untitled" : e.title), 15, Ui.INK, true), Ui.wide(a, 2));
                 if (e == null) {
-                    words.addView(Ui.label(a, "Every slot has its bell off.", 12, Ui.MUTED, false), Ui.wide(a, 1));
+                    words.addView(Ui.label(a, "Every slot has its alarm off.", 12, Ui.MUTED, false), Ui.wide(a, 1));
                 }
                 row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 TextView test = Ui.label(a, "Test", 14, Ui.TEAL_DARK, true);

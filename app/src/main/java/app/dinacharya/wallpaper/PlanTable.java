@@ -89,7 +89,7 @@ public final class PlanTable {
         List<Row> home = new ArrayList<>();
         home.add(both("Home screen and live wallpaper of your day"));
         home.add(both("Slot alarms that ask one question"));
-        home.add(both("Start-of-day alarm, finish early, breaks, library mode"));
+        home.add(both("Wake-up alarm, finish early, breaks, library mode"));
         home.add(both("Backup to your own Google Drive"));
         out.add(new Group("Home screen and alarms", "All free", home));
 
@@ -105,7 +105,7 @@ public final class PlanTable {
         perf.add(proOnly("Slot analysis: focus and phone use, slot by slot"));
         perf.add(proOnly("Habit cards"));
         perf.add(proOnly("Phone use in slots"));
-        out.add(new Group("Performance", "Free: today's report. Pro: every day and the deeper analysis", perf));
+        out.add(new Group("Insights", "Free: today's report. Pro: every day and the deeper analysis", perf));
 
         List<Row> goals = new ArrayList<>();
         goals.add(proOnly("A goal for a slot of your routine"));

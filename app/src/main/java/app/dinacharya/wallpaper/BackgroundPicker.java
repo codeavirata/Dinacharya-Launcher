@@ -32,7 +32,7 @@ final class BackgroundPicker {
 
     BackgroundPicker(MainActivity host, LinearLayout body) {
         a = host;
-        body.addView(Ui.label(a, "Choose what sits behind your schedule. Simple is the flat poster. Day sky and Scenic are live backgrounds: the sun "
+        body.addView(Ui.label(a, "Choose what sits behind your schedule. Simple is the plain, flat look. Day sky and Scenic are live backgrounds: the sun "
                 + "crosses the sky through your day, and they use your colours.", 13, Ui.MUTED, false), Ui.wide(a, 8));
         row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);

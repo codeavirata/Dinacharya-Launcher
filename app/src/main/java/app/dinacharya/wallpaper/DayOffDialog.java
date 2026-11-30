@@ -48,7 +48,7 @@ final class DayOffDialog {
      */
     static void confirm(final Activity a, final Runnable taken, final Runnable answered) {
         final Glass.Sheet sheet = new Glass.Sheet(a, "Take the rest of today off?",
-                "No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. "
+                "No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. "
                         + "Tomorrow starts as usual.");
         android.widget.LinearLayout box = new android.widget.LinearLayout(a);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);

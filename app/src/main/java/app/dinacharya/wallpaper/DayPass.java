@@ -53,8 +53,8 @@ public final class DayPass {
 
     private static final String[] NAME = {
             "",
-            "every saved day in Performance",
-            "the week view in Performance",
+            "every saved day in Insights",
+            "the week view in Insights",
             "pauses for more than " + apps(FocusRules.FREE_APPS),
             "strict pauses",
             "daily limits on pauses",
@@ -67,14 +67,14 @@ public final class DayPass {
             "the Sunset colour look",
             "the Ocean colour look",
             "the Graphite colour look",
-            "the deeper analysis in Performance",
+            "the deeper analysis in Insights",
             "the Day sky background",
             "the Scenic background",
     };
     private static final String[] TITLE = {
             "",
-            "Performance: every saved day",
-            "Performance: the week view",
+            "Insights: every saved day",
+            "Insights: the week view",
             "Pauses: more than " + apps(FocusRules.FREE_APPS),
             "Pauses: strict",
             "Pauses: daily limits",
@@ -87,7 +87,7 @@ public final class DayPass {
             "Looks: Sunset",
             "Looks: Ocean",
             "Looks: Graphite",
-            "Performance: slot analysis, habits, phone use in slots",
+            "Insights: slot analysis, habits, phone use in slots",
             "Looks: Day sky background",
             "Looks: Scenic background",
     };
@@ -96,7 +96,7 @@ public final class DayPass {
             "More locks", "More locked apps", "Strict locks", "Routines", "Goals", "Sunset look", "Ocean look", "Graphite look",
             "Deeper analysis", "Day sky background", "Scenic background",
     };
-    private static final String[] AREA_NAME = {"Performance", "Pauses", "Locks", "Routines", "Goals", "Looks"};
+    private static final String[] AREA_NAME = {"Insights", "Pauses", "Locks", "Routines", "Goals", "Looks"};
 
     private DayPass() {
     }

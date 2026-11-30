@@ -20,7 +20,7 @@ Save new name for today	Guardar el nuevo nombre para hoy
 Type a name, or choose Take it off	Escribe un nombre o elige Quitar
 Changed for today: {1}	Cambiado para hoy: {1}
 Take it off for today	Quitar para hoy
-Taken off for today	Quitado para hoy
+Skipped for today	Quitado para hoy
 Back	Atrás
 Asking again	Preguntando de nuevo
 Time to sleep	Hora de dormir
@@ -190,8 +190,8 @@ Upload failed (no file id)	Error al subir (sin ID de archivo)
 Download failed	Error al descargar
 Could not delete the old backup	No se pudo eliminar la copia antigua
 Could not read your Google account	No se pudo leer tu cuenta de Google
-every saved day in Performance	todos los días guardados en Rendimiento
-the week view in Performance	la vista semanal en Rendimiento
+every saved day in Insights	todos los días guardados en Rendimiento
+the week view in Insights	la vista semanal en Rendimiento
 pauses for more than {1} apps	pausas para más de {1} apps
 strict pauses	pausas estrictas
 daily limits on pauses	límites diarios en las pausas
@@ -204,8 +204,8 @@ daily goals	objetivos diarios
 the Sunset colour look	el aspecto de color Sunset
 the Ocean colour look	el aspecto de color Ocean
 the Graphite colour look	el aspecto de color Graphite
-Performance: every saved day	Rendimiento: todos los días guardados
-Performance: the week view	Rendimiento: la vista semanal
+Insights: every saved day	Rendimiento: todos los días guardados
+Insights: the week view	Rendimiento: la vista semanal
 Pauses: more than {1} apps	Pausas: más de {1} apps
 Pauses: strict	Pausas: estrictas
 Pauses: daily limits	Pausas: límites diarios
@@ -232,7 +232,7 @@ Goals	Objetivos
 Sunset look	Aspecto Sunset
 Ocean look	Aspecto Ocean
 Graphite look	Aspecto Graphite
-Performance	Rendimiento
+Insights	Rendimiento
 Pauses	Pausas
 Locks	Bloqueos
 Looks	Aspectos
@@ -245,7 +245,7 @@ everything in {1}	todo en {1}
 Open until {1}	Abierto hasta las {1}
 Kept	Mantenido
 Changed	Cambiado
-Taken off	Quitado
+Skipped	Quitado
 No answer	Sin respuesta
 Not tracked	Sin seguimiento
 Ahead	Adelantado
@@ -257,14 +257,14 @@ Tomorrow	Mañana
 {1} starts at {2} instead of {3}	{1} empieza a las {2} en lugar de a las {3}
 (slots covered by the extra sleep are dropped)	(las franjas cubiertas por el sueño extra se eliminan)
 (the morning moves later, bedtime stays)	(la mañana se retrasa, la hora de dormir se mantiene)
-{1} is taken off	{1} se quita
+{1} is skipped	{1} se quita
 {1} is called “{2}”	{1} se llama «{2}»
 Changed for today only	Cambiado solo para hoy
 Your saved routine is untouched. These end by themselves.	Tu rutina guardada no se toca. Estos cambios terminan solos.
 Undo today’s changes	Deshacer los cambios de hoy
 A nudge at every slot	Un aviso en cada franja
 Remind me with an alarm	Recordarme con una alarma
-An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.	Una alarma suena cuando empieza una franja. Para detenerla, dices si sigues según lo planeado o si quieres un cambio (un nombre nuevo para hoy, o quitar la franja). A la hora de dormir pregunta si vas a dormir y a qué hora quieres despertarte. Puedes desactivar franjas sueltas con la campana de la pestaña Rutina.
+An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the alarm switch on the Routine tab.	Una alarma suena cuando empieza una franja. Para detenerla, dices si sigues según lo planeado o si quieres un cambio (un nombre nuevo para hoy, o quitar la franja). A la hora de dormir pregunta si vas a dormir y a qué hora quieres despertarte. Puedes desactivar franjas sueltas con la campana de la pestaña Rutina.
 Ring a test alarm in 10 seconds	Hacer sonar una alarma de prueba en 10 segundos
 The test goes the same way as a real alarm. Lock the phone first to see it as it will be.	La prueba funciona igual que una alarma real. Bloquea primero el teléfono para verla tal como será.
 Is the phone ready?	¿Está listo el teléfono?
@@ -292,7 +292,7 @@ Last alarm Android gave the app: {1}	Última alarma que Android entregó a la ap
 . Ringing did not start. Copy the problem report from Settings > Help and send it.	. El timbre no empezó a sonar. Copia el informe del problema desde Ajustes > Ayuda y envíalo.
 No alarm has reached the app yet. Try the test alarm.	Todavía no ha llegado ninguna alarma a la app. Prueba la alarma de prueba.
 Alarm details unavailable.	Detalles de la alarma no disponibles.
-No alarm is planned (all slots have their bell switched off).	No hay ninguna alarma prevista (todas las franjas tienen la campana desactivada).
+No alarm is planned (all slots have their alarm switched off).	No hay ninguna alarma prevista (todas las franjas tienen la campana desactivada).
 Next alarm: {1}  ·  {2}	Próxima alarma: {1}  ·  {2}
 Untitled	Sin título
 Open	Abrir
@@ -302,7 +302,7 @@ What your days are telling you	Lo que te dicen tus días
 Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.	Calculado en este teléfono a partir de tus propios días con reglas sencillas. Sin servicio de IA, nada sale del teléfono.
 Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.	Las notas aparecen después de tu primer día completo. Activa las alarmas y el acceso al uso para que la app pueda ver cómo fue el día.
 Nothing to flag. Keep going.	Nada que señalar. Sigue así.
-Open Performance	Abrir Rendimiento
+Open Insights	Abrir Rendimiento
 No daily limit	Sin límite diario
 {1} min a day	{1} min al día
 {1} h	{1} h
@@ -418,7 +418,7 @@ The alarm set for {1} never reached the app. The phone may be stopping it.	La al
 Fix now	Arreglar ahora
 Next alarm	Próxima alarma
 None planned	Ninguna prevista
-Every slot has its bell off.	Todas las franjas tienen la campana desactivada.
+Every slot has its alarm off.	Todas las franjas tienen la campana desactivada.
 Test	Prueba
 Tip: allow background use so alarms are never late. Tap to open.	Consejo: permite el uso en segundo plano para que las alarmas nunca lleguen tarde. Toca para abrir.
 Today's goals	Objetivos de hoy
@@ -433,12 +433,10 @@ The Home button now opens another launcher. This happens after an update or a re
 Make it my home app	Hacer que sea mi app de inicio
 Stop asking	No volver a preguntar
 Open Settings, then Apps, Default apps, Home app	Abre Ajustes, luego Aplicaciones, Apps predeterminadas, App de inicio
-Insights	Análisis
 How your days are going	Cómo van tus días
 Reports	Informes
 Every day, saved	Cada día, guardado
-Performance and reports	Rendimiento e informes
-Could not open Performance	No se pudo abrir Rendimiento
+Could not open Insights	No se pudo abrir Rendimiento
 Today so far	Hoy hasta ahora
 Plan kept	Plan cumplido
 Focus	Concentración
@@ -649,7 +647,7 @@ Reading your day…	Leyendo tu día…
 The weekly view is part of Pro	La vista semanal forma parte de Pro
 The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.	El gráfico de la semana, tu puntuación media y los consejos que salen de él. Hoy y los últimos {1} días siguen siendo gratis.
 Could not read the day: {1}	No se pudo leer el día: {1}
-Allow usage access to see phone time	Permite el acceso al uso para ver el tiempo de teléfono
+Allow usage access to see phone use	Permite el acceso al uso para ver el tiempo de teléfono
 Save PDF	Guardar PDF
 Share PDF	Compartir PDF
 No finished days yet. After your first full day, a report is saved here and the week chart starts.	Todavía no hay días terminados. Después de tu primer día completo, aquí se guarda un informe y empieza el gráfico de la semana.
@@ -709,8 +707,7 @@ WAKE {1}   FIRST TASK {2}   {3}	DESPERTAR {1}   PRIMERA TAREA {2}   {3}
 BED	CAMA
 END	FIN
 PHONE TODAY	TELÉFONO HOY
-TAKEN OFF	QUITADO
-TODAY ONLY	SOLO HOY
+Today only	SOLO HOY
 NOW  ·  {1} left	AHORA  ·  quedan {1}
 The purchase did not go through. You were not charged.	La compra no se completó. No se te ha cobrado.
 Thank you! Dinacharya Pro is on.	¡Gracias! Dinacharya Pro está activado.
@@ -776,7 +773,7 @@ DAILY REPORT	INFORME DIARIO
 {1} to {2}   ·   {3}	De {1} a {2}   ·   {3}
 Updated {1}	Actualizado {1}
 How the score is made	Cómo se calcula la puntuación
-{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.	{1} mantenidas, {2} cambiadas, {3} quitadas, {4} sin responder, de {5} franjas.
+{1} kept, {2} changed, {3} skipped, {4} not answered, out of {5} slots.	{1} mantenidas, {2} cambiadas, {3} quitadas, {4} sin responder, de {5} franjas.
 No slot has been answered yet.	Todavía no se ha respondido ninguna franja.
 Turn on alarms to measure this.	Activa las alarmas para medir esto.
 Phone in use for {1}% of task time ({2} of {3}).	Teléfono en uso durante el {1} % del tiempo de tareas ({2} de {3}).
@@ -825,7 +822,7 @@ Average score	Puntuación media
 Phone per day	Teléfono por día
 Late to bed, average	Hora de dormir tardía, media
 Daily score	Puntuación diaria
-Phone time per day	Tiempo de teléfono por día
+Phone use per day	Tiempo de teléfono por día
 Most reliable: {1}, kept {2}% of the time.	Más fiable: {1}, cumplida el {2} % de las veces.
 Needs attention: {1}, kept {2}% of the time.	Requiere atención: {1}, cumplida el {2} % de las veces.
 Days with a score of 70 or more: {1} of {2}.	Días con una puntuación de 70 o más: {1} de {2}.
@@ -879,9 +876,9 @@ Paste from web app	Pegar desde la app web
 Reset to sample	Restablecer al ejemplo
 Activity types	Tipos de actividad
 Give a slot a type	Dar un tipo a una franja
-A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Un tipo es una clase de actividad dentro de un género principal, por ejemplo Estudio dentro de Tarea. Elígelo en cualquier franja. La pantalla de inicio lo muestra bajo el nombre de la franja; los informes y los objetivos lo cuentan. Toca un tipo para quitarlo.
-The bells on the slots below will not ring until you turn alarms on.	Las campanas de las franjas de abajo no sonarán hasta que actives las alarmas.
-Turn them on so the bells on your slots ring when a slot starts?	¿Activarlas para que las campanas de tus franjas suenen cuando empiece una franja?
+An activity type is a kind of activity inside a category, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Un tipo es una clase de actividad dentro de un género principal, por ejemplo Estudio dentro de Tarea. Elígelo en cualquier franja. La pantalla de inicio lo muestra bajo el nombre de la franja; los informes y los objetivos lo cuentan. Toca un tipo para quitarlo.
+The alarms on the slots below will not ring until you turn alarms on.	Las campanas de las franjas de abajo no sonarán hasta que actives las alarmas.
+Turn them on so the alarms on your slots ring when a slot starts?	¿Activarlas para que las campanas de tus franjas suenen cuando empiece una franja?
 ＋ New	＋ Nuevo
 ＋ Weekend routine	＋ Rutina de fin de semana
 Want a different day on weekends or exam days? Add another routine and pick its days.	¿Quieres un día distinto los fines de semana o los días de examen? Añade otra rutina y elige sus días.
@@ -986,7 +983,7 @@ Swipes, look, pause rules, hidden apps	Deslizamientos, aspecto, reglas de pausa,
 Permissions and settings the app needs, with a tick for each	Permisos y ajustes que necesita la app, con una marca para cada uno
 Home screen look and alarms	Aspecto de la pantalla de inicio y alarmas
 Home screen look	Aspecto de la pantalla de inicio
-Colours, clock, phone time, spacing	Colores, reloj, tiempo de teléfono, espaciado
+Colours, clock, phone use, spacing	Colores, reloj, tiempo de teléfono, espaciado
 On or off, test alarm, phone checklist	Activadas o no, alarma de prueba, lista de comprobación del teléfono
 Permissions	Permisos
 What the app may do, and why	Lo que puede hacer la app, y por qué
@@ -1004,7 +1001,7 @@ Colours	Colores
 On the home screen	En la pantalla de inicio
 24-hour clock	Reloj de 24 horas
 Show the time	Mostrar la hora
-Show phone screen time today	Mostrar el tiempo de pantalla de hoy
+Show phone use today	Mostrar el tiempo de pantalla de hoy
 Allow usage access	Permitir el acceso al uso
 Show “Developed by” mark	Mostrar la marca «Desarrollado por»
 Spacing	Espaciado
@@ -1012,12 +1009,12 @@ Space at top	Espacio arriba
 Space at bottom	Espacio abajo
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Añade espacio arriba si tu pantalla de bloqueo muestra un reloj grande, y abajo para el dock de apps.
 The {1} colours	Los colores {1}
-Screen time is read on this phone only. Nothing is sent anywhere.	El tiempo de pantalla se lee solo en este teléfono. No se envía nada a ninguna parte.
-To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Para mostrar el tiempo de pantalla, Android necesita tu permiso. Toca el botón, busca Dinacharya Launcher en la lista y actívalo.
+Phone use is read on this phone only. Nothing is sent anywhere.	El tiempo de pantalla se lee solo en este teléfono. No se envía nada a ninguna parte.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Para mostrar el tiempo de pantalla, Android necesita tu permiso. Toca el botón, busca Dinacharya Launcher en la lista y actívalo.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Gracias por apoyar la app.
 This phone	Este teléfono
-Phone time on the home screen and in reports.	Tiempo de teléfono en la pantalla de inicio y en los informes.
+Phone use on the home screen and in reports.	Tiempo de teléfono en la pantalla de inicio y en los informes.
 The alarm question, also on the lock screen.	La pregunta de la alarma, también en la pantalla de bloqueo.
 Rings at the exact minute a slot starts.	Suena en el minuto exacto en que empieza una franja.
 Keeps alarms and backups on time on phones that stop apps.	Mantiene puntuales las alarmas y las copias en los teléfonos que detienen las apps.
@@ -1067,13 +1064,13 @@ Almost on: allow Display over other apps below.	Casi activado: permite abajo Mos
 Almost on: allow the two things below.	Casi activado: permite las dos cosas de abajo.
 Off. Locks and pauses work when you open an app from this home screen.	Desactivado. Los bloqueos y las pausas funcionan cuando abres una app desde esta pantalla de inicio.
 Turn on alarms so the app can see which slots you keep.	Activa las alarmas para que la app vea qué franjas cumples.
-Allow usage access to see your phone time and the apps behind it.	Permite el acceso al uso para ver tu tiempo de teléfono y las apps que lo componen.
+Allow usage access to see your phone use and the apps behind it.	Permite el acceso al uso para ver tu tiempo de teléfono y las apps que lo componen.
 You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.	Quitaste {1} en {2} de los últimos {3} días. Hazla más corta, o muévela a una hora más tranquila.
 You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.	Cambiaste el nombre de {1} a {2} durante {3} días. Cámbialo en la rutina para que el plan coincida con tu día.
 You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.	Te fuiste a dormir de media unas {1} tarde en las últimas {2} noches. Retrasa en la app la hora de dormir y de despertar, o empieza a relajarte antes.
 You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.	Pasaste {1} con el teléfono durante {2} ({3} % del bloque). Deja el teléfono en otra habitación durante ese bloque.
 You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.	Usaste el teléfono durante {1} en la hora previa a dormir. Una hora sin pantallas ayuda a conciliar el sueño.
-{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} ocupó {2}, el {3} % de tu tiempo de teléfono. Ponle un límite diario en Ajustes > Pantalla de inicio, o en Bienestar digital de Android.
+{1} took {2}, {3}% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} ocupó {2}, el {3} % de tu tiempo de teléfono. Ponle un límite diario en Ajustes > Pantalla de inicio, o en Bienestar digital de Android.
 an app	una app
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.	La pantalla de inicio te pausó {1} veces y abriste la app de todos modos {2} veces; {3} fue la que más te atrajo. Ponla en Estricta, o dale un límite diario, en Ajustes > Pantalla de inicio.
 You stopped yourself {1} times at the home screen. That is focus working.	Te frenaste {1} veces en la pantalla de inicio. Eso es la concentración funcionando.
@@ -1104,7 +1101,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Cada franja puede sonar cuando empieza y hacer una pregunta: ¿seguir o cambiar el plan? A la hora de dormir pregunta cuándo te fuiste a dormir, y si necesitas más tiempo te dice cuánto cuesta en sueño. La pregunta aparece sola, y otra vez cuando despiertas el teléfono o vuelves a la pantalla de inicio.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Elige las apps que te distraen. En las horas de concentración esperan unos segundos antes de abrirse, y siempre puedes abrirlas de todos modos. Gratis: dos apps. Pro: cualquier número, pausas estrictas, límites diarios y pausas lúdicas: una suma rápida, una frase para escribir, respiraciones lentas o decir por qué la abres.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Cierra las apps que se comen tu tiempo durante las horas que elijas: todos los días o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: bloquear dos apps. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Configúralo en los ajustes de inicio.
-A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Una puntuación para cada día, el tiempo de teléfono por hora y por app, objetivos con rachas y sugerencias claras. Hoy y los últimos tres días son gratis, y cada uno se puede guardar como PDF. Pro añade todos los días guardados y la vista semanal.
+A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Una puntuación para cada día, el tiempo de teléfono por hora y por app, objetivos con rachas y sugerencias claras. Hoy y los últimos tres días son gratis, y cada uno se puede guardar como PDF. Pro añade todos los días guardados y la vista semanal.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Inicia sesión con Google para hacer copias en un espacio privado de tu propio Drive y restaurar en un teléfono nuevo. En ella van los ajustes de inicio, tus rutinas y tus informes.
 The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	El fondo de pantalla animado de Dinacharya Launcher muestra la hora, la fecha y cada franja de tu día, con la que estás resaltada, y se mantiene al día solo. Viene con la pantalla de inicio: Dinacharya Launcher le pide a Android que lo ponga y tú confirmas una vez, así también aparece en tu pantalla de bloqueo y en las apps recientes.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Todo lo que aún falta en la configuración aparece aquí. Puedes omitirlo ahora y volver desde Ajustes.
@@ -1113,7 +1110,7 @@ Next	Siguiente
 {1} of {2}	{1} de {2}
 Everything is set	Todo está configurado
 Your phone is ready.	Tu teléfono está listo.
-Phone today  2h 05m	Teléfono hoy  2 h 05 min
+Phone use today  2h 05m	Teléfono hoy  2 h 05 min
 Wake up	Despertar
 Books	Libros
 Calculator	Calculadora
@@ -1161,7 +1158,7 @@ All saved days	Todos los días guardados
 Weekly view	Vista semanal
 Monthly or once, or a short video for a day	Mensual o una vez, o un vídeo corto para un día
 Time, date	Hora, fecha
-and phone time	y tiempo de teléfono
+and phone use	y tiempo de teléfono
 The slot you	La franja en la
 are in	que estás
 Every slot	Cada franja
@@ -1328,12 +1325,12 @@ The wake-up alarm rang for half an hour. Your schedule was not changed.	La alarm
 Made: {1}	Creado: {1}
 video:	vídeo:
 videos:	vídeos:
-A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.	Una notificación silenciosa muestra la pregunta en pantalla con los botones Empezar ahora y En 10 min, sin sonido ni vibración. Desactiva esto para no ver nada en absoluto en esas franjas. Cada franja tiene su propia opción: timbre, vibración, silencio o ninguna, bajo su campana en la pestaña Rutina.
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Elige una franja como alarma de inicio del día desde su campana en la pestaña Rutina. Tiene que ser la primera alarma del día. Sigue sonando hasta que empieces el día o lo aplaces, y antes de poder aplazarlo lees una frase que elegiste.
+A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its alarm switch on the Routine tab.	Una notificación silenciosa muestra la pregunta en pantalla con los botones Empezar ahora y En 10 min, sin sonido ni vibración. Desactiva esto para no ver nada en absoluto en esas franjas. Cada franja tiene su propia opción: timbre, vibración, silencio o ninguna, bajo su campana en la pestaña Rutina.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Elige una franja como alarma de inicio del día desde su campana en la pestaña Rutina. Tiene que ser la primera alarma del día. Sigue sonando hasta que empieces el día o lo aplaces, y antes de poder aplazarlo lees una frase que elegiste.
 Shown before you put the start off:  “{1}”	Se muestra antes de aplazar el inicio:  «{1}»
 Slots without a sound	Franjas sin sonido
 Ask me about slots set to a silent notification	Preguntarme por las franjas con notificación silenciosa
-Start-of-day alarm	Alarma de inicio del día
+Wake-up alarm	Alarma de inicio del día
 Put the start off by	Aplazar el inicio
 Challenge before putting it off	Reto antes de aplazar
 No challenge	Sin reto
@@ -1361,7 +1358,7 @@ ON A BREAK	EN DESCANSO
 Tap it to add a to-do list for it.	Tócalo para añadir una lista de pendientes.
 Take a break	Tomar un descanso
 To-do	Pendientes
-This slot is taken off, so it has no to-do list	Esta franja está quitada, así que no tiene lista de pendientes
+This slot is skipped, so it has no to-do list	Esta franja está quitada, así que no tiene lista de pendientes
 This slot is almost over	Esta franja casi ha terminado
 Until this slot ends	Hasta que termine esta franja
 How long a break?	¿Cuánto dura el descanso?
@@ -1384,14 +1381,13 @@ Start put off	Inicio aplazado
 Given to the slot before	Dado a la franja anterior
 Carried on past its end	Continuada más allá de su fin
 Tap to show or hide the apps used in this slot.	Toca para mostrar u ocultar las apps usadas en esta franja.
-Phone today	Teléfono hoy
+Phone use today	Teléfono hoy
 Apps used most	Apps más usadas
 No app used	Ninguna app usada
 Change the goal	Cambiar el objetivo
 All your goals	Todos tus objetivos
 ·   counts today	·   cuenta hoy
 ·   not today	·   hoy no
-Today only	Solo hoy
 Every other day	Un día sí y otro no
 On chosen days	En los días elegidos
 Any day with this activity	Cualquier día con esta actividad
@@ -1423,10 +1419,10 @@ Only for {1}. After that day the usual routine comes back.	Solo para {1}. Despu�
 Routine moved to {1}.	Rutina movida a {1}.
 Delete the routine for {1}?	¿Eliminar la rutina de {1}?
 Deleted the routine for {1}.	Rutina de {1} eliminada.
-Type {1}. Every kind keeps it.	Tipo {1}. Todas las clases lo conservan.
+Type {1}. Every category keeps it.	Tipo {1}. Todas las clases lo conservan.
 {1} slots use it. They keep their name and time and become “Other”.	{1} franjas lo usan. Conservan su nombre y su hora y pasan a ser «Otro».
 When this slot starts: {1}. Tap to change.	Cuando empiece esta franja: {1}. Toca para cambiar.
-start-of-day alarm, {1}	alarma de inicio del día, {1}
+wake-up alarm, {1}	alarma de inicio del día, {1}
 ＋ One day only	＋ Solo un día
 Date	Fecha
 A routine for one day	Una rutina para un día
@@ -1446,10 +1442,10 @@ Notification with ring	Notificación con timbre
 Notification with vibration	Notificación con vibración
 Silent notification	Notificación silenciosa
 No notification	Sin notificación
-This is the start-of-day alarm: tap to undo	Esta es la alarma de inicio del día: toca para deshacer
-Make this the start-of-day alarm	Hacer de esta la alarma de inicio del día
-Not the start-of-day alarm any more	Ya no es la alarma de inicio del día
-The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.	La alarma de inicio del día tiene que ser la primera alarma del día. Primero pon las franjas anteriores en Sin notificación.
+This is the wake-up alarm: tap to undo	Esta es la alarma de inicio del día: toca para deshacer
+Make this the wake-up alarm	Hacer de esta la alarma de inicio del día
+Not the wake-up alarm any more	Ya no es la alarma de inicio del día
+The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.	La alarma de inicio del día tiene que ser la primera alarma del día. Primero pon las franjas anteriores en Sin notificación.
 A list can hold {1} items	Una lista puede tener {1} elementos
 Goal: {1}	Objetivo: {1}
 Nothing yet. Add what you want to get done in this slot.	Nada todavía. Añade lo que quieres lograr en esta franja.
@@ -1526,13 +1522,13 @@ More	Más
 Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.	Mantén pulsado ≡ y arrastra para mover una franja. Desliza una franja a la izquierda para eliminarla, a la derecha para añadir una debajo. Toca la flecha de una franja para su tipo, duración, alarma y más. El día conserva su duración: los minutos solo pasan de una franja a otra.
 How to edit slots	Cómo editar las franjas
 More tools	Más herramientas
-Study, Exercise, Meal and the rest, by kind	Estudio, Ejercicio, Comida y el resto, por clase
+Study, Exercise, Meal and the rest, by category	Estudio, Ejercicio, Comida y el resto, por clase
 Details	Detalles
 details shown. Tap to hide.	detalles mostrados. Toca para ocultar.
 details hidden. Tap to show.	detalles ocultos. Toca para mostrar.
 expanded	expandido
 collapsed	contraído
-Clock, phone screen time, the “Developed by” mark	Reloj, tiempo de pantalla del teléfono, la marca «Desarrollado por»
+Clock, phone use, the “Developed by” mark	Reloj, tiempo de pantalla del teléfono, la marca «Desarrollado por»
 Space at the top and at the bottom	Espacio arriba y abajo
 Nothing written down	Nada anotado
 Some problems were written down	Se anotaron algunos problemas
@@ -1587,7 +1583,7 @@ Plan now	Planificar ahora
 Leave it	Dejarlo
 Enjoy your day off. Your alarms are back tomorrow.	Disfruta tu día libre. Tus alarmas vuelven mañana.
 Your day is off. Plan it now, later, or leave it. Tap to answer.	Tu día está libre. Planifícalo ahora, más tarde, o déjalo así. Toca para responder.
-No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.	Ninguna alarma sonará durante el resto de hoy. La franja en curso termina ahora, y las franjas que quedan cuentan como libres. Mañana empieza como siempre.
+No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. Tomorrow starts as usual.	Ninguna alarma sonará durante el resto de hoy. La franja en curso termina ahora, y las franjas que quedan cuentan como libres. Mañana empieza como siempre.
 In {1} hours	En {1} horas
 This evening, {1}	Esta noche, {1}
 Take the rest of today off?	¿Tomarte libre el resto de hoy?
@@ -1611,7 +1607,7 @@ The next slot	La siguiente franja
 Take a break first	Tomar un descanso primero
 Take the rest of today off	Tomarte libre el resto de hoy
 That cannot be done now	Eso no se puede hacer ahora
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Elige una franja como alarma de inicio del día desde su campana en la pestaña Rutina. Tiene que ser la primera alarma del día. Sigue sonando hasta que empieces el día, lo aplaces o te tomes el día libre. Antes de poder apagarla se te puede pedir que resuelvas una suma, hagas una pausa, sacudas el teléfono o escribas una frase, y ves una cita motivadora.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Elige una franja como alarma de inicio del día desde su campana en la pestaña Rutina. Tiene que ser la primera alarma del día. Sigue sonando hasta que empieces el día, lo aplaces o te tomes el día libre. Antes de poder apagarla se te puede pedir que resuelvas una suma, hagas una pausa, sacudas el teléfono o escribas una frase, y ves una cita motivadora.
 Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.	Tomarte el día libre silencia todas las alarmas el resto de hoy. Se te pregunta si quieres planificar el día ahora, más tarde o dejarlo así.
 Today’s quote:  “{1}”{2}	Cita de hoy:  «{1}»{2}
 To turn the alarm off and start the day	Para apagar la alarma y empezar el día
@@ -1661,7 +1657,7 @@ Turn off	Desactivar
 On until {1}	Activado hasta las {1}
 Off. Next: {1}	Desactivado. Siguiente: {1}
 On until you switch it off	Activado hasta que lo desactives
-For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Para la biblioteca, una clase o un examen. Mientras el modo biblioteca está activado, cada alarma de la app solo vibra, sin sonido: la alarma de inicio del día, las alarmas de las franjas, la pregunta de la hora de dormir y los temporizadores de descanso. Las preguntas siguen apareciendo, y los grupos de apps configurados para bloquearse en modo biblioteca están bloqueados.
+For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Para la biblioteca, una clase o un examen. Mientras el modo biblioteca está activado, cada alarma de la app solo vibra, sin sonido: la alarma de inicio del día, las alarmas de las franjas, la pregunta de la hora de dormir y los temporizadores de descanso. Las preguntas siguen apareciendo, y los grupos de apps configurados para bloquearse en modo biblioteca están bloqueados.
 It runs from {1} into the next morning, until {2}.	Funciona desde las {1} hasta la mañana siguiente, hasta las {2}.
 Turn it on by itself at fixed hours	Activarlo solo a horas fijas
 Off, by the clock	Desactivado, según el reloj
@@ -1672,7 +1668,7 @@ Make the schedule for the rest of today, then save it	Haz el horario del resto d
 STARTS AT  {1}	EMPIEZA A LAS  {1}
 LIBRARY MODE	MODO BIBLIOTECA
 DAY OFF  ·  no alarms	DÍA LIBRE  ·  sin alarmas
-STARTED LATE	EMPEZÓ TARDE
+Started late	EMPEZÓ TARDE
 RAN LONGER	DURÓ MÁS
 STARTED EARLY	EMPEZÓ ANTES
 FINISHED EARLY	TERMINÓ ANTES
@@ -1720,7 +1716,7 @@ The sun itself is weak when it first rises, and gathers strength and courage as 
 Nothing will work unless you do.	Nada funcionará a menos que tú lo hagas.
 Happiness depends upon ourselves.	La felicidad depende de nosotros mismos.
 and	y
-Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Cada franja puede sonar cuando empieza y hacer una pregunta: ¿seguir o cambiar el plan? A la hora de dormir pregunta cuándo te dormiste y, si necesitas más tiempo, te dice lo que cuesta en sueño. La pregunta aparece sola, y otra vez cuando despiertas el teléfono o vuelves a la pantalla de inicio. La alarma de inicio del día puede pedir una suma, una pausa corta, una sacudida o una frase antes de detenerse, y muestra una cita motivadora. ¿Terminaste antes? Toca Terminar en Inicio para descansar, empezar la siguiente franja o comenzar algo nuevo. ¿Necesitas más o menos tiempo? Toca Ajustar el tiempo. El modo biblioteca mantiene todas las alarmas en silencio, solo con vibración.
+Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Cada franja puede sonar cuando empieza y hacer una pregunta: ¿seguir o cambiar el plan? A la hora de dormir pregunta cuándo te dormiste y, si necesitas más tiempo, te dice lo que cuesta en sueño. La pregunta aparece sola, y otra vez cuando despiertas el teléfono o vuelves a la pantalla de inicio. La alarma de inicio del día puede pedir una suma, una pausa corta, una sacudida o una frase antes de detenerse, y muestra una cita motivadora. ¿Terminaste antes? Toca Terminar en Inicio para descansar, empezar la siguiente franja o comenzar algo nuevo. ¿Necesitas más o menos tiempo? Toca Ajustar el tiempo. El modo biblioteca mantiene todas las alarmas en silencio, solo con vibración.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Cierra las apps que se comen tu tiempo durante las horas que elijas: cada día o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: bloquea dos apps. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Un grupo también puede bloquearse solo mientras está en marcha un tipo de actividad como Estudio, solo cuando se cumplen las horas y la actividad, o en modo biblioteca. Configúralo en los ajustes de inicio.
 Lock by	Bloquear por
 Time	Hora
@@ -1766,8 +1762,8 @@ By activity	Por actividad
 selected	seleccionado
 not selected	no seleccionado
 No activity has run yet.	Aún no ha transcurrido ninguna actividad.
-1 other slot has not started or was taken off.	1 franja más no ha empezado o se tomó libre.
-{1} other slots have not started or were taken off.	{1} franjas más no han empezado o se tomaron libres.
+1 other slot has not started or was skipped.	1 franja más no ha empezado o se tomó libre.
+{1} other slots have not started or were skipped.	{1} franjas más no han empezado o se tomaron libres.
 focus	concentración
 {1}% focus	{1} % de concentración
 Phone use was not available	El uso del teléfono no estaba disponible
@@ -1784,7 +1780,7 @@ Time in slots	Tiempo en franjas
 Interruptions	Interrupciones
 Apps used in these slots	Apps usadas en estas franjas
 Phone in total	Teléfono en total
-{1} of the phone time was in apps chosen for this activity.	{1} del tiempo de teléfono fue en apps elegidas para esta actividad.
+{1} of the phone use was in apps chosen for this activity.	{1} del tiempo de teléfono fue en apps elegidas para esta actividad.
 Timeline of the slot: no other phone use	Cronología de la franja: ningún otro uso del teléfono
 Timeline of the slot: 1 stretch of other phone use	Cronología de la franja: 1 tramo de otro uso del teléfono
 Timeline of the slot: {1} stretches of other phone use	Cronología de la franja: {1} tramos de otro uso del teléfono
@@ -1822,7 +1818,7 @@ You renamed {1} to {2} on {3} days.	Renombraste {1} a {2} durante {3} días.
 You went to sleep about {1} late on average over the last {2} nights.	Te fuiste a dormir de media unos {1} tarde en las últimas {2} noches.
 You spent {1} on your phone during {2} ({3}% of the block).	Pasaste {1} en el teléfono durante {2} ({3} % del bloque).
 You used the phone for {1} in the hour before bed.	Usaste el teléfono {1} en la hora antes de dormir.
-{1} took {2}, {3}% of your phone time.	{1} se llevó {2}, el {3} % de tu tiempo de teléfono.
+{1} took {2}, {3}% of your phone use.	{1} se llevó {2}, el {3} % de tu tiempo de teléfono.
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.	La pantalla de inicio te pausó {1} veces y abriste la app de todos modos {2} veces; {3} fue la que más te atrajo.
 You stopped yourself {1} times at the home screen.	Te detuviste {1} veces en la pantalla de inicio.
 {1} of your 24 hours are not planned.	{1} de tus 24 horas no están planificadas.
@@ -1865,9 +1861,9 @@ more than {1} in a lock	más de {1} en un bloqueo
 Pauses: more than {1}	Pausas: más de {1}
 Locks: more than {1} in a lock	Bloqueos: más de {1} en un bloqueo
 goals	objetivos
-the deeper analysis in Performance	el análisis más profundo en Rendimiento
+the deeper analysis in Insights	el análisis más profundo en Rendimiento
 Goals: a goal for a slot, with its own to-dos	Objetivos: un objetivo para una franja, con sus propios pendientes
-Performance: slot analysis, habits, phone use in slots	Rendimiento: análisis de franjas, hábitos, uso del teléfono en franjas
+Insights: slot analysis, habits, phone use in slots	Rendimiento: análisis de franjas, hábitos, uso del teléfono en franjas
 Deeper analysis	Análisis más profundo
 everything in Pro	todo en Pro
 Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.	Notas sacadas de tus últimos días: dónde se te escapa el día, qué va bien y una cosa que probar. Parte de Pro.
@@ -1895,7 +1891,7 @@ Free: {1}, {2}. Pro: groups and strict locks	Gratis: {1}, {2}. Pro: grupos y blo
 Included	Incluido
 Home screen and live wallpaper of your day	Pantalla de inicio y fondo animado de tu día
 Slot alarms that ask one question	Alarmas de franja que hacen una pregunta
-Start-of-day alarm, finish early, breaks, library mode	Alarma de inicio del día, terminar antes, descansos, modo biblioteca
+Wake-up alarm, finish early, breaks, library mode	Alarma de inicio del día, terminar antes, descansos, modo biblioteca
 Backup to your own Google Drive	Copia de seguridad en tu propio Google Drive
 Home screen and alarms	Pantalla de inicio y alarmas
 All free	Todo gratis
@@ -1926,7 +1922,7 @@ Small ads	Anuncios pequeños
 Routines and looks	Rutinas y aspectos
 Free: one routine and one look. Pro: all of them, and no ads	Gratis: una rutina y un aspecto. Pro: todos, y sin anuncios
 Watch {1} short videos	Ver {1} vídeos cortos
-Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Mira {1} vídeos cortos y todo Pro se abre durante 24 horas: cada día guardado y la semana en Rendimiento, el análisis más profundo, más pausas y bloqueos, rutinas, objetivos y los aspectos de color. No se cobra nada. Cuando acaba el día, lo que configuraste con él vuelve a la versión gratuita (Pro lo conserva para siempre).
+Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Mira {1} vídeos cortos y todo Pro se abre durante 24 horas: cada día guardado y la semana en Rendimiento, el análisis más profundo, más pausas y bloqueos, rutinas, objetivos y los aspectos de color. No se cobra nada. Cuando acaba el día, lo que configuraste con él vuelve a la versión gratuita (Pro lo conserva para siempre).
 Everything the app does, Free and Pro side by side, in groups you open one at a time.	Todo lo que hace la app, Gratis y Pro lado a lado, en grupos que abres de uno en uno.
 Compare Free and Pro	Comparar Gratis y Pro
 {1}\n\nOr watch {2} short videos and use everything in Pro free for a day.	{1}\n\nO mira {2} vídeos cortos y usa todo Pro gratis durante un día.
@@ -1942,7 +1938,7 @@ Free: the home screen, alarms, to-dos, today's report, one paused app and one lo
 Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.	O mira {1} vídeos cortos y todo Pro se abre durante un día. Lo que configuraste con él vuelve a la versión gratuita cuando acaba el día. La última pantalla lo muestra todo lado a lado.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Elige las apps que te distraen. Durante las horas de concentración esperan unos segundos antes de abrirse, y siempre puedes abrirlas de todos modos. Gratis: una app. Pro: cualquier cantidad, pausas estrictas, límites diarios y pausas lúdicas: una suma rápida, una frase que escribir, respiraciones lentas, o decir por qué la abres.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Cierra las apps que se comen tu tiempo durante las horas que elijas: cada día o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: un bloqueo con una app. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Un grupo también puede bloquearse solo mientras está en marcha un tipo de actividad como Estudio, solo cuando se cumplen las horas y la actividad, o en modo biblioteca. Configúralo en los ajustes de inicio.
-A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Una puntuación para hoy, el tiempo de teléfono por hora y por app, y sugerencias claras, con un PDF para guardar o compartir. El informe de hoy es gratis. Pro añade cada día guardado, la vista semanal, el análisis franja por franja y las tarjetas de hábitos, y los objetivos: fija uno para una franja, dale su propia lista de pendientes y sigue la racha.
+A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Una puntuación para hoy, el tiempo de teléfono por hora y por app, y sugerencias claras, con un PDF para guardar o compartir. El informe de hoy es gratis. Pro añade cada día guardado, la vista semanal, el análisis franja por franja y las tarjetas de hábitos, y los objetivos: fija uno para una franja, dale su propia lista de pendientes y sigue la racha.
 Alarms and to-dos	Alarmas y pendientes
 1 paused app	1 app en pausa
 1 locked app	1 app bloqueada
@@ -2144,13 +2140,13 @@ Tap a feature to read what it does and how to set it up. The button under it ope
 Home screen and wallpaper	Pantalla de inicio y fondo
 Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.	Tu día es tu pantalla de inicio: la hora, la fecha y cada franja, con la franja en curso resaltada. Desliza hacia arriba para ver todas las apps, hacia abajo para las notificaciones, a la izquierda para la cámara y a la derecha para el teléfono. Configúralo: en Ajustes > Pantalla de inicio, hazla tu app de inicio y confirma el fondo una vez. Acceso directo cambia los deslizamientos izquierdo y derecho, Lista de apps cambia la lista, y Apps ocultas mantiene apps fuera de ella.
 Routine and slots	Rutina y franjas
-Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Tu rutina es una lista de franjas que siempre suma 24 horas. Toca una franja para cambiar su nombre, tipo, subtipo y duración. Alarga, añade o elimina una franja y los minutos salen del Sueño, o vuelven a él, que se mantiene entre 4 y 12 horas. Despertar y Sueño siempre están, y una franja dura al menos 5 minutos. Configúralo: abre la pestaña Rutina y elige tu hora de inicio. Arrastra ≡ para mover una franja, desliza a la izquierda para eliminarla, a la derecha para añadir una debajo.
+Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Tu rutina es una lista de franjas que siempre suma 24 horas. Toca una franja para cambiar su nombre, tipo, subtipo y duración. Alarga, añade o elimina una franja y los minutos salen del Sueño, o vuelven a él, que se mantiene entre 4 y 12 horas. Despertar y Sueño siempre están, y una franja dura al menos 5 minutos. Configúralo: abre la pestaña Rutina y elige tu hora de inicio. Arrastra ≡ para mover una franja, desliza a la izquierda para eliminarla, a la derecha para añadir una debajo.
 Weekend, exam and one-day routines	Rutinas de fin de semana, de examen y de un día
 Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.	Mantén una rutina distinta para los fines de semana, los días de examen, o solo para mañana. Las alarmas, la pantalla de inicio y los informes siguen la correcta cada día. Configúralo: en la pestaña Rutina, añade otra rutina y toca los días en que se usa, o añade una rutina para un día. Las rutinas adicionales forman parte de Pro.
-Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Cada franja puede sonar, vibrar, mostrar una notificación silenciosa o no hacer nada cuando empieza, y pregunta si continúas o cambias el plan. La alarma de inicio del día sigue sonando hasta que empieces tu día, con un reto opcional. A la hora de dormir pregunta cuándo te dormiste de verdad. Configúralo: activa las alarmas desde la tarjeta Alarmas de Inicio y luego abre Ajustes > Alarmas. La lista de comprobación muestra lo que falte, y la alarma de prueba suena en 10 segundos.
-When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Cuando una franja empieza, o desde la tarjeta de Inicio, toca Cambiar el plan y elige: reemplazar la franja por otra cosa (elige su tipo y subtipo), continuar la franja anterior, o intercambiarla con otra franja, por nombre o por lugar y hora. Cambia solo unos minutos, o la franja entera. El resto de la franja vuelve a tu plan guardado. Configúralo: no hay nada que activar, y tu rutina guardada no cambia.
+Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Cada franja puede sonar, vibrar, mostrar una notificación silenciosa o no hacer nada cuando empieza, y pregunta si continúas o cambias el plan. La alarma de inicio del día sigue sonando hasta que empieces tu día, con un reto opcional. A la hora de dormir pregunta cuándo te dormiste de verdad. Configúralo: activa las alarmas desde la tarjeta Alarmas de Inicio y luego abre Ajustes > Alarmas. La lista de comprobación muestra lo que falte, y la alarma de prueba suena en 10 segundos.
+When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Cuando una franja empieza, o desde la tarjeta de Inicio, toca Cambiar el plan y elige: reemplazar la franja por otra cosa (elige su tipo y subtipo), continuar la franja anterior, o intercambiarla con otra franja, por nombre o por lugar y hora. Cambia solo unos minutos, o la franja entera. El resto de la franja vuelve a tu plan guardado. Configúralo: no hay nada que activar, y tu rutina guardada no cambia.
 Breaks and finishing early	Descansos y terminar antes
-Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Toma un descanso con − y +, o hasta que termine la franja, y toca Volver al trabajo para terminarlo. Para terminar una franja antes, toca Terminar: descansa, empieza la siguiente franja ahora o comienza una actividad nueva. Para cambiar cuánto dura la franja de hoy, toca Ajustar el tiempo y toma los minutos de una franja posterior, o dáselos a una. Configúralo: todo esto está bajo la franja en curso, en la pestaña Inicio.
+Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Toma un descanso con − y +, o hasta que termine la franja, y toca Volver al trabajo para terminarlo. Para terminar una franja antes, toca Terminar: descansa, empieza la siguiente franja ahora o comienza una actividad nueva. Para cambiar cuánto dura la franja de hoy, toca Ajustar el tiempo y toma los minutos de una franja posterior, o dáselos a una. Configúralo: todo esto está bajo la franja en curso, en la pestaña Inicio.
 To-dos and goals	Pendientes y objetivos
 Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.	Dale a una franja su propia lista de pendientes. Las tareas pueden repetirse y aparecen en tu pantalla de inicio mientras la franja está en marcha. Un objetivo diario para una franja se llena a medida que conservas franjas de ese tipo, y los días seguidos forman una racha. Configúralo: añade tareas bajo la franja en la pestaña Inicio, y fija objetivos en la pestaña Análisis con el botón +. Los objetivos forman parte de Pro.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.	Elige las apps que te distraen. Durante las horas de concentración esperan unos segundos antes de abrirse, y Abrir de todos modos siempre está ahí. Pro añade pausas estrictas, límites diarios, cualquier cantidad de apps y pausas lúdicas: una suma rápida, una frase, respiraciones lentas, o decir por qué. Configúralo: Ajustes > Concentración y bloqueos > Concentración.
@@ -2162,7 +2158,7 @@ Every day gets a score, with your time by activity type and by app. Today's repo
 Backup and restore	Copia de seguridad y restauración
 Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.	Inicia sesión con Google para guardar una copia de tus rutinas, ajustes, pendientes e informes en un espacio privado de tu propio Google Drive. Elige Diaria, Semanal o Mensual; un cambio también se guarda unos minutos después. En un teléfono nuevo, inicia sesión y toca Restaurar. Configúralo: abre la pestaña Copia de seguridad.
 Look, theme and language	Aspecto, tema e idioma
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Elige Claro, Noche o Auto para el póster de tu día, y un aspecto de color: Turquesa es gratis y Pro añade el resto. También puedes cambiar el reloj, el tiempo de teléfono y el espaciado. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. Configúralo: Ajustes > Pantalla de inicio > Aspecto de la pantalla de inicio, y Ajustes > Idioma.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Elige Claro, Noche o Auto para el póster de tu día, y un aspecto de color: Turquesa es gratis y Pro añade el resto. También puedes cambiar el reloj, el tiempo de teléfono y el espaciado. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. Configúralo: Ajustes > Pantalla de inicio > Aspecto de la pantalla de inicio, y Ajustes > Idioma.
 Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Gratis incluye la pantalla de inicio, las alarmas, los pendientes, el informe de hoy, una app en pausa y una app bloqueada, con un pequeño anuncio en algunas pantallas del panel. Pro quita los anuncios y abre los objetivos, cada día guardado, más pausas y bloqueos, rutinas adicionales y todos los aspectos de color. Cuando se ofrece, puedes probar Pro primero: mira unos vídeos cortos y todo Pro se abre durante un día. Configúralo: la tarjeta Pro en la parte de arriba de Ajustes.
 Permissions and problem report	Permisos e informe de problemas
 Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.	Las alarmas, el fondo y los bloqueos necesitan algunos permisos: notificaciones, alarmas exactas, la pantalla de alarma sobre la pantalla de bloqueo, Acceso al uso y Mostrar sobre otras apps. La lista de comprobación muestra lo que falta. Configúralo: Ajustes > Permisos, o Revisar los ajustes del teléfono. Si algo va mal, copia el informe de problemas desde Ayuda y envíalo al desarrollador.
@@ -2173,7 +2169,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.	Cuando una franja empieza, toca Cambiar el plan. Reemplaza la franja por otra cosa, sigue con la franja anterior, o intercámbiala con otra franja, por nombre o por lugar y hora. Cambia solo unos minutos, o la franja entera. El resto de la franja vuelve a tu plan guardado, y tu rutina guardada nunca cambia.
 Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.	Toma un descanso con − y +, o hasta que termine la franja, y termínalo antes cuando estés listo. Dale a una franja su propia lista de pendientes: las tareas pueden repetirse y aparecen en tu pantalla de inicio mientras la franja está en marcha. Fija un objetivo diario para una franja y mantén una racha.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.	Cierra las apps que se comen tu tiempo durante las horas que elijas: cada día o algunos días, o solo durante la próxima hora. Una app bloqueada aparece en gris en la lista, y la pantalla de bloqueo muestra cuándo se vuelve a abrir. Puedes romper un bloqueo esperando medio minuto y escribiendo una frase. Gratis: un bloqueo con una app. Pro: grupos de apps, tantos bloqueos como quieras y bloqueos estrictos que no se pueden romper. Un grupo también puede bloquearse solo mientras está en marcha un tipo de actividad como Estudio, solo cuando se cumplen las horas y la actividad, o en modo biblioteca. Configúralo en los ajustes de inicio. El bloqueo fuerte hace que cada bloqueo se mantenga desde donde se abra una app.
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Elige Claro, Noche o Auto para el póster de tu día, y un aspecto de color: Turquesa es gratis y Pro añade el resto. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. El modo biblioteca y las reglas de silencio mantienen tu teléfono en silencio en las franjas que elijas. Ajustes > Guía de funciones explica cada función y cómo configurarla.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Elige Claro, Noche o Auto para el póster de tu día, y un aspecto de color: Turquesa es gratis y Pro añade el resto. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. El modo biblioteca y las reglas de silencio mantienen tu teléfono en silencio en las franjas que elijas. Ajustes > Guía de funciones explica cada función y cómo configurarla.
 Every feature, and how to set it up	Cada función, y cómo configurarla
 Whole slot	Franja entera
 10 min	10 min
@@ -2202,7 +2198,6 @@ Finish “{1}”?	¿Terminar «{1}»?
 “{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.	«{1}» iba a terminar a las {2}. «{3}» sigue terminando a las {4}, así que recibe el tiempo que queda.
 Yes, finish	Sí, terminar
 Start “{1}”	Empezar «{1}»
-Take a rest	Descansar
 New activity	Nueva actividad
 Start rest	Empezar el descanso
 You have {1} min left in “{2}”.	Te quedan {1} min en «{2}».
@@ -2223,7 +2218,7 @@ Keep it going until a time you choose. Then “{1}” starts.	Sigue hasta la hor
 “{1}” goes on until {2}. Then “{3}” starts.	«{1}» sigue hasta las {2}. Luego empieza «{3}».
 whole slot	franja completa
 {1} min from now	en {1} min
-Rest first	Descansar primero
+Break first	Descansar primero
 Rest for a while, then “{1}” starts. I will ask again then.	Descansa un rato y luego empieza «{1}». Te preguntaré otra vez entonces.
 Replace	Reemplazar
 Swap	Intercambiar
@@ -2247,18 +2242,18 @@ Sub type	Subtipo
 Swapped with {1}	Intercambiado con {1}
 {1} for {2} min, then back to the plan	{1} durante {2} min, luego vuelta al plan
 App colours	Colores de la app
-Graphite & Amber	Graphite & Amber
+Charcoal & Amber	Graphite & Amber
 White & Black	Blanco y negro
 Dark glass with warm amber	Cristal oscuro con ámbar cálido
 Light and clean, with black	Claro y limpio, con negro
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	Elige cómo se ve toda la app. El fondo de pantalla tiene su propio aspecto Claro, Noche y Automático, en Aspecto de la pantalla de inicio.
 White & Black is part of Pro.	Blanco y negro forma parte de Pro.
 The White & Black look of the app	El aspecto Blanco y negro de la app
-Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Elige cómo se ve toda la app: Graphite & Amber, cristal oscuro con ámbar cálido, o Blanco y negro, un aspecto claro con negro. Graphite & Amber es gratis. Blanco y negro forma parte de Pro, o es gratis un día si ves los vídeos cortos. El fondo de pantalla mantiene su propio aspecto Claro, Noche y Automático. Para configurarlo: Ajustes > Colores de la app.
-Graphite & Amber, selected	Graphite & Amber, seleccionado
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Elige cómo se ve toda la app: Graphite & Amber, cristal oscuro con ámbar cálido, o Blanco y negro, un aspecto claro con negro. Graphite & Amber es gratis. Blanco y negro forma parte de Pro, o es gratis un día si ves los vídeos cortos. El fondo de pantalla mantiene su propio aspecto Claro, Noche y Automático. Para configurarlo: Ajustes > Colores de la app.
+Charcoal & Amber, selected	Graphite & Amber, seleccionado
 White & Black, selected	Blanco y negro, seleccionado
 White & Black, part of Pro	Blanco y negro, parte de Pro
-Graphite & Amber and White & Black	Graphite & Amber y Blanco y negro
+Charcoal & Amber and White & Black	Graphite & Amber y Blanco y negro
 Start time	Hora de inicio
 End time	Hora de fin
 Hour	Hora
@@ -2278,11 +2273,11 @@ Its full length: {1}	Su duración completa: {1}
 “{1}” for {2} min, then “{3}”	«{1}» durante {2} min, luego «{3}»
 Quiet until 9:00	Silencio hasta las 9:00
 Day alarms	Alarmas del día
-Phone time and app limits	Tiempo de teléfono y límites de apps
+Phone use and app limits	Tiempo de teléfono y límites de apps
 Pause and lock apps	Pausar y bloquear apps
 Quiet phone	Teléfono en silencio
 Rings when each part of your day begins and asks one quick question.	Suena cuando empieza cada parte de tu día y hace una pregunta rápida.
-See where your phone time goes, and set a daily limit for any app.	Mira en qué se va el tiempo de tu teléfono y fija un límite diario para cualquier app.
+See where your phone use goes, and set a daily limit for any app.	Mira en qué se va el tiempo de tu teléfono y fija un límite diario para cualquier app.
 A pause before the apps that pull you away, and a lock when you need to focus.	Una pausa antes de las apps que te distraen, y un bloqueo cuando necesitas concentrarte.
 Your whole day on the home screen and lock screen, with nothing else on it.	Todo tu día en la pantalla de inicio y en la de bloqueo, sin nada más.
 Silences your phone for the hours and slots you choose.	Silencia tu teléfono en las horas y franjas que elijas.
@@ -2369,7 +2364,7 @@ Phone, emergency calls, Settings and Dinacharya are never locked.	El teléfono, 
 Make it your home app, and the wallpaper. You can switch back to your old one any time	Hazla tu app de inicio y tu fondo de pantalla. Puedes volver a la anterior en cualquier momento
 This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.	Este es tu día. La tarjeta muestra lo que hay ahora. Descanso, Cambiar plan y Ajustar hora cambian solo hoy; tu rutina guardada se queda como está.
 This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.	Esta es tu rutina guardada. Un cambio aquí se mantiene hasta que lo cambies de nuevo. Para cambiar solo hoy, usa Cambiar plan en Inicio.
-Here you see how your days went: what was done, what was missed, and where your phone time went.	Aquí ves cómo fueron tus días: lo que se hizo, lo que se perdió y en qué se fue el tiempo de tu teléfono.
+Here you see how your days went: what was done, what was missed, and where your phone use went.	Aquí ves cómo fueron tus días: lo que se hizo, lo que se perdió y en qué se fue el tiempo de tu teléfono.
 A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.	Una copia de seguridad guarda tu rutina y tus días en tu propio Google Drive, para que un teléfono nuevo continúe donde este se quedó.
 Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.	Nada aquí es definitivo. Las alarmas, los bloqueos y la pantalla de inicio tienen cada uno su sección, y cada uno puede cambiarse o desactivarse.
 Got it	Entendido

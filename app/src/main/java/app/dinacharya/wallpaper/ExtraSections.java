@@ -107,7 +107,7 @@ final class ExtraSections {
         }
         for (Overrides.Edit e : ov.edits) {
             if (!e.day.equals(dayKey)) continue;
-            lines.add(e.skip ? e.orig + " is taken off" : e.orig + " is called “" + e.name + "”");
+            lines.add(e.skip ? e.orig + " is skipped" : e.orig + " is called “" + e.name + "”");
         }
         if (lines.isEmpty()) return;
 
@@ -149,7 +149,7 @@ final class ExtraSections {
         root.addView(alarmBox, Ui.wide(a, 6));
         root.addView(Ui.label(a, "An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change "
                 + "(a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. "
-                + "You can switch single slots off with the bell on the Routine tab.", 13, Ui.MUTED, false), Ui.wide(a, 2));
+                + "You can switch single slots off with the alarm switch on the Routine tab.", 13, Ui.MUTED, false), Ui.wide(a, 2));
 
         // Slots that are set to a silent notification.
         Expander.Part silent = alarmParts.add(Expander.more(a, root, "Slots without a sound", "alarm_silent", false));
@@ -163,7 +163,7 @@ final class ExtraSections {
         silent.body.addView(askSilentBox, Ui.wide(a, 4));
         silent.body.addView(Ui.label(a, "A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no "
                 + "vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, "
-                + "under its bell on the Routine tab.", 13, Ui.MUTED, false), Ui.wide(a, 2));
+                + "under its alarm switch on the Routine tab.", 13, Ui.MUTED, false), Ui.wide(a, 2));
 
         // Today's slots can only be changed through Change plan; this locks the rest of today's routine too.
         Expander.Part strictPart = alarmParts.add(Expander.more(a, root, "Strict routine", "alarm_strict", false));
@@ -178,8 +178,8 @@ final class ExtraSections {
                 + "started or not. Changes for tomorrow and later are never blocked.", 13, Ui.MUTED, false), Ui.wide(a, 2));
 
         // The start-of-day alarm.
-        Expander.Part wake = alarmParts.add(Expander.more(a, root, "Start-of-day alarm", "alarm_wake", false));
-        wake.body.addView(Ui.label(a, "Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of "
+        Expander.Part wake = alarmParts.add(Expander.more(a, root, "Wake-up alarm", "alarm_wake", false));
+        wake.body.addView(Ui.label(a, "Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of "
                 + "the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to "
                 + "solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.",
                 13, Ui.MUTED, false), Ui.wide(a, 4));
@@ -577,7 +577,7 @@ final class ExtraSections {
         String next = "";
         if (r.alarmOn) {
             AlarmPlanner.Event e = nextEvent();
-            next = e == null ? "No alarm is planned (all slots have their bell switched off)."
+            next = e == null ? "No alarm is planned (all slots have their alarm switched off)."
                     : "Next alarm: " + when(e.timeMs) + "  \u00b7  " + (e.title.isEmpty() ? "Untitled" : e.title);
         }
         nextAlarm.setText(next);
@@ -711,7 +711,7 @@ final class ExtraSections {
             summary = sb.toString();
         }
         if (habitsPart != null) habitsPart.setSummary(summary);
-        habitsBox.addView(Ui.button(a, "Open Performance", false,
+        habitsBox.addView(Ui.button(a, "Open Insights", false,
                 v -> open(PerformanceActivity.class)), Ui.wide(a, 12));
     }
 

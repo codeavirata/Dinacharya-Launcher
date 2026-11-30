@@ -20,7 +20,7 @@ Save new name for today	Enregistrer le nouveau nom pour aujourd’hui
 Type a name, or choose Take it off	Saisissez un nom, ou choisissez Retirer
 Changed for today: {1}	Modifié pour aujourd’hui : {1}
 Take it off for today	Retirer pour aujourd’hui
-Taken off for today	Retiré pour aujourd’hui
+Skipped for today	Retiré pour aujourd’hui
 Back	Retour
 Asking again	Nouvelle question
 Time to sleep	C’est l’heure de dormir
@@ -190,8 +190,8 @@ Upload failed (no file id)	Échec de l’envoi (aucun ID de fichier)
 Download failed	Échec du téléchargement
 Could not delete the old backup	Impossible de supprimer l’ancienne sauvegarde
 Could not read your Google account	Impossible de lire votre compte Google
-every saved day in Performance	tous les jours enregistrés dans Performances
-the week view in Performance	la vue hebdomadaire dans Performances
+every saved day in Insights	tous les jours enregistrés dans Performances
+the week view in Insights	la vue hebdomadaire dans Performances
 pauses for more than {1} apps	pauses pour plus de {1} applications
 strict pauses	pauses strictes
 daily limits on pauses	limites quotidiennes sur les pauses
@@ -204,8 +204,8 @@ daily goals	objectifs quotidiens
 the Sunset colour look	l’apparence de couleurs Sunset
 the Ocean colour look	l’apparence de couleurs Ocean
 the Graphite colour look	l’apparence de couleurs Graphite
-Performance: every saved day	Performance : tous les jours enregistrés
-Performance: the week view	Performance : la vue de la semaine
+Insights: every saved day	Performance : tous les jours enregistrés
+Insights: the week view	Performance : la vue de la semaine
 Pauses: more than {1} apps	Pauses : plus de {1} applis
 Pauses: strict	Pauses : strictes
 Pauses: daily limits	Pauses : limites quotidiennes
@@ -232,7 +232,7 @@ Goals	Objectifs
 Sunset look	Apparence Sunset
 Ocean look	Apparence Ocean
 Graphite look	Apparence Graphite
-Performance	Performance
+Insights	Performance
 Pauses	Pauses
 Locks	Verrous
 Looks	Apparences
@@ -245,7 +245,7 @@ everything in {1}	tout dans {1}
 Open until {1}	Ouvert jusqu’à {1}
 Kept	Conservé
 Changed	Modifié
-Taken off	Retiré
+Skipped	Retiré
 No answer	Sans réponse
 Not tracked	Non suivi
 Ahead	En avance
@@ -257,14 +257,14 @@ Tomorrow	Demain
 {1} starts at {2} instead of {3}	{1} commence à {2} au lieu de {3}
 (slots covered by the extra sleep are dropped)	(les créneaux couverts par le sommeil supplémentaire sont supprimés)
 (the morning moves later, bedtime stays)	(le matin est décalé, le coucher reste)
-{1} is taken off	{1} est retiré
+{1} is skipped	{1} est retiré
 {1} is called “{2}”	{1} s’appelle « {2} »
 Changed for today only	Modifié pour aujourd’hui seulement
 Your saved routine is untouched. These end by themselves.	Votre routine enregistrée n’est pas touchée. Ces changements se terminent d’eux-mêmes.
 Undo today’s changes	Annuler les changements d’aujourd’hui
 A nudge at every slot	Un rappel à chaque créneau
 Remind me with an alarm	Me rappeler avec une alarme
-An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.	Une alarme sonne au début d’un créneau. Pour l’arrêter, vous dites si vous continuez comme prévu ou si vous voulez un changement (un nouveau nom pour aujourd’hui, ou retirer le créneau). À l’heure du coucher, elle demande si vous allez dormir et à quelle heure vous voulez vous réveiller. Vous pouvez désactiver chaque créneau avec la cloche de l’onglet Routine.
+An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the alarm switch on the Routine tab.	Une alarme sonne au début d’un créneau. Pour l’arrêter, vous dites si vous continuez comme prévu ou si vous voulez un changement (un nouveau nom pour aujourd’hui, ou retirer le créneau). À l’heure du coucher, elle demande si vous allez dormir et à quelle heure vous voulez vous réveiller. Vous pouvez désactiver chaque créneau avec la cloche de l’onglet Routine.
 Ring a test alarm in 10 seconds	Faire sonner une alarme de test dans 10 secondes
 The test goes the same way as a real alarm. Lock the phone first to see it as it will be.	Le test se déroule comme une vraie alarme. Verrouillez d’abord le téléphone pour la voir telle qu’elle sera.
 Is the phone ready?	Le téléphone est-il prêt ?
@@ -292,7 +292,7 @@ Last alarm Android gave the app: {1}	Dernière alarme transmise à l’appli par
 . Ringing did not start. Copy the problem report from Settings > Help and send it.	. La sonnerie n’a pas démarré. Copiez le rapport de problème depuis Paramètres > Aide et envoyez-le.
 No alarm has reached the app yet. Try the test alarm.	Aucune alarme n’est encore arrivée dans l’appli. Essayez l’alarme de test.
 Alarm details unavailable.	Détails de l’alarme indisponibles.
-No alarm is planned (all slots have their bell switched off).	Aucune alarme n’est prévue (tous les créneaux ont leur cloche désactivée).
+No alarm is planned (all slots have their alarm switched off).	Aucune alarme n’est prévue (tous les créneaux ont leur cloche désactivée).
 Next alarm: {1}  ·  {2}	Prochaine alarme : {1}  ·  {2}
 Untitled	Sans titre
 Open	Ouvrir
@@ -302,7 +302,7 @@ What your days are telling you	Ce que vos journées vous disent
 Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.	Calculé sur ce téléphone à partir de vos propres journées, avec des règles simples. Aucun service d’IA, rien ne quitte le téléphone.
 Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.	Les notes apparaissent après votre première journée complète. Activez les alarmes et l’accès aux données d’utilisation pour que l’appli voie comment la journée s’est passée.
 Nothing to flag. Keep going.	Rien à signaler. Continuez.
-Open Performance	Ouvrir Performance
+Open Insights	Ouvrir Performance
 No daily limit	Pas de limite quotidienne
 {1} min a day	{1} min par jour
 {1} h	{1} h
@@ -418,7 +418,7 @@ The alarm set for {1} never reached the app. The phone may be stopping it.	L’a
 Fix now	Corriger maintenant
 Next alarm	Prochaine alarme
 None planned	Aucune prévue
-Every slot has its bell off.	Chaque créneau a sa cloche désactivée.
+Every slot has its alarm off.	Chaque créneau a sa cloche désactivée.
 Test	Test
 Tip: allow background use so alarms are never late. Tap to open.	Astuce : autorisez l’exécution en arrière-plan pour que les alarmes ne soient jamais en retard. Touchez pour ouvrir.
 Today's goals	Objectifs du jour
@@ -433,12 +433,10 @@ The Home button now opens another launcher. This happens after an update or a re
 Make it my home app	En faire mon appli d’accueil
 Stop asking	Ne plus demander
 Open Settings, then Apps, Default apps, Home app	Ouvrez Paramètres, puis Applications, Applications par défaut, Appli d’accueil
-Insights	Aperçus
 How your days are going	Comment se passent vos journées
 Reports	Rapports
 Every day, saved	Chaque jour, enregistré
-Performance and reports	Performance et rapports
-Could not open Performance	Impossible d’ouvrir Performance
+Could not open Insights	Impossible d’ouvrir Performance
 Today so far	Aujourd’hui jusqu’ici
 Plan kept	Plan respecté
 Focus	Concentration
@@ -649,7 +647,7 @@ Reading your day…	Lecture de votre journée…
 The weekly view is part of Pro	La vue de la semaine fait partie de Pro
 The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.	Le graphique de la semaine, votre score moyen et les conseils qui en découlent. Aujourd’hui et les {1} derniers jours restent gratuits.
 Could not read the day: {1}	Impossible de lire la journée : {1}
-Allow usage access to see phone time	Autorisez l’accès aux données d’utilisation pour voir le temps passé sur le téléphone
+Allow usage access to see phone use	Autorisez l’accès aux données d’utilisation pour voir le temps passé sur le téléphone
 Save PDF	Enregistrer en PDF
 Share PDF	Partager le PDF
 No finished days yet. After your first full day, a report is saved here and the week chart starts.	Aucune journée terminée pour l’instant. Après votre première journée complète, un rapport est enregistré ici et le graphique de la semaine commence.
@@ -709,8 +707,7 @@ WAKE {1}   FIRST TASK {2}   {3}	RÉVEIL {1}   PREMIÈRE TÂCHE {2}   {3}
 BED	COUCHER
 END	FIN
 PHONE TODAY	TÉLÉPHONE AUJOURD’HUI
-TAKEN OFF	RETIRÉ
-TODAY ONLY	AUJOURD’HUI SEULEMENT
+Today only	AUJOURD’HUI SEULEMENT
 NOW  ·  {1} left	MAINTENANT  ·  {1} restantes
 The purchase did not go through. You were not charged.	L’achat n’a pas abouti. Vous n’avez pas été débité.
 Thank you! Dinacharya Pro is on.	Merci ! Dinacharya Pro est activé.
@@ -776,7 +773,7 @@ DAILY REPORT	RAPPORT QUOTIDIEN
 {1} to {2}   ·   {3}	{1} à {2}   ·   {3}
 Updated {1}	Mis à jour {1}
 How the score is made	Comment le score est calculé
-{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.	{1} conservés, {2} modifiés, {3} retirés, {4} sans réponse, sur {5} créneaux.
+{1} kept, {2} changed, {3} skipped, {4} not answered, out of {5} slots.	{1} conservés, {2} modifiés, {3} retirés, {4} sans réponse, sur {5} créneaux.
 No slot has been answered yet.	Aucun créneau n’a encore reçu de réponse.
 Turn on alarms to measure this.	Activez les alarmes pour mesurer cela.
 Phone in use for {1}% of task time ({2} of {3}).	Téléphone utilisé pendant {1} % du temps des tâches ({2} sur {3}).
@@ -825,7 +822,7 @@ Average score	Score moyen
 Phone per day	Téléphone par jour
 Late to bed, average	Coucher tardif, moyenne
 Daily score	Score quotidien
-Phone time per day	Temps de téléphone par jour
+Phone use per day	Temps de téléphone par jour
 Most reliable: {1}, kept {2}% of the time.	Le plus fiable : {1}, respecté {2} % du temps.
 Needs attention: {1}, kept {2}% of the time.	À surveiller : {1}, respecté {2} % du temps.
 Days with a score of 70 or more: {1} of {2}.	Jours avec un score de 70 ou plus : {1} sur {2}.
@@ -879,9 +876,9 @@ Paste from web app	Coller depuis l’appli web
 Reset to sample	Revenir à l’exemple
 Activity types	Types d’activité
 Give a slot a type	Donner un type à un créneau
-A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Un type est une sorte d’activité à l’intérieur d’un genre principal, par exemple Étude dans Tâche. Choisissez-le sur n’importe quel créneau. L’écran d’accueil l’affiche sous le nom du créneau ; les rapports et les objectifs le comptent. Touchez un type pour le supprimer.
-The bells on the slots below will not ring until you turn alarms on.	Les cloches des créneaux ci-dessous ne sonneront pas tant que vous n’activez pas les alarmes.
-Turn them on so the bells on your slots ring when a slot starts?	Les activer pour que les cloches de vos créneaux sonnent au début d’un créneau ?
+An activity type is a kind of activity inside a category, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Un type est une sorte d’activité à l’intérieur d’un genre principal, par exemple Étude dans Tâche. Choisissez-le sur n’importe quel créneau. L’écran d’accueil l’affiche sous le nom du créneau ; les rapports et les objectifs le comptent. Touchez un type pour le supprimer.
+The alarms on the slots below will not ring until you turn alarms on.	Les cloches des créneaux ci-dessous ne sonneront pas tant que vous n’activez pas les alarmes.
+Turn them on so the alarms on your slots ring when a slot starts?	Les activer pour que les cloches de vos créneaux sonnent au début d’un créneau ?
 ＋ New	＋ Nouveau
 ＋ Weekend routine	＋ Routine de week-end
 Want a different day on weekends or exam days? Add another routine and pick its days.	Envie d’une journée différente le week-end ou les jours d’examen ? Ajoutez une autre routine et choisissez ses jours.
@@ -986,7 +983,7 @@ Swipes, look, pause rules, hidden apps	Balayages, apparence, règles de pause, a
 Permissions and settings the app needs, with a tick for each	Autorisations et réglages dont l’appli a besoin, avec une coche pour chacun
 Home screen look and alarms	Apparence de l’écran d’accueil et alarmes
 Home screen look	Apparence de l’écran d’accueil
-Colours, clock, phone time, spacing	Couleurs, horloge, temps de téléphone, espacement
+Colours, clock, phone use, spacing	Couleurs, horloge, temps de téléphone, espacement
 On or off, test alarm, phone checklist	Activées ou non, alarme de test, liste de vérification du téléphone
 Permissions	Autorisations
 What the app may do, and why	Ce que l’appli peut faire, et pourquoi
@@ -1004,7 +1001,7 @@ Colours	Couleurs
 On the home screen	Sur l’écran d’accueil
 24-hour clock	Horloge 24 heures
 Show the time	Afficher l’heure
-Show phone screen time today	Afficher le temps d’écran du jour
+Show phone use today	Afficher le temps d’écran du jour
 Allow usage access	Autoriser l’accès aux données d’utilisation
 Show “Developed by” mark	Afficher la marque « Développé par »
 Spacing	Espacement
@@ -1012,12 +1009,12 @@ Space at top	Espace en haut
 Space at bottom	Espace en bas
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Ajoutez de l’espace en haut si votre écran de verrouillage affiche une grande horloge, et en bas pour le dock des applis.
 The {1} colours	Les couleurs {1}
-Screen time is read on this phone only. Nothing is sent anywhere.	Le temps d’écran est lu uniquement sur ce téléphone. Rien n’est envoyé nulle part.
-To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Pour afficher le temps d’écran, Android a besoin de votre accord. Touchez le bouton, trouvez Dinacharya Launcher dans la liste et activez-le.
+Phone use is read on this phone only. Nothing is sent anywhere.	Le temps d’écran est lu uniquement sur ce téléphone. Rien n’est envoyé nulle part.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Pour afficher le temps d’écran, Android a besoin de votre accord. Touchez le bouton, trouvez Dinacharya Launcher dans la liste et activez-le.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Merci de soutenir l’appli.
 This phone	Ce téléphone
-Phone time on the home screen and in reports.	Temps de téléphone sur l’écran d’accueil et dans les rapports.
+Phone use on the home screen and in reports.	Temps de téléphone sur l’écran d’accueil et dans les rapports.
 The alarm question, also on the lock screen.	La question de l’alarme, aussi sur l’écran de verrouillage.
 Rings at the exact minute a slot starts.	Sonne à la minute exacte où un créneau commence.
 Keeps alarms and backups on time on phones that stop apps.	Garde les alarmes et les sauvegardes à l’heure sur les téléphones qui arrêtent les applis.
@@ -1067,13 +1064,13 @@ Almost on: allow Display over other apps below.	Presque activé : autorisez l�
 Almost on: allow the two things below.	Presque activé : autorisez les deux choses ci-dessous.
 Off. Locks and pauses work when you open an app from this home screen.	Désactivé. Les verrous et les pauses fonctionnent quand vous ouvrez une appli depuis cet écran d’accueil.
 Turn on alarms so the app can see which slots you keep.	Activez les alarmes pour que l’appli voie quels créneaux vous respectez.
-Allow usage access to see your phone time and the apps behind it.	Autorisez l’accès aux données d’utilisation pour voir votre temps de téléphone et les applis qui le composent.
+Allow usage access to see your phone use and the apps behind it.	Autorisez l’accès aux données d’utilisation pour voir votre temps de téléphone et les applis qui le composent.
 You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.	Vous avez retiré {1} {2} fois sur les {3} derniers jours. Raccourcissez-le, ou déplacez-le à un moment plus calme.
 You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.	Vous avez renommé {1} en {2} sur {3} jours. Changez-le dans la routine pour que le plan corresponde à votre journée.
 You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.	Vous vous êtes endormi environ {1} trop tard en moyenne ces {2} dernières nuits. Décalez le coucher et le réveil dans l’appli, ou commencez à vous détendre plus tôt.
 You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.	Vous avez passé {1} sur votre téléphone pendant {2} ({3} % du bloc). Gardez le téléphone dans une autre pièce pendant ce bloc.
 You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.	Vous avez utilisé le téléphone pendant {1} dans l’heure avant le coucher. Une heure sans écran aide à s’endormir.
-{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} a pris {2}, soit {3} % de votre temps de téléphone. Fixez-lui une limite quotidienne dans Réglages > Écran d’accueil, ou dans Bien-être numérique d’Android.
+{1} took {2}, {3}% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} a pris {2}, soit {3} % de votre temps de téléphone. Fixez-lui une limite quotidienne dans Réglages > Écran d’accueil, ou dans Bien-être numérique d’Android.
 an app	une appli
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.	L’écran d’accueil vous a mis en pause {1} fois et vous avez ouvert l’appli quand même {2} fois ; {3} vous a le plus attiré. Passez-la en mode Strict, ou donnez-lui une limite quotidienne, dans Réglages > Écran d’accueil.
 You stopped yourself {1} times at the home screen. That is focus working.	Vous vous êtes arrêté {1} fois à l’écran d’accueil. C’est la concentration qui fonctionne.
@@ -1104,7 +1101,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Chaque créneau peut sonner à son début et poser une question : continuer, ou changer le plan ? À l’heure du coucher, elle demande quand vous vous êtes endormi, et si vous avez besoin de plus de temps, elle vous dit ce que cela coûte en sommeil. La question apparaît d’elle-même, et de nouveau quand vous réveillez le téléphone ou revenez à l’écran d’accueil.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Choisissez les applis qui vous détournent. Pendant les heures de concentration, elles attendent quelques secondes avant de s’ouvrir, et vous pouvez toujours les ouvrir quand même. Gratuit : deux applis. Pro : autant que vous voulez, pauses strictes, limites quotidiennes et pauses ludiques : un petit calcul, une phrase à taper, des respirations lentes, ou dire pourquoi vous l’ouvrez.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Fermez les applis qui dévorent votre temps pendant les heures que vous choisissez : tous les jours ou certains jours, ou juste pour l’heure qui vient. Une appli verrouillée est grisée dans la liste, et l’écran de verrouillage indique quand elle rouvre. Vous pouvez briser un verrou en attendant une demi-minute et en tapant une phrase. Gratuit : verrouiller deux applis. Pro : des groupes d’applis, autant de verrous que vous voulez, et des verrous stricts impossibles à briser. Configurez-le dans les réglages de l’accueil.
-A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Un score pour chaque jour, le temps de téléphone par heure et par appli, des objectifs avec séries, et des suggestions claires. Aujourd’hui et les trois derniers jours sont gratuits, et chacun peut être enregistré en PDF. Pro ajoute tous les jours enregistrés et la vue de la semaine.
+A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Un score pour chaque jour, le temps de téléphone par heure et par appli, des objectifs avec séries, et des suggestions claires. Aujourd’hui et les trois derniers jours sont gratuits, et chacun peut être enregistré en PDF. Pro ajoute tous les jours enregistrés et la vue de la semaine.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Connectez-vous avec Google pour sauvegarder dans un espace privé de votre propre Drive, et restaurer sur un nouveau téléphone. Les réglages de l’accueil, vos routines et vos rapports y sont tous.
 The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Le fond d’écran animé Dinacharya Launcher affiche l’heure, la date et chaque créneau de votre journée, avec celui en cours mis en évidence, et se tient à jour tout seul. Il vient avec l’écran d’accueil : Dinacharya Launcher demande à Android de le mettre en place et vous confirmez une fois, pour qu’il s’affiche aussi sur votre écran de verrouillage et dans vos applis récentes.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Tout ce qui manque encore à la configuration est listé ici. Vous pouvez le passer maintenant et y revenir depuis les Réglages.
@@ -1113,7 +1110,7 @@ Next	Suivant
 {1} of {2}	{1} sur {2}
 Everything is set	Tout est réglé
 Your phone is ready.	Votre téléphone est prêt.
-Phone today  2h 05m	Téléphone aujourd’hui  2 h 05 min
+Phone use today  2h 05m	Téléphone aujourd’hui  2 h 05 min
 Wake up	Réveil
 Books	Livres
 Calculator	Calculatrice
@@ -1161,7 +1158,7 @@ All saved days	Tous les jours enregistrés
 Weekly view	Vue de la semaine
 Monthly or once, or a short video for a day	Mensuel ou en une fois, ou une courte vidéo pour un jour
 Time, date	Heure, date
-and phone time	et temps de téléphone
+and phone use	et temps de téléphone
 The slot you	Le créneau en
 are in	cours
 Every slot	Chaque créneau
@@ -1328,12 +1325,12 @@ The wake-up alarm rang for half an hour. Your schedule was not changed.	L’alar
 Made: {1}	Créé : {1}
 video:	vidéo :
 videos:	vidéos :
-A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.	Une notification silencieuse affiche la question à l’écran avec les boutons Commencer maintenant et Dans 10 min, sans son ni vibration. Désactivez-la pour ne rien voir du tout pour ces créneaux. Chaque créneau a son propre choix : sonnerie, vibration, silencieux ou aucun, sous sa cloche dans l’onglet Routine.
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Choisissez un créneau comme alarme de début de journée depuis sa cloche dans l’onglet Routine. Ce doit être la première alarme de la journée. Elle sonne jusqu’à ce que vous commenciez la journée ou la repoussiez, et avant de pouvoir la repousser, vous lisez une phrase que vous avez choisie.
+A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its alarm switch on the Routine tab.	Une notification silencieuse affiche la question à l’écran avec les boutons Commencer maintenant et Dans 10 min, sans son ni vibration. Désactivez-la pour ne rien voir du tout pour ces créneaux. Chaque créneau a son propre choix : sonnerie, vibration, silencieux ou aucun, sous sa cloche dans l’onglet Routine.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Choisissez un créneau comme alarme de début de journée depuis sa cloche dans l’onglet Routine. Ce doit être la première alarme de la journée. Elle sonne jusqu’à ce que vous commenciez la journée ou la repoussiez, et avant de pouvoir la repousser, vous lisez une phrase que vous avez choisie.
 Shown before you put the start off:  “{1}”	Affichée avant de repousser le début :  « {1} »
 Slots without a sound	Créneaux sans son
 Ask me about slots set to a silent notification	Me poser la question pour les créneaux réglés sur une notification silencieuse
-Start-of-day alarm	Alarme de début de journée
+Wake-up alarm	Alarme de début de journée
 Put the start off by	Repousser le début de
 Challenge before putting it off	Épreuve avant de repousser
 No challenge	Aucune épreuve
@@ -1361,7 +1358,7 @@ ON A BREAK	EN PAUSE
 Tap it to add a to-do list for it.	Touchez-le pour y ajouter une liste de tâches.
 Take a break	Faire une pause
 To-do	À faire
-This slot is taken off, so it has no to-do list	Ce créneau est retiré, il n’a donc pas de liste de tâches
+This slot is skipped, so it has no to-do list	Ce créneau est retiré, il n’a donc pas de liste de tâches
 This slot is almost over	Ce créneau est presque terminé
 Until this slot ends	Jusqu’à la fin de ce créneau
 How long a break?	Quelle durée de pause ?
@@ -1384,14 +1381,13 @@ Start put off	Début repoussé
 Given to the slot before	Donné au créneau précédent
 Carried on past its end	Prolongé au-delà de sa fin
 Tap to show or hide the apps used in this slot.	Touchez pour afficher ou masquer les applis utilisées dans ce créneau.
-Phone today	Téléphone aujourd’hui
+Phone use today	Téléphone aujourd’hui
 Apps used most	Applis les plus utilisées
 No app used	Aucune appli utilisée
 Change the goal	Modifier l’objectif
 All your goals	Tous vos objectifs
 ·   counts today	·   compte aujourd’hui
 ·   not today	·   pas aujourd’hui
-Today only	Aujourd’hui seulement
 Every other day	Un jour sur deux
 On chosen days	Les jours choisis
 Any day with this activity	Tout jour avec cette activité
@@ -1423,10 +1419,10 @@ Only for {1}. After that day the usual routine comes back.	Seulement pour {1}. A
 Routine moved to {1}.	Routine déplacée au {1}.
 Delete the routine for {1}?	Supprimer la routine du {1} ?
 Deleted the routine for {1}.	Routine du {1} supprimée.
-Type {1}. Every kind keeps it.	Type {1}. Chaque sorte le garde.
+Type {1}. Every category keeps it.	Type {1}. Chaque sorte le garde.
 {1} slots use it. They keep their name and time and become “Other”.	{1} créneaux l'utilisent. Ils gardent leur nom et leur heure et deviennent « Autre ».
 When this slot starts: {1}. Tap to change.	Au début de ce créneau : {1}. Touchez pour changer.
-start-of-day alarm, {1}	alarme de début de journée, {1}
+wake-up alarm, {1}	alarme de début de journée, {1}
 ＋ One day only	＋ Un seul jour
 Date	Date
 A routine for one day	Une routine pour un jour
@@ -1446,10 +1442,10 @@ Notification with ring	Notification avec sonnerie
 Notification with vibration	Notification avec vibration
 Silent notification	Notification silencieuse
 No notification	Aucune notification
-This is the start-of-day alarm: tap to undo	C'est l'alarme de début de journée : touchez pour annuler
-Make this the start-of-day alarm	En faire l'alarme de début de journée
-Not the start-of-day alarm any more	N'est plus l'alarme de début de journée
-The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.	L'alarme de début de journée doit être la première alarme de la journée. Réglez d'abord les créneaux qui la précèdent sur Aucune notification.
+This is the wake-up alarm: tap to undo	C'est l'alarme de début de journée : touchez pour annuler
+Make this the wake-up alarm	En faire l'alarme de début de journée
+Not the wake-up alarm any more	N'est plus l'alarme de début de journée
+The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.	L'alarme de début de journée doit être la première alarme de la journée. Réglez d'abord les créneaux qui la précèdent sur Aucune notification.
 A list can hold {1} items	Une liste peut contenir {1} éléments
 Goal: {1}	Objectif : {1}
 Nothing yet. Add what you want to get done in this slot.	Rien pour l'instant. Ajoutez ce que vous voulez accomplir dans ce créneau.
@@ -1526,13 +1522,13 @@ More	Plus
 Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.	Maintenez ≡ et glissez pour déplacer un créneau. Balayez un créneau vers la gauche pour le supprimer, vers la droite pour en ajouter un en dessous. Touchez la flèche d'un créneau pour son type, sa durée, son alarme et plus. La journée garde sa durée : les minutes passent seulement d'un créneau à un autre.
 How to edit slots	Comment modifier les créneaux
 More tools	Plus d'outils
-Study, Exercise, Meal and the rest, by kind	Étude, Sport, Repas et le reste, par genre
+Study, Exercise, Meal and the rest, by category	Étude, Sport, Repas et le reste, par genre
 Details	Détails
 details shown. Tap to hide.	détails affichés. Touchez pour masquer.
 details hidden. Tap to show.	détails masqués. Touchez pour afficher.
 expanded	développé
 collapsed	réduit
-Clock, phone screen time, the “Developed by” mark	Horloge, temps d'écran du téléphone, la mention « Développé par »
+Clock, phone use, the “Developed by” mark	Horloge, temps d'écran du téléphone, la mention « Développé par »
 Space at the top and at the bottom	Espace en haut et en bas
 Nothing written down	Rien d'enregistré
 Some problems were written down	Des problèmes ont été enregistrés
@@ -1587,7 +1583,7 @@ Plan now	Planifier maintenant
 Leave it	Laisser ainsi
 Enjoy your day off. Your alarms are back tomorrow.	Profitez de votre jour de repos. Vos alarmes reviennent demain.
 Your day is off. Plan it now, later, or leave it. Tap to answer.	Votre journée est libre. Planifiez-la maintenant, plus tard, ou laissez-la ainsi. Touchez pour répondre.
-No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.	Aucune alarme ne sonnera pour le reste d'aujourd'hui. Le créneau en cours se termine maintenant, et les créneaux à venir comptent comme pris en congé. Demain commence comme d'habitude.
+No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. Tomorrow starts as usual.	Aucune alarme ne sonnera pour le reste d'aujourd'hui. Le créneau en cours se termine maintenant, et les créneaux à venir comptent comme pris en congé. Demain commence comme d'habitude.
 In {1} hours	Dans {1} heures
 This evening, {1}	Ce soir, {1}
 Take the rest of today off?	Prendre le reste d'aujourd'hui en congé ?
@@ -1611,7 +1607,7 @@ The next slot	Le créneau suivant
 Take a break first	Faire d'abord une pause
 Take the rest of today off	Prendre congé pour le reste d'aujourd'hui
 That cannot be done now	Impossible pour le moment
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Choisissez un créneau comme alarme de début de journée depuis sa cloche dans l'onglet Routine. Ce doit être la première alarme de la journée. Elle sonne jusqu'à ce que vous commenciez la journée, la repoussiez ou preniez congé. Avant de pouvoir l'éteindre, on peut vous demander de résoudre une addition, de faire une pause, de secouer le téléphone ou de taper une phrase, et vous voyez une citation motivante.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Choisissez un créneau comme alarme de début de journée depuis sa cloche dans l'onglet Routine. Ce doit être la première alarme de la journée. Elle sonne jusqu'à ce que vous commenciez la journée, la repoussiez ou preniez congé. Avant de pouvoir l'éteindre, on peut vous demander de résoudre une addition, de faire une pause, de secouer le téléphone ou de taper une phrase, et vous voyez une citation motivante.
 Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.	Prendre congé coupe toutes les alarmes pour le reste d'aujourd'hui. On vous demande ensuite si vous voulez planifier la journée maintenant, plus tard, ou la laisser ainsi.
 Today’s quote:  “{1}”{2}	Citation du jour :  « {1} »{2}
 To turn the alarm off and start the day	Pour éteindre l'alarme et commencer la journée
@@ -1661,7 +1657,7 @@ Turn off	Désactiver
 On until {1}	Activé jusqu'à {1}
 Off. Next: {1}	Désactivé. Prochain : {1}
 On until you switch it off	Activé jusqu'à ce que vous le désactiviez
-For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Pour la bibliothèque, un cours ou un examen. Tant que le mode bibliothèque est activé, chaque alarme de l'appli vibre seulement, sans son : l'alarme de début de journée, les alarmes de créneau, la question du coucher et les minuteurs de pause. Les questions s'affichent toujours, et les groupes d'applis réglés pour se verrouiller en mode bibliothèque sont verrouillés.
+For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Pour la bibliothèque, un cours ou un examen. Tant que le mode bibliothèque est activé, chaque alarme de l'appli vibre seulement, sans son : l'alarme de début de journée, les alarmes de créneau, la question du coucher et les minuteurs de pause. Les questions s'affichent toujours, et les groupes d'applis réglés pour se verrouiller en mode bibliothèque sont verrouillés.
 It runs from {1} into the next morning, until {2}.	Il court de {1} jusqu'au lendemain matin, jusqu'à {2}.
 Turn it on by itself at fixed hours	L'activer tout seul à des heures fixes
 Off, by the clock	Désactivé, selon l'horloge
@@ -1672,7 +1668,7 @@ Make the schedule for the rest of today, then save it	Faites l'emploi du temps p
 STARTS AT  {1}	COMMENCE À  {1}
 LIBRARY MODE	MODE BIBLIOTHÈQUE
 DAY OFF  ·  no alarms	JOUR DE CONGÉ  ·  aucune alarme
-STARTED LATE	COMMENCÉ EN RETARD
+Started late	COMMENCÉ EN RETARD
 RAN LONGER	A DURÉ PLUS LONGTEMPS
 STARTED EARLY	COMMENCÉ EN AVANCE
 FINISHED EARLY	TERMINÉ EN AVANCE
@@ -1720,7 +1716,7 @@ The sun itself is weak when it first rises, and gathers strength and courage as 
 Nothing will work unless you do.	Rien ne marchera si vous ne faites rien.
 Happiness depends upon ourselves.	Le bonheur dépend de nous-mêmes.
 and	et
-Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Chaque créneau peut sonner quand il commence et poser une question : continuer, ou changer le plan ? Au coucher, l'appli demande à quelle heure vous vous êtes endormi et, si vous avez besoin de plus de temps, elle vous dit ce que cela coûte en sommeil. La question apparaît d'elle-même, et de nouveau quand vous réveillez le téléphone ou revenez à l'écran d'accueil. L'alarme de début de journée peut demander une addition, une courte pause, une secousse ou une phrase avant de s'arrêter, et affiche une citation motivante. Terminé plus tôt ? Touchez Terminer sur l'accueil pour vous reposer, commencer le créneau suivant ou démarrer autre chose. Besoin de plus ou de moins de temps ? Touchez Ajuster le temps. Le mode bibliothèque garde chaque alarme silencieuse, avec seulement la vibration.
+Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Chaque créneau peut sonner quand il commence et poser une question : continuer, ou changer le plan ? Au coucher, l'appli demande à quelle heure vous vous êtes endormi et, si vous avez besoin de plus de temps, elle vous dit ce que cela coûte en sommeil. La question apparaît d'elle-même, et de nouveau quand vous réveillez le téléphone ou revenez à l'écran d'accueil. L'alarme de début de journée peut demander une addition, une courte pause, une secousse ou une phrase avant de s'arrêter, et affiche une citation motivante. Terminé plus tôt ? Touchez Terminer sur l'accueil pour vous reposer, commencer le créneau suivant ou démarrer autre chose. Besoin de plus ou de moins de temps ? Touchez Ajuster le temps. Le mode bibliothèque garde chaque alarme silencieuse, avec seulement la vibration.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Fermez les applis qui mangent votre temps aux heures que vous choisissez : tous les jours ou certains jours, ou seulement pour la prochaine heure. Une appli verrouillée est grisée dans la liste, et l'écran de verrouillage indique quand elle se rouvre. Vous pouvez briser un verrou en attendant une demi-minute et en tapant une phrase. Gratuit : verrouillez deux applis. Pro : des groupes d'applis, autant de verrous que vous voulez, et des verrous stricts impossibles à briser. Un groupe peut aussi se verrouiller seulement pendant un type d'activité comme Étude, seulement quand les heures et l'activité concordent, ou en mode bibliothèque. Réglez cela dans les réglages de l'accueil.
 Lock by	Verrouiller par
 Time	Heure
@@ -1766,8 +1762,8 @@ By activity	Par activité
 selected	sélectionné
 not selected	non sélectionné
 No activity has run yet.	Aucune activité n'a encore eu lieu.
-1 other slot has not started or was taken off.	1 autre créneau n'a pas commencé ou a été pris en congé.
-{1} other slots have not started or were taken off.	{1} autres créneaux n'ont pas commencé ou ont été pris en congé.
+1 other slot has not started or was skipped.	1 autre créneau n'a pas commencé ou a été pris en congé.
+{1} other slots have not started or were skipped.	{1} autres créneaux n'ont pas commencé ou ont été pris en congé.
 focus	concentration
 {1}% focus	{1} % de concentration
 Phone use was not available	L'usage du téléphone n'était pas disponible
@@ -1784,7 +1780,7 @@ Time in slots	Temps dans les créneaux
 Interruptions	Interruptions
 Apps used in these slots	Applis utilisées dans ces créneaux
 Phone in total	Téléphone au total
-{1} of the phone time was in apps chosen for this activity.	{1} du temps de téléphone s'est passé dans des applis choisies pour cette activité.
+{1} of the phone use was in apps chosen for this activity.	{1} du temps de téléphone s'est passé dans des applis choisies pour cette activité.
 Timeline of the slot: no other phone use	Chronologie du créneau : aucun autre usage du téléphone
 Timeline of the slot: 1 stretch of other phone use	Chronologie du créneau : 1 période d'autre usage du téléphone
 Timeline of the slot: {1} stretches of other phone use	Chronologie du créneau : {1} périodes d'autre usage du téléphone
@@ -1822,7 +1818,7 @@ You renamed {1} to {2} on {3} days.	Vous avez renommé {1} en {2} sur {3} jours.
 You went to sleep about {1} late on average over the last {2} nights.	Vous vous êtes endormi environ {1} trop tard en moyenne sur les {2} dernières nuits.
 You spent {1} on your phone during {2} ({3}% of the block).	Vous avez passé {1} sur votre téléphone pendant {2} ({3} % du bloc).
 You used the phone for {1} in the hour before bed.	Vous avez utilisé le téléphone {1} dans l'heure avant le coucher.
-{1} took {2}, {3}% of your phone time.	{1} a pris {2}, soit {3} % de votre temps de téléphone.
+{1} took {2}, {3}% of your phone use.	{1} a pris {2}, soit {3} % de votre temps de téléphone.
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.	L'écran d'accueil vous a mis en pause {1} fois et vous avez ouvert l'appli quand même {2} fois ; {3} vous a le plus attiré.
 You stopped yourself {1} times at the home screen.	Vous vous êtes arrêté {1} fois à l'écran d'accueil.
 {1} of your 24 hours are not planned.	{1} de vos 24 heures ne sont pas planifiées.
@@ -1865,9 +1861,9 @@ more than {1} in a lock	plus de {1} dans un verrou
 Pauses: more than {1}	Pauses : plus de {1}
 Locks: more than {1} in a lock	Verrous : plus de {1} dans un verrou
 goals	objectifs
-the deeper analysis in Performance	l'analyse approfondie dans Performance
+the deeper analysis in Insights	l'analyse approfondie dans Performance
 Goals: a goal for a slot, with its own to-dos	Objectifs : un objectif pour un créneau, avec ses propres tâches
-Performance: slot analysis, habits, phone use in slots	Performance : analyse des créneaux, habitudes, usage du téléphone dans les créneaux
+Insights: slot analysis, habits, phone use in slots	Performance : analyse des créneaux, habitudes, usage du téléphone dans les créneaux
 Deeper analysis	Analyse approfondie
 everything in Pro	tout dans Pro
 Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.	Des notes tirées de vos derniers jours : où la journée dérape, ce qui va bien, et une chose à essayer. Fait partie de Pro.
@@ -1895,7 +1891,7 @@ Free: {1}, {2}. Pro: groups and strict locks	Gratuit : {1}, {2}. Pro : groupes
 Included	Inclus
 Home screen and live wallpaper of your day	Écran d'accueil et fond d'écran animé de votre journée
 Slot alarms that ask one question	Alarmes de créneau qui posent une question
-Start-of-day alarm, finish early, breaks, library mode	Alarme de début de journée, fin anticipée, pauses, mode bibliothèque
+Wake-up alarm, finish early, breaks, library mode	Alarme de début de journée, fin anticipée, pauses, mode bibliothèque
 Backup to your own Google Drive	Sauvegarde sur votre propre Google Drive
 Home screen and alarms	Écran d'accueil et alarmes
 All free	Tout est gratuit
@@ -1926,7 +1922,7 @@ Small ads	Petites publicités
 Routines and looks	Routines et aspects
 Free: one routine and one look. Pro: all of them, and no ads	Gratuit : une routine et un aspect. Pro : tous, et aucune publicité
 Watch {1} short videos	Regarder {1} courtes vidéos
-Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Regardez {1} courtes vidéos et tout Pro est ouvert pendant 24 heures : tous les jours enregistrés et la semaine dans Performance, l'analyse approfondie, plus de pauses et de verrous, les routines, les objectifs et les aspects de couleur. Rien n'est facturé. Quand la journée est écoulée, ce que vous avez configuré avec revient à la version gratuite (Pro le garde pour de bon).
+Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Regardez {1} courtes vidéos et tout Pro est ouvert pendant 24 heures : tous les jours enregistrés et la semaine dans Performance, l'analyse approfondie, plus de pauses et de verrous, les routines, les objectifs et les aspects de couleur. Rien n'est facturé. Quand la journée est écoulée, ce que vous avez configuré avec revient à la version gratuite (Pro le garde pour de bon).
 Everything the app does, Free and Pro side by side, in groups you open one at a time.	Tout ce que fait l'appli, Gratuit et Pro côte à côte, en groupes que vous ouvrez un à un.
 Compare Free and Pro	Comparer Gratuit et Pro
 {1}\n\nOr watch {2} short videos and use everything in Pro free for a day.	{1}\n\nOu regardez {2} courtes vidéos et utilisez tout Pro gratuitement pendant un jour.
@@ -1942,7 +1938,7 @@ Free: the home screen, alarms, to-dos, today's report, one paused app and one lo
 Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.	Ou regardez {1} courtes vidéos et tout Pro est ouvert pendant un jour. Ce que vous avez configuré avec revient à la version gratuite quand le jour est écoulé. Le dernier écran montre tout côte à côte.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Choisissez les applis qui vous détournent. Pendant les heures de concentration, elles attendent quelques secondes avant de s'ouvrir, et vous pouvez toujours les ouvrir quand même. Gratuit : une appli. Pro : autant que vous voulez, pauses strictes, limites quotidiennes et pauses ludiques : une addition rapide, une phrase à taper, des respirations lentes, ou dire pourquoi vous l'ouvrez.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Fermez les applis qui mangent votre temps aux heures que vous choisissez : tous les jours ou certains jours, ou seulement pour la prochaine heure. Une appli verrouillée est grisée dans la liste, et l'écran de verrouillage indique quand elle se rouvre. Vous pouvez briser un verrou en attendant une demi-minute et en tapant une phrase. Gratuit : un verrou avec une appli. Pro : des groupes d'applis, autant de verrous que vous voulez, et des verrous stricts impossibles à briser. Un groupe peut aussi se verrouiller seulement pendant un type d'activité comme Étude, seulement quand les heures et l'activité concordent, ou en mode bibliothèque. Réglez cela dans les réglages de l'accueil.
-A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Un score pour aujourd'hui, le temps de téléphone par heure et par appli, et des suggestions claires, avec un PDF à enregistrer ou partager. Le rapport du jour est gratuit. Pro ajoute chaque jour enregistré, la vue hebdomadaire, l'analyse créneau par créneau et les cartes d'habitudes, ainsi que les objectifs : fixez-en un pour un créneau, donnez-lui sa propre liste de tâches, et suivez la série.
+A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Un score pour aujourd'hui, le temps de téléphone par heure et par appli, et des suggestions claires, avec un PDF à enregistrer ou partager. Le rapport du jour est gratuit. Pro ajoute chaque jour enregistré, la vue hebdomadaire, l'analyse créneau par créneau et les cartes d'habitudes, ainsi que les objectifs : fixez-en un pour un créneau, donnez-lui sa propre liste de tâches, et suivez la série.
 Alarms and to-dos	Alarmes et tâches
 1 paused app	1 appli en pause
 1 locked app	1 appli verrouillée
@@ -2144,13 +2140,13 @@ Tap a feature to read what it does and how to set it up. The button under it ope
 Home screen and wallpaper	Écran d'accueil et fond d'écran
 Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.	Votre journée est votre écran d'accueil : l'heure, la date et chaque créneau, avec le créneau en cours mis en évidence. Balayez vers le haut pour toutes les applis, vers le bas pour les notifications, vers la gauche pour l'appareil photo et vers la droite pour le téléphone. Configuration : dans Paramètres > Écran d'accueil, faites-en votre appli d'accueil et confirmez le fond d'écran une fois. Raccourci change les balayages gauche et droite, Liste des applis change la liste, et Applis masquées en garde certaines hors de la liste.
 Routine and slots	Routine et créneaux
-Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Votre routine est une liste de créneaux qui totalise toujours 24 heures. Touchez un créneau pour changer son nom, son type, son sous-type et sa durée. Allongez, ajoutez ou supprimez un créneau et les minutes viennent du Sommeil, ou y retournent, et il reste entre 4 et 12 heures. Réveil et Sommeil sont toujours là, et un créneau dure au moins 5 minutes. Configuration : ouvrez l'onglet Routine et choisissez votre heure de début. Faites glisser ≡ pour déplacer un créneau, balayez vers la gauche pour le supprimer, vers la droite pour en ajouter un en dessous.
+Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Votre routine est une liste de créneaux qui totalise toujours 24 heures. Touchez un créneau pour changer son nom, son type, son sous-type et sa durée. Allongez, ajoutez ou supprimez un créneau et les minutes viennent du Sommeil, ou y retournent, et il reste entre 4 et 12 heures. Réveil et Sommeil sont toujours là, et un créneau dure au moins 5 minutes. Configuration : ouvrez l'onglet Routine et choisissez votre heure de début. Faites glisser ≡ pour déplacer un créneau, balayez vers la gauche pour le supprimer, vers la droite pour en ajouter un en dessous.
 Weekend, exam and one-day routines	Routines de week-end, d'examen et d'un jour
 Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.	Gardez une routine différente pour les week-ends, les jours d'examen, ou seulement demain. Les alarmes, l'écran d'accueil et les rapports suivent la bonne chaque jour. Configuration : dans l'onglet Routine, ajoutez une autre routine et touchez les jours où elle est utilisée, ou ajoutez une routine pour un jour. Les routines supplémentaires font partie de Pro.
-Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Chaque créneau peut sonner, vibrer, afficher une notification silencieuse ou ne rien faire quand il commence, et il demande si vous continuez ou changez le plan. L'alarme de début de journée sonne jusqu'à ce que vous commenciez votre journée, avec un défi facultatif. Au coucher, il demande à quelle heure vous vous êtes vraiment endormi. Configuration : activez les alarmes depuis la carte Alarmes de l'Accueil, puis ouvrez Paramètres > Alarmes. La liste de contrôle montre tout ce qui manque, et l'alarme de test sonne dans 10 secondes.
-When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Quand un créneau commence, ou depuis la carte de l'Accueil, touchez Changer le plan et choisissez : remplacer le créneau par autre chose (choisissez son type et son sous-type), continuer le créneau précédent, ou l'échanger avec un autre créneau, par nom ou par place et heure. Changez seulement quelques minutes, ou tout le créneau. Le reste du créneau revient à votre plan enregistré. Configuration : rien à activer, et votre routine enregistrée n'est pas modifiée.
+Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Chaque créneau peut sonner, vibrer, afficher une notification silencieuse ou ne rien faire quand il commence, et il demande si vous continuez ou changez le plan. L'alarme de début de journée sonne jusqu'à ce que vous commenciez votre journée, avec un défi facultatif. Au coucher, il demande à quelle heure vous vous êtes vraiment endormi. Configuration : activez les alarmes depuis la carte Alarmes de l'Accueil, puis ouvrez Paramètres > Alarmes. La liste de contrôle montre tout ce qui manque, et l'alarme de test sonne dans 10 secondes.
+When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Quand un créneau commence, ou depuis la carte de l'Accueil, touchez Changer le plan et choisissez : remplacer le créneau par autre chose (choisissez son type et son sous-type), continuer le créneau précédent, ou l'échanger avec un autre créneau, par nom ou par place et heure. Changez seulement quelques minutes, ou tout le créneau. Le reste du créneau revient à votre plan enregistré. Configuration : rien à activer, et votre routine enregistrée n'est pas modifiée.
 Breaks and finishing early	Pauses et fin anticipée
-Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Faites une pause avec − et +, ou jusqu'à la fin du créneau, et touchez Retour au travail pour y mettre fin. Pour terminer un créneau plus tôt, touchez Terminer : reposez-vous, commencez le créneau suivant maintenant, ou démarrez une nouvelle activité. Pour changer la durée du créneau d'aujourd'hui, touchez Ajuster le temps et prenez les minutes à un créneau ultérieur, ou donnez-lui-en. Configuration : tout cela se trouve sous le créneau en cours, dans l'onglet Accueil.
+Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Faites une pause avec − et +, ou jusqu'à la fin du créneau, et touchez Retour au travail pour y mettre fin. Pour terminer un créneau plus tôt, touchez Terminer : reposez-vous, commencez le créneau suivant maintenant, ou démarrez une nouvelle activité. Pour changer la durée du créneau d'aujourd'hui, touchez Ajuster le temps et prenez les minutes à un créneau ultérieur, ou donnez-lui-en. Configuration : tout cela se trouve sous le créneau en cours, dans l'onglet Accueil.
 To-dos and goals	Tâches et objectifs
 Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.	Donnez à un créneau sa propre liste de tâches. Les tâches peuvent se répéter, et elles s'affichent sur votre écran d'accueil pendant le créneau. Un objectif quotidien pour un créneau se remplit à mesure que vous gardez les créneaux de ce type, et les jours consécutifs forment une série. Configuration : ajoutez des tâches sous le créneau dans l'onglet Accueil, et fixez des objectifs dans l'onglet Aperçus avec le bouton +. Les objectifs font partie de Pro.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.	Choisissez les applis qui vous détournent. Pendant les heures de concentration, elles attendent quelques secondes avant de s'ouvrir, et Ouvrir quand même est toujours là. Pro ajoute des pauses strictes, des limites quotidiennes, autant d'applis que vous voulez et des pauses ludiques : une addition rapide, une phrase, des respirations lentes, ou dire pourquoi. Configuration : Paramètres > Concentration et verrous > Concentration.
@@ -2162,7 +2158,7 @@ Every day gets a score, with your time by activity type and by app. Today's repo
 Backup and restore	Sauvegarde et restauration
 Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.	Connectez-vous avec Google pour sauvegarder vos routines, réglages, tâches et rapports dans un espace privé de votre propre Google Drive. Choisissez Tous les jours, Toutes les semaines ou Tous les mois ; une modification est aussi sauvegardée quelques minutes plus tard. Sur un nouveau téléphone, connectez-vous et touchez Restaurer. Configuration : ouvrez l'onglet Sauvegarde.
 Look, theme and language	Aspect, thème et langue
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Choisissez Clair, Nuit ou Auto pour l'affiche de votre journée, et un aspect de couleur : Turquoise est gratuit et Pro ajoute le reste. Vous pouvez aussi changer l'horloge, le temps du téléphone et l'espacement. L'appli parle anglais, hindi, marathi, gujarati, bengali, tamoul, télougou, français, italien, russe, allemand, espagnol, indonésien, portugais et arabe. Configuration : Paramètres > Écran d'accueil > Apparence de l'écran d'accueil, et Paramètres > Langue.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Choisissez Clair, Nuit ou Auto pour l'affiche de votre journée, et un aspect de couleur : Turquoise est gratuit et Pro ajoute le reste. Vous pouvez aussi changer l'horloge, le temps du téléphone et l'espacement. L'appli parle anglais, hindi, marathi, gujarati, bengali, tamoul, télougou, français, italien, russe, allemand, espagnol, indonésien, portugais et arabe. Configuration : Paramètres > Écran d'accueil > Apparence de l'écran d'accueil, et Paramètres > Langue.
 Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Gratuit conserve l'écran d'accueil, les alarmes, les tâches, le rapport du jour, une appli en pause et une appli verrouillée, avec une petite publicité sur certains écrans du tableau de bord. Pro supprime les publicités et ouvre les objectifs, chaque jour enregistré, plus de pauses et de verrous, des routines supplémentaires et tous les aspects de couleur. Quand c'est proposé, vous pouvez d'abord essayer Pro : regardez quelques courtes vidéos et tout Pro s'ouvre pour un jour. Configuration : la carte Pro en haut des Paramètres.
 Permissions and problem report	Autorisations et rapport de problème
 Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.	Les alarmes, le fond d'écran et les verrous ont besoin de quelques autorisations : notifications, alarmes exactes, l'écran d'alarme au-dessus de l'écran de verrouillage, l'accès aux données d'utilisation et l'affichage par-dessus les autres applis. La liste de contrôle montre ce qui manque. Configuration : Paramètres > Autorisations, ou Vérifier les réglages du téléphone. Si quelque chose ne va pas, copiez le rapport de problème depuis Aide et envoyez-le au développeur.
@@ -2173,7 +2169,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.	Quand un créneau commence, touchez Changer le plan. Remplacez le créneau par autre chose, continuez le créneau précédent, ou échangez-le avec un autre créneau, par nom ou par place et heure. Changez seulement quelques minutes, ou tout le créneau. Le reste du créneau revient à votre plan enregistré, et votre routine enregistrée n'est jamais modifiée.
 Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.	Faites une pause avec − et +, ou jusqu'à la fin du créneau, et terminez-la plus tôt quand vous êtes prêt. Donnez à un créneau sa propre liste de tâches : les tâches peuvent se répéter, et elles s'affichent sur votre écran d'accueil pendant le créneau. Fixez un objectif quotidien pour un créneau et gardez une série.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.	Fermez les applis qui mangent votre temps aux heures que vous choisissez : tous les jours ou certains jours, ou seulement pour la prochaine heure. Une appli verrouillée est grisée dans la liste, et l'écran de verrouillage indique quand elle se rouvre. Vous pouvez briser un verrou en attendant une demi-minute et en tapant une phrase. Gratuit : un verrou avec une appli. Pro : des groupes d'applis, autant de verrous que vous voulez, et des verrous stricts impossibles à briser. Un groupe peut aussi se verrouiller seulement pendant un type d'activité comme Étude, seulement quand les heures et l'activité concordent, ou en mode bibliothèque. Réglez cela dans les réglages de l'accueil. Le verrouillage renforcé fait tenir chaque verrou d'où que l'appli soit ouverte.
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Choisissez Clair, Nuit ou Auto pour l'affiche de votre journée, et un aspect de couleur : Turquoise est gratuit et Pro ajoute le reste. L'appli parle anglais, hindi, marathi, gujarati, bengali, tamoul, télougou, français, italien, russe, allemand, espagnol, indonésien, portugais et arabe. Le mode bibliothèque et les règles de silence gardent votre téléphone silencieux dans les créneaux que vous choisissez. Paramètres > Guide des fonctionnalités explique chaque fonctionnalité et comment la configurer.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Choisissez Clair, Nuit ou Auto pour l'affiche de votre journée, et un aspect de couleur : Turquoise est gratuit et Pro ajoute le reste. L'appli parle anglais, hindi, marathi, gujarati, bengali, tamoul, télougou, français, italien, russe, allemand, espagnol, indonésien, portugais et arabe. Le mode bibliothèque et les règles de silence gardent votre téléphone silencieux dans les créneaux que vous choisissez. Paramètres > Guide des fonctionnalités explique chaque fonctionnalité et comment la configurer.
 Every feature, and how to set it up	Chaque fonctionnalité, et comment la configurer
 Whole slot	Créneau entier
 10 min	10 min
@@ -2202,7 +2198,6 @@ Finish “{1}”?	Terminer « {1} » ?
 “{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.	« {1} » devait se terminer à {2}. « {3} » se termine toujours à {4}, il reçoit donc le temps qui reste.
 Yes, finish	Oui, terminer
 Start “{1}”	Démarrer « {1} »
-Take a rest	Se reposer
 New activity	Nouvelle activité
 Start rest	Commencer le repos
 You have {1} min left in “{2}”.	Il vous reste {1} min dans « {2} ».
@@ -2223,7 +2218,7 @@ Keep it going until a time you choose. Then “{1}” starts.	Poursuivez jusqu'�
 “{1}” goes on until {2}. Then “{3}” starts.	« {1} » continue jusqu'à {2}. Ensuite, « {3} » commence.
 whole slot	créneau entier
 {1} min from now	dans {1} min
-Rest first	Se reposer d'abord
+Break first	Se reposer d'abord
 Rest for a while, then “{1}” starts. I will ask again then.	Reposez-vous un moment, puis « {1} » commence. Je vous redemanderai à ce moment-là.
 Replace	Remplacer
 Swap	Échanger
@@ -2247,18 +2242,18 @@ Sub type	Sous-type
 Swapped with {1}	Échangé avec {1}
 {1} for {2} min, then back to the plan	{1} pendant {2} min, puis retour au plan
 App colours	Couleurs de l'application
-Graphite & Amber	Graphite & Amber
+Charcoal & Amber	Graphite & Amber
 White & Black	Blanc & Noir
 Dark glass with warm amber	Verre sombre avec ambre chaud
 Light and clean, with black	Clair et net, avec du noir
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	Choisissez l'apparence de toute l'application. Le fond d'écran a sa propre apparence Clair, Nuit et Auto, sous Apparence de l'écran d'accueil.
 White & Black is part of Pro.	Blanc & Noir fait partie de Pro.
 The White & Black look of the app	L'apparence Blanc & Noir de l'application
-Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Choisissez l'apparence de toute l'application : Graphite & Amber, verre sombre avec ambre chaud, ou Blanc & Noir, un style clair avec du noir. Graphite & Amber est gratuit. Blanc & Noir fait partie de Pro, ou est gratuit pour un jour si vous regardez les courtes vidéos. Le fond d'écran garde sa propre apparence Clair, Nuit et Auto. Réglage : Paramètres > Couleurs de l'application.
-Graphite & Amber, selected	Graphite & Amber, sélectionné
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Choisissez l'apparence de toute l'application : Graphite & Amber, verre sombre avec ambre chaud, ou Blanc & Noir, un style clair avec du noir. Graphite & Amber est gratuit. Blanc & Noir fait partie de Pro, ou est gratuit pour un jour si vous regardez les courtes vidéos. Le fond d'écran garde sa propre apparence Clair, Nuit et Auto. Réglage : Paramètres > Couleurs de l'application.
+Charcoal & Amber, selected	Graphite & Amber, sélectionné
 White & Black, selected	Blanc & Noir, sélectionné
 White & Black, part of Pro	Blanc & Noir, fait partie de Pro
-Graphite & Amber and White & Black	Graphite & Amber et Blanc & Noir
+Charcoal & Amber and White & Black	Graphite & Amber et Blanc & Noir
 Start time	Heure de début
 End time	Heure de fin
 Hour	Heure
@@ -2278,11 +2273,11 @@ Its full length: {1}	Sa durée complète : {1}
 “{1}” for {2} min, then “{3}”	« {1} » pendant {2} min, puis « {3} »
 Quiet until 9:00	Silence jusqu'à 9:00
 Day alarms	Alarmes de la journée
-Phone time and app limits	Temps d'écran et limites d'applications
+Phone use and app limits	Temps d'écran et limites d'applications
 Pause and lock apps	Mettre en pause et verrouiller des applications
 Quiet phone	Téléphone silencieux
 Rings when each part of your day begins and asks one quick question.	Sonne au début de chaque partie de votre journée et pose une seule question rapide.
-See where your phone time goes, and set a daily limit for any app.	Voyez où passe le temps sur votre téléphone, et fixez une limite quotidienne pour n'importe quelle application.
+See where your phone use goes, and set a daily limit for any app.	Voyez où passe le temps sur votre téléphone, et fixez une limite quotidienne pour n'importe quelle application.
 A pause before the apps that pull you away, and a lock when you need to focus.	Une pause avant les applications qui vous distraient, et un verrou quand vous devez vous concentrer.
 Your whole day on the home screen and lock screen, with nothing else on it.	Toute votre journée sur l'écran d'accueil et l'écran de verrouillage, sans rien d'autre.
 Silences your phone for the hours and slots you choose.	Rend votre téléphone silencieux pendant les heures et les créneaux que vous choisissez.
@@ -2369,7 +2364,7 @@ Phone, emergency calls, Settings and Dinacharya are never locked.	Le téléphone
 Make it your home app, and the wallpaper. You can switch back to your old one any time	Faites-en votre application d'accueil, et le fond d'écran. Vous pouvez revenir à l'ancienne à tout moment
 This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.	Voici votre journée. La carte montre ce qui est en cours. Repos, Changer le plan et Ajuster l'heure n'y changent que aujourd'hui ; votre routine enregistrée reste telle quelle.
 This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.	Voici votre routine enregistrée. Un changement ici reste jusqu'à ce que vous le changiez de nouveau. Pour ne changer que aujourd'hui, utilisez Changer le plan sur Accueil.
-Here you see how your days went: what was done, what was missed, and where your phone time went.	Vous voyez ici comment se sont passées vos journées : ce qui a été fait, ce qui a été manqué, et où est passé votre temps d'écran.
+Here you see how your days went: what was done, what was missed, and where your phone use went.	Vous voyez ici comment se sont passées vos journées : ce qui a été fait, ce qui a été manqué, et où est passé votre temps d'écran.
 A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.	Une sauvegarde garde votre routine et vos journées dans votre propre Google Drive, pour qu'un nouveau téléphone reprenne là où celui-ci s'est arrêté.
 Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.	Rien ici n'est définitif. Les alarmes, les verrous et l'écran d'accueil ont chacun leur section, et chacun peut être modifié ou désactivé.
 Got it	Compris

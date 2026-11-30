@@ -413,7 +413,7 @@ public class AlarmActivity extends LangActivity {
 
         Glass.Flow more = new Glass.Flow(this, 10);
         if (fit >= SlotPlay.STEP) {
-            more.addView(Glass.chip(this, "Rest first", v -> {
+            more.addView(Glass.chip(this, "Break first", v -> {
                 silence();
                 SlotSheets.restFirstSheet(this, ev.title, SlotPlay.DEFAULT_START_DELAY, fit, m -> {
                     long until = SlotActions.startAfter(this, ev, m);
@@ -578,7 +578,7 @@ public class AlarmActivity extends LangActivity {
         silence();
         applyEdit(true, "");
         log(Ev.ack(System.currentTimeMillis(), ev.day, ev.src, ev.title, "S", ""));
-        done("Taken off for today");
+        done("Skipped for today");
     }
 
     /**

@@ -20,7 +20,7 @@ Save new name for today	Сохранить новое название на се
 Type a name, or choose Take it off	Введите название или выберите «Убрать»
 Changed for today: {1}	Изменено на сегодня: {1}
 Take it off for today	Убрать на сегодня
-Taken off for today	Убрано на сегодня
+Skipped for today	Убрано на сегодня
 Back	Назад
 Asking again	Повторный вопрос
 Time to sleep	Пора спать
@@ -190,8 +190,8 @@ Upload failed (no file id)	Не удалось загрузить (нет ID ф�
 Download failed	Не удалось скачать
 Could not delete the old backup	Не удалось удалить старую копию
 Could not read your Google account	Не удалось прочитать ваш аккаунт Google
-every saved day in Performance	каждый сохранённый день в «Эффективности»
-the week view in Performance	недельный вид в «Эффективности»
+every saved day in Insights	каждый сохранённый день в «Эффективности»
+the week view in Insights	недельный вид в «Эффективности»
 pauses for more than {1} apps	паузы для более чем {1} приложений
 strict pauses	строгие паузы
 daily limits on pauses	дневные лимиты на паузы
@@ -204,8 +204,8 @@ daily goals	ежедневные цели
 the Sunset colour look	цветовое оформление Sunset
 the Ocean colour look	цветовое оформление Ocean
 the Graphite colour look	цветовое оформление Graphite
-Performance: every saved day	Результаты: все сохранённые дни
-Performance: the week view	Результаты: обзор недели
+Insights: every saved day	Результаты: все сохранённые дни
+Insights: the week view	Результаты: обзор недели
 Pauses: more than {1} apps	Паузы: более {1} приложений
 Pauses: strict	Паузы: строгие
 Pauses: daily limits	Паузы: дневные лимиты
@@ -232,7 +232,7 @@ Goals	Цели
 Sunset look	Оформление Sunset
 Ocean look	Оформление Ocean
 Graphite look	Оформление Graphite
-Performance	Результаты
+Insights	Результаты
 Pauses	Паузы
 Locks	Блокировки
 Looks	Оформление
@@ -245,7 +245,7 @@ everything in {1}	всё в разделе «{1}»
 Open until {1}	Открыто до {1}
 Kept	Оставлено
 Changed	Изменено
-Taken off	Убрано
+Skipped	Убрано
 No answer	Нет ответа
 Not tracked	Не отслеживается
 Ahead	Раньше срока
@@ -257,14 +257,14 @@ Tomorrow	Завтра
 {1} starts at {2} instead of {3}	{1} начинается в {2} вместо {3}
 (slots covered by the extra sleep are dropped)	(слоты, попавшие на дополнительный сон, удаляются)
 (the morning moves later, bedtime stays)	(утро сдвигается на более позднее время, отход ко сну остаётся прежним)
-{1} is taken off	{1} убрано
+{1} is skipped	{1} убрано
 {1} is called “{2}”	{1} теперь называется «{2}»
 Changed for today only	Изменено только на сегодня
 Your saved routine is untouched. These end by themselves.	Ваш сохранённый распорядок не затронут. Эти изменения закончатся сами.
 Undo today’s changes	Отменить сегодняшние изменения
 A nudge at every slot	Напоминание в каждом слоте
 Remind me with an alarm	Напоминать будильником
-An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.	Будильник звонит, когда начинается слот. Чтобы его остановить, вы говорите, продолжаете ли по плану или хотите изменить (новое название на сегодня или убрать слот). Перед сном он спрашивает, идёте ли вы спать и во сколько хотите проснуться. Отдельные слоты можно отключить колокольчиком на вкладке «Распорядок».
+An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the alarm switch on the Routine tab.	Будильник звонит, когда начинается слот. Чтобы его остановить, вы говорите, продолжаете ли по плану или хотите изменить (новое название на сегодня или убрать слот). Перед сном он спрашивает, идёте ли вы спать и во сколько хотите проснуться. Отдельные слоты можно отключить колокольчиком на вкладке «Распорядок».
 Ring a test alarm in 10 seconds	Включить тестовый будильник через 10 секунд
 The test goes the same way as a real alarm. Lock the phone first to see it as it will be.	Тест проходит так же, как настоящий будильник. Сначала заблокируйте телефон, чтобы увидеть всё так, как будет на самом деле.
 Is the phone ready?	Телефон готов?
@@ -292,7 +292,7 @@ Last alarm Android gave the app: {1}	Последний будильник, ко
 . Ringing did not start. Copy the problem report from Settings > Help and send it.	. Звонок не запустился. Скопируйте отчёт о проблеме в «Настройки» > «Справка» и отправьте его.
 No alarm has reached the app yet. Try the test alarm.	Ни один будильник пока не дошёл до приложения. Попробуйте тестовый будильник.
 Alarm details unavailable.	Сведения о будильнике недоступны.
-No alarm is planned (all slots have their bell switched off).	Ни один будильник не запланирован (у всех слотов отключён колокольчик).
+No alarm is planned (all slots have their alarm switched off).	Ни один будильник не запланирован (у всех слотов отключён колокольчик).
 Next alarm: {1}  ·  {2}	Следующий будильник: {1}  ·  {2}
 Untitled	Без названия
 Open	Открыть
@@ -302,7 +302,7 @@ What your days are telling you	О чём говорят ваши дни
 Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.	Рассчитано на этом телефоне по вашим собственным дням по простым правилам. Никакого сервиса ИИ, ничего не покидает телефон.
 Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.	Заметки появятся после вашего первого полного дня. Включите будильники и доступ к статистике использования, чтобы приложение видело, как прошёл день.
 Nothing to flag. Keep going.	Ничего примечательного. Так держать.
-Open Performance	Открыть «Результаты»
+Open Insights	Открыть «Результаты»
 No daily limit	Без дневного лимита
 {1} min a day	{1} мин в день
 {1} h	{1} ч
@@ -418,7 +418,7 @@ The alarm set for {1} never reached the app. The phone may be stopping it.	Бу�
 Fix now	Исправить
 Next alarm	Следующий будильник
 None planned	Не запланирован
-Every slot has its bell off.	У каждого слота отключён колокольчик.
+Every slot has its alarm off.	У каждого слота отключён колокольчик.
 Test	Тест
 Tip: allow background use so alarms are never late. Tap to open.	Совет: разрешите работу в фоновом режиме, чтобы будильники никогда не опаздывали. Нажмите, чтобы открыть.
 Today's goals	Цели на сегодня
@@ -433,12 +433,10 @@ The Home button now opens another launcher. This happens after an update or a re
 Make it my home app	Сделать главным приложением
 Stop asking	Больше не спрашивать
 Open Settings, then Apps, Default apps, Home app	Откройте «Настройки», затем «Приложения», «Приложения по умолчанию», «Главное приложение»
-Insights	Аналитика
 How your days are going	Как проходят ваши дни
 Reports	Отчёты
 Every day, saved	Каждый день сохраняется
-Performance and reports	Результаты и отчёты
-Could not open Performance	Не удалось открыть «Результаты»
+Could not open Insights	Не удалось открыть «Результаты»
 Today so far	Сегодня на данный момент
 Plan kept	План выполнен
 Focus	Концентрация
@@ -649,7 +647,7 @@ Reading your day…	Считываем ваш день…
 The weekly view is part of Pro	Обзор недели входит в Pro
 The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.	График недели, ваш средний балл и вытекающие из него советы. Сегодня и последние {1} дн. остаются бесплатными.
 Could not read the day: {1}	Не удалось прочитать день: {1}
-Allow usage access to see phone time	Разрешите доступ к статистике использования, чтобы видеть время в телефоне
+Allow usage access to see phone use	Разрешите доступ к статистике использования, чтобы видеть время в телефоне
 Save PDF	Сохранить PDF
 Share PDF	Поделиться PDF
 No finished days yet. After your first full day, a report is saved here and the week chart starts.	Завершённых дней пока нет. После вашего первого полного дня здесь сохранится отчёт и начнётся график недели.
@@ -709,8 +707,7 @@ WAKE {1}   FIRST TASK {2}   {3}	ПОДЪЁМ {1}   ПЕРВОЕ ДЕЛО {2}   {
 BED	СОН
 END	КОНЕЦ
 PHONE TODAY	ТЕЛЕФОН СЕГОДНЯ
-TAKEN OFF	УБРАНО
-TODAY ONLY	ТОЛЬКО СЕГОДНЯ
+Today only	ТОЛЬКО СЕГОДНЯ
 NOW  ·  {1} left	СЕЙЧАС  ·  осталось {1}
 The purchase did not go through. You were not charged.	Покупка не состоялась. Деньги не списаны.
 Thank you! Dinacharya Pro is on.	Спасибо! Dinacharya Pro включён.
@@ -776,7 +773,7 @@ DAILY REPORT	ЕЖЕДНЕВНЫЙ ОТЧЁТ
 {1} to {2}   ·   {3}	{1} до {2}   ·   {3}
 Updated {1}	Обновлено {1}
 How the score is made	Как считается балл
-{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.	Оставлено: {1}, изменено: {2}, убрано: {3}, без ответа: {4}, из {5} слотов.
+{1} kept, {2} changed, {3} skipped, {4} not answered, out of {5} slots.	Оставлено: {1}, изменено: {2}, убрано: {3}, без ответа: {4}, из {5} слотов.
 No slot has been answered yet.	Ни на один слот ещё не ответили.
 Turn on alarms to measure this.	Включите будильники, чтобы это измерить.
 Phone in use for {1}% of task time ({2} of {3}).	Телефон использовался {1}% времени задач ({2} из {3}).
@@ -825,7 +822,7 @@ Average score	Средний балл
 Phone per day	Телефон по дням
 Late to bed, average	Позднее время сна, в среднем
 Daily score	Балл за день
-Phone time per day	Время в телефоне по дням
+Phone use per day	Время в телефоне по дням
 Most reliable: {1}, kept {2}% of the time.	Самый надёжный: {1}, выполнялся в {2}% случаев.
 Needs attention: {1}, kept {2}% of the time.	Требует внимания: {1}, выполнялся в {2}% случаев.
 Days with a score of 70 or more: {1} of {2}.	Дней с баллом 70 и выше: {1} из {2}.
@@ -879,9 +876,9 @@ Paste from web app	Вставить из веб-приложения
 Reset to sample	Вернуть пример
 Activity types	Виды занятий
 Give a slot a type	Назначить слоту вид
-A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Вид — это разновидность занятия внутри основного типа, например «Учёба» внутри «Задачи». Выберите его в любом слоте. Главный экран показывает его под названием слота; отчёты и цели его учитывают. Нажмите на вид, чтобы удалить его.
-The bells on the slots below will not ring until you turn alarms on.	Колокольчики у слотов ниже не прозвонят, пока вы не включите будильники.
-Turn them on so the bells on your slots ring when a slot starts?	Включить их, чтобы колокольчики ваших слотов звонили, когда слот начинается?
+An activity type is a kind of activity inside a category, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Вид — это разновидность занятия внутри основного типа, например «Учёба» внутри «Задачи». Выберите его в любом слоте. Главный экран показывает его под названием слота; отчёты и цели его учитывают. Нажмите на вид, чтобы удалить его.
+The alarms on the slots below will not ring until you turn alarms on.	Колокольчики у слотов ниже не прозвонят, пока вы не включите будильники.
+Turn them on so the alarms on your slots ring when a slot starts?	Включить их, чтобы колокольчики ваших слотов звонили, когда слот начинается?
 ＋ New	＋ Новый
 ＋ Weekend routine	＋ Распорядок выходных
 Want a different day on weekends or exam days? Add another routine and pick its days.	Хотите другой день в выходные или в дни экзаменов? Добавьте ещё один распорядок и выберите его дни.
@@ -986,7 +983,7 @@ Swipes, look, pause rules, hidden apps	Свайпы, оформление, пр�
 Permissions and settings the app needs, with a tick for each	Разрешения и настройки, нужные приложению, с галочкой для каждого
 Home screen look and alarms	Оформление главного экрана и будильники
 Home screen look	Оформление главного экрана
-Colours, clock, phone time, spacing	Цвета, часы, время в телефоне, интервалы
+Colours, clock, phone use, spacing	Цвета, часы, время в телефоне, интервалы
 On or off, test alarm, phone checklist	Вкл. или выкл., тестовый будильник, список проверки телефона
 Permissions	Разрешения
 What the app may do, and why	Что приложению разрешено и зачем
@@ -1004,7 +1001,7 @@ Colours	Цвета
 On the home screen	На главном экране
 24-hour clock	24-часовой формат
 Show the time	Показывать время
-Show phone screen time today	Показывать экранное время за сегодня
+Show phone use today	Показывать экранное время за сегодня
 Allow usage access	Разрешить доступ к статистике использования
 Show “Developed by” mark	Показывать отметку «Разработано»
 Spacing	Отступы
@@ -1012,12 +1009,12 @@ Space at top	Отступ сверху
 Space at bottom	Отступ снизу
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Добавьте отступ сверху, если на экране блокировки большие часы, и снизу — для панели приложений.
 The {1} colours	Цвета «{1}»
-Screen time is read on this phone only. Nothing is sent anywhere.	Экранное время считывается только на этом телефоне. Ничего никуда не отправляется.
-To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Чтобы показывать экранное время, Android нужно ваше согласие. Нажмите кнопку, найдите Dinacharya Launcher в списке и включите его.
+Phone use is read on this phone only. Nothing is sent anywhere.	Экранное время считывается только на этом телефоне. Ничего никуда не отправляется.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Чтобы показывать экранное время, Android нужно ваше согласие. Нажмите кнопку, найдите Dinacharya Launcher в списке и включите его.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Спасибо, что поддерживаете приложение.
 This phone	Этот телефон
-Phone time on the home screen and in reports.	Время в телефоне на главном экране и в отчётах.
+Phone use on the home screen and in reports.	Время в телефоне на главном экране и в отчётах.
 The alarm question, also on the lock screen.	Вопрос будильника, в том числе на экране блокировки.
 Rings at the exact minute a slot starts.	Звонит в точную минуту начала слота.
 Keeps alarms and backups on time on phones that stop apps.	Сохраняет точность будильников и резервных копий на телефонах, которые останавливают приложения.
@@ -1067,13 +1064,13 @@ Almost on: allow Display over other apps below.	Почти включено: р�
 Almost on: allow the two things below.	Почти включено: разрешите два пункта ниже.
 Off. Locks and pauses work when you open an app from this home screen.	Выключено. Блокировки и паузы работают, когда вы открываете приложение с этого главного экрана.
 Turn on alarms so the app can see which slots you keep.	Включите будильники, чтобы приложение видело, какие слоты вы выполняете.
-Allow usage access to see your phone time and the apps behind it.	Разрешите доступ к статистике использования, чтобы видеть время в телефоне и приложения, из которых оно складывается.
+Allow usage access to see your phone use and the apps behind it.	Разрешите доступ к статистике использования, чтобы видеть время в телефоне и приложения, из которых оно складывается.
 You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.	Вы убрали «{1}» в {2} из последних {3} дней. Сделайте его короче или перенесите на более спокойное время.
 You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.	Вы переименовывали «{1}» в «{2}» в течение {3} дней. Измените это в распорядке, чтобы план соответствовал вашему дню.
 You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.	В среднем за последние {2} ночей вы ложились примерно на {1} позже. Сдвиньте время сна и подъёма позже в приложении или начните готовиться ко сну раньше.
 You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.	Вы провели {1} в телефоне во время «{2}» ({3}% блока). Держите телефон в другой комнате на время этого блока.
 You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.	Вы пользовались телефоном {1} за час до сна. Час без экрана помогает заснуть.
-{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} заняло {2}, то есть {3}% вашего времени в телефоне. Задайте для него дневной лимит в «Настройки» > «Главный экран» или в «Цифровом благополучии» Android.
+{1} took {2}, {3}% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} заняло {2}, то есть {3}% вашего времени в телефоне. Задайте для него дневной лимит в «Настройки» > «Главный экран» или в «Цифровом благополучии» Android.
 an app	приложение
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.	Главный экран ставил вас на паузу {1} раз, и вы всё равно открывали приложение {2} раз; больше всего отвлекало «{3}». Сделайте его строгим или задайте дневной лимит в «Настройки» > «Главный экран».
 You stopped yourself {1} times at the home screen. That is focus working.	Вы остановили себя {1} раз на главном экране. Это работает концентрация.
@@ -1104,7 +1101,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Каждый слот может зазвонить при начале и задать один вопрос: продолжать или изменить план? Перед сном он спрашивает, когда вы легли, а если вам нужно больше времени, говорит, чего это стоит в часах сна. Вопрос появляется сам и снова, когда вы будите телефон или возвращаетесь на главный экран.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Выберите приложения, которые вас отвлекают. В часы концентрации они ждут несколько секунд перед открытием, и вы всегда можете открыть их всё равно. Бесплатно: два приложения. Pro: любое число, строгие паузы, дневные лимиты и игровые паузы: быстрый пример, фраза для ввода, медленное дыхание или объяснение, зачем вы открываете.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Закройте приложения, которые съедают ваше время, на выбранные часы: каждый день или в некоторые дни, либо только на ближайший час. Заблокированное приложение серое в списке, а экран блокировки показывает, когда оно откроется снова. Блокировку можно снять, подождав полминуты и введя предложение. Бесплатно: блокировка двух приложений. Pro: группы приложений, сколько угодно блокировок и строгие блокировки, которые нельзя снять. Настраивается в настройках главного экрана.
-A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Балл за каждый день, время в телефоне по часам и по приложениям, цели с сериями и понятные предложения. Сегодня и последние три дня бесплатны, и каждый можно сохранить как PDF. Pro добавляет все сохранённые дни и обзор недели.
+A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Балл за каждый день, время в телефоне по часам и по приложениям, цели с сериями и понятные предложения. Сегодня и последние три дня бесплатны, и каждый можно сохранить как PDF. Pro добавляет все сохранённые дни и обзор недели.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Войдите через Google, чтобы делать резервные копии в приватное пространство вашего Диска и восстанавливать их на новом телефоне. В них входят настройки главного экрана, ваши распорядки и отчёты.
 The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Живые обои Dinacharya Launcher показывают время, дату и каждый слот вашего дня, где текущий выделен, и обновляются сами. Они идут вместе с главным экраном: Dinacharya Launcher просит Android установить их, и вы подтверждаете один раз, чтобы они были и на экране блокировки, и в недавних приложениях.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Всё, чего ещё не хватает в настройке, перечислено здесь. Можно пропустить это сейчас и вернуться из «Настроек».
@@ -1113,7 +1110,7 @@ Next	Далее
 {1} of {2}	{1} из {2}
 Everything is set	Всё настроено
 Your phone is ready.	Ваш телефон готов.
-Phone today  2h 05m	Телефон сегодня  2 ч 05 мин
+Phone use today  2h 05m	Телефон сегодня  2 ч 05 мин
 Wake up	Подъём
 Books	Книги
 Calculator	Калькулятор
@@ -1161,7 +1158,7 @@ All saved days	Все сохранённые дни
 Weekly view	Обзор недели
 Monthly or once, or a short video for a day	Ежемесячно или разово, либо короткое видео на день
 Time, date	Время, дата
-and phone time	и время в телефоне
+and phone use	и время в телефоне
 The slot you	Слот, в котором
 are in	вы находитесь
 Every slot	Каждый слот
@@ -1328,12 +1325,12 @@ The wake-up alarm rang for half an hour. Your schedule was not changed.	Буди
 Made: {1}	Создано: {1}
 video:	видео:
 videos:	видео:
-A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.	Беззвучное уведомление показывает вопрос на экране с кнопками «Начать сейчас» и «Через 10 мин», без звука и вибрации. Отключите это, чтобы для таких слотов вообще ничего не показывалось. У каждого слота свой выбор: звонок, вибрация, без звука или ничего — под его колокольчиком на вкладке «Распорядок».
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Выберите один слот как будильник начала дня с помощью его колокольчика на вкладке «Распорядок». Он должен быть первым будильником дня. Он звонит, пока вы не начнёте день или не отложите его, а перед тем как отложить, вы читаете выбранную вами строку.
+A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its alarm switch on the Routine tab.	Беззвучное уведомление показывает вопрос на экране с кнопками «Начать сейчас» и «Через 10 мин», без звука и вибрации. Отключите это, чтобы для таких слотов вообще ничего не показывалось. У каждого слота свой выбор: звонок, вибрация, без звука или ничего — под его колокольчиком на вкладке «Распорядок».
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Выберите один слот как будильник начала дня с помощью его колокольчика на вкладке «Распорядок». Он должен быть первым будильником дня. Он звонит, пока вы не начнёте день или не отложите его, а перед тем как отложить, вы читаете выбранную вами строку.
 Shown before you put the start off:  “{1}”	Показывается перед откладыванием начала:  «{1}»
 Slots without a sound	Слоты без звука
 Ask me about slots set to a silent notification	Спрашивать меня о слотах с беззвучным уведомлением
-Start-of-day alarm	Будильник начала дня
+Wake-up alarm	Будильник начала дня
 Put the start off by	Отложить начало на
 Challenge before putting it off	Задание перед откладыванием
 No challenge	Без задания
@@ -1361,7 +1358,7 @@ ON A BREAK	НА ПЕРЕРЫВЕ
 Tap it to add a to-do list for it.	Нажмите, чтобы добавить для него список дел.
 Take a break	Сделать перерыв
 To-do	Дела
-This slot is taken off, so it has no to-do list	Этот слот убран, поэтому у него нет списка дел
+This slot is skipped, so it has no to-do list	Этот слот убран, поэтому у него нет списка дел
 This slot is almost over	Этот слот почти закончился
 Until this slot ends	До конца этого слота
 How long a break?	Какой длины перерыв?
@@ -1384,14 +1381,13 @@ Start put off	Начало отложено
 Given to the slot before	Отдано предыдущему слоту
 Carried on past its end	Продолжено после окончания
 Tap to show or hide the apps used in this slot.	Нажмите, чтобы показать или скрыть приложения, использованные в этом слоте.
-Phone today	Телефон сегодня
+Phone use today	Телефон сегодня
 Apps used most	Самые используемые приложения
 No app used	Приложения не использовались
 Change the goal	Изменить цель
 All your goals	Все ваши цели
 ·   counts today	·   учитывается сегодня
 ·   not today	·   не сегодня
-Today only	Только сегодня
 Every other day	Через день
 On chosen days	В выбранные дни
 Any day with this activity	Любой день с этим занятием
@@ -1423,10 +1419,10 @@ Only for {1}. After that day the usual routine comes back.	Только для {
 Routine moved to {1}.	Распорядок перенесён на {1}.
 Delete the routine for {1}?	Удалить распорядок на {1}?
 Deleted the routine for {1}.	Распорядок на {1} удалён.
-Type {1}. Every kind keeps it.	Тип {1}. Его сохраняет каждый вид.
+Type {1}. Every category keeps it.	Тип {1}. Его сохраняет каждый вид.
 {1} slots use it. They keep their name and time and become “Other”.	Его используют слотов: {1}. Они сохраняют название и время и становятся «Другое».
 When this slot starts: {1}. Tap to change.	Когда начнётся этот слот: {1}. Нажмите, чтобы изменить.
-start-of-day alarm, {1}	будильник начала дня, {1}
+wake-up alarm, {1}	будильник начала дня, {1}
 ＋ One day only	＋ Только один день
 Date	Дата
 A routine for one day	Распорядок на один день
@@ -1446,10 +1442,10 @@ Notification with ring	Уведомление со звонком
 Notification with vibration	Уведомление с вибрацией
 Silent notification	Беззвучное уведомление
 No notification	Без уведомления
-This is the start-of-day alarm: tap to undo	Это будильник начала дня: нажмите, чтобы отменить
-Make this the start-of-day alarm	Сделать этот будильник будильником начала дня
-Not the start-of-day alarm any more	Больше не будильник начала дня
-The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.	Будильник начала дня должен быть первым будильником дня. Сначала выберите для слотов перед ним «Без уведомления».
+This is the wake-up alarm: tap to undo	Это будильник начала дня: нажмите, чтобы отменить
+Make this the wake-up alarm	Сделать этот будильник будильником начала дня
+Not the wake-up alarm any more	Больше не будильник начала дня
+The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.	Будильник начала дня должен быть первым будильником дня. Сначала выберите для слотов перед ним «Без уведомления».
 A list can hold {1} items	В списке может быть {1} пунктов
 Goal: {1}	Цель: {1}
 Nothing yet. Add what you want to get done in this slot.	Пока ничего. Добавьте то, что хотите успеть в этом слоте.
@@ -1526,13 +1522,13 @@ More	Больше
 Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.	Удерживайте ≡ и перетащите, чтобы переместить слот. Смахните слот влево, чтобы удалить, вправо — чтобы добавить ниже. Нажмите стрелку на слоте, чтобы выбрать тип, длительность, будильник и другое. Длина дня не меняется: минуты лишь переходят из одного слота в другой.
 How to edit slots	Как изменять слоты
 More tools	Ещё инструменты
-Study, Exercise, Meal and the rest, by kind	Учёба, Спорт, Еда и остальное — по видам
+Study, Exercise, Meal and the rest, by category	Учёба, Спорт, Еда и остальное — по видам
 Details	Подробности
 details shown. Tap to hide.	подробности показаны. Нажмите, чтобы скрыть.
 details hidden. Tap to show.	подробности скрыты. Нажмите, чтобы показать.
 expanded	развёрнуто
 collapsed	свёрнуто
-Clock, phone screen time, the “Developed by” mark	Часы, экранное время телефона, надпись «Разработано»
+Clock, phone use, the “Developed by” mark	Часы, экранное время телефона, надпись «Разработано»
 Space at the top and at the bottom	Отступ сверху и снизу
 Nothing written down	Ничего не записано
 Some problems were written down	Записаны некоторые проблемы
@@ -1587,7 +1583,7 @@ Plan now	Спланировать сейчас
 Leave it	Оставить
 Enjoy your day off. Your alarms are back tomorrow.	Хорошего вам выходного. Будильники вернутся завтра.
 Your day is off. Plan it now, later, or leave it. Tap to answer.	У вас выходной. Спланируйте день сейчас, позже или оставьте как есть. Нажмите, чтобы ответить.
-No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.	До конца сегодняшнего дня ни один будильник не прозвенит. Текущий слот закончится сейчас, а оставшиеся слоты считаются отгулом. Завтра всё начнётся как обычно.
+No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. Tomorrow starts as usual.	До конца сегодняшнего дня ни один будильник не прозвенит. Текущий слот закончится сейчас, а оставшиеся слоты считаются отгулом. Завтра всё начнётся как обычно.
 In {1} hours	Через {1} ч
 This evening, {1}	Сегодня вечером, {1}
 Take the rest of today off?	Взять отгул на остаток сегодняшнего дня?
@@ -1611,7 +1607,7 @@ The next slot	Следующий слот
 Take a break first	Сначала сделать перерыв
 Take the rest of today off	Взять отгул на остаток сегодняшнего дня
 That cannot be done now	Сейчас это сделать нельзя
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Выберите один слот будильником начала дня с помощью его колокольчика на вкладке «Распорядок». Это должен быть первый будильник дня. Он звонит, пока вы не начнёте день, не отложите его или не возьмёте выходной. Прежде чем выключить его, вас могут попросить решить пример, сделать паузу, встряхнуть телефон или набрать фразу, и вы увидите мотивирующую цитату.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Выберите один слот будильником начала дня с помощью его колокольчика на вкладке «Распорядок». Это должен быть первый будильник дня. Он звонит, пока вы не начнёте день, не отложите его или не возьмёте выходной. Прежде чем выключить его, вас могут попросить решить пример, сделать паузу, встряхнуть телефон или набрать фразу, и вы увидите мотивирующую цитату.
 Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.	Выходной отключает все будильники до конца сегодняшнего дня. Вас спросят, хотите ли вы спланировать день сейчас, позже или оставить как есть.
 Today’s quote:  “{1}”{2}	Цитата дня:  «{1}»{2}
 To turn the alarm off and start the day	Чтобы выключить будильник и начать день
@@ -1661,7 +1657,7 @@ Turn off	Выключить
 On until {1}	Включён до {1}
 Off. Next: {1}	Выключен. Далее: {1}
 On until you switch it off	Включён, пока вы его не выключите
-For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Для библиотеки, занятия или экзамена. Пока режим библиотеки включён, каждый будильник приложения только вибрирует, без звука: будильник начала дня, будильники слотов, вопрос перед сном и таймеры перерывов. Вопросы всё равно появляются, а группы приложений, настроенные на блокировку в режиме библиотеки, заблокированы.
+For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Для библиотеки, занятия или экзамена. Пока режим библиотеки включён, каждый будильник приложения только вибрирует, без звука: будильник начала дня, будильники слотов, вопрос перед сном и таймеры перерывов. Вопросы всё равно появляются, а группы приложений, настроенные на блокировку в режиме библиотеки, заблокированы.
 It runs from {1} into the next morning, until {2}.	Он действует с {1} до следующего утра, до {2}.
 Turn it on by itself at fixed hours	Включать сам в заданные часы
 Off, by the clock	Выключен, по часам
@@ -1672,7 +1668,7 @@ Make the schedule for the rest of today, then save it	Составьте рас�
 STARTS AT  {1}	НАЧАЛО В  {1}
 LIBRARY MODE	РЕЖИМ БИБЛИОТЕКИ
 DAY OFF  ·  no alarms	ВЫХОДНОЙ  ·  без будильников
-STARTED LATE	НАЧАЛСЯ ПОЗЖЕ
+Started late	НАЧАЛСЯ ПОЗЖЕ
 RAN LONGER	ДЛИЛСЯ ДОЛЬШЕ
 STARTED EARLY	НАЧАЛСЯ РАНЬШЕ
 FINISHED EARLY	ЗАКОНЧИЛСЯ РАНЬШЕ
@@ -1720,7 +1716,7 @@ The sun itself is weak when it first rises, and gathers strength and courage as 
 Nothing will work unless you do.	Ничего не получится, если вы ничего не делаете.
 Happiness depends upon ourselves.	Счастье зависит от нас самих.
 and	и
-Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Каждый слот может звонить в начале и задавать один вопрос: продолжать или изменить план? Перед сном он спрашивает, когда вы легли, а если вам нужно больше времени, сообщает, чего это стоит по сну. Вопрос появляется сам, а также когда вы будите телефон или возвращаетесь на главный экран. Будильник начала дня может попросить решить пример, сделать короткую паузу, встряхнуть телефон или набрать фразу, прежде чем остановиться, и показывает мотивирующую цитату. Закончили раньше? Нажмите «Закончить» на главном экране, чтобы отдохнуть, начать следующий слот или заняться чем-то новым. Нужно больше или меньше времени? Нажмите «Изменить время». Режим библиотеки делает все будильники беззвучными, оставляя только вибрацию.
+Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Каждый слот может звонить в начале и задавать один вопрос: продолжать или изменить план? Перед сном он спрашивает, когда вы легли, а если вам нужно больше времени, сообщает, чего это стоит по сну. Вопрос появляется сам, а также когда вы будите телефон или возвращаетесь на главный экран. Будильник начала дня может попросить решить пример, сделать короткую паузу, встряхнуть телефон или набрать фразу, прежде чем остановиться, и показывает мотивирующую цитату. Закончили раньше? Нажмите «Закончить» на главном экране, чтобы отдохнуть, начать следующий слот или заняться чем-то новым. Нужно больше или меньше времени? Нажмите «Изменить время». Режим библиотеки делает все будильники беззвучными, оставляя только вибрацию.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Закрывайте приложения, которые съедают ваше время, в выбранные часы: каждый день или в некоторые дни, либо только на ближайший час. Заблокированное приложение отображается серым в списке, а экран блокировки показывает, когда оно снова откроется. Блокировку можно сломать, подождав полминуты и набрав фразу. Бесплатно: заблокировать два приложения. Pro: группы приложений, сколько угодно блокировок и строгие блокировки, которые нельзя сломать. Группа может также блокироваться только во время типа занятия, например «Учёба», только когда выполняются и часы, и занятие, или в режиме библиотеки. Настройте это в настройках главного экрана.
 Lock by	Блокировать по
 Time	Времени
@@ -1766,8 +1762,8 @@ By activity	По занятиям
 selected	выбрано
 not selected	не выбрано
 No activity has run yet.	Ни одно занятие ещё не прошло.
-1 other slot has not started or was taken off.	1 другой слот не начался или был взят как отгул.
-{1} other slots have not started or were taken off.	Других слотов, которые не начались или были взяты как отгул: {1}.
+1 other slot has not started or was skipped.	1 другой слот не начался или был взят как отгул.
+{1} other slots have not started or were skipped.	Других слотов, которые не начались или были взяты как отгул: {1}.
 focus	концентрация
 {1}% focus	Концентрация {1} %
 Phone use was not available	Использование телефона было недоступно
@@ -1784,7 +1780,7 @@ Time in slots	Время в слотах
 Interruptions	Отвлечения
 Apps used in these slots	Приложения, использованные в этих слотах
 Phone in total	Телефон всего
-{1} of the phone time was in apps chosen for this activity.	{1} времени на телефоне пришлось на приложения, выбранные для этого занятия.
+{1} of the phone use was in apps chosen for this activity.	{1} времени на телефоне пришлось на приложения, выбранные для этого занятия.
 Timeline of the slot: no other phone use	Хронология слота: другого использования телефона нет
 Timeline of the slot: 1 stretch of other phone use	Хронология слота: 1 отрезок другого использования телефона
 Timeline of the slot: {1} stretches of other phone use	Хронология слота: отрезков другого использования телефона — {1}
@@ -1822,7 +1818,7 @@ You renamed {1} to {2} on {3} days.	Вы переименовали {1} в {2} �
 You went to sleep about {1} late on average over the last {2} nights.	В среднем вы ложились спать примерно на {1} позже за последние {2} ночей.
 You spent {1} on your phone during {2} ({3}% of the block).	Вы провели {1} в телефоне во время {2} ({3}% блока).
 You used the phone for {1} in the hour before bed.	Вы пользовались телефоном {1} в течение часа перед сном.
-{1} took {2}, {3}% of your phone time.	{1} заняло {2}, то есть {3}% вашего времени в телефоне.
+{1} took {2}, {3}% of your phone use.	{1} заняло {2}, то есть {3}% вашего времени в телефоне.
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.	Главный экран ставил вас на паузу {1} раз, и вы всё равно открывали приложение {2} раз; сильнее всего вас тянуло к {3}.
 You stopped yourself {1} times at the home screen.	Вы останавливали себя {1} раз на главном экране.
 {1} of your 24 hours are not planned.	{1} из ваших 24 часов не запланированы.
@@ -1865,9 +1861,9 @@ more than {1} in a lock	более {1} в блокировке
 Pauses: more than {1}	Паузы: более {1}
 Locks: more than {1} in a lock	Блокировки: более {1} в блокировке
 goals	цели
-the deeper analysis in Performance	углублённый анализ в «Результатах»
+the deeper analysis in Insights	углублённый анализ в «Результатах»
 Goals: a goal for a slot, with its own to-dos	Цели: цель для слота с собственными делами
-Performance: slot analysis, habits, phone use in slots	Результаты: анализ слотов, привычки, использование телефона в слотах
+Insights: slot analysis, habits, phone use in slots	Результаты: анализ слотов, привычки, использование телефона в слотах
 Deeper analysis	Углублённый анализ
 everything in Pro	всё в Pro
 Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.	Заметки по вашим последним дням: где день ускользает, что идёт хорошо и что попробовать. Входит в Pro.
@@ -1895,7 +1891,7 @@ Free: {1}, {2}. Pro: groups and strict locks	Бесплатно: {1}, {2}. Pro: 
 Included	Входит
 Home screen and live wallpaper of your day	Главный экран и живые обои вашего дня
 Slot alarms that ask one question	Будильники слотов, задающие один вопрос
-Start-of-day alarm, finish early, breaks, library mode	Будильник начала дня, раннее завершение, перерывы, режим библиотеки
+Wake-up alarm, finish early, breaks, library mode	Будильник начала дня, раннее завершение, перерывы, режим библиотеки
 Backup to your own Google Drive	Резервная копия на ваш собственный Google Drive
 Home screen and alarms	Главный экран и будильники
 All free	Всё бесплатно
@@ -1926,7 +1922,7 @@ Small ads	Небольшая реклама
 Routines and looks	Распорядки и оформления
 Free: one routine and one look. Pro: all of them, and no ads	Бесплатно: один распорядок и одно оформление. Pro: все и без рекламы
 Watch {1} short videos	Посмотреть {1} коротких видео
-Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Посмотрите {1} коротких видео, и весь Pro будет открыт на 24 часа: каждый сохранённый день и неделя в «Результатах», углублённый анализ, больше пауз и блокировок, распорядки, цели и цветовые оформления. Ничего не списывается. Когда сутки истекут, то, что вы настроили с его помощью, вернётся к бесплатной версии (в Pro это сохраняется навсегда).
+Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Посмотрите {1} коротких видео, и весь Pro будет открыт на 24 часа: каждый сохранённый день и неделя в «Результатах», углублённый анализ, больше пауз и блокировок, распорядки, цели и цветовые оформления. Ничего не списывается. Когда сутки истекут, то, что вы настроили с его помощью, вернётся к бесплатной версии (в Pro это сохраняется навсегда).
 Everything the app does, Free and Pro side by side, in groups you open one at a time.	Всё, что умеет приложение, в версиях «Бесплатно» и Pro рядом, группами, которые открываются по одной.
 Compare Free and Pro	Сравнить «Бесплатно» и Pro
 {1}\n\nOr watch {2} short videos and use everything in Pro free for a day.	{1}\n\nИли посмотрите {2} коротких видео и пользуйтесь всем Pro бесплатно один день.
@@ -1942,7 +1938,7 @@ Free: the home screen, alarms, to-dos, today's report, one paused app and one lo
 Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.	Или посмотрите {1} коротких видео, и весь Pro будет открыт на день. То, что вы настроили с его помощью, вернётся к бесплатной версии, когда день истечёт. Последний экран показывает всё рядом.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Выберите приложения, которые вас отвлекают. Во время сосредоточенной работы они ждут несколько секунд перед открытием, и вы всегда можете открыть их всё равно. Бесплатно: одно приложение. Pro: любое число, строгие паузы, дневные лимиты и игровые паузы: быстрый пример, фраза для набора, медленное дыхание или объяснение, зачем вы это открываете.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Закрывайте приложения, которые съедают ваше время, в выбранные часы: каждый день или в некоторые дни, либо только на ближайший час. Заблокированное приложение отображается серым в списке, а экран блокировки показывает, когда оно снова откроется. Блокировку можно сломать, подождав полминуты и набрав фразу. Бесплатно: одна блокировка с одним приложением. Pro: группы приложений, сколько угодно блокировок и строгие блокировки, которые нельзя сломать. Группа может также блокироваться только во время типа занятия, например «Учёба», только когда выполняются и часы, и занятие, или в режиме библиотеки. Настройте это в настройках главного экрана.
-A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Оценка за сегодня, время в телефоне по часам и по приложениям и понятные подсказки, с PDF, чтобы сохранить или поделиться. Отчёт за сегодня бесплатен. Pro добавляет каждый сохранённый день, недельный вид, анализ по слотам и карточки привычек, а также цели: задайте цель для слота, дайте ей собственный список дел и следите за серией.
+A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Оценка за сегодня, время в телефоне по часам и по приложениям и понятные подсказки, с PDF, чтобы сохранить или поделиться. Отчёт за сегодня бесплатен. Pro добавляет каждый сохранённый день, недельный вид, анализ по слотам и карточки привычек, а также цели: задайте цель для слота, дайте ей собственный список дел и следите за серией.
 Alarms and to-dos	Будильники и дела
 1 paused app	1 приложение на паузе
 1 locked app	1 заблокированное приложение
@@ -2144,13 +2140,13 @@ Tap a feature to read what it does and how to set it up. The button under it ope
 Home screen and wallpaper	Главный экран и обои
 Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.	Ваш день — это ваш главный экран: время, дата и каждый слот, а текущий слот выделен. Смахните вверх — все приложения, вниз — уведомления, влево — камера, вправо — телефон. Настройка: в «Настройки» > «Главный экран» сделайте его своим домашним приложением и один раз подтвердите обои. «Ярлык» меняет смахивания влево и вправо, «Список приложений» меняет список, а «Скрытые приложения» убирает приложения из него.
 Routine and slots	Распорядок и слоты
-Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Ваш распорядок — это список слотов, который всегда составляет 24 часа. Нажмите на слот, чтобы изменить его название, тип, подтип и длительность. Удлините, добавьте или удалите слот, и минуты берутся из «Сна» или возвращаются в него, а он остаётся в пределах от 4 до 12 часов. «Подъём» и «Сон» есть всегда, а слот длится не менее 5 минут. Настройка: откройте вкладку «Распорядок» и выберите время начала. Перетащите ≡, чтобы переместить слот, смахните влево, чтобы удалить, вправо — чтобы добавить ниже.
+Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Ваш распорядок — это список слотов, который всегда составляет 24 часа. Нажмите на слот, чтобы изменить его название, тип, подтип и длительность. Удлините, добавьте или удалите слот, и минуты берутся из «Сна» или возвращаются в него, а он остаётся в пределах от 4 до 12 часов. «Подъём» и «Сон» есть всегда, а слот длится не менее 5 минут. Настройка: откройте вкладку «Распорядок» и выберите время начала. Перетащите ≡, чтобы переместить слот, смахните влево, чтобы удалить, вправо — чтобы добавить ниже.
 Weekend, exam and one-day routines	Распорядок выходных, экзаменов и одного дня
 Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.	Держите отдельный распорядок для выходных, дней экзаменов или только на завтра. Будильники, главный экран и отчёты каждый день следуют нужному. Настройка: на вкладке «Распорядок» добавьте ещё один распорядок и нажмите на дни, когда он действует, или добавьте распорядок на один день. Дополнительные распорядки входят в Pro.
-Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Каждый слот может звонить, вибрировать, показывать беззвучное уведомление или ничего не делать при начале, и он спрашивает, продолжаете ли вы или меняете план. Будильник начала дня звонит, пока вы не начнёте день, с необязательным испытанием. Перед сном он спрашивает, когда вы на самом деле легли. Настройка: включите будильники в карточке «Будильники» на «Главной», затем откройте «Настройки» > «Будильники». Контрольный список показывает всё, чего не хватает, а тестовый будильник звонит через 10 секунд.
-When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Когда слот начинается или с карточки на «Главной» нажмите «Изменить план» и выберите: заменить слот чем-то другим (выберите его тип и подтип), продолжить предыдущий слот или поменять его местами с другим слотом — по названию или по месту и времени. Изменить можно всего несколько минут или весь слот. Остаток слота возвращается к вашему сохранённому плану. Настройка: ничего включать не нужно, а ваш сохранённый распорядок не меняется.
+Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Каждый слот может звонить, вибрировать, показывать беззвучное уведомление или ничего не делать при начале, и он спрашивает, продолжаете ли вы или меняете план. Будильник начала дня звонит, пока вы не начнёте день, с необязательным испытанием. Перед сном он спрашивает, когда вы на самом деле легли. Настройка: включите будильники в карточке «Будильники» на «Главной», затем откройте «Настройки» > «Будильники». Контрольный список показывает всё, чего не хватает, а тестовый будильник звонит через 10 секунд.
+When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Когда слот начинается или с карточки на «Главной» нажмите «Изменить план» и выберите: заменить слот чем-то другим (выберите его тип и подтип), продолжить предыдущий слот или поменять его местами с другим слотом — по названию или по месту и времени. Изменить можно всего несколько минут или весь слот. Остаток слота возвращается к вашему сохранённому плану. Настройка: ничего включать не нужно, а ваш сохранённый распорядок не меняется.
 Breaks and finishing early	Перерывы и раннее завершение
-Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Сделайте перерыв кнопками − и + или до конца слота и нажмите «Вернуться к работе», чтобы завершить его. Чтобы закончить слот раньше, нажмите «Готово»: отдохните, сразу начните следующий слот или займитесь новым делом. Чтобы изменить длительность сегодняшнего слота, нажмите «Изменить время» и возьмите минуты у более позднего слота или отдайте их ему. Настройка: всё это находится под текущим слотом на вкладке «Главная».
+Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Сделайте перерыв кнопками − и + или до конца слота и нажмите «Вернуться к работе», чтобы завершить его. Чтобы закончить слот раньше, нажмите «Готово»: отдохните, сразу начните следующий слот или займитесь новым делом. Чтобы изменить длительность сегодняшнего слота, нажмите «Изменить время» и возьмите минуты у более позднего слота или отдайте их ему. Настройка: всё это находится под текущим слотом на вкладке «Главная».
 To-dos and goals	Дела и цели
 Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.	Дайте слоту собственный список дел. Задачи могут повторяться и отображаются на главном экране, пока идёт слот. Дневная цель для слота заполняется, пока вы сохраняете слоты этого типа, а дни подряд образуют серию. Настройка: добавляйте задачи под слотом на вкладке «Главная», а цели задавайте на вкладке «Аналитика» кнопкой +. Цели входят в Pro.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.	Выберите приложения, которые вас отвлекают. Во время сосредоточенной работы они ждут несколько секунд перед открытием, а «Всё равно открыть» всегда доступно. Pro добавляет строгие паузы, дневные лимиты, любое число приложений и игровые паузы: быстрый пример, фразу, медленное дыхание или объяснение причины. Настройка: «Настройки» > «Концентрация и блокировки» > «Концентрация».
@@ -2162,7 +2158,7 @@ Every day gets a score, with your time by activity type and by app. Today's repo
 Backup and restore	Резервное копирование и восстановление
 Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.	Войдите через Google, чтобы сохранять распорядки, настройки, дела и отчёты в закрытое пространство вашего собственного Google Drive. Выберите «Ежедневно», «Еженедельно» или «Ежемесячно»; изменение также сохраняется через несколько минут. На новом телефоне войдите и нажмите «Восстановить». Настройка: откройте вкладку «Резервная копия».
 Look, theme and language	Оформление, тема и язык
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Выберите «Светлая», «Ночь» или «Авто» для плаката вашего дня и цветовое оформление: «Бирюзовый» бесплатен, остальные добавляет Pro. Можно также изменить часы, время в телефоне и интервалы. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Настройка: «Настройки» > «Главный экран» > «Оформление главного экрана» и «Настройки» > «Язык».
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Выберите «Светлая», «Ночь» или «Авто» для плаката вашего дня и цветовое оформление: «Бирюзовый» бесплатен, остальные добавляет Pro. Можно также изменить часы, время в телефоне и интервалы. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Настройка: «Настройки» > «Главный экран» > «Оформление главного экрана» и «Настройки» > «Язык».
 Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	В бесплатной версии есть главный экран, будильники, дела, отчёт за сегодня, одно приложение на паузе и одно заблокированное, с небольшой рекламой на некоторых экранах панели. Pro убирает рекламу и открывает цели, каждый сохранённый день, больше пауз и блокировок, дополнительные распорядки и все цветовые оформления. Когда это предлагается, вы можете сначала попробовать Pro: посмотрите несколько коротких видео, и весь Pro откроется на день. Настройка: карточка Pro вверху «Настроек».
 Permissions and problem report	Разрешения и отчёт о проблеме
 Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.	Будильникам, обоям и блокировкам нужны несколько разрешений: уведомления, точные будильники, экран будильника поверх экрана блокировки, доступ к статистике использования и «Поверх других приложений». Контрольный список показывает, чего не хватает. Настройка: «Настройки» > «Разрешения» или «Проверить настройки телефона». Если что-то пошло не так, скопируйте отчёт о проблеме в «Справке» и отправьте его разработчику.
@@ -2173,7 +2169,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.	Когда слот начинается, нажмите «Изменить план». Замените слот чем-то другим, продолжайте предыдущий слот или поменяйте его местами с другим слотом — по названию или по месту и времени. Изменить можно всего несколько минут или весь слот. Остаток слота возвращается к вашему сохранённому плану, а ваш сохранённый распорядок никогда не меняется.
 Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.	Сделайте перерыв кнопками − и + или до конца слота и завершите его раньше, когда будете готовы. Дайте слоту собственный список дел: задачи могут повторяться и отображаются на главном экране, пока идёт слот. Задайте дневную цель для слота и ведите серию.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.	Закрывайте приложения, которые съедают ваше время, в выбранные часы: каждый день или в некоторые дни, либо только на ближайший час. Заблокированное приложение отображается серым в списке, а экран блокировки показывает, когда оно снова откроется. Блокировку можно сломать, подождав полминуты и набрав фразу. Бесплатно: одна блокировка с одним приложением. Pro: группы приложений, сколько угодно блокировок и строгие блокировки, которые нельзя сломать. Группа может также блокироваться только во время типа занятия, например «Учёба», только когда выполняются и часы, и занятие, или в режиме библиотеки. Настройте это в настройках главного экрана. Усиленная блокировка заставляет каждую блокировку действовать, откуда бы ни открывалось приложение.
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Выберите «Светлая», «Ночь» или «Авто» для плаката вашего дня и цветовое оформление: «Бирюзовый» бесплатен, остальные добавляет Pro. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Режим библиотеки и правила тишины делают телефон беззвучным в выбранных вами слотах. «Настройки» > «Справочник функций» объясняет каждую функцию и как её настроить.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Выберите «Светлая», «Ночь» или «Авто» для плаката вашего дня и цветовое оформление: «Бирюзовый» бесплатен, остальные добавляет Pro. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Режим библиотеки и правила тишины делают телефон беззвучным в выбранных вами слотах. «Настройки» > «Справочник функций» объясняет каждую функцию и как её настроить.
 Every feature, and how to set it up	Каждая функция и как её настроить
 Whole slot	Весь слот
 10 min	10 мин
@@ -2202,7 +2198,6 @@ Finish “{1}”?	Закончить «{1}»?
 “{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.	«{1}» должен был закончиться в {2}. «{3}» всё ещё заканчивается в {4}, поэтому он получает оставшееся время.
 Yes, finish	Да, завершить
 Start “{1}”	Начать «{1}»
-Take a rest	Отдохнуть
 New activity	Новое занятие
 Start rest	Начать отдых
 You have {1} min left in “{2}”.	В «{2}» у вас осталось {1} мин.
@@ -2223,7 +2218,7 @@ Keep it going until a time you choose. Then “{1}” starts.	Продолжай
 “{1}” goes on until {2}. Then “{3}” starts.	«{1}» продолжается до {2}. Затем начнётся «{3}».
 whole slot	весь слот
 {1} min from now	через {1} мин
-Rest first	Сначала отдохнуть
+Break first	Сначала отдохнуть
 Rest for a while, then “{1}” starts. I will ask again then.	Отдохните немного, затем начнётся «{1}». Я спрошу снова в этот момент.
 Replace	Заменить
 Swap	Поменять
@@ -2247,18 +2242,18 @@ Sub type	Подтип
 Swapped with {1}	Поменялось с {1}
 {1} for {2} min, then back to the plan	{1} на {2} мин, затем возврат к плану
 App colours	Цвета приложения
-Graphite & Amber	Graphite & Amber
+Charcoal & Amber	Graphite & Amber
 White & Black	Белый и чёрный
 Dark glass with warm amber	Тёмное стекло с тёплым янтарём
 Light and clean, with black	Светлый и чистый, с чёрным
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	Выберите внешний вид всего приложения. У обоев свой вид: Светлый, Ночь и Авто, в разделе «Вид главного экрана».
 White & Black is part of Pro.	«Белый и чёрный» входит в Pro.
 The White & Black look of the app	Оформление приложения «Белый и чёрный»
-Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Выберите внешний вид всего приложения: Graphite & Amber, тёмное стекло с тёплым янтарём, или «Белый и чёрный», светлое оформление с чёрным. Graphite & Amber бесплатно. «Белый и чёрный» входит в Pro или бесплатен на один день, если посмотреть короткие видео. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Цвета приложения.
-Graphite & Amber, selected	Graphite & Amber, выбрано
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Выберите внешний вид всего приложения: Graphite & Amber, тёмное стекло с тёплым янтарём, или «Белый и чёрный», светлое оформление с чёрным. Graphite & Amber бесплатно. «Белый и чёрный» входит в Pro или бесплатен на один день, если посмотреть короткие видео. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Цвета приложения.
+Charcoal & Amber, selected	Graphite & Amber, выбрано
 White & Black, selected	Белый и чёрный, выбрано
 White & Black, part of Pro	Белый и чёрный, входит в Pro
-Graphite & Amber and White & Black	Graphite & Amber и Белый и чёрный
+Charcoal & Amber and White & Black	Graphite & Amber и Белый и чёрный
 Start time	Время начала
 End time	Время окончания
 Hour	Час
@@ -2278,11 +2273,11 @@ Its full length: {1}	Полная длительность: {1}
 “{1}” for {2} min, then “{3}”	«{1}» на {2} мин, затем «{3}»
 Quiet until 9:00	Тишина до 9:00
 Day alarms	Будильники дня
-Phone time and app limits	Время в телефоне и лимиты приложений
+Phone use and app limits	Время в телефоне и лимиты приложений
 Pause and lock apps	Пауза и блокировка приложений
 Quiet phone	Тихий телефон
 Rings when each part of your day begins and asks one quick question.	Звонит, когда начинается каждая часть дня, и задаёт один быстрый вопрос.
-See where your phone time goes, and set a daily limit for any app.	Смотрите, на что уходит время в телефоне, и задайте дневной лимит для любого приложения.
+See where your phone use goes, and set a daily limit for any app.	Смотрите, на что уходит время в телефоне, и задайте дневной лимит для любого приложения.
 A pause before the apps that pull you away, and a lock when you need to focus.	Пауза перед приложениями, которые вас отвлекают, и блокировка, когда нужно сосредоточиться.
 Your whole day on the home screen and lock screen, with nothing else on it.	Весь ваш день на главном экране и экране блокировки, и больше ничего.
 Silences your phone for the hours and slots you choose.	Отключает звук телефона в выбранные часы и слоты.
@@ -2369,7 +2364,7 @@ Phone, emergency calls, Settings and Dinacharya are never locked.	Телефон
 Make it your home app, and the wallpaper. You can switch back to your old one any time	Сделайте его главным приложением и обоями. Вернуться к прежнему можно в любой момент
 This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.	Это ваш день. Карточка показывает, что идёт сейчас. «Отдых», «Изменить план» и «Изменить время» меняют только сегодняшний день; сохранённый распорядок остаётся прежним.
 This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.	Это ваш сохранённый распорядок. Изменение здесь действует, пока вы не измените его снова. Чтобы изменить только сегодня, используйте «Изменить план» на главной.
-Here you see how your days went: what was done, what was missed, and where your phone time went.	Здесь видно, как прошли ваши дни: что сделано, что пропущено и на что ушло время в телефоне.
+Here you see how your days went: what was done, what was missed, and where your phone use went.	Здесь видно, как прошли ваши дни: что сделано, что пропущено и на что ушло время в телефоне.
 A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.	Резервная копия хранит ваш распорядок и дни в вашем собственном Google Drive, чтобы на новом телефоне можно было продолжить с того места, где остановились на этом.
 Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.	Здесь нет ничего окончательного. У будильников, блокировок и главного экрана свои разделы, и каждый можно изменить или отключить.
 Got it	Понятно

@@ -20,7 +20,7 @@ Save new name for today	حفظ الاسم الجديد لليوم
 Type a name, or choose Take it off	اكتب اسمًا أو اختر «إزالة»
 Changed for today: {1}	تم التغيير لليوم: {1}
 Take it off for today	إزالة لليوم
-Taken off for today	تمت الإزالة لليوم
+Skipped for today	تمت الإزالة لليوم
 Back	رجوع
 Asking again	السؤال مرة أخرى
 Time to sleep	حان وقت النوم
@@ -190,8 +190,8 @@ Upload failed (no file id)	فشل الرفع (لا يوجد معرّف ملف)
 Download failed	فشل التنزيل
 Could not delete the old backup	تعذّر حذف النسخة الاحتياطية القديمة
 Could not read your Google account	تعذّرت قراءة حساب Google الخاص بك
-every saved day in Performance	كل الأيام المحفوظة في الأداء
-the week view in Performance	العرض الأسبوعي في الأداء
+every saved day in Insights	كل الأيام المحفوظة في الأداء
+the week view in Insights	العرض الأسبوعي في الأداء
 pauses for more than {1} apps	إيقاف مؤقت لأكثر من {1} تطبيقات
 strict pauses	إيقاف مؤقت صارم
 daily limits on pauses	حدود يومية للإيقاف المؤقت
@@ -204,8 +204,8 @@ daily goals	الأهداف اليومية
 the Sunset colour look	مظهر الألوان Sunset
 the Ocean colour look	مظهر الألوان Ocean
 the Graphite colour look	مظهر الألوان Graphite
-Performance: every saved day	الأداء: كل يوم محفوظ
-Performance: the week view	الأداء: عرض الأسبوع
+Insights: every saved day	الأداء: كل يوم محفوظ
+Insights: the week view	الأداء: عرض الأسبوع
 Pauses: more than {1} apps	الإيقاف المؤقت: أكثر من {1} تطبيقات
 Pauses: strict	الإيقاف المؤقت: الصارم
 Pauses: daily limits	الإيقاف المؤقت: الحدود اليومية
@@ -232,7 +232,7 @@ Goals	الأهداف
 Sunset look	مظهر Sunset
 Ocean look	مظهر Ocean
 Graphite look	مظهر Graphite
-Performance	الأداء
+Insights	الأداء
 Pauses	الإيقاف المؤقت
 Locks	الأقفال
 Looks	المظاهر
@@ -245,7 +245,7 @@ everything in {1}	كل شيء في {1}
 Open until {1}	مفتوح حتى {1}
 Kept	أُبقي عليه
 Changed	تم تغييره
-Taken off	أُزيل
+Skipped	أُزيل
 No answer	لا إجابة
 Not tracked	غير متتبَّع
 Ahead	متقدّم
@@ -257,14 +257,14 @@ Tomorrow	غدًا
 {1} starts at {2} instead of {3}	{1} يبدأ في {2} بدلًا من {3}
 (slots covered by the extra sleep are dropped)	(تُحذف الفترات التي يغطيها النوم الإضافي)
 (the morning moves later, bedtime stays)	(يتأخر الصباح، ويبقى موعد النوم)
-{1} is taken off	أُزيل {1}
+{1} is skipped	أُزيل {1}
 {1} is called “{2}”	يُسمّى {1} «{2}»
 Changed for today only	تم التغيير لهذا اليوم فقط
 Your saved routine is untouched. These end by themselves.	روتينك المحفوظ لم يُمَسّ. تنتهي هذه التغييرات من تلقاء نفسها.
 Undo today’s changes	التراجع عن تغييرات اليوم
 A nudge at every slot	تنبيه عند كل فترة
 Remind me with an alarm	ذكّرني بمنبّه
-An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.	يرن المنبّه عندما تبدأ فترة. ولإيقافه تقول إن كنت ستتابع كما هو مخطط أو تريد تغييرًا (اسمًا جديدًا لهذا اليوم، أو إزالة الفترة). وعند وقت النوم يسأل إن كنت ستنام ومتى تريد الاستيقاظ. يمكنك إيقاف فترات منفردة بالجرس في تبويب الروتين.
+An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the alarm switch on the Routine tab.	يرن المنبّه عندما تبدأ فترة. ولإيقافه تقول إن كنت ستتابع كما هو مخطط أو تريد تغييرًا (اسمًا جديدًا لهذا اليوم، أو إزالة الفترة). وعند وقت النوم يسأل إن كنت ستنام ومتى تريد الاستيقاظ. يمكنك إيقاف فترات منفردة بالجرس في تبويب الروتين.
 Ring a test alarm in 10 seconds	تشغيل منبّه تجريبي بعد 10 ثوانٍ
 The test goes the same way as a real alarm. Lock the phone first to see it as it will be.	يسير الاختبار كما يسير المنبّه الحقيقي. اقفل الهاتف أولًا لترى كيف سيبدو فعلًا.
 Is the phone ready?	هل الهاتف جاهز؟
@@ -292,7 +292,7 @@ Last alarm Android gave the app: {1}	آخر منبّه سلّمه Android إلى
 . Ringing did not start. Copy the problem report from Settings > Help and send it.	. لم يبدأ الرنين. انسخ تقرير المشكلة من الإعدادات > المساعدة وأرسله.
 No alarm has reached the app yet. Try the test alarm.	لم يصل أي منبّه إلى التطبيق بعد. جرّب المنبّه التجريبي.
 Alarm details unavailable.	تفاصيل المنبّه غير متاحة.
-No alarm is planned (all slots have their bell switched off).	لا يوجد منبّه مخطط (جرس كل الفترات متوقف).
+No alarm is planned (all slots have their alarm switched off).	لا يوجد منبّه مخطط (جرس كل الفترات متوقف).
 Next alarm: {1}  ·  {2}	المنبّه التالي: {1}  ·  {2}
 Untitled	بلا عنوان
 Open	فتح
@@ -302,7 +302,7 @@ What your days are telling you	ما تقوله لك أيامك
 Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.	يُحسب على هذا الهاتف من أيامك أنت بقواعد بسيطة. لا خدمة ذكاء اصطناعي، ولا شيء يغادر الهاتف.
 Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.	تظهر الملاحظات بعد يومك الكامل الأول. فعّل المنبّهات والوصول إلى الاستخدام ليرى التطبيق كيف مرّ اليوم.
 Nothing to flag. Keep going.	لا شيء يستدعي التنبيه. واصل.
-Open Performance	فتح الأداء
+Open Insights	فتح الأداء
 No daily limit	لا حد يومي
 {1} min a day	{1} د في اليوم
 {1} h	{1} س
@@ -418,7 +418,7 @@ The alarm set for {1} never reached the app. The phone may be stopping it.	ال�
 Fix now	أصلح الآن
 Next alarm	المنبّه التالي
 None planned	لا شيء مخطط
-Every slot has its bell off.	جرس كل فترة متوقف.
+Every slot has its alarm off.	جرس كل فترة متوقف.
 Test	اختبار
 Tip: allow background use so alarms are never late. Tap to open.	نصيحة: اسمح بالاستخدام في الخلفية كي لا تتأخر المنبّهات أبدًا. المس للفتح.
 Today's goals	أهداف اليوم
@@ -433,12 +433,10 @@ The Home button now opens another launcher. This happens after an update or a re
 Make it my home app	اجعله تطبيق شاشتي الرئيسية
 Stop asking	لا تسأل مرة أخرى
 Open Settings, then Apps, Default apps, Home app	افتح الإعدادات، ثم التطبيقات، ثم التطبيقات الافتراضية، ثم تطبيق الشاشة الرئيسية
-Insights	رؤى
 How your days are going	كيف تسير أيامك
 Reports	التقارير
 Every day, saved	كل يوم محفوظ
-Performance and reports	الأداء والتقارير
-Could not open Performance	تعذّر فتح الأداء
+Could not open Insights	تعذّر فتح الأداء
 Today so far	اليوم حتى الآن
 Plan kept	الالتزام بالخطة
 Focus	التركيز
@@ -649,7 +647,7 @@ Reading your day…	جارٍ قراءة يومك…
 The weekly view is part of Pro	عرض الأسبوع جزء من Pro
 The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.	مخطط الأسبوع ومتوسط درجتك والنصائح الناتجة عنه. اليوم وآخر {1} أيام يبقيان مجانيين.
 Could not read the day: {1}	تعذّرت قراءة اليوم: {1}
-Allow usage access to see phone time	اسمح بالوصول إلى الاستخدام لرؤية وقت الهاتف
+Allow usage access to see phone use	اسمح بالوصول إلى الاستخدام لرؤية وقت الهاتف
 Save PDF	حفظ PDF
 Share PDF	مشاركة PDF
 No finished days yet. After your first full day, a report is saved here and the week chart starts.	لا توجد أيام منتهية بعد. بعد يومك الكامل الأول يُحفظ تقرير هنا ويبدأ مخطط الأسبوع.
@@ -709,8 +707,7 @@ WAKE {1}   FIRST TASK {2}   {3}	الاستيقاظ {1}   أول مهمة {2}   {
 BED	السرير
 END	النهاية
 PHONE TODAY	الهاتف اليوم
-TAKEN OFF	أُزيل
-TODAY ONLY	لهذا اليوم فقط
+Today only	لهذا اليوم فقط
 NOW  ·  {1} left	الآن  ·  متبقٍ {1}
 The purchase did not go through. You were not charged.	لم تتم عملية الشراء. لم يتم خصم أي مبلغ منك.
 Thank you! Dinacharya Pro is on.	شكرًا لك! تم تفعيل Dinacharya Pro.
@@ -776,7 +773,7 @@ DAILY REPORT	التقرير اليومي
 {1} to {2}   ·   {3}	من {1} إلى {2}   ·   {3}
 Updated {1}	حُدّث {1}
 How the score is made	كيف تُحسب الدرجة
-{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.	{1} أُبقي عليها، {2} تغيّرت، {3} أُزيلت، {4} بلا إجابة، من أصل {5} فترات.
+{1} kept, {2} changed, {3} skipped, {4} not answered, out of {5} slots.	{1} أُبقي عليها، {2} تغيّرت، {3} أُزيلت، {4} بلا إجابة، من أصل {5} فترات.
 No slot has been answered yet.	لم تتم الإجابة عن أي فترة بعد.
 Turn on alarms to measure this.	فعّل المنبّهات لقياس هذا.
 Phone in use for {1}% of task time ({2} of {3}).	الهاتف قيد الاستخدام خلال {1}٪ من وقت المهام ({2} من {3}).
@@ -825,7 +822,7 @@ Average score	متوسط الدرجة
 Phone per day	الهاتف في اليوم
 Late to bed, average	النوم المتأخر، المتوسط
 Daily score	الدرجة اليومية
-Phone time per day	وقت الهاتف في اليوم
+Phone use per day	وقت الهاتف في اليوم
 Most reliable: {1}, kept {2}% of the time.	الأكثر التزامًا: {1}، تم الالتزام به {2}٪ من الوقت.
 Needs attention: {1}, kept {2}% of the time.	يحتاج إلى انتباه: {1}، تم الالتزام به {2}٪ من الوقت.
 Days with a score of 70 or more: {1} of {2}.	أيام بدرجة 70 أو أكثر: {1} من {2}.
@@ -879,9 +876,9 @@ Paste from web app	لصق من تطبيق الويب
 Reset to sample	إعادة الضبط إلى النموذج
 Activity types	أنواع النشاط
 Give a slot a type	إعطاء فترة نوعًا
-A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	النوع صنف من النشاط داخل نوع رئيسي، مثل الدراسة داخل المهمة. اخترْه في أي فترة. تعرضه الشاشة الرئيسية تحت اسم الفترة؛ وتحتسبه التقارير والأهداف. المس نوعًا لإزالته.
-The bells on the slots below will not ring until you turn alarms on.	لن ترن أجراس الفترات أدناه حتى تفعّل المنبّهات.
-Turn them on so the bells on your slots ring when a slot starts?	هل تريد تفعيلها لترن أجراس فتراتك عند بدء كل فترة؟
+An activity type is a kind of activity inside a category, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	النوع صنف من النشاط داخل نوع رئيسي، مثل الدراسة داخل المهمة. اخترْه في أي فترة. تعرضه الشاشة الرئيسية تحت اسم الفترة؛ وتحتسبه التقارير والأهداف. المس نوعًا لإزالته.
+The alarms on the slots below will not ring until you turn alarms on.	لن ترن أجراس الفترات أدناه حتى تفعّل المنبّهات.
+Turn them on so the alarms on your slots ring when a slot starts?	هل تريد تفعيلها لترن أجراس فتراتك عند بدء كل فترة؟
 ＋ New	＋ جديد
 ＋ Weekend routine	＋ روتين عطلة نهاية الأسبوع
 Want a different day on weekends or exam days? Add another routine and pick its days.	هل تريد يومًا مختلفًا في عطلة نهاية الأسبوع أو أيام الامتحان؟ أضف روتينًا آخر واختر أيامه.
@@ -986,7 +983,7 @@ Swipes, look, pause rules, hidden apps	السحبات، المظهر، قواع�
 Permissions and settings the app needs, with a tick for each	الأذونات والإعدادات التي يحتاجها التطبيق، مع علامة لكل منها
 Home screen look and alarms	مظهر الشاشة الرئيسية والمنبّهات
 Home screen look	مظهر الشاشة الرئيسية
-Colours, clock, phone time, spacing	الألوان، الساعة، وقت الهاتف، التباعد
+Colours, clock, phone use, spacing	الألوان، الساعة، وقت الهاتف، التباعد
 On or off, test alarm, phone checklist	مفعّلة أو لا، منبّه تجريبي، قائمة فحص الهاتف
 Permissions	الأذونات
 What the app may do, and why	ما يجوز للتطبيق فعله، ولماذا
@@ -1004,7 +1001,7 @@ Colours	الألوان
 On the home screen	في الشاشة الرئيسية
 24-hour clock	ساعة 24 ساعة
 Show the time	إظهار الوقت
-Show phone screen time today	إظهار وقت الشاشة لهذا اليوم
+Show phone use today	إظهار وقت الشاشة لهذا اليوم
 Allow usage access	السماح بالوصول إلى الاستخدام
 Show “Developed by” mark	إظهار علامة «تطوير»
 Spacing	التباعد
@@ -1012,12 +1009,12 @@ Space at top	مساحة في الأعلى
 Space at bottom	مساحة في الأسفل
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	أضف مساحة في الأعلى إذا كانت شاشة القفل تعرض ساعة كبيرة، ومساحة في الأسفل لشريط التطبيقات.
 The {1} colours	ألوان {1}
-Screen time is read on this phone only. Nothing is sent anywhere.	يُقرأ وقت الشاشة على هذا الهاتف فقط. لا يُرسَل شيء إلى أي مكان.
-To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	لعرض وقت الشاشة، يحتاج Android إلى موافقتك. المس الزر، وابحث عن Dinacharya Launcher في القائمة وفعّله.
+Phone use is read on this phone only. Nothing is sent anywhere.	يُقرأ وقت الشاشة على هذا الهاتف فقط. لا يُرسَل شيء إلى أي مكان.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	لعرض وقت الشاشة، يحتاج Android إلى موافقتك. المس الزر، وابحث عن Dinacharya Launcher في القائمة وفعّله.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	شكرًا لدعمك التطبيق.
 This phone	هذا الهاتف
-Phone time on the home screen and in reports.	وقت الهاتف في الشاشة الرئيسية وفي التقارير.
+Phone use on the home screen and in reports.	وقت الهاتف في الشاشة الرئيسية وفي التقارير.
 The alarm question, also on the lock screen.	سؤال المنبّه، وعلى شاشة القفل أيضًا.
 Rings at the exact minute a slot starts.	يرن في الدقيقة المحددة التي تبدأ فيها الفترة.
 Keeps alarms and backups on time on phones that stop apps.	يُبقي المنبّهات والنسخ الاحتياطية في موعدها على الهواتف التي توقف التطبيقات.
@@ -1067,13 +1064,13 @@ Almost on: allow Display over other apps below.	شبه مفعّل: اسمح بـ
 Almost on: allow the two things below.	شبه مفعّل: اسمح بالأمرين أدناه.
 Off. Locks and pauses work when you open an app from this home screen.	متوقف. تعمل الأقفال والإيقاف المؤقت عندما تفتح تطبيقًا من هذه الشاشة الرئيسية.
 Turn on alarms so the app can see which slots you keep.	فعّل المنبّهات ليرى التطبيق أي الفترات تلتزم بها.
-Allow usage access to see your phone time and the apps behind it.	اسمح بالوصول إلى الاستخدام لترى وقت هاتفك والتطبيقات التي تقف وراءه.
+Allow usage access to see your phone use and the apps behind it.	اسمح بالوصول إلى الاستخدام لترى وقت هاتفك والتطبيقات التي تقف وراءه.
 You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.	أزلت {1} في {2} من آخر {3} أيام. اجعلها أقصر، أو انقلها إلى وقت أهدأ.
 You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.	غيّرت اسم {1} إلى {2} في {3} أيام. غيّر ذلك في الروتين لتطابق الخطة يومك.
 You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.	ذهبت إلى النوم متأخرًا بنحو {1} في المتوسط خلال آخر {2} ليالٍ. أخّر موعد النوم والاستيقاظ في التطبيق، أو ابدأ بالاسترخاء مبكرًا.
 You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.	قضيت {1} على هاتفك خلال {2} ({3}٪ من الفترة). أبقِ الهاتف في غرفة أخرى خلال تلك الفترة.
 You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.	استخدمت الهاتف {1} في الساعة التي تسبق النوم. ساعة بلا شاشات تساعدك على النوم.
-{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	استهلك {1} {2}، أي {3}٪ من وقت هاتفك. حدّد له حدًا يوميًا في الإعدادات > الشاشة الرئيسية، أو في الرفاهية الرقمية في Android.
+{1} took {2}, {3}% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	استهلك {1} {2}، أي {3}٪ من وقت هاتفك. حدّد له حدًا يوميًا في الإعدادات > الشاشة الرئيسية، أو في الرفاهية الرقمية في Android.
 an app	تطبيق
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.	أوقفتك الشاشة الرئيسية مؤقتًا {1} مرة وفتحت التطبيق على أي حال {2} مرة؛ وكان {3} الأكثر جذبًا لك. اجعله صارمًا، أو أعطه حدًا يوميًا، في الإعدادات > الشاشة الرئيسية.
 You stopped yourself {1} times at the home screen. That is focus working.	أوقفت نفسك {1} مرة في الشاشة الرئيسية. هذا هو التركيز وهو يعمل.
@@ -1104,7 +1101,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	يمكن لكل فترة أن ترن عند بدئها وتسأل سؤالًا واحدًا: هل تتابع أم تغيّر الخطة؟ وعند وقت النوم تسأل متى ذهبت إلى النوم، وإذا احتجت إلى مزيد من الوقت تخبرك بما يكلّفه ذلك من نومك. يظهر السؤال من تلقاء نفسه، ومرة أخرى عندما توقظ الهاتف أو تعود إلى الشاشة الرئيسية.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	اختر التطبيقات التي تشدّك بعيدًا. في أوقات التركيز تنتظر بضع ثوانٍ قبل أن تفتح، ويمكنك دائمًا فتحها على أي حال. مجانًا: تطبيقان. Pro: أي عدد، وإيقاف مؤقت صارم، وحدود يومية، وإيقاف مؤقت مرح: مسألة حسابية سريعة، أو جملة للكتابة، أو أنفاس بطيئة، أو ذكر سبب فتحك له.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	أغلق التطبيقات التي تلتهم وقتك في الساعات التي تختارها: كل يوم أو في بعض الأيام، أو للساعة القادمة فقط. يظهر التطبيق المقفل رماديًا في القائمة، وتعرض شاشة القفل متى يُفتح مجددًا. يمكنك كسر القفل بانتظار نصف دقيقة وكتابة جملة. مجانًا: قفل تطبيقين. Pro: مجموعات تطبيقات، وأي عدد من الأقفال، وأقفال صارمة لا يمكن كسرها. اضبط ذلك في إعدادات الشاشة الرئيسية.
-A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	درجة لكل يوم، ووقت الهاتف حسب الساعة وحسب التطبيق، وأهداف مع سلاسل التزام، واقتراحات واضحة. اليوم وآخر ثلاثة أيام مجانية، ويمكن حفظ كل منها بصيغة PDF. يضيف Pro كل يوم محفوظ وعرض الأسبوع.
+A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	درجة لكل يوم، ووقت الهاتف حسب الساعة وحسب التطبيق، وأهداف مع سلاسل التزام، واقتراحات واضحة. اليوم وآخر ثلاثة أيام مجانية، ويمكن حفظ كل منها بصيغة PDF. يضيف Pro كل يوم محفوظ وعرض الأسبوع.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	سجّل الدخول عبر Google للنسخ الاحتياطي إلى مساحة خاصة في Drive الخاص بك، والاستعادة على هاتف جديد. تحتوي النسخة على إعدادات الشاشة الرئيسية وروتينك وتقاريرك.
 The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	تعرض خلفية Dinacharya Launcher الحية الوقت والتاريخ وكل فترة من يومك، مع إبراز الفترة التي أنت فيها، وتُحدّث نفسها تلقائيًا. تأتي مع الشاشة الرئيسية: يطلب Dinacharya Launcher من Android تثبيتها وتؤكد مرة واحدة، فتظهر أيضًا على شاشة القفل وفي التطبيقات الأخيرة.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	كل ما ينقص الإعداد مذكور هنا. يمكنك تخطيه الآن والعودة إليه من الإعدادات.
@@ -1113,7 +1110,7 @@ Next	التالي
 {1} of {2}	{1} من {2}
 Everything is set	تم ضبط كل شيء
 Your phone is ready.	هاتفك جاهز.
-Phone today  2h 05m	الهاتف اليوم  2 س 05 د
+Phone use today  2h 05m	الهاتف اليوم  2 س 05 د
 Wake up	الاستيقاظ
 Books	الكتب
 Calculator	الآلة الحاسبة
@@ -1161,7 +1158,7 @@ All saved days	كل الأيام المحفوظة
 Weekly view	عرض الأسبوع
 Monthly or once, or a short video for a day	شهريًا أو مرة واحدة، أو مقطع فيديو قصير ليوم
 Time, date	الوقت والتاريخ
-and phone time	ووقت الهاتف
+and phone use	ووقت الهاتف
 The slot you	الفترة التي
 are in	أنت فيها
 Every slot	كل فترة
@@ -1328,12 +1325,12 @@ The wake-up alarm rang for half an hour. Your schedule was not changed.	رنّ �
 Made: {1}	أُنشئ: {1}
 video:	فيديو:
 videos:	فيديوهات:
-A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.	يعرض إشعار صامت السؤال على الشاشة مع زرّي ابدأ الآن وبعد 10 د، دون صوت ودون اهتزاز. أوقف هذا كي لا ترى شيئًا في تلك الفترات. لكل فترة خيارها الخاص: رنين أو اهتزاز أو صمت أو لا شيء، تحت جرسها في تبويب الروتين.
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	اختر فترة واحدة منبّهًا لبدء اليوم من جرسها في تبويب الروتين. يجب أن تكون أول منبّه في اليوم. يستمر في الرنين حتى تبدأ يومك أو تؤجّله، وقبل أن تتمكن من التأجيل تقرأ جملة اخترتَها.
+A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its alarm switch on the Routine tab.	يعرض إشعار صامت السؤال على الشاشة مع زرّي ابدأ الآن وبعد 10 د، دون صوت ودون اهتزاز. أوقف هذا كي لا ترى شيئًا في تلك الفترات. لكل فترة خيارها الخاص: رنين أو اهتزاز أو صمت أو لا شيء، تحت جرسها في تبويب الروتين.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	اختر فترة واحدة منبّهًا لبدء اليوم من جرسها في تبويب الروتين. يجب أن تكون أول منبّه في اليوم. يستمر في الرنين حتى تبدأ يومك أو تؤجّله، وقبل أن تتمكن من التأجيل تقرأ جملة اخترتَها.
 Shown before you put the start off:  “{1}”	تظهر قبل تأجيل بداية اليوم:  «{1}»
 Slots without a sound	فترات بلا صوت
 Ask me about slots set to a silent notification	اسألني عن الفترات المضبوطة على إشعار صامت
-Start-of-day alarm	منبّه بدء اليوم
+Wake-up alarm	منبّه بدء اليوم
 Put the start off by	أجّل البداية لمدة
 Challenge before putting it off	تحدٍّ قبل التأجيل
 No challenge	بلا تحدٍّ
@@ -1361,7 +1358,7 @@ ON A BREAK	في استراحة
 Tap it to add a to-do list for it.	المسها لإضافة قائمة مهام معلّقة.
 Take a break	خذ استراحة
 To-do	المهام المعلّقة
-This slot is taken off, so it has no to-do list	هذه الفترة محذوفة، فلا قائمة مهام معلّقة لها
+This slot is skipped, so it has no to-do list	هذه الفترة محذوفة، فلا قائمة مهام معلّقة لها
 This slot is almost over	هذه الفترة على وشك الانتهاء
 Until this slot ends	حتى تنتهي هذه الفترة
 How long a break?	كم تدوم الاستراحة؟
@@ -1384,14 +1381,13 @@ Start put off	بداية مؤجّلة
 Given to the slot before	أُعطيت للفترة السابقة
 Carried on past its end	استُمرّ فيها بعد نهايتها
 Tap to show or hide the apps used in this slot.	المس لإظهار التطبيقات المستخدمة في هذه الفترة أو إخفائها.
-Phone today	الهاتف اليوم
+Phone use today	الهاتف اليوم
 Apps used most	التطبيقات الأكثر استخدامًا
 No app used	لم يُستخدم أي تطبيق
 Change the goal	تغيير الهدف
 All your goals	كل أهدافك
 ·   counts today	·   يُحسب اليوم
 ·   not today	·   لا يُحسب اليوم
-Today only	اليوم فقط
 Every other day	يومًا بعد يوم
 On chosen days	في أيام مختارة
 Any day with this activity	أي يوم فيه هذا النشاط
@@ -1423,10 +1419,10 @@ Only for {1}. After that day the usual routine comes back.	لـ{1} فقط. بع�
 Routine moved to {1}.	نُقل الروتين إلى {1}.
 Delete the routine for {1}?	حذف روتين {1}؟
 Deleted the routine for {1}.	حُذف روتين {1}.
-Type {1}. Every kind keeps it.	النوع {1}. كل صنف يحتفظ به.
+Type {1}. Every category keeps it.	النوع {1}. كل صنف يحتفظ به.
 {1} slots use it. They keep their name and time and become “Other”.	{1} فترات تستخدمه. تحتفظ باسمها ووقتها وتصبح «أخرى».
 When this slot starts: {1}. Tap to change.	عند بدء هذه الفترة: {1}. المس للتغيير.
-start-of-day alarm, {1}	منبّه بدء اليوم، {1}
+wake-up alarm, {1}	منبّه بدء اليوم، {1}
 ＋ One day only	＋ يوم واحد فقط
 Date	التاريخ
 A routine for one day	روتين ليوم واحد
@@ -1446,10 +1442,10 @@ Notification with ring	إشعار مع رنين
 Notification with vibration	إشعار مع اهتزاز
 Silent notification	إشعار صامت
 No notification	بلا إشعار
-This is the start-of-day alarm: tap to undo	هذا منبّه بدء اليوم: المس للتراجع
-Make this the start-of-day alarm	اجعل هذا منبّه بدء اليوم
-Not the start-of-day alarm any more	لم يعد منبّه بدء اليوم
-The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.	يجب أن يكون منبّه بدء اليوم أول منبّه في اليوم. اضبط الفترات التي قبله على «بلا إشعار» أولًا.
+This is the wake-up alarm: tap to undo	هذا منبّه بدء اليوم: المس للتراجع
+Make this the wake-up alarm	اجعل هذا منبّه بدء اليوم
+Not the wake-up alarm any more	لم يعد منبّه بدء اليوم
+The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.	يجب أن يكون منبّه بدء اليوم أول منبّه في اليوم. اضبط الفترات التي قبله على «بلا إشعار» أولًا.
 A list can hold {1} items	يمكن أن تحتوي القائمة على {1} عناصر
 Goal: {1}	الهدف: {1}
 Nothing yet. Add what you want to get done in this slot.	لا شيء بعد. أضف ما تريد إنجازه في هذه الفترة.
@@ -1526,13 +1522,13 @@ More	أكثر
 Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.	اضغط مطولًا على ≡ واسحب لتحريك فترة. اسحب الفترة إلى اليسار لحذفها، وإلى اليمين لإضافة فترة تحتها. المس السهم على الفترة لنوعها ومدتها ومنبّهها وغير ذلك. يحتفظ اليوم بطوله: تنتقل الدقائق فقط من فترة إلى أخرى.
 How to edit slots	كيف تعدّل الفترات
 More tools	أدوات أخرى
-Study, Exercise, Meal and the rest, by kind	الدراسة والتمرين والوجبة وغيرها، حسب الصنف
+Study, Exercise, Meal and the rest, by category	الدراسة والتمرين والوجبة وغيرها، حسب الصنف
 Details	التفاصيل
 details shown. Tap to hide.	التفاصيل ظاهرة. المس للإخفاء.
 details hidden. Tap to show.	التفاصيل مخفية. المس للإظهار.
 expanded	موسّع
 collapsed	مطوي
-Clock, phone screen time, the “Developed by” mark	الساعة، ووقت شاشة الهاتف، وعلامة «تطوير»
+Clock, phone use, the “Developed by” mark	الساعة، ووقت شاشة الهاتف، وعلامة «تطوير»
 Space at the top and at the bottom	مسافة في الأعلى والأسفل
 Nothing written down	لا شيء مدوّن
 Some problems were written down	دُوّنت بعض المشكلات
@@ -1587,7 +1583,7 @@ Plan now	خطّط الآن
 Leave it	اتركه
 Enjoy your day off. Your alarms are back tomorrow.	استمتع بإجازتك. تعود منبّهاتك غدًا.
 Your day is off. Plan it now, later, or leave it. Tap to answer.	يومك إجازة. خطّط له الآن أو لاحقًا أو اتركه. المس للرد.
-No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.	لن يرنّ أي منبّه لبقية اليوم. تنتهي الفترة الجارية الآن، وتُحسب الفترات المتبقية إجازة. يبدأ الغد كالمعتاد.
+No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. Tomorrow starts as usual.	لن يرنّ أي منبّه لبقية اليوم. تنتهي الفترة الجارية الآن، وتُحسب الفترات المتبقية إجازة. يبدأ الغد كالمعتاد.
 In {1} hours	بعد {1} ساعات
 This evening, {1}	هذا المساء، {1}
 Take the rest of today off?	أخذ بقية اليوم إجازة؟
@@ -1611,7 +1607,7 @@ The next slot	الفترة التالية
 Take a break first	خذ استراحة أولًا
 Take the rest of today off	خذ إجازة بقية اليوم
 That cannot be done now	لا يمكن ذلك الآن
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	اختر فترة واحدة منبّهًا لبدء اليوم من جرسها في تبويب الروتين. يجب أن تكون أول منبّه في اليوم. يستمر في الرنين حتى تبدأ يومك أو تؤجّله أو تأخذ إجازة. وقبل أن تتمكن من إيقافه قد يُطلب منك حلّ مسألة جمع أو أخذ استراحة أو هزّ الهاتف أو كتابة جملة، وترى اقتباسًا محفّزًا.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	اختر فترة واحدة منبّهًا لبدء اليوم من جرسها في تبويب الروتين. يجب أن تكون أول منبّه في اليوم. يستمر في الرنين حتى تبدأ يومك أو تؤجّله أو تأخذ إجازة. وقبل أن تتمكن من إيقافه قد يُطلب منك حلّ مسألة جمع أو أخذ استراحة أو هزّ الهاتف أو كتابة جملة، وترى اقتباسًا محفّزًا.
 Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.	أخذ الإجازة يُسكت كل المنبّهات لبقية اليوم. ثم يُسألك إن كنت تريد التخطيط لليوم الآن أم لاحقًا أم تتركه.
 Today’s quote:  “{1}”{2}	اقتباس اليوم:  «{1}»{2}
 To turn the alarm off and start the day	لإيقاف المنبّه وبدء اليوم
@@ -1661,7 +1657,7 @@ Turn off	إيقاف
 On until {1}	مفعّل حتى {1}
 Off. Next: {1}	متوقف. التالي: {1}
 On until you switch it off	مفعّل حتى توقفه
-For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	للمكتبة أو للمحاضرة أو للامتحان. ما دام وضع المكتبة مفعّلًا، يهتزّ كل منبّه في التطبيق فقط بلا صوت: منبّه بدء اليوم ومنبّهات الفترات وسؤال وقت النوم ومؤقتات الاستراحة. تبقى الأسئلة تظهر، وتُقفل مجموعات التطبيقات المضبوطة على القفل في وضع المكتبة.
+For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	للمكتبة أو للمحاضرة أو للامتحان. ما دام وضع المكتبة مفعّلًا، يهتزّ كل منبّه في التطبيق فقط بلا صوت: منبّه بدء اليوم ومنبّهات الفترات وسؤال وقت النوم ومؤقتات الاستراحة. تبقى الأسئلة تظهر، وتُقفل مجموعات التطبيقات المضبوطة على القفل في وضع المكتبة.
 It runs from {1} into the next morning, until {2}.	يعمل من {1} حتى صباح اليوم التالي، حتى {2}.
 Turn it on by itself at fixed hours	فعّله تلقائيًا في ساعات محددة
 Off, by the clock	متوقف، حسب الساعة
@@ -1672,7 +1668,7 @@ Make the schedule for the rest of today, then save it	اصنع جدول بقية
 STARTS AT  {1}	يبدأ عند  {1}
 LIBRARY MODE	وضع المكتبة
 DAY OFF  ·  no alarms	يوم إجازة  ·  بلا منبّهات
-STARTED LATE	بدأت متأخرة
+Started late	بدأت متأخرة
 RAN LONGER	استمرت أطول
 STARTED EARLY	بدأت مبكرة
 FINISHED EARLY	انتهت مبكرًا
@@ -1720,7 +1716,7 @@ The sun itself is weak when it first rises, and gathers strength and courage as 
 Nothing will work unless you do.	لن ينجح شيء ما لم تعمل أنت.
 Happiness depends upon ourselves.	السعادة تعتمد على أنفسنا.
 and	و
-Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	يمكن أن ترنّ كل فترة عند بدايتها وتطرح سؤالًا واحدًا: هل تواصل أم تغيّر الخطة؟ وعند وقت النوم تسألك متى نمتَ، وإن احتجتَ مزيدًا من الوقت تخبرك بما يكلّفه ذلك من النوم. يظهر السؤال من تلقاء نفسه، ومرة أخرى عند إيقاظ الهاتف أو العودة إلى الشاشة الرئيسية. ويمكن لمنبّه بدء اليوم أن يطلب مسألة جمع أو استراحة قصيرة أو هزّة أو جملة قبل أن يتوقف، ويعرض اقتباسًا محفّزًا. أنهيتَ مبكرًا؟ المس إنهاء في الرئيسية لتستريح أو تبدأ الفترة التالية أو تبدأ شيئًا جديدًا. تحتاج وقتًا أكثر أو أقل؟ المس ضبط الوقت. ويُبقي وضع المكتبة كل المنبّهات صامتة، بالاهتزاز فقط.
+Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	يمكن أن ترنّ كل فترة عند بدايتها وتطرح سؤالًا واحدًا: هل تواصل أم تغيّر الخطة؟ وعند وقت النوم تسألك متى نمتَ، وإن احتجتَ مزيدًا من الوقت تخبرك بما يكلّفه ذلك من النوم. يظهر السؤال من تلقاء نفسه، ومرة أخرى عند إيقاظ الهاتف أو العودة إلى الشاشة الرئيسية. ويمكن لمنبّه بدء اليوم أن يطلب مسألة جمع أو استراحة قصيرة أو هزّة أو جملة قبل أن يتوقف، ويعرض اقتباسًا محفّزًا. أنهيتَ مبكرًا؟ المس إنهاء في الرئيسية لتستريح أو تبدأ الفترة التالية أو تبدأ شيئًا جديدًا. تحتاج وقتًا أكثر أو أقل؟ المس ضبط الوقت. ويُبقي وضع المكتبة كل المنبّهات صامتة، بالاهتزاز فقط.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	أغلق التطبيقات التي تستهلك وقتك في الساعات التي تختارها: كل يوم أو في بعض الأيام، أو للساعة القادمة فقط. يظهر التطبيق المقفل رماديًا في القائمة، وتعرض شاشة القفل متى يُفتح من جديد. يمكنك كسر القفل بالانتظار نصف دقيقة وكتابة جملة. مجانًا: اقفل تطبيقين. Pro: مجموعات تطبيقات، وأقفال بعدد ما تشاء، وأقفال صارمة لا يمكن كسرها. ويمكن لمجموعة أن تُقفل أيضًا أثناء نوع نشاط مثل الدراسة فقط، أو عندما تتحقق الساعات والنشاط معًا فقط، أو في وضع المكتبة. اضبط ذلك من إعدادات الشاشة الرئيسية.
 Lock by	القفل حسب
 Time	الوقت
@@ -1766,8 +1762,8 @@ By activity	حسب النشاط
 selected	محدد
 not selected	غير محدد
 No activity has run yet.	لم يمرّ أي نشاط بعد.
-1 other slot has not started or was taken off.	فترة أخرى واحدة لم تبدأ أو أُخذت إجازة.
-{1} other slots have not started or were taken off.	{1} فترات أخرى لم تبدأ أو أُخذت إجازة.
+1 other slot has not started or was skipped.	فترة أخرى واحدة لم تبدأ أو أُخذت إجازة.
+{1} other slots have not started or were skipped.	{1} فترات أخرى لم تبدأ أو أُخذت إجازة.
 focus	التركيز
 {1}% focus	تركيز {1}٪
 Phone use was not available	استخدام الهاتف لم يكن متاحًا
@@ -1784,7 +1780,7 @@ Time in slots	الوقت في الفترات
 Interruptions	المقاطعات
 Apps used in these slots	التطبيقات المستخدمة في هذه الفترات
 Phone in total	الهاتف إجمالًا
-{1} of the phone time was in apps chosen for this activity.	{1} من وقت الهاتف كان في تطبيقات مختارة لهذا النشاط.
+{1} of the phone use was in apps chosen for this activity.	{1} من وقت الهاتف كان في تطبيقات مختارة لهذا النشاط.
 Timeline of the slot: no other phone use	الخط الزمني للفترة: لا استخدام آخر للهاتف
 Timeline of the slot: 1 stretch of other phone use	الخط الزمني للفترة: مقطع واحد من استخدام آخر للهاتف
 Timeline of the slot: {1} stretches of other phone use	الخط الزمني للفترة: {1} مقاطع من استخدام آخر للهاتف
@@ -1822,7 +1818,7 @@ You renamed {1} to {2} on {3} days.	غيّرتَ اسم {1} إلى {2} في {3} 
 You went to sleep about {1} late on average over the last {2} nights.	ذهبتَ إلى النوم متأخرًا بنحو {1} في المتوسط خلال آخر {2} ليالٍ.
 You spent {1} on your phone during {2} ({3}% of the block).	قضيتَ {1} على هاتفك أثناء {2} ({3}٪ من الكتلة).
 You used the phone for {1} in the hour before bed.	استخدمتَ الهاتف {1} في الساعة التي تسبق النوم.
-{1} took {2}, {3}% of your phone time.	استهلك {1} مدة {2}، أي {3}٪ من وقت هاتفك.
+{1} took {2}, {3}% of your phone use.	استهلك {1} مدة {2}، أي {3}٪ من وقت هاتفك.
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.	أوقفتك الشاشة الرئيسية مؤقتًا {1} مرات، وفتحتَ التطبيق على أي حال {2} مرات؛ وكان {3} الأكثر جذبًا لك.
 You stopped yourself {1} times at the home screen.	أوقفتَ نفسك {1} مرات عند الشاشة الرئيسية.
 {1} of your 24 hours are not planned.	{1} من ساعاتك الـ24 غير مخطط لها.
@@ -1865,9 +1861,9 @@ more than {1} in a lock	أكثر من {1} في قفل واحد
 Pauses: more than {1}	الإيقافات المؤقتة: أكثر من {1}
 Locks: more than {1} in a lock	الأقفال: أكثر من {1} في قفل واحد
 goals	الأهداف
-the deeper analysis in Performance	التحليل الأعمق في الأداء
+the deeper analysis in Insights	التحليل الأعمق في الأداء
 Goals: a goal for a slot, with its own to-dos	الأهداف: هدف لفترة، مع مهامه الخاصة
-Performance: slot analysis, habits, phone use in slots	الأداء: تحليل الفترات والعادات واستخدام الهاتف في الفترات
+Insights: slot analysis, habits, phone use in slots	الأداء: تحليل الفترات والعادات واستخدام الهاتف في الفترات
 Deeper analysis	تحليل أعمق
 everything in Pro	كل ما في Pro
 Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.	ملاحظات مستخلصة من أيامك الأخيرة: أين يفلت اليوم، وما يسير جيدًا، وأمر واحد تجرّبه. جزء من Pro.
@@ -1895,7 +1891,7 @@ Free: {1}, {2}. Pro: groups and strict locks	مجانًا: {1}، {2}. Pro: مج�
 Included	مشمول
 Home screen and live wallpaper of your day	الشاشة الرئيسية وخلفية يومك الحية
 Slot alarms that ask one question	منبّهات الفترات التي تطرح سؤالًا واحدًا
-Start-of-day alarm, finish early, breaks, library mode	منبّه بدء اليوم، والإنهاء المبكر، والاستراحات، ووضع المكتبة
+Wake-up alarm, finish early, breaks, library mode	منبّه بدء اليوم، والإنهاء المبكر، والاستراحات، ووضع المكتبة
 Backup to your own Google Drive	نسخ احتياطي إلى Google Drive الخاص بك
 Home screen and alarms	الشاشة الرئيسية والمنبّهات
 All free	كلها مجانية
@@ -1926,7 +1922,7 @@ Small ads	إعلانات صغيرة
 Routines and looks	الروتين والمظاهر
 Free: one routine and one look. Pro: all of them, and no ads	مجانًا: روتين واحد ومظهر واحد. Pro: كلها، وبلا إعلانات
 Watch {1} short videos	شاهد {1} مقاطع فيديو قصيرة
-Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	شاهد {1} مقاطع فيديو قصيرة فيُفتح كل ما في Pro لمدة 24 ساعة: كل يوم محفوظ والأسبوع في الأداء، والتحليل الأعمق، ومزيد من الإيقافات المؤقتة والأقفال، والروتين، والأهداف، ومظاهر الألوان. لا يُحتسب أي مبلغ. وعند انتهاء اليوم، يعود ما أعددتَه به إلى النسخة المجانية (يحتفظ به Pro للأبد).
+Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	شاهد {1} مقاطع فيديو قصيرة فيُفتح كل ما في Pro لمدة 24 ساعة: كل يوم محفوظ والأسبوع في الأداء، والتحليل الأعمق، ومزيد من الإيقافات المؤقتة والأقفال، والروتين، والأهداف، ومظاهر الألوان. لا يُحتسب أي مبلغ. وعند انتهاء اليوم، يعود ما أعددتَه به إلى النسخة المجانية (يحتفظ به Pro للأبد).
 Everything the app does, Free and Pro side by side, in groups you open one at a time.	كل ما يفعله التطبيق، المجاني وPro جنبًا إلى جنب، في مجموعات تفتحها واحدة تلو الأخرى.
 Compare Free and Pro	قارن بين المجاني وPro
 {1}\n\nOr watch {2} short videos and use everything in Pro free for a day.	{1}\n\nأو شاهد {2} مقاطع فيديو قصيرة واستخدم كل ما في Pro مجانًا ليوم.
@@ -1942,7 +1938,7 @@ Free: the home screen, alarms, to-dos, today's report, one paused app and one lo
 Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.	أو شاهد {1} مقاطع فيديو قصيرة فيُفتح كل ما في Pro ليوم. وما أعددتَه به يعود إلى النسخة المجانية عند انتهاء اليوم. تعرض الشاشة الأخيرة كل شيء جنبًا إلى جنب.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	اختر التطبيقات التي تشدّك بعيدًا. في أوقات التركيز تنتظر بضع ثوانٍ قبل أن تُفتح، ويمكنك دائمًا فتحها على أي حال. مجانًا: تطبيق واحد. Pro: أي عدد، وإيقافات مؤقتة صارمة، وحدود يومية، وإيقافات مؤقتة مرحة: مسألة جمع سريعة، أو جملة تكتبها، أو أنفاس بطيئة، أو ذكر سبب فتحه.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	أغلق التطبيقات التي تستهلك وقتك في الساعات التي تختارها: كل يوم أو في بعض الأيام، أو للساعة القادمة فقط. يظهر التطبيق المقفل رماديًا في القائمة، وتعرض شاشة القفل متى يُفتح من جديد. يمكنك كسر القفل بالانتظار نصف دقيقة وكتابة جملة. مجانًا: قفل واحد بتطبيق واحد. Pro: مجموعات تطبيقات، وأقفال بعدد ما تشاء، وأقفال صارمة لا يمكن كسرها. ويمكن لمجموعة أن تُقفل أيضًا أثناء نوع نشاط مثل الدراسة فقط، أو عندما تتحقق الساعات والنشاط معًا فقط، أو في وضع المكتبة. اضبط ذلك من إعدادات الشاشة الرئيسية.
-A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	درجة لليوم، ووقت الهاتف حسب الساعة وحسب التطبيق، واقتراحات واضحة، مع ملف PDF للحفظ أو المشاركة. تقرير اليوم مجاني. يضيف Pro كل يوم محفوظ وعرض الأسبوع والتحليل فترة بعد فترة وبطاقات العادات، والأهداف: ضع هدفًا لفترة، وامنحه قائمة مهامه الخاصة، وتابع السلسلة.
+A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	درجة لليوم، ووقت الهاتف حسب الساعة وحسب التطبيق، واقتراحات واضحة، مع ملف PDF للحفظ أو المشاركة. تقرير اليوم مجاني. يضيف Pro كل يوم محفوظ وعرض الأسبوع والتحليل فترة بعد فترة وبطاقات العادات، والأهداف: ضع هدفًا لفترة، وامنحه قائمة مهامه الخاصة، وتابع السلسلة.
 Alarms and to-dos	المنبّهات والمهام
 1 paused app	تطبيق واحد في الإيقاف المؤقت
 1 locked app	تطبيق واحد مقفل
@@ -2144,13 +2140,13 @@ Tap a feature to read what it does and how to set it up. The button under it ope
 Home screen and wallpaper	الشاشة الرئيسية والخلفية
 Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.	يومك هو شاشتك الرئيسية: الوقت والتاريخ وكل فترة، مع إبراز الفترة التي أنت فيها. اسحب للأعلى لكل التطبيقات، وللأسفل للإشعارات، ولليسار للكاميرا، ولليمين للهاتف. الإعداد: في الإعدادات > الشاشة الرئيسية، اجعله تطبيقك الرئيسي وأكّد الخلفية مرة واحدة. «اختصار» يغيّر السحبتين اليسرى واليمنى، و«قائمة التطبيقات» تغيّر القائمة، و«التطبيقات المخفية» تُبعد تطبيقات عنها.
 Routine and slots	الروتين والفترات
-Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	روتينك قائمة فترات مجموعها دائمًا 24 ساعة. المس فترة لتغيير اسمها ونوعها ونوعها الفرعي ومدتها. أطِل فترة أو أضف أو احذف، فتأتي الدقائق من النوم أو تعود إليه، ويبقى بين 4 و12 ساعة. الاستيقاظ والنوم موجودان دائمًا، والفترة 5 دقائق على الأقل. الإعداد: افتح تبويب الروتين واختر وقت البداية. اسحب ≡ لنقل فترة، واسحب لليسار للحذف، ولليمين لإضافة فترة تحتها.
+Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	روتينك قائمة فترات مجموعها دائمًا 24 ساعة. المس فترة لتغيير اسمها ونوعها ونوعها الفرعي ومدتها. أطِل فترة أو أضف أو احذف، فتأتي الدقائق من النوم أو تعود إليه، ويبقى بين 4 و12 ساعة. الاستيقاظ والنوم موجودان دائمًا، والفترة 5 دقائق على الأقل. الإعداد: افتح تبويب الروتين واختر وقت البداية. اسحب ≡ لنقل فترة، واسحب لليسار للحذف، ولليمين لإضافة فترة تحتها.
 Weekend, exam and one-day routines	روتين عطلة نهاية الأسبوع والامتحانات واليوم الواحد
 Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.	احتفظ بروتين مختلف لعطلات نهاية الأسبوع وأيام الامتحانات أو لغد فقط. تتبع المنبّهات والشاشة الرئيسية والتقارير الروتين الصحيح كل يوم. الإعداد: في تبويب الروتين، أضف روتينًا آخر والمس الأيام التي يُستخدم فيها، أو أضف روتينًا ليوم واحد. الروتين الإضافي جزء من Pro.
-Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	يمكن لكل فترة أن ترنّ أو تهتزّ أو تعرض إشعارًا صامتًا أو لا تفعل شيئًا عند بدايتها، وتسألك إن كنت ستتابع أو تغيّر الخطة. يستمر منبّه بدء اليوم في الرنين حتى تبدأ يومك، مع تحدٍّ اختياري. وعند وقت النوم يسألك متى نمتَ فعلًا. الإعداد: شغّل المنبّهات من بطاقة المنبّهات في الرئيسية، ثم افتح الإعدادات > المنبّهات. تعرض قائمة الفحص أي شيء ناقص، ويرنّ المنبّه التجريبي بعد 10 ثوانٍ.
-When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	عند بدء فترة، أو من البطاقة في الرئيسية، المس تغيير الخطة واختر: استبدل الفترة بشيء آخر (اختر نوعها ونوعها الفرعي)، أو تابع الفترة السابقة، أو بدّلها مع فترة أخرى، بالاسم أو بالموضع والوقت. غيّر بضع دقائق فقط، أو الفترة كلها. يعود باقي الفترة إلى خطتك المحفوظة. الإعداد: لا شيء لتشغيله، ولا يتغير روتينك المحفوظ.
+Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	يمكن لكل فترة أن ترنّ أو تهتزّ أو تعرض إشعارًا صامتًا أو لا تفعل شيئًا عند بدايتها، وتسألك إن كنت ستتابع أو تغيّر الخطة. يستمر منبّه بدء اليوم في الرنين حتى تبدأ يومك، مع تحدٍّ اختياري. وعند وقت النوم يسألك متى نمتَ فعلًا. الإعداد: شغّل المنبّهات من بطاقة المنبّهات في الرئيسية، ثم افتح الإعدادات > المنبّهات. تعرض قائمة الفحص أي شيء ناقص، ويرنّ المنبّه التجريبي بعد 10 ثوانٍ.
+When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	عند بدء فترة، أو من البطاقة في الرئيسية، المس تغيير الخطة واختر: استبدل الفترة بشيء آخر (اختر نوعها ونوعها الفرعي)، أو تابع الفترة السابقة، أو بدّلها مع فترة أخرى، بالاسم أو بالموضع والوقت. غيّر بضع دقائق فقط، أو الفترة كلها. يعود باقي الفترة إلى خطتك المحفوظة. الإعداد: لا شيء لتشغيله، ولا يتغير روتينك المحفوظ.
 Breaks and finishing early	الاستراحات والإنهاء المبكر
-Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	خذ استراحة بـ − و+، أو حتى انتهاء الفترة، والمس العودة إلى العمل لإنهائها. لإنهاء فترة مبكرًا، المس إنهاء: استرح أو ابدأ الفترة التالية الآن أو ابدأ نشاطًا جديدًا. لتغيير مدة فترة اليوم، المس ضبط الوقت وخذ الدقائق من فترة لاحقة، أو أعطها لواحدة. الإعداد: كل هذا تحت الفترة الجارية في تبويب الرئيسية.
+Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	خذ استراحة بـ − و+، أو حتى انتهاء الفترة، والمس العودة إلى العمل لإنهائها. لإنهاء فترة مبكرًا، المس إنهاء: استرح أو ابدأ الفترة التالية الآن أو ابدأ نشاطًا جديدًا. لتغيير مدة فترة اليوم، المس ضبط الوقت وخذ الدقائق من فترة لاحقة، أو أعطها لواحدة. الإعداد: كل هذا تحت الفترة الجارية في تبويب الرئيسية.
 To-dos and goals	المهام والأهداف
 Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.	امنح فترة قائمة مهامها الخاصة. يمكن للمهام أن تتكرر، وتظهر على شاشتك الرئيسية أثناء سريان الفترة. ويمتلئ الهدف اليومي لفترة كلما حافظتَ على فترات من ذلك النوع، وتكوّن الأيام المتتالية سلسلة. الإعداد: أضف مهام تحت الفترة في تبويب الرئيسية، وضع الأهداف في تبويب رؤى بزر +. الأهداف جزء من Pro.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.	اختر التطبيقات التي تشدّك بعيدًا. في أوقات التركيز تنتظر بضع ثوانٍ قبل أن تُفتح، ويبقى «فتح على أي حال» موجودًا دائمًا. يضيف Pro إيقافات مؤقتة صارمة، وحدودًا يومية، وأي عدد من التطبيقات، وإيقافات مؤقتة مرحة: مسألة جمع سريعة أو جملة أو أنفاس بطيئة أو ذكر السبب. الإعداد: الإعدادات > التركيز والأقفال > التركيز.
@@ -2162,7 +2158,7 @@ Every day gets a score, with your time by activity type and by app. Today's repo
 Backup and restore	النسخ الاحتياطي والاستعادة
 Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.	سجّل الدخول بحساب Google لنسخ روتينك وإعداداتك ومهامك وتقاريرك احتياطيًا إلى مساحة خاصة في Google Drive الخاص بك. اختر يوميًا أو أسبوعيًا أو شهريًا؛ ويُنسخ أي تغيير احتياطيًا أيضًا بعد دقائق. على هاتف جديد، سجّل الدخول والمس استعادة. الإعداد: افتح تبويب النسخ الاحتياطي.
 Look, theme and language	المظهر والسمة واللغة
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	اختر فاتح أو الليل أو تلقائي لملصق يومك، ومظهر لوني: أزرق مخضر مجاني ويضيف Pro الباقي. ويمكنك أيضًا تغيير الساعة ووقت الهاتف والتباعد. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. الإعداد: الإعدادات > الشاشة الرئيسية > مظهر الشاشة الرئيسية، والإعدادات > اللغة.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	اختر فاتح أو الليل أو تلقائي لملصق يومك، ومظهر لوني: أزرق مخضر مجاني ويضيف Pro الباقي. ويمكنك أيضًا تغيير الساعة ووقت الهاتف والتباعد. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. الإعداد: الإعدادات > الشاشة الرئيسية > مظهر الشاشة الرئيسية، والإعدادات > اللغة.
 Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	تتضمن النسخة المجانية الشاشة الرئيسية والمنبّهات والمهام وتقرير اليوم وتطبيقًا واحدًا في الإيقاف المؤقت وتطبيقًا واحدًا مقفلًا، مع إعلان صغير في بعض شاشات لوحة التحكم. يزيل Pro الإعلانات ويفتح الأهداف وكل يوم محفوظ ومزيدًا من الإيقافات المؤقتة والأقفال والروتين الإضافي وكل المظاهر اللونية. عند عرضه، يمكنك تجربة Pro أولًا: شاهد بضعة مقاطع فيديو قصيرة فيُفتح كل ما في Pro ليوم. الإعداد: بطاقة Pro في أعلى الإعدادات.
 Permissions and problem report	الأذونات وتقرير المشكلة
 Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.	تحتاج المنبّهات والخلفية والأقفال إلى بعض الأذونات: الإشعارات والمنبّهات الدقيقة وشاشة المنبّه فوق شاشة القفل والوصول إلى الاستخدام والعرض فوق التطبيقات الأخرى. تعرض قائمة الفحص ما هو ناقص. الإعداد: الإعدادات > الأذونات، أو فحص إعدادات الهاتف. إذا حدث خطأ ما، انسخ تقرير المشكلة من المساعدة وأرسله إلى المطوّر.
@@ -2173,7 +2169,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.	عند بدء فترة، المس تغيير الخطة. استبدل الفترة بشيء آخر، أو تابع الفترة السابقة، أو بدّلها مع فترة أخرى، بالاسم أو بالموضع والوقت. غيّر بضع دقائق فقط، أو الفترة كلها. يعود باقي الفترة إلى خطتك المحفوظة، ولا يتغير روتينك المحفوظ أبدًا.
 Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.	خذ استراحة بـ − و+، أو حتى انتهاء الفترة، وأنهِها مبكرًا حين تكون مستعدًا. امنح فترة قائمة مهامها الخاصة: يمكن للمهام أن تتكرر، وتظهر على شاشتك الرئيسية أثناء سريان الفترة. ضع هدفًا يوميًا لفترة وحافظ على سلسلة.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.	أغلق التطبيقات التي تستهلك وقتك في الساعات التي تختارها: كل يوم أو في بعض الأيام، أو للساعة القادمة فقط. يظهر التطبيق المقفل رماديًا في القائمة، وتعرض شاشة القفل متى يُفتح من جديد. يمكنك كسر القفل بالانتظار نصف دقيقة وكتابة جملة. مجانًا: قفل واحد بتطبيق واحد. Pro: مجموعات تطبيقات، وأقفال بعدد ما تشاء، وأقفال صارمة لا يمكن كسرها. ويمكن لمجموعة أن تُقفل أيضًا أثناء نوع نشاط مثل الدراسة فقط، أو عندما تتحقق الساعات والنشاط معًا فقط، أو في وضع المكتبة. اضبط ذلك من إعدادات الشاشة الرئيسية. يجعل القفل القوي كل قفل يسري أيًّا كان مكان فتح التطبيق.
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	اختر فاتح أو الليل أو تلقائي لملصق يومك، ومظهر لوني: أزرق مخضر مجاني ويضيف Pro الباقي. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. يُبقي وضع المكتبة وقواعد الهدوء هاتفك صامتًا في الفترات التي تختارها. وتشرح الإعدادات > دليل الميزات كل ميزة وكيف تُضبط.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	اختر فاتح أو الليل أو تلقائي لملصق يومك، ومظهر لوني: أزرق مخضر مجاني ويضيف Pro الباقي. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. يُبقي وضع المكتبة وقواعد الهدوء هاتفك صامتًا في الفترات التي تختارها. وتشرح الإعدادات > دليل الميزات كل ميزة وكيف تُضبط.
 Every feature, and how to set it up	كل ميزة، وكيف تُضبط
 Whole slot	الفترة كاملة
 10 min	10 د
@@ -2202,7 +2198,6 @@ Finish “{1}”?	إنهاء «{1}»؟
 “{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.	كان «{1}» سينتهي عند {2}. وما زال «{3}» ينتهي عند {4}، فيحصل على الوقت المتبقي.
 Yes, finish	نعم، أنهِ
 Start “{1}”	ابدأ «{1}»
-Take a rest	استرح
 New activity	نشاط جديد
 Start rest	ابدأ الراحة
 You have {1} min left in “{2}”.	بقي لديك {1} د في «{2}».
@@ -2223,7 +2218,7 @@ Keep it going until a time you choose. Then “{1}” starts.	أبقِه مست�
 “{1}” goes on until {2}. Then “{3}” starts.	يستمر «{1}» حتى {2}. ثم يبدأ «{3}».
 whole slot	الفترة كاملة
 {1} min from now	بعد {1} د من الآن
-Rest first	استرح أولًا
+Break first	استرح أولًا
 Rest for a while, then “{1}” starts. I will ask again then.	استرح قليلًا ثم يبدأ «{1}». سأسألك مجددًا حينها.
 Replace	استبدال
 Swap	تبديل
@@ -2247,18 +2242,18 @@ Sub type	النوع الفرعي
 Swapped with {1}	بُدّلت مع {1}
 {1} for {2} min, then back to the plan	{1} لمدة {2} د، ثم العودة إلى الخطة
 App colours	ألوان التطبيق
-Graphite & Amber	Graphite & Amber
+Charcoal & Amber	Graphite & Amber
 White & Black	أبيض وأسود
 Dark glass with warm amber	زجاج داكن مع كهرمان دافئ
 Light and clean, with black	فاتح ونظيف، مع الأسود
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	اختر مظهر التطبيق كله. للخلفية مظهرها الخاص: فاتح والليل وتلقائي، تحت مظهر الشاشة الرئيسية.
 White & Black is part of Pro.	«أبيض وأسود» جزء من Pro.
 The White & Black look of the app	مظهر «أبيض وأسود» للتطبيق
-Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	اختر مظهر التطبيق كله: Graphite & Amber، زجاج داكن مع كهرمان دافئ، أو «أبيض وأسود»، مظهر فاتح مع الأسود. Graphite & Amber مجاني. «أبيض وأسود» جزء من Pro، أو مجاني ليوم واحد عند مشاهدة الفيديوهات القصيرة. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > ألوان التطبيق.
-Graphite & Amber, selected	Graphite & Amber، محدد
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	اختر مظهر التطبيق كله: Graphite & Amber، زجاج داكن مع كهرمان دافئ، أو «أبيض وأسود»، مظهر فاتح مع الأسود. Graphite & Amber مجاني. «أبيض وأسود» جزء من Pro، أو مجاني ليوم واحد عند مشاهدة الفيديوهات القصيرة. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > ألوان التطبيق.
+Charcoal & Amber, selected	Graphite & Amber، محدد
 White & Black, selected	أبيض وأسود، محدد
 White & Black, part of Pro	أبيض وأسود، جزء من Pro
-Graphite & Amber and White & Black	Graphite & Amber وأبيض وأسود
+Charcoal & Amber and White & Black	Graphite & Amber وأبيض وأسود
 Start time	وقت البدء
 End time	وقت الانتهاء
 Hour	الساعة
@@ -2278,11 +2273,11 @@ Its full length: {1}	مدتها الكاملة: {1}
 “{1}” for {2} min, then “{3}”	«{1}» لمدة {2} د، ثم «{3}»
 Quiet until 9:00	هدوء حتى 9:00
 Day alarms	منبّهات اليوم
-Phone time and app limits	وقت الهاتف وحدود التطبيقات
+Phone use and app limits	وقت الهاتف وحدود التطبيقات
 Pause and lock apps	إيقاف التطبيقات مؤقتًا وقفلها
 Quiet phone	هاتف هادئ
 Rings when each part of your day begins and asks one quick question.	يرنّ عند بدء كل جزء من يومك ويسألك سؤالًا سريعًا واحدًا.
-See where your phone time goes, and set a daily limit for any app.	اعرف أين يذهب وقت هاتفك، وضع حدًّا يوميًا لأي تطبيق.
+See where your phone use goes, and set a daily limit for any app.	اعرف أين يذهب وقت هاتفك، وضع حدًّا يوميًا لأي تطبيق.
 A pause before the apps that pull you away, and a lock when you need to focus.	إيقاف مؤقت قبل التطبيقات التي تشدّك بعيدًا، وقفل عندما تحتاج إلى التركيز.
 Your whole day on the home screen and lock screen, with nothing else on it.	يومك كله على الشاشة الرئيسية وشاشة القفل، دون أي شيء آخر.
 Silences your phone for the hours and slots you choose.	يُصمت هاتفك في الساعات والفترات التي تختارها.
@@ -2369,7 +2364,7 @@ Phone, emergency calls, Settings and Dinacharya are never locked.	لا يُقف�
 Make it your home app, and the wallpaper. You can switch back to your old one any time	اجعله تطبيق شاشتك الرئيسية، وخلفيتك. ويمكنك العودة إلى القديم في أي وقت
 This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.	هذا يومك. تعرض البطاقة ما يجري الآن. الاستراحة وتغيير الخطة وضبط الوقت تغيّر اليوم فقط؛ ويبقى روتينك المحفوظ كما هو.
 This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.	هذا روتينك المحفوظ. التغيير هنا يبقى حتى تغيّره مرة أخرى. ولتغيير اليوم فقط، استخدم «تغيير الخطة» في الرئيسية.
-Here you see how your days went: what was done, what was missed, and where your phone time went.	هنا ترى كيف مرّت أيامك: ما أُنجز وما فات وأين ذهب وقت هاتفك.
+Here you see how your days went: what was done, what was missed, and where your phone use went.	هنا ترى كيف مرّت أيامك: ما أُنجز وما فات وأين ذهب وقت هاتفك.
 A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.	تحفظ النسخة الاحتياطية روتينك وأيامك في Google Drive الخاص بك، فيتمكن هاتف جديد من المتابعة من حيث توقف هذا.
 Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.	لا شيء هنا نهائي. للمنبّهات والأقفال والشاشة الرئيسية قسم خاص لكل منها، ويمكن تغيير كل منها أو إيقافه.
 Got it	فهمت

@@ -19,7 +19,7 @@ final class DaySky {
     static final String K_STYLE = "day_style";
     static final String[] NAMES = {"Simple", "Day sky", "Scenic"};
     static final String[] BLURBS = {
-            "Your day on a clean, flat poster.",
+            "Your day on a clean, flat design.",
             "A calm sky and hills that follow the sun through your day.",
             "Mountains, forest and a lake, with your slots on frosted cards.",
     };

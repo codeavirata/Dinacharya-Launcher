@@ -20,7 +20,7 @@ Save new name for today	Simpan nama baru untuk hari ini
 Type a name, or choose Take it off	Ketik nama, atau pilih Hilangkan
 Changed for today: {1}	Diubah untuk hari ini: {1}
 Take it off for today	Hilangkan untuk hari ini
-Taken off for today	Dihilangkan untuk hari ini
+Skipped for today	Dihilangkan untuk hari ini
 Back	Kembali
 Asking again	Bertanya lagi
 Time to sleep	Waktunya tidur
@@ -190,8 +190,8 @@ Upload failed (no file id)	Gagal mengunggah (tanpa ID file)
 Download failed	Gagal mengunduh
 Could not delete the old backup	Tidak dapat menghapus cadangan lama
 Could not read your Google account	Tidak dapat membaca akun Google Anda
-every saved day in Performance	setiap hari yang tersimpan di Performa
-the week view in Performance	tampilan mingguan di Performa
+every saved day in Insights	setiap hari yang tersimpan di Performa
+the week view in Insights	tampilan mingguan di Performa
 pauses for more than {1} apps	jeda untuk lebih dari {1} aplikasi
 strict pauses	jeda ketat
 daily limits on pauses	batas harian untuk jeda
@@ -204,8 +204,8 @@ daily goals	target harian
 the Sunset colour look	tampilan warna Sunset
 the Ocean colour look	tampilan warna Ocean
 the Graphite colour look	tampilan warna Graphite
-Performance: every saved day	Kinerja: semua hari yang tersimpan
-Performance: the week view	Kinerja: tampilan minggu
+Insights: every saved day	Kinerja: semua hari yang tersimpan
+Insights: the week view	Kinerja: tampilan minggu
 Pauses: more than {1} apps	Jeda: lebih dari {1} aplikasi
 Pauses: strict	Jeda: ketat
 Pauses: daily limits	Jeda: batas harian
@@ -232,7 +232,7 @@ Goals	Target
 Sunset look	Tampilan Sunset
 Ocean look	Tampilan Ocean
 Graphite look	Tampilan Graphite
-Performance	Kinerja
+Insights	Kinerja
 Pauses	Jeda
 Locks	Kunci
 Looks	Tampilan
@@ -245,7 +245,7 @@ everything in {1}	semuanya di {1}
 Open until {1}	Terbuka hingga {1}
 Kept	Dipertahankan
 Changed	Diubah
-Taken off	Dihapus
+Skipped	Dihapus
 No answer	Tidak ada jawaban
 Not tracked	Tidak dilacak
 Ahead	Lebih awal
@@ -257,14 +257,14 @@ Tomorrow	Besok
 {1} starts at {2} instead of {3}	{1} dimulai pukul {2}, bukan pukul {3}
 (slots covered by the extra sleep are dropped)	(slot yang tertutup oleh tidur tambahan dihapus)
 (the morning moves later, bedtime stays)	(pagi bergeser lebih lambat, waktu tidur tetap)
-{1} is taken off	{1} dihapus
+{1} is skipped	{1} dihapus
 {1} is called “{2}”	{1} diberi nama “{2}”
 Changed for today only	Diubah untuk hari ini saja
 Your saved routine is untouched. These end by themselves.	Rutinitas tersimpan Anda tidak berubah. Perubahan ini berakhir dengan sendirinya.
 Undo today’s changes	Urungkan perubahan hari ini
 A nudge at every slot	Pengingat di setiap slot
 Remind me with an alarm	Ingatkan saya dengan alarm
-An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the bell on the Routine tab.	Alarm berbunyi saat sebuah slot dimulai. Untuk menghentikannya, Anda menyatakan apakah Anda melanjutkan sesuai rencana atau ingin mengubah (nama baru untuk hari ini, atau menghapus slot). Pada waktu tidur, alarm menanyakan apakah Anda akan tidur dan kapan Anda ingin bangun. Anda dapat mematikan setiap slot dengan ikon lonceng di tab Rutinitas.
+An alarm rings when a slot starts. To stop it you say if you continue as planned or want a change (a new name for today, or take the slot off). At bedtime it asks if you are going to sleep and when you want to wake. You can switch single slots off with the alarm switch on the Routine tab.	Alarm berbunyi saat sebuah slot dimulai. Untuk menghentikannya, Anda menyatakan apakah Anda melanjutkan sesuai rencana atau ingin mengubah (nama baru untuk hari ini, atau menghapus slot). Pada waktu tidur, alarm menanyakan apakah Anda akan tidur dan kapan Anda ingin bangun. Anda dapat mematikan setiap slot dengan ikon lonceng di tab Rutinitas.
 Ring a test alarm in 10 seconds	Bunyikan alarm uji coba dalam 10 detik
 The test goes the same way as a real alarm. Lock the phone first to see it as it will be.	Uji coba berjalan sama seperti alarm sungguhan. Kunci ponsel terlebih dahulu untuk melihatnya seperti yang sebenarnya.
 Is the phone ready?	Apakah ponsel sudah siap?
@@ -292,7 +292,7 @@ Last alarm Android gave the app: {1}	Alarm terakhir yang diberikan Android ke ap
 . Ringing did not start. Copy the problem report from Settings > Help and send it.	. Dering tidak dimulai. Salin laporan masalah dari Pengaturan > Bantuan lalu kirimkan.
 No alarm has reached the app yet. Try the test alarm.	Belum ada alarm yang sampai ke aplikasi. Coba alarm uji coba.
 Alarm details unavailable.	Detail alarm tidak tersedia.
-No alarm is planned (all slots have their bell switched off).	Tidak ada alarm yang direncanakan (semua slot dimatikan lonceng-nya).
+No alarm is planned (all slots have their alarm switched off).	Tidak ada alarm yang direncanakan (semua slot dimatikan lonceng-nya).
 Next alarm: {1}  ·  {2}	Alarm berikutnya: {1}  ·  {2}
 Untitled	Tanpa judul
 Open	Buka
@@ -302,7 +302,7 @@ What your days are telling you	Apa kata hari-hari Anda
 Worked out on this phone from your own days with simple rules. No AI service, nothing leaves the phone.	Dihitung di ponsel ini dari hari-hari Anda sendiri dengan aturan sederhana. Tanpa layanan AI, tidak ada yang keluar dari ponsel.
 Notes appear after your first full day. Turn on alarms and usage access so the app can see how the day went.	Catatan muncul setelah hari penuh pertama Anda. Aktifkan alarm dan akses penggunaan agar aplikasi dapat melihat bagaimana hari berlalu.
 Nothing to flag. Keep going.	Tidak ada yang perlu ditandai. Teruskan.
-Open Performance	Buka Kinerja
+Open Insights	Buka Kinerja
 No daily limit	Tanpa batas harian
 {1} min a day	{1} mnt sehari
 {1} h	{1} j
@@ -418,7 +418,7 @@ The alarm set for {1} never reached the app. The phone may be stopping it.	Alarm
 Fix now	Perbaiki sekarang
 Next alarm	Alarm berikutnya
 None planned	Tidak ada yang direncanakan
-Every slot has its bell off.	Setiap slot dimatikan lonceng-nya.
+Every slot has its alarm off.	Setiap slot dimatikan lonceng-nya.
 Test	Uji coba
 Tip: allow background use so alarms are never late. Tap to open.	Tips: izinkan penggunaan di latar belakang agar alarm tidak pernah terlambat. Ketuk untuk membuka.
 Today's goals	Target hari ini
@@ -433,12 +433,10 @@ The Home button now opens another launcher. This happens after an update or a re
 Make it my home app	Jadikan aplikasi layar utama saya
 Stop asking	Jangan tanya lagi
 Open Settings, then Apps, Default apps, Home app	Buka Pengaturan, lalu Aplikasi, Aplikasi default, Aplikasi layar utama
-Insights	Wawasan
 How your days are going	Bagaimana hari-hari Anda berjalan
 Reports	Laporan
 Every day, saved	Setiap hari, tersimpan
-Performance and reports	Kinerja dan laporan
-Could not open Performance	Tidak dapat membuka Kinerja
+Could not open Insights	Tidak dapat membuka Kinerja
 Today so far	Hari ini sejauh ini
 Plan kept	Rencana terpenuhi
 Focus	Fokus
@@ -649,7 +647,7 @@ Reading your day…	Membaca hari Anda…
 The weekly view is part of Pro	Tampilan minggu adalah bagian dari Pro
 The week chart, your average score and the tips that come from it. Today and the last {1} days stay free.	Grafik minggu, skor rata-rata Anda, dan tips yang berasal darinya. Hari ini dan {1} hari terakhir tetap gratis.
 Could not read the day: {1}	Tidak dapat membaca hari ini: {1}
-Allow usage access to see phone time	Izinkan akses penggunaan untuk melihat waktu ponsel
+Allow usage access to see phone use	Izinkan akses penggunaan untuk melihat waktu ponsel
 Save PDF	Simpan PDF
 Share PDF	Bagikan PDF
 No finished days yet. After your first full day, a report is saved here and the week chart starts.	Belum ada hari yang selesai. Setelah hari penuh pertama Anda, laporan disimpan di sini dan grafik minggu dimulai.
@@ -709,8 +707,7 @@ WAKE {1}   FIRST TASK {2}   {3}	BANGUN {1}   TUGAS PERTAMA {2}   {3}
 BED	TIDUR
 END	SELESAI
 PHONE TODAY	PONSEL HARI INI
-TAKEN OFF	DIHAPUS
-TODAY ONLY	HARI INI SAJA
+Today only	HARI INI SAJA
 NOW  ·  {1} left	SEKARANG  ·  sisa {1}
 The purchase did not go through. You were not charged.	Pembelian tidak berhasil. Anda tidak ditagih.
 Thank you! Dinacharya Pro is on.	Terima kasih! Dinacharya Pro aktif.
@@ -776,7 +773,7 @@ DAILY REPORT	LAPORAN HARIAN
 {1} to {2}   ·   {3}	{1} sampai {2}   ·   {3}
 Updated {1}	Diperbarui {1}
 How the score is made	Cara skor dihitung
-{1} kept, {2} changed, {3} taken off, {4} not answered, out of {5} slots.	{1} dipertahankan, {2} diubah, {3} dihapus, {4} tidak dijawab, dari {5} slot.
+{1} kept, {2} changed, {3} skipped, {4} not answered, out of {5} slots.	{1} dipertahankan, {2} diubah, {3} dihapus, {4} tidak dijawab, dari {5} slot.
 No slot has been answered yet.	Belum ada slot yang dijawab.
 Turn on alarms to measure this.	Nyalakan alarm untuk mengukur ini.
 Phone in use for {1}% of task time ({2} of {3}).	Ponsel digunakan selama {1}% waktu tugas ({2} dari {3}).
@@ -825,7 +822,7 @@ Average score	Skor rata-rata
 Phone per day	Ponsel per hari
 Late to bed, average	Tidur terlambat, rata-rata
 Daily score	Skor harian
-Phone time per day	Waktu ponsel per hari
+Phone use per day	Waktu ponsel per hari
 Most reliable: {1}, kept {2}% of the time.	Paling andal: {1}, dipertahankan {2}% dari waktu.
 Needs attention: {1}, kept {2}% of the time.	Perlu perhatian: {1}, dipertahankan {2}% dari waktu.
 Days with a score of 70 or more: {1} of {2}.	Hari dengan skor 70 atau lebih: {1} dari {2}.
@@ -879,9 +876,9 @@ Paste from web app	Tempel dari aplikasi web
 Reset to sample	Setel ulang ke contoh
 Activity types	Jenis aktivitas
 Give a slot a type	Beri slot sebuah jenis
-A type is a kind of activity inside a main kind, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Jenis adalah macam aktivitas di dalam kategori utama, misalnya Belajar di dalam Tugas. Pilih di slot mana pun. Layar utama menampilkannya di bawah nama slot; laporan dan target menghitungnya. Ketuk sebuah jenis untuk menghapusnya.
-The bells on the slots below will not ring until you turn alarms on.	Lonceng pada slot di bawah tidak akan berbunyi sampai Anda menyalakan alarm.
-Turn them on so the bells on your slots ring when a slot starts?	Nyalakan agar lonceng pada slot Anda berbunyi saat slot dimulai?
+An activity type is a kind of activity inside a category, for example Study inside Task. Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. Tap a type to remove it.	Jenis adalah macam aktivitas di dalam kategori utama, misalnya Belajar di dalam Tugas. Pilih di slot mana pun. Layar utama menampilkannya di bawah nama slot; laporan dan target menghitungnya. Ketuk sebuah jenis untuk menghapusnya.
+The alarms on the slots below will not ring until you turn alarms on.	Lonceng pada slot di bawah tidak akan berbunyi sampai Anda menyalakan alarm.
+Turn them on so the alarms on your slots ring when a slot starts?	Nyalakan agar lonceng pada slot Anda berbunyi saat slot dimulai?
 ＋ New	＋ Baru
 ＋ Weekend routine	＋ Rutinitas akhir pekan
 Want a different day on weekends or exam days? Add another routine and pick its days.	Ingin hari yang berbeda di akhir pekan atau hari ujian? Tambahkan rutinitas lain dan pilih harinya.
@@ -986,7 +983,7 @@ Swipes, look, pause rules, hidden apps	Geseran, tampilan, aturan jeda, aplikasi 
 Permissions and settings the app needs, with a tick for each	Izin dan pengaturan yang dibutuhkan aplikasi, dengan tanda centang untuk masing-masing
 Home screen look and alarms	Tampilan layar utama dan alarm
 Home screen look	Tampilan layar utama
-Colours, clock, phone time, spacing	Warna, jam, waktu ponsel, jarak
+Colours, clock, phone use, spacing	Warna, jam, waktu ponsel, jarak
 On or off, test alarm, phone checklist	Aktif atau mati, alarm uji coba, daftar periksa ponsel
 Permissions	Izin
 What the app may do, and why	Apa yang boleh dilakukan aplikasi, dan alasannya
@@ -1004,7 +1001,7 @@ Colours	Warna
 On the home screen	Di layar utama
 24-hour clock	Jam 24 jam
 Show the time	Tampilkan waktu
-Show phone screen time today	Tampilkan waktu layar hari ini
+Show phone use today	Tampilkan waktu layar hari ini
 Allow usage access	Izinkan akses penggunaan
 Show “Developed by” mark	Tampilkan tanda “Dikembangkan oleh”
 Spacing	Jarak
@@ -1012,12 +1009,12 @@ Space at top	Ruang di atas
 Space at bottom	Ruang di bawah
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Tambahkan ruang di atas jika layar kunci Anda menampilkan jam besar, dan ruang di bawah untuk dock aplikasi.
 The {1} colours	Warna {1}
-Screen time is read on this phone only. Nothing is sent anywhere.	Waktu layar hanya dibaca di ponsel ini. Tidak ada yang dikirim ke mana pun.
-To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Launcher di daftar, lalu nyalakan.
+Phone use is read on this phone only. Nothing is sent anywhere.	Waktu layar hanya dibaca di ponsel ini. Tidak ada yang dikirim ke mana pun.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Launcher di daftar, lalu nyalakan.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Terima kasih telah mendukung aplikasi ini.
 This phone	Ponsel ini
-Phone time on the home screen and in reports.	Waktu ponsel di layar utama dan di laporan.
+Phone use on the home screen and in reports.	Waktu ponsel di layar utama dan di laporan.
 The alarm question, also on the lock screen.	Pertanyaan alarm, juga di layar kunci.
 Rings at the exact minute a slot starts.	Berbunyi tepat pada menit sebuah slot dimulai.
 Keeps alarms and backups on time on phones that stop apps.	Menjaga alarm dan cadangan tepat waktu di ponsel yang menghentikan aplikasi.
@@ -1067,13 +1064,13 @@ Almost on: allow Display over other apps below.	Hampir aktif: izinkan Tampilkan 
 Almost on: allow the two things below.	Hampir aktif: izinkan dua hal di bawah.
 Off. Locks and pauses work when you open an app from this home screen.	Mati. Kunci dan jeda berfungsi saat Anda membuka aplikasi dari layar utama ini.
 Turn on alarms so the app can see which slots you keep.	Nyalakan alarm agar aplikasi dapat melihat slot mana yang Anda pertahankan.
-Allow usage access to see your phone time and the apps behind it.	Izinkan akses penggunaan untuk melihat waktu ponsel Anda dan aplikasi di baliknya.
+Allow usage access to see your phone use and the apps behind it.	Izinkan akses penggunaan untuk melihat waktu ponsel Anda dan aplikasi di baliknya.
 You took off {1} on {2} of the last {3} days. Make it shorter, or move it to a quieter time.	Anda menghapus {1} pada {2} dari {3} hari terakhir. Persingkat, atau pindahkan ke waktu yang lebih tenang.
 You renamed {1} to {2} on {3} days. Change it in the routine so the plan matches your day.	Anda mengganti nama {1} menjadi {2} pada {3} hari. Ubah di rutinitas agar rencana sesuai dengan hari Anda.
 You went to sleep about {1} late on average over the last {2} nights. Move bedtime and wake-up later in the app, or start winding down earlier.	Anda tidur rata-rata sekitar {1} terlambat selama {2} malam terakhir. Geser waktu tidur dan bangun lebih lambat di aplikasi, atau mulai bersantai lebih awal.
 You spent {1} on your phone during {2} ({3}% of the block). Keep the phone in another room for that block.	Anda menghabiskan {1} di ponsel selama {2} ({3}% dari blok). Simpan ponsel di ruangan lain selama blok itu.
 You used the phone for {1} in the hour before bed. A screen-free hour helps you fall asleep.	Anda memakai ponsel selama {1} dalam satu jam sebelum tidur. Satu jam tanpa layar membantu Anda tertidur.
-{1} took {2}, {3}% of your phone time. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} memakan {2}, {3}% dari waktu ponsel Anda. Atur batas harian untuknya di Pengaturan > Layar utama, atau di Kesejahteraan Digital Android.
+{1} took {2}, {3}% of your phone use. Set a daily limit for it in Settings > Home screen, or in Android's Digital Wellbeing.	{1} memakan {2}, {3}% dari waktu ponsel Anda. Atur batas harian untuknya di Pengaturan > Layar utama, atau di Kesejahteraan Digital Android.
 an app	sebuah aplikasi
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most. Make it Strict, or give it a daily limit, in Settings > Home screen.	Layar utama menjeda Anda {1} kali dan Anda tetap membuka aplikasi {2} kali; {3} paling menarik Anda. Jadikan Ketat, atau beri batas harian, di Pengaturan > Layar utama.
 You stopped yourself {1} times at the home screen. That is focus working.	Anda menahan diri {1} kali di layar utama. Itu fokus yang bekerja.
@@ -1104,7 +1101,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Setiap slot dapat berbunyi saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur, alarm menanyakan kapan Anda tidur, dan jika Anda butuh waktu lebih, alarm memberi tahu berapa harganya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: two apps. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Pilih aplikasi yang menarik Anda menjauh. Pada waktu fokus, aplikasi itu menunggu beberapa detik sebelum terbuka, dan Anda selalu dapat membukanya tetap. Gratis: dua aplikasi. Pro: jumlah berapa pun, jeda ketat, batas harian, dan jeda menyenangkan: hitungan cepat, kalimat untuk diketik, napas pelan, atau menyebutkan mengapa Anda membukanya.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan aplikasi terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik sebuah kalimat. Gratis: kunci dua aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Atur di pengaturan layar utama.
-A score for each day, phone time by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Skor untuk setiap hari, waktu ponsel per jam dan per aplikasi, target dengan rangkaian hari, dan saran yang jelas. Hari ini dan tiga hari terakhir gratis, dan masing-masing dapat disimpan sebagai PDF. Pro menambahkan setiap hari tersimpan dan tampilan minggu.
+A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Skor untuk setiap hari, waktu ponsel per jam dan per aplikasi, target dengan rangkaian hari, dan saran yang jelas. Hari ini dan tiga hari terakhir gratis, dan masing-masing dapat disimpan sebagai PDF. Pro menambahkan setiap hari tersimpan dan tampilan minggu.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Masuk dengan Google untuk mencadangkan ke ruang pribadi di Drive Anda sendiri, dan memulihkan di ponsel baru. Pengaturan layar utama, rutinitas, dan laporan Anda semuanya ada di dalamnya.
 The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Wallpaper hidup Dinacharya Launcher menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya Launcher meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Apa pun yang masih kurang dari penyiapan tercantum di sini. Anda dapat melewatinya sekarang dan kembali dari Pengaturan.
@@ -1113,7 +1110,7 @@ Next	Berikutnya
 {1} of {2}	{1} dari {2}
 Everything is set	Semuanya sudah diatur
 Your phone is ready.	Ponsel Anda sudah siap.
-Phone today  2h 05m	Ponsel hari ini  2 j 05 mnt
+Phone use today  2h 05m	Ponsel hari ini  2 j 05 mnt
 Wake up	Bangun
 Books	Buku
 Calculator	Kalkulator
@@ -1161,7 +1158,7 @@ All saved days	Semua hari tersimpan
 Weekly view	Tampilan minggu
 Monthly or once, or a short video for a day	Bulanan atau sekali bayar, atau video pendek untuk sehari
 Time, date	Waktu, tanggal
-and phone time	dan waktu ponsel
+and phone use	dan waktu ponsel
 The slot you	Slot yang sedang
 are in	Anda jalani
 Every slot	Setiap slot
@@ -1328,12 +1325,12 @@ The wake-up alarm rang for half an hour. Your schedule was not changed.	Alarm ba
 Made: {1}	Dibuat: {1}
 video:	video:
 videos:	video:
-A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its bell on the Routine tab.	Notifikasi senyap menampilkan pertanyaan di layar dengan tombol Mulai sekarang dan Dalam 10 mnt, tanpa suara dan tanpa getar. Matikan ini agar tidak melihat apa pun untuk slot-slot itu. Setiap slot punya pilihannya sendiri: dering, getar, senyap, atau tidak ada, di bawah loncengnya pada tab Rutinitas.
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Pilih satu slot sebagai alarm awal hari dari loncengnya pada tab Rutinitas. Harus alarm pertama hari itu. Alarm terus berbunyi sampai Anda memulai hari atau menundanya, dan sebelum dapat menunda Anda membaca satu kalimat yang Anda pilih.
+A silent notification puts the question on screen with Start now and In 10 min buttons, with no sound and no vibration. Switch this off to see nothing at all for those slots. Each slot has its own choice: ring, vibration, silent or none, under its alarm switch on the Routine tab.	Notifikasi senyap menampilkan pertanyaan di layar dengan tombol Mulai sekarang dan Dalam 10 mnt, tanpa suara dan tanpa getar. Matikan ini agar tidak melihat apa pun untuk slot-slot itu. Setiap slot punya pilihannya sendiri: dering, getar, senyap, atau tidak ada, di bawah loncengnya pada tab Rutinitas.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day or put it off, and before you can put it off you read a line you chose.	Pilih satu slot sebagai alarm awal hari dari loncengnya pada tab Rutinitas. Harus alarm pertama hari itu. Alarm terus berbunyi sampai Anda memulai hari atau menundanya, dan sebelum dapat menunda Anda membaca satu kalimat yang Anda pilih.
 Shown before you put the start off:  “{1}”	Ditampilkan sebelum Anda menunda awal hari:  “{1}”
 Slots without a sound	Slot tanpa suara
 Ask me about slots set to a silent notification	Tanyakan kepada saya tentang slot yang diatur ke notifikasi senyap
-Start-of-day alarm	Alarm awal hari
+Wake-up alarm	Alarm awal hari
 Put the start off by	Tunda awal hari selama
 Challenge before putting it off	Tantangan sebelum menunda
 No challenge	Tanpa tantangan
@@ -1361,7 +1358,7 @@ ON A BREAK	SEDANG ISTIRAHAT
 Tap it to add a to-do list for it.	Ketuk untuk menambahkan daftar tugas.
 Take a break	Ambil istirahat
 To-do	Daftar tugas
-This slot is taken off, so it has no to-do list	Slot ini dihapus, jadi tidak punya daftar tugas
+This slot is skipped, so it has no to-do list	Slot ini dihapus, jadi tidak punya daftar tugas
 This slot is almost over	Slot ini hampir berakhir
 Until this slot ends	Hingga slot ini berakhir
 How long a break?	Istirahat berapa lama?
@@ -1384,14 +1381,13 @@ Start put off	Mulai ditunda
 Given to the slot before	Diberikan ke slot sebelumnya
 Carried on past its end	Dilanjutkan melewati akhirnya
 Tap to show or hide the apps used in this slot.	Ketuk untuk menampilkan atau menyembunyikan aplikasi yang dipakai di slot ini.
-Phone today	Ponsel hari ini
+Phone use today	Ponsel hari ini
 Apps used most	Aplikasi paling banyak dipakai
 No app used	Tidak ada aplikasi dipakai
 Change the goal	Ubah target
 All your goals	Semua target Anda
 ·   counts today	·   dihitung hari ini
 ·   not today	·   tidak hari ini
-Today only	Hari ini saja
 Every other day	Selang sehari
 On chosen days	Pada hari pilihan
 Any day with this activity	Hari mana pun dengan aktivitas ini
@@ -1423,10 +1419,10 @@ Only for {1}. After that day the usual routine comes back.	Hanya untuk {1}. Sete
 Routine moved to {1}.	Rutinitas dipindahkan ke {1}.
 Delete the routine for {1}?	Hapus rutinitas untuk {1}?
 Deleted the routine for {1}.	Rutinitas untuk {1} dihapus.
-Type {1}. Every kind keeps it.	Jenis {1}. Setiap jenis memilikinya.
+Type {1}. Every category keeps it.	Jenis {1}. Setiap jenis memilikinya.
 {1} slots use it. They keep their name and time and become “Other”.	{1} slot memakainya. Slot itu tetap memiliki nama dan waktunya dan menjadi “Lainnya”.
 When this slot starts: {1}. Tap to change.	Saat slot ini dimulai: {1}. Ketuk untuk mengubah.
-start-of-day alarm, {1}	alarm awal hari, {1}
+wake-up alarm, {1}	alarm awal hari, {1}
 ＋ One day only	＋ Hanya satu hari
 Date	Tanggal
 A routine for one day	Rutinitas untuk satu hari
@@ -1446,10 +1442,10 @@ Notification with ring	Notifikasi dengan dering
 Notification with vibration	Notifikasi dengan getar
 Silent notification	Notifikasi senyap
 No notification	Tanpa notifikasi
-This is the start-of-day alarm: tap to undo	Ini alarm awal hari: ketuk untuk membatalkan
-Make this the start-of-day alarm	Jadikan ini alarm awal hari
-Not the start-of-day alarm any more	Bukan lagi alarm awal hari
-The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.	Alarm awal hari harus menjadi alarm pertama hari itu. Atur dahulu slot sebelumnya ke Tanpa notifikasi.
+This is the wake-up alarm: tap to undo	Ini alarm awal hari: ketuk untuk membatalkan
+Make this the wake-up alarm	Jadikan ini alarm awal hari
+Not the wake-up alarm any more	Bukan lagi alarm awal hari
+The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.	Alarm awal hari harus menjadi alarm pertama hari itu. Atur dahulu slot sebelumnya ke Tanpa notifikasi.
 A list can hold {1} items	Satu daftar dapat memuat {1} item
 Goal: {1}	Target: {1}
 Nothing yet. Add what you want to get done in this slot.	Belum ada. Tambahkan apa yang ingin Anda selesaikan di slot ini.
@@ -1526,13 +1522,13 @@ More	Lebih banyak
 Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. Tap the arrow on a slot for its type, length, alarm and more. The day keeps its length: minutes only move from one slot to another.	Tahan ≡ dan seret untuk memindahkan slot. Geser slot ke kiri untuk menghapusnya, ke kanan untuk menambah satu di bawahnya. Ketuk panah pada slot untuk jenis, panjang, alarm, dan lainnya. Hari tetap sama panjangnya: menit hanya berpindah dari satu slot ke slot lain.
 How to edit slots	Cara mengedit slot
 More tools	Alat lainnya
-Study, Exercise, Meal and the rest, by kind	Belajar, Olahraga, Makan, dan lainnya, menurut jenis
+Study, Exercise, Meal and the rest, by category	Belajar, Olahraga, Makan, dan lainnya, menurut jenis
 Details	Rincian
 details shown. Tap to hide.	rincian ditampilkan. Ketuk untuk menyembunyikan.
 details hidden. Tap to show.	rincian disembunyikan. Ketuk untuk menampilkan.
 expanded	dibuka
 collapsed	dilipat
-Clock, phone screen time, the “Developed by” mark	Jam, waktu layar ponsel, tanda “Dikembangkan oleh”
+Clock, phone use, the “Developed by” mark	Jam, waktu layar ponsel, tanda “Dikembangkan oleh”
 Space at the top and at the bottom	Ruang di atas dan di bawah
 Nothing written down	Belum ada yang dicatat
 Some problems were written down	Beberapa masalah dicatat
@@ -1587,7 +1583,7 @@ Plan now	Rencanakan sekarang
 Leave it	Biarkan
 Enjoy your day off. Your alarms are back tomorrow.	Nikmati hari libur Anda. Alarm Anda kembali besok.
 Your day is off. Plan it now, later, or leave it. Tap to answer.	Hari Anda libur. Rencanakan sekarang, nanti, atau biarkan. Ketuk untuk menjawab.
-No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as taken off. Tomorrow starts as usual.	Tidak ada alarm yang akan berbunyi sepanjang sisa hari ini. Slot yang sedang berjalan berakhir sekarang, dan slot yang akan datang dihitung sebagai libur. Besok dimulai seperti biasa.
+No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. Tomorrow starts as usual.	Tidak ada alarm yang akan berbunyi sepanjang sisa hari ini. Slot yang sedang berjalan berakhir sekarang, dan slot yang akan datang dihitung sebagai libur. Besok dimulai seperti biasa.
 In {1} hours	Dalam {1} jam
 This evening, {1}	Malam ini, {1}
 Take the rest of today off?	Libur sepanjang sisa hari ini?
@@ -1611,7 +1607,7 @@ The next slot	Slot berikutnya
 Take a break first	Istirahat dahulu
 Take the rest of today off	Libur sepanjang sisa hari ini
 That cannot be done now	Itu tidak dapat dilakukan sekarang
-Choose one slot as your start-of-day alarm from its bell on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Pilih satu slot sebagai alarm awal hari dari loncengnya pada tab Rutinitas. Harus alarm pertama hari itu. Alarm terus berbunyi sampai Anda memulai hari, menundanya, atau libur hari ini. Sebelum dapat mematikannya, Anda bisa diminta menyelesaikan hitungan, mengambil jeda, mengguncang ponsel, atau mengetik kalimat, dan Anda melihat kutipan penyemangat.
+Choose one slot as your wake-up alarm from its alarm switch on the Routine tab. It has to be the first alarm of the day. It keeps ringing until you start the day, put it off or take the day off. Before you can turn it off you can be asked to solve a sum, take a pause, shake the phone or type a sentence, and you see a motivating quote.	Pilih satu slot sebagai alarm awal hari dari loncengnya pada tab Rutinitas. Harus alarm pertama hari itu. Alarm terus berbunyi sampai Anda memulai hari, menundanya, atau libur hari ini. Sebelum dapat mematikannya, Anda bisa diminta menyelesaikan hitungan, mengambil jeda, mengguncang ponsel, atau mengetik kalimat, dan Anda melihat kutipan penyemangat.
 Taking the day off silences every alarm for the rest of today. You are asked if you want to plan the day now, later or leave it.	Libur hari ini membisukan setiap alarm sepanjang sisa hari ini. Anda ditanya apakah ingin merencanakan hari sekarang, nanti, atau membiarkannya.
 Today’s quote:  “{1}”{2}	Kutipan hari ini:  “{1}”{2}
 To turn the alarm off and start the day	Untuk mematikan alarm dan memulai hari
@@ -1661,7 +1657,7 @@ Turn off	Matikan
 On until {1}	Nyala hingga {1}
 Off. Next: {1}	Mati. Berikutnya: {1}
 On until you switch it off	Nyala sampai Anda mematikannya
-For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the start-of-day alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Untuk perpustakaan, kelas, atau ujian. Selama mode perpustakaan menyala, setiap alarm aplikasi hanya bergetar, tanpa suara: alarm awal hari, alarm slot, pertanyaan waktu tidur, dan pengatur waktu istirahat. Pertanyaan tetap muncul, dan grup aplikasi yang diatur terkunci dalam mode perpustakaan akan terkunci.
+For the library, a class or an exam. While library mode is on, every alarm of the app only vibrates, with no sound: the wake-up alarm, the slot alarms, the bedtime question and the break timers. The questions still appear, and groups of apps set to lock in library mode are locked.	Untuk perpustakaan, kelas, atau ujian. Selama mode perpustakaan menyala, setiap alarm aplikasi hanya bergetar, tanpa suara: alarm awal hari, alarm slot, pertanyaan waktu tidur, dan pengatur waktu istirahat. Pertanyaan tetap muncul, dan grup aplikasi yang diatur terkunci dalam mode perpustakaan akan terkunci.
 It runs from {1} into the next morning, until {2}.	Berjalan dari {1} sampai pagi berikutnya, hingga {2}.
 Turn it on by itself at fixed hours	Nyalakan sendiri pada jam tetap
 Off, by the clock	Mati, menurut jam
@@ -1672,7 +1668,7 @@ Make the schedule for the rest of today, then save it	Buat jadwal untuk sisa har
 STARTS AT  {1}	DIMULAI PUKUL  {1}
 LIBRARY MODE	MODE PERPUSTAKAAN
 DAY OFF  ·  no alarms	HARI LIBUR  ·  tanpa alarm
-STARTED LATE	DIMULAI TERLAMBAT
+Started late	DIMULAI TERLAMBAT
 RAN LONGER	BERJALAN LEBIH LAMA
 STARTED EARLY	DIMULAI LEBIH AWAL
 FINISHED EARLY	SELESAI LEBIH AWAL
@@ -1720,7 +1716,7 @@ The sun itself is weak when it first rises, and gathers strength and courage as 
 Nothing will work unless you do.	Tidak ada yang akan berhasil kecuali Anda bertindak.
 Happiness depends upon ourselves.	Kebahagiaan bergantung pada diri kita sendiri.
 and	dan
-Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The start-of-day alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a rest, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Setiap slot dapat berdering saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur ia bertanya kapan Anda tidur, dan jika Anda butuh lebih banyak waktu ia memberi tahu berapa biayanya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama. Alarm awal hari dapat meminta hitungan, jeda singkat, guncangan, atau kalimat sebelum berhenti, dan menampilkan kutipan penyemangat. Selesai lebih awal? Ketuk Selesai di Beranda untuk beristirahat, memulai slot berikutnya, atau memulai sesuatu yang baru. Butuh waktu lebih banyak atau lebih sedikit? Ketuk Atur waktu. Mode perpustakaan menjaga setiap alarm tetap senyap, hanya dengan getar.
+Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.	Setiap slot dapat berdering saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur ia bertanya kapan Anda tidur, dan jika Anda butuh lebih banyak waktu ia memberi tahu berapa biayanya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama. Alarm awal hari dapat meminta hitungan, jeda singkat, guncangan, atau kalimat sebelum berhenti, dan menampilkan kutipan penyemangat. Selesai lebih awal? Ketuk Selesai di Beranda untuk beristirahat, memulai slot berikutnya, atau memulai sesuatu yang baru. Butuh waktu lebih banyak atau lebih sedikit? Ketuk Atur waktu. Mode perpustakaan menjaga setiap alarm tetap senyap, hanya dengan getar.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi yang terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik kalimat. Gratis: kunci dua aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Satu grup juga dapat terkunci hanya selama jenis aktivitas seperti Belajar, hanya bila jam dan aktivitas keduanya terpenuhi, atau dalam mode perpustakaan. Atur di pengaturan layar utama.
 Lock by	Kunci berdasarkan
 Time	Waktu
@@ -1766,8 +1762,8 @@ By activity	Menurut aktivitas
 selected	dipilih
 not selected	tidak dipilih
 No activity has run yet.	Belum ada aktivitas yang berjalan.
-1 other slot has not started or was taken off.	1 slot lain belum dimulai atau diliburkan.
-{1} other slots have not started or were taken off.	{1} slot lain belum dimulai atau diliburkan.
+1 other slot has not started or was skipped.	1 slot lain belum dimulai atau diliburkan.
+{1} other slots have not started or were skipped.	{1} slot lain belum dimulai atau diliburkan.
 focus	fokus
 {1}% focus	{1}% fokus
 Phone use was not available	Pemakaian ponsel tidak tersedia
@@ -1784,7 +1780,7 @@ Time in slots	Waktu dalam slot
 Interruptions	Gangguan
 Apps used in these slots	Aplikasi yang dipakai dalam slot-slot ini
 Phone in total	Total ponsel
-{1} of the phone time was in apps chosen for this activity.	{1} dari waktu ponsel ada di aplikasi yang dipilih untuk aktivitas ini.
+{1} of the phone use was in apps chosen for this activity.	{1} dari waktu ponsel ada di aplikasi yang dipilih untuk aktivitas ini.
 Timeline of the slot: no other phone use	Linimasa slot: tidak ada pemakaian ponsel lain
 Timeline of the slot: 1 stretch of other phone use	Linimasa slot: 1 rentang pemakaian ponsel lain
 Timeline of the slot: {1} stretches of other phone use	Linimasa slot: {1} rentang pemakaian ponsel lain
@@ -1822,7 +1818,7 @@ You renamed {1} to {2} on {3} days.	Anda mengganti nama {1} menjadi {2} pada {3}
 You went to sleep about {1} late on average over the last {2} nights.	Anda tidur rata-rata sekitar {1} terlambat selama {2} malam terakhir.
 You spent {1} on your phone during {2} ({3}% of the block).	Anda menghabiskan {1} di ponsel selama {2} ({3}% dari blok).
 You used the phone for {1} in the hour before bed.	Anda memakai ponsel selama {1} dalam satu jam sebelum tidur.
-{1} took {2}, {3}% of your phone time.	{1} memakan {2}, {3}% dari waktu ponsel Anda.
+{1} took {2}, {3}% of your phone use.	{1} memakan {2}, {3}% dari waktu ponsel Anda.
 The home screen paused you {1} times and you opened the app anyway {2} times; {3} pulled you most.	Layar utama menjeda Anda {1} kali dan Anda tetap membuka aplikasi {2} kali; {3} paling menarik Anda.
 You stopped yourself {1} times at the home screen.	Anda menghentikan diri sendiri {1} kali di layar utama.
 {1} of your 24 hours are not planned.	{1} dari 24 jam Anda tidak direncanakan.
@@ -1865,9 +1861,9 @@ more than {1} in a lock	lebih dari {1} dalam satu kunci
 Pauses: more than {1}	Jeda: lebih dari {1}
 Locks: more than {1} in a lock	Kunci: lebih dari {1} dalam satu kunci
 goals	target
-the deeper analysis in Performance	analisis lebih dalam di Kinerja
+the deeper analysis in Insights	analisis lebih dalam di Kinerja
 Goals: a goal for a slot, with its own to-dos	Target: target untuk satu slot, dengan daftar tugasnya sendiri
-Performance: slot analysis, habits, phone use in slots	Kinerja: analisis slot, kebiasaan, pemakaian ponsel dalam slot
+Insights: slot analysis, habits, phone use in slots	Kinerja: analisis slot, kebiasaan, pemakaian ponsel dalam slot
 Deeper analysis	Analisis lebih dalam
 everything in Pro	semua di Pro
 Notes worked out from your last days: where the day slips, what is going well, and one thing to try. Part of Pro.	Catatan dari hari-hari terakhir Anda: di mana hari terasa lolos, apa yang berjalan baik, dan satu hal untuk dicoba. Bagian dari Pro.
@@ -1895,7 +1891,7 @@ Free: {1}, {2}. Pro: groups and strict locks	Gratis: {1}, {2}. Pro: grup dan kun
 Included	Termasuk
 Home screen and live wallpaper of your day	Layar utama dan wallpaper hidup hari Anda
 Slot alarms that ask one question	Alarm slot yang mengajukan satu pertanyaan
-Start-of-day alarm, finish early, breaks, library mode	Alarm awal hari, selesai lebih awal, istirahat, mode perpustakaan
+Wake-up alarm, finish early, breaks, library mode	Alarm awal hari, selesai lebih awal, istirahat, mode perpustakaan
 Backup to your own Google Drive	Cadangan ke Google Drive Anda sendiri
 Home screen and alarms	Layar utama dan alarm
 All free	Semua gratis
@@ -1926,7 +1922,7 @@ Small ads	Iklan kecil
 Routines and looks	Rutinitas dan tampilan
 Free: one routine and one look. Pro: all of them, and no ads	Gratis: satu rutinitas dan satu tampilan. Pro: semuanya, dan tanpa iklan
 Watch {1} short videos	Tonton {1} video pendek
-Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Performance, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Tonton {1} video pendek dan semua di Pro terbuka selama 24 jam: setiap hari tersimpan dan minggu di Kinerja, analisis lebih dalam, lebih banyak jeda dan kunci, rutinitas, target, dan tampilan warna. Tidak ada biaya. Setelah hari berakhir, apa yang Anda atur dengannya kembali ke versi gratis (Pro menyimpannya selamanya).
+Watch {1} short videos and everything in Pro is open for 24 hours: every saved day and the week in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).	Tonton {1} video pendek dan semua di Pro terbuka selama 24 jam: setiap hari tersimpan dan minggu di Kinerja, analisis lebih dalam, lebih banyak jeda dan kunci, rutinitas, target, dan tampilan warna. Tidak ada biaya. Setelah hari berakhir, apa yang Anda atur dengannya kembali ke versi gratis (Pro menyimpannya selamanya).
 Everything the app does, Free and Pro side by side, in groups you open one at a time.	Semua yang dilakukan aplikasi, Gratis dan Pro berdampingan, dalam grup yang Anda buka satu per satu.
 Compare Free and Pro	Bandingkan Gratis dan Pro
 {1}\n\nOr watch {2} short videos and use everything in Pro free for a day.	{1}\n\nAtau tonton {2} video pendek dan pakai semua di Pro gratis selama sehari.
@@ -1942,7 +1938,7 @@ Free: the home screen, alarms, to-dos, today's report, one paused app and one lo
 Or watch {1} short videos and everything in Pro is open for a day. What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side.	Atau tonton {1} video pendek dan semua di Pro terbuka selama sehari. Apa yang Anda atur dengannya kembali ke versi gratis saat hari berakhir. Layar terakhir menampilkan semuanya berdampingan.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.	Pilih aplikasi yang menarik Anda dari fokus. Pada waktu fokus aplikasi itu menunggu beberapa detik sebelum terbuka, dan Anda selalu dapat tetap membukanya. Gratis: satu aplikasi. Pro: jumlah berapa pun, jeda ketat, batas harian, dan jeda menyenangkan: hitungan cepat, kalimat untuk diketik, napas pelan, atau menyebutkan alasan membukanya.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings.	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi yang terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik kalimat. Gratis: satu kunci dengan satu aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Satu grup juga dapat terkunci hanya selama jenis aktivitas seperti Belajar, hanya bila jam dan aktivitas keduanya terpenuhi, atau dalam mode perpustakaan. Atur di pengaturan layar utama.
-A score for today, phone time by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Skor untuk hari ini, waktu ponsel per jam dan per aplikasi, dan saran yang jelas, dengan PDF untuk disimpan atau dibagikan. Laporan hari ini gratis. Pro menambahkan setiap hari tersimpan, tampilan mingguan, analisis slot demi slot dan kartu kebiasaan, serta target: atur satu untuk slot, beri daftar tugasnya sendiri, dan pantau rangkaiannya.
+A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.	Skor untuk hari ini, waktu ponsel per jam dan per aplikasi, dan saran yang jelas, dengan PDF untuk disimpan atau dibagikan. Laporan hari ini gratis. Pro menambahkan setiap hari tersimpan, tampilan mingguan, analisis slot demi slot dan kartu kebiasaan, serta target: atur satu untuk slot, beri daftar tugasnya sendiri, dan pantau rangkaiannya.
 Alarms and to-dos	Alarm dan tugas
 1 paused app	1 aplikasi dijeda
 1 locked app	1 aplikasi terkunci
@@ -2144,13 +2140,13 @@ Tap a feature to read what it does and how to set it up. The button under it ope
 Home screen and wallpaper	Layar utama dan wallpaper
 Your day is your home screen: the time, the date and every slot, with the slot you are in highlighted. Swipe up for all apps, down for notifications, left for the camera and right for the phone. Set it up: in Settings > Home screen, make it your home app and confirm the wallpaper once. Shortcut changes the left and right swipes, App list changes the list, and Hidden apps keeps apps out of it.	Hari Anda adalah layar utama Anda: jam, tanggal, dan setiap slot, dengan slot yang sedang berjalan disorot. Geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, ke kiri untuk kamera, dan ke kanan untuk telepon. Pengaturan: di Pengaturan > Layar utama, jadikan aplikasi utama Anda dan konfirmasi wallpaper sekali. Pintasan mengubah geseran kiri dan kanan, Daftar aplikasi mengubah daftar, dan Aplikasi tersembunyi menyembunyikan aplikasi darinya.
 Routine and slots	Rutinitas dan slot
-Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, type, sub type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Rutinitas Anda adalah daftar slot yang selalu berjumlah 24 jam. Ketuk slot untuk mengubah nama, jenis, subjenis, dan panjangnya. Perpanjang, tambah, atau hapus slot dan menitnya berasal dari, atau kembali ke, Tidur, yang tetap berada di antara 4 dan 12 jam. Bangun dan Tidur selalu ada, dan satu slot minimal 5 menit. Pengaturan: buka tab Rutinitas dan pilih waktu mulai Anda. Seret ≡ untuk memindahkan slot, geser ke kiri untuk menghapus, geser ke kanan untuk menambah satu di bawahnya.
+Your routine is a list of slots that always adds up to 24 hours. Tap a slot to change its name, category, activity type and length. Lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Set it up: open the Routine tab and pick your start time. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below.	Rutinitas Anda adalah daftar slot yang selalu berjumlah 24 jam. Ketuk slot untuk mengubah nama, jenis, subjenis, dan panjangnya. Perpanjang, tambah, atau hapus slot dan menitnya berasal dari, atau kembali ke, Tidur, yang tetap berada di antara 4 dan 12 jam. Bangun dan Tidur selalu ada, dan satu slot minimal 5 menit. Pengaturan: buka tab Rutinitas dan pilih waktu mulai Anda. Seret ≡ untuk memindahkan slot, geser ke kiri untuk menghapus, geser ke kanan untuk menambah satu di bawahnya.
 Weekend, exam and one-day routines	Rutinitas akhir pekan, ujian, dan satu hari
 Keep a different routine for weekends, exam days, or just tomorrow. Alarms, the home screen and reports follow the right one each day. Set it up: on the Routine tab, add another routine and tap the days it is used on, or add a routine for one day. Extra routines are part of Pro.	Simpan rutinitas berbeda untuk akhir pekan, hari ujian, atau hanya besok. Alarm, layar utama, dan laporan mengikuti yang tepat setiap hari. Pengaturan: di tab Rutinitas, tambahkan rutinitas lain dan ketuk hari pemakaiannya, atau tambahkan rutinitas untuk satu hari. Rutinitas tambahan adalah bagian dari Pro.
-Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The start-of-day alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Setiap slot dapat berdering, bergetar, menampilkan notifikasi senyap, atau tidak melakukan apa-apa saat dimulai, dan menanyakan apakah Anda melanjutkan atau mengubah rencana. Alarm awal hari terus berdering sampai Anda memulai hari, dengan tantangan opsional. Pada waktu tidur ia menanyakan kapan Anda benar-benar tidur. Pengaturan: nyalakan alarm dari kartu Alarm di Beranda, lalu buka Pengaturan > Alarm. Daftar periksa menunjukkan apa pun yang kurang, dan alarm uji berdering dalam 10 detik.
-When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its type and sub type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Saat slot dimulai, atau dari kartu di Beranda, ketuk Ubah rencana dan pilih salah satu: ganti slot dengan hal lain (pilih jenis dan subjenisnya), lanjutkan slot sebelumnya, atau tukar dengan slot lain, berdasarkan nama atau tempat dan waktu. Ubah beberapa menit saja, atau seluruh slot. Sisa slot kembali ke rencana tersimpan Anda. Pengaturan: tidak ada yang perlu dinyalakan, dan rutinitas tersimpan Anda tidak diubah.
+Each slot can ring, vibrate, show a silent notification or do nothing when it starts, and it asks if you are continuing or changing the plan. The wake-up alarm keeps ringing until you start your day, with an optional challenge. At bedtime it asks when you really went to sleep. Set it up: turn alarms on from the Alarms card on Home, then open Settings > Alarms. The checklist shows anything that is missing, and the test alarm rings in 10 seconds.	Setiap slot dapat berdering, bergetar, menampilkan notifikasi senyap, atau tidak melakukan apa-apa saat dimulai, dan menanyakan apakah Anda melanjutkan atau mengubah rencana. Alarm awal hari terus berdering sampai Anda memulai hari, dengan tantangan opsional. Pada waktu tidur ia menanyakan kapan Anda benar-benar tidur. Pengaturan: nyalakan alarm dari kartu Alarm di Beranda, lalu buka Pengaturan > Alarm. Daftar periksa menunjukkan apa pun yang kurang, dan alarm uji berdering dalam 10 detik.
+When a slot starts, or from the card on Home, tap Change plan and choose one: replace the slot with something else (pick its category and activity type), continue the previous slot, or swap it with another slot, by name or by place and time. Change a few minutes only, or the whole slot. The rest of the slot goes back to your saved plan. Set it up: nothing to turn on, and your saved routine is not changed.	Saat slot dimulai, atau dari kartu di Beranda, ketuk Ubah rencana dan pilih salah satu: ganti slot dengan hal lain (pilih jenis dan subjenisnya), lanjutkan slot sebelumnya, atau tukar dengan slot lain, berdasarkan nama atau tempat dan waktu. Ubah beberapa menit saja, atau seluruh slot. Sisa slot kembali ke rencana tersimpan Anda. Pengaturan: tidak ada yang perlu dinyalakan, dan rutinitas tersimpan Anda tidak diubah.
 Breaks and finishing early	Istirahat dan selesai lebih awal
-Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a rest, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Ambil istirahat dengan − dan +, atau sampai slot berakhir, dan ketuk Kembali bekerja untuk mengakhirinya. Untuk menyelesaikan slot lebih awal, ketuk Selesai: istirahat, mulai slot berikutnya sekarang, atau mulai aktivitas baru. Untuk mengubah lama slot hari ini, ketuk Atur waktu dan ambil menitnya dari slot berikutnya, atau berikan ke satu slot. Pengaturan: semua ini ada di bawah slot yang sedang berjalan, di tab Beranda.
+Take a break with − and +, or until the slot ends, and tap Back to work to end it. To finish a slot early, tap Finish: take a break, start the next slot now, or begin a new activity. To change how long today's slot runs, tap Adjust time and take the minutes from a later slot, or give them to one. Set it up: all of these are under the slot that is going on, on the Home tab.	Ambil istirahat dengan − dan +, atau sampai slot berakhir, dan ketuk Kembali bekerja untuk mengakhirinya. Untuk menyelesaikan slot lebih awal, ketuk Selesai: istirahat, mulai slot berikutnya sekarang, atau mulai aktivitas baru. Untuk mengubah lama slot hari ini, ketuk Atur waktu dan ambil menitnya dari slot berikutnya, atau berikan ke satu slot. Pengaturan: semua ini ada di bawah slot yang sedang berjalan, di tab Beranda.
 To-dos and goals	Tugas dan target
 Give a slot its own to-do list. Tasks can repeat, and they show on your home screen while the slot runs. A daily goal for a slot fills up as you keep slots of that type, and days in a row make a streak. Set it up: add tasks under the slot on the Home tab, and set goals on the Insights tab with the + button. Goals are part of Pro.	Beri slot daftar tugasnya sendiri. Tugas dapat berulang, dan tampil di layar utama Anda selama slot berjalan. Target harian untuk satu slot terisi saat Anda mempertahankan slot jenis itu, dan hari berturut-turut membentuk rangkaian. Pengaturan: tambahkan tugas di bawah slot pada tab Beranda, dan atur target di tab Wawasan dengan tombol +. Target adalah bagian dari Pro.
 Pick the apps that pull you away. During focus time they wait a few seconds before they open, and Open anyway is always there. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths, or saying why. Set it up: Settings > Focus and locks > Focus.	Pilih aplikasi yang menarik Anda dari fokus. Pada waktu fokus aplikasi itu menunggu beberapa detik sebelum terbuka, dan Tetap buka selalu ada. Pro menambahkan jeda ketat, batas harian, jumlah aplikasi berapa pun, dan jeda menyenangkan: hitungan cepat, kalimat, napas pelan, atau menyebutkan alasan. Pengaturan: Pengaturan > Fokus dan kunci > Fokus.
@@ -2162,7 +2158,7 @@ Every day gets a score, with your time by activity type and by app. Today's repo
 Backup and restore	Cadangan dan pemulihan
 Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. Set it up: open the Backup tab.	Masuk dengan Google untuk mencadangkan rutinitas, pengaturan, tugas, dan laporan Anda ke ruang pribadi di Google Drive Anda sendiri. Pilih Harian, Mingguan, atau Bulanan; perubahan juga dicadangkan beberapa menit kemudian. Di ponsel baru, masuk dan ketuk Pulihkan. Pengaturan: buka tab Cadangan.
 Look, theme and language	Tampilan, tema, dan bahasa
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone time and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Pilih Terang, Malam, atau Otomatis untuk poster hari Anda, dan tampilan warna: Hijau kebiruan gratis dan Pro menambahkan sisanya. Anda juga dapat mengubah jam, waktu ponsel, dan jarak. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Pengaturan: Pengaturan > Layar utama > Tampilan layar utama, dan Pengaturan > Bahasa.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Home screen > Home screen look, and Settings > Language.	Pilih Terang, Malam, atau Otomatis untuk poster hari Anda, dan tampilan warna: Hijau kebiruan gratis dan Pro menambahkan sisanya. Anda juga dapat mengubah jam, waktu ponsel, dan jarak. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Pengaturan: Pengaturan > Layar utama > Tampilan layar utama, dan Pengaturan > Bahasa.
 Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Gratis mencakup layar utama, alarm, tugas, laporan hari ini, satu aplikasi dijeda, dan satu aplikasi terkunci, dengan iklan kecil di beberapa layar dasbor. Pro menghapus iklan dan membuka target, setiap hari tersimpan, lebih banyak jeda dan kunci, rutinitas tambahan, dan semua tampilan warna. Bila ditawarkan, Anda dapat mencoba Pro dahulu: tonton beberapa video pendek dan semua di Pro terbuka selama sehari. Pengaturan: kartu Pro di bagian atas Pengaturan.
 Permissions and problem report	Izin dan laporan masalah
 Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. Set it up: Settings > Permissions, or Check phone settings. If something goes wrong, copy the problem report from Help and send it to the developer.	Alarm, wallpaper, dan kunci memerlukan beberapa izin: notifikasi, alarm tepat waktu, layar alarm di atas layar kunci, Akses penggunaan, dan Tampilkan di atas aplikasi lain. Daftar periksa menunjukkan apa yang kurang. Pengaturan: Pengaturan > Izin, atau Periksa pengaturan ponsel. Jika ada yang salah, salin laporan masalah dari Bantuan dan kirim ke pengembang.
@@ -2173,7 +2169,7 @@ Set your wake-up time and shape the day into slots: Study, Rest, Meals and more.
 When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.	Saat slot dimulai, ketuk Ubah rencana. Ganti slot dengan hal lain, lanjutkan slot sebelumnya, atau tukar dengan slot lain, berdasarkan nama atau tempat dan waktu. Ubah beberapa menit saja, atau seluruh slot. Sisa slot kembali ke rencana tersimpan Anda, dan rutinitas tersimpan Anda tidak pernah diubah.
 Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.	Ambil istirahat dengan − dan +, atau sampai slot berakhir, dan akhiri lebih awal saat Anda siap. Beri slot daftar tugasnya sendiri: tugas dapat berulang, dan tampil di layar utama Anda selama slot berjalan. Atur target harian untuk satu slot dan jaga rangkaiannya.
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi yang terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik kalimat. Gratis: satu kunci dengan satu aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Satu grup juga dapat terkunci hanya selama jenis aktivitas seperti Belajar, hanya bila jam dan aktivitas keduanya terpenuhi, atau dalam mode perpustakaan. Atur di pengaturan layar utama. Kunci kuat membuat setiap kunci berlaku dari mana pun aplikasi dibuka.
-Choose Light, Night or Auto for your day poster, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Pilih Terang, Malam, atau Otomatis untuk poster hari Anda, dan tampilan warna: Hijau kebiruan gratis dan Pro menambahkan sisanya. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Mode perpustakaan dan aturan senyap menjaga ponsel Anda senyap pada slot yang Anda pilih. Pengaturan > Panduan fitur menjelaskan setiap fitur dan cara mengaturnya.
+Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Pilih Terang, Malam, atau Otomatis untuk poster hari Anda, dan tampilan warna: Hijau kebiruan gratis dan Pro menambahkan sisanya. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Mode perpustakaan dan aturan senyap menjaga ponsel Anda senyap pada slot yang Anda pilih. Pengaturan > Panduan fitur menjelaskan setiap fitur dan cara mengaturnya.
 Every feature, and how to set it up	Setiap fitur, dan cara mengaturnya
 Whole slot	Seluruh slot
 10 min	10 mnt
@@ -2202,7 +2198,6 @@ Finish “{1}”?	Selesaikan “{1}”?
 “{1}” was to end at {2}. “{3}” still ends at {4}, so it gets the time that is left.	“{1}” seharusnya berakhir pukul {2}. “{3}” masih berakhir pukul {4}, jadi ia mendapat waktu yang tersisa.
 Yes, finish	Ya, selesaikan
 Start “{1}”	Mulai “{1}”
-Take a rest	Istirahat
 New activity	Aktivitas baru
 Start rest	Mulai istirahat
 You have {1} min left in “{2}”.	Anda punya {1} mnt tersisa di “{2}”.
@@ -2223,7 +2218,7 @@ Keep it going until a time you choose. Then “{1}” starts.	Teruskan sampai wa
 “{1}” goes on until {2}. Then “{3}” starts.	“{1}” berlanjut sampai {2}. Lalu “{3}” mulai.
 whole slot	seluruh slot
 {1} min from now	{1} mnt dari sekarang
-Rest first	Istirahat dulu
+Break first	Istirahat dulu
 Rest for a while, then “{1}” starts. I will ask again then.	Istirahatlah sebentar, lalu “{1}” mulai. Saya akan bertanya lagi saat itu.
 Replace	Ganti
 Swap	Tukar
@@ -2247,18 +2242,18 @@ Sub type	Subjenis
 Swapped with {1}	Ditukar dengan {1}
 {1} for {2} min, then back to the plan	{1} selama {2} mnt, lalu kembali ke rencana
 App colours	Warna aplikasi
-Graphite & Amber	Graphite & Amber
+Charcoal & Amber	Graphite & Amber
 White & Black	Putih & Hitam
 Dark glass with warm amber	Kaca gelap dengan ambar hangat
 Light and clean, with black	Terang dan bersih, dengan hitam
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	Pilih tampilan seluruh aplikasi. Wallpaper punya tampilan Terang, Malam, dan Otomatis sendiri, di bawah Tampilan layar utama.
 White & Black is part of Pro.	Putih & Hitam termasuk dalam Pro.
 The White & Black look of the app	Tampilan Putih & Hitam aplikasi
-Choose how the whole app looks: Graphite & Amber, dark glass with warm amber, or White & Black, a light look with black. Graphite & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Pilih tampilan seluruh aplikasi: Graphite & Amber, kaca gelap dengan ambar hangat, atau Putih & Hitam, tampilan terang dengan hitam. Graphite & Amber gratis. Putih & Hitam termasuk dalam Pro, atau gratis selama sehari jika Anda menonton video singkat. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi.
-Graphite & Amber, selected	Graphite & Amber, dipilih
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Pilih tampilan seluruh aplikasi: Graphite & Amber, kaca gelap dengan ambar hangat, atau Putih & Hitam, tampilan terang dengan hitam. Graphite & Amber gratis. Putih & Hitam termasuk dalam Pro, atau gratis selama sehari jika Anda menonton video singkat. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi.
+Charcoal & Amber, selected	Graphite & Amber, dipilih
 White & Black, selected	Putih & Hitam, dipilih
 White & Black, part of Pro	Putih & Hitam, termasuk Pro
-Graphite & Amber and White & Black	Graphite & Amber dan Putih & Hitam
+Charcoal & Amber and White & Black	Graphite & Amber dan Putih & Hitam
 Start time	Waktu mulai
 End time	Waktu selesai
 Hour	Jam
@@ -2278,11 +2273,11 @@ Its full length: {1}	Durasi penuhnya: {1}
 “{1}” for {2} min, then “{3}”	“{1}” selama {2} mnt, lalu “{3}”
 Quiet until 9:00	Senyap sampai 9:00
 Day alarms	Alarm harian
-Phone time and app limits	Waktu ponsel dan batas aplikasi
+Phone use and app limits	Waktu ponsel dan batas aplikasi
 Pause and lock apps	Jeda dan kunci aplikasi
 Quiet phone	Ponsel senyap
 Rings when each part of your day begins and asks one quick question.	Berbunyi saat tiap bagian hari Anda dimulai dan mengajukan satu pertanyaan singkat.
-See where your phone time goes, and set a daily limit for any app.	Lihat ke mana waktu ponsel Anda pergi, dan atur batas harian untuk aplikasi apa pun.
+See where your phone use goes, and set a daily limit for any app.	Lihat ke mana waktu ponsel Anda pergi, dan atur batas harian untuk aplikasi apa pun.
 A pause before the apps that pull you away, and a lock when you need to focus.	Jeda sebelum aplikasi yang menarik perhatian Anda, dan kunci saat Anda perlu fokus.
 Your whole day on the home screen and lock screen, with nothing else on it.	Seluruh hari Anda di layar utama dan layar kunci, tanpa yang lain.
 Silences your phone for the hours and slots you choose.	Membisukan ponsel Anda pada jam dan slot yang Anda pilih.
@@ -2369,7 +2364,7 @@ Phone, emergency calls, Settings and Dinacharya are never locked.	Telepon, pangg
 Make it your home app, and the wallpaper. You can switch back to your old one any time	Jadikan aplikasi layar utama Anda, dan wallpaper. Anda bisa kembali ke yang lama kapan saja
 This is your day. The card shows what is on now. Break, Change plan and Adjust time on it change today only; your saved routine stays as it is.	Ini hari Anda. Kartu menunjukkan apa yang sedang berlangsung. Istirahat, Ubah rencana, dan Atur waktu hanya mengubah hari ini; rutinitas tersimpan Anda tetap seperti semula.
 This is your saved routine. A change here stays until you change it again. To change just today, use Change plan on Home.	Ini rutinitas tersimpan Anda. Perubahan di sini bertahan sampai Anda mengubahnya lagi. Untuk mengubah hanya hari ini, gunakan Ubah rencana di Beranda.
-Here you see how your days went: what was done, what was missed, and where your phone time went.	Di sini Anda melihat bagaimana hari-hari Anda berjalan: apa yang selesai, apa yang terlewat, dan ke mana waktu ponsel Anda pergi.
+Here you see how your days went: what was done, what was missed, and where your phone use went.	Di sini Anda melihat bagaimana hari-hari Anda berjalan: apa yang selesai, apa yang terlewat, dan ke mana waktu ponsel Anda pergi.
 A backup keeps your routine and your days in your own Google Drive, so a new phone can start where this one stopped.	Cadangan menyimpan rutinitas dan hari-hari Anda di Google Drive Anda sendiri, sehingga ponsel baru dapat melanjutkan dari tempat ponsel ini berhenti.
 Nothing here is final. Alarms, locks and the home screen each have their own section, and each can be changed or switched off.	Tidak ada yang final di sini. Alarm, kunci, dan layar utama masing-masing punya bagian sendiri, dan masing-masing dapat diubah atau dimatikan.
 Got it	Mengerti

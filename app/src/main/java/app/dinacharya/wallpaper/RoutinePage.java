@@ -277,9 +277,9 @@ final class RoutinePage extends Page {
         body.addView(rowsBox, wide(2));
         dragger = new RowDragger(rowsBox, scroll, dp(10), dp(80), dp(30), (from, to) -> moveSlot(from, to));
         // Activity types (shared by all routines).
-        LinearLayout types = Expander.card(a, body, "Activity types", "Give a slot a type", "Study, Exercise, Meal and the rest, by kind",
+        LinearLayout types = Expander.card(a, body, "Activity types", "Give a slot a type", "Study, Exercise, Meal and the rest, by category",
                 "routine_types", false).body;
-        types.addView(label("A type is a kind of activity inside a main kind, for example Study inside Task. "
+        types.addView(label("An activity type is a kind of activity inside a category, for example Study inside Task. "
                 + "Pick it on any slot. The home screen shows it under the slot's name; reports and goals count it. "
                 + "Tap a type to remove it.", 13, Ui.MUTED, false), wide(4));
         typesBox = column();
@@ -332,7 +332,7 @@ final class RoutinePage extends Page {
         card.setPadding(dp(16), dp(14), dp(16), dp(14));
         card.setBackground(Ui.box(a, Ui.AMBER_SOFT, Ui.AMBER, 20));
         card.addView(label("Alarms are off", 16, Ui.INK, true));
-        card.addView(label("The bells on the slots below will not ring until you turn alarms on.", 13, Ui.MUTED, false), wide(4));
+        card.addView(label("The alarms on the slots below will not ring until you turn alarms on.", 13, Ui.MUTED, false), wide(4));
         card.addView(button("Turn on alarms", true, v -> a.extras.enableAlarms()), wide(10));
         alarmBanner.addView(card, wide(0));
     }
@@ -340,7 +340,7 @@ final class RoutinePage extends Page {
     private void askTurnOnAlarms() {
         new DBuilder(a)
                 .setTitle("Alarms are off")
-                .setMessage("Turn them on so the bells on your slots ring when a slot starts?")
+                .setMessage("Turn them on so the alarms on your slots ring when a slot starts?")
                 .setPositiveButton("Turn on", (d, w) -> a.extras.enableAlarms())
                 .setNegativeButton("Not now", null)
                 .show();
@@ -764,7 +764,7 @@ final class RoutinePage extends Page {
                 TextView c = chip(s.name, false, (col & 0x00FFFFFF) | 0x3D000000, v -> confirmRemoveType(s));
                 c.setCompoundDrawablePadding(dp(8));
                 c.setCompoundDrawablesWithIntrinsicBounds(dotDrawable(col), null, null, null);
-                c.setContentDescription(Routine.isOther(s.name) ? "Type " + s.name + ". Every kind keeps it."
+                c.setContentDescription(Routine.isOther(s.name) ? "Type " + s.name + ". Every category keeps it."
                         : "Type " + s.name + ". Tap to remove.");
                 LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(WRAP, WRAP);
                 p.rightMargin = dp(8);
@@ -1091,7 +1091,7 @@ final class RoutinePage extends Page {
     private static String alertName(Routine.Block b) {
         String n = b.alert == Routine.ALERT_RING ? "notification with ring" : b.alert == Routine.ALERT_VIBRATE ? "notification with vibration"
                 : b.alert == Routine.ALERT_SILENT ? "silent notification" : "no notification";
-        return b.wake ? "start-of-day alarm, " + n : n;
+        return b.wake ? "wake-up alarm, " + n : n;
     }
 
     /** What happens when this slot starts: ring, vibration only, a silent notification or nothing; and whether it is the start-of-day alarm. */
@@ -1103,7 +1103,7 @@ final class RoutinePage extends Page {
         final Routine r = sched();
         boolean sounds = b.sounds();
         if (sounds && r.blocks.indexOf(b) >= 0) {
-            gm.add(200, b.wake ? "This is the start-of-day alarm: tap to undo" : "Make this the start-of-day alarm");
+            gm.add(200, b.wake ? "This is the wake-up alarm: tap to undo" : "Make this the wake-up alarm");
         }
         gm.show(id -> {
             if (id >= 100 && id < 100 + modes.length) {
@@ -1116,11 +1116,11 @@ final class RoutinePage extends Page {
                 int at = r.blocks.indexOf(b);
                 if (b.wake) {
                     r.setWake(at, false);
-                    afterAlertChange(bell, b, "Not the start-of-day alarm any more");
+                    afterAlertChange(bell, b, "Not the wake-up alarm any more");
                 } else if (r.setWake(at, true)) {
-                    afterAlertChange(bell, b, "Start-of-day alarm");
+                    afterAlertChange(bell, b, "Wake-up alarm");
                 } else {
-                    a.toastText("The start-of-day alarm has to be the first alarm of the day. Set the slots before it to No notification first.");
+                    a.toastText("The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.");
                 }
             }
         });

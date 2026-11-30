@@ -82,7 +82,7 @@ public class PlanScreenTest {
         ok("the home screen and the to-dos are free", groups.get(0).allFree() && groups.get(1).allFree()
                 && groups.get(0).name.startsWith("Home") && groups.get(1).name.equals("To-dos"));
         PlanTable.Group perf = groups.get(2), goals = groups.get(3), pause = groups.get(4), lock = groups.get(5);
-        ok("only today's report is free in Performance", perf.name.equals("Performance") && perf.rows.get(0).inFree() && perf.rows.get(0).same()
+        ok("only today's report is free in Performance", perf.name.equals("Insights") && perf.rows.get(0).inFree() && perf.rows.get(0).same()
                 && perf.rows.size() == 6 && !perf.rows.get(1).inFree() && !perf.rows.get(2).inFree() && !perf.rows.get(3).inFree()
                 && !perf.rows.get(4).inFree() && !perf.rows.get(5).inFree());
         boolean goalsPro = goals.name.equals("Goals");

@@ -157,7 +157,7 @@ final class SlotCards {
 
         int more = SlotReport.others(r);
         if (more > 0) {
-            card.addView(note(c, more == 1 ? "1 other slot has not started or was taken off." : more + " other slots have not started or were taken off."),
+            card.addView(note(c, more == 1 ? "1 other slot has not started or was skipped." : more + " other slots have not started or were skipped."),
                     Ui.wide(c, 12));
         }
         return card;
@@ -250,7 +250,7 @@ final class SlotCards {
         body.addView(pair(c, tile(c, "Phone in total", SlotReport.dur(s.phoneMs), Ui.INK),
                 tile(c, "Other phone use", SlotReport.dur(s.offMs()), s.offMs() > 0 ? Ui.RED : Ui.INK)), Ui.wide(c, 8));
         if (s.partMs > 0) {
-            body.addView(note(c, SlotReport.dur(s.partMs) + " of the phone time was in apps chosen for this activity."), Ui.wide(c, 8));
+            body.addView(note(c, SlotReport.dur(s.partMs) + " of the phone use was in apps chosen for this activity."), Ui.wide(c, 8));
         }
     }
 

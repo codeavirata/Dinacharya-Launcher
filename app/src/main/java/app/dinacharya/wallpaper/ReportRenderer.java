@@ -429,7 +429,7 @@ final class ReportRenderer {
             else if (row.status == DayReport.UNANSWERED) { none++; tracked++; }
         }
         String planNote = r.planKept >= 0
-                ? kept + " kept, " + changed + " changed, " + off + " taken off, " + none + " not answered, out of " + tracked + " slots."
+                ? kept + " kept, " + changed + " changed, " + off + " skipped, " + none + " not answered, out of " + tracked + " slots."
                 : (r.alarmsOn ? "No slot has been answered yet." : "Turn on alarms to measure this.");
         scoreRow("Plan kept", "40%", r.planKept, planNote);
 
@@ -814,7 +814,7 @@ final class ReportRenderer {
         y = top + h + 36;
         rule();
 
-        eyebrow("Phone time per day");
+        eyebrow("Phone use per day");
         long maxMs = 60 * 60000L;
         for (DayReport d : w.days) if (d.phoneKnown) maxMs = Math.max(maxMs, d.phoneMs);
         float bt = y + 14;

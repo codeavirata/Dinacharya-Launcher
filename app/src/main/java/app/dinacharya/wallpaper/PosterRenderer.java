@@ -393,7 +393,7 @@ final class PosterRenderer {
         return wTag;
     }
 
-    /** "Phone today": the total on the left and a bar for each hour of the day on the right. */
+    /** "Phone use today": the total on the left and a bar for each hour of the day on the right. */
     private float screenBlock(Canvas c, int w, float u, float top, Palette pal, ScreenTime.Result s,
                               int nowHour, boolean h24) {
         float m = 56 * u;
@@ -699,7 +699,7 @@ final class PosterRenderer {
         float titleX = chipL + chip + 18 * u;
         float titleSize = (kind == Routine.TASK ? 38f : 35f) * unit;
         String title = sl.block.title.isEmpty() ? "Untitled" : sl.block.title;
-        String tag = skipped ? "TAKEN OFF" : (liveTag(sl.block.live) != null ? liveTag(sl.block.live) : (renamed ? "TODAY ONLY" : null));
+        String tag = skipped ? "Skipped" : (liveTag(sl.block.live) != null ? liveTag(sl.block.live) : (renamed ? "Today only" : null));
         float tagSize = 19 * unit;
         float tagW = tag == null ? 0 : measure(tag, tagSize, BOLD, 0.1f) + tagSize * 1.24f + 14 * u;
         title = fit(title, titleSize, MED, durRight - durW - 16 * u - titleX - tagW);
@@ -872,7 +872,7 @@ final class PosterRenderer {
     /** The small tag on a part of the day that changed today, or null. */
     private static String liveTag(int live) {
         switch (live) {
-            case Routine.LIVE_LATE: return "STARTED LATE";
+            case Routine.LIVE_LATE: return "Started late";
             case Routine.LIVE_CARRIED: return "RAN LONGER";
             case Routine.LIVE_EARLY: return "STARTED EARLY";
             case Routine.LIVE_CUT: return "FINISHED EARLY";
@@ -1226,10 +1226,10 @@ final class PosterRenderer {
 
     /** The tag on a part of the day that changed today, or null. */
     private static String skyTag(Routine.Slot sl) {
-        if (sl.block.skipped) return "TAKEN OFF";
+        if (sl.block.skipped) return "Skipped";
         String live = liveTag(sl.block.live);
         if (live != null) return live;
-        return sl.block.changed ? "TODAY ONLY" : null;
+        return sl.block.changed ? "Today only" : null;
     }
 
     /** What the slot going on says under its title. */
