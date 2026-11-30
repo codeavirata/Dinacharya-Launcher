@@ -486,10 +486,28 @@ final class RoutinePage extends Page {
         List<String> names = new ArrayList<>();
         names.add("Wake-up and sleep only");
         for (Routine r : m.all()) names.add("Copy of “" + r.name + "”");
+        final int firstTemplate = names.size();   // from here on, the ready-made templates
+        for (int t = 0; t < RoutineTemplates.count(); t++) names.add("Template: " + RoutineTemplates.name(t));
         ArrayAdapter<String> ad = Lang.adapter(a, android.R.layout.simple_spinner_item, names);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         from.setAdapter(ad);
         from.setSelection(0);
+        final String defaultName = name.getText().toString();
+        final String[] autoName = {defaultName};   // the name the sheet filled in itself, so a name the person typed is never replaced
+        from.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(android.widget.AdapterView<?> parent, View v, int pos, long id) {
+                String target = pos >= firstTemplate ? RoutineTemplates.name(pos - firstTemplate) : defaultName;
+                if (name.getText().toString().equals(autoName[0])) {
+                    name.setText(target);
+                    autoName[0] = target;
+                }
+            }
+
+            @Override
+            public void onNothingSelected(android.widget.AdapterView<?> parent) {
+            }
+        });
         from.setOnTouchListener((v, e) -> {
             touchedFrom[0] = true;
             return false;
@@ -604,7 +622,7 @@ final class RoutinePage extends Page {
                 .setCustomTitle(titleRow)
                 .setView(box)
                 .setPositiveButton("Create routine", (dlg, w) -> {
-                    int src = Math.max(0, from.getSelectedItemPosition());   // 0: wake-up and sleep only; k: a copy of routine k - 1
+                    int src = Math.max(0, from.getSelectedItemPosition());   // 0: wake-up and sleep only; k: a copy of routine k - 1; after the copies, a ready-made template
                     if (oneTime[0]) {
                         createOneTime(m, today, date[0], src);
                     } else {
@@ -620,7 +638,11 @@ final class RoutinePage extends Page {
         String snap = a.snapshot();
         if (m.name.equals("My routine")) m.name = "Weekdays";
         if (src == 0) m.addBare(name, m);
-        else m.addOther(name, m.routineAt(src - 1));
+        else if (src - 1 < m.all().size()) m.addOther(name, m.routineAt(src - 1));
+        else {
+            m.addOther(name, RoutineTemplates.build(src - 1 - m.all().size()));
+            m.syncSubs();   // a template can bring an activity type the routine does not have yet
+        }
         sel = m.others.size();
         boolean[] use = days.clone();
         boolean any = false;
@@ -651,7 +673,13 @@ final class RoutinePage extends Page {
         LocalDate d = when.isBefore(today) ? today : when;
         String snap = a.snapshot();
         boolean had = m.tempFor(d) != null;
-        Routine t = src == 0 ? m.addTempBare(d, dateText(d), m) : m.addTemp(d, dateText(d), m.routineAt(src - 1));
+        Routine t;
+        if (src == 0) t = m.addTempBare(d, dateText(d), m);
+        else if (src - 1 < m.all().size()) t = m.addTemp(d, dateText(d), m.routineAt(src - 1));
+        else {
+            t = m.addTemp(d, dateText(d), RoutineTemplates.build(src - 1 - m.all().size()));
+            m.syncSubs();
+        }
         // Changes made to that day's slots (renamed, skipped) belonged to the routine it followed before.
         Overrides ov = Store.overrides(a, m);
         ov.clearEdits(d);

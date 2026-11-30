@@ -14,7 +14,7 @@ public class ShareTest {
     }
 
     public static void main(String[] args) {
-        ok("there are six templates", RoutineTemplates.count() == 6);
+        ok("there are thirteen templates", RoutineTemplates.count() == 13);
         for (int i = 0; i < RoutineTemplates.count(); i++) {
             Routine r = RoutineTemplates.build(i);
             String n = RoutineTemplates.name(i);

@@ -96,7 +96,7 @@ With JDK 17 and the Android SDK installed (`ANDROID_HOME` set), run `./gradlew a
    because an ordinary pause or lock holds when an app is opened from Dinacharya's home screen (a strict one holds everywhere).
 2. Tap your day to open the dashboard. On **Routine**, pick
    **Wake-up time** or **First task time**, set the time, and edit the slots
-   (a new person sees **Exam Specific** first: UPSC, SSC / Banking, Board exams, JEE / NEET as tiles with the shape of each day. The round buttons at the top of the tab are **Templates** (all the ready-made days and the sample day) and **Share** (send your routine, share your day as a picture, paste a routine a friend shared or one made in the web planner)).
+   (a new person sees **Exam Specific** first: UPSC, SSC / Banking, Board exams, JEE / NEET as tiles with the shape of each day. The round buttons at the top of the tab are **Templates** (all the ready-made days, thirteen in two groups, and the sample day) and **Share** (send your routine, share your day as a picture, paste a routine a friend shared or one made in the web planner)).
 3. Optional: turn on alarms (**Settings > Alarms**), set goals (**Insights**) and sign in to back
    up (**Backup**).
 4. Optional: **Settings > General > Guided walkthrough** shows the app on your own screens in ten steps (see "The guided walkthrough").
@@ -1222,6 +1222,12 @@ and problem report**. Problems in background work (reports, backup, phone-time r
 close the app: they are written down and that one job is skipped.
 
 ### Version notes
+
+**1.0, build 97: seven more ready-made days, and a new routine can start from any template**
+- **Seven new templates**, each a full 24 hours with Sleep of 6 to 9 hours: **Exam day** and **Revision week** (in the **Exam Specific** group), and, in **Everyday**, **Office day** (with the commute both ways), **Work from home**, **School day**, **Weekend and holiday** and **Homemaker**. College and Working professional are as before. The first run still offers the same four exam preparations. There are thirteen now (`RoutineTemplates`).
+- **New routine > Based on** also lists every template ("Template: Office day"). A recurring or a one-time routine can start from one, and the name fills in from the template unless you typed your own. Activity types a template brings (for example Exam) are added to the routine.
+- Not added: a night-shift day, because the app's tests and screens assume the day starts between 4:00 and 7:30 in the morning and that was not checked for a 5:00 PM start.
+- Checked by compiling and by the tests (`NewTemplatesTest` new; `ShareTest` and `FirstDayTest` updated for the thirteen; 65 suites in all). **Not yet run on a phone:** the longer "Based on" list and the name that fills in are compile-checked and read, not seen. The new words are English in every language for now.
 
 **1.0, build 96: the guided walkthrough**
 - **Guided walkthrough** in **Settings > General**: ten steps on the real Home, Routine, Insights, Backup and Settings screens, with a ring round the place, a short card and Back / Next / Skip. It is opt-in (nothing changes in the first run), changes nothing and saves nothing. See "The guided walkthrough".

@@ -79,8 +79,9 @@ public class FirstDayTest {
         ok("an empty routine has an empty bar", FirstDay.shape(none).isEmpty());
 
         // templates
-        ok("four exam templates, the rest are for every day", RoutineTemplates.EXAMS == 4 && RoutineTemplates.isExam(0) && RoutineTemplates.isExam(3)
-                && !RoutineTemplates.isExam(4) && !RoutineTemplates.isExam(5) && !RoutineTemplates.isExam(-1) && !RoutineTemplates.isExam(6));
+        ok("four exam preparations for the first run; six in the Exam Specific group, the rest are for every day", RoutineTemplates.EXAMS == 4
+                && RoutineTemplates.EXAM_GROUP == 6 && RoutineTemplates.isExam(0) && RoutineTemplates.isExam(3) && RoutineTemplates.isExam(4)
+                && RoutineTemplates.isExam(5) && !RoutineTemplates.isExam(6) && !RoutineTemplates.isExam(-1) && !RoutineTemplates.isExam(RoutineTemplates.count()));
         ok("the exam templates are UPSC, SSC / Banking, Board exams, JEE / NEET",
                 RoutineTemplates.name(0).startsWith("UPSC") && RoutineTemplates.name(1).startsWith("SSC") && RoutineTemplates.name(2).startsWith("Board") && RoutineTemplates.name(3).startsWith("JEE"));
         ok("wake times match what the templates build", RoutineTemplates.wake(0) == 300 && RoutineTemplates.wake(1) == 330 && RoutineTemplates.build(2).anchor == RoutineTemplates.wake(2));
