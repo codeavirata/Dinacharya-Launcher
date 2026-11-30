@@ -370,7 +370,7 @@ default). Either way the app first asks you to confirm. After that:
 that already exists is never taken away.)*
 
 At the top of the **Routine** tab you see your routines as chips. Tap **＋ Weekend routine** (or
-**＋ New**) to make another one, starting as a copy of an existing routine. A routine called
+**＋ New**) to make another one. It starts with only your **wake-up alarm** and **Sleep** (the day begins when the first routine's does, and Sleep takes the rest of the 24 hours; every slot you add takes its time from Sleep). To start from a copy of an existing routine instead, choose it under **Start from**. A routine called
 "Weekend" is used on Saturday and Sunday straight away. Under the chips, the days in colour use
 the selected routine: tap a day to give it to this routine. Long-press a chip (or tap **Rename**)
 to rename it; **Delete** sends its days back to the first routine.
@@ -485,6 +485,19 @@ kept.)*
 In **Settings > Home screen look**, tap **Teal**, **Sunset**, **Ocean** or **Graphite**. With
 **Light / Night / Auto** this gives eight looks, used on the home screen, the previews and the
 slot colour bars. **Show "Developed by" mark** turns the small mark on the home screen on or off.
+
+### Background behind the schedule
+
+*(Simple is free and is the one every install has. **Day sky** and **Scenic** are part of Dinacharya Pro. A choice already made is kept if a pass ends: Simple is shown meanwhile.)*
+
+In **Settings > Home screen look > Background**, three tiles, each drawn as your own day looks now: **Simple** (the flat poster), **Day sky** (a quiet, professional sky band with the sun and two hills, the schedule on a white sheet below) and **Scenic** (a landscape of mountains, forest and a lake, the schedule on frosted cards over it).
+
+- The sun crosses the sky from about 5:30 AM to 9:30 PM and the sky changes colour with the time (dawn, morning, noon, afternoon, dusk), with stars late in the evening. It is redrawn once a minute, like the rest of the wallpaper.
+- **Teal, Sunset, Ocean and Graphite** colour the sky, the sheet and the accents. Graphite has a calm slate sky.
+- **Light / Night / Auto** changes only the schedule panel (to a dark one). The sky, sun, hills and the header stay as they are by day, and the text on the panel is kept readable (the contrast is checked in the tests for every look).
+- **Space at top / bottom**, the clock, 24-hour, the mark, phone use, to-do lists and the day change all work as on Simple.
+- The choice is kept with the phone's other settings, not in the routine (like the Sleep screen), so a routine backup is unchanged.
+- In the code: `DaySky` (the rules, colours, sizes; no Android classes; `DaySkyTest`, 110 checks), `DayBackground` (the saved choice and the Pro check), `SkyScene` (the sky, sun, hills and landscape), `PosterRenderer.drawSky` (the schedule on top), `BackgroundPicker` (the choice in Settings). Not done: moving clouds, mist and water shimmer, and real frosted blur (the cards are translucent instead). The words are the same as on Simple.
 
 ## Clock and phone time
 
@@ -866,9 +879,9 @@ counts at once, so stopping after one or two keeps them for the rest of that day
 the "Part of Pro" message that appears wherever a Pro item is tapped (under the Days and Week tabs and the analysis in Performance, in goals, and in the pause and lock sections
 of the home settings), on the **Pro screen** ("Try Pro free for a day") and on the last page of the tour. While the day runs, the Pro screen says
 "Everything in Pro: open until ..." and the offer is not shown again; when it is over, it is offered again. At most 12 videos a day are offered
-(`AdLayers.DAILY_CAP`). The rule classes take a mask with one bit per item (`DayPass.has(mask, item)`; the pass opens all 15 items: saved
+(`AdLayers.DAILY_CAP`). The rule classes take a mask with one bit per item (`DayPass.has(mask, item)`; the pass opens all 17 items: saved
 days, week view, deeper analysis, pauses for more apps, strict pauses, daily limits, playful pauses, more locks, more apps in a lock, strict
-locks, routines, goals and the three colour looks), so each feature is still gated on its own. Having Pro (the purchase) opens all of them for good.
+locks, routines, goals, the three colour looks and the two backgrounds, Day sky and Scenic), so each feature is still gated on its own. Having Pro (the purchase) opens all of them for good.
 The offer disappears when Pro is bought or ads are off in the build (`ads_enabled`). Counting is in `VideoProgress.java` and the passes are kept in `PassLedger.java` (both tested).
 
 **Ad layers (more earnings from the same video, without more videos).** `VideoPass` asks for the video from up to three AdMob
@@ -1183,6 +1196,11 @@ and problem report**. Problems in background work (reports, backup, phone-time r
 close the app: they are written down and that one job is skipped.
 
 ### Version notes
+
+**1.0, build 94: day backgrounds for the schedule, and a new routine starts with wake-up and sleep**
+- **Two new backgrounds behind the schedule, both Pro:** **Day sky** and **Scenic**, chosen in **Settings > Home screen look > Background** (Simple, the flat poster, stays free and is the default, so nobody sees a change unless they choose). The sun moves across the sky through the day, the four colours drive the sky (Graphite has a slate one), and Night changes only the schedule panel. See "Background behind the schedule". The Pro pass has 17 items now (the two backgrounds are items 16 and 17; a video for one opens only that one).
+- **New routine:** the New routine box starts on "Only wake-up and sleep" (the wake-up alarm and Sleep, 24 hours in all, starting when the first routine does). Copying an existing routine is still the other choice. A routine for one day is unchanged (it still starts as a copy of the usual day).
+- Checked by compiling, by the tests (`DaySkyTest` 110 checks, `BareRoutineTest`, the 17-item checks in `LauncherTest`, `PassLedgerTest` and `PassResetTest`; 62 suites in all) and by drawing the real code on a desktop for the four colours, light and night panels, six times of day and three screen sizes, with a different font from a phone's. Not yet on a phone. The words in the new Settings card and the New routine box are English in every language for now.
 
 **1.0, build 93: the day report on the wallpaper while you sleep**
 - A new wallpaper screen from the start of the Sleep slot to the wake-up time: the day's score, slots, most used apps, social media, calls and a tip, over a night sky. Three screens: **Starry sky** (Teal, free, the default), **Dusk hills** (Sunset look, Pro) and **Aurora** (Ocean look, Pro), or **Off**. Chosen in **Settings > Home screen look > Sleep screen**, with a preview of each. A tap on the home screen then opens the full report. See "Sleep screen".

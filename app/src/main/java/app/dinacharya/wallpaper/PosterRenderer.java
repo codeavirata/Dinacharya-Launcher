@@ -207,6 +207,12 @@ final class PosterRenderer {
         drawNowMs = nowMs;
         buildUse(r.fmt24);
 
+        // Day sky and Scenic (Pro): the same day on a live background. Simple, below, is the flat poster as it always was.
+        if (style != DaySky.SIMPLE) {
+            drawSky(c, w, h, day, change, nowMs, night, screen);
+            return;
+        }
+
         Calendar cal = Calendar.getInstance();
         cal.setTimeInMillis(nowMs);
 
@@ -878,6 +884,674 @@ final class PosterRenderer {
         Calendar cal = Calendar.getInstance();
         cal.setTimeInMillis(ms);
         return Routine.formatTime(cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE), h24);
+    }
+
+    // ------------------------------------------------------------------ Day sky and Scenic
+
+    private static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
+    /** One design unit of the poster, in the units of the Day sky and Scenic layouts (which are drawn on a screen 390 wide). */
+    private static final float CSS_UNIT = DaySky.W / 1080f;
+
+    /** The background the next frame is drawn on: {@link DaySky#SIMPLE} (today's flat poster), {@link DaySky#DAY} or {@link DaySky#SCENIC}. */
+    private int style = DaySky.SIMPLE;
+    private final SkyScene scene = new SkyScene();
+    // What the frame being drawn in a sky style is made of; set by drawSky and used by the row code below it.
+    private DaySky.Panel skyQ;
+    private Palette skyPal;
+    private float skyS = 1f;
+    private float skyEnd;
+    private int skyLook;
+    private float skyTod;
+
+    void setStyle(int s) {
+        style = DaySky.valid(s) ? s : DaySky.SIMPLE;
+    }
+
+    /**
+     * The poster on a Day sky or Scenic background. The same day, the same to-do and phone-use lines, tags and notes as the flat poster; only
+     * the look differs. It is drawn in the units of the approved design (390 wide) on a canvas scaled to the screen.
+     */
+    private void drawSky(Canvas c, int w, int h, Plan.DayPlan day, Plan.Transition change, long nowMs, boolean dark,
+                         ScreenTime.Result screen) {
+        final Routine r = day.routine;
+        final boolean scenic = style == DaySky.SCENIC;
+        final int st = scenic ? DaySky.SCENIC : DaySky.DAY;
+        skyLook = r.palette >= 0 && r.palette < Routine.PALETTE_NAMES.length ? r.palette : 0;
+        float k = w / DaySky.W;
+        float hh = h / k;
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(nowMs);
+        skyTod = DaySky.tod(cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE));
+        skyQ = DaySky.panel(skyLook, dark, scenic);
+        skyPal = new Palette(skyQ.sheet, skyQ.sheet, skyQ.ink, skyQ.mut, DaySky.alpha(skyQ.ink, 0.14f), skyQ.acc,
+                dark ? 0xFF06201F : 0xFFFFFFFF, skyQ.k, new int[skyQ.k.length]);
+        // "Space at the top" moves the header and the schedule, and the scene with them (the sky of Day sky stretches to meet the sheet)
+        float dy = Math.max(-40f, (r.topPct - 8) / 100f * hh);
+
+        int keep = c.save();
+        try {
+            c.scale(k, k);
+            if (scenic) scene.scenic(c, skyLook, skyTod, hh, dy);
+            else scene.day(c, skyLook, skyTod, dy, skyQ, hh);
+            // Past the halfway point of the scroll the wake, first task and bed times in the header are the new day's.
+            Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
+            if (scenic) headerScenic(c, dy, r, cal, head.sc, head.adjusted);
+            else headerDay(c, dy, r, cal, head.sc, head.adjusted);
+
+            float listTop = (scenic ? 178f : 192f) + dy;
+            if (r.showScreen && screen != null) {
+                float bt = (scenic ? 158f : 182f) + dy;
+                if (scenic) {
+                    glass(c, 10f, bt - 4f, 380f, bt + 36f, 11f, DaySky.alpha(dark ? DaySky.PANEL_DARK : DaySky.PANEL_LIGHT, DaySky.cardAlpha(dark, false)), 0);
+                }
+                screenBlock(c, (int) DaySky.W, CSS_UNIT, bt, skyPal, screen, cal.get(Calendar.HOUR_OF_DAY), r.fmt24);
+                listTop = (scenic ? 204f : 224f) + dy;
+            }
+            float bottom = hh - hh * r.bottomPct / 100f - (r.showMark ? 26f : 0f);
+            if (change == null) {
+                skyList(c, st, listTop, bottom, day.sc, r, day.cur, day.tt, true);
+            } else {
+                // The old schedule goes up and out under the header; the new one comes up from below.
+                float span = (bottom - listTop) + 8f;
+                float shift = change.progress * span;
+                int clip = c.save();
+                c.clipRect(0, listTop - 4f, DaySky.W, bottom + 4f);
+                c.save();
+                c.translate(0, -shift);
+                skyList(c, st, listTop, bottom, day.sc, r, day.cur, day.tt, true);
+                c.restore();
+                c.save();
+                c.translate(0, span - shift);
+                Plan.DayPlan nx = change.to;
+                skyList(c, st, listTop, bottom, nx.sc, nx.routine, nx.cur, nx.tt, false);
+                c.restore();
+                c.restoreToCount(clip);
+            }
+            if (r.showMark) skyCredit(c, scenic, skyEnd + (scenic ? 12f : 16f));
+        } finally {
+            c.restoreToCount(keep);
+        }
+    }
+
+    // ---- the header
+
+    /** The clock on the left, the date on the right (or on the left with no clock), and the wake, first task and bed times under them. */
+    private void headerDay(Canvas c, float dy, Routine r, Calendar cal, Routine.Schedule sc, boolean adjusted) {
+        int hdr = DaySky.headerInk(skyLook, skyTod);
+        skyHeader(c, dy, r, cal, sc, adjusted, 60f, 66f, hdr, hdr, hdr, DaySky.alpha(hdr, 0.85f), 56f);
+        skyStrip(c, 134f + dy, hdr, hdr, REG, sc, r);
+    }
+
+    private void headerScenic(Canvas c, float dy, Routine r, Calendar cal, Routine.Schedule sc, boolean adjusted) {
+        DaySky.Look l = DaySky.look(skyLook);
+        int hAcc = DaySky.headerAccent(skyLook);
+        skyHeader(c, dy, r, cal, sc, adjusted, 62f, 68f, hAcc, l.ink, l.ink, l.mutC, 58f);
+        skyStrip(c, 140f + dy, l.mutC, l.ink, MED, sc, r);
+    }
+
+    private void skyHeader(Canvas c, float dy, Routine r, Calendar cal, Routine.Schedule sc, boolean adjusted, float clockTop, float dateTop,
+                           int accent, int ink, int pillInk, int quiet, float clockSize) {
+        final float left = 21f;
+        final float right = DaySky.W - 21f;
+        Locale loc = Lang.locale();
+        String weekday = new SimpleDateFormat("EEEE", loc).format(cal.getTime()).toUpperCase(loc);
+        String date = cal.get(Calendar.DAY_OF_MONTH) + " " + new SimpleDateFormat("MMMM", loc).format(cal.getTime());
+        String year = String.valueOf(cal.get(Calendar.YEAR));
+
+        float px = left;
+        if (adjusted) px += pill(c, "ADJUSTED FOR TODAY", px, clockTop - 7f + dy, 6.8f, pillInk, skyPal, false) + 4f;
+        if (live.libraryEndMs > 0) pill(c, "LIBRARY MODE", px, clockTop - 7f + dy, 6.8f, pillInk, skyPal, false);
+
+        if (r.showClock) {
+            int nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
+            String full = Routine.formatTime(nowMin, r.fmt24);
+            int sp = full.indexOf(' ');
+            String digits = sp > 0 ? full.substring(0, sp) : full;
+            String ap = sp > 0 ? full.substring(sp + 1) : null;
+            float cb = DaySky.baseline(clockTop + dy, clockSize, clockSize);
+            float dw = text(c, digits, left, cb, clockSize, ink, LIGHT, Paint.Align.LEFT, -0.035f);
+            if (ap != null) text(c, ap, left + dw + 5f, cb, 14f, accent, BOLD, Paint.Align.LEFT, 0.06f);
+        }
+        float dx = r.showClock ? right : left;
+        Paint.Align al = r.showClock ? Paint.Align.RIGHT : Paint.Align.LEFT;
+        text(c, weekday, dx, DaySky.baseline(dateTop + dy, 15.6f, 13f), 13f, accent, BOLD, al, 0.14f);
+        text(c, date, dx, DaySky.baseline(dateTop + 18.6f + dy, 22.8f, 19f), 19f, ink, MED, al, 0f);
+        text(c, year, dx, DaySky.baseline(dateTop + 42.4f + dy, 14.4f, 12f), 12f, quiet, MED, al, 0.06f);
+    }
+
+    /** "Wake 5:30 AM    First task 7:15 AM    Bed 9:30 PM" spread across the width of the screen. */
+    private void skyStrip(Canvas c, float top, int labelCol, int valueCol, Typeface labelTf, Routine.Schedule sc, Routine r) {
+        String first = sc.firstTaskStart >= 0 ? Routine.formatTime(sc.firstTaskStart, r.fmt24) : "none";
+        String[] lab = {"Wake ", "First task ", (sc.hasSleep ? "Bed " : "End ")};
+        String[] val = {Routine.formatTime(sc.start, r.fmt24), first, Routine.formatTime(sc.bedStart, r.fmt24)};
+        float size = 9f;
+        float maxW = DaySky.W - 42f;
+        float[] wl = new float[3];
+        float[] wv = new float[3];
+        float sum;
+        while (true) {
+            sum = 0;
+            for (int i = 0; i < 3; i++) {
+                wl[i] = measure(lab[i], size, labelTf, 0f);
+                wv[i] = measure(val[i], size, BOLD, 0f);
+                sum += wl[i] + wv[i];
+            }
+            if (sum + 16f <= maxW || size <= 5f) break;
+            size *= 0.95f;
+        }
+        float gap = Math.max(4f, (maxW - sum) / 2f);
+        float base = DaySky.baseline(top, 11f, size);
+        float x = 21f;
+        for (int i = 0; i < 3; i++) {
+            float pieceW = wl[i] + wv[i];
+            float px = i == 0 ? x : (i == 1 ? x + wl[0] + wv[0] + gap : DaySky.W - 21f - pieceW);
+            text(c, lab[i], px, base, size, labelCol, labelTf, Paint.Align.LEFT, 0f);
+            text(c, val[i], px + wl[i], base, size, valueCol, BOLD, Paint.Align.LEFT, 0f);
+        }
+    }
+
+    // ---- the credit
+
+    /** "© 2026 | Developed by Code Avirata", centred under the list: on the sheet in Day sky, on a small dark chip in Scenic. */
+    private void skyCredit(Canvas c, boolean scenic, float top) {
+        final String year = "© 2026", by = "Developed by", who = "Code Avirata";
+        float size = 7.5f;
+        float bar = 0.75f;
+        float gap = 6f;
+        float space = 2.5f;
+        float total = plain(null, year, 0, 0, size, 0, MED, 0.04f) + gap + bar + gap + plain(null, by, 0, 0, size, 0, REG, 0.04f) + space
+                + plain(null, who, 0, 0, size, 0, BOLD, 0.1f);
+        float x = (DaySky.W - total) / 2f;
+        float base = DaySky.baseline(top, 10f, size);
+        int quiet;
+        int strong;
+        if (scenic) {
+            float padX = 11f;
+            glass(c, x - padX, top - 3f, x + total + padX, top + 13f, 9f, DaySky.alpha(DaySky.look(skyLook).deep, skyQ.dark ? 0.55f : 0.58f), 0);
+            quiet = 0xD9FFFFFF;
+            strong = 0xFFFFFFFF;
+        } else {
+            quiet = skyQ.mut;
+            strong = skyQ.mut;
+        }
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        x += plain(c, year, x, base, size, quiet, MED, 0.04f) + gap;
+        p.setColor(DaySky.alpha(scenic ? 0xFFFFFFFF : skyQ.acc, 0.7f));
+        c.drawRect(x, top, x + bar, top + 10f, p);
+        x += bar + gap;
+        x += plain(c, by, x, base, size, quiet, REG, 0.04f) + space;
+        plain(c, who, x, base, size, strong, BOLD, 0.1f);
+    }
+
+    /** A filled rounded rectangle, with a hairline border of {@code border} (0 for none). */
+    private void glass(Canvas c, float l, float t, float rr, float b, float radius, int fill, int border) {
+        rect.set(l, t, rr, b);
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(fill);
+        c.drawRoundRect(rect, radius, radius, p);
+        if ((border >>> 24) != 0) {
+            rect.inset(0.5f, 0.5f);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1f);
+            p.setColor(border);
+            c.drawRoundRect(rect, radius - 0.5f, radius - 0.5f, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+    }
+
+    // ---- the schedule
+
+    private float skyNeed(int st, Routine.Schedule sc, int lo, int hi, int cur, int lines) {
+        float t = 0;
+        float gap = DaySky.gap(st);
+        for (int i = lo; i <= hi; i++) t += DaySky.rowH(st, sc.slots.get(i).block.kind, i == cur, lines) + gap;
+        return t - gap;
+    }
+
+    /**
+     * How many lines of a list (the to-do list, or the phone-use lines with {@code already} 0 and the to-dos' own count) the slot going on
+     * gets: by the same rule as the flat poster. As many as fit while the other rows stay a good size, then fewer while they stay readable.
+     */
+    private int skyLinesFor(int st, Routine.Schedule sc, int cur, float avail, int most, int already) {
+        int n = sc.slots.size();
+        if (most == 0 || cur < 0) return 0;
+        float[] steps = {TODO_COMFORT_SCALE, MIN_SCALE};
+        for (float limit : steps) {
+            for (int k = most; k >= 1; k--) {
+                if (avail / skyNeed(st, sc, 0, n - 1, cur, k + already) >= limit) return k;
+            }
+        }
+        return avail / skyNeed(st, sc, 0, n - 1, cur, already) < MIN_SCALE ? Math.min(2, most) : 0;
+    }
+
+    private void skyList(Canvas c, int st, float listTop, float bottom, Routine.Schedule sc, Routine r, int cur, int tt, boolean withLive) {
+        int n = sc.slots.size();
+        skyEnd = listTop;
+        if (n == 0) return;
+        final boolean scenic = st == DaySky.SCENIC;
+        // The night is never "now" in these two looks, as designed: it is the last row, and the day above it is finished.
+        if (cur >= 0 && sc.slots.get(cur).block.kind == Routine.SLEEP) cur = -1;
+        float avail = bottom - listTop;
+        curUse = withLive ? skyLinesFor(st, sc, cur, avail, Math.min(useLines.size(), MAX_USE_LINES), 0) : 0;
+        int lines = withLive ? skyLinesFor(st, sc, cur, avail, Math.min(live.items.size(), MAX_TODO_LINES), curUse) : 0;
+        curLines = lines;
+        lines += curUse;
+
+        int lo = 0;
+        int hi = n - 1;
+        float s = avail / skyNeed(st, sc, lo, hi, cur, lines);
+        if (s < MIN_SCALE) {
+            // Too many blocks for this screen: show a window that keeps the current slot in view.
+            int focus = cur;
+            if (focus < 0) {
+                focus = n - 1;
+                for (int i = 0; i < n; i++) {
+                    if (sc.slots.get(i).start > tt) {
+                        focus = i;
+                        break;
+                    }
+                }
+            }
+            lo = Math.max(0, focus - 2);
+            hi = lo;
+            while (hi + 1 < n && skyNeed(st, sc, lo, hi + 1, cur, lines) * MIN_SCALE <= avail) hi++;
+            while (lo > 0 && skyNeed(st, sc, lo - 1, hi, cur, lines) * MIN_SCALE <= avail) lo--;
+            s = avail / skyNeed(st, sc, lo, hi, cur, lines);
+        }
+        s = Math.min(s, MAX_SCALE);
+        skyS = s;
+
+        int cnt = hi - lo + 1;
+        float[] tops = new float[cnt];
+        float[] hs = new float[cnt];
+        boolean[] now = new boolean[cnt];
+        boolean[] done = new boolean[cnt];
+        boolean[] passed = new boolean[cnt];
+        float gap = DaySky.gap(st) * s;
+        float y = listTop;
+        for (int i = 0; i < cnt; i++) {
+            int idx = lo + i;
+            Routine.Slot sl = sc.slots.get(idx);
+            now[i] = idx == cur;
+            done[i] = !now[i] && sl.end <= tt && sl.block.kind != Routine.SLEEP && !sl.block.skipped && !sl.block.isGap();
+            passed[i] = now[i] || (sl.end <= tt && sl.block.kind != Routine.SLEEP);
+            hs[i] = DaySky.rowH(st, sl.block.kind, now[i], lines) * s;
+            tops[i] = y;
+            y += hs[i] + gap;
+        }
+        skyEnd = y - gap;
+
+        // Scenic: the glass behind the time labels
+        if (scenic) {
+            glass(c, 6f, tops[0] - 8f, 102f, skyEnd + 8f, 16f, DaySky.alpha(skyQ.dark ? DaySky.PANEL_DARK : DaySky.PANEL_LIGHT, DaySky.gutterAlpha(skyQ.dark)),
+                    skyQ.dark ? 0x14FFFFFF : 0x8CFFFFFF);
+        }
+
+        // The rail: faint for the whole day, the accent down to the slot going on.
+        float railX = scenic ? 97.75f : 89.75f;
+        float rt = tops[0] + hs[0] / 2;
+        float rb = tops[cnt - 1] + hs[cnt - 1] / 2;
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.BUTT);
+        p.setStrokeWidth(1.5f);
+        p.setColor(DaySky.alpha(skyQ.ink, scenic ? (skyQ.dark ? 0.22f : 0.2f) : (skyQ.dark ? 0.2f : 0.14f)));
+        c.drawLine(railX, rt, railX, rb, p);
+        float rd = -1;
+        for (int i = 0; i < cnt; i++) if (passed[i]) rd = tops[i] + hs[i] / 2;
+        if (rd > rt) {
+            p.setColor(skyQ.acc);
+            c.drawLine(railX, rt, railX, rd, p);
+        }
+        p.setStyle(Paint.Style.FILL);
+
+        for (int i = 0; i < cnt; i++) {
+            Routine.Slot sl = sc.slots.get(lo + i);
+            if (scenic) {
+                rowScenic(c, tops[i], hs[i], r, sl, now[i], done[i], tt);
+            } else {
+                boolean rule = sl.block.kind != Routine.REST && !now[i] && i < cnt - 1 && !now[i + 1];
+                rowDay(c, tops[i], hs[i], r, sl, now[i], done[i], rule, tt);
+            }
+        }
+    }
+
+    /** The sub-name of a slot: its own, or the name of its kind. */
+    private static String subOf(Routine.Slot sl) {
+        int kind = sl.block.kind;
+        return sl.block.sub == null || sl.block.sub.isEmpty() || Routine.isOther(sl.block.sub) ? Routine.KIND_NAMES[kind] : sl.block.sub;
+    }
+
+    /** The tag on a part of the day that changed today, or null. */
+    private static String skyTag(Routine.Slot sl) {
+        if (sl.block.skipped) return "TAKEN OFF";
+        String live = liveTag(sl.block.live);
+        if (live != null) return live;
+        return sl.block.changed ? "TODAY ONLY" : null;
+    }
+
+    /** What the slot going on says under its title. */
+    private String skyNowText(Routine.Slot sl, Routine r, int tt) {
+        if (sl.block.live == Routine.LIVE_BREAK) return "On a break  ·  back at " + Routine.formatTime(sl.end, r.fmt24);
+        if (sl.block.live == Routine.LIVE_WAIT && LivePlan.NORESP_TITLE.equals(sl.block.title)) return "No response  ·  waiting for you";
+        if (sl.block.live == Routine.LIVE_WAIT) return "Starts at " + Routine.formatTime(sl.end, r.fmt24);
+        if (sl.block.live == Routine.LIVE_OFF) return "Day off  ·  no alarms";
+        if (live.breakUntilMs > 0) return "On a break  ·  back at " + clockText(live.breakUntilMs, r.fmt24);
+        return DaySky.nowText(sl.end - tt);
+    }
+
+    /** The "phone 12 min" tag of a finished slot: how long the phone was used in it, outside the activity; null when there is none. */
+    private String skyPhoneTag(Routine.Slot sl, boolean done) {
+        SlotUse.Info over = done ? live.useOf(sl.block.src) : null;
+        if (over == null || !over.known || over.offMs < 60000L) return null;
+        return "phone " + Routine.formatDuration((int) Math.round(over.offMs / 60000.0));
+    }
+
+    // ---- a row of Day sky
+
+    private void rowDay(Canvas c, float y, float h, Routine r, Routine.Slot sl, boolean isNow, boolean done, boolean rule, int tt) {
+        final DaySky.Panel q = skyQ;
+        final float S = skyS;
+        final int kind = sl.block.kind;
+        final boolean isBreak = kind == Routine.REST;
+        final boolean skipped = sl.block.skipped;
+        final float center = y + h / 2;
+        final int kc = q.k[kind];
+
+        int layer = -1;
+        if (skipped) {
+            rect2.set(0, y - 2, DaySky.W, y + h + 2);
+            layer = c.saveLayerAlpha(rect2, 120);
+        }
+        p.setShader(null);
+
+        if (isNow) {
+            rect.set(10f, y, 380f, y + h);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(DaySky.alpha(q.acc, q.dark ? 0.16f : 0.09f));
+            c.drawRoundRect(rect, 12f * S, 12f * S, p);
+            rect.inset(0.5f, 0.5f);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1f);
+            p.setColor(DaySky.alpha(q.acc, 0.35f));
+            c.drawRoundRect(rect, 11.5f * S, 11.5f * S, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+        if (rule) {
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(DaySky.alpha(q.ink, q.dark ? 0.10f : 0.08f));
+            c.drawRect(106f, y + h - 0.5f, 372f, y + h + 0.5f, p);
+        }
+
+        // the times at the left
+        int titleInk = done ? q.doneInk : q.ink;
+        float lblTop = isNow ? y + 8f * S : (isBreak ? y + (h - 12f * S) / 2 : y + (h - 21f * S) / 2);
+        text(c, Routine.formatTime(sl.start, r.fmt24), 76f, DaySky.baseline(lblTop, 12f * S, 11f * S), 11f * S, isNow ? q.accText : titleInk,
+                isNow ? BOLD : MED, Paint.Align.RIGHT, 0f);
+        if (!isBreak) {
+            text(c, "to " + Routine.formatTime(sl.end, r.fmt24), 76f, DaySky.baseline(lblTop + 12f * S, 9f * S, 8f * S), 8f * S, q.mut, MED,
+                    Paint.Align.RIGHT, 0f);
+        }
+
+        // the dot on the rail
+        final float cx = 89.75f;
+        p.setStyle(Paint.Style.FILL);
+        if (isNow) {
+            p.setColor(DaySky.alpha(q.acc, 0.2f));
+            c.drawCircle(cx, center, 10.5f, p);
+            p.setColor(q.sheet);
+            c.drawCircle(cx, center, 6.5f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(3f);
+            p.setColor(q.acc);
+            c.drawCircle(cx, center, 5f, p);
+        } else if (done) {
+            p.setColor(q.sheet);
+            c.drawCircle(cx, center, 6f, p);
+            p.setColor(q.acc);
+            c.drawCircle(cx, center, 4f, p);
+        } else {
+            p.setColor(q.sheet);
+            c.drawCircle(cx, center, 4f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1.5f);
+            p.setColor(kc);
+            c.drawCircle(cx, center, 3.25f, p);
+        }
+        p.setStyle(Paint.Style.FILL);
+
+        // the title, with its tag, and the kind and length at the right
+        float tfs = (isNow ? 13.5f : (isBreak ? 11.5f : 12.5f)) * S;
+        Typeface ttf = isNow ? BOLD : (isBreak ? REG : MED);
+        int tcol = isBreak && !isNow ? (done ? q.doneInk : q.mut) : titleInk;
+        float tTop = isNow ? y + 9f * S : y + (h - 15f * S) / 2;
+        float tBase = DaySky.baseline(tTop, 15f * S, tfs);
+        float rfs = 9f * S;
+        String right = DaySky.rightText(subOf(sl), kind, sl.block.mins);
+        float rw = plain(null, right, 0, 0, rfs, 0, MED, 0f);
+        float rLeft = 372f - rw;
+        String phone = skyPhoneTag(sl, done);
+        float pw = 0;
+        if (phone != null) {
+            pw = plain(null, phone, 0, 0, rfs, 0, MED, 0f) + 8f;
+            if (rLeft - pw < 180f) {
+                phone = null;
+                pw = 0;
+            }
+        }
+        String tag = skyTag(sl);
+        float tagSize = 6.6f * S;
+        float tagW = tag == null ? 0 : measure(tag, tagSize, BOLD, 0.1f) + tagSize * 1.24f + 5f;
+        String title = sl.block.title.isEmpty() ? "Untitled" : sl.block.title;
+        title = fit(title, tfs, ttf, rLeft - pw - 10f - 106f - tagW);
+        float titleW = text(c, title, 106f, tBase, tfs, tcol, ttf, Paint.Align.LEFT, 0f);
+        if (skipped) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1f);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setColor(q.ink);
+            c.drawLine(106f, tBase - tfs * 0.3f, 106f + titleW, tBase - tfs * 0.3f, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+        if (tag != null) pill(c, tag, 106f + titleW + 5f, tBase - 0.5f, tagSize, skipped ? q.mut : q.acc, skyPal, false);
+        float rBase = DaySky.baseline(isNow ? y + 11f * S : y + (h - 11f * S) / 2, 11f * S, rfs);
+        plain(c, right, rLeft, rBase, rfs, q.mut, MED, 0f);
+        if (phone != null) plain(c, phone, rLeft - pw, rBase, rfs, WARN, MED, 0f);
+
+        if (isNow) {
+            text(c, skyNowText(sl, r, tt), 106f, DaySky.baseline(y + 26f * S, 11f * S, 9f * S), 9f * S, q.accText, BOLD, Paint.Align.LEFT, 0.02f);
+            float frac = Math.min(1f, Math.max(0f, (tt - sl.start) / (float) sl.block.mins));
+            float bh = 3f * S;
+            float by = y + h - 9f * S;
+            p.setStyle(Paint.Style.FILL);
+            rect.set(106f, by, 372f, by + bh);
+            p.setColor(DaySky.alpha(q.acc, 0.2f));
+            c.drawRoundRect(rect, bh / 2, bh / 2, p);
+            if (frac > 0f) {
+                rect.set(106f, by, 106f + Math.max(bh, 266f * frac), by + bh);
+                p.setColor(q.acc);
+                c.drawRoundRect(rect, bh / 2, bh / 2, p);
+            }
+            // other phone use in this slot, as marks on the bar and in words above the to-do lines
+            if (live.use != null && live.use.known && !live.use.episodes.isEmpty()) useMarks(c, 106f, 372f, by, bh, sl, tt);
+            float unit = S * CSS_UNIT;
+            if (curUse > 0) useBlock(c, unit, 106f, 372f, by, skyPal);
+            if (curLines > 0) todoBlock(c, unit, 106f, 372f, by, skyPal, kc);
+        }
+        if (layer >= 0) c.restoreToCount(layer);
+    }
+
+    // ---- a row of Scenic
+
+    private void rowScenic(Canvas c, float y, float h, Routine r, Routine.Slot sl, boolean isNow, boolean done, int tt) {
+        final DaySky.Panel q = skyQ;
+        final boolean dark = q.dark;
+        final float S = skyS;
+        final int kind = sl.block.kind;
+        final boolean isBreak = kind == Routine.REST;
+        final boolean isSleep = kind == Routine.SLEEP;
+        final boolean skipped = sl.block.skipped;
+        final float center = y + h / 2;
+        final int kc = q.k[kind];
+        final int base = dark ? DaySky.PANEL_DARK : 0xFFFFFFFF;
+        final float cardL = 109f;
+        final float cardR = 369f;
+
+        int layer = -1;
+        if (skipped) {
+            rect2.set(0, y - 2, DaySky.W, y + h + 2);
+            layer = c.saveLayerAlpha(rect2, 120);
+        }
+        p.setShader(null);
+
+        // the card: frosted white (or navy at night), tinted for a break and the night, the accent for the slot going on
+        float a = DaySky.cardAlpha(dark, done);
+        int bg = DaySky.alpha(base, a);
+        int bd = dark ? (done ? 0x14FFFFFF : 0x24FFFFFF) : (done ? 0x8CFFFFFF : 0xCCFFFFFF);
+        float rad = 10f * S;
+        float bw = 1f;
+        if (isBreak) {
+            bg = DaySky.alpha(DaySky.mix(q.k[1], base, dark ? 0.72f : 0.84f), a);
+            bd = dark ? 0x14FFFFFF : 0x8CFFFFFF;
+            rad = 8f * S;
+        }
+        if (isSleep) {
+            bg = DaySky.alpha(DaySky.mix(q.k[4], base, dark ? 0.72f : 0.86f), Math.max(a, dark ? 0.86f : 0.86f));
+            bd = dark ? 0x24FFFFFF : 0xCCFFFFFF;
+        }
+        if (isNow) {
+            bg = DaySky.alpha(DaySky.mix(q.acc, base, dark ? 0.84f : 0.9f), dark ? 0.92f : 0.95f);
+            rad = 11f * S;
+            bw = 1.5f;
+            rect2.set(cardL - 4f, y - 4f, cardR + 4f, y + h + 4f);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(DaySky.alpha(q.acc, 0.10f));
+            c.drawRoundRect(rect2, rad + 4f, rad + 4f, p);
+            rect2.set(cardL - 2f, y - 2f, cardR + 2f, y + h + 2f);
+            p.setColor(DaySky.alpha(q.acc, 0.16f));
+            c.drawRoundRect(rect2, rad + 2f, rad + 2f, p);
+        }
+        rect.set(cardL, y, cardR, y + h);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(bg);
+        c.drawRoundRect(rect, rad, rad, p);
+        rect.inset(bw / 2, bw / 2);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(bw);
+        p.setColor(isNow ? q.acc : bd);
+        c.drawRoundRect(rect, rad - bw / 2, rad - bw / 2, p);
+        p.setStyle(Paint.Style.FILL);
+
+        // the times in the glass at the left
+        float lblTop = isNow ? y + 5f * S : (isBreak ? y + (h - 12f * S) / 2 : y + 3.5f * S);
+        text(c, Routine.formatTime(sl.start, r.fmt24), 88f, DaySky.baseline(lblTop, 12f * S, 10.5f * S), 10.5f * S, isNow ? q.acc : q.ink,
+                isNow ? BOLD : MED, Paint.Align.RIGHT, 0f);
+        if (!isBreak) {
+            text(c, "to " + Routine.formatTime(sl.end, r.fmt24), 88f, DaySky.baseline(lblTop + 12f * S, 9f * S, 8f * S), 8f * S, q.mut, MED,
+                    Paint.Align.RIGHT, 0f);
+        }
+
+        // the dot on the rail
+        final float cx = 97.75f;
+        if (isNow) {
+            p.setColor(DaySky.alpha(q.acc, 0.22f));
+            c.drawCircle(cx, center, 10f, p);
+            p.setColor(q.sheet);
+            c.drawCircle(cx, center, 6f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(3f);
+            p.setColor(q.acc);
+            c.drawCircle(cx, center, 4.5f, p);
+        } else if (done) {
+            p.setColor(DaySky.alpha(q.sheet, 0.9f));
+            c.drawCircle(cx, center, 5f, p);
+            p.setColor(q.acc);
+            c.drawCircle(cx, center, 3.5f, p);
+        } else {
+            p.setColor(q.sheet);
+            c.drawCircle(cx, center, 3.5f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1.5f);
+            p.setColor(kc);
+            c.drawCircle(cx, center, 2.75f, p);
+        }
+        p.setStyle(Paint.Style.FILL);
+
+        // the icon in its small box
+        boolean twoLine = !isBreak && !isNow;
+        float iconTop = isNow ? y + 9f * S : y + (h - 15f * S) / 2;
+        int iconBg = isNow ? DaySky.alpha(q.sheet, 0.95f)
+                : (done ? DaySky.mix(q.acc, q.sheet, dark ? 0.78f : 0.88f) : DaySky.alpha(DaySky.mix(kc, dark ? DaySky.PANEL_DARK : 0xFFFFFFFF, dark ? 0.74f : 0.84f), 0.95f));
+        rect.set(cardL + 8f, iconTop, cardL + 8f + 15f * S, iconTop + 15f * S);
+        p.setColor(iconBg);
+        c.drawRoundRect(rect, 5f * S, 5f * S, p);
+        float icx = cardL + 8f + 7.5f * S;
+        float icy = iconTop + 7.5f * S;
+        if (done) check(c, icx, icy, 9f * S, q.acc, 1.5f);
+        else glyph(c, kind, icx, icy, 9.5f * S, isNow ? q.acc : kc, 1.3f);
+        p.setStyle(Paint.Style.FILL);
+
+        // title, kind (or what is going on) and length
+        float tx = cardL + 31f;
+        float tfs = (isNow ? 12.5f : 11.5f) * S;
+        float tTop = isNow ? y + 8f * S : (twoLine || isSleep ? y + 3.5f * S : y + (h - 14f * S) / 2);
+        int ink = done ? DaySky.alpha(q.ink, dark ? 0.9f : 0.9f) : q.ink;
+        float dfs = 8.5f * S;
+        String dur = Routine.formatDuration(sl.block.mins);
+        float dw = plain(null, dur, 0, 0, dfs, 0, MED, 0f);
+        float dTop = isNow ? y + 9f * S : (twoLine || isSleep ? y + 5f * S : y + (h - 10f * S) / 2);
+        plain(c, dur, cardR - 9f - dw, DaySky.baseline(dTop, 10f * S, dfs), dfs, q.mut, MED, 0f);
+        String tag = skyTag(sl);
+        float tagSize = 6.4f * S;
+        float tagW = tag == null ? 0 : measure(tag, tagSize, BOLD, 0.1f) + tagSize * 1.24f + 5f;
+        String title = sl.block.title.isEmpty() ? "Untitled" : sl.block.title;
+        title = fit(title, tfs, MED, cardR - 9f - dw - 8f - tx - tagW);
+        float tBase = DaySky.baseline(tTop, 14f * S, tfs);
+        float titleW = text(c, title, tx, tBase, tfs, ink, MED, Paint.Align.LEFT, 0f);
+        if (skipped) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1f);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setColor(q.ink);
+            c.drawLine(tx, tBase - tfs * 0.3f, tx + titleW, tBase - tfs * 0.3f, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+        if (tag != null) pill(c, tag, tx + titleW + 5f, tBase - 0.5f, tagSize, skipped ? q.mut : q.acc, skyPal, false);
+
+        if (isNow) {
+            text(c, skyNowText(sl, r, tt), tx, DaySky.baseline(y + 24f * S, 10f * S, 8.5f * S), 8.5f * S, q.acc, BOLD, Paint.Align.LEFT, 0.02f);
+            float frac = Math.min(1f, Math.max(0f, (tt - sl.start) / (float) sl.block.mins));
+            float bh = 3f * S;
+            float by = y + h - 7f * S - bh;
+            rect.set(tx, by, cardR - 9f, by + bh);
+            p.setColor(DaySky.alpha(q.acc, 0.2f));
+            c.drawRoundRect(rect, bh / 2, bh / 2, p);
+            if (frac > 0f) {
+                rect.set(tx, by, tx + Math.max(bh, (cardR - 9f - tx) * frac), by + bh);
+                p.setColor(q.acc);
+                c.drawRoundRect(rect, bh / 2, bh / 2, p);
+            }
+            if (live.use != null && live.use.known && !live.use.episodes.isEmpty()) useMarks(c, tx, cardR - 9f, by, bh, sl, tt);
+            float unit = S * CSS_UNIT;
+            if (curUse > 0) useBlock(c, unit, tx, cardR - 9f, by, skyPal);
+            if (curLines > 0) todoBlock(c, unit, tx, cardR - 9f, by, skyPal, kc);
+        } else if (twoLine || isSleep) {
+            String sub = isSleep ? "Until " + Routine.formatTime(sl.end, r.fmt24) : subOf(sl);
+            float sfs = 8.5f * S;
+            float sBase = DaySky.baseline(y + 17f * S, 10f * S, sfs);
+            float sw = text(c, sub, tx, sBase, sfs, q.mut, MED, Paint.Align.LEFT, 0f);
+            String phone = skyPhoneTag(sl, done);
+            if (phone != null) {
+                float pw = plain(null, phone, 0, 0, sfs, 0, MED, 0f);
+                if (tx + sw + 12f + pw <= cardR - 9f - dw - 6f) {
+                    text(c, "·", tx + sw + 4f, sBase, sfs, q.mut, MED, Paint.Align.LEFT, 0f);
+                    plain(c, phone, tx + sw + 12f, sBase, sfs, WARN, MED, 0f);
+                }
+            }
+        }
+        if (layer >= 0) c.restoreToCount(layer);
     }
 
     // ------------------------------------------------------------------ glyphs

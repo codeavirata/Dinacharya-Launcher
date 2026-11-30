@@ -459,19 +459,22 @@ final class RoutinePage extends Page {
         name.setSelectAllOnFocus(true);
         name.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Routine.MAX_NAME_LEN)});
         final Spinner from = new GlassSpinner(a);
+        // The first choice, and the one it starts on, is a day with only the wake-up alarm and Sleep; the rest are copies
         List<String> names = new ArrayList<>();
+        names.add("Only wake-up and sleep");
         for (Routine r : m.all()) names.add("Copy of “" + r.name + "”");
         ArrayAdapter<String> ad = Lang.adapter(a, android.R.layout.simple_spinner_item, names);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         from.setAdapter(ad);
-        from.setSelection(sel);
+        from.setSelection(0);
         LinearLayout box = column();
         box.setPadding(dp(22), dp(8), dp(22), 0);
         box.addView(label("Name", 12, Ui.MUTED, true));
         box.addView(name, wide(0));
         box.addView(label("Start from", 12, Ui.MUTED, true), wrap(10));
         box.addView(from, wide(0));
-        box.addView(label("You can change its slots and start time after, and pick the days it is used on.", 12, Ui.MUTED, false), wide(8));
+        box.addView(label("You can add its slots and change its start time after, and pick the days it is used on. A new routine starts with your wake-up "
+                + "alarm and Sleep; each slot you add takes its time from Sleep.", 12, Ui.MUTED, false), wide(8));
         new DBuilder(a)
                 .setTitle("New routine")
                 .setView(box)
@@ -479,7 +482,8 @@ final class RoutinePage extends Page {
                     String snap = a.snapshot();
                     if (m.name.equals("My routine")) m.name = "Weekdays";
                     int src = Math.max(0, from.getSelectedItemPosition());
-                    m.addOther(name.getText().toString(), m.routineAt(src));
+                    if (src == 0) m.addBare(name.getText().toString(), m);
+                    else m.addOther(name.getText().toString(), m.routineAt(src - 1));
                     sel = m.others.size();
                     boolean weekend = name.getText().toString().toLowerCase(java.util.Locale.ROOT).contains("weekend");
                     if (weekend) {

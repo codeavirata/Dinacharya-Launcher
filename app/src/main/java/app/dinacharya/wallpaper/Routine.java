@@ -663,6 +663,32 @@ public final class Routine {
         return o;
     }
 
+    /** The length of the start-of-day slot that a new, bare routine begins with. */
+    public static final int BARE_WAKE_MINS = 30;
+
+    /**
+     * Adds another routine that holds only the start-of-day alarm and Sleep, and returns it. The day begins at the same time as
+     * {@code like}'s; Sleep takes the rest of the 24 hours, so every slot the person adds after the first gives its time to Sleep
+     * and the day stays 24 hours (see {@link SlotOps}).
+     */
+    public Routine addBare(String name, Routine like) {
+        Routine o = new Routine();
+        o.subs.clear();
+        o.name = cleanName(name);
+        o.mode = MODE_WAKE;
+        o.anchor = like.compute().start;
+        Block wake = new Block(PERSONAL, "Wake up & freshen up", BARE_WAKE_MINS);
+        wake.sub = "Personal";
+        wake.wake = true;
+        o.blocks.add(wake);
+        Block sleep = new Block(SLEEP, "Sleep", 1440 - BARE_WAKE_MINS);
+        sleep.sub = "Sleep";
+        o.blocks.add(sleep);
+        others.add(o);
+        syncSubs();
+        return o;
+    }
+
     /** Removes routine number k (k >= 1). Days that used it go back to the main routine. */
     public void removeOther(int k) {
         if (k < 1 || k > others.size()) return;

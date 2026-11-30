@@ -45,7 +45,7 @@ public class PassLedgerTest {
         // ---------- the three-video pass opens everything, for one day
         PassLedger g = new PassLedger();
         int allOpened = g.add(DayPass.ALL, DayPass.LENGTH_MS, t, "all");
-        ok("all: the pass opens every item", allOpened == DayPass.ALL && g.open(t + 1) == DayPass.ALL && DayPass.count(g.open(t + 1)) == 15);
+        ok("all: the pass opens every item", allOpened == DayPass.ALL && g.open(t + 1) == DayPass.ALL && DayPass.count(g.open(t + 1)) == 17);
         ok("all: including the deeper analysis", DayPass.has(g.open(t + 1), DayPass.ANALYSIS) && DayPass.has(g.open(t + 1), DayPass.GOALS));
         ok("all: for a day, then everything shuts at once", g.open(t + DAY - 1) == DayPass.ALL && g.open(t + DAY) == DayPass.FREE
                 && g.nextEnd(t + 1) == t + DAY);

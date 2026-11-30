@@ -25,6 +25,8 @@ final class SettingsPage extends Page {
     private static int reopen = MENU;
     private int open = takeReopen();
     private PosterView preview;
+    /** The choice of background on the "Home screen look" page; its previews are drawn again when the colours change. */
+    private BackgroundPicker bgPicker;
     private LinearLayout swatchBox;
     private Button accessBtn;
     private TextView accessNote;
@@ -333,7 +335,10 @@ final class SettingsPage extends Page {
         card.addView(swatchBox, Ui.wide(a, 6));
         rebuildSwatches();
 
-        final Accordion lookParts = new Accordion();   // only one of the two cards below is open at a time
+        // The background behind the schedule: Simple (free), Day sky and Scenic (Pro)
+        bgPicker = new BackgroundPicker(a, Ui.section(a, body, "Background", null));
+
+        final Accordion lookParts = new Accordion();   // only one of the cards below is open at a time
         LinearLayout show = lookParts.add(Expander.card(a, body, "On the home screen", null, "Clock, phone screen time, the “Developed by” mark",
                 "look_show", false)).body;
         show.addView(Ui.toggle(a, "24-hour clock", r.fmt24, (b, on) -> {
@@ -392,6 +397,7 @@ final class SettingsPage extends Page {
 
     private void rebuildSwatches() {
         if (swatchBox == null) return;
+        if (bgPicker != null) bgPicker.reload();   // Day sky and Scenic take the colours and the Light or Night setting
         swatchBox.removeAllViews();
         final Routine r = a.routine();
         boolean night = nightNow();
