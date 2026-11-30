@@ -227,7 +227,7 @@ final class PosterRenderer {
         }
         if (change == null) {
             float end = list(c, w, u, listTop, bottom, pal, day.sc, r, day.cur, day.tt, true);
-            fillVoid(c, w, u, end + 30f * u, bottom, pal, day.sc, day.tt, r.fmt24);
+            fillVoid(c, w, u, end, r.showMark ? bottom + 25f * u : bottom, pal, day.sc, day.tt, r.fmt24);
             return;
         }
         // The old schedule goes up and out under the header; the new one comes up from below and, by the wake-up time,
@@ -601,15 +601,18 @@ final class PosterRenderer {
      * The empty space under a day with few slots: the path of the sun from the wake-up to bedtime, a dot on it for each slot, and the time
      * left to bedtime (or to the wake-up while Sleep goes on) under it. Drawn only when the space is big enough, so it goes as slots are added.
      */
-    private void fillVoid(Canvas c, int w, float u, float top, float bottom, Palette pal, Routine.Schedule sc, int tt, boolean h24) {
+    private void fillVoid(Canvas c, int w, float u, float top, float bottom, Palette pal, Routine.Schedule sc, int tt, boolean h24) {   // between the end of the last row and the top of the mark
         if (!DayPath.fits(bottom - top, u)) return;
         if (Routine.hasQuiet(sc)) sc = Routine.withoutQuiet(sc);
         DayPath path = DayPath.of(sc, tt);
         if (path == null) return;
         float space = bottom - top;
-        float rad = Math.min(380f * u, space - 290f * u);
+        // The whole drawing sits in the middle of the space: the same distance from the Sleep card above as from the mark below.
+        float above = 34f * u;                                   // the sun's glow at the top of the path
+        float below = (path.onlyBasics ? 175f : 85f) * u;        // from the horizon to the last line under it
+        float rad = Math.min(380f * u, space - above - below - 80f * u);
         float cx = w / 2f;
-        float cy = top + 40f * u + rad;   // the horizon
+        float cy = top + (space - (above + rad + below)) / 2f + above + rad;   // the horizon
         rect2.set(cx - rad, cy - rad, cx + rad, cy + rad);
         p.setShader(null);
         // The path: dotted for the day ahead, a line for the part gone.
