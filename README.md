@@ -1223,6 +1223,11 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 99: a 24-hour ring fills the empty space of a day with few slots**
+- On the **Simple** wallpaper look (free, the default), a day with only a few slots left most of the screen empty. The space under the slots now holds a **24-hour ring**: one arc per slot in its category colour, starting at the top with the first slot, a dot for the time now, and the time left to bedtime inside it ("until bed", or "until wake-up" while Sleep goes on). On a day that is only the wake-up and Sleep it also says "Add slots in Routine to plan this day".
+- It is drawn only when the room under the last slot is big enough, so it shrinks away as slots are added and never appears on a full day or while the list scrolls. A hidden Free time is an empty stretch of the track. Day sky and Scenic (Pro) are unchanged.
+- Checked by compiling and the tests (`DayRingTest` new; 67 suites in all) and by drawing the real code on a desktop for 2, 3 and 4 slots, a full day, the night look, another colour and a small screen (different font from a phone's). **Not yet seen on a phone.** The ring's words are English in every language for now.
+
 **1.0, build 98: an empty new routine no longer stretches Sleep to 23 hours**
 - **Cause:** a new routine with only the wake-up alarm and Sleep gave Sleep the other 23 hours 30 minutes, past the app's own 4 to 12 hour limit for Sleep.
 - **Fix:** **Based on > Empty day** now starts with the wake-up alarm (30 min), a hidden **Free time** and Sleep (8 hours), 24 hours in all. Free time is never drawn or counted (Routine list, Home, wallpaper, share picture, report rows, Insights and goal lists skip it); the day total stays 24 hours. A slot you add or lengthen takes its time from Free time first, then from Sleep; a slot you delete or shorten gives it back to Free time while Free time exists. Under 10 minutes Free time is used up: its minutes go to Sleep (up to 12 hours; any rest to the slot before Sleep) and it never returns, and from then on the ordinary Sleep rules apply. Template routines and copies have no Free time.

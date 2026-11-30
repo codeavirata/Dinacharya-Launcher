@@ -226,7 +226,8 @@ final class PosterRenderer {
             bottom -= 58 * u;
         }
         if (change == null) {
-            list(c, w, u, listTop, bottom, pal, day.sc, r, day.cur, day.tt, true);
+            float end = list(c, w, u, listTop, bottom, pal, day.sc, r, day.cur, day.tt, true);
+            fillVoid(c, w, u, end + 40f * u, bottom, pal, day.sc, day.tt);
             return;
         }
         // The old schedule goes up and out under the header; the new one comes up from below and, by the wake-up time,
@@ -514,14 +515,15 @@ final class PosterRenderer {
         }
     }
 
-    private void list(Canvas c, int w, float u, float listTop, float bottom, Palette pal,
+    /** Draws the rows and returns where the last one ends (the top of the list when there are none, the bottom when it had to scroll). */
+    private float list(Canvas c, int w, float u, float listTop, float bottom, Palette pal,
                       Routine.Schedule sc, Routine r, int cur, int tt, boolean withLive) {
         if (Routine.hasQuiet(sc)) {   // the hidden Free time of an empty day is not a row: the day is drawn without it
             cur = Routine.visibleIndex(sc, cur);
             sc = Routine.withoutQuiet(sc);
         }
         int n = sc.slots.size();
-        if (n == 0) return;
+        if (n == 0) return listTop;
         float avail = (bottom - listTop) / u;
         curUse = withLive ? useLinesFor(sc, cur, avail) : 0;
         int lines = withLive ? todoLinesFor(sc, cur, avail) : 0;
@@ -592,7 +594,56 @@ final class PosterRenderer {
             boolean past = !isCur && sl.end <= tt;
             row(c, w, u, unit, tops[i], hs[i], timeRight, railX, cardL, cardR, pal, r, sl, isCur, past, tt);
         }
+        return lo > 0 || hi < n - 1 ? bottom : tops[cnt - 1] + hs[cnt - 1];
     }
+
+    /**
+     * The empty space under a day with few slots: the 24-hour ring of the day, with the time left to bedtime (or to the wake-up while Sleep
+     * goes on) inside it. Drawn only when the space is big enough, so it goes as slots are added.
+     */
+    private void fillVoid(Canvas c, int w, float u, float top, float bottom, Palette pal, Routine.Schedule sc, int tt) {
+        if (!DayRing.fits(bottom - top, u)) return;
+        if (Routine.hasQuiet(sc)) sc = Routine.withoutQuiet(sc);
+        DayRing ring = DayRing.of(sc, tt);
+        if (ring == null) return;
+        float space = bottom - top;
+        float rad = Math.min(250f * u, (space - 150f * u) / 2f);
+        float thick = Math.max(20f * u, rad * 0.2f);
+        float cx = w / 2f;
+        float cy = top + space * 0.47f;
+        float rm = rad - thick / 2f;   // the middle of the band
+        rect2.set(cx - rm, cy - rm, cx + rm, cy + rm);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.BUTT);
+        p.setStrokeWidth(thick);
+        p.setColor((pal.line & 0x00FFFFFF) | 0x80000000);
+        c.drawArc(rect2, 0, 360, false, p);
+        for (DayRing.Arc a : ring.arcs) {
+            float gap = Math.min(1.6f, a.sweep / 3f);
+            p.setColor(pal.k[Math.max(0, Math.min(pal.k.length - 1, a.kind))]);
+            c.drawArc(rect2, a.start - 90f + gap / 2f, a.sweep - gap, false, p);
+        }
+        double ang = Math.toRadians(ring.nowAngle - 90f);
+        float dx = cx + rm * (float) Math.cos(ang);
+        float dy = cy + rm * (float) Math.sin(ang);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(pal.ink);
+        c.drawCircle(dx, dy, thick * 0.78f, p);
+        p.setColor(pal.card);
+        c.drawCircle(dx, dy, thick * 0.34f, p);
+        String left = Routine.formatDuration(ring.remaining);
+        float size = Math.min(rad * 0.46f, 88f * u);
+        float room = (rad - thick) * 1.7f;
+        while (size > 30f * u && measure(left, size, BOLD, 0f) > room) size -= 2f * u;
+        text(c, left, cx, cy + size * 0.22f, size, pal.ink, BOLD, Paint.Align.CENTER, 0f);
+        text(c, ring.toWake ? "until wake-up" : "until bed", cx, cy + size * 0.22f + 44f * u, 32f * u, pal.muted, REG, Paint.Align.CENTER, 0.02f);
+        if (ring.onlyBasics) {
+            String hint = fit("Add slots in Routine to plan this day", 30f * u, REG, w - 160f * u);
+            text(c, hint, cx, cy + rad + 78f * u, 30f * u, pal.muted, REG, Paint.Align.CENTER, 0.01f);
+        }
+    }
+
 
     private void row(Canvas c, int w, float u, float unit, float top, float h, float timeRight, float railX,
                      float cardL, float cardR, Palette pal, Routine r, Routine.Slot sl,
