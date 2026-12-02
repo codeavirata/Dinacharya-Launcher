@@ -76,15 +76,38 @@ final class SettingsPage extends Page {
         open = which;
         body.removeAllViews();
         if (scroll != null) scroll.scrollTo(0, 0);
-        switch (which) {
-            case LOOK: look(); break;
-            case ALARMS: alarms(); break;
-            case PERMISSIONS: permissions(); break;
-            case HELP: help(); break;
-            case GUIDE: guide(); break;
-            case ABOUT: about(); break;
-            case COLOURS: colours(); break;
-            default: menu(); break;
+        try {
+            switch (which) {
+                case LOOK: look(); break;
+                case ALARMS: alarms(); break;
+                case PERMISSIONS: permissions(); break;
+                case HELP: help(); break;
+                case GUIDE: guide(); break;
+                case ABOUT: about(); break;
+                case COLOURS: colours(); break;
+                default: menu(); break;
+            }
+        } catch (RuntimeException e) {
+            // A page that cannot be drawn leaves a note and the way back; it never closes the app.
+            CrashLog.note(a, "settings page " + which, e);
+            try {
+                body.removeAllViews();
+                if (which != MENU) header("Settings");
+                body.addView(a.note("This page could not be drawn. Go back and open it again. If it stays like this, open Settings, "
+                        + "then Help and problem report, and send the details."), Ui.wide(a, 8));
+            } catch (RuntimeException ignored) {
+                // nothing more to show
+            }
+        }
+    }
+
+    /** Runs what a row or button of Settings does; if that fails the app stays open, the cause is written down and the person is told. */
+    private void run(Runnable action, String what) {
+        try {
+            action.run();
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "settings: " + what, e);
+            a.toastText("That could not be opened. The details are under Settings, Help and problem report.");
         }
     }
 
@@ -92,9 +115,13 @@ final class SettingsPage extends Page {
 
     private void menu() {
         title("Settings", null);
-        proCard();
+        try {
+            proCard();
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "settings pro card", e);
+        }
         LinearLayout general = Ui.section(a, body, "General", null);
-        itemAction(general, Glyph.GLOBE, "Language", LanguageDialog.summary(a),
+        itemAction(general, Glyph.GLOBE, "Language", languageSummary(),
                 () -> LanguageDialog.show(a, Ui.dialogTheme()));
         item(general, Glyph.PALETTE, "App colours", coloursName(Ui.chosenColours(a)), COLOURS);
         itemAction(general, Glyph.HELP, "Take the tour", "A short walk through what the app does",
@@ -121,15 +148,28 @@ final class SettingsPage extends Page {
         LinearLayout card3 = Ui.section(a, body, "Support", null);
         item(card3, Glyph.INFO, "Feature guide", "Every feature, and how to set it up", GUIDE);
         item(card3, Glyph.HELP, "Help and problem report", "How things work, send or copy a report", HELP);
-        if (Ads.wanted(a) && Ads.get().privacyOptionsRequired()) {
-            itemAction(card3, Glyph.SHIELD, "Ad privacy choices", "Change what you agreed to for ads",
-                    () -> Ads.get().showPrivacyOptions(a));
+        try {
+            if (Ads.wanted(a) && Ads.get().privacyOptionsRequired()) {
+                itemAction(card3, Glyph.SHIELD, "Ad privacy choices", "Change what you agreed to for ads",
+                        () -> Ads.get().showPrivacyOptions(a));
+            }
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "settings ad privacy row", e);
         }
         itemAction(card3, Glyph.MAIL, "Send feedback", "Ideas, problems or questions, to the developer by email", this::feedback);
         itemAction(card3, Glyph.PERSON, "Invite friends", "Share your code. You and your friend get free Pro days", () -> a.startActivity(new Intent(a, InviteActivity.class)));
         itemAction(card3, Glyph.STAR, "Rate Dinacharya", "Give it a rating on Google Play", () -> RateApp.open(a));
         item(card3, Glyph.INFO, "About", "Version and developer", ABOUT);
         a.addFooter(body);
+    }
+
+    private String languageSummary() {
+        try {
+            return LanguageDialog.summary(a);
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "settings language summary", e);
+            return "";
+        }
     }
 
     /** A line that opens one of the home and focus settings pages, with the card for this line open. */
@@ -160,7 +200,7 @@ final class SettingsPage extends Page {
         words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
         row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
-        row.setOnClickListener(v -> action.run());
+        row.setOnClickListener(v -> run(action, title));
         parent.addView(row, Ui.wide(a, 4));
     }
 
@@ -623,7 +663,7 @@ final class SettingsPage extends Page {
             TextView btn = Ui.label(a, "Allow", 14, Ui.TEAL_DARK, true);
             btn.setPadding(a.dp(12), a.dp(8), a.dp(12), a.dp(8));
             btn.setBackground(Ui.pressable(a, Ui.TONAL, 0, 14, Ui.RIPPLE));
-            btn.setOnClickListener(v -> fix.run());
+            btn.setOnClickListener(v -> run(fix, name));
             row.addView(btn);
         }
         parent.addView(row, Ui.wide(a, 4));
@@ -687,10 +727,21 @@ final class SettingsPage extends Page {
         a.addFooter(body);
     }
 
+    /** One part of the problem report: if it cannot be worked out, the rest of the report is still there. */
+    private static String safe(java.util.function.Supplier<String> part) {
+        try {
+            String v = part.get();
+            return v == null ? "" : v;
+        } catch (RuntimeException e) {
+            return "(not available)";
+        }
+    }
+
     private String reportText(String crash, String notes) {
         return deviceLine() + "\n\n"
-                + "Alarms:\n" + a.extras.alarmReport() + "\n\n" + "Locks:\n" + StrongMode.report(a) + "\n\n" + "Home app:\n" + HomeRole.report(a)
-                + "\n\n" + Ads.get().status(a) + "\n\n"
+                + "Alarms:\n" + safe(() -> a.extras.alarmReport()) + "\n\n" + "Locks:\n" + safe(() -> StrongMode.report(a)) + "\n\n"
+                + "Home app:\n" + safe(() -> HomeRole.report(a))
+                + "\n\n" + safe(() -> Ads.get().status(a)) + "\n\n"
                 + (crash == null ? "No crash recorded." : crash) + "\n\n" + (notes.isEmpty() ? "No handled problems." : notes);
     }
 
@@ -722,7 +773,7 @@ final class SettingsPage extends Page {
         try {   // straight to the email app (Android asks which one when there are several); with none, this throws and the address is copied
             a.startActivity(i);
             return;
-        } catch (android.content.ActivityNotFoundException | SecurityException e) {
+        } catch (RuntimeException e) {   // no email app, or the phone refused the message
             CrashLog.note(a, "feedback: no email app", e);
         }
         try {

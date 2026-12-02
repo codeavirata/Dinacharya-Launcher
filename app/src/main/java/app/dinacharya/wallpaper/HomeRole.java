@@ -115,7 +115,11 @@ final class HomeRole {
 
     /** The offer: tells the person the Home button no longer opens Dinacharya, with one tap to put it back. */
     static void offerBack(final Activity a, int theme) {
-        if (a.isFinishing()) return;
+        if (a.isFinishing() || a.isDestroyed()) return;
+        // Asked at most once a day, however it is answered or left: coming back from a permission page or a system dialog does not ask again
+        // (the card on the dashboard's Home tab stays until it is put right).
+        snooze(a);
+        try {
         new DBuilder(a, theme)
                 .setTitle("Dinacharya Launcher is not your home app any more")
                 .setMessage("The Home button now opens another launcher. This happens after an update or a reinstall, when another "
@@ -126,6 +130,9 @@ final class HomeRole {
                 .setNeutralButton("Stop asking", (d, w) -> forget(a))
                 .setOnCancelListener(d -> snooze(a))
                 .show();
+        } catch (RuntimeException e) {   // the screen was closed while the dialog was being made
+            CrashLog.note(a, "home offer", e);
+        }
     }
 
     /** Asks Android to make Dinacharya the home app (a system dialog on Android 10 and later). */

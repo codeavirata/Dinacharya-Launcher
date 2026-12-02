@@ -196,7 +196,14 @@ public class GuardService extends Service {
                 .setContentIntent(pi)
                 .build();
         if (Build.VERSION.SDK_INT >= 34) {
-            startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+            try {
+                startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+            } catch (SecurityException | IllegalArgumentException typed) {
+                // a phone that does not accept the declared type: the type written in the manifest is used instead, so the service still
+                // calls startForeground (a service that was started as a foreground one and never does, is stopped by Android with a crash)
+                CrashLog.note(this, "strong lock foreground type", typed);
+                startForeground(NOTIFICATION_ID, n);
+            }
         } else {
             startForeground(NOTIFICATION_ID, n);
         }

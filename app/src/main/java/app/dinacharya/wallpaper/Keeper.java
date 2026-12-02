@@ -16,7 +16,7 @@ import java.util.List;
  *
  * What it does, in order: gives a finished video pass its ending, reads how the app last ended, sets the next alarm (noting an alarm
  * that never came and one Android no longer held), tells the person about a missed alarm, looks at the wallpaper, starts the lock watcher
- * if it should be running and is not, and sets the jobs that run later. Safe to call often; a call within a few seconds of the last one does nothing.
+ * if it should be running and is not, puts the ringer and Do Not Disturb as the quiet rules say now, and sets the jobs that run later. Safe to call often; a call within a few seconds of the last one does nothing.
  */
 final class Keeper {
     private static long lastRun;
@@ -37,6 +37,10 @@ final class Keeper {
         step(c, "missed", () -> tellMissed(c));
         step(c, "wallpaper", () -> WallpaperSetup.status(c));
         step(c, "strong lock", () -> StrongMode.ensure(c));
+        // Force stop also takes back the call that ends a quiet rule, and the phone is left as the rule set it (silent, Do Not Disturb):
+        // looking again here puts the ringer back as soon as the home screen, the dashboard or the health job comes up.
+        step(c, "quiet", () -> Quiet.refresh(c));
+        step(c, "backup job", () -> DriveJob.schedule(c));   // Force stop cancels it too; setting it again changes nothing when it is there
         step(c, "day close", () -> DayCloser.schedule(c));
         step(c, "pass timer", () -> PassSettle.schedule(c));
         step(c, "health job", () -> HealthJob.schedule(c));

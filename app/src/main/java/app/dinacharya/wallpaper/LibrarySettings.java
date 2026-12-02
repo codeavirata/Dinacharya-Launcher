@@ -90,6 +90,7 @@ final class LibrarySettings {
         autoBox.addView(presets, Ui.wide(a, 4));
         dayNote = Ui.label(a, "", 12, Ui.MUTED, false);
         autoBox.addView(dayNote, Ui.wide(a, 4));
+        refresh();   // the switches, the times and the days show how library mode is set now, not an empty form
     }
 
     private boolean clock24() {

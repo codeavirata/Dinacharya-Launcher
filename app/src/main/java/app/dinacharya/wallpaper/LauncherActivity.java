@@ -273,6 +273,12 @@ public class LauncherActivity extends LangActivity {
             Keeper.ensure(this, "home");
         } catch (RuntimeException | LinkageError e) {
             CrashLog.note(this, "home screen resume", e);
+            // Whatever failed on the screen, the alarms, the wallpaper look-out and the quiet rules are still looked after.
+            try {
+                Keeper.ensure(this, "home");
+            } catch (RuntimeException | LinkageError again) {
+                CrashLog.note(this, "home screen keeper", again);
+            }
         }
     }
 
