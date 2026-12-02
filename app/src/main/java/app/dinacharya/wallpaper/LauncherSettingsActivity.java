@@ -242,8 +242,45 @@ public class LauncherSettingsActivity extends LangActivity {
 
     // ------------------------------------------------------------------ the page
 
+    /**
+     * Draws the page. A card that cannot be drawn is replaced by a short note (below), and if the whole page cannot be drawn a plain
+     * message takes its place: a problem on one screen of Settings never closes the app.
+     */
     private void render() {
         if (body == null) return;
+        try {
+            renderNow();
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "settings page", e);
+            try {
+                body.removeAllViews();
+                body.addView(note("This page could not be drawn. Go back and open it again. If it stays like this, open Settings, "
+                        + "then Report a problem, and send the details."), Ui.wide(this, 8));
+            } catch (RuntimeException ignored) {
+                // nothing more to show
+            }
+        }
+    }
+
+    /** Builds one card of the page; if that fails, a card with a short note stands in its place so the cards keep their order. */
+    private void build(String id, String title, Runnable make) {
+        int before = cardIds.size();
+        try {
+            make.run();
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "settings card " + id, e);
+        }
+        if (cardIds.size() != before) return;
+        try {
+            Expander.Part p = card(id, title, "Could not be drawn");
+            addRow(p.body, note("This part could not be drawn. Go back and open it again. If it stays like this, open Settings, "
+                    + "then Report a problem, and send the details."), 4);
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "settings card stand-in " + id, e);
+        }
+    }
+
+    private void renderNow() {
         PassSettle.run(this);   // a video pass that has ended gives back what was made with it
         cfg = LauncherStore.load(this);
         String ended = PassSettle.takeMessage(this);
@@ -260,10 +297,10 @@ public class LauncherSettingsActivity extends LangActivity {
             final int open = Pro.open(this);   // what is open now: everything with Pro, or the one item a video opened
             host = new LinearLayout(this);   // the four sections are built here; the page shows the overview, or the one section chosen
             host.setOrientation(LinearLayout.VERTICAL);
-            focusCard(open);
-            lockCard(open);
-            quietCard();
-            useCard();
+            build("pauses", "App pauses", () -> focusCard(open));
+            build("locks", "Locked apps", () -> lockCard(open));
+            build("quiet", "Library and Quiet mode", this::quietCard);
+            build("use", "Phone use in slots", this::useCard);
             host = body;
             int idx = cardIds.indexOf(detailId);
             if (idx < 0) {
@@ -274,11 +311,15 @@ public class LauncherSettingsActivity extends LangActivity {
                 showSection(idx, open);
             }
         } else {
-            homeAppCard();
-            gesturesCard();
-            lookCard();
-            hiddenCard();
-            resetCard();
+            build("home", "Home app", this::homeAppCard);
+            build("swipes", "Shortcut", this::gesturesCard);
+            build("list", "App list", this::lookCard);
+            build("hidden", "Hidden apps", this::hiddenCard);
+            try {
+                resetCard();
+            } catch (RuntimeException e) {
+                CrashLog.note(this, "settings reset card", e);
+            }
             int idx = cardIds.indexOf(openId);
             if (idx < 0 && cardIds.size() == 1) idx = 0;
             cards.onChanged(() -> openId = cards.open() >= 0 && cards.open() < cardIds.size() ? cardIds.get(cards.open()) : null);
@@ -377,7 +418,8 @@ public class LauncherSettingsActivity extends LangActivity {
         String id = cardIds.get(idx);
         backView.setText(Lang.tr(fromOverview ? "‹  Focus and locks" : "‹  Back"));
         titleView.setText(Lang.tr(sectionTitle(id, open)));
-        View wrapper = host.getChildAt(idx);
+        // The card's own frame, found from the card itself: it does not depend on how many views the page holds before it.
+        View wrapper = (View) cardParts.get(idx).root.getParent();
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) wrapper.getLayoutParams();
         host.removeView(wrapper);
         body.addView(wrapper, lp);
