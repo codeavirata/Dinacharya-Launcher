@@ -99,9 +99,18 @@ final class SleepScreen {
         int choice = effective(c);
         if (choice == SleepReport.OFF) return null;
         Routine base = Store.load(c);
-        Plan.DayPlan p = Plan.resolve(base, Store.overrides(c, base), now, Store.zone());
-        if (!SleepReport.active(p)) return null;
-        return new Window(choice, p.slotStartMs(p.cur), p.slotEndMs(p.cur), p.day.toString(), base.showClock, base.fmt24, base.alarmOn);
+        Plan.DayPlan saved = Plan.resolve(base, Store.overrides(c, base), now, Store.zone());
+        // The day as it is going, like the Home card and the poster read it: "Early sleep" makes Sleep begin now, not at its planned time.
+        Plan.DayPlan live = Store.livePlan(c, base, saved, now);
+        java.util.List<Ev> events = null;
+        try {
+            events = Store.history(c).events();
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "sleep screen history", e);
+        }
+        SleepReport.Run run = SleepReport.running(saved, live, events, now);
+        if (run == null) return null;
+        return new Window(choice, run.startMs, run.endMs, run.day, base.showClock, base.fmt24, base.alarmOn);
     }
 
     /** True when a tap on the home screen should open the day's report: the sleep screen is up behind it right now. */

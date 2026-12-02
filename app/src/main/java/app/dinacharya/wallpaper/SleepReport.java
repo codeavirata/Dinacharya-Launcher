@@ -50,6 +50,48 @@ public final class SleepReport {
         return p.sc.slots.get(p.cur).block.kind == Routine.SLEEP;
     }
 
+    /** The night's sleep that is running now: when it began for the person, when it ends, and the schedule day it belongs to. */
+    public static final class Run {
+        public final long startMs;
+        public final long endMs;
+        public final String day;
+
+        Run(long startMs, long endMs, String day) {
+            this.startMs = startMs;
+            this.endMs = endMs;
+            this.day = day;
+        }
+    }
+
+    /**
+     * Which night's sleep is running now, or null when none is. The screen follows the person, not only the clock: it is up while the
+     * Sleep slot of the day as it is going runs (so "Early sleep", which makes Sleep begin before its time, brings it up at once, as it
+     * does the Home card and the wallpaper's poster), while the Sleep slot of the saved plan runs (the plan as before), and from the
+     * moment the person answered "I am going to sleep" at the bedtime question, even when the slot before sleep was a gap that nothing
+     * could be cut short at. It ends when the Sleep slot does: "Early wake" moves the next day's start to now, which makes that day
+     * the running one and ends the night.
+     *
+     * @param saved  the saved plan of the schedule day that holds {@code nowMs} ({@link Plan#resolve})
+     * @param live   the same day as it is going (the live plan); may be the same object as {@code saved}
+     * @param events the history (only the "went to sleep" records are read); may be null
+     */
+    public static Run running(Plan.DayPlan saved, Plan.DayPlan live, List<Ev> events, long nowMs) {
+        if (active(live)) return new Run(live.slotStartMs(live.cur), live.slotEndMs(live.cur), live.day.toString());
+        if (active(saved)) return new Run(saved.slotStartMs(saved.cur), saved.slotEndMs(saved.cur), saved.day.toString());
+        if (saved == null || events == null) return null;
+        int sleep = saved.lastSleepIndex();
+        if (sleep < 0 || saved.sc.slots.get(sleep).block.skipped) return null;
+        long end = saved.slotEndMs(sleep);
+        if (nowMs >= end) return null;
+        String day = saved.day.toString();
+        long from = 0L;
+        for (Ev e : events) {
+            if (!Ev.SLEEP.equals(e.type) || !day.equals(e.day) || e.ts > nowMs || e.ts < saved.startMs) continue;
+            if (from == 0L || e.ts < from) from = e.ts;
+        }
+        return from == 0L ? null : new Run(from, end, day);
+    }
+
     /** Well-known social apps, for phones where the app's own category does not say so. */
     private static final Set<String> KNOWN_SOCIAL = new HashSet<>(Arrays.asList(
             "com.whatsapp", "com.whatsapp.w4b", "com.instagram.android", "com.instagram.barcelona", "com.facebook.katana",

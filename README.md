@@ -1223,6 +1223,13 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 101: the sleep screen follows Early sleep and Early wake, not only the schedule**
+- **Cause:** the sleep screen read only the saved schedule. Early sleep is applied on top of it as the day goes (the slot before Sleep ends now and Sleep begins now), which the Home card and the wallpaper's poster already followed, so choosing Early sleep did not bring the sleep screen up until the planned bedtime.
+- **Fix:** the sleep screen now reads the day as it is going, as they do. It also comes up from the moment you answer "I am going to sleep" at the bedtime question, even when nothing could be cut short (a gap before Sleep, a slot taken off), because that answer is written down with its time.
+- **Early wake:** the next day starts now and the night ends, as before, and the earlier records of going to sleep do not bring the screen back (tested). If the sleep screen stays after Early wake on a phone, send the problem report from Settings, Help.
+- Still the schedule: with nothing said, the screen comes up at the planned bedtime and ends at the planned wake-up, as before.
+- Checked by compiling and the tests (`SleepRunTest` new, 69 suites in all). **Not seen on a phone:** the wallpaper itself cannot be run here.
+
 **1.0, build 100: Settings screens no longer close the app when one part fails; the home app question asks once a day**
 - **Reported:** opening Lock or Quiet mode in Settings closed the app, and the app kept asking to be made the home app. **The exact cause of the closing was not found:** it could not be reproduced (no phone or emulator here), and the code of those screens reads sound. The crash text the app saves when it closes (shown the next time it opens, with a Copy button) would name the line; build 100 makes the likely causes harmless and records any new one.
 - **Settings (Focus and locks, Home screen):** each part (App pauses, Locked apps, Library and Quiet mode, Phone use in slots, Home app, Shortcut, App list, Hidden apps) is now drawn on its own. If one cannot be drawn, a short note stands in its place and the cause goes to the problem report; the other parts and the app keep working. If the whole page cannot be drawn, a plain message is shown. A part now finds its own frame instead of counting the views before it.
