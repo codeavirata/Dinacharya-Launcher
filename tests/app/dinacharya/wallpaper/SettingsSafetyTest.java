@@ -103,6 +103,41 @@ public class SettingsSafetyTest {
         ok("a phone that refuses the declared service type still gets a plain foreground start",
                 fg.contains("catch (SecurityException | IllegalArgumentException typed)") && fg.contains("startForeground(NOTIFICATION_ID, n);"));
 
+        // ---- the Settings tab
+        String page = read("SettingsPage.java");
+        String show = method(page, "private void show(int which) {");
+        ok("a Settings page that cannot be drawn leaves a note and the way back", show.contains("catch (RuntimeException e)")
+                && show.contains("This page could not be drawn") && show.contains("header(\"Settings\")"));
+        ok("every row of Settings runs through run(), so a failing row cannot close the app", page.contains("row.setOnClickListener(v -> run(action, title));"));
+        ok("the Allow buttons of Permissions run through run()", page.contains("btn.setOnClickListener(v -> run(fix, name));"));
+        String run = method(page, "private void run(Runnable action, String what) {");
+        ok("run() writes the cause down and tells the person", run.contains("CrashLog.note(") && run.contains("toastText("));
+        String report = method(page, "private String reportText(String crash, String notes) {");
+        ok("each part of the problem report is made on its own", report.contains("safe(() -> a.extras.alarmReport())")
+                && report.contains("safe(() -> StrongMode.report(a))") && report.contains("safe(() -> HomeRole.report(a))")
+                && report.contains("safe(() -> Ads.get().status(a))"));
+        ok("the email of a report falls back to copying for any failure, not only a missing email app",
+                method(page, "private void mail(String subject, String text) {").contains("} catch (RuntimeException e) {   // no email app"));
+
+        // ---- after a crash, a Force stop or a restart
+        String keeper = method(read("Keeper.java"), "static void ensure(Context context, String why) {");
+        ok("Keeper puts the ringer and Do Not Disturb as the quiet rules say, whenever the app comes up", keeper.contains("Quiet.refresh(c)"));
+        ok("Keeper sets the backup job again (Force stop cancels it)", keeper.contains("DriveJob.schedule(c)"));
+        ok("Keeper sets the alarms again", keeper.contains("AlarmScheduler.reschedule(c)"));
+        String resume = method(read("LauncherActivity.java"), "protected void onResume() {");
+        ok("a home screen that fails to draw still has Keeper look after the alarms, the wallpaper and the quiet rules",
+                resume.indexOf("CrashLog.note(this, \"home screen resume\", e);") > 0
+                && resume.indexOf("Keeper.ensure(this, \"home\")", resume.indexOf("CrashLog.note(this, \"home screen resume\", e);")) > 0);
+
+        // The ringer that a quiet rule set, and Force stop that took away the call to put it back: the first look afterwards puts it back.
+        int normal = QuietRules.RINGER_NORMAL, silent = QuietRules.RINGER_SILENT, vib = QuietRules.RINGER_VIBRATE;
+        QuietRules.RingerStep on = QuietRules.ringerStep(QuietRules.SILENT, normal, -1, -1);
+        ok("a silent rule sets silent and keeps the ringer it found", on.set == silent && on.keep == normal && on.ours == silent);
+        QuietRules.RingerStep after = QuietRules.ringerStep(-1, silent, on.keep, on.ours);
+        ok("after a Force stop in the middle of the rule, the first look once it has ended puts the ringer back", after.set == normal && after.keep == -1);
+        QuietRules.RingerStep changed = QuietRules.ringerStep(-1, vib, on.keep, on.ours);
+        ok("a ringer the person changed meanwhile is left as it is", changed.set == -1);
+
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
         if (fails != 0) System.exit(1);
     }
