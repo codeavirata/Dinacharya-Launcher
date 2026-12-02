@@ -1072,11 +1072,16 @@ final class PosterRenderer {
                 screenBlock(c, (int) DaySky.W, CSS_UNIT, bt, skyPal, screen, cal.get(Calendar.HOUR_OF_DAY), r.fmt24);
                 listTop = (scenic ? 204f : 224f) + dy;
             }
-            float bottom = hh - hh * r.bottomPct / 100f - (r.showMark ? 26f : 0f);
+            final float page = hh - hh * r.bottomPct / 100f;
+            float bottom = page - (r.showMark ? 26f : 0f);
+            boolean pathDrawn = false;
+            float[] place = null;
             if (change == null) {
                 skyList(c, st, listTop, bottom, day.sc, r, day.cur, day.tt, true);
-                // A day with few slots leaves room under them: the morning scene fills it (the credit stays under the list)
-                scene(c, DaySky.W, skyEnd + (r.showMark ? 34f : 10f), bottom + (r.showMark ? 14f : 0f), hh, cal.get(Calendar.HOUR_OF_DAY), skyPal, scenic, day.sc, day.tt, r.fmt24);
+                // A day with few slots leaves room under them: the morning scene fills it. The credit then goes at the bottom of the page,
+                // below the sun path (the path is centred between the last row and the credit); without the scene it stays under the list.
+                place = DayPath.skyPlace(skyEnd, page, r.showMark);
+                pathDrawn = scene(c, DaySky.W, place[0], place[1], hh, cal.get(Calendar.HOUR_OF_DAY), skyPal, scenic, day.sc, day.tt, r.fmt24);
             } else {
                 // The old schedule goes up and out under the header; the new one comes up from below.
                 float span = (bottom - listTop) + 8f;
@@ -1094,7 +1099,7 @@ final class PosterRenderer {
                 c.restore();
                 c.restoreToCount(clip);
             }
-            if (r.showMark) skyCredit(c, scenic, skyEnd + (scenic ? 12f : 16f));
+            if (r.showMark) skyCredit(c, scenic, pathDrawn ? place[2] : skyEnd + (scenic ? 12f : 16f), pathDrawn);
         } finally {
             c.restoreToCount(keep);
         }
@@ -1179,8 +1184,11 @@ final class PosterRenderer {
 
     // ---- the credit
 
-    /** "© 2026 | Developed by Code Avirata", centred under the list: on the sheet in Day sky, on a small dark chip in Scenic. */
-    private void skyCredit(Canvas c, boolean scenic, float top) {
+    /**
+     * "© 2026 | Developed by Code Avirata", centred under the list: on the sheet in Day sky, on a small dark chip in Scenic. When the sun path
+     * fills the space under the list, it is at the bottom of the page over the hills ({@code overHills}), in light ink in Day sky.
+     */
+    private void skyCredit(Canvas c, boolean scenic, float top, boolean overHills) {
         final String year = "© 2026", by = "Developed by", who = "Code Avirata";
         float size = 7.5f;
         float bar = 0.75f;
@@ -1197,6 +1205,9 @@ final class PosterRenderer {
             glass(c, x - padX, top - 3f, x + total + padX, top + 13f, 9f, DaySky.alpha(DaySky.look(skyLook).deep, skyQ.dark ? 0.55f : 0.58f), 0);
             quiet = 0xD9FFFFFF;
             strong = 0xFFFFFFFF;
+        } else if (overHills) {   // on the hills of the scene, as in the flat poster, the credit is light
+            quiet = 0xCCFFFFFF;
+            strong = 0xFFFFFFFF;
         } else {
             quiet = skyQ.mut;
             strong = skyQ.mut;
@@ -1204,7 +1215,7 @@ final class PosterRenderer {
         p.setShader(null);
         p.setStyle(Paint.Style.FILL);
         x += plain(c, year, x, base, size, quiet, MED, 0.04f) + gap;
-        p.setColor(DaySky.alpha(scenic ? 0xFFFFFFFF : skyQ.acc, 0.7f));
+        p.setColor(DaySky.alpha(scenic || overHills ? 0xFFFFFFFF : skyQ.acc, 0.7f));
         c.drawRect(x, top, x + bar, top + 10f, p);
         x += bar + gap;
         x += plain(c, by, x, base, size, quiet, REG, 0.04f) + space;

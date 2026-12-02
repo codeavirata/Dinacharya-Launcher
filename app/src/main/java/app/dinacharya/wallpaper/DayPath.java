@@ -68,4 +68,22 @@ public final class DayPath {
     public static boolean fits(float space, float u) {
         return space >= MIN_SPACE * u;
     }
+
+    /**
+     * In the Day sky and Scenic looks (units of the 390-wide design): the credit's top edge above the bottom of the page, the gap between the
+     * last row and the scene, and the gap between the scene and the credit. The last one is more than it looks: the hint of a day with only the
+     * basics ("Add slots in Routine...") hangs a few units under the scene's own space, and must not touch the credit.
+     */
+    public static final float CREDIT_UP = 13f, GAP_BELOW_LIST = 10f, GAP_ABOVE_CREDIT = 18f;
+
+    /**
+     * Where the pieces go under a short list in the Day sky and Scenic looks: {listTop, sceneBottom, creditTop}. With the credit on, it sits at
+     * the bottom of the page and the sun path has the space between the end of the list and the credit (the scene centres itself in that
+     * space, so the path is as far from the last row as it is from the credit). Without the credit the scene has the space down to the
+     * bottom of the page.
+     */
+    public static float[] skyPlace(float listEnd, float pageBottom, boolean credit) {
+        float creditTop = pageBottom - CREDIT_UP;
+        return new float[]{listEnd + GAP_BELOW_LIST, credit ? creditTop - GAP_ABOVE_CREDIT : pageBottom, creditTop};
+    }
 }

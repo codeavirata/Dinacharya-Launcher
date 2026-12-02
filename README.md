@@ -1223,6 +1223,12 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 102: on Day sky and Scenic the © Developed by mark is at the bottom, under the sun path**
+- **Reported:** with the morning scene on (a day with few slots), the mark stood right under the last slot, above the sun path. That was how build 99 left it on the two Pro looks (Simple already had it at the bottom).
+- **Fix:** when the sun path is drawn on **Day sky** or **Scenic**, the mark now sits at the bottom of the screen, under the path, the tiles and the hills, as on Simple (in light text over the hills in Day sky, on its small dark chip in Scenic). The path and its scene are centred in the space between the last slot and the mark. A little room was kept above the mark so the line "Add slots in Routine to plan this day" never touches it on a short screen.
+- **Unchanged:** Simple; a day with more slots, where there is no room for the path (the mark stays under the list, as designed); the list moving to another day; the mark switched off (the path then has the space down to the bottom, as before).
+- Checked by compiling, the tests (`DayPathTest` extended, 69 suites in all) and pictures of the poster drawn on a computer with the app's own drawing code (Simple, Day sky and Scenic; 2, 3, 4 and 5 or 6 slots; light and dark; three screen heights), compared with build 101 pixel by pixel where nothing should change. **Not seen on a phone:** the wallpaper itself cannot be run here.
+
 **1.0, build 101: the sleep screen follows Early sleep and Early wake, not only the schedule**
 - **Cause:** the sleep screen read only the saved schedule. Early sleep is applied on top of it as the day goes (the slot before Sleep ends now and Sleep begins now), which the Home card and the wallpaper's poster already followed, so choosing Early sleep did not bring the sleep screen up until the planned bedtime.
 - **Fix:** the sleep screen now reads the day as it is going, as they do. It also comes up from the moment you answer "I am going to sleep" at the bedtime question, even when nothing could be cut short (a gap before Sleep, a slot taken off), because that answer is written down with its time.
