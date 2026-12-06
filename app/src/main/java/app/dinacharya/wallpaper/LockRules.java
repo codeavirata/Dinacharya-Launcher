@@ -270,6 +270,18 @@ public final class LockRules {
         return best;
     }
 
+    /**
+     * The home and focus settings after a backup is restored while a strict lock holds: everything the backup holds (colours and text size
+     * of the list, swipes, hidden apps, pauses, phone use) except what makes the lock, which stays as it is now: the locked groups and the
+     * strong-lock switch. A restore must not undo a strict lock, but it need not throw away the rest of the backup either.
+     */
+    public static LauncherConfig restoredUnderLock(LauncherConfig now, LauncherConfig backup) {
+        backup.groups.clear();
+        backup.groups.addAll(now.groups);
+        backup.strong = now.strong;
+        return backup;
+    }
+
     /** When the latest strict lock that holds at {@code nowMs} ends, or 0 when none holds (strict locks are Pro). */
     public static long strictUntil(LauncherConfig c, boolean pro, long nowMs, ZoneId zone) {
         return strictUntil(c, pro ? DayPass.ALL : DayPass.FREE, nowMs, zone);

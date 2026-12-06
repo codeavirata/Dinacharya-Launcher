@@ -65,8 +65,9 @@ final class BackupData {
     /**
      * Replaces this phone's data with a backup. A copy of what was here is kept first in
      * "before-restore.zip" inside the app, so a mistake can be undone by support.
+     * Returns true when a strict lock was holding, so its locked groups were left as they are (the rest of the home settings came back).
      */
-    static void apply(Context context, BackupArchive.Contents b) throws IOException {
+    static boolean apply(Context context, BackupArchive.Contents b) throws IOException {
         Context c = context.getApplicationContext();
         Map<String, byte[]> now = collect(c);
         try (FileOutputStream fo = new FileOutputStream(new File(c.getFilesDir(), "before-restore.zip"))) {
@@ -100,7 +101,7 @@ final class BackupData {
 
         // Settings and routines last, all at once.
         SharedPreferences.Editor ed = Store.prefs(c).edit();
-        // A strict lock that is holding keeps the home settings as they are, so a restore cannot undo it.
+        // A strict lock that is holding keeps its locked groups as they are, so a restore cannot undo it; the rest of the home settings come back.
         boolean keepHome = false;
         try {
             keepHome = LockRules.strictUntil(LauncherStore.load(c), Pro.open(c), System.currentTimeMillis(), Store.zone(), SlotNow.read(c).toLock()) != 0;
@@ -108,8 +109,14 @@ final class BackupData {
             // no lock to keep
         }
         for (String k : PREF_KEYS) {
-            if (keepHome && k.equals("launcher")) continue;
             byte[] v = b.files.get("prefs/" + k + ".txt");
+            if (keepHome && k.equals("launcher")) {
+                if (v != null) {   // a backup with no home settings leaves the ones here as they are
+                    LauncherConfig kept = LockRules.restoredUnderLock(LauncherStore.load(c), LauncherConfig.parse(new String(v, StandardCharsets.UTF_8)));
+                    ed.putString(k, kept.serialize());
+                }
+                continue;
+            }
             if (v != null) ed.putString(k, new String(v, StandardCharsets.UTF_8));
             else ed.remove(k);
         }
@@ -133,6 +140,7 @@ final class BackupData {
 
         AlarmScheduler.reschedule(c);
         DayCloser.schedule(c);
+        return keepHome;
     }
 
     private static void deleteTree(File f) {

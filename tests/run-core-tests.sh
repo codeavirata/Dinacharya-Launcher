@@ -14,9 +14,14 @@ for f in $CORE; do FILES="$FILES $SRC/$f.java"; done
 javac -encoding UTF-8 -nowarn -d "$OUT" $FILES
 javac -encoding UTF-8 -nowarn -cp "$OUT" -d "$OUT" app/dinacharya/wallpaper/*.java
 FAILED=0
-for t in TranslatorTest LangFilesTest LauncherTest PassLedgerTest PassResetTest GuardTest AdLayersTest AlarmPlanTest CloudTest GestureTest PlanTest ReportTest SlotOpsTest TypeStatsTest WeekTest TempRoutineTest AlertModeTest TodoGoalTest LockTypeTest TodoRepeatTest LiveDayTest WakeLockTest LockModeTest SlotUseTest SlotReportTest HabitsTest SlotGoalTest PlanScreenTest AlarmWatchTest AlarmChainTest EarlySkipTest AnySlotTest StrictCapTest WakeLineTest WaitChoicesTest QuietRulesTest NoResponseTest StaleTimerTest SlotCascadeTest ChangePlanTest SlotRedesignTest MissedSlotsTest AlarmSurfaceTest FeaturePlanTest ReplaceFromNowTest SwapFromNowTest BreakEndTest NoticeButtonsTest CardAtOnceTest ChangedSlotCardTest PartsTest RateTest InviteTest DeviceKeyTest ShareTest RoutineLockTest RoutineDiffTest FirstDayTest ReferrerCodeTest SleepReportTest DaySkyTest BareRoutineTest VocabularyTest WalkStepsTest NewTemplatesTest EmptyDayTest DayPathTest SettingsSafetyTest SleepRunTest; do
+for t in TranslatorTest LangFilesTest LauncherTest PassLedgerTest PassResetTest GuardTest AdLayersTest AlarmPlanTest CloudTest GestureTest PlanTest ReportTest SlotOpsTest TypeStatsTest WeekTest TempRoutineTest AlertModeTest TodoGoalTest LockTypeTest TodoRepeatTest LiveDayTest WakeLockTest LockModeTest SlotUseTest SlotReportTest HabitsTest SlotGoalTest PlanScreenTest AlarmWatchTest AlarmChainTest EarlySkipTest AnySlotTest StrictCapTest WakeLineTest WaitChoicesTest QuietRulesTest NoResponseTest StaleTimerTest SlotCascadeTest ChangePlanTest SlotRedesignTest MissedSlotsTest AlarmSurfaceTest FeaturePlanTest ReplaceFromNowTest SwapFromNowTest BreakEndTest NoticeButtonsTest CardAtOnceTest ChangedSlotCardTest PartsTest RateTest InviteTest DeviceKeyTest ShareTest RoutineLockTest RoutineDiffTest FirstDayTest ReferrerCodeTest SleepReportTest DaySkyTest BareRoutineTest VocabularyTest WalkStepsTest NewTemplatesTest EmptyDayTest DayPathTest SettingsSafetyTest SleepRunTest RestoreLockTest; do
   echo "== $t"
   if ! java -Dfile.encoding=UTF-8 -cp "$OUT" app.dinacharya.wallpaper.$t | grep -E "FAIL|ALL PASS|FAILS|Exception"; then FAILED=1; fi
 done
-rm -rf "$OUT"
+# Screen code with a test of its own: moving a view between pages (against small stand-ins for Android's views in tests/stubs)
+VOUT="$(mktemp -d)"
+javac -encoding UTF-8 -nowarn -d "$VOUT" $(find stubs -name '*.java') $SRC/Reparent.java views/app/dinacharya/wallpaper/ReparentTest.java
+echo "== ReparentTest"
+if ! java -cp "$VOUT" app.dinacharya.wallpaper.ReparentTest | grep -E "FAIL|ALL PASS|FAILS|Exception"; then FAILED=1; fi
+rm -rf "$OUT" "$VOUT"
 exit $FAILED

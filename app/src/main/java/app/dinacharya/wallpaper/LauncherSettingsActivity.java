@@ -418,11 +418,12 @@ public class LauncherSettingsActivity extends LangActivity {
         String id = cardIds.get(idx);
         backView.setText(Lang.tr(fromOverview ? "‹  Focus and locks" : "‹  Back"));
         titleView.setText(Lang.tr(sectionTitle(id, open)));
-        // The card's own frame, found from the card itself: it does not depend on how many views the page holds before it.
+        // The card's own frame, found from the card itself: it does not depend on how many views the page holds before it. It is taken
+        // out of the page it stands in (the one the four sections were built in; `host` is the page body again by now, so it is not the
+        // place to take it from) and put on the body.
         View wrapper = (View) cardParts.get(idx).root.getParent();
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) wrapper.getLayoutParams();
-        host.removeView(wrapper);
-        body.addView(wrapper, lp);
+        Reparent.into(body, wrapper, lp);
         cardParts.get(idx).root.getChildAt(0).setVisibility(View.GONE);   // its name is the title of the page now
         cards.show(idx);
     }

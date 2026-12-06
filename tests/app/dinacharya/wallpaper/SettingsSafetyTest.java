@@ -89,6 +89,8 @@ public class SettingsSafetyTest {
         String section = method(set, "private void showSection(");
         ok("a section finds its frame from its own card, not by counting views", section.contains("cardParts.get(idx).root.getParent()")
                 && !section.contains("host.getChildAt("));
+        ok("a section is taken out of the page it stands in, never out of `host` (which is the body by then), so Android accepts it on the body",
+                section.contains("Reparent.into(body, wrapper, lp);") && !section.contains("host.removeView(") && !section.contains("host."));
 
         // ---- the library form is filled in when it opens
         String lib = read("LibrarySettings.java");

@@ -625,9 +625,10 @@ final class BackupPage extends Page {
         final Context app = a.getApplicationContext();
         new Thread(() -> {
             String err = null;
+            boolean keptLock = false;
             try {
                 BackupArchive.Contents c = CloudBackup.fetch(Cloud.drive(app), f);
-                BackupData.apply(app, c);
+                keptLock = BackupData.apply(app, c);
                 new AccountStore(app).setHold(false);
                 byte[] want = c.files.get("prefs/routine.txt");
                 if (want != null) {
@@ -642,6 +643,7 @@ final class BackupPage extends Page {
                 err = e.getMessage() == null ? "Restore failed." : e.getMessage();
             }
             final String error = err;
+            final boolean lockKept = keptLock;
             main.post(() -> {
                 if (a.isFinishing()) return;
                 setWorking(false);
@@ -655,7 +657,9 @@ final class BackupPage extends Page {
                 Routine r = a.routine();
                 Routine fromDisk = Store.load(app);
                 String msg = "Your routine is now “" + r.name + "”: " + r.blocks.size() + " slots, " + r.others.size()
-                        + " more routines, " + r.temps.size() + " one-day routines. Your settings, to-dos and reports came back too.";
+                        + " more routines, " + r.temps.size() + " one-day routines. "
+                        + (lockKept ? "Your settings, to-dos and reports came back too, except your locked groups: a strict lock is holding now, so they were left as they are."
+                        : "Your settings, to-dos and reports came back too.");
                 if (!fromDisk.serialize().equals(r.serialize())) msg += "\n\n(The screen and the saved copy differed. Close the app and open it again.)";
                 new DBuilder(a).setTitle("Restored").setMessage(msg)
                         .setPositiveButton("OK", null)
