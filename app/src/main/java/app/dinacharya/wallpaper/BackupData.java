@@ -13,7 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Everything the app knows, as files for the backup: the routines and settings, to-dos, quiet rules, library mode, language, today's changes,
+ * Everything the app knows, as files for the backup: the routines and settings, the background of the schedule, to-dos, quiet rules, library mode, language, today's changes,
  * the alarm answers and every day report. The Google sign-in itself is never included.
  */
 final class BackupData {
@@ -34,6 +34,8 @@ final class BackupData {
         if (!out.containsKey("prefs/routine.txt")) {
             out.put("prefs/routine.txt", Store.load(c).serialize().getBytes(StandardCharsets.UTF_8));
         }
+        // The background chosen for the schedule (Simple, Day sky, Scenic) is a number of its own, not a text like the ones above.
+        if (p.contains(DaySky.K_STYLE)) out.put(DaySky.BACKUP_FILE, DaySky.backupText(DayBackground.saved(c)));
         String lang = c.getSharedPreferences("language", Context.MODE_PRIVATE).getString("lang", null);
         if (lang != null) out.put("prefs/lang.txt", lang.getBytes(StandardCharsets.UTF_8));
         out.put("prefs/since.txt", String.valueOf(Store.since(c)).getBytes(StandardCharsets.UTF_8));
@@ -120,6 +122,9 @@ final class BackupData {
             if (v != null) ed.putString(k, new String(v, StandardCharsets.UTF_8));
             else ed.remove(k);
         }
+        // A backup made before the background was kept has none: the choice made on this phone stays.
+        int style = DaySky.fromBackup(b.files.get(DaySky.BACKUP_FILE));
+        if (style >= 0) ed.putInt(DaySky.K_STYLE, style);
         byte[] lang = b.files.get("prefs/lang.txt");
         if (lang != null) {
             c.getSharedPreferences("language", Context.MODE_PRIVATE).edit()

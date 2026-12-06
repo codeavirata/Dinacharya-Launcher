@@ -17,6 +17,8 @@ final class DaySky {
     static final int DEFAULT = SIMPLE;
     /** Where the choice is kept: with the other settings of the phone, not in the routine (so a backup of a routine is unchanged). */
     static final String K_STYLE = "day_style";
+    /** The file of a backup that holds the choice, so a restore or a new phone brings the look back (it is no part of the routine). */
+    static final String BACKUP_FILE = "prefs/day_style.txt";
     static final String[] NAMES = {"Simple", "Day sky", "Scenic"};
     static final String[] BLURBS = {
             "Your day on a clean, flat design.",
@@ -34,6 +36,22 @@ final class DaySky {
 
     static boolean valid(int style) {
         return style >= 0 && style < COUNT;
+    }
+
+    /** The choice as the text a backup keeps. */
+    static byte[] backupText(int style) {
+        return String.valueOf(valid(style) ? style : DEFAULT).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    /** The choice read from a backup's file, or -1 when the backup has none (it was made before the choice was kept) or the text is not a known choice. */
+    static int fromBackup(byte[] file) {
+        if (file == null) return -1;
+        try {
+            int v = Integer.parseInt(new String(file, java.nio.charset.StandardCharsets.UTF_8).trim());
+            return valid(v) ? v : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     /** The Pro item a style needs, or {@link DayPass#NONE} for the free one. */

@@ -1223,10 +1223,11 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
-**1.0, build 103: the sections of Focus and locks open again; a restore under a strict lock brings back everything except the locked groups**
+**1.0, build 103: the sections of Focus and locks open again; a restore brings back the background look, and under a strict lock everything except the locked groups**
 - **Cause found (from a problem report of build 102 on a phone):** opening one section of **Focus and locks** (Locked apps, App pauses, Library and Quiet mode, Phone use in slots) put its card on the page, but took it out of the wrong place first, so Android refused it with "The specified child already has a parent". Build 100 turned the app closing into the message "This page could not be drawn" but did not remove the fault, which was in the code since the page was split into sections. It is now taken out of the page it stands in. Checked against stand-ins that keep Android's two rules for it (`ReparentTest`: the old way fails with the same message, the new way works). **Not seen on a phone:** the page itself cannot be opened here.
 - **Restore while a strict lock holds:** the whole home and focus settings were skipped (the colours and text size of the list of all apps, swipes, hidden apps, pauses, phone use), and the message still said the settings came back. Now they all come back, and only what makes the lock stays as it is: the locked groups and the strong-lock switch. The message says so when that happened ("except your locked groups: a strict lock is holding now, so they were left as they are"). Without a strict lock holding, a restore is as before.
-- Checked by compiling and the tests (`RestoreLockTest` and `ReparentTest` new, 71 suites in all).
+- **The background of the schedule (Simple, Day sky, Scenic) is now part of a backup.** It is a setting of its own, apart from the routine, and no backup held it: after a restore, a new phone or cleared app data the schedule came back on the flat Simple look, with its plainer type. It is saved with the backup now and put back by a restore. A backup made before this build does not have it, so a restore from one leaves the choice that is on the phone; choose the look again under Settings > Home screen look, and the next backup keeps it.
+- Checked by compiling and the tests (`RestoreLockTest`, `ReparentTest` and `BackupStyleTest` new, 72 suites in all).
 
 **1.0, build 102: on Day sky and Scenic the © Developed by mark is at the bottom, under the sun path**
 - **Reported:** with the morning scene on (a day with few slots), the mark stood right under the last slot, above the sun path. That was how build 99 left it on the two Pro looks (Simple already had it at the bottom).
