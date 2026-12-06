@@ -16,6 +16,8 @@ public final class Routine {
 
     public static final int MODE_WAKE = 0, MODE_TASK = 1;
     public static final int THEME_LIGHT = 0, THEME_NIGHT = 1, THEME_AUTO = 2;
+    /** What a new routine starts with: light by day, and the night colours when the phone is in dark mode. */
+    public static final int THEME_DEFAULT = THEME_AUTO;
     /** Colour themes. Each one has a light and a night version (see THEME_*). */
     public static final int PAL_TEAL = 0, PAL_SUNSET = 1, PAL_OCEAN = 2, PAL_GRAPHITE = 3;
     public static final String[] PALETTE_NAMES = {"Teal", "Sunset", "Ocean", "Graphite"};
@@ -394,7 +396,7 @@ public final class Routine {
 
     // How the wallpaper looks.
     public int palette = PAL_TEAL;
-    public int theme = THEME_NIGHT;
+    public int theme = THEME_DEFAULT;
     public boolean fmt24 = false;
     public int topPct = 8;
     public int bottomPct = 9;
@@ -1160,6 +1162,7 @@ public final class Routine {
         while (i < lines.length && lines[i].trim().isEmpty()) i++;
         if (i >= lines.length || !lines[i].trim().equals(MAGIC)) return null;
         Routine r = new Routine();
+        r.theme = THEME_NIGHT;       // a saved routine with no theme line keeps the look it always had; only a new routine starts on Auto
         Routine target = r;          // where "B" lines go: the main routine until a "P" line starts another
         Routine tempTarget = null;   // where "TB" lines go: the temporary routine started by the last "T" line
         int[] days = null;

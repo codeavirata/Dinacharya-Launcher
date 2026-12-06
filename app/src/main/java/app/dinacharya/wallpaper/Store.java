@@ -31,10 +31,10 @@ final class Store {
         return (r != null) ? r : Routine.sample();
     }
 
-    /** The routine's look (a Routine.THEME_ value), read without parsing the whole routine. Night when nothing is saved. */
+    /** The routine's look (a Routine.THEME_ value), read without parsing the whole routine. What a new routine starts with when nothing is saved. */
     static int theme(Context c) {
         String s = prefs(c).getString(KEY, null);
-        if (s == null) return Routine.THEME_NIGHT;
+        if (s == null) return Routine.THEME_DEFAULT;
         int i = s.startsWith("theme=") ? 0 : s.indexOf("\ntheme=");
         if (i < 0) return Routine.THEME_NIGHT;
         int from = s.indexOf('=', i) + 1;
