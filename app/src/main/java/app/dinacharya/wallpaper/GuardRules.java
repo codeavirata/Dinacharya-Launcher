@@ -278,6 +278,18 @@ public final class GuardRules {
         return busy ? 300L : 400L;
     }
 
+    /** How long one app has to stay in front before the watcher looks less often. */
+    public static final long STEADY_AFTER_MS = 15000L;
+    /** The wait between looks while the same app has been in front for a while (a lock still shows within about a second of a new app). */
+    public static final long STEADY_POLL_MS = 900L;
+
+    /** {@link #pollMs} lowered when the same app has been in front for a long time and nothing is being held. */
+    public static long pollMs(boolean worthWatching, boolean screenOn, boolean busy, long steadyForMs) {
+        long base = pollMs(worthWatching, screenOn, busy);
+        if (screenOn && !busy && worthWatching && steadyForMs >= STEADY_AFTER_MS) return Math.max(base, STEADY_POLL_MS);
+        return base;
+    }
+
     /** The words of a pause, the same as on the home screen. */
     public static String pauseMessage(FocusRules.Decision dec, String slotTitle) {
         String t = slotTitle == null ? "" : slotTitle;

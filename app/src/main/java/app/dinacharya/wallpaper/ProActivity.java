@@ -103,6 +103,9 @@ public class ProActivity extends LangActivity {
                     + "free limit stays saved and starts working again with Pro. A video pass is different: when its time is up, "
                     + "what you set up with it goes back to the free version.", Ui.MUTED), Ui.wide(this, 10));
 
+            String said = p.report();
+            if (!said.isEmpty()) body.addView(small(said, Ui.MUTED), Ui.wide(this, 6));
+
             if (p.debuggable()) {
                 LinearLayout dev = Ui.section(this, body, "For testing", "Test build only");
                 dev.addView(Ui.toggle(this, "Pretend I have Pro", p.debugPro(), (b, on) -> p.setDebugPro(on)), Ui.wide(this, 6));

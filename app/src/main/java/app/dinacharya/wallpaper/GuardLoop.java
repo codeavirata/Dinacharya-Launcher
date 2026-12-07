@@ -54,7 +54,11 @@ public final class GuardLoop {
         pending = "";
     }
 
+    private String lastFront;
+    private long frontSince;
+
     public synchronized void clear() {
+        lastFront = null;
         pending = "";
         pendingAt = 0;
     }
@@ -70,12 +74,17 @@ public final class GuardLoop {
         String f = front == null ? "" : front;
         String cover = coverPkg == null ? "" : coverPkg;
         boolean worth = GuardRules.worthWatching(cfg);
+        if (lastFront == null || !f.equals(lastFront)) {
+            lastFront = f;
+            frontSince = now;
+        }
+        long steady = now - frontSince;
         boolean ignore = f.isEmpty() || own.equals(f) || GuardRules.isSafe(f, safe);
 
         if (ignore) {
             tracker.enter(f, now);
             // An empty answer is only the moment between two screens: the cover stays. A real app that is never held takes it down.
-            return new Out(false, f, GuardRules.NO, !f.isEmpty() && !cover.isEmpty(), GuardRules.pollMs(worth, true, false));
+            return new Out(false, f, GuardRules.NO, !f.isEmpty() && !cover.isEmpty(), GuardRules.pollMs(worth, true, false, steady));
         }
         boolean entered = tracker.enter(f, now);
         // Another app has come to the front: a cover for the one before is of no use.
@@ -91,7 +100,7 @@ public final class GuardLoop {
         long used = entered && GuardRules.needsUsage(cfg, f, open) ? env.usedToday(f) : 0;
         LockRules.Slot slot = GuardRules.anyDuring(cfg) ? env.lockSlot() : LockRules.Slot.NONE;
         GuardRules.Verdict v = GuardRules.decide(cfg, f, entered, open, kind, used, now, zone, tracker, slot);
-        if (v.type == GuardRules.NONE) return new Out(false, f, v, drop, GuardRules.pollMs(true, true, false));
+        if (v.type == GuardRules.NONE) return new Out(false, f, v, drop, GuardRules.pollMs(true, true, false, steady));
         pending = f;
         pendingAt = now;
         return new Out(true, f, v, false, GuardRules.pollMs(true, true, true));

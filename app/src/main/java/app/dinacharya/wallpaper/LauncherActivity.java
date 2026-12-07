@@ -249,6 +249,7 @@ public class LauncherActivity extends LangActivity {
             HomeRole.look(this);   // remembers that Dinacharya is the home app, so a later loss can be noticed
             StrongMode.afterReturn(this);   // the strong lock runs whenever something is locked or paused and it is allowed; asks for the next permission
             PassSettle.run(this);   // a video pass that has ended gives back what was made with it
+            Pro.get(this).recheck();   // a refund or the end of a plan is noticed when the person comes back (asks Play at most every five minutes)
             passEpoch = PassSettle.epoch();
             cfg = LauncherStore.load(this);
             if (overlayKind == NONE) {

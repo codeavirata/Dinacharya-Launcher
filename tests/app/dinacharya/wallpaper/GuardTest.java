@@ -168,6 +168,12 @@ public class GuardTest {
         ok("loop: quick when there is something to watch, slow when there is not or the screen is off",
                 GuardRules.pollMs(true, true, false) < GuardRules.pollMs(false, true, false) && GuardRules.pollMs(true, true, true) <= GuardRules.pollMs(true, true, false)
                         && GuardRules.pollMs(true, false, false) >= 2000 && GuardRules.pollMs(true, true, false) <= 500);
+        ok("steady: the watcher looks less often once one app has been in front a while, but never while a lock is being held, and a new app is looked at quickly again",
+                GuardRules.pollMs(true, true, false, 0) == GuardRules.pollMs(true, true, false)
+                && GuardRules.pollMs(true, true, false, GuardRules.STEADY_AFTER_MS) == GuardRules.STEADY_POLL_MS
+                && GuardRules.pollMs(true, true, true, 10 * GuardRules.STEADY_AFTER_MS) == GuardRules.pollMs(true, true, true)
+                && GuardRules.pollMs(true, false, false, 99999) == GuardRules.pollMs(true, false, false)
+                && GuardRules.STEADY_POLL_MS <= 1000L);
         ok("config: the strong lock is on from the start, an old saved config (made before it was on by default) loads with it on, and a person's own off is kept",
                 new LauncherConfig().strong
                 && LauncherConfig.parse(withStrong(true).serialize()).strong && !LauncherConfig.parse(withStrong(false).serialize()).strong

@@ -44,6 +44,8 @@ public class PosterWallpaperService extends WallpaperService {
         private final SleepArt sleepArt = new SleepArt();
         /** The sleep screen now showing, or null when the poster is. Decided once a minute, and when a setting changes. */
         private SleepScreen.Window sleep;
+        /** The stars of the sleep screen twinkle about four times a second: slow enough to save battery, fast enough to look alive. */
+        private static final long SLEEP_FRAME_MS = 250L;
         private boolean sleepAnimates;
         /** After the sleep screen ran out of memory, the poster is drawn until this time. */
         private long sleepOffUntil;
@@ -59,14 +61,14 @@ public class PosterWallpaperService extends WallpaperService {
             }
         };
 
-        /** The twinkling of the sleep screen's stars: a frame about ten times a second, only while it is showing. */
+        /** The twinkling of the sleep screen's stars: a frame about four times a second, only while it is showing. */
         private final Runnable anim = new Runnable() {
             @Override
             public void run() {
                 safe("sleep frame", () -> {
                     if (!visible || sleep == null || !sleepAnimates || System.currentTimeMillis() >= sleep.endMs) return;
                     drawSleepOnly();
-                    if (sleep != null) handler.postDelayed(this, 100L);
+                    if (sleep != null) handler.postDelayed(this, SLEEP_FRAME_MS);
                 });
             }
         };
@@ -228,7 +230,7 @@ public class PosterWallpaperService extends WallpaperService {
             if (renderer.scrolling() && sleep == null) delay = Math.min(delay, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
             handler.postDelayed(tick, delay);
             // the sleep screen's stars twinkle between the minutes
-            if (sleep != null && sleepAnimates) handler.postDelayed(anim, 100L);
+            if (sleep != null && sleepAnimates) handler.postDelayed(anim, SLEEP_FRAME_MS);
         }
 
         private boolean systemIsNight() {

@@ -81,6 +81,10 @@ final class Pro {
     private ProductDetails lifeDetails;    // the lifetime purchase, once Play has described it
     private ProductDetails monthDetails;   // the monthly subscription, once Play has described it
     private boolean connecting;
+    private long lastCheck;                 // when Play was last asked what this account owns
+    private int retriesLeft;                // how many more times to ask again after an unclear answer
+    private String lifeSaid = "", monthSaid = "";   // what Play last answered for each plan, in words (shown on the Pro page)
+    private long saidAt;
 
     private Pro(Context app) {
         this.app = app;
@@ -562,6 +566,7 @@ final class Pro {
         boolean life = K_LIFE.equals(key) ? on : prefs.getBoolean(K_LIFE, false);
         boolean sub = K_SUB.equals(key) ? on : prefs.getBoolean(K_SUB, false);
         prefs.edit().putBoolean(key, on).putBoolean(K_PRO, life || sub).apply();
+        if (wasAny && !(life || sub)) say("Pro has ended: Google Play no longer lists a plan on this account.");
         if (wasAny != (life || sub) || wasThis != on) changed();
     }
 
@@ -579,6 +584,8 @@ final class Pro {
 
     /** Connects to Google Play, finds the price and checks what this account owns. Safe to call often. */
     void start() {
+        lastCheck = System.currentTimeMillis();
+        retriesLeft = RETRIES;
         try {
             ensureClient();
             if (client.isReady()) {
@@ -655,6 +662,39 @@ final class Pro {
         }
     }
 
+    private static final int RETRIES = 3;
+    private static final long RETRY_MS = 20000L;
+    private static final long RECHECK_MS = 5 * 60000L;
+
+    /** Asks Play again when the person comes back to the app, at most once in five minutes (so a refund or an end of plan is seen soon). */
+    void recheck() {
+        if (System.currentTimeMillis() - lastCheck >= RECHECK_MS) start();
+    }
+
+    /** What Google Play last said for each plan, in words, for the Pro page. Empty until Play has answered. */
+    String report() {
+        if (saidAt == 0) return "";
+        return "Google Play says: lifetime " + lifeSaid + "; monthly " + monthSaid + ".";
+    }
+
+    /** An unclear answer (no connection, Play busy) is asked again a few times, 20 seconds apart. */
+    private void askAgain() {
+        if (retriesLeft <= 0) return;
+        retriesLeft--;
+        ui.postDelayed(this::queryOwned, RETRY_MS);
+    }
+
+    /** In words: what one list of purchases holds for one plan. */
+    static String words(List<Purchase> purchases, String id) {
+        if (purchases == null) return "unknown";
+        for (Purchase p : purchases) {
+            if (!hasProduct(p, id)) continue;
+            int st = p.getPurchaseState();
+            return st == Purchase.PurchaseState.PURCHASED ? "owned" : st == Purchase.PurchaseState.PENDING ? "pending" : "state " + st;
+        }
+        return "not owned";
+    }
+
     /** Asks Google Play what this account owns, for each plan. Only a clear answer changes anything. */
     private void queryOwned() {
         queryOwned(BillingClient.ProductType.INAPP, K_LIFE, productId());
@@ -665,7 +705,17 @@ final class Pro {
         try {
             client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build(),
                     (result, purchases) -> {
-                        if (result.getResponseCode() != BillingClient.BillingResponseCode.OK || purchases == null) return;
+                        if (result.getResponseCode() != BillingClient.BillingResponseCode.OK || purchases == null) {
+                            String said = "no answer (code " + result.getResponseCode() + ")";
+                            if (K_LIFE.equals(key)) lifeSaid = said; else monthSaid = said;
+                            saidAt = System.currentTimeMillis();
+                            changed();
+                            askAgain();
+                            return;
+                        }
+                        String said = words(purchases, id);
+                        if (K_LIFE.equals(key)) lifeSaid = said; else monthSaid = said;
+                        saidAt = System.currentTimeMillis();
                         boolean has = false;
                         for (Purchase p : purchases) {
                             if (hasProduct(p, id) && p.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
@@ -680,7 +730,7 @@ final class Pro {
         }
     }
 
-    private static boolean hasProduct(Purchase p, String id) {
+    static boolean hasProduct(Purchase p, String id) {
         List<String> ids = p.getProducts();
         return ids != null && ids.contains(id);
     }
