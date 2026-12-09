@@ -1326,6 +1326,7 @@ final class PosterRenderer {
         final float sx = SunRules.arcX(tSun), sy = SunRules.arcY(tSun, endY);
         final float a = SunRules.sunUp(nowMin) ? 1f : 0.45f;
         p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFF000000);   // a gradient is multiplied by the paint's alpha: start opaque
         p.setShader(new RadialGradient(sx, sy, 19f, DaySky.alpha(sun, 0.34f * a), DaySky.alpha(sun, 0f), Shader.TileMode.CLAMP));   // a soft glow
         c.drawCircle(sx, sy, 19f, p);
         p.setShader(null);
@@ -1428,6 +1429,7 @@ final class PosterRenderer {
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeCap(Paint.Cap.ROUND);
                 p.setStrokeWidth(2f);
+                p.setColor(0xFF000000);
                 p.setShader(new android.graphics.LinearGradient(kx0, 0, kx1, 0, DaySky.alpha(q.ink, 0f), DaySky.alpha(q.ink, 0.55f), Shader.TileMode.CLAMP));
                 c.drawLine(kx0, ky, kx1, ky, p);
                 p.setShader(null);
@@ -1542,6 +1544,7 @@ final class PosterRenderer {
         float ny = FluidRules.minuteY(nowMin, top, bot);
         float end = Math.min(bot, ny + 45f);
         if (end > ny + 1f) {
+            p.setColor(0xFF000000);   // the trail's own alpha does the fading; the paint must not dim it again
             p.setShader(new android.graphics.LinearGradient(0, ny, 0, end, DaySky.alpha(skyQ.acc, 0.85f), DaySky.alpha(skyQ.acc, 0f), Shader.TileMode.CLAMP));
             p.setStrokeWidth(2.6f);
             c.drawLine(x, ny, x, end, p);

@@ -19,6 +19,9 @@ final class FluidScene {
         int top = dark ? FluidRules.DARK_BG_TOP : FluidRules.LIGHT_BG_TOP;
         int bottom = dark ? FluidRules.DARK_BG_BOTTOM : FluidRules.LIGHT_BG_BOTTOM;
         p.setStyle(Paint.Style.FILL);
+        // A paint keeps the alpha of the last colour it was given, and a gradient is multiplied by it: the stars leave it at about a fifth, so
+        // from the second frame on the whole backdrop was drawn nearly see-through over the last frame (old clocks showed through). Always start opaque.
+        p.setColor(0xFF000000);
         if (dark) {
             // as in the design: a deep night at the top that warms to a pale teal haze at the horizon (about two thirds down), then the land
             p.setShader(new LinearGradient(0, 0, 0, h, new int[]{top, 0xFF071820, 0xFF0D232F, 0xFF15313D, 0xFF304E55, 0xFF3C585E, 0xFF0E222A, 0xFF060F14},
@@ -67,6 +70,7 @@ final class FluidScene {
         path.lineTo(w + 6f, h);
         path.close();
         p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFF000000);   // opaque: the stars before it leave the paint nearly transparent
         p.setShader(new LinearGradient(0, base - amp - slope / 2f, 0, lowest + fade, top, bottom, Shader.TileMode.CLAMP));
         c.drawPath(path, p);
         p.setShader(null);
