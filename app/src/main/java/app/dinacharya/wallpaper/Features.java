@@ -31,6 +31,16 @@ final class Features {
         }
     }
 
+    /** The names of the features in Fluid Horizon, with "&" as in the design. */
+    static String titleFluid(int f) {
+        switch (f) {
+            case FeaturePlan.F_USAGE: return "Phone use & app limits";
+            case FeaturePlan.F_FOCUS: return "Pause & lock apps";
+            case FeaturePlan.F_HOME: return "Home screen & wallpaper";
+            default: return title(f);
+        }
+    }
+
     static String tagline(int f) {
         switch (f) {
             case FeaturePlan.F_ALARMS: return "Rings when each part of your day begins and asks one quick question.";

@@ -50,7 +50,7 @@ final class BackgroundPicker {
         GradientDrawable g = new GradientDrawable();
         g.setColor(0);
         g.setCornerRadius(a.dp(14));
-        g.setStroke(a.dp(selected ? 2.5f : 1f), selected ? Ui.TEAL_DARK : Ui.LINE);
+        g.setStroke(a.dp(selected ? (Ui.fluid ? 2f : 2.5f) : 1f), selected ? Ui.TEAL_DARK : Ui.LINE);
         return g;
     }
 
@@ -78,7 +78,21 @@ final class BackgroundPicker {
                     o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), a.dp(10));
                 }
             });
-            tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (Ui.fluid && selected) {   // a teal tick on the corner of the one in use
+                android.widget.FrameLayout holder = new android.widget.FrameLayout(a);
+                holder.addView(img, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                Glyph tick = new Glyph(a, Glyph.CHECK, 0xFFFFFFFF);
+                tick.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 11));
+                tick.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
+                android.widget.FrameLayout.LayoutParams tl = new android.widget.FrameLayout.LayoutParams(a.dp(22), a.dp(22));
+                tl.gravity = Gravity.TOP | Gravity.END;
+                tl.topMargin = a.dp(5);
+                tl.rightMargin = a.dp(5);
+                holder.addView(tick, tl);
+                tile.addView(holder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            } else {
+                tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
 
             tile.addView(Ui.tileName(a, DaySky.NAMES[style], selected, locked, 12), Ui.wrap(a, 6));
             tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));

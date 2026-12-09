@@ -83,7 +83,7 @@ public class SetupActivity extends LangActivity {
         boolean resume = getIntent().getBooleanExtra(EXTRA_RESUME, false);
         if (!review && direct < 0) Store.prefs(this).edit().putBoolean(PREF_SETUP_BEGUN, true).apply();
         boolean phoneDark = Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
-        Ui.screen(this, Ui.fluid ? phoneDark : true);
+        Ui.screen(this, !Ui.fluid);   // Fluid Horizon: the setup is always on the light, white-card look
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -123,7 +123,8 @@ public class SetupActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Ui.mode(Ui.fluid ? Ui.nightNow(this) : true);
+        Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
+        Ui.mode(!Ui.fluid);
         checkReturn();
     }
 
@@ -258,6 +259,22 @@ public class SetupActivity extends LangActivity {
         launched = -1;
         tried = false;
         LinearLayout body = body();
+        if (Ui.fluid) {   // Fluid Horizon: a "Step 1 of 2" pill, "Choose what you want", the five features in the order of the design
+            TextView step = Ui.label(this, "Step 1 of 2", 12, Ui.TEAL_DARK, true);
+            step.setPadding(dp(12), dp(5), dp(12), dp(5));
+            step.setBackground(Ui.box(this, 0xFFE6F4F1, 0, 999));
+            body.addView(step, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            body.addView(Ui.display(this, "Choose what you want", 30, Ui.INK), Ui.wide(this, 12));
+            body.addView(words(review
+                    ? "Turn on a feature and Dinacharya asks only for what that feature needs."
+                    : "Choose only what you want. Dinacharya asks your phone for a permission only when a feature you choose needs it, and tells you why first.",
+                    15, Ui.MUTED), Ui.wide(this, 8));
+            int[] order = {FeaturePlan.F_ALARMS, FeaturePlan.F_HOME, FeaturePlan.F_FOCUS, FeaturePlan.F_USAGE, FeaturePlan.F_QUIET};
+            for (int f : order) body.addView(featureCard(f), Ui.wide(this, 12));
+            setPage(body);
+            updatePickerFoot();
+            return;
+        }
         body.addView(Ui.eyebrow(this, review ? "Features" : "Set up"));
         body.addView(Ui.display(this, review ? "Add or fix a feature" : "What would you like Dinacharya to do?", 30, Ui.INK), Ui.wide(this, 6));
         body.addView(words(review
@@ -296,7 +313,7 @@ public class SetupActivity extends LangActivity {
         LinearLayout titleRow = new LinearLayout(this);
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        titleRow.addView(Ui.label(this, Features.title(f), 17, Ui.INK, true));
+        titleRow.addView(Ui.label(this, Ui.fluid ? Features.titleFluid(f) : Features.title(f), 17, Ui.INK, true));
         String badge = ready ? "On" : (f == FeaturePlan.F_ALARMS ? "Start here" : null);
         if (badge != null) {
             // a small tag beside the name, so it never sits on the picture
@@ -339,7 +356,7 @@ public class SetupActivity extends LangActivity {
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(24));
         if (picked[f]) {
-            g.setColor((accent & 0x00FFFFFF) | 0x26000000);
+            g.setColor(Ui.fluid ? Ui.SURFACE : (accent & 0x00FFFFFF) | 0x26000000);
             g.setStroke(dp(2), accent);
         } else {
             g.setColor(Ui.fluid ? Ui.SURFACE : 0x14FFFFFF);
@@ -585,7 +602,8 @@ public class SetupActivity extends LangActivity {
             if (on) {
                 p.setStyle(Paint.Style.FILL);
                 p.setColor(accent);
-                c.drawCircle(cx, cy, r, p);
+                if (Ui.fluid) c.drawRoundRect(cx - r, cy - r, cx + r, cy + r, r * 0.42f, r * 0.42f, p);
+                else c.drawCircle(cx, cy, r, p);
                 path.reset();
                 path.moveTo(cx - r * 0.42f, cy + r * 0.02f);
                 path.lineTo(cx - r * 0.1f, cy + r * 0.34f);
@@ -600,7 +618,8 @@ public class SetupActivity extends LangActivity {
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(2f * getResources().getDisplayMetrics().density);
                 p.setColor(Ui.fluid ? Ui.MUTED : 0x66FFFFFF);
-                c.drawCircle(cx, cy, r, p);
+                if (Ui.fluid) c.drawRoundRect(cx - r, cy - r, cx + r, cy + r, r * 0.42f, r * 0.42f, p);
+                else c.drawCircle(cx, cy, r, p);
             }
         }
     }

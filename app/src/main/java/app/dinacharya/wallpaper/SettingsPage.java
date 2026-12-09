@@ -56,7 +56,10 @@ final class SettingsPage extends Page {
         if (!built()) return;
         if (open == ALARMS || open == PERMISSIONS) a.extras.refresh();
         if (open == PERMISSIONS) show(PERMISSIONS);
-        if (open == LOOK) refreshAccess();
+        if (open == LOOK) {
+            refreshAccess();
+            if (liveCaption != null) liveCaption.setText(lookCaption());   // the background may have been changed
+        }
     }
 
     @Override
@@ -389,6 +392,22 @@ final class SettingsPage extends Page {
 
     /** "‹ Settings" and the page title. */
     private void header(String title) {
+        if (Ui.fluid) {   // Fluid Horizon: a back arrow and the title on one line
+            LinearLayout bar = new LinearLayout(a);
+            bar.setOrientation(LinearLayout.HORIZONTAL);
+            bar.setGravity(Gravity.CENTER_VERTICAL);
+            TextView arrow = Ui.label(a, "\u2190", 26, Ui.INK, false);
+            arrow.setGravity(Gravity.CENTER);
+            arrow.setContentDescription(Lang.tr("Settings"));
+            arrow.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
+            arrow.setOnClickListener(v -> show(MENU));
+            bar.addView(arrow, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
+            TextView t = Ui.label(a, title, 26, Ui.INK, true);
+            t.setPadding(a.dp(6), 0, 0, 0);
+            bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            body.addView(bar, Ui.wide(a, 0));
+            return;
+        }
         TextView back = Ui.label(a, "‹  Settings", 15, Ui.TEAL_DARK, true);
         back.setPadding(a.dp(4), a.dp(8), a.dp(12), a.dp(8));
         back.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 12, Ui.RIPPLE));
@@ -589,12 +608,37 @@ final class SettingsPage extends Page {
         DisplayMetrics dm = a.getResources().getDisplayMetrics();
         int pw = Math.min((int) (dm.widthPixels * 0.42f), a.dp(190));
         int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
+        if (Ui.fluid) {   // Fluid Horizon: "● LIVE PREVIEW", the scaled preview of your own day, and what it is made of
+            LinearLayout live = new LinearLayout(a);
+            live.setOrientation(LinearLayout.VERTICAL);
+            live.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
+            live.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+            LinearLayout eb = new LinearLayout(a);
+            eb.setOrientation(LinearLayout.HORIZONTAL);
+            eb.setGravity(Gravity.CENTER_VERTICAL);
+            View dot = new View(a);
+            dot.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 5));
+            eb.addView(dot, new LinearLayout.LayoutParams(a.dp(8), a.dp(8)));
+            TextView ebText = Ui.eyebrow(a, "Live preview");
+            ebText.setPadding(a.dp(8), 0, 0, 0);
+            eb.addView(ebText);
+            live.addView(eb);
+            LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
+            plp.gravity = Gravity.CENTER_HORIZONTAL;
+            live.addView(preview, plp);
+            liveCaption = Ui.label(a, lookCaption(), 13, Ui.MUTED, false);
+            LinearLayout.LayoutParams cap = Ui.wrap(a, 12);
+            cap.gravity = Gravity.CENTER_HORIZONTAL;
+            live.addView(liveCaption, cap);
+            lookBox.addView(live, Ui.wide(a, 4));
+        } else {
         LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
         plp.gravity = Gravity.CENTER_HORIZONTAL;
         lookBox.addView(preview, plp);
         LinearLayout.LayoutParams cap = Ui.wrap(a, 6);
         cap.gravity = Gravity.CENTER_HORIZONTAL;
         lookBox.addView(Ui.label(a, "Live preview", 12, Ui.MUTED, false), cap);
+        }
 
         LinearLayout card = Ui.section(a, lookBox, "Theme", null);
         Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"});
@@ -606,10 +650,15 @@ final class SettingsPage extends Page {
             a.previewChanged();
         });
         card.addView(themeSeg, Ui.wide(a, 10));
-        card.addView(Ui.label(a, "Colours", 13, Ui.MUTED, true), Ui.wrap(a, 16));
+        LinearLayout colourHost = card;
+        if (Ui.fluid) {   // its own card in Fluid Horizon
+            colourHost = Ui.section(a, lookBox, "Colours", null);
+        } else {
+            card.addView(Ui.label(a, "Colours", 13, Ui.MUTED, true), Ui.wrap(a, 16));
+        }
         swatchBox = new LinearLayout(a);
         swatchBox.setOrientation(LinearLayout.HORIZONTAL);
-        card.addView(swatchBox, Ui.wide(a, 6));
+        colourHost.addView(swatchBox, Ui.wide(a, 6));
         rebuildSwatches();
 
         // The background behind the schedule: Simple (free), Day sky and Scenic (Pro)
@@ -672,6 +721,19 @@ final class SettingsPage extends Page {
         sleepBox.setVisibility(tab == 2 ? View.VISIBLE : View.GONE);
     }
 
+    private TextView liveCaption;
+
+    /** "Fluid Horizon · Teal · Auto": the background, the colours and the theme the preview shows. */
+    private String lookCaption() {
+        try {
+            Routine r = a.routine();
+            String mode = r.theme == Routine.THEME_NIGHT ? "Night" : r.theme == Routine.THEME_LIGHT ? "Light" : "Auto";
+            return Lang.tr(DaySky.NAMES[DayBackground.effective(a)]) + " \u00B7 " + Lang.tr(Routine.PALETTE_NAMES[r.palette]) + " \u00B7 " + Lang.tr(mode);
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
     private GradientDrawable ring(int fill, int stroke, float radiusDp, float strokeDp) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(fill);
@@ -694,6 +756,42 @@ final class SettingsPage extends Page {
         swatchBox.removeAllViews();
         final Routine r = a.routine();
         boolean night = nightNow();
+        if (liveCaption != null) liveCaption.setText(lookCaption());
+        if (Ui.fluid) {   // round swatches of 44dp: the picked one ringed in teal, "PRO" under the ones that need it
+            for (int i = 0; i < Routine.PALETTE_NAMES.length; i++) {
+                final int id = i;
+                int[] c = PosterRenderer.swatch(i, night);
+                boolean sel = r.palette == i;
+                LinearLayout cell = new LinearLayout(a);
+                cell.setOrientation(LinearLayout.VERTICAL);
+                cell.setGravity(Gravity.CENTER_HORIZONTAL);
+                cell.setPadding(0, a.dp(4), 0, a.dp(2));
+                android.widget.FrameLayout disc = new android.widget.FrameLayout(a);
+                disc.setBackground(sel ? ring(0, Ui.TEAL_DARK, 28, 2f) : ring(0, 0, 28, 0));
+                disc.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
+                View dotv = new View(a);
+                dotv.setBackground(Ui.box(a, c[2], 0, 22));
+                disc.addView(dotv, new android.widget.FrameLayout.LayoutParams(a.dp(44), a.dp(44)));
+                if (sel) {
+                    Glyph tick = new Glyph(a, Glyph.CHECK, 0xFFFFFFFF);
+                    android.widget.FrameLayout.LayoutParams tl = new android.widget.FrameLayout.LayoutParams(a.dp(22), a.dp(22));
+                    tl.gravity = Gravity.CENTER;
+                    disc.addView(tick, tl);
+                }
+                cell.addView(disc, new LinearLayout.LayoutParams(a.dp(56), a.dp(56)));
+                cell.addView(Ui.label(a, Routine.PALETTE_NAMES[i], 13, sel ? Ui.TEAL_DARK : Ui.INK, sel), Ui.wrap(a, 6));
+                boolean locked = !Pro.hasLook(a, id) && !sel;
+                if (locked) cell.addView(Ui.proPill(a), Ui.wrap(a, 4));
+                cell.setContentDescription(Routine.PALETTE_NAMES[i] + " colours" + (sel ? ", selected" : locked ? ", needs Pro" : ""));
+                cell.setOnClickListener(v -> {
+                    if (r.palette == id) return;
+                    if (id > 0 && !a.requirePro(DayPass.lookItem(id), "The " + Routine.PALETTE_NAMES[id] + " colours", () -> choosePalette(r, id))) return;
+                    choosePalette(r, id);
+                });
+                swatchBox.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            return;
+        }
         for (int i = 0; i < Routine.PALETTE_NAMES.length; i++) {
             final int id = i;
             int[] c = PosterRenderer.swatch(i, night);

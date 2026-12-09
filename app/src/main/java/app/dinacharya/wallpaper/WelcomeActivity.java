@@ -59,8 +59,8 @@ public class WelcomeActivity extends LangActivity {
             return;
         }
         boolean night = Ui.nightNow(this);
-        if (Ui.fluid) {   // Fluid Horizon: the welcome follows the phone, dark or light
-            Ui.screen(this, night);
+        if (Ui.fluid) {   // Fluid Horizon: the welcome is always on the light, white-card look
+            Ui.screen(this, false);
             buildFluid();
             return;
         }
@@ -123,9 +123,10 @@ public class WelcomeActivity extends LangActivity {
         col.addView(lang, lp);
 
         col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
-        TextView emblem = Ui.label(this, "\uD83C\uDF05", 34, Ui.INK, false);
-        emblem.setGravity(Gravity.CENTER);
-        emblem.setBackground(Ui.box(this, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 38));
+        Glyph emblem = new Glyph(this, Glyph.SUNRISE, Ui.TEAL_DARK);   // a sunrise, drawn: the same on every phone
+        emblem.setBackground(Ui.box(this, 0xFFE6F4F1, 0, 38));
+        emblem.setPadding(dp(18), dp(18), dp(18), dp(18));
+        emblem.setContentDescription(Lang.tr("Dinacharya Launcher"));
         col.addView(emblem, new LinearLayout.LayoutParams(dp(76), dp(76)));
         TextView name = Ui.label(this, "Dinacharya Launcher", 28, Ui.INK, true);
         name.setGravity(Gravity.CENTER);
@@ -137,8 +138,8 @@ public class WelcomeActivity extends LangActivity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(18), dp(10), dp(18), dp(16));
-        card.setBackground(Ui.box(this, Ui.SURFACE, 0, Ui.cardRadius()));
-        for (String s : new String[]{"All your apps stay safe. Swipe up anytime.", "Your routine stays private on your phone.",
+        card.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
+        for (String s : new String[]{"All your apps stay safe \u2014 swipe up anytime", "Your routine stays private on your phone.",
                 "Switch back to your old home screen anytime."}) {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
