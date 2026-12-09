@@ -459,86 +459,9 @@ final class SleepArt {
         }
     }
 
-    /**
-     * Lays out the whole report from the top, with the tip, the wake-up line and the hint fixed to the bottom, and draws it when there is
-     * a canvas. Returns the height in design units the report needs with its bottom part right under the rest.
-     */
-    private float lay() {
-        if (cv != null && win.choice == SleepReport.HILLS) hills();
-        float y = 58;
-        clockBlock(y);
-        y += 124;
-
-        y += 16;
-        text(Lang.tr("Day report"), 24, y, 16.4f, 14, lk.ink, MED, Paint.Align.LEFT, 0f);
-        if (d != null) text(dayName(d.day), 366, y, 16.4f, 13, lk.muted, REG, Paint.Align.RIGHT, 0f);
-        y += 16.4f;
-
-        if (d == null) {
-            y += 18;
-            text(Lang.tr("Putting your day together…"), 24, y, 20, 14, lk.muted, REG, Paint.Align.LEFT, 0f);
-            y += 20;
-        } else {
-            y += 10;
-            pillars(y);
-            y += 121;
-            y = ribbonSection(y);
-            y = phoneSection(y);
-        }
-        float flowEnd = y;
-
-        // the bottom: the tip, the wake-up line and the hint
-        List<String> tip = new ArrayList<>();
-        String label = Lang.tr("For tomorrow");
-        float labelW = measure(label, 13, MED, 0f) + 4;
-        if (d != null && !d.tip.isEmpty()) tip = wrap(d.tip, 342 - labelW, 342, 13, REG, 3);
-        float tipH = tip.isEmpty() ? 0 : tip.size() * 19f;
-        float bottomH = (tip.isEmpty() ? 0 : tipH + 12) + 28 + 9 + 14 + 24;
-        float needed = flowEnd + 12 + bottomH;
-        if (cv == null) return needed;
-
-        float hd = H / u;
-        float hintTop = hd - 24 - 14;
-        float footTop = hintTop - 9 - 28;
-        float tipTop = footTop - 12 - tipH;
-        if (!tip.isEmpty()) {
-            for (int i = 0; i < tip.size(); i++) {
-                if (i == 0) {
-                    text(label, 24, tipTop, 19, 13, lk.accent, MED, Paint.Align.LEFT, 0f);
-                    text(tip.get(0), 24 + labelW, tipTop, 19, 13, lk.ink, REG, Paint.Align.LEFT, 0f);
-                } else {
-                    text(tip.get(i), 24, tipTop + 19 * i, 19, 13, lk.ink, REG, Paint.Align.LEFT, 0f);
-                }
-            }
-        }
-        footer(footTop);
-        text(Lang.tr("Tap for the full report"), 195, hintTop, 14, 12, lk.muted, REG, Paint.Align.CENTER, 0f);
-        return needed;
-    }
 
     // ------------------------------------------------------------------ the parts
 
-    private void clockBlock(float y) {
-        ZonedDateTime t = Instant.ofEpochMilli(now).atZone(zone);
-        if (win.clock) {
-            String full = Routine.formatTime(t.getHour() * 60 + t.getMinute(), win.h24);
-            int sp = full.indexOf(' ');
-            String digits = sp > 0 ? full.substring(0, sp) : full;
-            String ap = sp > 0 ? full.substring(sp + 1).toLowerCase(Locale.ROOT) : null;
-            setText(92, LIGHT, -0.045f);
-            Paint.FontMetrics fm = tp.getFontMetrics();
-            float base = Y(y) + (Y(92) - (fm.descent - fm.ascent)) / 2f - fm.ascent;
-            float dw = textAt(digits, 21, base, lk.ink, Paint.Align.LEFT);
-            if (ap != null) {
-                setText(22, REG, 0f);
-                textAt(ap, 21 + dw + 8, base, lk.muted, Paint.Align.LEFT);
-            }
-            text(t.format(DateTimeFormatter.ofPattern("EEEE d MMM", Lang.locale())), 24, y + 96, 17.6f, 15, lk.muted, REG, Paint.Align.LEFT, 0f);
-        } else {
-            text(t.format(DateTimeFormatter.ofPattern("EEEE d MMM", Lang.locale())), 24, y + 20, 56, 38, lk.ink, LIGHT, Paint.Align.LEFT, -0.02f);
-        }
-        moon(X(320), Y(y + 4), 46 * u);
-    }
 
     /** A crescent: a circle with a bite out of it, with a glow round it. */
     private void moon(float left, float top, float size) {
@@ -563,104 +486,319 @@ final class SleepArt {
         cv.drawPath(path, p);
     }
 
-    private void pillars(float y) {
-        float[] width = {342 * 1.3f / 4.3f, 342 / 4.3f, 342 / 4.3f, 342 / 4.3f};
-        String[] label = {Lang.tr("Day score"), Lang.tr("Plan kept"), Lang.tr("Focus"), Lang.tr("Sleep")};
-        int[] value = {d.score, d.plan, d.focus, d.sleep};
-        String[] sub = {Lang.tr(d.grade), d.kept + " of " + d.total, d.focus < 0 ? Lang.tr("no data") : Lang.tr("on task"),
-                d.sleep < 0 ? Lang.tr("no data") : (d.bedMs > 0 ? clockText(d.bedMs) : "")};
-        card(24, y, 366, y + 121, 20);
-        float cx = 24;
-        for (int i = 0; i < 4; i++) {
-            float padL = i == 0 ? 14 : 12;
-            float inner = width[i] - padL - 10;
-            float lx = cx + padL;
-            if (i > 0 && cv != null) {
-                fresh();
-                p.setColor(lk.line);
-                cv.drawRect(X(cx), Y(y + 1), X(cx) + Math.max(1f, u), Y(y + 120), p);
+
+
+    /** The Day Summary of Fluid Horizon: the clock and the night on top, one glass card in the middle, the way to the full report below. */
+    private float lay() {
+        if (cv != null && win.choice == SleepReport.HILLS) hills();
+        header(52);
+        float top = 164;
+        Canvas keep = cv;
+        cv = null;
+        float end = summary(top);   // measured first, so the card can be drawn under what it holds
+        cv = keep;
+        if (cv != null) {
+            card(24, top, 366, end, 24);
+            summary(top);
+        }
+        float needed = end + 14 + 14 + 12 + 14 + 40;
+        if (cv == null) return needed;
+        float hd = H / u;
+        float hintTop = hd - 24 - 14 - 12 - 14 - 12;
+        text(Lang.tr("Tap for the full report"), 195, hintTop, 14, 12, lk.muted, REG, Paint.Align.CENTER, 0f);
+        chevronDown(195, hintTop + 21);
+        text("© 2026  |  Developed by Code Avirata", 195, hintTop + 24, 14, 11, alpha(lk.muted, 0.8f), REG, Paint.Align.CENTER, 0f);
+        return needed;
+    }
+
+    /** 6h 45m: a length of time the short way, as the design writes it. */
+    private static String compact(long ms) {
+        long m = Math.max(0, (ms + 59999L) / 60000L);
+        return m >= 60 ? (m / 60) + "h " + (m % 60) + "m" : m + "m";
+    }
+
+    private void hairline(float l, float r, float y) {
+        if (cv == null) return;
+        fresh();
+        p.setColor(lk.line);
+        cv.drawRect(X(l), Y(y), X(r), Y(y) + Math.max(1f, u), p);
+    }
+
+    private void chevronDown(float cx, float cy) {
+        if (cv == null) return;
+        path.reset();
+        path.moveTo(X(cx - 5), Y(cy - 2));
+        path.lineTo(X(cx), Y(cy + 3));
+        path.lineTo(X(cx + 5), Y(cy - 2));
+        fresh();
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.6f * u);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setColor(lk.muted);
+        cv.drawPath(path, p);
+    }
+
+    /** The big light clock on the left, and on the right how long the night has left and when the alarm rings. */
+    private void header(float y) {
+        ZonedDateTime t = Instant.ofEpochMilli(now).atZone(zone);
+        String date = t.format(DateTimeFormatter.ofPattern("EEEE d MMM", Lang.locale()));
+        if (win.clock) {
+            String full = Routine.formatTime(t.getHour() * 60 + t.getMinute(), win.h24);
+            int sp = full.indexOf(' ');
+            String digits = sp > 0 ? full.substring(0, sp) : full;
+            String ap = sp > 0 ? full.substring(sp + 1).toLowerCase(Locale.ROOT) : null;
+            setText(56, LIGHT, -0.03f);
+            tp.setFontFeatureSettings("tnum");
+            Paint.FontMetrics fm = tp.getFontMetrics();
+            float base = Y(y) + (Y(60) - (fm.descent - fm.ascent)) / 2f - fm.ascent;
+            float dw = textAt(digits, 24, base, lk.ink, Paint.Align.LEFT);
+            tp.setFontFeatureSettings(null);
+            if (ap != null) {
+                setText(18, REG, 0f);
+                textAt(ap, 24 + dw + 6, base, lk.muted, Paint.Align.LEFT);
             }
-            text(label[i], lx, y + 14, 14.06f, 12, lk.muted, REG, Paint.Align.LEFT, 0f);
-            float size = i == 0 ? 42 : 28;
-            float vTop = y + 14 + 14.06f + 6;
+            text(date, 24, y + 64, 18, 15, lk.muted, REG, Paint.Align.LEFT, 0f);
+        } else {
+            text(date, 24, y + 14, 40, 30, lk.ink, LIGHT, Paint.Align.LEFT, -0.02f);
+        }
+        // right: "☾ Sleep · 6h 45m left" and "🔔 Wake 05:30 AM"
+        String night = Lang.tr("Sleep") + " · " + compact(win.endMs - now) + " " + Lang.tr("left");
+        String wake = Lang.tr("Wake") + " " + clockText(win.endMs).toUpperCase(Locale.ROOT);
+        float nw = measure(night, 13, REG, 0f);
+        float ww = measure(wake, 13, REG, 0f);
+        moon(X(366 - nw - 6 - 14), Y(y + 6), 14 * u);
+        text(night, 366, y + 4, 18, 13, lk.ink, REG, Paint.Align.RIGHT, 0f);
+        bell(366 - ww - 6 - 16, y + 30);
+        text(wake, 366, y + 30, 18, 13, lk.muted, REG, Paint.Align.RIGHT, 0f);
+    }
+
+    /**
+     * What the glass card holds, drawn from {@code top} (or only measured while there is no canvas). Returns the y of the card's bottom.
+     * It reads "Day summary", the score on a ticked arc, the three marks beside each other, the day's slots as a ribbon, the apps used
+     * most, social media and calls, and one line for tomorrow.
+     */
+    private float summary(float top) {
+        final float l = 44, r = 346, w = r - l;
+        float y = top + 20;
+        text(Lang.tr("DAY SUMMARY"), l, y, 14, 11, lk.muted, MED, Paint.Align.LEFT, 0.12f);
+        y += 14 + 12;
+        if (d == null) {
+            text(Lang.tr("Putting your day together…"), l, y, 20, 14, lk.muted, REG, Paint.Align.LEFT, 0f);
+            return y + 20 + 20;
+        }
+        // the score: a ticked arc on the left, the number and its words beside it
+        gauge(l + 34, y + 34, 32, d.score);
+        text(Lang.tr("Day Score"), l + 84, y + 6, 16, 13, lk.muted, REG, Paint.Align.LEFT, 0f);
+        float vw = text(d.score < 0 ? "—" : String.valueOf(d.score), l + 84, y + 22, 40, 36, d.score < 0 ? lk.muted : tone(d.score), LIGHT, Paint.Align.LEFT, 0f);
+        if (d.score >= 0) text("/ 100", l + 84 + vw + 6, y + 36, 18, 13, lk.muted, REG, Paint.Align.LEFT, 0f);
+        if (d.score >= 0 && !d.grade.isEmpty()) {
+            String g = Lang.tr(d.grade);
+            float gw = measure(g, 12, MED, 0f);
+            if (cv != null) {
+                fresh();
+                p.setColor(tone(d.score));
+                cv.drawCircle(X(r - gw - 12), Y(y + 15), 3.2f * u, p);
+            }
+            text(g, r, y + 7, 16, 12, tone(d.score), MED, Paint.Align.RIGHT, 0f);
+        }
+        y += 76;
+        hairline(l, r, y);
+        y += 14;
+        // plan kept, focus, sleep: three columns with a slim bar each, a hairline between them
+        String[] label = {Lang.tr("Plan"), Lang.tr("Focus"), Lang.tr("Sleep")};
+        int[] value = {d.plan, d.focus, d.sleep};
+        float cw = w / 3f;
+        for (int i = 0; i < 3; i++) {
+            float cx = l + cw * i + (i == 0 ? 0 : 12);
+            float inner = cw - (i == 0 ? 12 : 24) ;
+            if (i > 0) hairline2(l + cw * i, y, y + 52);
+            text(label[i], cx, y, 14, 12, lk.muted, REG, Paint.Align.LEFT, 0f);
             int v = value[i];
-            text(v < 0 ? "—" : String.valueOf(v), lx, vTop, size, size, v < 0 ? lk.muted : tone(v), LIGHT, Paint.Align.LEFT, 0f);
-            float barTop = vTop + size + 9;
+            text(v < 0 ? "—" : v + "%", cx, y + 16, 26, 22, v < 0 ? lk.muted : tone(v), LIGHT, Paint.Align.LEFT, 0f);
             if (cv != null) {
                 fresh();
                 p.setColor(lk.line);
-                roundRect(lx, barTop, lx + inner, barTop + 3, 2, p);
+                roundRect(cx, y + 47, cx + inner, y + 50, 2, p);
                 if (v > 0) {
                     fresh();
                     p.setColor(tone(v));
-                    roundRect(lx, barTop, lx + inner * Math.min(100, v) / 100f, barTop + 3, 2, p);
+                    roundRect(cx, y + 47, cx + inner * Math.min(100, v) / 100f, y + 50, 2, p);
                 }
             }
-            float subTop = barTop + 3 + 7;
-            String s = fit(sub[i], inner + 6, 11, i == 0 && v >= 0 ? MED : REG, 0f);
-            text(s, lx, subTop, 12.9f, 11, i == 0 && v >= 0 ? tone(v) : lk.muted, i == 0 && v >= 0 ? MED : REG, Paint.Align.LEFT, 0f);
-            cx += width[i];
         }
+        y += 52 + 14;
+        hairline(l, r, y);
+        y += 14;
+        // today's slots: one capsule for each slot, as wide as the slot was long, then what became of them
+        text(Lang.tr("Today's slots"), l, y, 16, 13, lk.ink, MED, Paint.Align.LEFT, 0f);
+        if (d.endMs > d.startMs && d.startMs > 0) {
+            text(clockText(d.startMs) + " – " + clockText(d.endMs), r, y, 16, 12, lk.muted, REG, Paint.Align.RIGHT, 0f);
+        }
+        y += 16 + 8;
+        float span = Math.max(1, d.endMs - d.startMs);
+        for (SleepReport.Seg sg : d.segs) {
+            float left = l + (sg.startMs - d.startMs) / span * w;
+            float sw = Math.max(3f, (sg.endMs - sg.startMs) / span * w - 2f);
+            segment(left, y, sw, sg, 14);
+        }
+        y += 14 + 8;
+        y = legendRow(l, r, y);
+        y += 14;
+        hairline(l, r, y);
+        y += 14;
+        if (!d.phoneKnown) {
+            List<String> lines = wrap(Lang.tr("Phone use is not being read, so focus, most used apps, social media and calls are left out. Turn on Usage access in Settings to see them."), w, w, 12, REG, 5);
+            for (int i = 0; i < lines.size(); i++) text(lines.get(i), l, y + 17 * i, 17, 12, lk.muted, REG, Paint.Align.LEFT, 0f);
+            y += lines.size() * 17 + 6;
+        } else {
+            text(Lang.tr("Top apps used"), l, y, 16, 13, lk.ink, MED, Paint.Align.LEFT, 0f);
+            y += 16 + 8;
+            if (d.top.isEmpty()) {
+                text(Lang.tr("No apps used yet today"), l, y, 18, 13, lk.muted, REG, Paint.Align.LEFT, 0f);
+                y += 18 + 6;
+            } else {
+                long most = 1;
+                for (SleepReport.App a : d.top) most = Math.max(most, a.ms);
+                int[] cols = {lk.k[0], lk.k[3], lk.k[4]};
+                for (int i = 0; i < d.top.size(); i++) {
+                    SleepReport.App a = d.top.get(i);
+                    text(fit(a.name, 96, 13, REG, 0f), l, y, 18, 13, lk.ink, REG, Paint.Align.LEFT, 0f);
+                    text(dur(a.ms), r, y, 18, 12, lk.muted, REG, Paint.Align.RIGHT, 0f);
+                    if (cv != null) {
+                        fresh();
+                        p.setColor(lk.line);
+                        roundRect(l + 112, y + 7, r - 56, y + 11, 2, p);
+                        fresh();
+                        p.setColor(cols[i % cols.length]);
+                        roundRect(l + 112, y + 7, l + 112 + (r - 56 - l - 112) * a.ms / (float) most, y + 11, 2, p);
+                    }
+                    y += 18 + 8;
+                }
+                y += 2;
+            }
+            // social media and calls, side by side as outlined pills
+            float pw = (w - 10) / 2f;
+            pill(l, y, pw, Lang.tr("Social media"), d.socialMs > 0 ? compact(d.socialMs) : "0m");
+            pill(l + pw + 10, y, pw, Lang.tr("Calls"), compact(d.callsMs));
+            y += 34 + 14;
+        }
+        // one line for tomorrow, in an inset bar
+        if (!d.tip.isEmpty()) {
+            List<String> tip = wrap(Lang.tr("Tip") + ": " + d.tip, w - 44, w - 44, 12.5f, REG, 3);
+            float bh = 20 + tip.size() * 17;
+            if (cv != null) {
+                fresh();
+                p.setColor(alpha(lk.ink, 0.06f));
+                roundRect(l, y, r, y + bh, 14, p);
+                moon(X(l + 14), Y(y + bh / 2f - 7), 14 * u);
+                for (int i = 0; i < tip.size(); i++) text(tip.get(i), l + 38, y + 10 + 17 * i, 17, 12.5f, lk.ink, REG, Paint.Align.LEFT, 0f);
+            }
+            y += bh + 14;
+        }
+        return y + 6;
     }
 
-    /** "Your day": a capsule for each slot, as wide as the slot was long, with the hours under it and what became of the slots. */
-    private float ribbonSection(float y) {
-        y += 22;
-        text(Lang.tr("Your day"), 24, y, 16.4f, 14, lk.ink, MED, Paint.Align.LEFT, 0f);
-        if (d.endMs > d.startMs && d.startMs > 0) {
-            text(clockText(d.startMs) + " – " + clockText(d.endMs), 366, y, 16.4f, 12, lk.muted, MONO, Paint.Align.RIGHT, 0f);
-        }
-        y += 16.4f;
-        y += 12;
-        float span = Math.max(1, d.endMs - d.startMs);
-        float rw = 342;
-        for (SleepReport.Seg s : d.segs) {
-            float left = 24 + (s.startMs - d.startMs) / span * rw;
-            float w = Math.max(3f, (s.endMs - s.startMs) / span * rw - 2f);
-            segment(left, y, w, s);
-        }
-        y += 30;
-        y += 7;
+    private void hairline2(float x, float y0, float y1) {
+        if (cv == null) return;
+        fresh();
+        p.setColor(lk.line);
+        cv.drawRect(X(x), Y(y0), X(x) + Math.max(1f, u), Y(y1), p);
+    }
+
+    /** An outlined pill: the name on the left, the time on the right. */
+    private void pill(float x, float y, float w, String name, String value) {
         if (cv != null) {
             fresh();
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(Math.max(1f, u));
             p.setColor(lk.line);
-            cv.drawRect(X(24), Y(y), X(366), Y(y) + Math.max(1f, u), p);
+            roundRect(x + 0.5f, y + 0.5f, x + w - 0.5f, y + 33.5f, 17, p);
         }
-        y += 1;
-        y += 5;
-        ticks(y, span);
-        y += 14;
-        y += 7;
-        return legend(y);
+        text(fit(name, w - 62, 12, REG, 0f), x + 14, y + 8, 18, 12, lk.muted, REG, Paint.Align.LEFT, 0f);
+        text(value, x + w - 14, y + 8, 18, 12, lk.ink, MED, Paint.Align.RIGHT, 0f);
     }
 
-    private void segment(float left, float top, float w, SleepReport.Seg s) {
+    /** The score as an arc of small ticks, open at the bottom, with the part that was earned in the accent. */
+    private void gauge(float cx, float cy, float rad, int score) {
+        if (cv == null) return;
+        int n = 36;
+        float sweep = 270f, start = 135f;
+        fresh();
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeWidth(2.2f * u);
+        for (int i = 0; i <= n; i++) {
+            double a = Math.toRadians(start + sweep * i / n);
+            float x1 = X(cx) + (float) Math.cos(a) * rad * u, y1 = Y(cy) + (float) Math.sin(a) * rad * u;
+            float x2 = X(cx) + (float) Math.cos(a) * (rad - 6) * u, y2 = Y(cy) + (float) Math.sin(a) * (rad - 6) * u;
+            boolean on = score >= 0 && i / (float) n <= score / 100f;
+            p.setColor(on ? tone(score) : lk.line);
+            cv.drawLine(x1, y1, x2, y2, p);
+        }
+        rect.set(X(cx - rad + 10), Y(cy - rad + 10), X(cx + rad - 10), Y(cy + rad - 10));
+        if (score >= 0) {
+            p.setStrokeWidth(4f * u);
+            p.setColor(alpha(tone(score), 0.9f));
+            cv.drawArc(rect, start, sweep * Math.min(100, score) / 100f, false, p);
+        }
+    }
+
+    /** What became of the slots, in a row: kept, changed, skipped (and no answer, when there is one). Returns the y under it. */
+    private float legendRow(float l, float r, float y) {
+        if (d.total == 0) return y;
+        String[] name = {d.kept + " " + Lang.tr("kept"), d.changed + " " + Lang.tr("changed"), d.off + " " + Lang.tr("skipped"), d.noAnswer + " " + Lang.tr("no answer")};
+        int[] count = {d.kept, d.changed, d.off, d.noAnswer};
+        float x = l, top = y;
+        for (int i = 0; i < 4; i++) {
+            if (i > 0 && count[i] == 0) continue;
+            float tw = measure(name[i], 12, REG, 0f);
+            float itemW = 14 + 7 + tw;
+            if (x > l && x + itemW > r) {
+                x = l;
+                top += 14 + 6;
+            }
+            if (cv != null) {
+                if (i == 2 || i == 3) outline(x, top + 3, 8, 8, 4, i == 2 ? lk.muted : lk.k[2], i == 2);
+                else {
+                    fresh();
+                    p.setColor(i == 0 ? lk.accent : AMBER);
+                    cv.drawCircle(X(x + 4), Y(top + 7), 4 * u, p);
+                }
+            }
+            text(name[i], x + 14, top, 14, 12, lk.muted, REG, Paint.Align.LEFT, 0f);
+            x += itemW + 16;
+        }
+        return top + 14;
+    }
+
+    private void segment(float left, float top, float w, SleepReport.Seg s, float h) {
         if (cv == null) return;
         int col = lk.k[Math.max(0, Math.min(4, s.kind))];
-        float rad = 9;
+        float rad = h / 2f;
         if (s.status == DayReport.SKIPPED) {
-            outline(left, top, w, 30, rad, lk.muted, true);
+            outline(left, top, w, h, rad, lk.muted, true);
         } else if (s.status == DayReport.UNANSWERED) {
-            outline(left, top, w, 30, rad, lk.k[2], false);
+            outline(left, top, w, h, rad, lk.k[2], false);
         } else {
             fresh();
             p.setColor(s.status == DayReport.UNTRACKED ? alpha(col, 0.4f) : col);
-            roundRect(left, top, left + w, top + 30, rad, p);
+            roundRect(left, top, left + w, top + h, rad, p);
             if (s.status != DayReport.UNTRACKED) {
                 fresh();
-                p.setShader(new LinearGradient(0, Y(top), 0, Y(top + 30 * 0.62f), alpha(0xFFFFFFFF, 0.20f), alpha(0xFFFFFFFF, 0f), Shader.TileMode.CLAMP));
-                roundRect(left, top, left + w, top + 30, rad, p);
+                p.setShader(new LinearGradient(0, Y(top), 0, Y(top + h * 0.62f), alpha(0xFFFFFFFF, 0.20f), alpha(0xFFFFFFFF, 0f), Shader.TileMode.CLAMP));
+                roundRect(left, top, left + w, top + h, rad, p);
             }
             if (s.status == DayReport.CHANGED) {
                 // changed: a bar of amber along the top, cut to the capsule's shape
                 cv.save();
-                rect.set(X(left), Y(top), X(left + w), Y(top + 30));
+                rect.set(X(left), Y(top), X(left + w), Y(top + h));
                 path.reset();
                 path.addRoundRect(rect, rad * u, rad * u, Path.Direction.CW);
                 cv.clipPath(path);
                 fresh();
                 p.setColor(AMBER);
-                cv.drawRect(X(left), Y(top), X(left + w), Y(top + 4), p);
+                cv.drawRect(X(left), Y(top), X(left + w), Y(top + 3), p);
                 cv.restore();
             }
         }
@@ -681,184 +819,13 @@ final class SleepArt {
         roundRect(left + 0.75f, top + 0.75f, left + w - 0.75f, top + h - 0.75f, rad, p);
     }
 
-    /** Hour marks under the ribbon: 12 am, 6 am, 12 pm, 6 pm, where they fall well inside it. */
-    private void ticks(float y, float span) {
-        ZonedDateTime t = Instant.ofEpochMilli(d.startMs).atZone(zone).withMinute(0).withSecond(0).withNano(0);
-        int shown = 0;
-        for (int i = 0; i < 40 && shown < 3; i++) {
-            t = t.plusHours(1);
-            long ms = t.toInstant().toEpochMilli();
-            if (ms >= d.endMs) break;
-            if (t.getHour() % 6 != 0) continue;
-            float f = (ms - d.startMs) / span;
-            if (f < 0.07f || f > 0.93f) continue;
-            String label = win.h24 ? String.format(Locale.ROOT, "%02d:00", t.getHour())
-                    : ((t.getHour() % 12 == 0 ? 12 : t.getHour() % 12) + (t.getHour() < 12 ? " am" : " pm"));
-            text(label, 24 + f * 342, y, 14, 11, lk.muted, MONO, Paint.Align.CENTER, 0f);
-            shown++;
-        }
-    }
 
-    /** What became of the slots: kept, changed, taken off, no answer. Returns the y below it. */
-    private float legend(float y) {
-        if (d.total == 0) return y;
-        String[] name = {d.kept + " " + Lang.tr("kept"), d.changed + " " + Lang.tr("changed"), d.off + " " + Lang.tr("skipped"), d.noAnswer + " " + Lang.tr("no answer")};
-        int[] count = {d.kept, d.changed, d.off, d.noAnswer};
-        float x = 24;
-        float top = y;
-        for (int i = 0; i < 4; i++) {
-            if (i > 0 && count[i] == 0) continue;
-            float tw = measure(name[i], 12, REG, 0f);
-            float itemW = 14 + 7 + tw;
-            if (x > 24 && x + itemW > 366) {
-                x = 24;
-                top += 14 + 6;
-            }
-            swatch(i, x, top + 2);
-            text(name[i], x + 21, top, 14, 12, lk.muted, REG, Paint.Align.LEFT, 0f);
-            x += itemW + 16;
-        }
-        return top + 14;
-    }
 
-    private void swatch(int i, float x, float top) {
-        if (cv == null) return;
-        if (i == 2 || i == 3) {
-            outline(x, top, 14, 10, 3, i == 2 ? lk.muted : lk.k[2], i == 2);
-            return;
-        }
-        fresh();
-        p.setColor(lk.accent);
-        roundRect(x, top, x + 14, top + 10, 3, p);
-        if (i == 1) {
-            cv.save();
-            rect.set(X(x), Y(top), X(x + 14), Y(top + 10));
-            path.reset();
-            path.addRoundRect(rect, 3 * u, 3 * u, Path.Direction.CW);
-            cv.clipPath(path);
-            fresh();
-            p.setColor(AMBER);
-            cv.drawRect(X(x), Y(top), X(x + 14), Y(top + 3), p);
-            cv.restore();
-        }
-    }
 
-    /** The most used apps, with social media and calls under them; or a note when phone use is not being read. */
-    private float phoneSection(float y) {
-        y += 22;
-        if (!d.phoneKnown) {
-            String note = Lang.tr("Phone use is not being read, so focus, most used apps, social media and calls are left out. Turn on Usage access in Settings to see them.");
-            List<String> lines = wrap(note, 310, 310, 13, REG, 5);
-            float h = 28 + lines.size() * 19 + 2;
-            if (cv != null) {
-                fresh();
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(Math.max(1f, u));
-                p.setColor(lk.line);
-                p.setPathEffect(new DashPathEffect(new float[]{4 * u, 3 * u}, 0));
-                roundRect(24.5f, y + 0.5f, 365.5f, y + h - 0.5f, 18, p);
-            }
-            for (int i = 0; i < lines.size(); i++) text(lines.get(i), 40, y + 14 + 19 * i, 19, 13, lk.muted, REG, Paint.Align.LEFT, 0f);
-            return y + h;
-        }
-        text(Lang.tr("Most used today"), 24, y, 16.4f, 14, lk.ink, MED, Paint.Align.LEFT, 0f);
-        text(dur(d.phoneMs) + " " + Lang.tr("on the phone"), 366, y, 16.4f, 13, lk.muted, REG, Paint.Align.RIGHT, 0f);
-        y += 16.4f;
-        int[] cols = {lk.k[0], lk.k[3], lk.k[4]};
-        if (d.top.isEmpty()) {
-            y += 12;
-            text(Lang.tr("No apps used yet today"), 24, y, 17.6f, 15, lk.muted, REG, Paint.Align.LEFT, 0f);
-            y += 17.6f;
-        } else {
-            y += 12;
-            shareBar(y, cols);
-            y += 10;
-            y += 14;
-            for (int i = 0; i < d.top.size(); i++) {
-                SleepReport.App a = d.top.get(i);
-                if (cv != null) {
-                    fresh();
-                    p.setColor(cols[i]);
-                    cv.drawCircle(X(24 + 4.5f), Y(y + 8.8f), 4.5f * u, p);
-                }
-                String time = dur(a.ms);
-                float tw = measure(time, 13, MONO, 0f);
-                text(fit(a.name, 342 - 19 - tw - 10, 15, REG, 0f), 43, y, 17.6f, 15, lk.ink, REG, Paint.Align.LEFT, 0f);
-                text(time, 366, y, 17.6f, 13, lk.muted, MONO, Paint.Align.RIGHT, 0f);
-                y += 17.6f + (i < d.top.size() - 1 ? 9 : 0);
-            }
-        }
-        y += 16;
-        tiles(y);
-        return y + 94.7f;
-    }
 
-    /** One bar for the phone time of the day: a piece for each of the three apps, and what is left over. */
-    private void shareBar(float y, int[] cols) {
-        if (cv == null || d.phoneMs <= 0) return;
-        long used = 0;
-        for (SleepReport.App a : d.top) used += a.ms;
-        long total = Math.max(d.phoneMs, used);
-        int pieces = d.top.size() + (total > used ? 1 : 0);
-        float room = 342 - 3f * (pieces - 1);
-        float x = 24;
-        for (int i = 0; i < pieces; i++) {
-            long ms = i < d.top.size() ? d.top.get(i).ms : total - used;
-            float w = room * ms / total;
-            fresh();
-            p.setColor(i < d.top.size() ? cols[i] : lk.line);
-            roundRect(x, y, x + w, y + 10, 5, p);
-            x += w + 3;
-        }
-    }
 
-    private void tiles(float y) {
-        float w = (342 - 12) / 2f;
-        String social = d.socialMs > 0 ? dur(d.socialMs) : "0 m";
-        String socialSub = d.socialTop.isEmpty() ? Lang.tr("No social apps used")
-                : (d.socialTop.size() == 1 ? d.socialTop.get(0) : d.socialTop.get(0) + ", " + d.socialTop.get(1));
-        tile(24, y, w, true, Lang.tr("Social media"), social, socialSub);
-        tile(24 + w + 12, y, w, false, Lang.tr("Calls"), dur(d.callsMs), Lang.tr("Phone app on screen"));
-    }
 
-    private void tile(float x, float y, float w, boolean chat, String name, String value, String sub) {
-        card(x, y, x + w, y + 94.7f, 18);
-        icon(chat, x + 14, y + 12);
-        text(name, x + 14 + 16 + 7, y + 12, 16, 13, lk.muted, REG, Paint.Align.LEFT, 0f);
-        text(value, x + 14, y + 12 + 16 + 6, 28.6f, 26, lk.ink, LIGHT, Paint.Align.LEFT, 0f);
-        text(fit(sub, w - 28, 12, REG, 0f), x + 14, y + 12 + 16 + 6 + 28.6f + 3, 14.06f, 12, lk.muted, REG, Paint.Align.LEFT, 0f);
-    }
 
-    /** A small speech bubble (social media) or telephone handset (calls), 16 wide, as a thin accent line. */
-    private void icon(boolean chat, float x, float y) {
-        if (cv == null) return;
-        float k = 16 * u / 24f;
-        float ox = X(x), oy = Y(y);
-        path.reset();
-        if (chat) {
-            rect.set(ox + 4.2f * k, oy + 3f * k, ox + 21f * k, oy + 19.8f * k);
-            path.moveTo(ox + 21f * k, oy + 11.4f * k);
-            path.arcTo(rect, 0f, 90f);
-            path.lineTo(ox + 8.2f * k, oy + 19f * k);
-            path.lineTo(ox + 3f * k, oy + 20f * k);
-            path.lineTo(ox + 4.3f * k, oy + 15.4f * k);
-            path.arcTo(rect, 154.3f, 205.7f);
-        } else {
-            path.moveTo(ox + 5 * k, oy + 4 * k);
-            path.lineTo(ox + 9 * k, oy + 4 * k);
-            path.lineTo(ox + 11 * k, oy + 9 * k);
-            path.lineTo(ox + 8.5f * k, oy + 10.5f * k);
-            path.quadTo(ox + 10.2f * k, oy + 13.8f * k, ox + 13.5f * k, oy + 15.5f * k);
-            path.lineTo(ox + 15 * k, oy + 13 * k);
-            path.lineTo(ox + 20 * k, oy + 15 * k);
-            path.lineTo(ox + 20 * k, oy + 19 * k);
-            path.quadTo(ox + 20 * k, oy + 21 * k, ox + 18 * k, oy + 21 * k);
-            path.quadTo(ox + 4.8f * k, oy + 19.2f * k, ox + 3 * k, oy + 6 * k);
-            path.quadTo(ox + 3 * k, oy + 4 * k, ox + 5 * k, oy + 4 * k);
-            path.close();
-        }
-        strokeIcon(lk.accent, k);
-    }
 
     private void strokeIcon(int color, float k) {
         fresh();
@@ -870,20 +837,9 @@ final class SleepArt {
         cv.drawPath(path, p);
     }
 
-    /** The line above the hint: the wake-up alarm on the left, the time left to sleep on the right. */
-    private void footer(float y) {
-        if (cv != null) {
-            fresh();
-            p.setColor(lk.line);
-            cv.drawRect(X(24), Y(y), X(366), Y(y) + Math.max(1f, u), p);
-            bell(24, y + 1 + 11);
-        }
-        String wake = Lang.tr(win.alarmOn ? "Wake-up alarm" : "Wake-up") + " " + clockText(win.endMs);
-        text(wake, 24 + 16 + 8, y + 1 + 11, 16, 13, lk.muted, REG, Paint.Align.LEFT, 0f);
-        text(dur(win.endMs - now) + " " + Lang.tr("to sleep"), 366, y + 1 + 11, 16, 13, lk.muted, REG, Paint.Align.RIGHT, 0f);
-    }
 
     private void bell(float x, float y) {
+        if (cv == null) return;
         float k = 16 * u / 24f;
         float ox = X(x), oy = Y(y);
         path.reset();
