@@ -13,9 +13,10 @@ final class FluidRules {
 
     // ------------------------------------------------------------------ colours (from the design)
 
-    static final int DARK_BG_TOP = 0xFF081014, DARK_BG_BOTTOM = 0xFF122229;
+    static final int DARK_BG_TOP = 0xFF05131B, DARK_BG_BOTTOM = 0xFF122229;
     static final int LIGHT_BG_TOP = 0xFFEDF3F5, LIGHT_BG_BOTTOM = 0xFFF7F4EE;
-    static final int DARK_GLASS = 0xB8121E24, DARK_GLASS_BORDER = 0x26FFFFFF;
+    // the card is a thin frost over the scene (the hills show through it), not a dark plate
+    static final int DARK_GLASS = 0x590F1E24, DARK_GLASS_BORDER = 0x38FFFFFF;
     static final int LIGHT_GLASS = 0xD9FFFFFF, LIGHT_GLASS_BORDER = 0x1F111827;
     static final int DARK_INK = 0xFFF1F5F9, DARK_INK2 = 0xFF94A3B8, DARK_MUTED = 0xFF64748B;
     // the design's light secondary ink (#6B7280) reads at 4.3:1 on the mist; this one is a little darker so small words reach 4.5:1
@@ -26,23 +27,29 @@ final class FluidRules {
 
     // ------------------------------------------------------------------ the poster
 
-    /** Where the header and the list sit, as a share of the height of the screen. */
-    static final float CLOCK_BASE = 0.185f, DATE_BASE = 0.225f, STRIP_TOP = 0.255f;
-    /** The edge of text on the left, and how far the list stops short of the right edge (the scrubber's lane). */
-    static final float LEFT = 24f, RIGHT_GAP = 56f;
-    /** Where the scrubber's line is (from the right edge) and how much of the height it spans. */
-    static final float SCRUB_FROM_RIGHT = 20f, SCRUB_TOP = 0.18f, SCRUB_BOTTOM = 0.86f;
-    /** The height of an upcoming or finished row, and of a break; and the line of the to-do list inside the card. */
-    static final float ROW = 38f, ROW_REST = 30f, LINE = 16.6f;
+    /** Where the header and the list sit, as a share of the height of the screen (measured on the design's 390 x 693 screen). */
+    static final float CLOCK_BASE = 0.1922f, DATE_BASE = 0.2316f, STRIP_TOP = 0.2740f;
+    /** The edge of the header's text, and of the card; and how far the rows stop short of the right edge (the scrubber's lane). */
+    static final float HEAD_LEFT = 36f, LEFT = 25.5f, RIGHT_GAP = 56f;
+    /** How far the card stops short of the right edge: it is about two thirds of the width, as in the design. */
+    static final float CARD_RIGHT_GAP = 98.4f;
+    /** Where the dot, the time and the name of a row start (and the name of a 12-hour row), and the left of the card's own text. */
+    static final float DOT_X = 43.2f, TIME_X = 58f, TITLE_X24 = 103.5f, TITLE_X12 = 124f;
+    /** Where the scrubber's line is (from the right edge) and how much of the height it spans (00 to 24). */
+    static final float SCRUB_FROM_RIGHT = 34.6f, SCRUB_TOP = 0.1954f, SCRUB_BOTTOM = 0.880f;
+    /** The height of an upcoming or finished row, and of a break (the rows are 2 apart, so the pitch is 32.5); and the line of the card's to-dos. */
+    static final float ROW = 30.5f, ROW_REST = 27.5f, LINE = 16.5f;
+    /** The sizes of the text in a row and on the card. */
+    static final float TIME_SIZE = 13f, TITLE_SIZE = 13f, REST_SIZE = 12f, CARD_TITLE = 14f, CARD_SUB = 11f, TODO_SIZE = 10.5f;
 
     /** The height of the card of the slot going on with {@code lines} lines of to-dos and phone use under its title. */
     static float cardH(int lines) {
-        return 16f + 26f + 20f + (lines > 0 ? 6f + lines * LINE : 0f) + 14f;
+        return lines > 0 ? 65.9f + lines * LINE : 56f;
     }
 
     /** The height of a row, and of the card (with its space above and below) when it is the slot going on. */
     static float rowH(int kind, boolean now, int lines) {
-        if (now) return cardH(lines) + 12f;
+        if (now) return cardH(lines) + 13.5f;
         return kind == Routine.REST ? ROW_REST : ROW;
     }
 

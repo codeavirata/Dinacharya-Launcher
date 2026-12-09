@@ -16,8 +16,10 @@ public class FluidRulesTest {
         for (int h = 0; h <= 24; h++) if (FluidRules.isMajorHour(h) != (h == 0 || h == 6 || h == 12 || h == 18 || h == 24)) major = false;
         ok("the big ticks are 00, 06, 12, 18 and 24", major);
         ok("the labels have two digits", FluidRules.hourLabel(0).equals("00") && FluidRules.hourLabel(6).equals("06") && FluidRules.hourLabel(24).equals("24"));
-        ok("the line spans 18% to 86% of the screen, 20 from the right edge", FluidRules.SCRUB_TOP == 0.18f && FluidRules.SCRUB_BOTTOM == 0.86f
-                && FluidRules.SCRUB_FROM_RIGHT == 20f);
+        ok("the line spans 19.5% to 88% of the screen, 34.6 from the right edge (as drawn in the design)", FluidRules.SCRUB_TOP == 0.1954f
+                && FluidRules.SCRUB_BOTTOM == 0.880f && FluidRules.SCRUB_FROM_RIGHT == 34.6f);
+        ok("rows are 32.5 apart (30.5 and a gap of 2), the card with two to-dos is 99 high",
+                near(FluidRules.ROW + 2f, 32.5, 0.001) && near(FluidRules.cardH(2), 98.9, 0.01));
 
         // the wave
         ok("the letter under the finger moves most", near(FluidRules.waveOffset(0, 28f), 28f, 0.001));
@@ -47,7 +49,7 @@ public class FluidRulesTest {
         ok("the to-do pill", "2 of 4 done".equals(FluidRules.todoPill(2, 4)) && FluidRules.todoPill(0, 0) == null);
 
         // the colours
-        ok("the colours of the design", FluidRules.DARK_BG_TOP == 0xFF081014 && FluidRules.DARK_BG_BOTTOM == 0xFF122229
+        ok("the colours of the design", FluidRules.DARK_BG_TOP == 0xFF05131B && FluidRules.DARK_BG_BOTTOM == 0xFF122229
                 && FluidRules.LIGHT_BG_TOP == 0xFFEDF3F5 && FluidRules.KIND_DARK[0] == 0xFF2DD4BF && FluidRules.KIND_LIGHT[0] == 0xFF0F766E);
         ok("five kinds of slot have a colour on each look", FluidRules.KIND_DARK.length == 5 && FluidRules.KIND_LIGHT.length == 5);
         DaySky.Panel d = DaySky.fluid(0, true);

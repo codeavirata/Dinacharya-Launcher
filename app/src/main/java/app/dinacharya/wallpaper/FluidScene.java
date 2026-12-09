@@ -19,49 +19,75 @@ final class FluidScene {
         int top = dark ? FluidRules.DARK_BG_TOP : FluidRules.LIGHT_BG_TOP;
         int bottom = dark ? FluidRules.DARK_BG_BOTTOM : FluidRules.LIGHT_BG_BOTTOM;
         p.setStyle(Paint.Style.FILL);
-        p.setShader(new LinearGradient(0, 0, 0, h, new int[]{top, DaySky.mix(top, bottom, 0.55f), bottom}, new float[]{0f, 0.55f, 1f},
-                Shader.TileMode.CLAMP));
+        if (dark) {
+            // as in the design: a deep night at the top that warms to a pale teal haze at the horizon (about two thirds down), then the land
+            p.setShader(new LinearGradient(0, 0, 0, h, new int[]{top, 0xFF071820, 0xFF0D232F, 0xFF15313D, 0xFF304E55, 0xFF3C585E, 0xFF0E222A, 0xFF060F14},
+                    new float[]{0f, 0.144f, 0.289f, 0.433f, 0.577f, 0.635f, 0.8f, 1f}, Shader.TileMode.CLAMP));
+        } else {
+            p.setShader(new LinearGradient(0, 0, 0, h, new int[]{top, DaySky.mix(top, bottom, 0.55f), bottom}, new float[]{0f, 0.55f, 1f},
+                    Shader.TileMode.CLAMP));
+        }
         c.drawRect(0, 0, w, h, p);
         p.setShader(null);
         if (dark) stars(c, w, h);
-        // far, middle and near hills: each a little darker and lower than the one behind it
-        int far = dark ? 0xFF22404A : 0xFFDCE6E7;
-        int mid = dark ? 0xFF193139 : 0xFFD0DCDE;
-        int near = dark ? 0xFF10242B : 0xFFC4D3D5;
-        hill(c, w, h, h * 0.62f, 40f, 0.9f, 1.7f, 0.4f, far, dark ? 0.55f : 0.7f, dark);
-        hill(c, w, h, h * 0.72f, 52f, 0.6f, 1.3f, 2.1f, mid, dark ? 0.75f : 0.85f, dark);
-        hill(c, w, h, h * 0.83f, 44f, 0.8f, 2.2f, 4.0f, near, 1f, dark);
+        // five ranges of mountains, each lower and darker than the one behind it (the far ones fade into the haze), as in the design
+        if (dark) {
+            hill(c, w, h, h * 0.640f, 13f, 0f, 1.3f, 0.3f, 0xFF26444F, 0xFF16303B, 55f);
+            hill(c, w, h, h * 0.678f, 17f, 10f, 1.7f, 2.0f, 0xFF1F3B48, 0xFF122A35, 60f);
+            hill(c, w, h, h * 0.722f, 20f, 24f, 2.1f, 3.7f, 0xFF173039, 0xFF0D222B, 60f);
+            hill(c, w, h, h * 0.775f, 24f, 50f, 1.5f, 5.1f, 0xFF0F222B, 0xFF08171D, 80f);
+            hill(c, w, h, h * 0.845f, 20f, 20f, 2.4f, 1.1f, 0xFF091B22, 0xFF060F14, 120f);
+        } else {
+            hill(c, w, h, h * 0.640f, 13f, 0f, 1.3f, 0.3f, 0xFFDCE6E7, 0xFFE6EEEE, 70f);
+            hill(c, w, h, h * 0.678f, 17f, 10f, 1.7f, 2.0f, 0xFFD6E1E3, 0xFFE2EBEC, 70f);
+            hill(c, w, h, h * 0.722f, 20f, 24f, 2.1f, 3.7f, 0xFFCFDBDD, 0xFFDCE6E7, 70f);
+            hill(c, w, h, h * 0.775f, 24f, 50f, 1.5f, 5.1f, 0xFFC8D6D8, 0xFFD4E0E1, 90f);
+            hill(c, w, h, h * 0.845f, 20f, 20f, 2.4f, 1.1f, 0xFFC0CFD1, 0xFFD0DCDE, 120f);
+        }
     }
 
-    private void hill(Canvas c, float w, float h, float base, float amp, float f1, float f2, float phase, int color, float alpha, boolean dark) {
+    /**
+     * One range of mountains: pointed ridges (a few of them, of different sizes, laid over each other), tilted by {@code slope} (its height
+     * at the left is {@code slope / 2} above its base and {@code slope / 2} below it at the right), filled from {@code top} at the ridge
+     * to {@code bottom} {@code fade} lower.
+     */
+    private void hill(Canvas c, float w, float h, float base, float amp, float slope, float freq, float phase, int top, int bottom,
+                      float fade) {
         path.reset();
         path.moveTo(0, h);
-        for (float x = 0; x <= w + 6f; x += 6f) {
-            float u = x / w * (float) Math.PI * 2f;
-            float y = base - amp * (0.62f * (float) Math.sin(u * f1 + phase) + 0.38f * (float) Math.sin(u * f2 + phase * 1.7f));
-            if (x == 0) path.lineTo(0, y);
-            else path.lineTo(x, y);
+        float lowest = base;
+        for (float x = 0; x <= w + 6f; x += 3f) {
+            float u = x / w * (float) Math.PI;
+            float n = 0.46f * ridge(u * freq + phase) + 0.30f * ridge(u * freq * 2.3f + phase * 1.7f) + 0.16f * ridge(u * freq * 5.1f + phase * 2.9f)
+                    + 0.08f * ridge(u * freq * 11f + phase * 0.6f);
+            float y = base - amp * n + slope * (x / w - 0.5f);
+            if (y > lowest) lowest = y;
+            path.lineTo(x, y);
         }
         path.lineTo(w + 6f, h);
         path.close();
         p.setStyle(Paint.Style.FILL);
-        p.setShader(new LinearGradient(0, base - amp, 0, h, DaySky.alpha(color, alpha), DaySky.alpha(DaySky.mix(color, 0xFF000000, dark ? 0.25f : 0.04f), alpha),
-                Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, base - amp - slope / 2f, 0, lowest + fade, top, bottom, Shader.TileMode.CLAMP));
         c.drawPath(path, p);
         p.setShader(null);
     }
 
-    /** About thirty fixed points in the upper sky, of two sizes: the same every time, so the picture never flickers. */
+    /** A wave with sharp tops and round bottoms, between -1 and 1. */
+    private static float ridge(float a) {
+        return 1f - 2f * Math.abs((float) Math.sin(a));
+    }
+
+    /** About twenty fixed points in the upper sky, of two sizes: the same every time, so the picture never flickers. */
     private void stars(Canvas c, float w, float h) {
         long seed = 90210L;
         p.setStyle(Paint.Style.FILL);
-        for (int i = 0; i < 34; i++) {
+        for (int i = 0; i < 18; i++) {
             seed = (seed * 6364136223846793005L + 1442695040888963407L);
             float x = ((seed >>> 33) % 1000) / 1000f * w;
             seed = (seed * 6364136223846793005L + 1442695040888963407L);
-            float y = ((seed >>> 33) % 1000) / 1000f * h * 0.5f;
+            float y = ((seed >>> 33) % 1000) / 1000f * h * 0.45f;
             float r = i % 7 == 0 ? 1.1f : 0.65f;
-            p.setColor(DaySky.alpha(0xFFFFFFFF, i % 7 == 0 ? 0.55f : 0.28f));
+            p.setColor(DaySky.alpha(0xFFFFFFFF, i % 7 == 0 ? 0.45f : 0.22f));
             c.drawCircle(x, y, r, p);
         }
     }
