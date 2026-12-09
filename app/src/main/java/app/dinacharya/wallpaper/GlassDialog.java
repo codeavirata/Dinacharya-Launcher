@@ -110,7 +110,7 @@ final class GlassDialog extends AlertDialog {
 
         panel = new Panel(ctx);
         panel.setOrientation(LinearLayout.VERTICAL);
-        float r = Ui.dp(ctx, 30);
+        float r = Ui.dp(ctx, Ui.fluid ? 24 : 30);   // Fluid Horizon: the modal cards are 24dp
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{panelTop, panelBottom});
         bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         bg.setStroke(Math.max(1, Ui.dp(ctx, 1)), edge);

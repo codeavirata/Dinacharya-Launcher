@@ -1193,8 +1193,8 @@ final class PosterRenderer {
     /** "© 2026 | Developed by Code Avirata" in one quiet line in the middle, near the bottom. */
     private void fluidCredit(Canvas c, float base) {
         final String line = "\u00a9 2026 | Developed by Code Avirata";
-        float w = plain(null, line, 0, 0, 9f, 0, REG, 0.02f);
-        plain(c, line, (DaySky.W - w) / 2f, base, 9f, DaySky.alpha(skyQ.mut, 0.8f), REG, 0.02f);
+        float w = plain(null, line, 0, 0, 11f, 0, REG, 0.02f);
+        plain(c, line, (DaySky.W - w) / 2f, base, 11f, DaySky.alpha(skyQ.mut, 0.8f), REG, 0.02f);
     }
 
     /** The clock, the date with the phone use so far, and the strip of the hours of phone use. Returns where the header ends. */
@@ -1275,7 +1275,7 @@ final class PosterRenderer {
             p.setColor(DaySky.alpha(skyQ.mut, major ? 0.55f : 0.32f));
             c.drawLine(x - (major ? 7.1f : 4.6f), y, x, y, p);
             if (major) {
-                text(c, FluidRules.hourLabel(hr), x + 6.6f, y + 3.6f, 10f, DaySky.alpha(skyQ.mut, 0.8f), REG, Paint.Align.LEFT, 0f);
+                text(c, FluidRules.hourLabel(hr), x + 4.2f, y + 3.6f, 10f, DaySky.alpha(skyQ.mut, 0.8f), REG, Paint.Align.LEFT, 0f);
             }
         }
         float ny = FluidRules.minuteY(nowMin, top, bot);
@@ -1288,15 +1288,15 @@ final class PosterRenderer {
         }
         p.setStyle(Paint.Style.FILL);
         p.setColor(DaySky.alpha(skyQ.acc, 0.2f));
-        c.drawCircle(x, ny, 8f, p);
+        c.drawCircle(x, ny, 9f, p);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(1f);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setColor(skyQ.acc);
-        c.drawLine(x - 4f, ny, x - 19.5f, ny, p);
+        c.drawLine(x - 5f, ny, x - 17f, ny, p);   // the 12 long stem that points left
         p.setStyle(Paint.Style.FILL);
-        c.drawCircle(x - 19.5f, ny, 2f, p);
-        c.drawCircle(x, ny, 4f, p);
+        c.drawCircle(x - 17f, ny, 2f, p);
+        c.drawCircle(x, ny, 5f, p);   // the live node: 10 across
     }
 
     /** The least the plain rows are shrunk to, so a long day shows fewer rows rather than cramped ones. */
@@ -1406,8 +1406,8 @@ final class PosterRenderer {
         p.setShader(null);
         p.setStyle(Paint.Style.FILL);
         p.setColor(dim ? DaySky.alpha(q.doneInk, 0.9f) : DaySky.alpha(DaySky.mix(q.k[kind], q.mut, 0.3f), 0.65f));
-        c.drawCircle(FluidRules.DOT_X, cy, isBreak ? 3f : 3.4f, p);
-        float tsz = isBreak ? FluidRules.REST_SIZE : FluidRules.TIME_SIZE;
+        c.drawCircle(FluidRules.DOT_X, cy, 4f, p);
+        float tsz = FluidRules.TIME_SIZE;
         float base = DaySky.baseline(cy - 10f, 20f, tsz);
         text(c, Routine.formatTime(sl.start, r.fmt24), FluidRules.TIME_X, base, tsz, dim ? q.doneInk : q.mut, REG, Paint.Align.LEFT, 0f);
         String tag = skyTag(sl);
@@ -1415,7 +1415,7 @@ final class PosterRenderer {
         float tagW = tag == null ? 0 : measure(tag, tagSize, BOLD, 0.1f) + tagSize * 1.24f + 5f;
         String phone = skyPhoneTag(sl, done);
         float pw = phone == null ? 0 : plain(null, phone, 0, 0, 9.5f, 0, MED, 0f) + 10f;
-        float fs = isBreak ? FluidRules.REST_SIZE + 0.5f : FluidRules.TITLE_SIZE;
+        float fs = FluidRules.TITLE_SIZE;
         Typeface tf = REG;
         String title = sl.block.title.isEmpty() ? "Untitled" : sl.block.title;
         title = fit(title, fs, tf, right - titleX - tagW - pw);
@@ -1440,25 +1440,26 @@ final class PosterRenderer {
         final float right = DaySky.W - FluidRules.CARD_RIGHT_GAP;
         final float top = y + 6.75f;
         final float bottom = y + h - 6.75f;
-        glass(c, left, top, right, bottom, 12f, q.dark ? FluidRules.DARK_GLASS : FluidRules.LIGHT_GLASS,
+        glass(c, left, top, right, bottom, 20f, q.dark ? FluidRules.DARK_GLASS : FluidRules.LIGHT_GLASS,
                 q.dark ? FluidRules.DARK_GLASS_BORDER : FluidRules.LIGHT_GLASS_BORDER);
         final int kind = sl.block.kind;
         final int kc = q.acc;
         final float textX = FluidRules.TIME_X;
-        final float titleBase = top + 26.1f;
-        final float subBase = top + 44.1f;
+        final float edge = right - FluidRules.PAD;   // the text stops at the card's padding
+        final float titleBase = top + FluidRules.PAD + 18f;
+        final float subBase = titleBase + 20f;
         p.setShader(null);
         p.setStyle(Paint.Style.FILL);
         p.setColor(DaySky.alpha(kc, 0.25f));
-        c.drawCircle(FluidRules.DOT_X, top + 20.7f, 7.4f, p);
+        c.drawCircle(FluidRules.DOT_X, titleBase - 7f, 8f, p);
         p.setColor(kc);
-        c.drawCircle(FluidRules.DOT_X, top + 20.7f, 3.4f, p);
+        c.drawCircle(FluidRules.DOT_X, titleBase - 7f, 4f, p);
 
         String tag = skyTag(sl);
         float tagW = 0f;
-        if (tag != null) tagW = pill(c, tag, right - 12f, titleBase, 6.4f, q.accText, skyPal, true) + 8f;
+        if (tag != null) tagW = pill(c, tag, edge, titleBase, 6.4f, q.accText, skyPal, true) + 8f;
         String title = sl.block.title.isEmpty() ? Routine.KIND_NAMES[kind] : sl.block.title;
-        title = fit(title, FluidRules.CARD_TITLE, BOLD, right - textX - 12f - tagW);
+        title = fit(title, FluidRules.CARD_TITLE, BOLD, edge - textX - tagW);
         text(c, title, textX, titleBase, FluidRules.CARD_TITLE, q.ink, BOLD, Paint.Align.LEFT, 0f);
 
         String sub;
@@ -1474,11 +1475,11 @@ final class PosterRenderer {
             }
         }
         float subSize = r.fmt24 ? FluidRules.CARD_SUB : FluidRules.CARD_SUB - 0.5f;
-        text(c, fit(sub, subSize, MONO, right - textX - 12f), textX, subBase, subSize, q.accText, MONO, Paint.Align.LEFT, 0f);
+        text(c, fit(sub, subSize, MONO, edge - textX), textX, subBase, subSize, q.accText, MONO, Paint.Align.LEFT, 0f);
 
-        float first = top + 67.1f;
-        if (curUse > 0) fluidUseBlock(c, textX, right - 12f, first, skyPal);
-        if (curLines > 0) fluidTodoBlock(c, textX + 1.4f, right - 12f, first + curUse * FluidRules.LINE, skyPal, kc);
+        float first = subBase + 24f;
+        if (curUse > 0) fluidUseBlock(c, textX, edge, first, skyPal);
+        if (curLines > 0) fluidTodoBlock(c, textX, edge, first + curUse * FluidRules.LINE, skyPal, kc);
     }
 
     /** The phone-use lines of the card, under its time. */
@@ -1516,29 +1517,29 @@ final class PosterRenderer {
         boolean paged = items.size() > k;
         if (Todos.pageCount(items, k) > 1) scrolling = true;
         final float size = FluidRules.TODO_SIZE;
-        final float box = 11.2f;
+        final float box = 16f;
         final int words = DaySky.alpha(pal.ink, 0.86f);
         for (int i = 0; i < k; i++) {
             Todos.Item it = items.get(start + i);
             float base = firstBase + i * FluidRules.LINE;
-            float cy = base - 3.55f;
+            float cy = base - 4.6f;
             // a thing on a goal's own list is a step in; a goal that heads such a list has no box
             float bx = x0 + (it.level > 0 ? 12f : 0f);
-            float textX = it.head ? x0 : bx + box + 10.6f;
+            float textX = it.head ? x0 : bx + box + 12f;
             if (!it.head) {
                 rect2.set(bx + 0.6f, cy - box / 2 + 0.6f, bx + box - 0.6f, cy + box / 2 - 0.6f);
                 p.setShader(null);
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(1.2f);
                 p.setColor(it.done ? DaySky.alpha(pal.ink, 0.78f) : DaySky.alpha(pal.ink, 0.42f));
-                c.drawRoundRect(rect2, 2.6f, 2.6f, p);
+                c.drawRoundRect(rect2, 5f, 5f, p);
                 if (it.done) {
                     p.setStrokeCap(Paint.Cap.ROUND);
                     p.setStrokeJoin(Paint.Join.ROUND);
                     path.reset();
-                    path.moveTo(bx + 2.6f, cy + 0.2f);
-                    path.lineTo(bx + 5f, cy + 2.7f);
-                    path.lineTo(bx + 9.4f, cy - 3.6f);
+                    path.moveTo(bx + 3.9f, cy + 0.4f);
+                    path.lineTo(bx + 7f, cy + 3.8f);
+                    path.lineTo(bx + 12.6f, cy - 4.2f);
                     c.drawPath(path, p);
                     p.setStrokeJoin(Paint.Join.MITER);
                 }
@@ -1550,7 +1551,7 @@ final class PosterRenderer {
         }
         if (paged) {
             // Where the window is in the list: "4–8 of 12".
-            text(c, (start + 1) + "–8 of " + items.size(), x1, firstBase + (k - 1) * FluidRules.LINE, 9f, pal.muted, MONO, Paint.Align.RIGHT, 0f);
+            text(c, (start + 1) + "–8 of " + items.size(), x1, firstBase + (k - 1) * FluidRules.LINE, 11f, pal.muted, MONO, Paint.Align.RIGHT, 0f);
         }
     }
 

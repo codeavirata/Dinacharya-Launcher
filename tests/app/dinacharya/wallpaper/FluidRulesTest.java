@@ -16,10 +16,16 @@ public class FluidRulesTest {
         for (int h = 0; h <= 24; h++) if (FluidRules.isMajorHour(h) != (h == 0 || h == 6 || h == 12 || h == 18 || h == 24)) major = false;
         ok("the big ticks are 00, 06, 12, 18 and 24", major);
         ok("the labels have two digits", FluidRules.hourLabel(0).equals("00") && FluidRules.hourLabel(6).equals("06") && FluidRules.hourLabel(24).equals("24"));
-        ok("the line spans 19.5% to 88% of the screen, 34.6 from the right edge (as drawn in the design)", FluidRules.SCRUB_TOP == 0.1954f
-                && FluidRules.SCRUB_BOTTOM == 0.880f && FluidRules.SCRUB_FROM_RIGHT == 34.6f);
-        ok("rows are 32.5 apart (30.5 and a gap of 2), the card with two to-dos is 99 high",
-                near(FluidRules.ROW + 2f, 32.5, 0.001) && near(FluidRules.cardH(2), 98.9, 0.01));
+        ok("the line spans 18% to 86% of the screen, 20 from the right edge (the written spec)", FluidRules.SCRUB_TOP == 0.18f
+                && FluidRules.SCRUB_BOTTOM == 0.86f && FluidRules.SCRUB_FROM_RIGHT == 20f);
+        ok("rows are 40 high (and a gap of 2), the card with two to-dos is 119 high",
+                near(FluidRules.ROW, 40, 0.001) && near(FluidRules.cardH(2), 119, 0.01));
+        ok("24 on the left, 56 on the right, for the header, the card and the rows", FluidRules.HEAD_LEFT == 24f && FluidRules.LEFT == 24f
+                && FluidRules.RIGHT_GAP == 56f && FluidRules.CARD_RIGHT_GAP == 56f);
+        ok("the type scale: a name 15, a time 13, the card's name 20, its time 13, its to-dos 13", FluidRules.TITLE_SIZE == 15f && FluidRules.TIME_SIZE == 13f
+                && FluidRules.CARD_TITLE == 20f && FluidRules.CARD_SUB == 13f && FluidRules.TODO_SIZE == 13f);
+        ok("the glass of the spec: #B8121E24 with a #26FFFFFF line, and #D9FFFFFF", FluidRules.DARK_GLASS == 0xB8121E24 && FluidRules.DARK_GLASS_BORDER == 0x26FFFFFF
+                && FluidRules.LIGHT_GLASS == 0xD9FFFFFF);
 
         // the wave
         ok("the letter under the finger moves most", near(FluidRules.waveOffset(0, 28f), 28f, 0.001));
@@ -42,14 +48,14 @@ public class FluidRulesTest {
 
         // the card and the rows
         ok("the card grows by a line for each to-do", near(FluidRules.cardH(3) - FluidRules.cardH(2), FluidRules.LINE, 0.001) && FluidRules.cardH(0) < FluidRules.cardH(1));
-        ok("a row for a break is lower than another", FluidRules.rowH(Routine.REST, false, 0) < FluidRules.rowH(Routine.TASK, false, 0));
+        ok("every row is as high as the others, a break too", FluidRules.rowH(Routine.REST, false, 0) == FluidRules.rowH(Routine.TASK, false, 0));
         ok("the slot going on is a card", FluidRules.rowH(Routine.TASK, true, 0) > FluidRules.rowH(Routine.TASK, false, 0) * 2);
         ok("progress through a slot", near(FluidRules.progress(570, 540, 660), 0.25, 0.001) && FluidRules.progress(500, 540, 660) == 0f
                 && FluidRules.progress(700, 540, 660) == 1f && FluidRules.progress(10, 5, 5) == 0f);
         ok("the to-do pill", "2 of 4 done".equals(FluidRules.todoPill(2, 4)) && FluidRules.todoPill(0, 0) == null);
 
         // the colours
-        ok("the colours of the design", FluidRules.DARK_BG_TOP == 0xFF05131B && FluidRules.DARK_BG_BOTTOM == 0xFF122229
+        ok("the colours of the design", FluidRules.DARK_BG_TOP == 0xFF081014 && FluidRules.DARK_BG_BOTTOM == 0xFF122229
                 && FluidRules.LIGHT_BG_TOP == 0xFFEDF3F5 && FluidRules.KIND_DARK[0] == 0xFF2DD4BF && FluidRules.KIND_LIGHT[0] == 0xFF0F766E);
         ok("five kinds of slot have a colour on each look", FluidRules.KIND_DARK.length == 5 && FluidRules.KIND_LIGHT.length == 5);
         DaySky.Panel d = DaySky.fluid(0, true);

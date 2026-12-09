@@ -194,12 +194,12 @@ final class Glass {
 
     /** A main answer: filled white with dark words. */
     static TextView main(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, 54, 16, click);
+        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, Ui.fluid ? 50 : 54, Ui.fluid ? 15 : 16, click);
     }
 
     /** The other main answer, and the secondary ones that matter: glass with white words. */
     static TextView glass(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, 54, 16, click);
+        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, Ui.fluid ? 46 : 54, Ui.fluid ? 15 : 16, click);
     }
 
     /** A secondary answer: a smaller glass pill. */

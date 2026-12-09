@@ -250,7 +250,8 @@ final class HomePage extends Page {
         }
         card.addView(Ui.button(a, "Add or fix features", true, v -> a.startActivity(new Intent(a, SetupActivity.class)
                 .putExtra(SetupActivity.EXTRA_REVIEW, true))), Ui.wide(a, 10));
-        card.addView(Ui.button(a, "Take the tour", false, v -> a.startActivity(new Intent(a, TourActivity.class))), Ui.wide(a, 6));
+        if (Ui.fluid) card.addView(Ui.button(a, "Show me around", false, v -> a.startWalkthrough()), Ui.wide(a, 6));
+        else card.addView(Ui.button(a, "Take the tour", false, v -> a.startActivity(new Intent(a, TourActivity.class))), Ui.wide(a, 6));
     }
 
     /**
@@ -971,6 +972,11 @@ final class HomePage extends Page {
                         : "The alarm set for " + a.extras.when(diag.missedFor) + " never reached the app. The phone may be stopping it.";
                 card.addView(Ui.label(a, why, 13, Ui.MUTED, false), Ui.wide(a, 4));
                 card.addView(Ui.button(a, "Fix now", true, v -> openAlarmSettings()), Ui.wide(a, 12));
+            } else if (Ui.fluid) {
+                // Fluid Horizon: when the alarms are fine there is nothing to say here. The next alarm and the test are under Settings, Alarms.
+                addWallpaperCard();   // these two only show when a step is left
+                addLockCard();
+                return;
             } else {
                 card.setBackground(Ui.box(a, Ui.SURFACE, 0, 22));
                 LinearLayout row = new LinearLayout(a);
@@ -1172,6 +1178,7 @@ final class HomePage extends Page {
     private void refreshRate() {
         if (rateBox == null) return;
         rateBox.removeAllViews();
+        if (Ui.fluid) return;   // Fluid Horizon: the Home tab keeps to the design's cards; "Rate Dinacharya" is a row of Settings
         try {
             if (!RateApp.due(a)) return;
             LinearLayout card = new LinearLayout(a);
@@ -1206,6 +1213,7 @@ final class HomePage extends Page {
 
     private void refreshGoals() {
         goalsBox.removeAllViews();
+        if (Ui.fluid) return;   // Fluid Horizon: the goals are a card of the Insights tab, not of Home
         final Routine m = a.routine();
         if (m.goals.isEmpty()) return;
         final Context app = a.getApplicationContext();

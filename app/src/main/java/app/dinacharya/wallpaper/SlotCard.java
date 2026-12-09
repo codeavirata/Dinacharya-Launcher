@@ -246,12 +246,11 @@ final class SlotCard {
         libRow.setBackground(ripple(dark, 12, a));
         card.addView(libRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // As in the design: the card leans to the right and leaves the left of the day (its times and names) in view; it sits low, in reach of a thumb
+        // The spec: anchored low, in the middle of the thumb's reach, with a 24dp margin on each side
         FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM);
-        int screenW = a.getResources().getDisplayMetrics().widthPixels;
-        cp.leftMargin = Math.min(Math.round(screenW * 0.254f), Math.max(dp(a, 24), screenW - dp(a, 20) - dp(a, 270)));
-        cp.rightMargin = dp(a, 20);
+        cp.leftMargin = dp(a, 24);
+        cp.rightMargin = dp(a, 24);
         cp.bottomMargin = dp(a, 40);
         overlay.addView(card, cp);
         Insets.pad(overlay);

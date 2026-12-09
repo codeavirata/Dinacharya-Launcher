@@ -23,6 +23,7 @@ public class App extends Application {
         } catch (RuntimeException e) {
             CrashLog.note(this, "language start", e);
         }
+        FluidDefault.apply(this);   // once: every saved look becomes Fluid Horizon, so no screen is left in an older one
         try {
             Ui.nightNow(this);   // which app colours are in use (Fluid Horizon or another), before any screen is built
         } catch (RuntimeException e) {
