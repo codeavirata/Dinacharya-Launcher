@@ -630,7 +630,8 @@ public class LauncherSettingsActivity extends LangActivity {
         LinearLayout c = card("swipes", "Shortcut", nameOf(cfg.swipeLeft) + "  ·  " + nameOf(cfg.swipeRight)).body;
         addRow(c, row("Swipe left", nameOf(cfg.swipeLeft), "Change", () -> pickSwipe(true)), 6);
         addRow(c, row("Swipe right", nameOf(cfg.swipeRight), "Change", () -> pickSwipe(false)), 2);
-        addRow(c, note("Swipe up: all apps. Swipe down: notifications. Press and hold anywhere: these settings. "
+        addRow(c, note("Swipe up: all apps. Swipe down: notifications. Swipe right on, or hold, the slot that is on now: its quick actions. "
+                + "Press and hold anywhere else: these settings. "
                 + "In the list of all apps, press and hold an app to add a pause, hide it, or open its info."), 8);
     }
 

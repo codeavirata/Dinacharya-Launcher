@@ -46,6 +46,11 @@ final class PosterView extends View {
         invalidate();
     }
 
+    /** Where the slot going on is drawn as a card, in pixels of this view, or null when there is none to point at. */
+    RectF activeSlotRect() {
+        return renderer.activeSlotRect();
+    }
+
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
     boolean isNight() {
         try {

@@ -405,7 +405,7 @@ final class HomePage extends Page {
      * A slot changed in the middle is several parts with one number, so the part is found by the minute, not by the number alone: the first part
      * is the time before the change and still has the old name.
      */
-    private static Routine.Block ownerBlock(Plan.DayPlan saved, Routine.Block b, int tt) {
+    static Routine.Block ownerBlock(Plan.DayPlan saved, Routine.Block b, int tt) {
         int i = partIndex(saved, b, tt);
         return i >= 0 ? saved.sc.slots.get(i).block : b;
     }
@@ -414,7 +414,7 @@ final class HomePage extends Page {
      * Index in the saved plan of the part the live row {@code b} belongs to. A live row knows the planned start of its part ({@code partMs}), which
      * is exact even when the part began early or late; without it (a row that was not built from the saved plan) the minute decides.
      */
-    private static int partIndex(Plan.DayPlan saved, Routine.Block b, int tt) {
+    static int partIndex(Plan.DayPlan saved, Routine.Block b, int tt) {
         if (b.partMs > 0L) return SlotPlay.indexOfPartStart(saved, b.slotSrc(), b.partMs);
         return SlotPlay.indexOfPart(saved, b.slotSrc(), tt);
     }
@@ -423,7 +423,7 @@ final class HomePage extends Page {
      * Whether the part before the one that is going on really ran: some of it is a work row of the live day, not only a wait or "No response"
      * (a slot changed while the alarm was unanswered has its first part spent entirely waiting, and there is nothing of it to carry on).
      */
-    private static boolean partBeforeRan(Plan.DayPlan saved, Plan.DayPlan live, Routine.Block b, int tt) {
+    static boolean partBeforeRan(Plan.DayPlan saved, Plan.DayPlan live, Routine.Block b, int tt) {
         int mi = partIndex(saved, b, tt);
         int pi = mi < 0 ? -1 : SlotPlay.previousIndex(saved, mi);
         if (pi < 0) return false;
@@ -437,7 +437,7 @@ final class HomePage extends Page {
     }
 
     /** When the part of the saved plan that the live row belongs to was planned to begin (milliseconds), or 0 when not found. */
-    private static long partStartOf(Plan.DayPlan saved, Routine.Block b, int tt) {
+    static long partStartOf(Plan.DayPlan saved, Routine.Block b, int tt) {
         int i = partIndex(saved, b, tt);
         return i >= 0 ? saved.slotStartMs(i) : 0L;
     }
@@ -705,7 +705,7 @@ final class HomePage extends Page {
         return SlotTodo.rows(t, saved.day, blocks, b.slotSrc(), a.routine().goalsFor(saved.day, blocks), SlotTodo.passedMinutes(saved, b.slotSrc()));
     }
 
-    private static List<Routine.Block> blocksOf(Plan.DayPlan p) {
+    static List<Routine.Block> blocksOf(Plan.DayPlan p) {
         List<Routine.Block> blocks = new java.util.ArrayList<>();
         for (Routine.Slot sl : p.sc.slots) blocks.add(sl.block);
         return blocks;
@@ -846,7 +846,7 @@ final class HomePage extends Page {
         todoBox.addView(card, Ui.wide(a, 12));
     }
 
-    private static int minuteOf(long ms) {
+    static int minuteOf(long ms) {
         java.util.Calendar cal = java.util.Calendar.getInstance();
         cal.setTimeInMillis(ms);
         return cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE);

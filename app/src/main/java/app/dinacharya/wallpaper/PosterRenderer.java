@@ -188,6 +188,7 @@ final class PosterRenderer {
         live = extras == null ? PosterExtras.NOTHING : extras.at(day, nowMs, zone);
         liveTick = nowMs / Todos.PAGE_MS;
         scrolling = false;
+        cardSet = false;
         try {
             draw(c, w, h, day, Plan.transition(base, ov, saved, nowMs, zone), nowMs, systemNight, screen);
         } finally {
@@ -948,6 +949,11 @@ final class PosterRenderer {
         return scrolling;
     }
 
+    /** Where the slot going on was drawn as a card on the last Fluid Horizon poster, in pixels; null when no card was drawn (or it was moving). */
+    android.graphics.RectF activeSlotRect() {
+        return cardSet ? new android.graphics.RectF(cardPx) : null;
+    }
+
     /**
      * The to-do lines of the current card, ending just above its progress bar. When the list is longer than the room, finished items scroll
      * off the top first; when what is left is still too long the window moves down through it, a page at a time.
@@ -1125,6 +1131,9 @@ final class PosterRenderer {
         skyLook = r.palette >= 0 && r.palette < Routine.PALETTE_NAMES.length ? r.palette : 0;
         float k = w / DaySky.W;
         float hh = h / k;
+        fluidK = k;
+        cardSet = false;
+        fluidMoving = change != null;
         Calendar cal = Calendar.getInstance();
         cal.setTimeInMillis(nowMs);
         int nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
@@ -1302,6 +1311,11 @@ final class PosterRenderer {
     }
 
     /** The schedule: the slot before the one going on (struck), the one going on on its card, and what comes next, down to the night. */
+    /** The card of the slot going on, in pixels, as drawn last (see {@link #activeSlotRect}); and what it was scaled by. */
+    private final android.graphics.RectF cardPx = new android.graphics.RectF();
+    private boolean cardSet, fluidMoving;
+    private float fluidK = 1f;
+
     private void fluidList(Canvas c, float top, float bottom, Routine.Schedule sc, Routine r, int cur, int tt, boolean withLive) {
         if (Routine.hasQuiet(sc)) {
             cur = Routine.visibleIndex(sc, cur);
@@ -1364,8 +1378,13 @@ final class PosterRenderer {
             boolean now = i == cur;
             boolean done = !now && sl.end <= tt && sl.block.kind != Routine.SLEEP && !sl.block.skipped && !sl.block.isGap();
             float h = FluidRules.rowH(sl.block.kind, now, lines) * (now ? 1f : s);
-            if (now) fluidCard(c, y, h, r, sl, tt);
-            else fluidRow(c, y, h, s, r, sl, done);
+            if (now) {
+                fluidCard(c, y, h, r, sl, tt);
+                if (withLive && !fluidMoving) {
+                    cardPx.set(FluidRules.LEFT * fluidK, (y + 6.75f) * fluidK, (DaySky.W - FluidRules.CARD_RIGHT_GAP) * fluidK, (y + h - 6.75f) * fluidK);
+                    cardSet = true;
+                }
+            } else fluidRow(c, y, h, s, r, sl, done);
             y += h + 2f;
         }
         skyEnd = y;

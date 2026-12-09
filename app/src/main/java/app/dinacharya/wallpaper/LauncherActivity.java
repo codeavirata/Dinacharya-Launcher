@@ -11,6 +11,7 @@ import android.content.IntentFilter;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
@@ -66,7 +67,6 @@ public class LauncherActivity extends LangActivity {
         return LOOK_OWN;
     }
 
-    private static final String PREF_HINT = "launcher_hint_done";
     private static final String PREF_PRO_CHECK = "launcher_pro_check";
     static final String PREF_WALL_ASKED = "wallpaper_asked_at";
     static final String PREF_TOUR_DONE = "tour_done";
@@ -466,7 +466,7 @@ public class LauncherActivity extends LangActivity {
         return t;
     }
 
-    /** What sits on the poster: only the "make this your home app" button, until it is, and a first-time hint. */
+    /** What sits on the poster: only the "make this your home app" button, until it is. */
     private void buildHome() {
         if (home != null) root.removeView(home);
         home = new LinearLayout(this);
@@ -506,16 +506,6 @@ public class LauncherActivity extends LangActivity {
         pp.gravity = Gravity.CENTER_HORIZONTAL;
         pp.bottomMargin = dp(6);
         home.addView(defaultPill, pp);
-
-        if (!Store.prefs(this).getBoolean(PREF_HINT, false)) {
-            boolean fluidHome = DayBackground.effective(this) == DaySky.FLUID;
-            TextView hint = chip(fluidHome ? "Swipe up: all apps  \u00b7  Swipe right on your day: quick actions  \u00b7  Tap: dashboard  \u00b7  Hold: settings"
-                    : "Swipe up: all apps  \u00b7  Tap: dashboard  \u00b7  Hold: settings", 11, 0);
-            hint.setPadding(dp(12), dp(6), dp(12), dp(6));
-            LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            hp.gravity = Gravity.CENTER_HORIZONTAL;
-            home.addView(hint, hp);
-        }
 
         root.addView(home, 1, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(home);
@@ -774,6 +764,28 @@ public class LauncherActivity extends LangActivity {
         return super.dispatchTouchEvent(ev);
     }
 
+    /** Whether a touch at this height on the screen is on the slot that is going on (its card on the day poster, Fluid Horizon only). */
+    private boolean onActiveSlot(float rawY) {
+        try {
+            if (posterView == null || overlayKind != NONE || DayBackground.effective(this) != DaySky.FLUID) return false;
+            RectF r = posterView.activeSlotRect();
+            if (r == null) return false;
+            int[] at = new int[2];
+            posterView.getLocationOnScreen(at);
+            float y = rawY - at[1];
+            float pad = dp(14);
+            return y >= r.top - pad && y <= r.bottom + pad;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** The day was changed from the quick card: read it again and draw it. */
+    private void slotChanged() {
+        refreshNow();
+        if (posterView != null) posterView.invalidate();
+    }
+
     private boolean listAtTop() {
         if (drawerList == null || drawerList.getChildCount() == 0) return true;
         return drawerList.getFirstVisiblePosition() == 0 && drawerList.getChildAt(0).getTop() >= 0;
@@ -799,10 +811,9 @@ public class LauncherActivity extends LangActivity {
             } else {
                 if (Math.abs(dx) < dp(70) || Math.abs(vx) < min) return false;
                 swallow = true;
-                // In Fluid Horizon a swipe right over the day (the lower part of the screen) opens the quick card for the slot going on;
-                // anywhere above it, and a swipe left, still do what they were set to (the shortcuts)
-                if (dx > 0 && e1.getY() >= root.getHeight() * 0.38f && DayBackground.effective(LauncherActivity.this) == DaySky.FLUID
-                        && openCard()) {
+                // In Fluid Horizon a swipe right on the slot that is going on opens the quick card for it; anywhere else, and a swipe left,
+                // still do what they were set to (the shortcuts)
+                if (dx > 0 && onActiveSlot(e1.getRawY()) && openCard()) {
                     return true;
                 }
                 runAction(dx < 0 ? cfg.swipeLeft : cfg.swipeRight);
@@ -830,9 +841,11 @@ public class LauncherActivity extends LangActivity {
             return true;
         }
 
+        /** A hold on the slot that is going on opens its quick card; a hold anywhere else opens the settings. */
         @Override
         public void onLongPress(MotionEvent e) {
             swallow = true;
+            if (onActiveSlot(e.getRawY()) && openCard()) return;
             openSettings();
         }
     }
@@ -881,13 +894,15 @@ public class LauncherActivity extends LangActivity {
                 }
 
                 @Override
-                public void dashboard(String what) {
-                    try {
-                        startActivity(new Intent(LauncherActivity.this, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, what)
-                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                    } catch (RuntimeException e) {
-                        CrashLog.note(LauncherActivity.this, "quick card dashboard", e);
-                    }
+                public void changePlan() {
+                    closeOverlay();
+                    SlotQuick.changePlan(LauncherActivity.this, LauncherActivity.this::slotChanged);
+                }
+
+                @Override
+                public void todos() {
+                    closeOverlay();
+                    SlotQuick.todos(LauncherActivity.this, LauncherActivity.this::slotChanged);
                 }
             }, blur);
             if (card == null) return false;
@@ -918,14 +933,14 @@ public class LauncherActivity extends LangActivity {
     private void openDrawer() {
         if (overlayKind != NONE) return;
         refreshNow();   // what runs now decides which apps a lock by activity type hides
-        Store.prefs(this).edit().putBoolean(PREF_HINT, true).apply();
         drawerBlur = canBlur();
         drawerClosing = false;
         drawerFluid = DayBackground.effective(this) == DaySky.FLUID;
         FrameLayout d = new FrameLayout(this);
         // See-through: the poster or wallpaper shows faintly behind the list, blurred where the phone can do it.
         if (drawerFluid) {
-            d.setBackgroundColor(th.dark ? (drawerBlur ? 0xB30B1418 : 0xF20B1418) : (drawerBlur ? 0xB3F5F6F8 : 0xF2F5F6F8));
+            // the window itself is blurred where the phone can (see applyDrawer), so the tint is lighter then; without it, the design's own fallback
+            d.setBackgroundColor(th.dark ? (drawerBlur ? 0xB30B1418 : 0xD90B1418) : (drawerBlur ? 0xB3F5F6F8 : 0xE6F5F6F8));
         } else {
             d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
         }
