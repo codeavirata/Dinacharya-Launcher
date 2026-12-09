@@ -83,6 +83,17 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id" />
 
+        <!-- Firebase Analytics stays off until the app has read the person's choice (App.onCreate, Settings > Support), and it does not use the advertising ID. -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_personalization_signals"
+            android:value="false" />
+
         <!-- What the app's icon opens: a welcome the first time (then the setup and the tour), the dashboard after that.
              It is the only activity with an icon. -->
         <activity

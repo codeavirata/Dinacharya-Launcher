@@ -156,6 +156,8 @@ final class SettingsPage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings ad privacy row", e);
         }
+        card3.addView(Ui.toggle(a, "Share anonymous usage numbers (no names, apps or routines)", Telemetry.enabled(a),
+                (sw, on) -> Telemetry.setEnabled(a, on)), Ui.wide(a, 6));
         itemAction(card3, Glyph.MAIL, "Send feedback", "Ideas, problems or questions, to the developer by email", this::feedback);
         itemAction(card3, Glyph.PERSON, "Invite friends", "Share your code. You and your friend get free Pro days", () -> a.startActivity(new Intent(a, InviteActivity.class)));
         itemAction(card3, Glyph.STAR, "Rate Dinacharya", "Give it a rating on Google Play", () -> RateApp.open(a));

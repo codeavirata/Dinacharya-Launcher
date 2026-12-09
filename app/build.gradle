@@ -11,7 +11,7 @@ android {
         minSdk 26
         // Google Play needs new apps and updates to target Android 16 (API 36) or later.
         targetSdk 36
-        versionCode 104
+        versionCode 105
         versionName '1.0'
     }
 
@@ -63,6 +63,13 @@ dependencies {
     // Google AdMob: small banner ads for people who have not bought Pro, and the consent form.
     implementation 'com.google.android.gms:play-services-ads:25.5.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    // Firebase Analytics: a few anonymous usage numbers (setup finished, Pro page opened, Pro bought). Does nothing until google-services.json is in this folder.
+    implementation 'com.google.firebase:firebase-analytics:22.1.2'
+}
+
+// Firebase is set up only when its file is here (app/google-services.json, from the Firebase console). Without it the app builds and runs as before.
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
 }
 
 // A bundle for Google Play must be signed with your own upload key, never the shared one above.

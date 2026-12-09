@@ -29,6 +29,7 @@ public class ProActivity extends LangActivity {
         Insets.pad(sv);
         setContentView(sv);
         render();
+        if (b == null) Telemetry.log(this, TelemetryRules.PRO_PAGE);
     }
 
     @Override

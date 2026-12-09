@@ -741,6 +741,7 @@ final class Pro {
         if (p.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
             acknowledge(p);
             setPlan(key, true);
+            Telemetry.log(app, TelemetryRules.PRO_BOUGHT, K_LIFE.equals(key) ? TelemetryRules.PLAN_LIFETIME : TelemetryRules.PLAN_MONTHLY);
             say("Thank you! Dinacharya Pro is on.");
         } else if (p.getPurchaseState() == Purchase.PurchaseState.PENDING) {
             say("Your payment is pending. Pro turns on as soon as it goes through.");

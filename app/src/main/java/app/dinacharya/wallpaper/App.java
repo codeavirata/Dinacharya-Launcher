@@ -23,6 +23,7 @@ public class App extends Application {
         } catch (RuntimeException e) {
             CrashLog.note(this, "language start", e);
         }
+        Telemetry.apply(this);   // Firebase collects only if the person has not switched it off
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityStarted(Activity a) {

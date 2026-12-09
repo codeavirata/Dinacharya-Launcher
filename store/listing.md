@@ -74,7 +74,7 @@ Character limits are Google's.
     three short videos: everything in Pro opens for a day, then goes back.
 
     PRIVACY
-    Your routine, answers and reports stay on your phone. The list of your apps and phone-use time are read on
+    Your routine, answers and reports stay on your phone. A few anonymous usage numbers (setup finished, Pro page opened, Pro bought) go to Firebase Analytics; you can turn them off in Settings. The list of your apps and phone-use time are read on
     the phone only. Backup is optional and goes to your own Drive. No accessibility service and no "see all
     apps" permission; "display over other apps" is used only if you turn on the strong lock.
 

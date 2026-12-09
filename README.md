@@ -965,6 +965,20 @@ message says so otherwise, and **Settings > Copy problem report** shows the last
 - The money settings are in `app/src/main/res/values/monetization.xml`. `ads_enabled` = `false`
   builds a version with no ads at all.
 
+## Firebase Analytics
+
+The app can count three anonymous events (setup finished, Pro page opened, Pro bought with the plan) through Firebase Analytics. It is on from the
+start, with a switch in **Settings > Support > Share anonymous usage numbers**. It stays dormant until the project has its Firebase file, so the app builds
+and runs as before without it.
+
+To turn it on:
+1. In the [Firebase console](https://console.firebase.google.com) create a project (or use the Google Cloud project of the Play app) and add an **Android app** with the package name `app.dinacharya.launcher`.
+2. Download **google-services.json** and put it in the `app/` folder (next to `app/build.gradle`), then commit it. The file holds public identifiers, not secrets.
+3. Build as usual. The Gradle build sees the file and sets Firebase up. Events show in Firebase **Analytics > Realtime** within a minute on a debug build; reports take a day.
+4. Merge the privacy text first (`docs/privacy.html`, `store/` files) and update Play's **Data safety** form (`store/data-safety-and-declarations.md`, "Firebase Analytics").
+
+The events and their values are fixed in `TelemetryRules`; nothing the person writes, no names and no times are ever sent.
+
 ## Publish on Google Play
 
 Everything below is something only the owner of the Google accounts can do. The code, the
@@ -1222,6 +1236,12 @@ and problem report**. Problems in background work (reports, backup, phone-time r
 close the app: they are written down and that one job is skipped.
 
 ### Version notes
+
+**1.0, build 105: anonymous usage numbers with Firebase Analytics (dormant until google-services.json is added)**
+- **New:** three counted events (`setup_done`, `pro_page_opened`, `pro_bought` with the value monthly or lifetime) through Firebase Analytics, on from the start, with **Settings > Support > Share anonymous usage numbers** to turn it off. The advertising ID is not used for it.
+- **Not active until** `app/google-services.json` is in the project (see "Firebase Analytics"). Without the file the build and the app are as before, and every call does nothing.
+- **Texts changed to match:** the privacy policy (new section, 9 December 2026), the store description and the Data safety notes. The line "Nothing is sent to the developer" now applies to backup only.
+- Checked by compiling and the tests (`TelemetryRulesTest` new, 75 suites in all). **Not run here:** the Firebase library is not available on this computer, so the Gradle build with the file, and the events in the console, have not been seen.
 
 **1.0, build 104: the Pro check goes on after the first one, the Pro page shows what Google Play says, and the watcher and the sleep screen use less battery**
 - **Pro check:** the app asks Google Play what the account owns when the home screen is opened again (at most once in five minutes), and asks again up to three times, 20 seconds apart, when Play gives no clear answer (no connection, Play busy). An unclear answer still changes nothing. When Play clearly lists no plan, Pro goes off and a notice says **Pro has ended**. Before, the check ran only when a screen opened for the first time or when **Restore my purchase** was tapped.

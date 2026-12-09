@@ -22,7 +22,7 @@
 <body>
 <main>
 <h1>Dinacharya Launcher: privacy policy</h1>
-<p class="muted">App: Dinacharya Launcher (package <code>app.dinacharya.launcher</code>) · Developer: Code Avirata · Last updated: 29 November 2026</p>
+<p class="muted">App: Dinacharya Launcher (package <code>app.dinacharya.launcher</code>) · Developer: Code Avirata · Last updated: 9 December 2026</p>
 
 <p>Dinacharya Launcher is an Android app that works as a minimal home screen (a launcher) with no apps on it, shows your
 daily routine as the home screen itself (through a live wallpaper that comes with the app and draws your routine on the phone), rings alarms for the slots of your day and writes daily reports. This page says
@@ -45,6 +45,7 @@ what the app does with information, in plain words.</p>
   <tr><td>Phone use: which apps were in front of you and for how long (needs the &ldquo;Usage access&rdquo; permission that you grant in Android settings)</td><td>Phone time on the home screen and in reports</td><td>Read and used on your phone. Not sent to the developer. If you turn on backup, the saved reports (which include the names of the apps you used most) are part of your backup in your own Drive.</td></tr>
   <tr><td>The apps installed on your phone (their names and launch entries), read through Android&rsquo;s home-screen interface, which needs no special permission</td><td>Showing the list of all apps, searching it, opening an app you tap, and applying the pauses you chose</td><td>Used on your phone only. Not sent to the developer or to anyone else. Your own choices (hidden apps, shortcuts, pause rules, locked groups) and the number of times you went back or opened an app after a pause are kept on your phone and, if you turn on backup, are part of your backup in your own Drive.</td></tr>
   <tr><td>Your Google account name and email (only if you sign in)</td><td>Showing who is signed in and saving your backup</td><td>Handled by Google sign-in. Not sent to the developer. (A one-way hash of your Google account&rsquo;s ID number is used for invites, see below.)</td></tr>
+  <tr><td>Anonymous usage numbers: a few counted events (setup finished, Pro page opened, Pro bought) and the device details listed under &ldquo;Anonymous usage numbers&rdquo;</td><td>Seeing whether the app works for people, and improving it</td><td>Sent to Google Firebase Analytics. Can be turned off in Settings. Contains no routine, app or personal content.</td></tr>
   <tr><td>Invite IDs (only if you open <em>Invite friends</em> or use an invite code): a random ID made when the app is installed, a one-way hash of your phone&rsquo;s Android ID, and, if you are signed in with Google, a one-way hash of your Google account&rsquo;s ID number</td><td>Keeping your invite code the same after you reinstall the app, giving the free Pro days once to you and once to your friend, and stopping one person from claiming them again and again</td><td>Sent to my invite server, which runs on Cloudflare, and kept there. The Android ID and the Google ID are turned into hashes on your phone first. The ID itself, your name and your email are never sent. See &ldquo;Invites&rdquo; below.</td></tr>
   <tr><td>A backup file (only if you turn it on)</td><td>Restoring your data on a new phone</td><td>Your own Google Drive, in the private app space that other apps and the Drive file list cannot see. One file; each backup replaces the last.</td></tr>
   <tr><td>Advertising information (free version only)</td><td>Showing ads, measuring them, preventing fraud</td><td>Google AdMob. See &ldquo;Ads&rdquo; below. The invite IDs are not given to AdMob.</td></tr>
@@ -66,6 +67,15 @@ the app&rsquo;s access at <a href="https://myaccount.google.com/permissions">mya
 <h2 id="invites">Invites</h2>
 <p>Invites are optional. If you open <em>Invite friends</em>, use an invite code or install through a friend&rsquo;s invite link, the app sends my invite server (hosted on Cloudflare) a random ID made when the app was installed, a one-way hash of your phone&rsquo;s Android ID and, if you are signed in with Google, a one-way hash of your Google account&rsquo;s ID number, together with the invite code. The server keeps only those hashes, the invite codes and which code a friend used. It never receives your name, your email or anything from your routine, and none of it is given to AdMob or used for ads. The hashes let your invite code stay the same after a reinstall and stop one person from claiming a reward more than once.</p>
 <p>To have your invite records removed, email me at the address under &ldquo;Contact&rdquo; with your invite code.</p>
+
+<h2 id="usage">Anonymous usage numbers</h2>
+<p>The app uses Firebase Analytics (Google) to count a few things, so I can see whether the app is working for people: that the setup was
+finished, that the Pro page was opened, and that Pro was bought (monthly or lifetime). It does not send what you write, the names of your
+routines, slots, groups or apps, your times, or your Google account. Firebase also receives what it needs to count anonymous users and
+sessions: an app-instance ID made by Firebase for this install, your phone&rsquo;s model and Android version, the app version, your country and
+language. The advertising ID is not used for this. It is on from the start and you can turn it off at any time under <em>Settings &gt; Support &gt;
+Share anonymous usage numbers</em>. Google&rsquo;s notice is at
+<a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
 
 <h2>Ads</h2>
 <p>The free version shows a small banner ad on the dashboard&rsquo;s Home, Insights and Performance screens, never on the home

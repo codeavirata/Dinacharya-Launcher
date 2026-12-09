@@ -11,8 +11,9 @@ these answers change. The invite server (section 1, "The invite server") is alre
 must be live with the 29 November 2026 text (it names the invite server) before the form is submitted, because
 Play checks that the form and the policy agree. That means this branch has to be merged and the pages deployed first.
 
-**Does the app collect or share any of the required user data types?** Yes. Ads (shared with Google) and
-the invite server (collected by the developer, hosted by Cloudflare).
+**Does the app collect or share any of the required user data types?** Yes. Ads (shared with Google), the invite server
+(collected by the developer, hosted by Cloudflare) and Firebase Analytics (collected by the developer, processed by Google;
+see "Firebase Analytics" below).
 
 **Is all of the user data encrypted in transit?** Yes (Google AdMob, Google sign-in, Google Drive, Google Play
 and the invite server, which is `https://dinacharya-invites.codeavirata.workers.dev`, use HTTPS).
@@ -112,6 +113,20 @@ of pauses stay on the phone and, if the user turns on the Drive backup, go to th
 Locked groups need no extra permission: the lock is the launcher's own screen in front of the app. The first-start
 setup only guides the user to Android's own screens for permissions the app already declares (notifications, exact
 alarms, full-screen alarm, battery, usage access); it adds none.
+
+### Firebase Analytics (added in build 105)
+
+The app counts three events (`setup_done`, `pro_page_opened`, `pro_bought` with the value monthly or lifetime) and Firebase adds
+its own automatic data. The advertising ID is switched off for it in the manifest. Declare:
+- **App activity > App interactions:** collected, **not shared** (Google processes it for the developer as a service provider),
+  purpose **Analytics**. The user can turn it off in Settings (Support), so you may tick "Users can choose whether this data is
+  collected" for as long as that switch stays in the app.
+- **Device or other IDs > Device or other IDs:** collected (the Firebase app-instance ID), purpose **Analytics**.
+- **App info and performance > Diagnostics:** only if you add Crashlytics later (not in this build).
+- Data is encrypted in transit (HTTPS). Deletion: the app-instance ID resets when the app is uninstalled; offer removal by email
+  if you want to answer the deletion question.
+The privacy policy of 9 December 2026 (section "Anonymous usage numbers") says the same, so merge this branch and deploy the pages
+before you submit the form.
 
 ### Not collected by the developer
 
