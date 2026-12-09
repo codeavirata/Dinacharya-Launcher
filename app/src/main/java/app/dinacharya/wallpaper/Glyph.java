@@ -11,7 +11,9 @@ import android.view.View;
 /** Small line icons drawn in code (24 x 24 design grid), so the app needs no image files. */
 final class Glyph extends View {
     static final int HOME = 0, ROUTINE = 1, CHART = 2, CLOUD = 3, GEAR = 4, PALETTE = 5, BELL = 6, SHIELD = 7,
-            HELP = 8, INFO = 9, PERSON = 10, TARGET = 11, CHEVRON = 12, GLOBE = 13, STAR = 14, MAIL = 15;
+            HELP = 8, INFO = 9, PERSON = 10, TARGET = 11, CHEVRON = 12, GLOBE = 13, STAR = 14, MAIL = 15,
+            LOCK = 16, CROWN = 17, SUNRISE = 18, CALENDAR = 19, HOURGLASS = 20, BOOK = 21, CHECKLIST = 22, TIMER = 23, CHECK = 24,
+            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
@@ -217,6 +219,192 @@ final class Glyph extends View {
                 }
                 a.close();
                 c.drawPath(a, p);
+                break;
+            case LOCK:   // a padlock: a body and a shackle, with a keyhole
+                r.set(5.2f, 10.6f, 18.8f, 20.6f);
+                c.drawRoundRect(r, 2.6f, 2.6f, p);
+                a.reset();
+                a.moveTo(8.2f, 10.6f);
+                a.lineTo(8.2f, 8.2f);
+                a.cubicTo(8.2f, 3.6f, 15.8f, 3.6f, 15.8f, 8.2f);
+                a.lineTo(15.8f, 10.6f);
+                c.drawPath(a, p);
+                c.drawLine(12, 14.2f, 12, 17f, p);
+                break;
+            case CROWN: {   // a crown with three points and a band
+                a.reset();
+                a.moveTo(3.6f, 18.4f);
+                a.lineTo(2.8f, 7.2f);
+                a.lineTo(8.2f, 11.6f);
+                a.lineTo(12, 4.8f);
+                a.lineTo(15.8f, 11.6f);
+                a.lineTo(21.2f, 7.2f);
+                a.lineTo(20.4f, 18.4f);
+                a.close();
+                c.drawPath(a, p);
+                c.drawLine(4.4f, 21f, 19.6f, 21f, p);
+                break;
+            }
+            case SUNRISE: {   // a half sun on the horizon with its rays
+                a.reset();
+                a.moveTo(6.4f, 17f);
+                a.cubicTo(6.4f, 11.2f, 17.6f, 11.2f, 17.6f, 17f);
+                c.drawPath(a, p);
+                c.drawLine(2.6f, 17f, 21.4f, 17f, p);
+                c.drawLine(12, 4.4f, 12, 7.2f, p);
+                c.drawLine(4.6f, 9.6f, 6.6f, 11.4f, p);
+                c.drawLine(19.4f, 9.6f, 17.4f, 11.4f, p);
+                c.drawLine(7f, 20.6f, 17f, 20.6f, p);
+                break;
+            }
+            case CALENDAR:
+                r.set(4, 5.5f, 20, 20.5f);
+                c.drawRoundRect(r, 2.5f, 2.5f, p);
+                c.drawLine(4, 9.5f, 20, 9.5f, p);
+                c.drawLine(8.5f, 3.5f, 8.5f, 6.5f, p);
+                c.drawLine(15.5f, 3.5f, 15.5f, 6.5f, p);
+                break;
+            case HOURGLASS:
+                a.reset();
+                a.moveTo(7, 3.8f);
+                a.lineTo(17, 3.8f);
+                a.cubicTo(17, 8.6f, 13.4f, 10.4f, 12, 12f);
+                a.cubicTo(10.6f, 10.4f, 7, 8.6f, 7, 3.8f);
+                c.drawPath(a, p);
+                a.reset();
+                a.moveTo(7, 20.2f);
+                a.lineTo(17, 20.2f);
+                a.cubicTo(17, 15.4f, 13.4f, 13.6f, 12, 12f);
+                a.cubicTo(10.6f, 13.6f, 7, 15.4f, 7, 20.2f);
+                c.drawPath(a, p);
+                break;
+            case BOOK:   // an open book
+                a.reset();
+                a.moveTo(12, 6.4f);
+                a.cubicTo(9.8f, 4.8f, 6.6f, 4.6f, 3.6f, 5.4f);
+                a.lineTo(3.6f, 18.4f);
+                a.cubicTo(6.6f, 17.6f, 9.8f, 17.8f, 12, 19.4f);
+                a.cubicTo(14.2f, 17.8f, 17.4f, 17.6f, 20.4f, 18.4f);
+                a.lineTo(20.4f, 5.4f);
+                a.cubicTo(17.4f, 4.6f, 14.2f, 4.8f, 12, 6.4f);
+                a.close();
+                c.drawPath(a, p);
+                c.drawLine(12, 6.4f, 12, 19.4f, p);
+                break;
+            case CHECKLIST:   // a ticked box and a line of text
+                r.set(3.8f, 4.4f, 11.4f, 12f);
+                c.drawRoundRect(r, 1.8f, 1.8f, p);
+                a.reset();
+                a.moveTo(5.8f, 8.2f);
+                a.lineTo(7.2f, 9.6f);
+                a.lineTo(9.6f, 6.8f);
+                c.drawPath(a, p);
+                c.drawLine(14.6f, 8.2f, 20.4f, 8.2f, p);
+                r.set(3.8f, 13.6f, 11.4f, 21.2f);
+                c.drawRoundRect(r, 1.8f, 1.8f, p);
+                c.drawLine(14.6f, 17.4f, 20.4f, 17.4f, p);
+                break;
+            case TIMER:   // a stopwatch
+                c.drawCircle(12, 13.6f, 7.4f, p);
+                c.drawLine(12, 13.6f, 12, 9.6f, p);
+                c.drawLine(9.6f, 3.4f, 14.4f, 3.4f, p);
+                c.drawLine(12, 3.4f, 12, 6.2f, p);
+                break;
+            case CHECK:
+                stroke(2.4f);
+                a.reset();
+                a.moveTo(5.2f, 12.6f);
+                a.lineTo(10f, 17.2f);
+                a.lineTo(18.8f, 7f);
+                c.drawPath(a, p);
+                break;
+            case PLAY:   // a ring with a play triangle
+                c.drawCircle(12, 12, 9, p);
+                fill();
+                a.reset();
+                a.moveTo(10, 8.2f);
+                a.lineTo(16.2f, 12);
+                a.lineTo(10, 15.8f);
+                a.close();
+                c.drawPath(a, p);
+                break;
+            case MOON:
+                a.reset();
+                a.moveTo(19.6f, 14.8f);
+                a.cubicTo(18.2f, 15.4f, 16.8f, 15.6f, 15.2f, 15.2f);
+                a.cubicTo(11.4f, 14.2f, 9.2f, 10.2f, 10.4f, 6.4f);
+                a.cubicTo(10.6f, 5.8f, 10.8f, 5.2f, 11.2f, 4.6f);
+                a.cubicTo(7.2f, 5.2f, 4.2f, 8.8f, 4.4f, 13f);
+                a.cubicTo(4.6f, 17.4f, 8.2f, 20.4f, 12.4f, 20.2f);
+                a.cubicTo(15.6f, 20f, 18.4f, 17.8f, 19.6f, 14.8f);
+                a.close();
+                c.drawPath(a, p);
+                break;
+            case SEARCH:
+                c.drawCircle(10.6f, 10.6f, 6.2f, p);
+                c.drawLine(15.2f, 15.2f, 20.4f, 20.4f, p);
+                break;
+            case UPLOAD:   // an arrow up out of a tray
+                c.drawLine(12, 15.4f, 12, 4.8f, p);
+                a.reset();
+                a.moveTo(7.6f, 9f);
+                a.lineTo(12, 4.6f);
+                a.lineTo(16.4f, 9f);
+                c.drawPath(a, p);
+                a.reset();
+                a.moveTo(4.6f, 14.6f);
+                a.lineTo(4.6f, 19.4f);
+                a.lineTo(19.4f, 19.4f);
+                a.lineTo(19.4f, 14.6f);
+                c.drawPath(a, p);
+                break;
+            case CLOUD_CHECK: {   // a cloud with a tick inside
+                a.reset();
+                a.addCircle(9, 13.5f, 4.3f, Path.Direction.CW);
+                b.reset();
+                b.addCircle(15, 11.5f, 5.3f, Path.Direction.CW);
+                a.op(b, Path.Op.UNION);
+                b.reset();
+                b.addRoundRect(5f, 14f, 20f, 18.2f, 2.1f, 2.1f, Path.Direction.CW);
+                a.op(b, Path.Op.UNION);
+                c.drawPath(a, p);
+                a.reset();
+                a.moveTo(9.4f, 13.4f);
+                a.lineTo(11.4f, 15.4f);
+                a.lineTo(15.2f, 11.2f);
+                c.drawPath(a, p);
+                break;
+            }
+            case SPARK:   // the four-pointed star of the footer
+                fill();
+                a.reset();
+                a.moveTo(12, 3f);
+                a.cubicTo(12.6f, 8.4f, 15.6f, 11.4f, 21f, 12f);
+                a.cubicTo(15.6f, 12.6f, 12.6f, 15.6f, 12, 21f);
+                a.cubicTo(11.4f, 15.6f, 8.4f, 12.6f, 3f, 12f);
+                a.cubicTo(8.4f, 11.4f, 11.4f, 8.4f, 12, 3f);
+                a.close();
+                c.drawPath(a, p);
+                break;
+            case ALARM:   // a bell-less clock face with two feet
+                c.drawCircle(12, 13.2f, 7.2f, p);
+                a.reset();
+                a.moveTo(12, 9.4f);
+                a.lineTo(12, 13.2f);
+                a.lineTo(14.6f, 14.8f);
+                c.drawPath(a, p);
+                c.drawLine(4.2f, 5.4f, 7.2f, 3.4f, p);
+                c.drawLine(19.8f, 5.4f, 16.8f, 3.4f, p);
+                break;
+            case QUOTE:   // two closing quotation marks
+                fill();
+                a.reset();
+                a.addCircle(8.2f, 14.4f, 3.2f, Path.Direction.CW);
+                a.addCircle(16.6f, 14.4f, 3.2f, Path.Direction.CW);
+                c.drawPath(a, p);
+                stroke(2.2f);
+                c.drawLine(10.8f, 13.2f, 8.4f, 20f, p);
+                c.drawLine(19.2f, 13.2f, 16.8f, 20f, p);
                 break;
             case CHEVRON:
                 stroke(2.2f);

@@ -1390,7 +1390,7 @@ public class LauncherActivity extends LangActivity {
         } else {
             msg = "Take a breath.\nIs this what you meant to open?";
         }
-        PauseScreen ps = new PauseScreen(this, th, app, msg, dec, new PauseScreen.Exit() {
+        PauseScreen ps = new PauseScreen(this, th, app, msg, at.title, dec, new PauseScreen.Exit() {
             @Override
             public void goBack() {
                 logLaunch(app, at, true);

@@ -14,6 +14,8 @@ final class SlotNow {
     /** The type of the slot (its subtype name, "Other" when it has none) and when the slot ends; empty and 0 when none runs. */
     String sub = "";
     long endMs;
+    /** When the slot began (0 when none runs). */
+    long startMs;
     /** When the run of back-to-back slots of this very type ends (the slot's own end when the next one is another type). */
     long runEndMs;
     boolean onBreak;
@@ -41,7 +43,7 @@ final class SlotNow {
 
     /** The slot as the locks by activity type see it: none while a break is on, nothing is running or the slot was taken off. */
     LockRules.Slot toLock() {
-        LockRules.Slot s = kind < 0 || runEndMs <= 0 ? LockRules.Slot.NONE : new LockRules.Slot(kind, sub, runEndMs);
+        LockRules.Slot s = kind < 0 || runEndMs <= 0 ? LockRules.Slot.NONE : new LockRules.Slot(kind, sub, runEndMs).startedAt(startMs);
         return libraryEndMs > 0 ? s.withLibrary(libraryEndMs, libraryOpen) : s;
     }
 
@@ -83,6 +85,7 @@ final class SlotNow {
                     n.src = b.src;
                     n.title = b.title;
                     n.sub = b.sub == null ? "" : b.sub;
+                    n.startMs = p.slotStartMs(p.cur);
                     n.endMs = p.slotEndMs(p.cur);
                     n.runEndMs = n.endMs;
                     for (int j = p.cur + 1; j < p.sc.slots.size(); j++) {

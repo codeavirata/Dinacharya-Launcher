@@ -131,7 +131,7 @@ public class GuardActivity extends LangActivity {
             });
             view = lock.view();
         } else {
-            pause = new PauseScreen(this, th, app, GuardRules.pauseMessage(v.pause, slot.title), v.pause, new PauseScreen.Exit() {
+            pause = new PauseScreen(this, th, app, GuardRules.pauseMessage(v.pause, slot.title), slot.title, v.pause, new PauseScreen.Exit() {
                 @Override
                 public void goBack() {
                     GuardActivity.this.goBack();

@@ -57,6 +57,7 @@ final class LockScreen {
     private boolean breaking;
     private boolean phraseShown;
     private boolean ended;
+    private Bar bar;
     private long breakStart;
     /** True in the Fluid Horizon look: a card on the twilight, with a pill for how long is left. */
     private final boolean fluidUi;
@@ -111,8 +112,8 @@ final class LockScreen {
             card.setBackground(glass);
             card.setClipToOutline(true);
             col.addView(card, wide(28));
-            TextView lock = text("\uD83D\uDD12", 24, th.accent, false);
-            lock.setGravity(Gravity.CENTER);
+            Glyph lock = new Glyph(a, Glyph.LOCK, th.accent);
+            lock.setPadding(dp(15), dp(15), dp(15), dp(15));
             GradientDrawable ring = new GradientDrawable();
             ring.setShape(GradientDrawable.OVAL);
             ring.setColor(th.dark ? 0x262DD4BF : 0xFFE6F4F1);
@@ -154,6 +155,11 @@ final class LockScreen {
             TextView ends = text(untilWords, 15, th.muted, false);
             ends.setGravity(Gravity.CENTER);
             card.addView(ends, wide(4));
+            if (hit.startMs > 0 && hit.untilMs > hit.startMs && !hit.untilOpen) {   // how much of the lock has passed
+                bar = new Bar(a);
+                card.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(8)));
+                ((LinearLayout.LayoutParams) bar.getLayoutParams()).topMargin = dp(18);
+            }
             stage = new FrameLayout(a);
             goBack = pill("Go back to your day", true);
             goBack.setOnClickListener(x -> exit.goBack());
@@ -175,6 +181,9 @@ final class LockScreen {
                 col.addView(breakBtn, wide(12));
                 col.addView(stage, wide(16));
             }
+            BrandMark mark = new BrandMark(a);
+            mark.setColors(th.accent, th.muted);
+            col.addView(mark, wide(8));
             update();
             return;
         }
@@ -227,6 +236,35 @@ final class LockScreen {
         update();
     }
 
+    /** The slim rounded bar of the lock card: how much of the lock has passed, in the accent. */
+    private final class Bar extends View {
+        private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.RectF box = new android.graphics.RectF();
+        private float fraction;
+
+        Bar(Context c) {
+            super(c);
+        }
+
+        void set(float f) {
+            f = Math.max(0f, Math.min(1f, f));
+            if (Math.abs(f - fraction) < 0.001f) return;
+            fraction = f;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas c) {
+            float r = getHeight() / 2f;
+            paint.setColor(th.dark ? 0x26FFFFFF : 0xFFE5E7EB);
+            box.set(0, 0, getWidth(), getHeight());
+            c.drawRoundRect(box, r, r, paint);
+            paint.setColor(th.accent);
+            box.set(0, 0, Math.max(getHeight(), getWidth() * fraction), getHeight());
+            c.drawRoundRect(box, r, r, paint);
+        }
+    }
+
     View view() {
         return root;
     }
@@ -264,6 +302,7 @@ final class LockScreen {
             return;
         }
         left.setText(hit.untilOpen ? "" : LockRules.left(hit.untilMs, now) + (fluidUi ? " remaining" : " left"));
+        if (bar != null) bar.set((now - hit.startMs) / (float) (hit.untilMs - hit.startMs));
         if (breaking && !phraseShown) {
             if (root.getWindowVisibility() != View.VISIBLE) {
                 breakStart = SystemClock.uptimeMillis();   // left the screen: the wait starts again

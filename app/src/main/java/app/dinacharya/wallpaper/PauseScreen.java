@@ -69,7 +69,7 @@ final class PauseScreen {
         }
     };
 
-    PauseScreen(Activity activity, LauncherTheme theme, AppEntry app, String message, FocusRules.Decision dec, Exit exit) {
+    PauseScreen(Activity activity, LauncherTheme theme, AppEntry app, String message, String slotTitle, FocusRules.Decision dec, Exit exit) {
         this.a = activity;
         this.th = theme;
         this.app = app;
@@ -107,15 +107,25 @@ final class PauseScreen {
             tag.setBackground(tg);
             col.addView(tag, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        TextView name = text(app.shown(), fluidUi ? 26 : 30, th.text, true);
+        TextView name = text(fluidUi ? Tr.t(fluidTitle(dec.challenge)) : app.shown(), fluidUi ? 26 : 30, th.text, true);
         if (fluidUi) name.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         name.setGravity(Gravity.CENTER);
         col.addView(name, wide(fluidUi ? 18 : 0));
 
-        TextView msg = text(message, 17, th.muted, false);
-        msg.setGravity(Gravity.CENTER);
-        msg.setLineSpacing(0, 1.15f);
-        col.addView(msg, wide(14));
+        if (fluidUi) {   // "Before opening YouTube during ● Morning Study"
+            col.addView(beforeLine(app.shown(), slotTitle), wide(8));
+            if (dec.type == FocusRules.LIMIT || dec.type == FocusRules.STRICT) {   // what the limit or the focus time says stays, a little quieter
+                TextView more = text(message, 14, th.muted, false);
+                more.setGravity(Gravity.CENTER);
+                more.setLineSpacing(0, 1.15f);
+                col.addView(more, wide(8));
+            }
+        } else {
+            TextView msg = text(message, 17, th.muted, false);
+            msg.setGravity(Gravity.CENTER);
+            msg.setLineSpacing(0, 1.15f);
+            col.addView(msg, wide(14));
+        }
 
         stage = new FrameLayout(a);
         col.addView(stage, wide(22));
@@ -131,6 +141,11 @@ final class PauseScreen {
             exit.open();
         });
         col.addView(escape, wide(12));
+        if (fluidUi) {   // the quiet credit at the foot of the card
+            BrandMark mark = new BrandMark(a);
+            mark.setColors(th.accent, th.muted);
+            col.addView(mark, wide(8));
+        }
 
         switch (dec.challenge) {
             case PauseChallenge.MATH:
@@ -203,6 +218,43 @@ final class PauseScreen {
 
     private int dp(float v) {
         return Ui.dp(a, v);
+    }
+
+    /** The headline of the Fluid Horizon pause: the same card for every kind of pause, only the ask changes. */
+    private static String fluidTitle(int challenge) {
+        switch (challenge) {
+            case PauseChallenge.MATH:
+                return "Solve a quick sum";
+            case PauseChallenge.TYPE:
+                return "Type it to open";
+            case PauseChallenge.WHY:
+                return "Say why you are opening it";
+            default:
+                return "Take a slow breath";
+        }
+    }
+
+    /** "Before opening YouTube during ● Morning Study": the dot is the slot's own teal. */
+    private View beforeLine(String appName, String slotTitle) {
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER);
+        boolean has = slotTitle != null && !slotTitle.isEmpty();
+        TextView lead = text(Tr.t("Before opening") + " " + appName + (has ? " " + Tr.t("during") : ""), 16, th.muted, false);
+        lead.setGravity(Gravity.CENTER);
+        row.addView(lead, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (has) {
+            View dot = new View(a);
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            g.setColor(th.accent);
+            dot.setBackground(g);
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(8), dp(8));
+            dl.setMargins(dp(8), 0, dp(6), 0);
+            row.addView(dot, dl);
+            row.addView(text(slotTitle, 16, th.muted, false), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        return row;
     }
 
     private LinearLayout.LayoutParams wide(float topDp) {
@@ -412,16 +464,24 @@ final class PauseScreen {
             float cx = getWidth() / 2f;
             float cy = getHeight() / 2f;
             float max = Math.min(getWidth(), getHeight()) / 2f - dp(4);
-            float r = max * (0.40f + 0.60f * level);
-            if (fluidUi) {   // two still rings around the one that breathes
+            if (fluidUi) {   // three still rings on the outside; the one that breathes stays inside them, with a soft deep-teal core
+                float breathing = max * (0.50f + 0.14f * level);
                 ring.setStrokeWidth(dp(1));
-                ring.setAlpha(0x30);
+                ring.setAlpha(0x28);
                 c.drawCircle(cx, cy, max, ring);
-                ring.setAlpha(0x50);
+                ring.setAlpha(0x3C);
                 c.drawCircle(cx, cy, max * 0.84f, ring);
+                ring.setAlpha(0x5A);
+                c.drawCircle(cx, cy, max * 0.72f, ring);
+                fill.setColor(th.dark ? 0x66145A63 : 0x33A7DCD4);
+                c.drawCircle(cx, cy, breathing, fill);
                 ring.setColor(th.accent);
-                ring.setStrokeWidth(dp(3));
+                ring.setAlpha(0xB0);
+                ring.setStrokeWidth(dp(2.5f));
+                c.drawCircle(cx, cy, breathing, ring);
+                return;
             }
+            float r = max * (0.40f + 0.60f * level);
             c.drawCircle(cx, cy, r, fill);
             c.drawCircle(cx, cy, r, ring);
             c.drawCircle(cx, cy, r * 0.30f, fill);
@@ -433,17 +493,41 @@ final class PauseScreen {
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER_HORIZONTAL);
-        final TextView phase = text("Breathe in", 24, th.text, true);
+        final TextView phase = text(Tr.t("Breathe in") + (fluidUi ? "\u2026" : ""), fluidUi ? 20 : 24, th.text, !fluidUi);
         phase.setGravity(Gravity.CENTER);
-        box.addView(phase, wide(0));
         final BreathView bv = new BreathView(a);
-        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(190), dp(190));
-        bp.topMargin = dp(10);
-        bp.gravity = Gravity.CENTER_HORIZONTAL;
-        box.addView(bv, bp);
         final TextView count = text("Breath 1 of " + cycles, 14, th.muted, false);
         count.setGravity(Gravity.CENTER);
-        box.addView(count, wide(8));
+        final View[] dots = new View[cycles];
+        if (fluidUi) {   // the words sit inside the breathing circle; four dots under the count say how far along it is
+            phase.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            FrameLayout ringBox = new FrameLayout(a);
+            ringBox.addView(bv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            ringBox.addView(phase, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(dp(260), dp(260));
+            rp.topMargin = dp(8);
+            rp.gravity = Gravity.CENTER_HORIZONTAL;
+            box.addView(ringBox, rp);
+            box.addView(count, wide(14));
+            LinearLayout dotRow = new LinearLayout(a);
+            dotRow.setOrientation(LinearLayout.HORIZONTAL);
+            dotRow.setGravity(Gravity.CENTER);
+            for (int i = 0; i < cycles; i++) {
+                dots[i] = new View(a);
+                LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(10), dp(10));
+                dl.setMargins(dp(8), 0, dp(8), 0);
+                dotRow.addView(dots[i], dl);
+            }
+            box.addView(dotRow, wide(12));
+            paintDots(dots, 0);
+        } else {
+            box.addView(phase, wide(0));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(190), dp(190));
+            bp.topMargin = dp(10);
+            bp.gravity = Gravity.CENTER_HORIZONTAL;
+            box.addView(bv, bp);
+            box.addView(count, wide(8));
+        }
 
         // Driven by the clock, not by an animator, so turning animations off in the phone's settings cannot skip the breaths.
         final long half = 4000L;
@@ -468,14 +552,30 @@ final class PauseScreen {
                 bv.level = seg % 2 == 0 ? eased : 1f - eased;
                 bv.invalidate();
                 // in the language of the app, so that what is on screen is compared with what would be put there
-                String p = Tr.t(seg % 2 == 0 ? "Breathe in" : "Breathe out");
+                String p = Tr.t(seg % 2 == 0 ? "Breathe in" : "Breathe out") + (fluidUi ? "\u2026" : "");
                 if (!p.contentEquals(phase.getText())) phase.setText(p);
                 String c = Tr.t("Breath " + (seg / 2 + 1) + " of " + cycles);
-                if (!c.contentEquals(count.getText())) count.setText(c);
+                if (!c.contentEquals(count.getText())) {
+                    count.setText(c);
+                    if (fluidUi) paintDots(dots, seg / 2);
+                }
                 h.postDelayed(this, 16);
             }
         };
         return box;
+    }
+
+    /** The row of breath dots: the one being breathed is teal and a little larger, the others a quiet slate. */
+    private void paintDots(View[] dots, int now) {
+        for (int i = 0; i < dots.length; i++) {
+            if (dots[i] == null) continue;
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            g.setColor(i == now ? th.accent : (th.dark ? 0xFF3B4650 : 0xFFC9D1D6));
+            dots[i].setBackground(g);
+            dots[i].setScaleX(i == now ? 1.3f : 1f);
+            dots[i].setScaleY(i == now ? 1.3f : 1f);
+        }
     }
 
     // ------------------------------------------------------------------ say why

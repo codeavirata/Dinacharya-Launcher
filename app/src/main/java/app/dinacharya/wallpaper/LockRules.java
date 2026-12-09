@@ -35,6 +35,9 @@ public final class LockRules {
             this(kind, sub, endMs, 0L, false);
         }
 
+        /** When the slot began (0 when not known): the start of the bar that shows how much of a lock has passed. */
+        public long startMs;
+
         public Slot(int kind, String sub, long endMs, long libraryEndMs, boolean libraryOpen) {
             this.kind = kind;
             this.sub = sub == null ? "" : sub;
@@ -45,7 +48,15 @@ public final class LockRules {
 
         /** The same slot, with library mode on until {@code endMs} (0 for off). */
         public Slot withLibrary(long endMs, boolean open) {
-            return new Slot(kind, sub, this.endMs, endMs, open);
+            Slot s = new Slot(kind, sub, this.endMs, endMs, open);
+            s.startMs = startMs;
+            return s;
+        }
+
+        /** The same slot, which began at {@code ms}. */
+        public Slot startedAt(long ms) {
+            startMs = ms;
+            return this;
         }
     }
 
@@ -61,6 +72,8 @@ public final class LockRules {
         /** True when library mode is what holds the lock; {@link #untilOpen} when that has no end. */
         public final boolean library;
         public final boolean untilOpen;
+        /** When this lock began (0 when not known); with {@link #untilMs} it gives how much of the lock has passed. */
+        public long startMs;
 
         Hit(LauncherConfig.Group group, long untilMs, boolean strict) {
             this(group, untilMs, strict, "");
@@ -139,6 +152,22 @@ public final class LockRules {
 
     private static boolean hasDay(int days, DayOfWeek d) {
         return (days & (1 << (d.getValue() - 1))) != 0;
+    }
+
+    /** When the daily window that holds {@code nowMs} opened (0 when none does); an overnight window opened the evening before. */
+    public static long windowStart(int days, int startMin, int endMin, long nowMs, ZoneId zone) {
+        if (days == 0) return 0;
+        ZonedDateTime now = Instant.ofEpochMilli(nowMs).atZone(zone);
+        for (int back = 1; back >= 0; back--) {
+            LocalDate d = now.toLocalDate().minusDays(back);
+            if (!hasDay(days, d.getDayOfWeek())) continue;
+            ZonedDateTime start = d.atStartOfDay(zone).plusMinutes(startMin);
+            ZonedDateTime end = endMin > startMin
+                    ? d.atStartOfDay(zone).plusMinutes(endMin)
+                    : d.plusDays(1).atStartOfDay(zone).plusMinutes(endMin);
+            if (!now.isBefore(start) && now.isBefore(end)) return start.toInstant().toEpochMilli();
+        }
+        return 0;
     }
 
     private static long once(int days, int startMin, int endMin, long nowMs, ZoneId zone) {
@@ -265,6 +294,7 @@ public final class LockRules {
                         && (combined(g) ? until == Math.min(window, slot.endMs) : until == slot.endMs);
                 best = new Hit(g, until, g.strict && DayPass.has(open, DayPass.LOCK_STRICT),
                         byType ? typeName(LauncherConfig.typeKey(slot.kind, slot.sub)) : "", byLibrary, byLibrary && slot.libraryOpen);
+                best.startMs = byLibrary || byType ? slot.startMs : windowStart(g.days, g.startMin, g.endMin, nowMs, zone);
             }
         }
         return best;

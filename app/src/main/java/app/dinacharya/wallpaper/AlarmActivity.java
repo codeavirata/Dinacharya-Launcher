@@ -137,6 +137,9 @@ public class AlarmActivity extends LangActivity {
         return Ui.dp(this, v);
     }
 
+    private LinearLayout wakePill;
+    private TextView wakePillText;
+
     private void buildFrame() {
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
@@ -148,6 +151,25 @@ public class AlarmActivity extends LangActivity {
         setContentView(sv);
         if (Ui.fluid) getWindow().setBackgroundDrawable(new FluidBackdrop(true));   // twilight and hills behind the question
 
+        if (Ui.fluid) {   // "WAKE-UP ALARM · 05:30 AM": a frosted pill above the clock, only on the wake-up page
+            wakePill = new LinearLayout(this);
+            wakePill.setOrientation(LinearLayout.HORIZONTAL);
+            wakePill.setGravity(Gravity.CENTER_VERTICAL);
+            wakePill.setPadding(dp(14), dp(8), dp(16), dp(8));
+            wakePill.setBackground(Ui.box(this, 0x3D121E24, 0x26FFFFFF, 999));
+            wakePill.addView(new Glyph(this, Glyph.BELL, Ui.INK), new LinearLayout.LayoutParams(dp(16), dp(16)));
+            wakePillText = Ui.label(this, "", 12, Ui.INK, true);
+            wakePillText.setLetterSpacing(0.08f);
+            wakePillText.setFontFeatureSettings("tnum");
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tp.leftMargin = dp(8);
+            wakePill.addView(wakePillText, tp);
+            wakePill.setVisibility(View.GONE);
+            LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            wp.gravity = Gravity.CENTER_HORIZONTAL;
+            wp.bottomMargin = dp(18);
+            root.addView(wakePill, wp);
+        }
         bigClock = Ui.label(this, "", Ui.fluid ? 64 : 40, Ui.INK, true);
         if (Ui.fluid) {
             bigClock.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
@@ -175,6 +197,7 @@ public class AlarmActivity extends LangActivity {
             return;
         }
         removePage();
+        if (wakePill != null) wakePill.setVisibility(View.GONE);
         base = Store.load(this);
         ov = Store.overrides(this, base);
         h24 = base.fmt24;
@@ -710,15 +733,36 @@ public class AlarmActivity extends LangActivity {
             draw.run();
         });
         draw.run();
+        if (Ui.fluid) {
+            Glyph mark = new Glyph(this, Glyph.QUOTE, Ui.INK);
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(dp(26), dp(26));
+            mp.gravity = Gravity.CENTER_HORIZONTAL;
+            mp.bottomMargin = dp(6);
+            card.addView(mark, mp);
+        }
         card.addView(q);
         card.addView(who, Ui.wide(this, 6));
         // the person's own line is the only one there is: nothing else to show
-        if (base.quoteLine().isEmpty()) card.addView(more, Ui.wide(this, 2));
+        if (base.quoteLine().isEmpty()) {
+            if (Ui.fluid) {   // a hairline, then "↻ Another quote"
+                View rule = new View(this);
+                rule.setBackgroundColor(0x26FFFFFF);
+                card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+                ((LinearLayout.LayoutParams) rule.getLayoutParams()).topMargin = dp(12);
+                more.setText("\u21BB  " + Tr.t("Another quote"));
+                more.setTextColor(Ui.MUTED);
+            }
+            card.addView(more, Ui.wide(this, 2));
+        }
         body.addView(card, Ui.wide(this, 0));
     }
 
     private void showWakeUp() {
         stopShake();
+        if (Ui.fluid) {
+            showWakeUpFluid();
+            return;
+        }
         titleView.setText("Time to start your day");
         subView.setText(slotName() + "  ·  " + clock(ev.slotStartMs) + " to " + clock(ev.slotEndMs));
         body.removeAllViews();
@@ -745,6 +789,72 @@ public class AlarmActivity extends LangActivity {
         if (base.wakeDayOff) {
             addButton("Take the day off", false, v -> DayOffDialog.confirm(this, this::silence, () -> done("Enjoy your day off.")));
         }
+    }
+
+    /** The wake-up page of Fluid Horizon: the pill, the clock, the slot, the quote, then Start my day with Delay and Take the day off beside each other. */
+    private void showWakeUpFluid() {
+        wakePill.setVisibility(View.VISIBLE);
+        wakePillText.setText(Tr.t("WAKE-UP ALARM") + " \u00B7 " + clock(ev.slotStartMs).toUpperCase(java.util.Locale.ROOT));
+        titleView.setText(slotName());
+        long mins = Math.max(0, (ev.slotEndMs - ev.slotStartMs) / 60000L);
+        subView.setText(clock(ev.slotStartMs) + " \u2013 " + clock(ev.slotEndMs) + "  \u00B7  " + Routine.formatDuration((int) mins));
+        subView.setFontFeatureSettings("tnum");
+        body.removeAllViews();
+        panels.clear();
+        if (base.wakeQuoteOn) addQuoteCard();
+        addNote(base.wakeQuoteOn ? 12 : 0);
+        String hint = offHint();
+        if (!hint.isEmpty()) {
+            TextView h = Ui.label(this, hint, 13, Ui.MUTED, false);
+            h.setGravity(Gravity.CENTER_HORIZONTAL);
+            body.addView(h, Ui.wide(this, 10));
+        }
+        body.addView(Ui.cta(this, Tr.t("Start my day") + "  \u2713", v -> tryStartDay()), Ui.wide(this, 18));
+        final int fit = Math.min(120, fitMinutes());
+        final boolean canDelay = fit >= SlotPlay.STEP;
+        final LinearLayout stepBox = new LinearLayout(this);
+        stepBox.setOrientation(LinearLayout.VERTICAL);
+        stepBox.setPadding(dp(14), dp(12), dp(14), dp(14));
+        stepBox.setBackground(Ui.box(this, 0xB8121E24, 0x26FFFFFF, 16));
+        stepBox.setVisibility(View.GONE);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        if (canDelay) {
+            int shown = Math.max(SlotPlay.STEP, Math.min(base.wakeDelayMin, fit));
+            row.addView(frostedPill(Glyph.TIMER, Tr.t("Delay") + " " + shown + " " + Tr.t("min"), v -> {
+                stepBox.setVisibility(stepBox.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+            }), new LinearLayout.LayoutParams(0, dp(50), 1f));
+            stepBox.addView(Ui.label(this, "Start with a delay of", 14, Ui.MUTED, true));
+            addStepper(stepBox, base.wakeDelayMin, fit, false, "Delay my start", this::showQuote);
+        }
+        if (base.wakeDayOff) {
+            LinearLayout.LayoutParams dp2 = new LinearLayout.LayoutParams(0, dp(50), 1f);
+            if (canDelay) dp2.leftMargin = dp(10);
+            row.addView(frostedPill(Glyph.CALENDAR, Tr.t("Take the day off"), v ->
+                    DayOffDialog.confirm(this, this::silence, () -> done("Enjoy your day off."))), dp2);
+        }
+        if (row.getChildCount() > 0) body.addView(row, Ui.wide(this, 12));
+        if (canDelay) body.addView(stepBox, Ui.wide(this, 10));
+        addSkipButton();
+    }
+
+    /** A frosted pill with a line icon and a word, for the quieter answers on the wake-up page. */
+    private View frostedPill(int glyph, String label, View.OnClickListener click) {
+        LinearLayout p = new LinearLayout(this);
+        p.setOrientation(LinearLayout.HORIZONTAL);
+        p.setGravity(Gravity.CENTER);
+        p.setBackground(Ui.box(this, 0x3D121E24, 0x26FFFFFF, 999));
+        p.setClickable(true);
+        p.setOnClickListener(click);
+        p.addView(new Glyph(this, glyph, Ui.INK), new LinearLayout.LayoutParams(dp(18), dp(18)));
+        TextView t = Ui.label(this, label, 14, Ui.INK, true);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        t.setFontFeatureSettings("tnum");
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tp.leftMargin = dp(8);
+        p.addView(t, tp);
+        return p;
     }
 
     /** The line to read before the start is put off. The alarm keeps ringing. */
