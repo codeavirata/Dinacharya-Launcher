@@ -332,7 +332,6 @@ public class TourActivity extends LangActivity {
     private void finishTour() {
         Store.prefs(this).edit().putBoolean(LauncherActivity.PREF_TOUR_DONE, true).apply();
         if (getIntent().getBooleanExtra(EXTRA_FIRST_RUN, false)) {
-            Store.prefs(this).edit().putBoolean(Page.PREF_HINTS_ON, true).apply();   // one line of help the first time each tab is opened
             try {
                 startActivity(new Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, "ready"));
             } catch (RuntimeException e) {

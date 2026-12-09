@@ -3,6 +3,8 @@ package app.dinacharya.wallpaper;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
@@ -20,6 +22,7 @@ import android.widget.AbsSeekBar;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -38,6 +41,8 @@ public class MainActivity extends LangActivity {
     static final int REQ_GOOGLE = 81;
     /** An extra other screens can send to open a page: "pro" opens the Dinacharya Pro page, "ready" shows the end-of-setup message. */
     static final String EXTRA_OPEN = "open";
+    /** Set once the guided walkthrough has been finished or skipped. */
+    static final String PREF_GUIDE_SEEN = "guide_seen";
     /** Typing is saved this long after the last key, so the phone is not busy on every letter. */
     private static final long SAVE_DELAY_MS = 500;
     private static final long UNDO_MS = 6000;
@@ -47,7 +52,7 @@ public class MainActivity extends LangActivity {
     private final Page[] pages = new Page[5];
     /** The screen the pages and the bottom bar sit in: the guided walkthrough draws over it. */
     private FrameLayout shellRoot;
-    private Walkthrough walk;
+    private GuideOverlay guide;
     /** What the system bars (and the keyboard) take: left, top, right, bottom. The root consumes the insets, so the screens over it read them from here. */
     private final int[] room = new int[4];
     /** Places on the pages that the guided walkthrough can point at, by name (see {@link WalkSteps}). They are held weakly: a page that is made again marks its new views. */
@@ -217,6 +222,13 @@ public class MainActivity extends LangActivity {
     /** Opens the page another screen asked for (the home screen's "See Pro", for one). */
     private void handleOpenExtra(Intent intent) {
         if (intent == null) return;
+        final int step = intent.getIntExtra(WalkSteps.EXTRA_STEP, -1);
+        if (step >= 0) {   // the walkthrough carries on here (from the home screen's Back)
+            intent.removeExtra(WalkSteps.EXTRA_STEP);
+            ui.postDelayed(() -> {
+                if (!isFinishing() && !isDestroyed()) startGuide(step);
+            }, 350);
+        }
         String open = intent.getStringExtra(EXTRA_OPEN);
         if (open == null) return;
         intent.removeExtra(EXTRA_OPEN);
@@ -254,7 +266,8 @@ public class MainActivity extends LangActivity {
                             ? "Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings."
                             : "One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. "
                             + "Everything else is here in the dashboard: your routine, insights, backup and settings.")
-                    .setNegativeButton("Stay here", null);
+                    .setNegativeButton("Stay here", null)
+                    .setNeutralButton("Show me around", (d, w) -> startGuide(0));
             if (home) {
                 b.setPositiveButton("Go to my home screen", (d, w) -> startActivity(new Intent(Intent.ACTION_MAIN)
                         .addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
@@ -406,9 +419,15 @@ public class MainActivity extends LangActivity {
 
     /** Starts the guided walkthrough on the first step. */
     void startWalkthrough() {
+        startGuide(0);
+    }
+
+    /** Starts the guided walkthrough at step {@code first}: over this screen, or, when the step is on the home screen, there. */
+    void startGuide(int first) {
         if (shellRoot == null) return;
-        if (walk == null) walk = new Walkthrough(this, shellRoot);
-        walk.start();
+        if (guide != null) guide.stop();
+        guide = new GuideOverlay(this, new GuideStage(), GuideOverlay.Look.app());
+        guide.start(shellRoot, first);
     }
 
     /** Brings the Settings tab back to its menu, where the walkthrough's last steps are. */
@@ -417,9 +436,77 @@ public class MainActivity extends LangActivity {
         if (p instanceof SettingsPage) ((SettingsPage) p).open(SettingsPage.MENU);
     }
 
+    /** The dashboard as the walkthrough's stage: it moves to a step's tab, finds its place and hands the home screen's steps over. */
+    private final class GuideStage implements GuideOverlay.Stage {
+        @Override
+        public boolean shows(WalkSteps.Step s) {
+            return !s.onLauncher();
+        }
+
+        @Override
+        public void enter(WalkSteps.Step s) {
+            go(s.tab);
+            if (s.tab == WalkSteps.SETTINGS) settingsMenu();
+        }
+
+        @Override
+        public long settleMs(WalkSteps.Step s) {
+            return 280;
+        }
+
+        @Override
+        public RectF locate(WalkSteps.Step s) {
+            View t = s.anchor == null ? null : marked(s.anchor);
+            if (t == null) return null;
+            reveal(t);
+            Rect r = new Rect();
+            return t.getGlobalVisibleRect(r) ? new RectF(r) : null;
+        }
+
+        @Override
+        public int[] room() {
+            return room;
+        }
+
+        @Override
+        public void handoff(int step) {
+            try {
+                startActivity(new Intent(MainActivity.this, LauncherActivity.class).putExtra(WalkSteps.EXTRA_STEP, step)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            } catch (RuntimeException e) {
+                CrashLog.note(MainActivity.this, "walkthrough to home", e);
+            }
+        }
+
+        @Override
+        public void ended(boolean finished) {
+            Store.prefs(MainActivity.this).edit().putBoolean(PREF_GUIDE_SEEN, true).apply();
+        }
+    }
+
+    /** Scrolls the page so that the place is in view, a quarter of the way down, where the card can sit below it or above it; leaves it if it already is. */
+    private void reveal(View t) {
+        try {
+            View p = t;
+            while (p.getParent() instanceof View && !(p instanceof ScrollView)) p = (View) p.getParent();
+            if (!(p instanceof ScrollView)) return;
+            ScrollView sv = (ScrollView) p;
+            Rect r = new Rect();
+            t.getDrawingRect(r);
+            sv.offsetDescendantRectToMyCoords(t, r);
+            int top = sv.getScrollY();
+            int margin = dp(24);
+            if (r.top >= top + margin && r.bottom <= top + sv.getHeight() - margin) return;
+            sv.scrollTo(0, Math.max(0, r.top - sv.getHeight() / 4));
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "walkthrough scroll", e);
+        }
+    }
+
     private void handleBack() {
-        if (walk != null && walk.active()) {   // the walkthrough closes first
-            walk.stop();
+        if (guide != null && guide.active()) {   // the walkthrough closes first
+            guide.stop();
             return;
         }
         if (Glass.back(this)) return;   // a sheet over the screen closes first
@@ -711,7 +798,7 @@ public class MainActivity extends LangActivity {
             room[1] = t;
             room[2] = r;
             room[3] = b;
-            if (walk != null) walk.roomChanged();
+            if (guide != null) guide.roomChanged();
             content.setPadding(l, t, r, 0);
             if (Ui.fluid) {
                 navWrap.setPadding(l, 0, r, 0);
@@ -996,11 +1083,6 @@ public class MainActivity extends LangActivity {
     /** The page of tab {@code t} is now the one in view: it is brought up to date, unless nothing it shows has changed. */
     private void showed(int t) {
         Page p = pages[t];
-        try {
-            p.maybeHint();
-        } catch (RuntimeException e) {
-            CrashLog.note(this, "tab hint", e);
-        }
         if (pageGood(t)) {
             p.revive();
             return;

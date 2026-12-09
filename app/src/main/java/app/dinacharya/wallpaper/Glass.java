@@ -87,7 +87,7 @@ final class Glass {
                 RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xFF2DD4BF; SCRIM = 0xB3050A0C;
                 PANEL_TOP = 0xFA181C20; PANEL_BOT = 0xFA0F1215; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x552DD4BF; MAIN = 0xFFEAE7DF;
             } else {
-                NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F3F5; WHITE = 0xFF111827; SOFT = 0xE6111827; MUTE = 0xFF5B6472; FAINT = 0xFF9CA3AF;
+                NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F3F5; WHITE = 0xFF111827; SOFT = 0xE6111827; MUTE = 0xFF6B7280; FAINT = 0xFF9CA3AF;
                 FILL = 0xFFF1F3F5; FILL_HI = 0xFFE6F4F1; EDGE = 0xFFE5E7EB; GREEN = 0xFF0F766E; AMBER = 0xFFB45309;
                 RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0F766E; SCRIM = 0x66000000;
                 PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF7F8FA; GRIP = 0x33000000; HIGHLIGHT = 0x330F766E; MAIN = 0xFF111827;
@@ -115,6 +115,7 @@ final class Glass {
         t.setTextColor(color);
         if (medium) t.setTypeface(MEDIUM);
         t.setIncludeFontPadding(false);
+        t.setFontFeatureSettings("tnum");   // digits of one width: a clock, a countdown or a percentage does not jitter as it changes
         return t;
     }
 

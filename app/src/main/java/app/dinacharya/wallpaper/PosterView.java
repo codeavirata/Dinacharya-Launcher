@@ -136,6 +136,12 @@ final class PosterView extends View {
             clip.addRoundRect(bounds, r, r, Path.Direction.CW);
             canvas.clipPath(clip);
         }
+        paint(canvas, w, h, true);
+        canvas.restore();
+    }
+
+    /** Draws the poster at the size given (a drawing problem is noted once and shows a plain card instead); {@code shown} is false for a drawing that nobody sees. */
+    private void paint(Canvas canvas, int w, int h, boolean shown) {
         try {
             int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             Routine routine = routine();
@@ -145,7 +151,7 @@ final class PosterView extends View {
                     night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));
             // A to-do list longer than its room moves on to its next page every few seconds (only drawn while the view is showing).
-            if (renderer.scrolling()) {
+            if (shown && renderer.scrolling()) {
                 removeCallbacks(pageTick);
                 postDelayed(pageTick, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
             }
@@ -155,6 +161,25 @@ final class PosterView extends View {
             failedOnce = true;
             canvas.drawColor(0xFFF3F7F6);
         }
-        canvas.restore();
+    }
+
+    /**
+     * Where the slot going on is (or would be) drawn as a card on a screen of this size, in pixels. While the live wallpaper is in place this
+     * view is not shown and never draws, so the poster is drawn once onto a recording that is not shown, only to learn where the card falls.
+     */
+    RectF activeSlotRectFor(int w, int h) {
+        if (w <= 0 || h <= 0) return null;
+        try {
+            android.graphics.Picture pic = new android.graphics.Picture();
+            Canvas c = pic.beginRecording(w, h);
+            try {
+                paint(c, w, h, false);
+            } finally {
+                pic.endRecording();
+            }
+            return renderer.activeSlotRect();
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 }

@@ -118,6 +118,9 @@ final class PosterRenderer {
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
+    {
+        tp.setFontFeatureSettings("tnum");   // every clock, duration and percentage on the poster has digits of one width, so none of them jitters
+    }
     private final RectF rect = new RectF();
     private final RectF rect2 = new RectF();
     private final Path path = new Path();

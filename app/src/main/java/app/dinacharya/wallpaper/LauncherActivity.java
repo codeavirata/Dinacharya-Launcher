@@ -147,6 +147,11 @@ public class LauncherActivity extends LangActivity {
     private LetterRail rail;
     /** Fluid Horizon's A to Z wave (used in place of {@link #rail}), and whether the list is drawn in that look. */
     private WaveRail wave;
+    /** The search bar of the list of all apps (Fluid Horizon), for the guided walkthrough to point at. */
+    private View searchBarView;
+    private GuideOverlay guide;
+    /** A step of the guided walkthrough to begin at as soon as the screen is up (sent from the dashboard), or -1. */
+    private int guideAt = -1;
     private boolean drawerFluid;
     /** The apps that have a pause rule in force, worked out each time the list is filled (they carry a "Paused" tag in Fluid Horizon). */
     private final java.util.Set<String> pausedKeys = new java.util.HashSet<>();
@@ -188,6 +193,8 @@ public class LauncherActivity extends LangActivity {
         CrashLog.install(this);
         source = new AppSource(this);
         try {
+            guideAt = getIntent().getIntExtra(WalkSteps.EXTRA_STEP, -1);   // the dashboard handed the walkthrough over
+            getIntent().removeExtra(WalkSteps.EXTRA_STEP);
             if (Build.VERSION.SDK_INT >= 33) {
                 getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                         android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
@@ -248,6 +255,7 @@ public class LauncherActivity extends LangActivity {
     protected void onResume() {
         super.onResume();
         if (root == null) return;
+        if (guideAt >= 0) ui.postDelayed(this::startGuideIfPending, 450);
         try {
             // An alarm is ringing and nobody answered (the screen did not come up, or you came home first): show it now.
             if (AlarmService.showIfRinging(this)) return;
@@ -320,8 +328,13 @@ public class LauncherActivity extends LangActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        // Pressing Home again: back to the plain home screen.
+        // Pressing Home again: back to the plain home screen. (The dashboard may instead be handing the walkthrough over.)
         try {
+            setIntent(intent);
+            if (guide != null) guide.stop();
+            int step = intent.getIntExtra(WalkSteps.EXTRA_STEP, -1);
+            intent.removeExtra(WalkSteps.EXTRA_STEP);
+            if (step >= 0) guideAt = step;
             closeOverlay();
             if (menu != null) {
                 menu.dismiss();
@@ -330,6 +343,7 @@ public class LauncherActivity extends LangActivity {
         } catch (RuntimeException e) {
             CrashLog.note(this, "home screen new intent", e);
         }
+        if (guideAt >= 0) ui.postDelayed(this::startGuideIfPending, 450);
     }
 
     @Override
@@ -364,6 +378,10 @@ public class LauncherActivity extends LangActivity {
     }
 
     private void handleBack() {
+        if (guiding()) {   // the walkthrough closes first
+            endGuide();
+            return;
+        }
         if (overlayKind == DRAWER) {
             dismissDrawer();
         } else if (overlayKind != NONE) {
@@ -739,6 +757,7 @@ public class LauncherActivity extends LangActivity {
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (guiding()) return super.dispatchTouchEvent(ev);   // the walkthrough takes every touch: no swipe opens anything under it
         try {
             int a = ev.getActionMasked();
             if (a == MotionEvent.ACTION_DOWN) {
@@ -767,11 +786,10 @@ public class LauncherActivity extends LangActivity {
     /** Whether a touch at this height on the screen is on the slot that is going on (its card on the day poster, Fluid Horizon only). */
     private boolean onActiveSlot(float rawY) {
         try {
-            if (posterView == null || overlayKind != NONE || DayBackground.effective(this) != DaySky.FLUID) return false;
-            RectF r = posterView.activeSlotRect();
+            RectF r = activeSlotRect();
             if (r == null) return false;
             int[] at = new int[2];
-            posterView.getLocationOnScreen(at);
+            root.getLocationOnScreen(at);
             float y = rawY - at[1];
             float pad = dp(14);
             return y >= r.top - pad && y <= r.bottom + pad;
@@ -780,10 +798,131 @@ public class LauncherActivity extends LangActivity {
         }
     }
 
+    /**
+     * Where the card of the slot going on is on the home screen (in pixels of this screen), or null when there is none to point at. It is
+     * asked of the poster even while the live wallpaper is the one that is shown, since both draw the same day.
+     */
+    private RectF activeSlotRect() {
+        if (posterView == null || root == null || overlayKind != NONE || DayBackground.effective(this) != DaySky.FLUID) return null;
+        return posterView.activeSlotRectFor(root.getWidth(), root.getHeight());
+    }
+
     /** The day was changed from the quick card: read it again and draw it. */
     private void slotChanged() {
         refreshNow();
         if (posterView != null) posterView.invalidate();
+    }
+
+    // ------------------------------------------------------------------ the guided walkthrough
+
+    private boolean guiding() {
+        return guide != null && guide.active();
+    }
+
+    /** Closes the walkthrough, and the list of apps with it if the walkthrough was the one that opened it. */
+    private void endGuide() {
+        if (guide != null) guide.stop();
+        if (overlayKind == DRAWER) dismissDrawer();
+    }
+
+    private void startGuideIfPending() {
+        if (guideAt < 0 || isFinishing() || isDestroyed() || root == null) return;
+        int at = guideAt;
+        guideAt = -1;
+        startGuide(at);
+    }
+
+    /** Starts the guided walkthrough at step {@code first} over the home screen (or hands it back to the dashboard, if that step is there). */
+    private void startGuide(int first) {
+        if (root == null) return;
+        if (guide != null) guide.stop();
+        guide = new GuideOverlay(this, new GuideStage(), GuideOverlay.Look.fluid(th.dark));
+        guide.start(root, first);
+    }
+
+    /** The home screen as the walkthrough's stage: the slot going on, then the list of all apps with its A to Z strip and search. */
+    private final class GuideStage implements GuideOverlay.Stage {
+        @Override
+        public boolean shows(WalkSteps.Step s) {
+            return s.onLauncher();
+        }
+
+        @Override
+        public void enter(WalkSteps.Step s) {
+            if (s.surface == WalkSteps.ON_DRAWER) {
+                if (overlayKind != DRAWER) {
+                    closeOverlay();
+                    openDrawer();
+                }
+            } else if (overlayKind != NONE) {
+                closeOverlay();
+            }
+        }
+
+        @Override
+        public long settleMs(WalkSteps.Step s) {
+            return s.surface == WalkSteps.ON_DRAWER ? 560 : 320;
+        }
+
+        @Override
+        public RectF locate(WalkSteps.Step s) {
+            if (s.anchor == null) return null;
+            int[] at = new int[2];
+            switch (s.anchor) {
+                case "slot": {
+                    RectF r = activeSlotRect();
+                    if (r == null) return null;
+                    root.getLocationOnScreen(at);
+                    r.offset(at[0], at[1]);
+                    return r;
+                }
+                case "wave": {
+                    if (wave == null || !wave.isShown() || wave.getWidth() == 0) return null;
+                    RectF r = new RectF();
+                    wave.stripBounds(r);
+                    wave.getLocationOnScreen(at);
+                    r.offset(at[0], at[1]);
+                    return r;
+                }
+                case "search": {
+                    View v = searchBarView;
+                    if (v == null || !v.isShown() || v.getWidth() == 0) return null;
+                    android.graphics.Rect r = new android.graphics.Rect();
+                    return v.getGlobalVisibleRect(r) ? new RectF(r) : null;
+                }
+                default:
+                    return null;
+            }
+        }
+
+        @Override
+        public int[] room() {
+            try {
+                WindowInsets wi = root.getRootWindowInsets();
+                if (wi != null) return Insets.room(wi);
+            } catch (RuntimeException ignored) {
+                // no bars to keep clear of that can be read
+            }
+            return new int[4];
+        }
+
+        @Override
+        public void handoff(int step) {
+            try {
+                if (overlayKind == DRAWER) closeOverlay();
+                startActivity(new Intent(LauncherActivity.this, MainActivity.class).putExtra(WalkSteps.EXTRA_STEP, step)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            } catch (RuntimeException e) {
+                CrashLog.note(LauncherActivity.this, "walkthrough to dashboard", e);
+            }
+        }
+
+        @Override
+        public void ended(boolean finished) {
+            Store.prefs(LauncherActivity.this).edit().putBoolean(MainActivity.PREF_GUIDE_SEEN, true).apply();
+            if (overlayKind == DRAWER) dismissDrawer();
+        }
     }
 
     private boolean listAtTop() {
@@ -1002,7 +1141,8 @@ public class LauncherActivity extends LangActivity {
             wp.bottomMargin = dp(8);
             stack.addView(wave, wp);
             col.addView(stack, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-            col.addView(fluidSearchBar(), searchBarParams());
+            searchBarView = fluidSearchBar();
+            col.addView(searchBarView, searchBarParams());
         } else {
             body.addView(drawerList, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
@@ -1052,7 +1192,7 @@ public class LauncherActivity extends LangActivity {
         });
         refreshDrawer();
         animateDrawer(true, null);
-        if (cfg.keyboard) {
+        if (cfg.keyboard && !guiding()) {   // the walkthrough keeps the keyboard down: it would cover the very place it is pointing at
             search.requestFocus();
             showKeyboardSoon(0);
         }
@@ -1388,6 +1528,7 @@ public class LauncherActivity extends LangActivity {
         drawerList = null;
         rail = null;
         wave = null;
+        searchBarView = null;
         drawerFluid = false;
         adapter = null;
     }

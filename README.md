@@ -99,24 +99,34 @@ With JDK 17 and the Android SDK installed (`ANDROID_HOME` set), run `./gradlew a
    (a new person sees **Exam Specific** first: UPSC, SSC / Banking, Board exams, JEE / NEET as tiles with the shape of each day. The round buttons at the top of the tab are **Templates** (all the ready-made days, thirteen in two groups, and the sample day) and **Share** (send your routine, share your day as a picture, paste a routine a friend shared or one made in the web planner)).
 3. Optional: turn on alarms (**Settings > Alarms**), set goals (**Insights**) and sign in to back
    up (**Backup**).
-4. Optional: **Settings > General > Guided walkthrough** shows the app on your own screens in ten steps (see "The guided walkthrough").
+4. Optional: **Settings > General > Guided walkthrough** shows the app on your own screens in fourteen steps, with a finger that shows each gesture (see "The guided walkthrough").
 
 ### The guided walkthrough
 
-**Settings > General > Guided walkthrough** (next to **Take the tour**: the tour is pictures, the walkthrough is your real screens). The screen dims, a ring of light goes round the place a step is about, and a short card says what it is for, with **Back**, **Next** and **Skip**. Each step moves to its own tab and scrolls its place into view. The ten steps:
+**Settings > General > Guided walkthrough** (next to **Take the tour**: the tour is pictures, the walkthrough is your real screens; the first run's "You're all set" message also has **Show me around**). It is drawn over the real screen in three layers:
 
-1. **Home: Your day, right now.** The Now card: Finish, Break, Adjust time, Change plan, To-do.
-2. **Routine: One time sets the day.** The wake-up time, and that the day always adds up to 24 hours.
-3. **Routine: Shape the day in slots.** Rename, move (hold ≡), delete (swipe left), add below (swipe right).
-4. **Home: Change today only.** The Change plan chip: Replace, Continue or Swap, and the saved routine is not touched.
-5. **Routine: A routine for each kind of day.** **New routine**: Recurring on chosen days, or One-time.
-6. **Routine: Alarms that ask.** The first slot, the wake-up alarm, and the alarm switch inside a slot.
-7. **Insights: See how the day went.** The score, time by activity type and goals.
-8. **Backup: Keep it safe.** Google Drive backup and restore.
-9. **Settings: Make it your home screen.** The home app, look, app pauses and locks.
-10. **Settings: Replay it any time.** Where this row is.
+1. **The spotlight.** The screen is dimmed 65% black (`#A6000000`) and a rounded hole (8dp of room, 18dp corners) is cleared out round the place the step is about, with a 2dp ring in teal (`#2DD4BF` on night, `#0F766E` by day) and a soft halo outside it. The hole glides from one place to the next.
+2. **The finger** (`GestureCoachView`, the numbers are in `GestureMotion`). A 42dp white-outlined pointing hand with a soft dark shadow shows how the place is used, in a 1.8 second loop with a 0.4 second rest: a **tap** (the finger dips 4dp and two teal rings spread to 28dp and fade), a **swipe right** (it touches on the left and glides 64dp along a dotted, curved trail that ends in an arrow), a **drag up and down** (it holds on the place with a pulsing ring and slides 28dp each way between faint arrows) and a **press and drag** (it presses for 400 ms while a ring fills round its tip, lifts a little and moves along). With animations switched off in the phone's settings the loop is not played: one frame from the middle of the motion is held instead.
+3. **The card.** A frosted glass card (`#E6141E24` with a 1dp `#26FFFFFF` edge by night, `#F5FFFFFF` with `#E5E7EB` by day; 20dp corners) goes above or below the lit place, whichever has more room, with an 8dp caret aimed at it (beside it, narrower, for the tall A to Z strip). It has the step's number (**STEP 3 OF 14**), a title, a few words and **Skip**, **Back** (from the second step) and **Next →** (**Done** on the last).
 
-The screen under it cannot be touched while it is up, so nothing is changed by accident; Back (the phone's) closes it. A step whose place is not on the screen that day (the Now card, say, at a moment with no slot going on) is shown without the ring, so the walkthrough never gets stuck. It changes nothing, saves nothing and needs no permission. In the code: `WalkSteps` (the steps and the way through them; no Android classes; `WalkStepsTest`), `Walkthrough` (the dim screen, the ring and the card), and `MainActivity.mark` (each screen says where its places are).
+Tapping the lit place goes on, as does **Next**. The screen under it cannot be touched while it is up, so nothing is changed by accident; the phone's Back closes it. The fourteen steps:
+
+1. **Home tab: Your day, right now.** The Now card (tap).
+2. **Home tab: Change today only.** The Change plan chip (tap).
+3. **Routine: One time sets the day.** The wake-up time (tap).
+4. **Routine: A routine for each kind of day.** New routine (tap).
+5. **Routine: Swipe right to add a slot.** The first slot (swipe right; swipe left deletes it).
+6. **Routine: Hold and drag to reorder.** The grip of the first slot (press and drag).
+7. **Routine: Alarms that ask.** The alarm switch of the first slot (tap).
+8. **Insights: See how the day went.** The score, time by type, goals (tap).
+9. **Backup: Keep it safe.** Google Drive backup (tap).
+10. **Settings: Make it your home screen.** The home app (tap).
+11. **Settings: Replay it any time.** This row (tap). Next the walkthrough goes to the home screen.
+12. **Home screen: Swipe right on your slot.** The slot going on (swipe right) opens its quick card.
+13. **All apps: Slide along the A to Z wave.** The wave strip (drag up and down).
+14. **All apps: Search at your thumb.** The search bar (tap). **Done** closes the list again.
+
+The first eleven are on the dashboard and the last three on the home screen (`LauncherActivity`), and the two hand the walkthrough over to each other, so **Back** from step 12 returns to step 11. A step whose place is not on the screen that day (the slot going on, at a moment with no slot) is shown without the spotlight and finger, so the walkthrough never gets stuck. It changes nothing, saves nothing (only that it was finished) and needs no permission. In the code: `WalkSteps` (the steps and the way through them), `GestureMotion` and `GuidePlace` (the finger's timing and the card's place; no Android classes; `WalkStepsTest`, `GestureMotionTest`, `GuidePlaceTest`), `GuideOverlay` (the three layers) and `GestureCoachView` (the finger), and `MainActivity.mark` (each screen says where its places are).
 
 ## A calmer layout: parts that open and close
 
@@ -1237,6 +1247,13 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 108 (branch `theme_change`, not in main): the home screen and quick card to the design, and the new guided walkthrough**
+- **Guided walkthrough, new:** a spotlight with a teal ring and halo, a finger that shows each gesture (tap, swipe right, drag up and down, press and drag) and a frosted card with **STEP N OF 14**, **Back**, **Skip** and **Next →**, over the dashboard and the home screen. See "The guided walkthrough". It replaces the old ring walkthrough (`Walkthrough`), **and the old hints are gone**: the one-line "Got it" bars on each tab, the first-run flag that turned them on (`tab_hints_on`) and the hint chip on the home screen. The "?" beside a tab's title stays. The first run's "You're all set" message gained **Show me around**.
+- **Home screen wallpaper** retuned to the design's measurements (header, strip, scrubber, slot rows, the card of the slot going on, the to-do list, the credit, the mountains and the sky).
+- **Quick card:** swipe right on the slot that is going on, or hold it, and a frosted card floats over the day (Finish early, Take a break, Adjust time, Change plan, To-do, Library). **Change plan** and the to-dos run in place on the home screen; nothing sends you to the dashboard. A swipe or a hold anywhere else keeps its old job (the two shortcuts, the settings). **Fixed in this build:** where the slot going on is drawn was only known while the launcher drew its own picture, so with the live wallpaper in place (the usual case) the swipe and the hold could not tell where the slot was; the picture is now worked out once, unseen, for each touch.
+- **List of all apps:** without the phone's blur the tint is the design's (`#D90B1418` by night, `#E6F5F6F8` by day).
+- Checked by compiling and the tests (`WalkStepsTest` rewritten, `GestureMotionTest` and `GuidePlaceTest` new). **Not run here:** none of the Android views (the spotlight, the finger, the card, the quick card) have been seen on a phone; the finger's outline was drawn on a desktop to check its shape.
+
 **1.0, build 107 (branch `theme_change`, not in main): Fluid Horizon across the whole app**
 - **App colours:** a new set, **Fluid Horizon**, is now the default under **Settings > General > App colours** (the other four are still there). Night: a flat `#0B0C0E` canvas, `#14171A` cards with a hairline, teal `#2DD4BF`. Day: `#F5F6F8` canvas, white cards, deep teal `#0F766E`. It follows the phone's dark mode. Anyone who never picked colours gets it; anyone who picked Dark, Light, Lemon or System keeps that.
 - **Screens restyled to the design:** the bottom bar (full width, hairline on top, teal tab with a dot under its name); **Home** (26sp greeting with the Day off pill on the right, the Now card with a teal "NOW · 09:00 – 11:00" pill, 22sp title, 8dp teal progress and a 2 by 2 grid of Finish early, Take a break, Change plan and To-do); **Routine** (solid pill for the routine that is on, hairline pills for the others, 26sp title); **Backup** (teal "Back up now"); **Settings** (dark-charcoal-to-teal Pro banner with a white "See Pro" pill, groups in the order Home screen, Focus and locks, Alarms and phone, General, one-line rows with a value on the right for Home app and Home screen look); **Focus and locks** (the four tiles as 20dp cards with a round icon, a chevron and their state, a summary card, a teal "Add a locked group" button); segmented controls (pill track, raised pill for the one picked); **Pro** (hero card, Monthly and Lifetime side by side with Google Play's own prices, "Best value", one teal button for the one picked); **Welcome** (sunrise, name, three promises on a card, "Get started") and the **Setup** picker (plain cards, teal checks, one teal button).
@@ -1459,7 +1476,7 @@ close the app: they are written down and that one job is skipped.
 - **Permission pages say what will happen.** What each page asks for is named by what it lets the app do ("ring on the minute", "stay awake", "show locks over apps"; `Features.stepName`), and a box **What happens next** says what Android will put on the screen and what to tap (`Features.stepNext`).
 - **A calmer dashboard for a start that is not finished.** While alarms have never worked (`alarms_worked_once` is set the first time they are on with everything allowed), the alarm card is a quiet **Next step** card ("Switch on your day alarms", "One more thing before alarms can ring") and only that card is shown; a wallpaper that was never set is a quiet card too. Amber stays for things that broke: a missed alarm, a lost wallpaper, locks that hold only on the home screen, alarms that worked before and stopped.
 - **Safety lines:** the lock editor says *Phone, emergency calls, Settings and Dinacharya are never locked* (this is `GuardRules.alwaysSafe`; the line was checked against the list), and Settings > Home app says you can switch back to your old home app any time.
-- **One-line help on each tab, once.** After the first run only (`tab_hints_on`, never set for an older install) Home, Routine, Insights, Backup and Settings each show one line the first time they open, closed with **Got it** (`Page.hint`, kept above the page so a page that rebuilds its body does not lose it).
+- **One-line help on each tab, once.** *(Removed in build 108: the guided walkthrough replaces it. `Page.hint` is now only what the "?" beside a tab's title explains.)*
 - Not done on purpose: a three-item "first day" checklist (the dashboard already lists the next step, and a second list would be one more thing to read). Six languages (34 new lines).
 
 **1.0, build 77: one alarm window, and a setup that asks which features you want**

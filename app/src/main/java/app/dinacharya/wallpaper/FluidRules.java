@@ -19,8 +19,8 @@ final class FluidRules {
     static final int DARK_GLASS = 0x590F1E24, DARK_GLASS_BORDER = 0x38FFFFFF;
     static final int LIGHT_GLASS = 0xD9FFFFFF, LIGHT_GLASS_BORDER = 0x1F111827;
     static final int DARK_INK = 0xFFF1F5F9, DARK_INK2 = 0xFF94A3B8, DARK_MUTED = 0xFF64748B;
-    // the design's light secondary ink (#6B7280) reads at 4.3:1 on the mist; this one is a little darker so small words reach 4.5:1
-    static final int LIGHT_INK = 0xFF111827, LIGHT_INK2 = 0xFF5B6472, LIGHT_MUTED = 0xFF9CA3AF;
+    // the design's light secondary ink, #6B7280 (it reads at about 4.3:1 on the mist: a little under 4.5:1 for small words; #5B6472 would reach it)
+    static final int LIGHT_INK = 0xFF111827, LIGHT_INK2 = 0xFF6B7280, LIGHT_MUTED = 0xFF9CA3AF;
     /** The colour of each kind of slot (task, rest, meal, personal, sleep) on the dark and on the light look. */
     static final int[] KIND_DARK = {0xFF2DD4BF, 0xFFF59E0B, 0xFF7DA9C4, 0xFFFB7185, 0xFF818CF8};
     static final int[] KIND_LIGHT = {0xFF0F766E, 0xFFD97706, 0xFF3B82A0, 0xFFE4577A, 0xFF6366F1};

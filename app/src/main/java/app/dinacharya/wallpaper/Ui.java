@@ -107,7 +107,7 @@ final class Ui {
                 BTN = 0xFFEAE7DF; BTN_INK = 0xFF111827;
                 AMBER = 0xFFF59E0B; AMBER_SOFT = 0x33F59E0B; RED = 0xFFFB7185; RIPPLE = 0x30FFFFFF;
             } else {
-                INK = 0xFF111827; MUTED = 0xFF5B6472; TEAL = 0xFF0F766E; TEAL_DARK = 0xFF0F766E; ON_FILL = 0xFFFFFFFF;
+                INK = 0xFF111827; MUTED = 0xFF6B7280; TEAL = 0xFF0F766E; TEAL_DARK = 0xFF0F766E; ON_FILL = 0xFFFFFFFF;
                 LINE = 0xFFE5E7EB; SURFACE = 0xFFFFFFFF; SOFT = 0xFFFFFFFF; TONAL = 0xFFF1F3F5; EDGE = 0xFFE5E7EB; BAR = 0xFFFFFFFF;
                 BTN = 0xFF111827; BTN_INK = 0xFFFFFFFF;
                 AMBER = 0xFFB45309; AMBER_SOFT = 0xFFFEF3C7; RED = 0xFFE11D48; RIPPLE = 0x22000000;
@@ -305,6 +305,7 @@ final class Ui {
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setFontFeatureSettings("tnum");   // digits of one width: a clock, a countdown or a percentage does not jitter as it changes
         return t;
     }
 

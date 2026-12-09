@@ -1167,6 +1167,7 @@ final class RoutinePage extends Page {
             return dragger.onHandleTouch(index, e);
         });
         l1.addView(handle, new LinearLayout.LayoutParams(dp(36), dp(46)));
+        if (index == 0) a.mark("grip", handle);   // for the guided walkthrough
         LinearLayout times = column();
         TextView start = label("", 14, Ui.TEAL_DARK, true);
         start.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
@@ -1197,6 +1198,7 @@ final class RoutinePage extends Page {
         sumRow.setPadding(dp(36), 0, dp(2), dp(2));
         sumRow.setMinimumHeight(dp(36));
         sumRow.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 10, Ui.RIPPLE));
+        if (index == 0) a.mark("alarm", sumRow);   // for the guided walkthrough: the alarm is one tap inside
         final TextView summary = label("", 13, Ui.MUTED, false);
         sumRow.addView(summary, new LinearLayout.LayoutParams(0, WRAP, 1f));
         final TextView chev = label("▾", 16, Ui.TEAL_DARK, true);
@@ -1320,6 +1322,7 @@ final class RoutinePage extends Page {
             return dragger.onHandleTouch(index, e);
         });
         line.addView(grip, new LinearLayout.LayoutParams(dp(32), dp(48)));
+        if (index == 0) a.mark("grip", grip);   // for the guided walkthrough
         View dot = new View(a);
         dot.setBackground(Ui.box(a, kindColor(b.kind), 0, 6));
         LinearLayout.LayoutParams dotP = new LinearLayout.LayoutParams(dp(10), dp(10));
@@ -1357,6 +1360,7 @@ final class RoutinePage extends Page {
         });
         alarm.setContentDescription(Lang.tr("Alarm when this slot starts"));
         alarm.setMinHeight(dp(44));
+        if (index == 0) a.mark("alarm", alarm);   // for the guided walkthrough
         LinearLayout.LayoutParams swp = new LinearLayout.LayoutParams(WRAP, dp(44));
         swp.leftMargin = dp(6);
         line.addView(alarm, swp);

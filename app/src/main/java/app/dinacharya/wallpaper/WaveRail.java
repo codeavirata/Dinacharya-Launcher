@@ -84,6 +84,11 @@ final class WaveRail extends View {
         return 30f * dp;
     }
 
+    /** The strip the letters stand on, in this view's own pixels (the rest of the view is room for the wave to swing out into). */
+    void stripBounds(android.graphics.RectF out) {
+        out.set(getWidth() - stripW(), 0f, getWidth(), getHeight());
+    }
+
     private float stripX() {
         return getWidth() - 15f * dp;
     }
