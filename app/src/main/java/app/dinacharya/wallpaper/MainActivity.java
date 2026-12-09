@@ -230,6 +230,10 @@ public class MainActivity extends LangActivity {
             showReady();
         } else if ("plan".equals(open)) {
             openPlan();
+        } else if ("change_plan".equals(open) || "slot_todos".equals(open)) {
+            // from the quick card on the home screen: the Home tab, on that very sheet
+            go(TAB_HOME);
+            ((HomePage) pages[TAB_HOME]).quick(open);
         }
     }
 

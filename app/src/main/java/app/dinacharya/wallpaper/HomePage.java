@@ -690,6 +690,38 @@ final class HomePage extends Page {
         a.extras.refresh();
     }
 
+    /**
+     * What the quick card on the home screen asks for: "change_plan" opens the sheet of Change plan for the slot going on, "slot_todos" its
+     * to-do list (the same as the buttons on the Now card, which has the same conditions).
+     */
+    void quick(String what) {
+        try {
+            final Routine m = a.routine();
+            long now = System.currentTimeMillis();
+            final Plan.DayPlan saved = Plan.resolve(m, Store.overrides(a, m), now, Store.zone());
+            final Plan.DayPlan p = Store.livePlan(a, m, saved, now);
+            if (p.cur < 0) return;
+            final Routine.Block b = p.sc.slots.get(p.cur).block;
+            final boolean onBreak = b.live == Routine.LIVE_BREAK;
+            final boolean waiting = b.live == Routine.LIVE_WAIT;
+            if ("slot_todos".equals(what)) {
+                openTodos(saved, partIndex(saved, b, saved.tt));
+                return;
+            }
+            final Routine.Block owner = ownerBlock(saved, b, saved.tt);
+            if (onBreak || waiting || owner.src < 0 || owner.skipped || owner.kind == Routine.SLEEP) {
+                a.toastText("The plan of this slot cannot be changed now");
+                return;
+            }
+            final long partStart = partStartOf(saved, b, saved.tt);
+            final boolean beganEarly = b.live == Routine.LIVE_EARLY || (b.partMs > 0L && p.slotStartMs(p.cur) < b.partMs);
+            final boolean allowPrev = !beganEarly && b.live != Routine.LIVE_CARRIED && partBeforeRan(saved, p, b, saved.tt);
+            askNewName(saved.day.toString(), owner.src, owner.title, 0L, partStart, allowPrev, false);
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "quick card action", e);
+        }
+    }
+
     /** The to-do list of one slot of today's saved plan (index in the saved plan). */
     private void openTodos(Plan.DayPlan p, int index) {
         if (index < 0 || index >= p.sc.slots.size()) return;

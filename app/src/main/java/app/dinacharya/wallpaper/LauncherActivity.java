@@ -70,7 +70,7 @@ public class LauncherActivity extends LangActivity {
     private static final String PREF_PRO_CHECK = "launcher_pro_check";
     static final String PREF_WALL_ASKED = "wallpaper_asked_at";
     static final String PREF_TOUR_DONE = "tour_done";
-    private static final int NONE = 0, DRAWER = 1, PAUSE = 2, LOCK = 3;
+    private static final int NONE = 0, DRAWER = 1, PAUSE = 2, LOCK = 3, CARD = 4;
     private static final int REQ_ROLE = 7311;
     private static final int REQ_WALL = 7312;
 
@@ -145,6 +145,11 @@ public class LauncherActivity extends LangActivity {
     private EditText search;
     private ListView drawerList;
     private LetterRail rail;
+    /** Fluid Horizon's A to Z wave (used in place of {@link #rail}), and whether the list is drawn in that look. */
+    private WaveRail wave;
+    private boolean drawerFluid;
+    /** The apps that have a pause rule in force, worked out each time the list is filled (they carry a "Paused" tag in Fluid Horizon). */
+    private final java.util.Set<String> pausedKeys = new java.util.HashSet<>();
     private DrawerAdapter adapter;
     private final List<AppEntry> shown = new ArrayList<>();
     private int lastLen;
@@ -498,7 +503,9 @@ public class LauncherActivity extends LangActivity {
         home.addView(defaultPill, pp);
 
         if (!Store.prefs(this).getBoolean(PREF_HINT, false)) {
-            TextView hint = chip("Swipe up: all apps  \u00b7  Tap: dashboard  \u00b7  Hold: settings", 11, 0);
+            boolean fluidHome = DayBackground.effective(this) == DaySky.FLUID;
+            TextView hint = chip(fluidHome ? "Swipe up: all apps  \u00b7  Swipe right on your day: quick actions  \u00b7  Tap: dashboard  \u00b7  Hold: settings"
+                    : "Swipe up: all apps  \u00b7  Tap: dashboard  \u00b7  Hold: settings", 11, 0);
             hint.setPadding(dp(12), dp(6), dp(12), dp(6));
             LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             hp.gravity = Gravity.CENTER_HORIZONTAL;
@@ -787,6 +794,12 @@ public class LauncherActivity extends LangActivity {
             } else {
                 if (Math.abs(dx) < dp(70) || Math.abs(vx) < min) return false;
                 swallow = true;
+                // In Fluid Horizon a swipe right over the day (the lower part of the screen) opens the quick card for the slot going on;
+                // anywhere above it, and a swipe left, still do what they were set to (the shortcuts)
+                if (dx > 0 && e1.getY() >= root.getHeight() * 0.38f && DayBackground.effective(LauncherActivity.this) == DaySky.FLUID
+                        && openCard()) {
+                    return true;
+                }
                 runAction(dx < 0 ? cfg.swipeLeft : cfg.swipeRight);
             }
             return true;
@@ -840,6 +853,61 @@ public class LauncherActivity extends LangActivity {
         }
     }
 
+    // ------------------------------------------------------------------ the quick card
+
+    /** Floats the frosted quick card over the day (Fluid Horizon). Returns false when there is no slot going on to act on. */
+    private boolean openCard() {
+        if (overlayKind != NONE) return false;
+        try {
+            refreshNow();
+            if (now.kind < 0) return false;
+            boolean blur = canBlur();
+            View card = SlotCard.build(this, new SlotCard.Host() {
+                @Override
+                public void close() {
+                    closeOverlay();
+                }
+
+                @Override
+                public void changed() {
+                    closeOverlay();
+                    refreshNow();
+                    if (posterView != null) posterView.invalidate();
+                }
+
+                @Override
+                public void dashboard(String what) {
+                    try {
+                        startActivity(new Intent(LauncherActivity.this, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, what)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    } catch (RuntimeException e) {
+                        CrashLog.note(LauncherActivity.this, "quick card dashboard", e);
+                    }
+                }
+            }, blur);
+            if (card == null) return false;
+            root.addView(card, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            overlay = card;
+            overlayKind = CARD;
+            updateBars();
+            if (blur && Build.VERSION.SDK_INT >= 31) {
+                try {
+                    getWindow().setBackgroundBlurRadius(dp(18));
+                } catch (RuntimeException ignored) {
+                    // this phone does not blur: the dimming alone does the job
+                }
+            }
+            card.setAlpha(0f);
+            card.setTranslationY(dp(24));
+            card.animate().alpha(1f).translationY(0f).setDuration(200).setInterpolator(new DecelerateInterpolator(1.6f)).start();
+            return true;
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "quick card", e);
+            closeOverlay();
+            return false;
+        }
+    }
+
     // ------------------------------------------------------------------ all apps
 
     private void openDrawer() {
@@ -848,14 +916,19 @@ public class LauncherActivity extends LangActivity {
         Store.prefs(this).edit().putBoolean(PREF_HINT, true).apply();
         drawerBlur = canBlur();
         drawerClosing = false;
+        drawerFluid = DayBackground.effective(this) == DaySky.FLUID;
         FrameLayout d = new FrameLayout(this);
         // See-through: the poster or wallpaper shows faintly behind the list, blurred where the phone can do it.
-        d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
+        if (drawerFluid) {
+            d.setBackgroundColor(th.dark ? (drawerBlur ? 0xB30B1418 : 0xF20B1418) : (drawerBlur ? 0xB3F5F6F8 : 0xF2F5F6F8));
+        } else {
+            d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
+        }
         d.setClickable(true);
 
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(24), dp(12), dp(8), dp(8));
+        col.setPadding(dp(24), dp(12), drawerFluid ? 0 : dp(8), dp(8));
         drawerCol = col;
 
         search = new EditText(this);
@@ -875,7 +948,7 @@ public class LauncherActivity extends LangActivity {
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         sp.rightMargin = dp(16);
         sp.bottomMargin = dp(6);
-        col.addView(search, sp);
+        if (!drawerFluid) col.addView(search, sp);
 
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.HORIZONTAL);
@@ -895,16 +968,33 @@ public class LauncherActivity extends LangActivity {
             if (pos >= 0 && pos < shown.size()) showAppMenu(shown.get(pos));
             return true;
         });
-        body.addView(drawerList, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        if (drawerFluid) {
+            // Fluid Horizon: the list runs under the A to Z wave, which has room to swing out over it, and the search bar is at the bottom
+            FrameLayout stack = new FrameLayout(this);
+            drawerList.setPadding(0, 0, dp(40), dp(8));
+            stack.addView(drawerList, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            wave = new WaveRail(this);
+            wave.setColors(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK, th.dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2,
+                    th.dark ? FluidRules.KIND_DARK[0] : FluidRules.KIND_LIGHT[0], th.dark ? 0xFF06201F : 0xFFFFFFFF);
+            wave.setListener(this::jumpTo);
+            FrameLayout.LayoutParams wp = new FrameLayout.LayoutParams(dp(110), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.END);
+            wp.topMargin = dp(8);
+            wp.bottomMargin = dp(8);
+            stack.addView(wave, wp);
+            col.addView(stack, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            col.addView(fluidSearchBar(), searchBarParams());
+        } else {
+            body.addView(drawerList, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
-        rail = new LetterRail(this);
-        rail.setColors(th.accent, th.muted);
-        rail.setListener(this::jumpTo);
-        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(dp(26), ViewGroup.LayoutParams.MATCH_PARENT);
-        rp.topMargin = dp(8);
-        rp.bottomMargin = dp(8);
-        body.addView(rail, rp);
-        col.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            rail = new LetterRail(this);
+            rail.setColors(th.accent, th.muted);
+            rail.setListener(this::jumpTo);
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(dp(26), ViewGroup.LayoutParams.MATCH_PARENT);
+            rp.topMargin = dp(8);
+            rp.bottomMargin = dp(8);
+            body.addView(rail, rp);
+            col.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        }
 
         d.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         root.addView(d, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -948,6 +1038,52 @@ public class LauncherActivity extends LangActivity {
         }
     }
 
+    private LinearLayout.LayoutParams searchBarParams() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
+        lp.rightMargin = dp(24);
+        lp.topMargin = dp(8);
+        lp.bottomMargin = dp(10);
+        return lp;
+    }
+
+    /** Fluid Horizon's search: a glass pill at the bottom, where the thumb is, with a magnifying glass and "Search apps...". */
+    private View fluidSearchBar() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable glass = new GradientDrawable();
+        glass.setCornerRadius(dp(999));
+        glass.setColor(th.dark ? 0x2E1E2328 : 0xCCFFFFFF);
+        glass.setStroke(Math.max(1, dp(1)), th.dark ? 0x26FFFFFF : 0x1F111827);
+        bar.setBackground(glass);
+        bar.setPadding(dp(18), 0, dp(18), 0);
+        final int ink2 = th.dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2;
+        View icon = new View(this) {
+            private final android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+            @Override
+            protected void onDraw(android.graphics.Canvas c) {
+                float s = getWidth();
+                pt.setStyle(android.graphics.Paint.Style.STROKE);
+                pt.setStrokeWidth(s * 0.1f);
+                pt.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                pt.setColor(ink2);
+                c.drawCircle(s * 0.43f, s * 0.43f, s * 0.28f, pt);
+                c.drawLine(s * 0.64f, s * 0.64f, s * 0.9f, s * 0.9f, pt);
+            }
+        };
+        bar.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        search.setHint("Search apps...");
+        search.setHintTextColor(ink2);
+        search.setTextColor(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK);
+        search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        search.setBackground(null);
+        search.setPadding(dp(12), 0, 0, 0);
+        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+        bar.addView(search, ep);
+        return bar;
+    }
+
     /** Waits (in ms) before each try at showing the keyboard for the search field of the list of all apps. */
     private static final long[] KEYBOARD_TRIES = {60L, 200L, 450L, 900L};
 
@@ -981,6 +1117,7 @@ public class LauncherActivity extends LangActivity {
         if (search == null || adapter == null) return;
         List<AppEntry> visible = new ArrayList<>();
         lockedKeys.clear();
+        pausedKeys.clear();
         Set<String> keepOut = new LinkedHashSet<>();
         try {
             long t = System.currentTimeMillis();
@@ -990,6 +1127,9 @@ public class LauncherActivity extends LangActivity {
             }
             // A group set to hide its apps takes them out of the list and out of search while its lock holds.
             keepOut.addAll(LockRules.hiddenNow(cfg, open, t, Store.zone(), now.lock));
+            if (drawerFluid) {
+                for (AppEntry e : apps) if (cfg.ruleFor(e.key) != null && FocusRules.active(cfg, e.key, open)) pausedKeys.add(e.key);
+            }
         } catch (RuntimeException ex) {
             CrashLog.note(this, "locked apps", ex);
         }
@@ -999,10 +1139,16 @@ public class LauncherActivity extends LangActivity {
         shown.addAll(AppSearch.filter(visible, q));
         adapter.notifyDataSetChanged();
         boolean letters = q.trim().isEmpty();
-        rail.setVisibility(letters ? View.VISIBLE : View.INVISIBLE);
         boolean[] present = new boolean[27];
         for (AppEntry e : shown) present[LetterRail.indexOf(AppSearch.letter(e.label))] = true;
-        rail.setPresent(present);
+        if (rail != null) {
+            rail.setVisibility(letters ? View.VISIBLE : View.INVISIBLE);
+            rail.setPresent(present);
+        }
+        if (wave != null) {
+            wave.setVisibility(letters ? View.VISIBLE : View.INVISIBLE);
+            wave.setPresent(present);
+        }
     }
 
     private void jumpTo(char letter) {
@@ -1019,6 +1165,8 @@ public class LauncherActivity extends LangActivity {
     /** One line of the list of all apps: just the name. */
     private final class Row extends LinearLayout {
         final TextView label;
+        /** The small tag after the name in Fluid Horizon: Dashboard, Locked or Paused. */
+        final TextView tag;
         int introGen;
 
         Row(Context c) {
@@ -1032,6 +1180,36 @@ public class LauncherActivity extends LangActivity {
             label.setSingleLine(true);
             label.setEllipsize(TextUtils.TruncateAt.END);
             addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            tag = text("", 11f, th.text, false);
+            tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            tag.setPadding(dp(10), dp(4), dp(10), dp(4));
+            tag.setVisibility(View.GONE);
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tp.leftMargin = dp(10);
+            addView(tag, tp);
+        }
+
+        /** Fluid Horizon: the name at 19sp, and a tag after it when the app is the dashboard, locked or paused. */
+        void fluid(AppEntry e, boolean locked, boolean paused, boolean own) {
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
+            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setText(e.shown());
+            label.setTextColor(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK);
+            String word = own ? "Dashboard" : (locked ? "Locked" : (paused ? "Paused" : null));
+            if (word == null) {
+                tag.setVisibility(View.GONE);
+            } else {
+                int acc = th.dark ? FluidRules.KIND_DARK[0] : FluidRules.KIND_LIGHT[0];
+                int ink = own ? acc : (locked ? (th.dark ? 0xFFE0A0AA : 0xFF9B6B74) : (th.dark ? 0xFF94A3B8 : 0xFF64748B));
+                tag.setText(Lang.tr(word));
+                tag.setTextColor(ink);
+                GradientDrawable pill = new GradientDrawable();
+                pill.setCornerRadius(dp(999));
+                pill.setColor((ink & 0x00FFFFFF) | 0x26000000);
+                tag.setBackground(pill);
+                tag.setVisibility(View.VISIBLE);
+            }
+            label.setAlpha(locked || paused ? 0.55f : 1f);
         }
     }
 
@@ -1056,8 +1234,13 @@ public class LauncherActivity extends LangActivity {
             Row r = convert instanceof Row ? (Row) convert : new Row(LauncherActivity.this);
             AppEntry e = shown.get(i);
             boolean locked = lockedKeys.contains(e.key);
-            r.label.setText(locked ? e.shown() + "  ·  " + Lang.tr("locked") : e.shown());
-            r.label.setAlpha(locked ? 0.5f : 1f);
+            if (drawerFluid) {
+                r.fluid(e, locked, pausedKeys.contains(e.key), getPackageName().equals(e.pkg));
+            } else {
+                r.tag.setVisibility(View.GONE);
+                r.label.setText(locked ? e.shown() + "  ·  " + Lang.tr("locked") : e.shown());
+                r.label.setAlpha(locked ? 0.5f : 1f);
+            }
             if (r.introGen != introGen) {
                 r.introGen = introGen;
                 r.animate().cancel();
@@ -1184,6 +1367,8 @@ public class LauncherActivity extends LangActivity {
         search = null;
         drawerList = null;
         rail = null;
+        wave = null;
+        drawerFluid = false;
         adapter = null;
     }
 
