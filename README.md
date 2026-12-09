@@ -1237,9 +1237,9 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
-**1.0, build 105: anonymous usage numbers with Firebase Analytics (dormant until google-services.json is added)**
+**1.0, build 105: anonymous usage numbers with Firebase Analytics, and the new name Dinacharya Minimalist Launcher**
 - **New:** three counted events (`setup_done`, `pro_page_opened`, `pro_bought` with the value monthly or lifetime) through Firebase Analytics, on from the start, with **Settings > Support > Share anonymous usage numbers** to turn it off. The advertising ID is not used for it.
-- **Not active until** `app/google-services.json` is in the project (see "Firebase Analytics"). Without the file the build and the app are as before, and every call does nothing.
+- **Active:** `app/google-services.json` (project `dinacharya-minimalist-launcher`) is in the project, so Gradle sets Firebase up. Without that file the build and the app would be as before, and every call would do nothing (see "Firebase Analytics").
 - **Texts changed to match:** the privacy policy (new section, 9 December 2026), the store description and the Data safety notes. The line "Nothing is sent to the developer" now applies to backup only.
 - **New name:** the app is now called **Dinacharya Minimalist Launcher** everywhere (the app name Android shows, the screens, the texts in the other languages, the store text, the privacy policy and the site). The package name `app.dinacharya.launcher` and the short name "Dinacharya" (as in "Dinacharya Pro") are unchanged.
 - Checked by compiling and the tests (`TelemetryRulesTest` new, 75 suites in all). **Not run here:** the Firebase library is not available on this computer, so the Gradle build with the file, and the events in the console, have not been seen.

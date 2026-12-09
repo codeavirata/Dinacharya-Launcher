@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "344157082467",
+    "project_id": "dinacharya-minimalist-launcher",
+    "storage_bucket": "dinacharya-minimalist-launcher.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:344157082467:android:b3e73152a142203859b956",
+        "android_client_info": {
+          "package_name": "app.dinacharya.launcher"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBh-sB61pRzL5BKz25WGi_HO7Q4n9OrpAs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
