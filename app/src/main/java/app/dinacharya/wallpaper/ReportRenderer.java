@@ -67,8 +67,16 @@ final class ReportRenderer {
                 0xFF8A63B8, 0xFF1E8E5A, 0xFFFFFFFF, 0xFFFFFFFF,
                 new int[]{0xFF0E7C7B, 0xFFC98A12, 0xFFC4553B, 0xFF4A6C94, 0xFF404685});
 
+        private static final Skin FLUID_DARK = new Skin(0xFFF1F5F9, 0xFF94A3B8, 0x33FFFFFF, 0x802DD4BF, 0xFF2DD4BF, 0x1FFFFFFF, 0xFFF59E0B, 0xFFFB7185,
+                0xFF818CF8, 0xFF2DD4BF, 0xFF04201C, 0xFF14171A,
+                new int[]{0xFF2DD4BF, 0xFFF59E0B, 0xFFFB7185, 0xFF818CF8, 0xFF94A3B8});
+        private static final Skin FLUID_LIGHT = new Skin(0xFF111827, 0xFF5B6472, 0x26000000, 0x660F766E, 0xFF0F766E, 0x0F000000, 0xFFB45309, 0xFFE11D48,
+                0xFF4F46E5, 0xFF0F766E, 0xFFFFFFFF, 0xFFFFFFFF,
+                new int[]{0xFF0F766E, 0xFFB45309, 0xFFE11D48, 0xFF4F46E5, 0xFF6B7280});
+
         /** The colours for the screen in the app colours now in use. */
         static Skin screen() {
+            if (Ui.fluid) return Ui.night ? FLUID_DARK : FLUID_LIGHT;
             return Ui.night ? GRAPHITE : WHITE_BLACK;
         }
     }

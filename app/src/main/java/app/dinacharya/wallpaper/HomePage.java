@@ -62,7 +62,8 @@ final class HomePage extends Page {
         head.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
-        hello = Ui.display(a, "", 30, Ui.INK);
+        hello = Ui.display(a, "", Ui.fluid ? 26 : 30, Ui.INK);
+        if (Ui.fluid) hello.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
         dateLine = Ui.label(a, "", 14, Ui.MUTED, false);
         words.addView(hello);
         words.addView(dateLine, Ui.wide(a, 2));
@@ -70,14 +71,21 @@ final class HomePage extends Page {
         avatar = Ui.label(a, "", 18, Ui.ON_FILL, true);
         avatar.setGravity(Gravity.CENTER);
         avatar.setOnClickListener(v -> a.go(MainActivity.TAB_BACKUP));
-        head.addView(avatar, new LinearLayout.LayoutParams(a.dp(44), a.dp(44)));
-        body.addView(head);
-        // a small "Day off" chip on its own line, so the greeting keeps its room
-        LinearLayout dayOffRow = new LinearLayout(a);
-        dayOffRow.setOrientation(LinearLayout.HORIZONTAL);
-        dayOffRow.setGravity(Gravity.END);
-        dayOffRow.addView(DayOffDialog.chip(a, this::afterChange));
-        body.addView(dayOffRow, Ui.wide(a, 8));
+        if (Ui.fluid) {   // Fluid Horizon: the greeting on the left, the "Day off" pill on the right (the account is on the Backup tab)
+            avatar.setVisibility(View.GONE);
+            head.addView(avatar, new LinearLayout.LayoutParams(0, 0));
+            head.addView(DayOffDialog.chip(a, this::afterChange));
+            body.addView(head);
+        } else {
+            head.addView(avatar, new LinearLayout.LayoutParams(a.dp(44), a.dp(44)));
+            body.addView(head);
+            // a small "Day off" chip on its own line, so the greeting keeps its room
+            LinearLayout dayOffRow = new LinearLayout(a);
+            dayOffRow.setOrientation(LinearLayout.HORIZONTAL);
+            dayOffRow.setGravity(Gravity.END);
+            dayOffRow.addView(DayOffDialog.chip(a, this::afterChange));
+            body.addView(dayOffRow, Ui.wide(a, 8));
+        }
 
         crashBox = new LinearLayout(a);
         crashBox.setOrientation(LinearLayout.VERTICAL);
@@ -244,7 +252,7 @@ final class HomePage extends Page {
      * main pill) and the app's own colours are put back after.
      */
     private void refreshNow() {
-        boolean island = !Ui.night && !Ui.lemon;
+        boolean island = !Ui.night && !Ui.lemon && !Ui.fluid;
         if (island) Glass.paint(true);
         try {
             buildNow();
@@ -273,7 +281,7 @@ final class HomePage extends Page {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(22), a.dp(20), a.dp(22), a.dp(22));
-        card.setBackground(Glass.hero(a, Ui.night, 30));
+        card.setBackground(Glass.hero(a, Ui.night, Ui.fluid ? 20 : 30));
         card.setOnClickListener(v -> a.go(MainActivity.TAB_ROUTINE));
 
         int next = -1;
@@ -302,15 +310,27 @@ final class HomePage extends Page {
             LinearLayout headRow = new LinearLayout(a);
             headRow.setOrientation(LinearLayout.HORIZONTAL);
             headRow.setGravity(Gravity.CENTER_VERTICAL);
+            if (Ui.fluid) {   // a teal pill ("NOW · 09:00 – 11:00") and the time left in plain words
+                boolean plainNow = !dayOff && !onBreak && !noResponse && !waiting;
+                TextView pillT = Glass.text(a, (head + (plainNow ? " \u00B7 " + Routine.formatTime(s.start, m.fmt24) + " \u2013 "
+                        + Routine.formatTime(s.end, m.fmt24) : dayOff ? "" : sub)).toUpperCase(Lang.locale()), 12, Ui.TEAL_DARK, true);
+                pillT.setLetterSpacing(0.04f);
+                pillT.setPadding(a.dp(12), a.dp(5), a.dp(12), a.dp(5));
+                pillT.setBackground(Glass.shape(a, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 14));
+                headRow.addView(pillT, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                if (!dayOff && !waiting) headRow.addView(Glass.text(a, Routine.formatDuration(left) + " left", 13, Glass.MUTE, false));
+            } else {
             headRow.addView(Glass.eyebrow(a, head + (dayOff ? "" : sub), Glass.MUTE), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if (!dayOff && !waiting) {
+            }
+            if (!Ui.fluid && !dayOff && !waiting) {
                 TextView leftChip = Glass.text(a, Routine.formatDuration(left) + " left", 12.5f, Glass.WHITE, true);
                 leftChip.setPadding(a.dp(12), a.dp(6), a.dp(12), a.dp(6));
                 leftChip.setBackground(Glass.shape(a, Glass.FILL_HI, 0, 16));
                 headRow.addView(leftChip);
             }
             card.addView(headRow);
-            TextView title = Glass.display(a, dayOff ? "Enjoy your day off" : titleOf(owner), 32, Glass.WHITE);
+            TextView title = Glass.display(a, dayOff ? "Enjoy your day off" : titleOf(owner), Ui.fluid ? 22 : 32, Glass.WHITE);
+            if (Ui.fluid) title.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
             title.setMaxLines(3);
             title.setEllipsize(android.text.TextUtils.TruncateAt.END);
             title.setLineSpacing(a.dp(2), 1f);
@@ -332,13 +352,14 @@ final class HomePage extends Page {
                 card.addView(Glass.note(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
                         + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24)), Ui.wide(a, 4));
             } else {
-                card.addView(Glass.text(a, Routine.formatTime(s.start, m.fmt24) + " – " + Routine.formatTime(s.end, m.fmt24), 15, Glass.SOFT, false), Ui.wide(a, 8));
+                if (!Ui.fluid) card.addView(Glass.text(a, Routine.formatTime(s.start, m.fmt24) + " – " + Routine.formatTime(s.end, m.fmt24), 15, Glass.SOFT, false), Ui.wide(a, 8));
                 String changed = changeNote(b, s, saved, owner, tt, m.fmt24);
                 if (!changed.isEmpty()) card.addView(Glass.text(a, changed, 13, Glass.GREEN, true), Ui.wide(a, 6));
             }
             if (!dayOff) {
                 float frac = Math.max(0.02f, Math.min(1f, (p.tt - s.start) / (float) Math.max(1, s.end - s.start)));
-                card.addView(Glass.bar(a, frac, 0x33FFFFFF, 0xFFFFFFFF), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(5), 18));
+                if (Ui.fluid) card.addView(Glass.bar(a, frac, Ui.TONAL, Ui.TEAL), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(8), 14));
+                else card.addView(Glass.bar(a, frac, 0x33FFFFFF, 0xFFFFFFFF), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(5), 18));
             }
             if (!dayOff && owner.note != null && !owner.note.trim().isEmpty()) {
                 TextView note = Glass.text(a, "📝  " + owner.note.trim(), 13.5f, Glass.SOFT, false);
@@ -475,9 +496,10 @@ final class HomePage extends Page {
             if (offer != null) mains.add(Glass.glass(a, finishLabel(offer), v -> SlotSheets.finish(a, offer, this::afterChange)));
         } else if (!waiting) {
             if (offer != null) mains.add(Glass.main(a, finishLabel(offer), v -> SlotSheets.finish(a, offer, this::afterChange)));
-            if (SlotPlay.canBreak(p)) mains.add(Glass.glass(a, "Break", v -> SlotSheets.takeBreak(a, p, this::afterChange)));
+            if (SlotPlay.canBreak(p)) mains.add(Glass.glass(a, grid0() ? "Take a break" : "Break", v -> SlotSheets.takeBreak(a, p, this::afterChange)));
         }
-        if (!mains.isEmpty()) card.addView(Glass.row(a, 10, mains.toArray(new View[0])), Ui.wide(a, 22));
+        final boolean grid = Ui.fluid;
+        if (!mains.isEmpty() && !grid) card.addView(Glass.row(a, 10, mains.toArray(new View[0])), Ui.wide(a, 22));
 
         Glass.Flow chips = new Glass.Flow(a, 8);
         final Routine.Block owner = ownerBlock(saved, b, saved.tt);
@@ -504,15 +526,31 @@ final class HomePage extends Page {
             int[] cnt = SlotTodo.counts(todoRows(saved, ob, t));   // the slot's things, its goals and what is on their lists
             chips.addView(Glass.chip(a, cnt[1] == 0 ? "To-do" : "To-do  " + cnt[0] + "/" + cnt[1], v -> openTodos(saved, sIdx)));
         }
-        if (chips.getChildCount() > 0) card.addView(chips, Ui.wide(a, 14));
+        if (grid) {   // Fluid Horizon: every button in a grid of two, the main one first
+            List<View> all = new ArrayList<>(mains);
+            while (chips.getChildCount() > 0) {
+                View v = chips.getChildAt(0);
+                chips.removeViewAt(0);
+                all.add(v);
+            }
+            for (View v : all) if (v instanceof TextView) ((TextView) v).setMinHeight(a.dp(46));
+            for (int i = 0; i < all.size(); i += 2) {
+                View[] pair = i + 1 < all.size() ? new View[]{all.get(i), all.get(i + 1)} : new View[]{all.get(i)};
+                card.addView(Glass.row(a, 10, pair), Ui.wide(a, i == 0 ? 18 : 10));
+            }
+        } else if (chips.getChildCount() > 0) card.addView(chips, Ui.wide(a, 14));
         addInlineTodos(card, saved, sIdx);
+    }
+
+    private static boolean grid0() {
+        return Ui.fluid;
     }
 
     /** The words on the main button: sleeping and waking early keep their own names. */
     private static String finishLabel(EarlyFinish.Offer o) {
         if (o.kind == EarlyFinish.SLEEP) return "Early sleep";
         if (o.curIsSleep) return "Early wake";
-        return "Finish";
+        return Ui.fluid ? "Finish early" : "Finish";
     }
 
     /**

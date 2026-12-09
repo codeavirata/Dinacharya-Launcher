@@ -89,7 +89,7 @@ final class BackupPage extends Page {
         progress.setIndeterminate(true);
         progress.setVisibility(View.GONE);
         top.addView(progress, Ui.wide(a, 8));
-        backupBtn = Ui.button(a, "Back up", true, v -> backUpNow());
+        backupBtn = Ui.fluid ? Ui.cta(a, "Back up now", v -> backUpNow()) : Ui.button(a, "Back up", true, v -> backUpNow());
         top.addView(backupBtn, Ui.wide(a, 10));
 
         // Account.
@@ -168,7 +168,7 @@ final class BackupPage extends Page {
         errorLine.setVisibility(err.isEmpty() ? View.GONE : View.VISIBLE);
         backupBtn.setEnabled(in && !working);
         backupBtn.setAlpha(in && !working ? 1f : 0.5f);
-        backupBtn.setText(working ? "Working…" : "Back up");
+        backupBtn.setText(working ? "Working…" : Ui.fluid ? "Back up now" : "Back up");
         progress.setVisibility(working ? View.VISIBLE : View.GONE);
         restoreBtn.setEnabled(in && !working);
         restoreBtn.setAlpha(in && !working ? 1f : 0.5f);

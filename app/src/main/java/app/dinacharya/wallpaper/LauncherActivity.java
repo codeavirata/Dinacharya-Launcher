@@ -450,6 +450,11 @@ public class LauncherActivity extends LangActivity {
     }
 
     /** A small label that stays readable on the poster, light or dark: white words on a soft dark pill. */
+    /** The edge of the little buttons on the home screen: teal in Fluid Horizon, amber in the other looks. */
+    private int pillAccent() {
+        return DayBackground.effective(this) == DaySky.FLUID ? 0xFF2DD4BF : 0xFFFFC66B;
+    }
+
     private TextView chip(String s, float sp, int stroke) {
         TextView t = text(s, sp, 0xFFFFFFFF, false);
         t.setGravity(Gravity.CENTER);
@@ -471,7 +476,7 @@ public class LauncherActivity extends LangActivity {
         home.setPadding(side, dp(24), side, dp(6));
         home.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
-        wallPill = chip("Bring back your day wallpaper", 13, 0xFFFFC66B);
+        wallPill = chip("Bring back your day wallpaper", 13, pillAccent());
         wallPill.setPadding(dp(16), dp(9), dp(16), dp(9));
         wallPill.setVisibility(View.GONE);
         wallPill.setOnClickListener(v -> {
@@ -483,7 +488,7 @@ public class LauncherActivity extends LangActivity {
         wp.bottomMargin = dp(6);
         home.addView(wallPill, wp);
 
-        lockPill = chip("Make your locks hold everywhere", 13, 0xFFFFC66B);
+        lockPill = chip("Make your locks hold everywhere", 13, pillAccent());
         lockPill.setPadding(dp(16), dp(9), dp(16), dp(9));
         lockPill.setVisibility(View.GONE);
         lockPill.setOnClickListener(v -> StrongMode.ask(this));
@@ -492,7 +497,7 @@ public class LauncherActivity extends LangActivity {
         lp2.bottomMargin = dp(6);
         home.addView(lockPill, lp2);
 
-        defaultPill = chip("Make this your home app", 13, 0xFFFFC66B);
+        defaultPill = chip("Make this your home app", 13, pillAccent());
         defaultPill.setPadding(dp(16), dp(9), dp(16), dp(9));
         defaultPill.setOnClickListener(v -> {
             if (!HomeRole.isDefault(this)) HomeRole.request(this);

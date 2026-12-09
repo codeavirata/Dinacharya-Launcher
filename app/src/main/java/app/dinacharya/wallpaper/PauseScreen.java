@@ -46,6 +46,8 @@ final class PauseScreen {
     private final Random rnd = new Random();
 
     private final FrameLayout root;
+    /** True in the Fluid Horizon look. */
+    private final boolean fluidUi;
     private final LinearLayout col;
     private final FrameLayout stage;
     private TextView countdown;
@@ -76,7 +78,9 @@ final class PauseScreen {
         this.challenge = dec.challenge != PauseChallenge.WAIT;
 
         root = new FrameLayout(a);
-        root.setBackgroundColor(th.scrim(0xF2));
+        fluidUi = DayBackground.effective(a) == DaySky.FLUID;
+        if (fluidUi) root.setBackground(new FluidBackdrop(th.dark));
+        else root.setBackgroundColor(th.scrim(0xF2));
         root.setClickable(true);
 
         ScrollView sv = new ScrollView(a);
@@ -90,9 +94,23 @@ final class PauseScreen {
         root.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(sv);
 
-        TextView name = text(app.shown(), 30, th.text, true);
+        if (fluidUi) {   // a small pill first: "MINDFUL PAUSE · YOUTUBE"
+            TextView tag = text("MINDFUL PAUSE \u00B7 " + app.shown().toUpperCase(java.util.Locale.ROOT), 12, th.accent, false);
+            tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            tag.setLetterSpacing(0.06f);
+            tag.setGravity(Gravity.CENTER);
+            tag.setPadding(dp(14), dp(6), dp(14), dp(6));
+            GradientDrawable tg = new GradientDrawable();
+            tg.setCornerRadius(dp(16));
+            tg.setColor(th.dark ? 0x262DD4BF : 0xFFE6F4F1);
+            tg.setStroke(dp(1), (th.accent & 0x00FFFFFF) | 0x55000000);
+            tag.setBackground(tg);
+            col.addView(tag, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        TextView name = text(app.shown(), fluidUi ? 26 : 30, th.text, true);
+        if (fluidUi) name.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         name.setGravity(Gravity.CENTER);
-        col.addView(name, wide(0));
+        col.addView(name, wide(fluidUi ? 18 : 0));
 
         TextView msg = text(message, 17, th.muted, false);
         msg.setGravity(Gravity.CENTER);
@@ -102,7 +120,7 @@ final class PauseScreen {
         stage = new FrameLayout(a);
         col.addView(stage, wide(22));
 
-        TextView back = pill("Go back", true);
+        TextView back = pill(fluidUi ? "Go back to your day" : "Go back", true);
         back.setOnClickListener(x -> exit.goBack());
         LinearLayout.LayoutParams bp = wide(24);
         col.addView(back, bp);
@@ -204,6 +222,20 @@ final class PauseScreen {
     }
 
     private TextView pill(String label, boolean filled) {
+        if (fluidUi) {   // the main pill is warm paper (or white words on teal by day); the way past is quiet words
+            TextView q = text(label, filled ? 17 : 15, filled ? (th.dark ? 0xFF111827 : 0xFFFFFFFF) : th.muted, false);
+            q.setGravity(Gravity.CENTER);
+            q.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            q.setMinHeight(dp(filled ? 54 : 44));
+            q.setPadding(dp(24), dp(filled ? 14 : 10), dp(24), dp(filled ? 14 : 10));
+            if (filled) {
+                GradientDrawable f = new GradientDrawable();
+                f.setCornerRadius(dp(30));
+                f.setColor(th.dark ? 0xFFEAE7DF : th.accent);
+                q.setBackground(f);
+            }
+            return q;
+        }
         TextView b = text(label, 17, filled ? (th.dark ? 0xFF17171B : 0xFFFFFFFF) : th.text, false);
         b.setGravity(Gravity.CENTER);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -381,6 +413,15 @@ final class PauseScreen {
             float cy = getHeight() / 2f;
             float max = Math.min(getWidth(), getHeight()) / 2f - dp(4);
             float r = max * (0.40f + 0.60f * level);
+            if (fluidUi) {   // two still rings around the one that breathes
+                ring.setStrokeWidth(dp(1));
+                ring.setAlpha(0x30);
+                c.drawCircle(cx, cy, max, ring);
+                ring.setAlpha(0x50);
+                c.drawCircle(cx, cy, max * 0.84f, ring);
+                ring.setColor(th.accent);
+                ring.setStrokeWidth(dp(3));
+            }
             c.drawCircle(cx, cy, r, fill);
             c.drawCircle(cx, cy, r, ring);
             c.drawCircle(cx, cy, r * 0.30f, fill);

@@ -182,10 +182,15 @@ final class RoutinePage extends Page {
     }
 
     private TextView chip(String text, boolean on, int fill, View.OnClickListener click) {
-        TextView t = label(text, 14, on ? Ui.ON_FILL : Ui.INK, on);
+        TextView t = label(text, 14, on ? (Ui.fluid ? Ui.BTN_INK : Ui.ON_FILL) : Ui.INK, on);
         t.setGravity(Gravity.CENTER);
         t.setSingleLine(true);
         t.setPadding(dp(14), dp(9), dp(14), dp(9));
+        if (Ui.fluid) {   // Fluid Horizon: the routine that is on is the solid main pill, the others a hairline pill
+            t.setBackground(on ? Ui.pressable(a, Ui.BTN, 0, 22, 0x40808080) : Ui.pressable(a, 0x00FFFFFF, Ui.LINE, 22, Ui.RIPPLE));
+            t.setOnClickListener(click);
+            return t;
+        }
         t.setBackground(on ? Ui.pressable(a, Ui.TEAL, 0, 18, 0x40FFFFFF) : Ui.pressable(a, fill, 0, 18, Ui.RIPPLE));
         t.setOnClickListener(click);
         return t;

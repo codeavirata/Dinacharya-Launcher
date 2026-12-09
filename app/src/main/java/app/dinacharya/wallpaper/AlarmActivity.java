@@ -146,11 +146,16 @@ public class AlarmActivity extends LangActivity {
         sv.addView(root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         Insets.pad(sv);
         setContentView(sv);
+        if (Ui.fluid) getWindow().setBackgroundDrawable(new FluidBackdrop(true));   // twilight and hills behind the question
 
-        bigClock = Ui.label(this, "", 40, Ui.INK, true);
+        bigClock = Ui.label(this, "", Ui.fluid ? 64 : 40, Ui.INK, true);
+        if (Ui.fluid) {
+            bigClock.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
+            bigClock.setFontFeatureSettings("tnum");
+        }
         bigClock.setGravity(Gravity.CENTER_HORIZONTAL);
         root.addView(bigClock, Ui.wide(this, 0));
-        titleView = Ui.label(this, "", 22, Ui.TEAL_DARK, true);
+        titleView = Ui.label(this, "", 22, Ui.fluid ? Ui.INK : Ui.TEAL_DARK, true);
         titleView.setGravity(Gravity.CENTER_HORIZONTAL);
         root.addView(titleView, Ui.wide(this, 10));
         subView = Ui.label(this, "", 15, Ui.MUTED, false);
@@ -239,7 +244,7 @@ public class AlarmActivity extends LangActivity {
     }
 
     private void addButton(String text, boolean primary, View.OnClickListener l) {
-        Button b = Ui.button(this, text, primary, l);
+        Button b = Ui.fluid && primary ? Ui.cta(this, text, l) : Ui.button(this, text, primary, l);
         body.addView(b, Ui.wide(this, 10));
     }
 
@@ -324,7 +329,7 @@ public class AlarmActivity extends LangActivity {
         removePage();
         final boolean night = true;
         slotPage = new FrameLayout(this);
-        slotPage.setBackground(Glass.ground(this, night, 0));
+        slotPage.setBackground(Ui.fluid ? new FluidBackdrop(true) : Glass.ground(this, night, 0));
         slotPage.setClickable(true);
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
@@ -685,7 +690,7 @@ public class AlarmActivity extends LangActivity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(16), dp(16), dp(16), dp(10));
-        card.setBackground(Ui.box(this, Ui.AMBER_SOFT, Ui.LINE, 16));
+        card.setBackground(Ui.fluid ? Ui.box(this, 0xB8121E24, 0x26FFFFFF, 20) : Ui.box(this, Ui.AMBER_SOFT, Ui.LINE, 16));
         final TextView q = Ui.label(this, "", 18, Ui.INK, true);
         q.setGravity(Gravity.CENTER);
         q.setLineSpacing(0, 1.15f);

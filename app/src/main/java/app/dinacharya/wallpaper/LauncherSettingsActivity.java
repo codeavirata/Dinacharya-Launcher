@@ -73,7 +73,7 @@ public class LauncherSettingsActivity extends LangActivity {
         back.setOnClickListener(v -> goBack());
         backView = back;
         root.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", 22, Ui.INK, true);
+        TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", Ui.fluid ? 26 : 22, Ui.INK, true);
         title.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 8));
         titleView = title;
         root.addView(title);
@@ -365,6 +365,33 @@ public class LauncherSettingsActivity extends LangActivity {
         LinearLayout t = new LinearLayout(this);
         t.setOrientation(LinearLayout.VERTICAL);
         t.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
+        if (Ui.fluid) {   // Fluid Horizon: a 20dp card with a hairline, a round tinted icon, a chevron, the name and its state in plain words
+            t.setBackground(Ui.pressable(this, Ui.SURFACE, Ui.EDGE, 20, Ui.RIPPLE));
+            LinearLayout top = new LinearLayout(this);
+            top.setOrientation(LinearLayout.HORIZONTAL);
+            top.setGravity(Gravity.CENTER_VERTICAL);
+            Glyph fg = new Glyph(this, glyph, Ui.TEAL_DARK);
+            fg.setBackground(Ui.box(this, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 22));
+            fg.setPadding(Ui.dp(this, 11), Ui.dp(this, 11), Ui.dp(this, 11), Ui.dp(this, 11));
+            top.addView(fg, new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44)));
+            View gap = new View(this);
+            top.addView(gap, new LinearLayout.LayoutParams(0, 1, 1f));
+            top.addView(new Glyph(this, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
+            t.addView(top);
+            t.addView(Ui.label(this, title, 16, Ui.INK, true), Ui.wrap(this, 14));
+            boolean on = chip.startsWith("Library on") || chip.endsWith("group") || chip.endsWith("groups") || "On".equals(chip);
+            TextView state = Ui.label(this, (on ? "\u25CF " : "") + chip, 13, "Pro".equals(chip) ? Ui.AMBER : Ui.MUTED, false);
+            t.addView(state, Ui.wide(this, 3));
+            t.setMinimumHeight(Ui.dp(this, 126));
+            t.setContentDescription(Lang.tr(title) + ", " + Lang.tr(chip));
+            t.setOnClickListener(v -> {
+                detailId = id;
+                fromOverview = true;
+                scrollTop = true;
+                render();
+            });
+            return t;
+        }
         t.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 22, Ui.RIPPLE));
         Glyph g = new Glyph(this, glyph, Ui.TEAL_DARK);
         g.setBackground(Ui.box(this, Ui.TONAL, 0, 12));
@@ -391,7 +418,7 @@ public class LauncherSettingsActivity extends LangActivity {
     private void showOverview(int open) {
         backView.setText(Lang.tr("‹  Back"));
         titleView.setText(Lang.tr("Focus and locks"));
-        body.addView(note("Decide which apps can interrupt your day."), Ui.wide(this, 2));
+        body.addView(note(Ui.fluid ? "Manage boundaries, app limits, and quiet hours" : "Decide which apps can interrupt your day."), Ui.wide(this, 2));
         String[] ids = {"pauses", "locks", "quiet", "use"};
         int[] glyphs = {Glyph.TARGET, Glyph.SHIELD, Glyph.BELL, Glyph.ROUTINE};
         String[] about = {"A short wait before apps open", "Lock apps for a time", "Library mode, and quiet rules for the ringer",
@@ -901,6 +928,24 @@ public class LauncherSettingsActivity extends LangActivity {
             }
         } catch (RuntimeException e) {
             CrashLog.note(this, "home screen today", e);
+        }
+        if (Ui.fluid) {   // Fluid Horizon: a summary card with a shield, then the teal button
+            LinearLayout sum = Ui.section(this, body, "Today's summary", null);
+            LinearLayout line = new LinearLayout(this);
+            line.setOrientation(LinearLayout.HORIZONTAL);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            line.setPadding(Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 8));
+            line.addView(new Glyph(this, Glyph.SHIELD, Ui.TEAL_DARK), new LinearLayout.LayoutParams(Ui.dp(this, 26), Ui.dp(this, 26)));
+            String words = pauses == 0 ? "No pauses so far today"
+                    : "Went back " + times(back) + "  \u00B7  Opened anyway " + times(opened);
+            TextView tv = Ui.label(this, words, 15, Ui.INK, false);
+            tv.setPadding(Ui.dp(this, 12), 0, 0, 0);
+            line.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            sum.addView(line);
+            boolean more0 = DayPass.has(open, DayPass.LOCK_MORE);
+            android.widget.Button cta = Ui.cta(this, "+  " + Lang.tr(more0 ? "Add a locked group" : "Lock apps"), v -> addLockedGroup());
+            body.addView(cta, Ui.wide(this, 18));
+            return;
         }
         LinearLayout c = Ui.section(this, body, "Today", null);
         if (pauses == 0) {

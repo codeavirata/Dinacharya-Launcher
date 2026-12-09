@@ -32,7 +32,8 @@ public class LangActivity extends Activity {
     private int palette = -1;
 
     private boolean wantsNight() {
-        return look() == LOOK_NIGHT || Ui.nightNow(this);
+        boolean phoneNight = Ui.nightNow(this);   // always asked: it also says which app colours are in use
+        return look() == LOOK_NIGHT || phoneNight;
     }
 
     @Override

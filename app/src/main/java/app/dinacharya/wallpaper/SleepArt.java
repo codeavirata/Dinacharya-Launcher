@@ -45,8 +45,9 @@ final class SleepArt {
         }
     }
 
-    private static final Look TEAL = new Look(0xFF0C1716, 0xFF142524, 0xFFE8F2F0, 0xFF8FA8A5, 0xFF274340, 0xFF3CC0BC,
-            new int[]{0xFF3CC0BC, 0xFFEDB84A, 0xFFE58A72, 0xFF86A9D2, 0xFF9A9FE0});
+    /** Fluid Horizon at night: midnight teal, a glass card (#121E24 at 72%), teal, amber, coral and indigo marks. */
+    private static final Look TEAL = new Look(0xFF0B1A20, 0xFF121E24, 0xFFF1F5F9, 0xFF94A3B8, 0x33FFFFFF, 0xFF2DD4BF,
+            new int[]{0xFF2DD4BF, 0xFFF59E0B, 0xFFFB7185, 0xFF818CF8, 0xFF94A3B8});
     private static final Look SUNSET = new Look(0xFF1B120E, 0xFF2A1C16, 0xFFF8EBE1, 0xFFBA9C8C, 0xFF48342B, 0xFFFF8E5E,
             new int[]{0xFFFF8E5E, 0xFFF2BC52, 0xFFEF6F95, 0xFFB59BE0, 0xFF9C94E6});
     private static final Look OCEAN = new Look(0xFF08111F, 0xFF0F1C31, 0xFFE5EEF9, 0xFF8CA4C2, 0xFF20375A, 0xFF5BAAFF,

@@ -55,6 +55,7 @@ public class MainActivity extends LangActivity {
     private final Glyph[] tabIcons = new Glyph[5];
     private final TextView[] tabLabels = new TextView[5];
     private final View[] tabPills = new View[5];
+    private final View[] tabDots = new View[5];
     private FrameLayout content;
     private int tab = -1;
     private final List<PosterView> previews = new ArrayList<>();
@@ -612,6 +613,15 @@ public class MainActivity extends LangActivity {
 
     // ------------------------------------------------------------------ the frame: pages, bottom bar, undo bar
 
+    /** A one-pixel-high line along the top of a layer drawable (the hairline over the Fluid Horizon bottom bar). */
+    private android.graphics.drawable.Drawable hairlineTop() {
+        android.graphics.drawable.ColorDrawable line = new android.graphics.drawable.ColorDrawable(Ui.LINE);
+        android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{line});
+        l.setLayerGravity(0, Gravity.TOP | Gravity.FILL_HORIZONTAL);
+        l.setLayerHeight(0, Math.max(1, dp(1)));
+        return l;
+    }
+
     private void buildShell() {
         FrameLayout root = new FrameLayout(this);
         shellRoot = root;
@@ -622,8 +632,15 @@ public class MainActivity extends LangActivity {
 
         LinearLayout nav = new LinearLayout(this);
         nav.setOrientation(LinearLayout.HORIZONTAL);
-        nav.setBackground(Ui.box(this, Ui.BAR, Ui.EDGE, 30));   // a floating bar of glass
-        nav.setPadding(dp(4), dp(6), dp(4), dp(6));
+        if (Ui.fluid) {   // Fluid Horizon: a bar of its own across the width, a hairline on top, nothing floating
+            nav.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+                    new android.graphics.drawable.ColorDrawable(Ui.BAR), hairlineTop()}));
+            nav.setPadding(dp(4), dp(6), dp(4), dp(4));
+            nav.setMinimumHeight(dp(64));
+        } else {
+            nav.setBackground(Ui.box(this, Ui.BAR, Ui.EDGE, 30));   // a floating bar of glass
+            nav.setPadding(dp(4), dp(6), dp(4), dp(6));
+        }
         for (int i = 0; i < 5; i++) {
             final int t = i;
             LinearLayout item = new LinearLayout(this);
@@ -635,11 +652,19 @@ public class MainActivity extends LangActivity {
             FrameLayout pill = new FrameLayout(this);
             pill.setBackground(Ui.box(this, Ui.TONAL, 0, 16));
             Glyph g = new Glyph(this, TAB_ICONS[i], Ui.MUTED);
-            pill.addView(g, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
-            item.addView(pill, new LinearLayout.LayoutParams(dp(56), dp(30)));
+            pill.addView(g, new FrameLayout.LayoutParams(dp(Ui.fluid ? 22 : 24), dp(Ui.fluid ? 22 : 24), Gravity.CENTER));
+            item.addView(pill, new LinearLayout.LayoutParams(dp(56), dp(Ui.fluid ? 28 : 30)));
             TextView label = Ui.label(this, TAB_NAMES[i], 11.5f, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
-            item.addView(label, Ui.wrap(this, 3));
+            item.addView(label, Ui.wrap(this, Ui.fluid ? 1 : 3));
+            if (Ui.fluid) {   // the dot under the tab that is on
+                View dot = new View(this);
+                dot.setBackground(Ui.box(this, Ui.TEAL, 0, 2));
+                LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(4), dp(4));
+                dl.topMargin = dp(2);
+                item.addView(dot, dl);
+                tabDots[i] = dot;
+            }
             item.setOnClickListener(v -> go(t));
             tabIcons[i] = g;
             tabLabels[i] = label;
@@ -661,7 +686,7 @@ public class MainActivity extends LangActivity {
         undoText = Ui.label(this, "", 14, 0xFFFFFFFF, false);
         undoText.setMaxLines(3);
         undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView undoBtn = Ui.label(this, "UNDO", 14, 0xFFFFC66B, true);
+        TextView undoBtn = Ui.label(this, "UNDO", 14, Ui.fluid ? 0xFF2DD4BF : 0xFFFFC66B, true);
         undoBtn.setLetterSpacing(0.08f);
         undoBtn.setGravity(Gravity.CENTER);
         undoBtn.setPadding(dp(14), dp(12), dp(14), dp(12));
@@ -688,7 +713,11 @@ public class MainActivity extends LangActivity {
             room[3] = b;
             if (walk != null) walk.roomChanged();
             content.setPadding(l, t, r, 0);
-            navWrap.setPadding(dp(12) + l, dp(4), dp(12) + r, dp(6) + b);
+            if (Ui.fluid) {
+                navWrap.setPadding(l, 0, r, 0);
+                nav.setPadding(dp(4), dp(6), dp(4), dp(4) + b);
+            }
+            else navWrap.setPadding(dp(12) + l, dp(4), dp(12) + r, dp(6) + b);
             undoLp.bottomMargin = dp(84) + b;
             undoBar.setLayoutParams(undoLp);
         });
@@ -984,6 +1013,14 @@ public class MainActivity extends LangActivity {
     private void markTab(int t) {
         for (int i = 0; i < 5; i++) {
             boolean on = i == t;
+            if (Ui.fluid) {   // the tab that is on is teal, with a small dot under its name; the others are quiet
+                tabIcons[i].setColor(on ? Ui.TEAL_DARK : Ui.MUTED);
+                tabLabels[i].setTextColor(on ? Ui.TEAL_DARK : Ui.MUTED);
+                tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                tabPills[i].setBackground(null);
+                if (tabDots[i] != null) tabDots[i].setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+                continue;
+            }
             if (Ui.lemon && !Ui.night) {   // Lemon & Black: a black bar, the tab that is on is a white pill with black words
                 int off = 0xB3FFFFFF;
                 tabIcons[i].setColor(on ? 0xFF0E0E10 : off);

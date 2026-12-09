@@ -33,6 +33,14 @@ final class Ui {
     static final int COLOURS_SYSTEM = 2;
     /** Lemon & Black: white screens, lemon and soft grey cards, black pills, bold black headings. A light look, so {@link #night} is false in it. */
     static final int COLOURS_LEMON = 3;
+    /**
+     * Fluid Horizon: midnight-teal canvas, quiet cards with a hairline, teal accent. Dark while the phone is dark, daylight mist and
+     * white cards while it is light. The default.
+     */
+    static final int COLOURS_FLUID = 4;
+
+    /** True while the colours in use are Fluid Horizon (set by {@link #nightNow}); {@link #night} then says dark or light. */
+    static boolean fluid = false;
 
     /** True while the colours in use are Lemon & Black (set by {@link #nightNow}; it only matters when {@link #night} is false). */
     static boolean lemon = false;
@@ -49,6 +57,10 @@ final class Ui {
     static int TEAL_DARK = 0xFFFFC66B;
     /** The words and marks that sit on an accent fill (a selected chip, the Pro card, a tick). */
     static int ON_FILL = 0xFF1F1608;
+    /** The words on the Pro card ({@link #accent}): dark on amber or black-on-white looks, always light on the Fluid Horizon card. */
+    static int onAccent() {
+        return fluid ? 0xFFFFFFFF : ON_FILL;
+    }
     /** A hairline between rows. */
     static int LINE = 0x24FFFFFF;
     /** The glass of a card, a quieter glass for tiles and chips, and a tinted glass for what is selected or pressed. */
@@ -88,7 +100,35 @@ final class Ui {
                 AMBER = 0xFFA86F00; AMBER_SOFT = 0x66F5F27E; RED = 0xFFE0285F; RIPPLE = 0x1F000000;
             }
         }
+        if (fluid) {
+            if (isNight) {
+                INK = 0xFFF1F5F9; MUTED = 0xFF94A3B8; TEAL = 0xFF2DD4BF; TEAL_DARK = 0xFF2DD4BF; ON_FILL = 0xFF04201C;
+                LINE = 0xFF22252A; SURFACE = 0xFF14171A; SOFT = 0xFF14171A; TONAL = 0xFF1E2328; EDGE = 0xFF22252A; BAR = 0xFF0F1215;
+                BTN = 0xFFEAE7DF; BTN_INK = 0xFF111827;
+                AMBER = 0xFFF59E0B; AMBER_SOFT = 0x33F59E0B; RED = 0xFFFB7185; RIPPLE = 0x30FFFFFF;
+            } else {
+                INK = 0xFF111827; MUTED = 0xFF5B6472; TEAL = 0xFF0F766E; TEAL_DARK = 0xFF0F766E; ON_FILL = 0xFFFFFFFF;
+                LINE = 0xFFE5E7EB; SURFACE = 0xFFFFFFFF; SOFT = 0xFFFFFFFF; TONAL = 0xFFF1F3F5; EDGE = 0xFFE5E7EB; BAR = 0xFFFFFFFF;
+                BTN = 0xFF111827; BTN_INK = 0xFFFFFFFF;
+                AMBER = 0xFFB45309; AMBER_SOFT = 0xFFFEF3C7; RED = 0xFFE11D48; RIPPLE = 0x22000000;
+            }
+        }
         Glass.paint(isNight);
+    }
+
+    /** The radius of a card on a page: 20dp in Fluid Horizon, 24dp in the other colours. */
+    static float cardRadius() {
+        return fluid ? 20f : 24f;
+    }
+
+    /** The teal pill of a main call to action (Back up now, Get started, Start my day): teal with white words, 50dp. */
+    static Button cta(Context c, String text, View.OnClickListener click) {
+        Button b = button(c, text, false, click);
+        b.setTextColor(0xFFFFFFFF);
+        b.setBackground(pressable(c, fluid || night ? 0xFF0F766E : TEAL, 0, 25, 0x40FFFFFF));
+        b.setMinHeight(dp(c, 50));
+        b.setMinimumHeight(dp(c, 50));
+        return b;
     }
 
     /** Sets the colours the routine's look asks for (its theme: day, night, or by the hour). */
@@ -105,7 +145,8 @@ final class Ui {
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         int k = colours(c);
         lemon = k == COLOURS_LEMON;
-        return k == COLOURS_GRAPHITE;
+        fluid = k == COLOURS_FLUID;
+        return k == COLOURS_GRAPHITE || (k == COLOURS_FLUID && systemNight);
     }
 
     /** Which colours a screen was dressed in (Dark, Light or Lemon & Black, with System default already turned into one of them). */
@@ -118,14 +159,14 @@ final class Ui {
     /** What the person picked in Settings: Graphite & Amber, White & Black or System default. */
     static int chosenColours(Context c) {
         try {
-            return pick(Store.prefs(c).getInt(KEY_COLOURS, COLOURS_GRAPHITE));
+            return pick(Store.prefs(c).getInt(KEY_COLOURS, COLOURS_FLUID));
         } catch (RuntimeException e) {
-            return COLOURS_GRAPHITE;
+            return COLOURS_FLUID;
         }
     }
 
     private static int pick(int v) {
-        return v == COLOURS_PAPER || v == COLOURS_SYSTEM || v == COLOURS_LEMON ? v : COLOURS_GRAPHITE;
+        return v == COLOURS_PAPER || v == COLOURS_SYSTEM || v == COLOURS_LEMON || v == COLOURS_GRAPHITE ? v : COLOURS_FLUID;
     }
 
     /** Saves the pick (the screens must then be restyled). */
@@ -191,6 +232,7 @@ final class Ui {
 
     /** The ground of a whole screen: graphite (or soft paper) with a warm glow in one corner and a quiet one in the other. */
     static Drawable ground(Context c, boolean isNight) {
+        if (fluid) return new android.graphics.drawable.ColorDrawable(isNight ? 0xFF0B0C0E : 0xFFF5F6F8);   // Fluid Horizon: a flat canvas
         if (!isNight && lemon) return new android.graphics.drawable.ColorDrawable(0xFFFFFFFF);   // Lemon & Black: plain white
         int[] base = isNight ? new int[]{0xFF2E2D33, 0xFF1B1B20, 0xFF0C0C0F} : new int[]{0xFFF8F8F6, 0xFFEDEDEA, 0xFFDEDEDA};
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, base);
@@ -231,6 +273,12 @@ final class Ui {
 
     /** A vivid pane for what should stand out (the Pro card): amber on graphite, black on white. {@link #ON_FILL} words go on it. */
     static GradientDrawable accent(Context c, float radiusDp) {
+        if (fluid) {   // Fluid Horizon: dark charcoal into deep teal, white words
+            GradientDrawable f = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0xFF111827, 0xFF0F524C});
+            f.setCornerRadius(dp(c, radiusDp));
+            f.setStroke(Math.max(1, dp(c, 1)), 0x33FFFFFF);
+            return f;
+        }
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 night ? new int[]{0xFFFFC66B, 0xFFF29A3A} : new int[]{0xFF2B2B2E, 0xFF050505});
         g.setCornerRadius(dp(c, radiusDp));
@@ -268,10 +316,10 @@ final class Ui {
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setTextColor(primary ? BTN_INK : INK);
-        b.setBackground(primary ? pressable(c, BTN, 0, 24, 0x40808080) : pressable(c, TONAL, EDGE, 24, RIPPLE));
+        b.setBackground(primary ? pressable(c, BTN, 0, 25, 0x40808080) : pressable(c, TONAL, fluid ? 0 : EDGE, fluid ? 23 : 24, RIPPLE));
         b.setStateListAnimator(null);
-        b.setMinHeight(dp(c, 48));
-        b.setMinimumHeight(dp(c, 48));
+        b.setMinHeight(dp(c, fluid ? (primary ? 50 : 46) : 48));
+        b.setMinimumHeight(dp(c, fluid ? (primary ? 50 : 46) : 48));
         b.setPadding(dp(c, 18), dp(c, 12), dp(c, 18), dp(c, 12));
         b.setOnClickListener(click);
         return b;
@@ -315,8 +363,8 @@ final class Ui {
     }
 
     static TextView eyebrow(Context c, String text) {
-        TextView t = label(c, text.toUpperCase(java.util.Locale.ROOT), 11, TEAL_DARK, true);
-        t.setLetterSpacing(0.14f);
+        TextView t = label(c, text.toUpperCase(java.util.Locale.ROOT), 11, fluid ? MUTED : TEAL_DARK, true);
+        t.setLetterSpacing(fluid ? 0.1f : 0.14f);
         return t;
     }
 
@@ -325,13 +373,23 @@ final class Ui {
      * Returns the card; add the section's content to it.
      */
     static LinearLayout section(Context c, LinearLayout page, String eyebrow, String title) {
+        boolean outside = fluid && (title == null || title.isEmpty());   // Fluid Horizon: the small label sits above the card
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(c, 18), dp(c, 16), dp(c, 18), dp(c, 18));
-        card.setBackground(box(c, SURFACE, 0, 24));
+        card.setPadding(dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 16), dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 18));
+        if (outside) {
+            TextView above = eyebrow(c, eyebrow);
+            above.setPadding(dp(c, 4), 0, 0, 0);
+            page.addView(above, wide(c, 22));
+            card.setBackground(box(c, SURFACE, 0, cardRadius()));
+            animateChangesLater(card);
+            page.addView(card, wide(c, 8));
+            return card;
+        }
+        card.setBackground(box(c, SURFACE, 0, cardRadius()));
         animateChangesLater(card);
         card.addView(eyebrow(c, eyebrow));
-        if (title != null && !title.isEmpty()) card.addView(label(c, title, 20, INK, true), wide(c, 4));
+        if (title != null && !title.isEmpty()) card.addView(label(c, title, fluid ? 18 : 20, INK, true), wide(c, 4));
         page.addView(card, wide(c, 16));
         return card;
     }

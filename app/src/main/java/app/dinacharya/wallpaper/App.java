@@ -23,6 +23,11 @@ public class App extends Application {
         } catch (RuntimeException e) {
             CrashLog.note(this, "language start", e);
         }
+        try {
+            Ui.nightNow(this);   // which app colours are in use (Fluid Horizon or another), before any screen is built
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "app colours start", e);
+        }
         Telemetry.apply(this);   // Firebase collects only if the person has not switched it off
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override

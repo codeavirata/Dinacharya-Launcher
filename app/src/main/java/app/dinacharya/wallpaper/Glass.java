@@ -56,6 +56,8 @@ final class Glass {
     static int PANEL_BOT = 0xFA131317;
     static int GRIP = 0x4DFFFFFF;
     static int HIGHLIGHT = 0x55FFC66B;
+    /** The fill of a main pill (white on graphite, black on white; warm paper or charcoal in Fluid Horizon). */
+    static int MAIN = 0xFFFFFFFF;
 
     /** Sets the colours for the dark (Graphite & Amber) or the light (White & Black) look. {@link Ui#mode} calls it. */
     static void paint(boolean dark) {
@@ -63,17 +65,32 @@ final class Glass {
             NAVY = 0xFF17171B; DEEP = 0xFF222227; WHITE = 0xFFFFFFFF; SOFT = 0xE6FFFFFF; MUTE = 0xB3FFFFFF; FAINT = 0x73FFFFFF;
             FILL = 0x1FFFFFFF; FILL_HI = 0x33FFFFFF; EDGE = 0x33FFFFFF; GREEN = 0xFFFFC66B; AMBER = 0xFFFFC66B;
             RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xCCFFFFFF; SCRIM = 0xB3050508;
-            PANEL_TOP = 0xFA2A2A31; PANEL_BOT = 0xFA131317; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x55FFC66B;
+            PANEL_TOP = 0xFA2A2A31; PANEL_BOT = 0xFA131317; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x55FFC66B; MAIN = 0xFFFFFFFF;
         } else {
             NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F1EF; WHITE = 0xFF111111; SOFT = 0xE6111111; MUTE = 0xA6111111; FAINT = 0x66111111;
             FILL = 0x0F000000; FILL_HI = 0x1F000000; EDGE = 0x1F000000; GREEN = 0xFF111111; AMBER = 0xFFA86F00;
             RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xCC111111; SCRIM = 0x66000000;
             PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF1F1EF; GRIP = 0x33000000; HIGHLIGHT = 0x33000000;
+            MAIN = 0xFF111111;
             if (Ui.lemon) {
+                MAIN = 0xFF0E0E10;
                 NAVY = 0xFFFFFFFF; DEEP = 0xFFF6F6F7; WHITE = 0xFF0E0E10; SOFT = 0xE60E0E10; MUTE = 0xFF7B7B82; FAINT = 0xFF9A9AA1;
                 FILL = 0xFFF3F3F5; FILL_HI = 0xFFF5F27E; EDGE = 0xFFECECEF; GREEN = 0xFF0E0E10; AMBER = 0xFFA86F00;
                 RIPPLE = 0x1F000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0E0E10; SCRIM = 0x59000000;
                 PANEL_TOP = 0xFFFFFFFF; PANEL_BOT = 0xFFFFFFFF; GRIP = 0x33000000; HIGHLIGHT = 0x80F5F27E;
+            }
+        }
+        if (Ui.fluid) {   // Fluid Horizon: teal is the accent, the picked answer has a teal ring, the main pill is warm paper or charcoal
+            if (dark) {
+                NAVY = 0xFF111827; DEEP = 0xFF1E2328; WHITE = 0xFFF1F5F9; SOFT = 0xE6F1F5F9; MUTE = 0xFF94A3B8; FAINT = 0xFF64748B;
+                FILL = 0xFF1E2328; FILL_HI = 0xFF262D33; EDGE = 0x26FFFFFF; GREEN = 0xFF2DD4BF; AMBER = 0xFFF59E0B;
+                RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xFF2DD4BF; SCRIM = 0xB3050A0C;
+                PANEL_TOP = 0xFA181C20; PANEL_BOT = 0xFA0F1215; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x552DD4BF; MAIN = 0xFFEAE7DF;
+            } else {
+                NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F3F5; WHITE = 0xFF111827; SOFT = 0xE6111827; MUTE = 0xFF5B6472; FAINT = 0xFF9CA3AF;
+                FILL = 0xFFF1F3F5; FILL_HI = 0xFFE6F4F1; EDGE = 0xFFE5E7EB; GREEN = 0xFF0F766E; AMBER = 0xFFB45309;
+                RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0F766E; SCRIM = 0x66000000;
+                PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF7F8FA; GRIP = 0x33000000; HIGHLIGHT = 0x330F766E; MAIN = 0xFF111827;
             }
         }
     }
@@ -142,6 +159,7 @@ final class Glass {
      * White words sit on both (the card is built with the dark colours, see {@link #paint}).
      */
     static GradientDrawable hero(Context c, boolean night, float radiusDp) {
+        if (Ui.fluid) return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // Fluid Horizon: a quiet card with a hairline
         if (!night && Ui.lemon) return shape(c, 0xFFF5F27E, 0, radiusDp);   // Lemon & Black: the card of the running slot is lemon
         if (!night) return ground(c, false, radiusDp);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0x38FFFFFF, 0x14FFFFFF});
@@ -175,7 +193,7 @@ final class Glass {
 
     /** A main answer: filled white with dark words. */
     static TextView main(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, NAVY, WHITE, 0, RIPPLE_MAIN, 54, 16, click);
+        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, 54, 16, click);
     }
 
     /** The other main answer, and the secondary ones that matter: glass with white words. */

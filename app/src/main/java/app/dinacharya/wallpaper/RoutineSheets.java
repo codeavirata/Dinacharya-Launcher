@@ -168,7 +168,7 @@ final class RoutineSheets {
     /** A round button with a line icon. A long press shows what it is called. */
     static View roundButton(Activity a, int icon, String label, View.OnClickListener click) {
         FrameLayout f = new FrameLayout(a);
-        f.setBackground(Ui.pressable(a, Ui.SOFT, Ui.LINE, 22, Ui.RIPPLE));
+        f.setBackground(Ui.fluid ? Ui.pressable(a, 0x00FFFFFF, Ui.LINE, 22, Ui.RIPPLE) : Ui.pressable(a, Ui.SOFT, Ui.LINE, 22, Ui.RIPPLE));
         f.addView(new Icon(a, icon, Ui.INK), new FrameLayout.LayoutParams(Ui.dp(a, 20), Ui.dp(a, 20), Gravity.CENTER));
         f.setClickable(true);
         f.setFocusable(true);
@@ -185,7 +185,7 @@ final class RoutineSheets {
         row.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.addView(Ui.label(a, title, 28, Ui.INK, true));
+        words.addView(Ui.label(a, title, Ui.fluid ? 26 : 28, Ui.INK, true));
         words.addView(Ui.label(a, line, 14, Ui.MUTED, false), Ui.wide(a, 2));
         row.addView(words, new LinearLayout.LayoutParams(0, WRAP, 1f));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(a, 44), Ui.dp(a, 44));

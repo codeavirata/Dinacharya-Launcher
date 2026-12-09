@@ -25,7 +25,7 @@ final class Walkthrough {
     private static final int CARD = 0xF21B1B20;
     private static final int INK = 0xFFF1F3F2;
     private static final int MUTED = 0xFFB8C7C5;
-    private static final int AMBER = 0xFFFFC66B;
+    private static int AMBER = 0xFFFFC66B;
     private static final int EDGE = 0x2BFFFFFF;
     /** How often, and how many times, a step looks for its place while the tab is being made. */
     private static final int TRIES = 8;
@@ -42,6 +42,7 @@ final class Walkthrough {
     private int generation;
 
     Walkthrough(MainActivity activity, FrameLayout root) {
+        AMBER = Ui.fluid ? 0xFF2DD4BF : 0xFFFFC66B;
         a = activity;
         host = root;
     }

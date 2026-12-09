@@ -32,7 +32,7 @@ public class TourActivity extends LangActivity {
     static final String EXTRA_FIRST_RUN = "first_run";
     private static final int WHITE = 0xFFF1F3F2;
     private static final int SOFT = 0xFFB8C7C5;
-    private static final int TEAL = 0xFFFFC66B;
+    private static int TEAL = 0xFFFFC66B;
     private static final int SETUP = TourArt.PAGES;
     private static final int TOTAL = TourArt.PAGES + 1;
 
@@ -92,6 +92,8 @@ public class TourActivity extends LangActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
+        Ui.nightNow(this);   // tells whether Fluid Horizon is in use
+        TEAL = Ui.fluid ? 0xFF2DD4BF : 0xFFFFC66B;
         Ui.screen(this, true);   // night glass
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(

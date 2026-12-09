@@ -22,7 +22,7 @@ final class Segmented extends LinearLayout {
         setOrientation(LinearLayout.HORIZONTAL);
         int pad = Ui.dp(c, 4);
         setPadding(pad, pad, pad, pad);
-        setBackground(Ui.box(c, Ui.SOFT, Ui.LINE, 16));
+        setBackground(Ui.fluid ? Ui.box(c, Ui.TONAL, 0, 26) : Ui.box(c, Ui.SOFT, Ui.LINE, 16));   // Fluid Horizon: a pill track
         items = new TextView[labels.length];
         for (int i = 0; i < labels.length; i++) {
             final int index = i;
@@ -30,8 +30,8 @@ final class Segmented extends LinearLayout {
             t.setText(labels[i]);
             t.setGravity(Gravity.CENTER);
             t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-            t.setMinHeight(Ui.dp(c, 40));
-            t.setMinimumHeight(Ui.dp(c, 40));
+            t.setMinHeight(Ui.dp(c, Ui.fluid ? 44 : 40));
+            t.setMinimumHeight(Ui.dp(c, Ui.fluid ? 44 : 40));
             t.setPadding(Ui.dp(c, 6), 0, Ui.dp(c, 6), 0);
             t.setOnClickListener(v -> pick(index, true));
             items[i] = t;
@@ -55,6 +55,14 @@ final class Segmented extends LinearLayout {
         Context c = getContext();
         for (int i = 0; i < items.length; i++) {
             boolean on = i == index;
+            if (Ui.fluid) {   // the picked one is a raised pill (white by day, a lighter charcoal by night) with the main ink
+                items[i].setTextColor(on ? Ui.INK : Ui.MUTED);
+                items[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                items[i].setBackground(on ? Ui.box(c, Ui.night ? 0xFF262D33 : 0xFFFFFFFF, 0, 22) : Ui.pressable(c, 0x00FFFFFF, 0, 22, Ui.RIPPLE));
+                if (on) items[i].setElevation(Ui.dp(c, 1));
+                else items[i].setElevation(0f);
+                continue;
+            }
             items[i].setTextColor(on ? Ui.ON_FILL : Ui.MUTED);
             items[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             items[i].setBackground(on ? Ui.box(c, Ui.TEAL, 0, 12) : Ui.pressable(c, 0x00FFFFFF, 0, 12, Ui.RIPPLE));

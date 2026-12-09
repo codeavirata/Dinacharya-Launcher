@@ -82,7 +82,8 @@ public class SetupActivity extends LangActivity {
         live = new java.lang.ref.WeakReference<>(this);
         boolean resume = getIntent().getBooleanExtra(EXTRA_RESUME, false);
         if (!review && direct < 0) Store.prefs(this).edit().putBoolean(PREF_SETUP_BEGUN, true).apply();
-        Ui.screen(this, true);
+        boolean phoneDark = Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
+        Ui.screen(this, Ui.fluid ? phoneDark : true);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -122,7 +123,7 @@ public class SetupActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Ui.mode(true);
+        Ui.mode(Ui.fluid ? Ui.nightNow(this) : true);
         checkReturn();
     }
 
@@ -194,6 +195,11 @@ public class SetupActivity extends LangActivity {
         content.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
+    /** Fluid Horizon has one accent (teal) for every feature; the other looks give each feature its own colour. */
+    private static int tint(int own) {
+        return Ui.fluid ? Ui.TEAL_DARK : own;
+    }
+
     private TextView words(String s, float sp, int color) {
         TextView t = Ui.label(this, s, sp, color, false);
         t.setLineSpacing(0, 1.14f);
@@ -202,6 +208,12 @@ public class SetupActivity extends LangActivity {
 
     /** The big pill at the bottom, in the colour of what is being asked. */
     private Button cta(String text, int accent, View.OnClickListener click) {
+        if (Ui.fluid) {   // Fluid Horizon: one teal pill for every step
+            Button t = Ui.cta(this, text, click);
+            t.setMinHeight(dp(52));
+            t.setMinimumHeight(dp(52));
+            return t;
+        }
         Button b = Ui.button(this, text, true, click);
         if (accent != 0) {
             b.setBackground(Ui.pressable(this, accent, 0, 26, 0x40000000));
@@ -259,7 +271,7 @@ public class SetupActivity extends LangActivity {
 
     private View featureCard(final int f) {
         final boolean ready = Features.ready(this, f);
-        final int accent = Features.accent(f);
+        final int accent = tint(Features.accent(f));
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(2), dp(2), dp(2), dp(2));
@@ -273,7 +285,7 @@ public class SetupActivity extends LangActivity {
 
         FrameLayout top = new FrameLayout(this);
         top.addView(new FeatureArt(this, Features.scene(f), true), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        card.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (!Ui.fluid) card.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));   // Fluid Horizon: plain cards, no picture
 
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.HORIZONTAL);
@@ -323,16 +335,17 @@ public class SetupActivity extends LangActivity {
     private void paintCard(int f) {
         View card = cards[f];
         if (card == null) return;
-        int accent = Features.accent(f);
+        int accent = tint(Features.accent(f));
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(24));
         if (picked[f]) {
             g.setColor((accent & 0x00FFFFFF) | 0x26000000);
             g.setStroke(dp(2), accent);
         } else {
-            g.setColor(0x14FFFFFF);
-            g.setStroke(dp(1), 0x2BFFFFFF);
+            g.setColor(Ui.fluid ? Ui.SURFACE : 0x14FFFFFF);
+            g.setStroke(dp(1), Ui.fluid ? Ui.EDGE : 0x2BFFFFFF);
         }
+        if (Ui.fluid) g.setCornerRadius(dp(20));
         card.setBackground(g);
         if (checks[f] != null) checks[f].set(picked[f], true);
     }
@@ -414,7 +427,7 @@ public class SetupActivity extends LangActivity {
         mode = STEP;
         final int step = queue.get(at);
         final int f = owner.containsKey(step) ? owner.get(step) : 0;
-        final int accent = Features.stepAccent(step);
+        final int accent = tint(Features.stepAccent(step));
         LinearLayout body = body();
 
         // where we are: one small bar for each thing still to ask
@@ -422,7 +435,7 @@ public class SetupActivity extends LangActivity {
         bars.setOrientation(LinearLayout.HORIZONTAL);
         for (int i = 0; i < queue.size(); i++) {
             View bar = new View(this);
-            bar.setBackground(Ui.box(this, i <= at ? accent : 0x26FFFFFF, 0, 2));
+            bar.setBackground(Ui.box(this, i <= at ? accent : (Ui.fluid ? Ui.LINE : 0x26FFFFFF), 0, 2));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(4), 1f);
             if (i > 0) lp.leftMargin = dp(5);
             bars.addView(bar, lp);
@@ -581,12 +594,12 @@ public class SetupActivity extends LangActivity {
                 p.setStrokeWidth(r * 0.22f);
                 p.setStrokeCap(Paint.Cap.ROUND);
                 p.setStrokeJoin(Paint.Join.ROUND);
-                p.setColor(0xFF1B1405);
+                p.setColor(Ui.fluid ? Ui.ON_FILL : 0xFF1B1405);
                 c.drawPath(path, p);
             } else {
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(2f * getResources().getDisplayMetrics().density);
-                p.setColor(0x66FFFFFF);
+                p.setColor(Ui.fluid ? Ui.MUTED : 0x66FFFFFF);
                 c.drawCircle(cx, cy, r, p);
             }
         }

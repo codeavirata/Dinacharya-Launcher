@@ -27,6 +27,16 @@ final class LauncherTheme {
                     == Configuration.UI_MODE_NIGHT_YES;
             t = night ? LauncherConfig.THEME_DARK : LauncherConfig.THEME_LIGHT;
         }
+        boolean fluid = false;
+        try {
+            fluid = DayBackground.effective(c) == DaySky.FLUID;
+        } catch (RuntimeException ignored) {
+            // the usual colours
+        }
+        if (fluid) {   // Fluid Horizon: midnight teal with a teal accent, or dawn mist with a deep teal one
+            return t == LauncherConfig.THEME_DARK ? new LauncherTheme(true, 0xFF081014, 0xFFF1F5F9, 0xFF94A3B8, 0xFF2DD4BF)
+                    : new LauncherTheme(false, 0xFFEDF3F5, 0xFF111827, 0xFF5B6472, 0xFF0F766E);
+        }
         if (t == LauncherConfig.THEME_DARK) {
             return new LauncherTheme(true, 0xFF0C0C0F, 0xFFF3F3F1, 0xFFA3A3A8, 0xFFFFC66B);
         }
