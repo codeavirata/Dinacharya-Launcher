@@ -55,26 +55,43 @@ final class InsightsPage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        title("Insights", "How your days are going");
+        title("Insights", Ui.fluid ? null : "How your days are going");
+        final LinearLayout live = new LinearLayout(a);
+        live.setOrientation(LinearLayout.VERTICAL);
+        final LinearLayout reportsWrap = new LinearLayout(a);
+        reportsWrap.setOrientation(LinearLayout.VERTICAL);
+        if (Ui.fluid) {   // "Today so far" and "Reports" as two tabs under the title
+            Segmented tabs = new Segmented(a, new String[]{"Today so far", "Reports"});
+            tabs.setListener(i -> {
+                live.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
+                reportsWrap.setVisibility(i == 1 ? View.VISIBLE : View.GONE);
+            });
+            body.addView(tabs, Ui.wide(a, 14));
+            tabs.pick(0, false);
+            reportsWrap.setVisibility(View.GONE);
+            body.addView(live, Ui.wide(a, 0));
+            body.addView(reportsWrap, Ui.wide(a, 0));
+        }
+        LinearLayout stack = Ui.fluid ? live : body;
         todayBox = new LinearLayout(a);
         todayBox.setOrientation(LinearLayout.VERTICAL);
-        body.addView(todayBox, Ui.wide(a, 0));
+        stack.addView(todayBox, Ui.wide(a, 0));
         goalsBox = new LinearLayout(a);
         goalsBox.setOrientation(LinearLayout.VERTICAL);
-        body.addView(goalsBox, Ui.wide(a, 0));
+        stack.addView(goalsBox, Ui.wide(a, 0));
         slotsBox = new LinearLayout(a);
         slotsBox.setOrientation(LinearLayout.VERTICAL);
-        body.addView(slotsBox, Ui.wide(a, 0));
+        stack.addView(slotsBox, Ui.wide(a, 0));
         phoneBox = new LinearLayout(a);
         phoneBox.setOrientation(LinearLayout.VERTICAL);
-        body.addView(phoneBox, Ui.wide(a, 0));
+        stack.addView(phoneBox, Ui.wide(a, 0));
         typesBox = new LinearLayout(a);
         typesBox.setOrientation(LinearLayout.VERTICAL);
-        body.addView(typesBox, Ui.wide(a, 0));
-        a.extras.buildHabits(body);
+        stack.addView(typesBox, Ui.wide(a, 0));
+        a.extras.buildHabits(stack);
         adSlot = new AdSlot(a, R.string.admob_banner_insights_id, a::openPro);
         body.addView(adSlot, Ui.wide(a, 16));
-        LinearLayout rep = Ui.section(a, body, "Reports", "Every day, saved");
+        LinearLayout rep = Ui.section(a, Ui.fluid ? reportsWrap : body, "Reports", "Every day, saved");
         rep.addView(a.note("When a day ends its report is saved on this phone: score, phone use by hour and app, time per type, "
                 + "sleep and every slot. Open any day to save or share it as a PDF."), Ui.wide(a, 4));
         rep.addView(Ui.button(a, "Open reports", true, v -> {
@@ -135,6 +152,16 @@ final class InsightsPage extends Page {
         List<TypeStats.Line> lines = TypeStats.of(today);
 
         // Today so far: the score, and where the time went.
+        if (Ui.fluid) {
+            fluidScoreCard(today);
+            addTimeRingFluid(m, lines);
+            goalsBox.addView(goalsCard(a, lines, streaks, "Daily goals", addGoalButton()), Ui.wide(a, 12));
+            addGoalList((LinearLayout) goalsBox.getChildAt(0), m);
+            addSlots(today, m);
+            addPhone(today, m);
+            showOtherTypes(lines);
+            return;
+        }
         LinearLayout card = Ui.section(a, todayBox, "Today so far", null);
         a.mark("today", card);   // for the guided walkthrough
         LinearLayout row = new LinearLayout(a);
@@ -165,7 +192,11 @@ final class InsightsPage extends Page {
         // Phone use.
         addPhone(today, m);
 
-        // Other types.
+        showOtherTypes(lines);
+    }
+
+    /** The types with no goal of their own: one bar each, in a card that opens. */
+    private void showOtherTypes(List<TypeStats.Line> lines) {
         List<TypeStats.Line> other = new ArrayList<>();
         for (TypeStats.Line l : lines) if (!l.hasGoal()) other.add(l);
         if (!other.isEmpty()) {
@@ -174,6 +205,128 @@ final class InsightsPage extends Page {
             for (TypeStats.Line l : other) addBar(a, tc, l, null);
             tc.addView(a.note("Kept slots, and slots without an alarm, count as done."), Ui.wide(a, 8));
         }
+    }
+
+    /** The Daily Score card of Fluid Horizon: the arc on the left, the three marks that make the score on the right. */
+    private void fluidScoreCard(DayReport today) {
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+        a.mark("today", card);   // for the guided walkthrough
+        card.addView(Ui.label(a, "Daily Score", 16, Ui.INK, true));
+        String date = java.time.LocalDate.now(Store.zone()).format(java.time.format.DateTimeFormatter.ofPattern("EEE, d MMM", Lang.locale()));
+        card.addView(Ui.label(a, (today.score >= 0 ? Lang.tr(Analyzer.grade(today.score)).toUpperCase(Lang.locale()) + "  \u00B7  " : "") + date.toUpperCase(Lang.locale()),
+                11, Ui.MUTED, false), Ui.wide(a, 2));
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout left = new LinearLayout(a);
+        left.setOrientation(LinearLayout.VERTICAL);
+        left.setGravity(Gravity.CENTER_HORIZONTAL);
+        left.addView(new ScoreGauge(a, today.score, scoreColor(today.score), 116), new LinearLayout.LayoutParams(a.dp(116), a.dp(116)));
+        if (today.score >= 0) {
+            TextView pill = Ui.label(a, Lang.tr(Analyzer.grade(today.score)), 11, scoreColor(today.score), true);
+            pill.setPadding(a.dp(10), a.dp(3), a.dp(10), a.dp(3));
+            pill.setBackground(Ui.box(a, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 999));
+            left.addView(pill, Ui.wide(a, 2));
+        }
+        row.addView(left, new LinearLayout.LayoutParams(WRAP_C, WRAP_C));
+        LinearLayout bars = new LinearLayout(a);
+        bars.setOrientation(LinearLayout.VERTICAL);
+        bars.setPadding(a.dp(18), 0, 0, 0);
+        int indigo = Ui.night ? 0xFF818CF8 : 0xFF6366F1;
+        scoreBar(bars, "Plan kept", today.planKept, Ui.TEAL_DARK, 0);
+        scoreBar(bars, "Focus", today.focus, Ui.AMBER, 12);
+        scoreBar(bars, "Sleep", today.sleep, indigo, 12);
+        row.addView(bars, new LinearLayout.LayoutParams(0, WRAP_C, 1f));
+        card.addView(row, Ui.wide(a, 10));
+        if (today.phoneKnown) {
+            card.addView(a.note("Phone so far: " + Routine.formatDuration((int) (today.phoneMs / 60000L))), Ui.wide(a, 8));
+        }
+        todayBox.addView(card, Ui.wide(a, 0));
+    }
+
+    private static final int WRAP_C = ViewGroup.LayoutParams.WRAP_CONTENT;
+
+    /** One mark of the score: its name and value over a slim bar. */
+    private void scoreBar(LinearLayout into, String name, int value, int color, float top) {
+        LinearLayout line = new LinearLayout(a);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        line.addView(Ui.label(a, name, 13, Ui.INK, false), new LinearLayout.LayoutParams(0, WRAP_C, 1f));
+        TextView v = Ui.label(a, value < 0 ? "\u2013" : value + "%", 13, value < 0 ? Ui.MUTED : color, true);
+        v.setFontFeatureSettings("tnum");
+        line.addView(v);
+        into.addView(line, Ui.wide(a, top));
+        FrameLayout bar = new FrameLayout(a);
+        bar.setBackground(Ui.box(a, Ui.night ? 0xFF22282D : 0xFFE5E7EB, 0, 4));
+        final View fill = new View(a);
+        fill.setBackground(Ui.box(a, color, 0, 4));
+        bar.addView(fill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
+        final float frac = Math.max(0, Math.min(100, value)) / 100f;
+        bar.post(() -> {
+            ViewGroup.LayoutParams lp = fill.getLayoutParams();
+            lp.width = Math.round(bar.getWidth() * frac);
+            fill.setLayoutParams(lp);
+        });
+        into.addView(bar, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(6), 6));
+    }
+
+    /** The time by type of Fluid Horizon: a card with a donut on the left and a legend (name, time, share) on the right. */
+    private void addTimeRingFluid(Routine m, List<TypeStats.Line> lines) {
+        List<Charts.Slice> slices = new ArrayList<>();
+        long total = 0;
+        for (TypeStats.Line l : lines) {
+            if (l.doneMin <= 0 || !l.slot.isEmpty()) continue;
+            slices.add(new Charts.Slice(l.label(), l.doneMin * 60000L, SubColors.of(m, l.kind, l.sub)));
+            total += l.doneMin;
+        }
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+        card.addView(Ui.label(a, "Time by type", 16, Ui.INK, true));
+        card.addView(Ui.label(a, slices.isEmpty() ? Lang.tr("counted so far") : Routine.formatDuration((int) total) + " " + Lang.tr("total"), 12, Ui.MUTED, false), Ui.wide(a, 2));
+        if (slices.isEmpty()) {
+            card.addView(a.note("Nothing is counted yet. Time counts as the slots of your plan pass."), Ui.wide(a, 8));
+            todayBox.addView(card, Ui.wide(a, 12));
+            return;
+        }
+        LinearLayout both = new LinearLayout(a);
+        both.setOrientation(LinearLayout.HORIZONTAL);
+        both.setGravity(Gravity.CENTER_VERTICAL);
+        both.addView(new Charts.Ring(a, slices, Routine.formatDuration((int) total), ""), new LinearLayout.LayoutParams(a.dp(116), a.dp(116)));
+        LinearLayout legend = new LinearLayout(a);
+        legend.setOrientation(LinearLayout.VERTICAL);
+        legend.setPadding(a.dp(16), 0, 0, 0);
+        int shown = 0;
+        for (Charts.Slice s : slices) {
+            if (shown++ >= 6) break;
+            LinearLayout item = new LinearLayout(a);
+            item.setOrientation(LinearLayout.HORIZONTAL);
+            item.setGravity(Gravity.CENTER_VERTICAL);
+            View dot = new View(a);
+            dot.setBackground(Ui.box(a, s.color, 0, 5));
+            item.addView(dot, new LinearLayout.LayoutParams(a.dp(8), a.dp(8)));
+            TextView name = Ui.label(a, s.label, 13, Ui.INK, false);
+            name.setSingleLine(true);
+            name.setPadding(a.dp(8), 0, 0, 0);
+            item.addView(name, new LinearLayout.LayoutParams(0, WRAP_C, 1f));
+            long mins = s.value / 60000L;
+            TextView time = Ui.label(a, Routine.formatDuration((int) mins), 12, Ui.MUTED, false);
+            time.setFontFeatureSettings("tnum");
+            item.addView(time);
+            TextView pct = Ui.label(a, Math.round(100f * mins / Math.max(1, total)) + "%", 12, Ui.MUTED, true);
+            pct.setFontFeatureSettings("tnum");
+            pct.setGravity(Gravity.END);
+            pct.setPadding(a.dp(8), 0, 0, 0);
+            item.addView(pct, new LinearLayout.LayoutParams(a.dp(40), WRAP_C));
+            legend.addView(item, Ui.wide(a, shown == 1 ? 0 : 6));
+        }
+        if (slices.size() > 6) legend.addView(Ui.label(a, "and " + (slices.size() - 6) + " more", 12, Ui.MUTED, false), Ui.wide(a, 4));
+        both.addView(legend, new LinearLayout.LayoutParams(0, WRAP_C, 1f));
+        card.addView(both, Ui.wide(a, 12));
+        todayBox.addView(card, Ui.wide(a, 12));
     }
 
     // ------------------------------------------------------------------ today: charts and app use
@@ -360,15 +513,23 @@ final class InsightsPage extends Page {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(18), a.dp(14), a.dp(18), a.dp(14));
-        card.setBackground(Ui.box(a, Ui.SURFACE, 0, 22));
+        card.setBackground(Ui.fluid ? Ui.box(a, Ui.SURFACE, Ui.EDGE, 20) : Ui.box(a, Ui.SURFACE, 0, 22));
         LinearLayout head = new LinearLayout(a);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.addView(Ui.eyebrow(a, title), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TypeStats.Summary sm = TypeStats.summary(lines);
+        if (Ui.fluid) {   // "Daily goals" and, under it, how many are completed
+            LinearLayout words = new LinearLayout(a);
+            words.setOrientation(LinearLayout.VERTICAL);
+            words.addView(Ui.label(a, title, 16, Ui.INK, true));
+            if (sm.goals > 0) words.addView(Ui.label(a, sm.met + " of " + sm.goals + " " + Lang.tr("completed"), 12, Ui.MUTED, false), Ui.wide(a, 2));
+            head.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        } else {
+            head.addView(Ui.eyebrow(a, title), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
         if (trailing != null) head.addView(trailing, new LinearLayout.LayoutParams(a.dp(34), a.dp(34)));
         card.addView(head);
-        TypeStats.Summary sm = TypeStats.summary(lines);
-        if (sm.goals > 0) {
+        if (sm.goals > 0 && !Ui.fluid) {
             LinearLayout top = new LinearLayout(a);
             top.setOrientation(LinearLayout.HORIZONTAL);
             top.setGravity(Gravity.CENTER_VERTICAL);
@@ -412,14 +573,32 @@ final class InsightsPage extends Page {
         details.setOrientation(LinearLayout.VERTICAL);
         if (l.hasGoal()) {
             // a goal is one slim line: a ring, the name, and "1h 20 of 2h"
-            top.addView(new GoalRing(a, 40, l.pct() / 100f, col, l.pct() + "", l.met()), new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
+            int ringDp = Ui.fluid ? 28 : 40;
+            top.addView(new GoalRing(a, ringDp, l.pct() / 100f, col, Ui.fluid ? "" : l.pct() + "", l.met()), new LinearLayout.LayoutParams(a.dp(ringDp), a.dp(ringDp)));
             LinearLayout words = new LinearLayout(a);
             words.setOrientation(LinearLayout.VERTICAL);
             words.setPadding(a.dp(12), 0, 0, 0);
-            words.addView(Ui.label(a, l.label() + (streak != null && streak > 0 ? "  🔥 " + streak : ""), 15, Ui.INK, true));
+            if (Ui.fluid) {   // "Morning Study · 2h", then how far it has got
+                words.addView(Ui.label(a, l.label() + "  \u00B7  " + Routine.formatDuration(l.goalMin), 15, Ui.INK, true));
+            } else {
+                words.addView(Ui.label(a, l.label() + (streak != null && streak > 0 ? "  🔥 " + streak : ""), 15, Ui.INK, true));
+            }
             words.addView(Ui.label(a, Routine.formatDuration(l.doneMin) + " of " + Routine.formatDuration(l.goalMin), 12,
                     l.met() ? Ui.TEAL_DARK : Ui.MUTED, l.met()), Ui.wide(a, 1));
             top.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (Ui.fluid && streak != null && streak > 0) {   // an amber flame and the days it has held
+                LinearLayout flame = new LinearLayout(a);
+                flame.setOrientation(LinearLayout.HORIZONTAL);
+                flame.setGravity(Gravity.CENTER_VERTICAL);
+                flame.setPadding(a.dp(8), a.dp(3), a.dp(10), a.dp(3));
+                flame.setBackground(Ui.box(a, Ui.night ? 0x26F59E0B : 0xFFFEF3C7, 0, 999));
+                flame.addView(new Glyph(a, Glyph.FLAME, Ui.AMBER), new LinearLayout.LayoutParams(a.dp(13), a.dp(13)));
+                TextView days = Ui.label(a, streak + "d", 12, Ui.AMBER, true);
+                days.setFontFeatureSettings("tnum");
+                days.setPadding(a.dp(4), 0, 0, 0);
+                flame.addView(days);
+                top.addView(flame);
+            }
             top.addView(arrow);
             box.addView(top);
         } else {

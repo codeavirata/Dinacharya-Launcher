@@ -31,7 +31,7 @@ final class Expander {
         final LinearLayout body;
         private final Context c;
         private final String key;
-        private final TextView arrow;
+        private final View arrow;
         private final TextView summaryView;
         private final LinearLayout headerRow;
         private Toggled listener;
@@ -76,10 +76,19 @@ final class Expander {
             words.addView(summaryView, Ui.wide(c, 2));
             row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-            arrow = Ui.label(c, "▾", 18, eyebrowColor, true);
-            arrow.setGravity(Gravity.CENTER);
-            arrow.setPadding(Ui.dp(c, 10), 0, Ui.dp(c, 2), 0);
-            row.addView(arrow, new LinearLayout.LayoutParams(Ui.dp(c, 40), ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (Ui.fluid) {   // Fluid Horizon: a thin chevron that turns over when the part opens
+                arrow = new Glyph(c, Glyph.CHEVRON_DOWN, mutedColor);
+                LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(Ui.dp(c, 22), Ui.dp(c, 22));
+                ap.leftMargin = Ui.dp(c, 10);
+                ap.rightMargin = Ui.dp(c, 4);
+                row.addView(arrow, ap);
+            } else {
+                TextView t = Ui.label(c, "▾", 18, eyebrowColor, true);
+                t.setGravity(Gravity.CENTER);
+                t.setPadding(Ui.dp(c, 10), 0, Ui.dp(c, 2), 0);
+                arrow = t;
+                row.addView(arrow, new LinearLayout.LayoutParams(Ui.dp(c, 40), ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
             root.addView(row, Ui.wide(c, 0));
 
             body = new LinearLayout(c);
@@ -135,11 +144,11 @@ final class Expander {
 
     /** A white card for one section, like {@link Ui#section}, whose heading opens and closes it. Returns the part; fill its body. */
     static Part card(Context c, LinearLayout page, String eyebrow, String title, String summary, String key, boolean openByDefault) {
-        Part p = new Part(c, eyebrow, title, summary, key, openByDefault, Ui.TEAL_DARK, Ui.INK, Ui.MUTED, 20);
+        Part p = new Part(c, eyebrow, title, summary, key, openByDefault, Ui.TEAL_DARK, Ui.INK, Ui.MUTED, Ui.fluid ? 18 : 20);
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(Ui.dp(c, 18), Ui.dp(c, 6), Ui.dp(c, 12), Ui.dp(c, 12));
-        card.setBackground(Ui.box(c, Ui.SURFACE, 0, 22));
+        card.setBackground(Ui.box(c, Ui.SURFACE, 0, Ui.cardRadius()));
         card.addView(p.root, Ui.wide(c, 0));
         page.addView(card, Ui.wide(c, 16));
         return p;

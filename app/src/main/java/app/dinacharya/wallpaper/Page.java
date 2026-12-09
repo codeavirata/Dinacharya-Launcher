@@ -3,6 +3,7 @@ package app.dinacharya.wallpaper;
 import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -51,6 +52,11 @@ abstract class Page {
     /** One line that says what the tab is for, or null for none. Shown once, after the first run, until the person closes it. */
     String hint() {
         return null;
+    }
+
+    /** The words behind the "?" of the tab's title in Fluid Horizon: what the tab is for. */
+    String helpText() {
+        return hint();
     }
 
     /** The tab came into view: shows its hint if it has one that was not closed yet. */
@@ -162,6 +168,22 @@ abstract class Page {
 
     /** A big page title with a smaller line under it. */
     protected void title(String big, String small) {
+        final String help = Ui.fluid ? helpText() : null;
+        if (help != null && !help.isEmpty()) {   // Fluid Horizon: a "?" at the right of the title says what the tab is for
+            LinearLayout row = new LinearLayout(a);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.addView(Ui.label(a, big, 28, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            Glyph q = new Glyph(a, Glyph.HELP, Ui.MUTED);
+            q.setContentDescription(Lang.tr("What is this?"));
+            q.setBackground(Ui.pressable(a, 0x00000000, 0, 22, Ui.RIPPLE));
+            q.setPadding(a.dp(6), a.dp(6), a.dp(6), a.dp(6));
+            q.setOnClickListener(v -> new DBuilder(a).setTitle(big).setMessage(help).setPositiveButton("Got it", null).show());
+            row.addView(q, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
+            body.addView(row);
+            if (small != null && !small.isEmpty()) body.addView(Ui.label(a, small, 14, Ui.MUTED, false), Ui.wide(a, 2));
+            return;
+        }
         body.addView(Ui.label(a, big, 28, Ui.INK, true));
         if (small != null && !small.isEmpty()) body.addView(Ui.label(a, small, 14, Ui.MUTED, false), Ui.wide(a, 2));
     }

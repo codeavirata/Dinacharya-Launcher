@@ -120,6 +120,10 @@ final class SettingsPage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings pro card", e);
         }
+        if (Ui.fluid) {
+            menuFluid();
+            return;
+        }
         LinearLayout home = Ui.section(a, body, "Home screen", null);
         a.mark("homeapp", home);   // for the guided walkthrough
         homeValue(home, Glyph.HOME, "Home app", "Make it your home app, and the wallpaper. You can switch back to your old one any time",
@@ -163,6 +167,102 @@ final class SettingsPage extends Page {
         itemAction(card3, Glyph.MAIL, "Send feedback", "Ideas, problems or questions, to the developer by email", this::feedback);
         itemAction(card3, Glyph.STAR, "Rate Dinacharya", "Give it a rating on Google Play", () -> RateApp.open(a));
         item(card3, Glyph.INFO, "About", "Version and developer", ABOUT);
+        a.addFooter(body);
+    }
+
+    // ------------------------------------------------------------------ the menu of Fluid Horizon
+
+    private static final int V_NONE = 0, V_PLAIN = 1, V_TEAL = 2, V_GREEN = 3, V_AMBER = 4;
+
+    /** A group of the menu: its small label above and a card with a hairline under each row. */
+    private LinearLayout group(String label) {
+        LinearLayout card = Ui.section(a, body, label, null);
+        card.setPadding(0, a.dp(2), 0, a.dp(2));
+        return card;
+    }
+
+    private Runnable openHome(final int section, final String card) {
+        return () -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
+                .putExtra(LauncherSettingsActivity.EXTRA_SECTION, section)
+                .putExtra(LauncherSettingsActivity.EXTRA_CARD, card));
+    }
+
+    /** "2 groups active" when locked groups are in force right now, otherwise nothing. */
+    private String groupsValue() {
+        try {
+            LauncherConfig cfg = LauncherStore.load(a);
+            int open = Pro.open(a);
+            int n = 0;
+            for (LauncherConfig.Group g : cfg.groups) if (LockRules.active(cfg, g, open)) n++;
+            return n == 0 ? "" : n == 1 ? "1 group active" : n + " groups active";
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
+    /** What the Alarms row says: Off, "On · Checklist ready", or what is still to fix. */
+    private String[] alarmsValue() {
+        try {
+            Routine r = a.routine();
+            if (!r.alarmOn) return new String[]{"Off", String.valueOf(V_PLAIN)};
+            int todo = 0;
+            for (AlarmHealth.Item it : AlarmHealth.check(a, r)) if (it.id != AlarmHealth.ON && it.state == AlarmHealth.NEEDED) todo++;
+            return todo == 0 ? new String[]{"On \u00B7 Checklist ready", String.valueOf(V_GREEN)}
+                    : new String[]{"On \u00B7 " + todo + (todo == 1 ? " thing to fix" : " things to fix"), String.valueOf(V_AMBER)};
+        } catch (RuntimeException e) {
+            return new String[]{"", String.valueOf(V_NONE)};
+        }
+    }
+
+    /**
+     * The Settings menu in Fluid Horizon: four groups, a row for each place, and the rows that only led to one more page folded into the
+     * page they belong to (App colours in the look picker, Hidden apps in the shortcuts, Features in Permissions, the tour in the guide).
+     */
+    private void menuFluid() {
+        LinearLayout home = group("Home screen");
+        a.mark("homeapp", home);   // for the guided walkthrough
+        boolean def = false;
+        try {
+            def = HomeRole.isDefault(a);
+        } catch (RuntimeException ignored) {
+            // not known: shown as not set
+        }
+        row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya" : "Not set", def ? V_TEAL : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
+        row(home, Glyph.PALETTE, "Home screen look", null, lookValue(), V_PLAIN, () -> show(LOOK));
+        row(home, Glyph.GRID, "Shortcuts & app list", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
+
+        LinearLayout focus = group("Focus and locks");
+        String held = groupsValue();
+        row(focus, Glyph.LOCK, "Focus and locks", null, held, held.isEmpty() ? V_NONE : V_TEAL,
+                openHome(LauncherSettingsActivity.SEC_FOCUS, null));
+
+        LinearLayout phone = group("Alarms and phone");
+        String[] al = alarmsValue();
+        row(phone, Glyph.ALARM, "Alarms", null, al[0], Integer.parseInt(al[1]), () -> show(ALARMS));
+        row(phone, Glyph.SHIELD, "Permissions & features", null, null, V_NONE, () -> show(PERMISSIONS));
+
+        LinearLayout general = group("General");
+        row(general, Glyph.GLOBE, "Language", null, languageSummary(), V_PLAIN, () -> LanguageDialog.show(a, Ui.dialogTheme()));
+        row(general, Glyph.WAND, "Guided walkthrough", null, null, V_NONE, a::startWalkthrough);
+        a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
+        row(general, Glyph.GIFT, "Invite friends", null, "Earn Pro", V_AMBER, () -> a.startActivity(new Intent(a, InviteActivity.class)));
+        row(general, Glyph.INFO, "Feature guide", null, null, V_NONE, () -> show(GUIDE));
+        row(general, Glyph.HELP, "Help and problem report", null, null, V_NONE, () -> show(HELP));
+        try {
+            if (Ads.wanted(a) && Ads.get().privacyOptionsRequired()) {
+                row(general, Glyph.SHIELD, "Ad privacy choices", null, null, V_NONE, () -> Ads.get().showPrivacyOptions(a));
+            }
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "settings ad privacy row", e);
+        }
+        general.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        View share = Ui.toggle(a, "Share anonymous usage numbers (no names, apps or routines)", Telemetry.enabled(a),
+                (sw, on) -> Telemetry.setEnabled(a, on));
+        share.setPadding(a.dp(16), a.dp(6), a.dp(16), a.dp(6));
+        general.addView(share, Ui.wide(a, 0));
+        row(general, Glyph.MAIL, "Send feedback", null, null, V_NONE, this::feedback);
+        row(general, Glyph.STAR, "Rate Dinacharya", null, null, V_NONE, () -> RateApp.open(a));
+        row(general, Glyph.INFO, "About", null, null, V_NONE, () -> show(ABOUT));
         a.addFooter(body);
     }
 
@@ -231,13 +331,21 @@ final class SettingsPage extends Page {
      * and the long explanation is on the page it opens) or a short value on the right, and a chevron.
      */
     private void row(LinearLayout parent, int icon, String title, String sub, String value, final Runnable action) {
+        row(parent, icon, title, sub, value, -1, action);
+    }
+
+    /** The same with the look of the value chosen: V_PLAIN words, or a teal, green or amber pill. */
+    private void row(LinearLayout parent, int icon, String title, String sub, String value, int kind, final Runnable action) {
         boolean compact = Ui.fluid;
+        if (compact && parent.getChildCount() > 0) {   // a hairline between two rows of a card
+            parent.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        }
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(a.dp(compact ? 52 : 0));
-        row.setPadding(a.dp(4), a.dp(compact ? 6 : 10), a.dp(4), a.dp(compact ? 6 : 10));
-        row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 14, Ui.RIPPLE));
+        row.setPadding(a.dp(compact ? 16 : 4), a.dp(compact ? 6 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 6 : 10));
+        row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, compact ? 0 : 14, Ui.RIPPLE));
         Glyph g = new Glyph(a, icon, compact ? Ui.MUTED : Ui.TEAL_DARK);
         if (!compact) {
             g.setBackground(Ui.box(a, Ui.TONAL, 0, 14));
@@ -246,17 +354,29 @@ final class SettingsPage extends Page {
         row.addView(g, new LinearLayout.LayoutParams(a.dp(compact ? 26 : 42), a.dp(compact ? 26 : 42)));
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.setPadding(a.dp(compact ? 12 : 14), 0, a.dp(6), 0);
-        words.addView(Ui.label(a, title, compact ? 15.5f : 16, Ui.INK, !compact));
+        words.setPadding(a.dp(compact ? 16 : 14), 0, a.dp(6), 0);
+        words.addView(Ui.label(a, title, compact ? 16.5f : 16, Ui.INK, !compact));
         if (sub != null && !sub.isEmpty() && !compact) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
         else if (sub != null && !sub.isEmpty() && value == null) words.addView(Ui.label(a, sub, 12.5f, Ui.MUTED, false), Ui.wide(a, 1));
         row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (value != null && !value.isEmpty()) {
-            boolean pill = value.indexOf('\u00B7') < 0 && value.length() < 18;
-            TextView v = Ui.label(a, value, 13, pill ? Ui.TEAL_DARK : Ui.MUTED, false);
+            if (kind < 0) kind = value.indexOf('\u00B7') < 0 && value.length() < 18 ? V_TEAL : V_PLAIN;
+            boolean pill = kind >= V_TEAL;
+            int ink = Ui.MUTED, fill = 0;
+            if (kind == V_TEAL) {
+                ink = Ui.night ? 0xFF38C8B8 : 0xFF0F766E;
+                fill = Ui.night ? 0xFF163233 : 0xFFE6F4F1;
+            } else if (kind == V_GREEN) {
+                ink = Ui.night ? 0xFF5BC57F : 0xFF15803D;
+                fill = Ui.night ? 0xFF1D322B : 0xFFDCFCE7;
+            } else if (kind == V_AMBER) {
+                ink = Ui.night ? 0xFFF0B048 : 0xFFB45309;
+                fill = Ui.night ? 0xFF37301E : 0xFFFEF3C7;
+            }
+            TextView v = Ui.label(a, value, compact ? 14 : 13, ink, false);
             if (pill) {
-                v.setPadding(a.dp(10), a.dp(3), a.dp(10), a.dp(3));
-                v.setBackground(Ui.box(a, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 14));
+                v.setPadding(a.dp(12), a.dp(5), a.dp(12), a.dp(5));
+                v.setBackground(Ui.box(a, fill, 0, 999));
             }
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             vl.rightMargin = a.dp(6);
@@ -264,7 +384,7 @@ final class SettingsPage extends Page {
         }
         row.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
         row.setOnClickListener(v -> run(action, title));
-        parent.addView(row, Ui.wide(a, 2));
+        parent.addView(row, Ui.wide(a, compact ? 0 : 2));
     }
 
     /** "‹ Settings" and the page title. */
@@ -494,6 +614,11 @@ final class SettingsPage extends Page {
 
         // The background behind the schedule: Simple (free), Day sky and Scenic (Pro)
         bgPicker = new BackgroundPicker(a, Ui.section(a, lookBox, "Background", null));
+        if (Ui.fluid) {   // the colours of the whole app are chosen here too, in Fluid Horizon
+            LinearLayout appCols = Ui.section(a, lookBox, "App colours", null);
+            appCols.setPadding(0, a.dp(2), 0, a.dp(2));
+            row(appCols, Glyph.PALETTE, "App colours", null, coloursName(Ui.chosenColours(a)), V_PLAIN, () -> show(COLOURS));
+        }
 
         // ---- Display: what the home screen shows, and its spacing
         LinearLayout show = Ui.section(a, displayBox, "On the home screen", null);
@@ -675,9 +800,9 @@ final class SettingsPage extends Page {
                 : "No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, colours", 13, soft, false), Ui.wide(a, 3));
         card.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (Ui.fluid && !owned) {   // Fluid Horizon: the star, and a white "See Pro" pill
-            Glyph star = new Glyph(a, Glyph.STAR, 0xFFF59E0B);
-            card.addView(star, 0, new LinearLayout.LayoutParams(a.dp(30), a.dp(30)));
-            words.setPadding(a.dp(12), 0, a.dp(8), 0);
+            Glyph star = new Glyph(a, Glyph.CROWN, 0xFFF59E0B);
+            card.addView(star, 0, new LinearLayout.LayoutParams(a.dp(34), a.dp(34)));
+            words.setPadding(a.dp(14), 0, a.dp(8), 0);
             TextView see = Ui.label(a, "See Pro \u203A", 14, 0xFF111827, true);
             see.setGravity(Gravity.CENTER);
             see.setPadding(a.dp(14), a.dp(9), a.dp(14), a.dp(9));
@@ -724,6 +849,12 @@ final class SettingsPage extends Page {
             battery = pm != null && pm.isIgnoringBatteryOptimizations(a.getPackageName());
         } catch (RuntimeException ignored) {
             // assume no
+        }
+        if (Ui.fluid) {   // what Dinacharya does, with the permission each feature needs, is chosen here
+            LinearLayout feats = Ui.section(a, body, "Features", null);
+            feats.setPadding(0, a.dp(2), 0, a.dp(2));
+            row(feats, Glyph.CHECKLIST, "Choose what Dinacharya does", null, null, V_NONE,
+                    () -> a.startActivity(new Intent(a, SetupActivity.class).putExtra(SetupActivity.EXTRA_REVIEW, true)));
         }
         LinearLayout card = Ui.section(a, body, "This phone", null);
         perm(card, "Usage access", "Phone use on the home screen and in reports.", usage, () -> openUsageAccess());

@@ -13,7 +13,7 @@ final class Glyph extends View {
     static final int HOME = 0, ROUTINE = 1, CHART = 2, CLOUD = 3, GEAR = 4, PALETTE = 5, BELL = 6, SHIELD = 7,
             HELP = 8, INFO = 9, PERSON = 10, TARGET = 11, CHEVRON = 12, GLOBE = 13, STAR = 14, MAIL = 15,
             LOCK = 16, CROWN = 17, SUNRISE = 18, CALENDAR = 19, HOURGLASS = 20, BOOK = 21, CHECKLIST = 22, TIMER = 23, CHECK = 24,
-            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35;
+            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
@@ -464,6 +464,52 @@ final class Glyph extends View {
                 a.moveTo(6, 9.5f);
                 a.lineTo(12, 15.5f);
                 a.lineTo(18, 9.5f);
+                c.drawPath(a, p);
+                break;
+            case FLAME:   // a flame: a drop with a flick at the top and a smaller flame inside
+                fill();
+                a.reset();
+                a.moveTo(12.4f, 2.8f);
+                a.cubicTo(13.2f, 6.4f, 18.6f, 8.6f, 18.6f, 14.6f);
+                a.cubicTo(18.6f, 18.4f, 15.6f, 21.2f, 12, 21.2f);
+                a.cubicTo(8.4f, 21.2f, 5.4f, 18.4f, 5.4f, 14.8f);
+                a.cubicTo(5.4f, 12.2f, 6.8f, 10.6f, 8, 9.4f);
+                a.cubicTo(8.2f, 11.2f, 9, 12.2f, 10, 12.6f);
+                a.cubicTo(9.4f, 8.6f, 10.6f, 5.2f, 12.4f, 2.8f);
+                a.close();
+                c.drawPath(a, p);
+                break;
+            case GRID:   // nine dots in three rows
+                fill();
+                for (int gx = 0; gx < 3; gx++) for (int gy = 0; gy < 3; gy++) c.drawCircle(6.2f + gx * 5.8f, 6.2f + gy * 5.8f, 1.7f, p);
+                break;
+            case WAND:   // a wand with a few small stars
+                stroke(3.4f);
+                c.drawLine(5.2f, 18.8f, 13.6f, 10.4f, p);
+                stroke(1.6f);
+                c.drawLine(17.6f, 3.2f, 17.6f, 8.2f, p);
+                c.drawLine(15.1f, 5.7f, 20.1f, 5.7f, p);
+                c.drawLine(6.2f, 3.6f, 6.2f, 7.2f, p);
+                c.drawLine(4.4f, 5.4f, 8f, 5.4f, p);
+                c.drawLine(19.8f, 13f, 19.8f, 16.4f, p);
+                c.drawLine(18.1f, 14.7f, 21.5f, 14.7f, p);
+                break;
+            case GIFT:   // a box with a lid, a ribbon and a bow
+                r.set(3.6f, 9f, 20.4f, 12.6f);
+                c.drawRoundRect(r, 1.4f, 1.4f, p);
+                a.reset();
+                a.moveTo(5.2f, 12.6f);
+                a.lineTo(5.2f, 19.6f);
+                a.lineTo(18.8f, 19.6f);
+                a.lineTo(18.8f, 12.6f);
+                c.drawPath(a, p);
+                c.drawLine(12, 9f, 12, 19.6f, p);
+                a.reset();
+                a.moveTo(12, 9f);
+                a.cubicTo(9.2f, 9f, 7.6f, 7.2f, 8.4f, 5.6f);
+                a.cubicTo(9.4f, 4f, 12, 5.8f, 12, 9f);
+                a.cubicTo(12, 5.8f, 14.6f, 4f, 15.6f, 5.6f);
+                a.cubicTo(16.4f, 7.2f, 14.8f, 9f, 12, 9f);
                 c.drawPath(a, p);
                 break;
             case CHEVRON:

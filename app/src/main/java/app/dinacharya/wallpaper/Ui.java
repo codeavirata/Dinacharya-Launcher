@@ -276,7 +276,7 @@ final class Ui {
         if (fluid) {   // Fluid Horizon: dark charcoal into deep teal, white words
             GradientDrawable f = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0xFF111827, 0xFF0F524C});
             f.setCornerRadius(dp(c, radiusDp));
-            f.setStroke(Math.max(1, dp(c, 1)), 0x33FFFFFF);
+            f.setStroke(Math.max(1, dp(c, 1)), 0x662DD4BF);
             return f;
         }
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,

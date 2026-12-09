@@ -69,14 +69,44 @@ public class LauncherSettingsActivity extends LangActivity {
         root.setOrientation(LinearLayout.VERTICAL);
 
         TextView back = Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
-        back.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 4));
-        back.setOnClickListener(v -> goBack());
-        backView = back;
-        root.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", Ui.fluid ? 26 : 22, Ui.INK, true);
-        title.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 8));
+        if (Ui.fluid) {   // Fluid Horizon: a back arrow, the title, and a "?" in one row
+            LinearLayout bar = new LinearLayout(this);
+            bar.setOrientation(LinearLayout.HORIZONTAL);
+            bar.setGravity(Gravity.CENTER_VERTICAL);
+            bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 6));
+            back.setText("\u2190");
+            back.setTextSize(26);
+            back.setTextColor(Ui.INK);
+            back.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
+            back.setGravity(Gravity.CENTER);
+            back.setBackground(Ui.pressable(this, 0x00000000, 0, 22, Ui.RIPPLE));
+            back.setOnClickListener(v -> goBack());
+            bar.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
+            title.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
+            bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (section == SEC_FOCUS) {
+                Glyph q = new Glyph(this, Glyph.HELP, Ui.MUTED);
+                q.setContentDescription(Lang.tr("What is this?"));
+                q.setBackground(Ui.pressable(this, 0x00000000, 0, 22, Ui.RIPPLE));
+                q.setPadding(Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6));
+                q.setOnClickListener(v -> new DBuilder(this, Ui.dialogTheme()).setTitle("Focus and locks")
+                        .setMessage("Decide which apps can interrupt your day. An app pause makes you wait a moment before an app opens. "
+                                + "A locked group closes a set of apps for the hours you choose. Library and Quiet mode keep the phone calm, "
+                                + "and phone use in slots shows when you pick the phone up during a slot.")
+                        .setPositiveButton("Got it", null).show());
+                bar.addView(q, new LinearLayout.LayoutParams(Ui.dp(this, 42), Ui.dp(this, 42)));
+            }
+            root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else {
+            back.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 4));
+            back.setOnClickListener(v -> goBack());
+            root.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            title.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 8));
+            root.addView(title);
+        }
+        backView = back;
         titleView = title;
-        root.addView(title);
 
         sv = new ScrollView(this);
         body = new LinearLayout(this);
@@ -333,6 +363,22 @@ public class LauncherSettingsActivity extends LangActivity {
 
     // ------------------------------------------------------------------ the focus page: overview and sections
 
+    /** What the way back says: its words, or in Fluid Horizon an arrow that says them to a screen reader. */
+    private void setBackLabel(String words) {
+        if (Ui.fluid) backView.setContentDescription(Lang.tr(words.replace("\u2039", "").trim()));
+        else backView.setText(Lang.tr(words));
+    }
+
+    /** The names of the four sections in Fluid Horizon (a locked group is always called so). */
+    private static String fluidTitle(String id) {
+        switch (id) {
+            case "pauses": return "App pauses";
+            case "locks": return "Locked groups";
+            case "quiet": return "Library & Quiet";
+            default: return "Phone use in slots";
+        }
+    }
+
     /** The name of a section of the focus page, as on its tile and as the heading of its page. */
     private String sectionTitle(String id, int open) {
         switch (id) {
@@ -378,12 +424,11 @@ public class LauncherSettingsActivity extends LangActivity {
             top.addView(gap, new LinearLayout.LayoutParams(0, 1, 1f));
             top.addView(new Glyph(this, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
             t.addView(top);
-            t.addView(Ui.label(this, title, 16, Ui.INK, true), Ui.wrap(this, 14));
-            boolean on = chip.startsWith("Library on") || chip.endsWith("group") || chip.endsWith("groups") || "On".equals(chip);
-            TextView state = Ui.label(this, (on ? "\u25CF " : "") + chip, 13, "Pro".equals(chip) ? Ui.AMBER : Ui.MUTED, false);
-            t.addView(state, Ui.wide(this, 3));
+            t.addView(Ui.label(this, fluidTitle(id), 17, Ui.INK, true), Ui.wrap(this, 14));
+            LinearLayout state = fluidState(id, chip);
+            t.addView(state, Ui.wide(this, 4));
             t.setMinimumHeight(Ui.dp(this, 126));
-            t.setContentDescription(Lang.tr(title) + ", " + Lang.tr(chip));
+            t.setContentDescription(Lang.tr(fluidTitle(id)) + ", " + Lang.tr(fluidStateWords(id, chip)));
             t.setOnClickListener(v -> {
                 detailId = id;
                 fromOverview = true;
@@ -414,13 +459,109 @@ public class LauncherSettingsActivity extends LangActivity {
         return t;
     }
 
+    /** The state of a tile in plain words, for a screen reader. */
+    private String fluidStateWords(String id, String chip) {
+        switch (id) {
+            case "pauses": return chip + (anyStrictPause() ? ", Strict" : "");
+            case "locks": return chip + (anyLockHolds() ? ", Active" : "");
+            case "quiet": return "Library on".equals(chip) ? "Library mode on" : chip;
+            default: return "On".equals(chip) ? "On, " + useActivities() + (useActivities() == 1 ? " activity" : " activities") : chip;
+        }
+    }
+
+    private boolean anyStrictPause() {
+        for (LauncherConfig.Rule r : cfg.rules) if (r.mode == LauncherConfig.RULE_STRICT) return true;
+        return false;
+    }
+
+    private boolean anyLockHolds() {
+        int open = Pro.open(this);
+        for (LauncherConfig.Group g : cfg.groups) if (LockRules.active(cfg, g, open)) return true;
+        return false;
+    }
+
+    private int useActivities() {
+        int n = 0;
+        for (List<String> l : cfg.typeApps.values()) if (l != null && !l.isEmpty()) n++;
+        return n;
+    }
+
+    /** The line under a tile's name: the count, then a "Strict" chip, a dot and "Active", or "On · 4 activities". */
+    private LinearLayout fluidState(String id, String chip) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        String first = chip;
+        boolean dotFirst = false;
+        String second = null;
+        boolean strictChip = false;
+        switch (id) {
+            case "pauses":
+                strictChip = anyStrictPause();
+                break;
+            case "locks":
+                if (anyLockHolds()) second = "Active";
+                break;
+            case "quiet":
+                if ("Library on".equals(chip)) {
+                    first = "Library mode on";
+                    dotFirst = true;
+                }
+                break;
+            default:
+                if ("On".equals(chip)) {
+                    int n = useActivities();
+                    if (n > 0) second = n == 1 ? "1 activity" : n + " activities";
+                }
+                break;
+        }
+        if (dotFirst) row.addView(dot(), dotParams(0, 8));
+        TextView a1 = Ui.label(this, first, 14, "Pro".equals(chip) ? Ui.AMBER : Ui.MUTED, false);
+        a1.setFontFeatureSettings("tnum");
+        row.addView(a1);
+        if (strictChip || second != null) {
+            TextView sep = Ui.label(this, "\u00B7", 14, Ui.MUTED, false);
+            sep.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), 0);
+            if (!strictChip) row.addView(sep);
+            else {
+                TextView pill = Ui.label(this, "Strict", 13, Ui.MUTED, false);
+                pill.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+                pill.setBackground(Ui.box(this, Ui.TONAL, 0, 9));
+                LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                pl.leftMargin = Ui.dp(this, 6);
+                row.addView(pill, pl);
+            }
+        }
+        if (second != null) {
+            if ("Active".equals(second)) row.addView(dot(), dotParams(0, 6));
+            TextView a2 = Ui.label(this, second, 14, Ui.MUTED, false);
+            a2.setFontFeatureSettings("tnum");
+            row.addView(a2);
+        }
+        return row;
+    }
+
+    private View dot() {
+        View d = new View(this);
+        d.setBackground(Ui.box(this, Ui.TEAL_DARK, 0, 5));
+        return d;
+    }
+
+    private LinearLayout.LayoutParams dotParams(int leftDp, int rightDp) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(this, 9), Ui.dp(this, 9));
+        p.leftMargin = Ui.dp(this, leftDp);
+        p.rightMargin = Ui.dp(this, rightDp);
+        return p;
+    }
+
     /** Four tiles with their state, today's count, and a way to add a locked group. */
     private void showOverview(int open) {
-        backView.setText(Lang.tr("‹  Back"));
+        setBackLabel("‹  Back");
         titleView.setText(Lang.tr("Focus and locks"));
         body.addView(note(Ui.fluid ? "Manage boundaries, app limits, and quiet hours" : "Decide which apps can interrupt your day."), Ui.wide(this, 2));
         String[] ids = {"pauses", "locks", "quiet", "use"};
-        int[] glyphs = {Glyph.TARGET, Glyph.SHIELD, Glyph.BELL, Glyph.ROUTINE};
+        int[] glyphs = Ui.fluid ? new int[]{Glyph.HOURGLASS, Glyph.LOCK, Glyph.BOOK, Glyph.CHECKLIST}
+                : new int[]{Glyph.TARGET, Glyph.SHIELD, Glyph.BELL, Glyph.ROUTINE};
         String[] about = {"A short wait before apps open", "Lock apps for a time", "Library mode, and quiet rules for the ringer",
                 "See when you pick up the phone during a slot"};
         LinearLayout grid = new LinearLayout(this);
@@ -443,8 +584,8 @@ public class LauncherSettingsActivity extends LangActivity {
     /** One section on a page of its own: the card built for it, opened, with its heading as the page title. */
     private void showSection(int idx, int open) {
         String id = cardIds.get(idx);
-        backView.setText(Lang.tr(fromOverview ? "‹  Focus and locks" : "‹  Back"));
-        titleView.setText(Lang.tr(sectionTitle(id, open)));
+        setBackLabel(fromOverview ? "‹  Focus and locks" : "‹  Back");
+        titleView.setText(Lang.tr(Ui.fluid ? fluidTitle(id) : sectionTitle(id, open)));
         // The card's own frame, found from the card itself: it does not depend on how many views the page holds before it. It is taken
         // out of the page it stands in (the one the four sections were built in; `host` is the page body again by now, so it is not the
         // place to take it from) and put on the body.
@@ -930,15 +1071,37 @@ public class LauncherSettingsActivity extends LangActivity {
             CrashLog.note(this, "home screen today", e);
         }
         if (Ui.fluid) {   // Fluid Horizon: a summary card with a shield, then the teal button
-            LinearLayout sum = Ui.section(this, body, "Today's summary", null);
+            LinearLayout sum = new LinearLayout(this);
+            sum.setOrientation(LinearLayout.VERTICAL);
+            sum.setPadding(Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16));
+            sum.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, 20));
+            sum.addView(Ui.eyebrow(this, "Today's summary"));
+            body.addView(sum, Ui.wide(this, 16));
             LinearLayout line = new LinearLayout(this);
             line.setOrientation(LinearLayout.HORIZONTAL);
             line.setGravity(Gravity.CENTER_VERTICAL);
-            line.setPadding(Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 8));
-            line.addView(new Glyph(this, Glyph.SHIELD, Ui.TEAL_DARK), new LinearLayout.LayoutParams(Ui.dp(this, 26), Ui.dp(this, 26)));
-            String words = pauses == 0 ? "No pauses so far today"
-                    : "Went back " + times(back) + "  \u00B7  Opened anyway " + times(opened);
-            TextView tv = Ui.label(this, words, 15, Ui.INK, false);
+            line.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 2));
+            line.addView(new Glyph(this, Glyph.SHIELD, Ui.TEAL_DARK), new LinearLayout.LayoutParams(Ui.dp(this, 28), Ui.dp(this, 28)));
+            // "Went back **6 times** · Opened anyway **1 time**": the counts stand out, the words are a little softer
+            int soft = Ui.night ? 0xFFCBD5E1 : 0xFF374151;
+            String w1 = Lang.tr("Went back") + " ", c1 = times(back), w2 = "  \u00B7  " + Lang.tr("Opened anyway") + " ", c2 = times(opened);
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder();
+            if (pauses == 0) {
+                sb.append(Lang.tr("No pauses so far today"));
+            } else {
+                sb.append(w1);
+                int a0 = sb.length();
+                sb.append(Lang.tr(c1));
+                sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), a0, sb.length(), 0);
+                sb.setSpan(new android.text.style.ForegroundColorSpan(Ui.INK), a0, sb.length(), 0);
+                sb.append(w2);
+                int b0 = sb.length();
+                sb.append(Lang.tr(c2));
+                sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), b0, sb.length(), 0);
+                sb.setSpan(new android.text.style.ForegroundColorSpan(Ui.INK), b0, sb.length(), 0);
+            }
+            TextView tv = Ui.label(this, "", 16, soft, false);
+            tv.setText(sb);
             tv.setPadding(Ui.dp(this, 12), 0, 0, 0);
             line.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             sum.addView(line);
