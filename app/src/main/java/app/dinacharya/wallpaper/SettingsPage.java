@@ -671,6 +671,18 @@ final class SettingsPage extends Page {
 
         // ---- Display: what the home screen shows, and its spacing
         LinearLayout show = Ui.section(a, displayBox, "On the home screen", null);
+        if (Ui.fluid) {   // Fluid Horizon has two layouts of the home screen: your day as a timeline, or along a sun arc
+            show.addView(Ui.label(a, "Layout", 13, Ui.MUTED, true), Ui.wrap(a, 0));
+            Segmented layoutSeg = new Segmented(a, SunRules.LAYOUT_NAMES);
+            layoutSeg.pick(DayBackground.layout(a), false);
+            layoutSeg.setListener(i -> {
+                DayBackground.saveLayout(a, i);
+                a.previewChanged();   // the preview at the top of the page shows it now
+            });
+            show.addView(layoutSeg, Ui.wide(a, 8));
+            show.addView(Ui.label(a, "Choose how the Fluid Horizon home screen is laid out: your day as a timeline, or along a sun arc.",
+                    12, Ui.MUTED, false), Ui.wide(a, 10));
+        }
         show.addView(Ui.toggle(a, "24-hour clock", r.fmt24, (b, on) -> {
             r.fmt24 = on;
             a.persist();

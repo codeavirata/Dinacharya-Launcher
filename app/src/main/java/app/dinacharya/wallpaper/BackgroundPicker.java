@@ -144,6 +144,7 @@ final class BackgroundPicker {
         Bitmap b = Bitmap.createBitmap(TW, TH, Bitmap.Config.ARGB_8888);
         PosterRenderer poster = new PosterRenderer();
         poster.setStyle(style);
+        poster.setLayout(DayBackground.layout(c));
         poster.drawLive(new Canvas(b), TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), Store.zone(), systemNight, null,
                 Store.posterExtras(c, r));
         return b;

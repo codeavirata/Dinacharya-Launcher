@@ -147,6 +147,7 @@ final class PosterView extends View {
             Routine routine = routine();
             long now = System.currentTimeMillis();
             renderer.setStyle(DayBackground.effective(getContext()));   // Simple, unless a Pro background is chosen and open
+            renderer.setLayout(DayBackground.layout(getContext()));   // Fluid Horizon: the timeline or the sun arc
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
                     night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));

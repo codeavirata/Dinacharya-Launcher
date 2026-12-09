@@ -23,6 +23,17 @@ final class DayBackground {
         Store.prefs(c).edit().putInt(DaySky.K_STYLE, style).apply();
     }
 
+    /** Which layout the Fluid Horizon home screen has (the timeline, or the sun arc); kept on the phone like the look. */
+    static int layout(Context c) {
+        int v = Store.prefs(c).getInt(SunRules.K_LAYOUT, SunRules.LAYOUT_DEFAULT);
+        return SunRules.validLayout(v) ? v : SunRules.LAYOUT_DEFAULT;
+    }
+
+    static void saveLayout(Context c, int layout) {
+        if (!SunRules.validLayout(layout)) return;
+        Store.prefs(c).edit().putInt(SunRules.K_LAYOUT, layout).apply();
+    }
+
     /** True when {@code style} may be used now. */
     static boolean allowed(Context c, int style) {
         return DaySky.allowed(style, Pro.has(c, DayPass.DAY_SKY), Pro.has(c, DayPass.DAY_SCENIC));

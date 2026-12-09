@@ -292,6 +292,7 @@ public class PosterWallpaperService extends WallpaperService {
                     Routine r = Store.load(PosterWallpaperService.this);
                     long now = System.currentTimeMillis();
                     renderer.setStyle(DayBackground.effective(PosterWallpaperService.this));   // Simple, unless a Pro background is chosen and open
+                    renderer.setLayout(DayBackground.layout(PosterWallpaperService.this));   // Fluid Horizon: the timeline or the sun arc
                     renderer.drawLive(canvas, width, height, r, Store.overrides(PosterWallpaperService.this, r), now,
                             Store.zone(), systemIsNight(), r.showScreen ? ScreenTime.last : null,
                             Store.posterExtras(PosterWallpaperService.this, r));

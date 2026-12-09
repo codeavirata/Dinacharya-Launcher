@@ -1046,6 +1046,13 @@ final class PosterRenderer {
         style = DaySky.valid(s) ? s : DaySky.SIMPLE;
     }
 
+    /** The layout of the Fluid Horizon home screen: the timeline (the default) or the sun arc. Other looks ignore it. */
+    private int layout = SunRules.LAYOUT_DEFAULT;
+
+    void setLayout(int l) {
+        layout = SunRules.validLayout(l) ? l : SunRules.LAYOUT_DEFAULT;
+    }
+
     /**
      * The poster on a Day sky or Scenic background. The same day, the same to-do and phone-use lines, tags and notes as the flat poster; only
      * the look differs. It is drawn in the units of the approved design (390 wide) on a canvas scaled to the screen.
@@ -1150,6 +1157,10 @@ final class PosterRenderer {
         try {
             c.scale(k, k);
             fluidScene.draw(c, DaySky.W, hh, dark);
+            if (layout == SunRules.SUN_ARC) {
+                sunScreen(c, hh, dy, r, day, change, cal, nowMin, screen);
+                return;
+            }
             Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
             float stripEnd = fluidHeader(c, hh, dy, r, cal, nowMin, head.adjusted, screen);
             fluidScrubber(c, hh, nowMin);
@@ -1183,6 +1194,256 @@ final class PosterRenderer {
         } finally {
             c.restoreToCount(keep);
         }
+    }
+
+    // ------------------------------------------------------------------ Fluid Horizon: the sun arc layout
+
+    /**
+     * The sun arc layout (see {@link SunRules}): the phone-use pill, the clock and the date, a shallow arc with the sun on it, and under it a
+     * rail with one entry for each slot. The same day, to-do and phone-use lines as the timeline; the to-dos and the other things of the slot
+     * going on are on the quick card that opens from its entry, as they are on the timeline.
+     */
+    private void sunScreen(Canvas c, float hh, float dy, Routine r, Plan.DayPlan day, Plan.Transition change, Calendar cal, int nowMin,
+                           ScreenTime.Result screen) {
+        Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
+        sunHeader(c, hh, dy, r, cal, nowMin, head.adjusted, screen);
+        final float endY = hh * SunRules.ARC_END + dy;
+        sunArc(c, endY, nowMin);
+
+        final float extra = hh * (r.bottomPct - 9) / 100f;
+        final float creditBase = hh - 27.4f - Math.max(0f, extra);
+        float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f);
+        if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f);
+        final float top = endY + SunRules.FIRST_GAP;
+        final float last = bottom - SunRules.TITLE_DROP - 4f;   // the lowest a node may be: its name hangs under it
+        if (change == null) {
+            sunList(c, top, last, day.sc, r, day.cur, day.tt, true);
+        } else {
+            float span = (bottom - top) + 8f;
+            float shift = change.progress * span;
+            int clip = c.save();
+            c.clipRect(0, top - 22f, DaySky.W, bottom + 4f);
+            c.save();
+            c.translate(0, -shift);
+            sunList(c, top, last, day.sc, r, day.cur, day.tt, true);
+            c.restore();
+            c.save();
+            c.translate(0, span - shift);
+            Plan.DayPlan nx = change.to;
+            sunList(c, top, last, nx.sc, nx.routine, nx.cur, nx.tt, false);
+            c.restore();
+            c.restoreToCount(clip);
+        }
+        if (r.showMark) fluidCredit(c, creditBase);
+    }
+
+    /** The clock and the date on the left, and the pill with the phone use so far on the right. */
+    private void sunHeader(Canvas c, float hh, float dy, Routine r, Calendar cal, int nowMin, boolean adjusted, ScreenTime.Result screen) {
+        final float left = FluidRules.HEAD_LEFT;
+        final Locale loc = Lang.locale();
+        final float clockBase = hh * SunRules.CLOCK_BASE + dy;
+        float px = left;
+        if (adjusted) px += pill(c, "ADJUSTED FOR TODAY", px, clockBase - 52f, 6.8f, skyQ.accText, skyPal, false) + 4f;
+        if (live.libraryEndMs > 0) pill(c, "LIBRARY MODE", px, clockBase - 52f, 6.8f, skyQ.accText, skyPal, false);
+        if (r.showClock) {
+            String full = Routine.formatTime(nowMin, r.fmt24);
+            int sp = full.indexOf(' ');
+            String digits = sp > 0 ? full.substring(0, sp) : full;
+            String ap = sp > 0 ? full.substring(sp + 1) : null;
+            float dw = text(c, digits, left, clockBase, SunRules.CLOCK_SIZE, skyQ.ink, LIGHT, Paint.Align.LEFT, -0.03f);
+            if (ap != null) text(c, ap, left + dw + 6f, clockBase, 15f, skyQ.accText, BOLD, Paint.Align.LEFT, 0.06f);
+        }
+        String date = new SimpleDateFormat("EEE, d MMM", loc).format(cal.getTime());
+        text(c, date, left, hh * SunRules.DATE_BASE + dy, SunRules.DATE_SIZE, skyQ.mut, REG, Paint.Align.LEFT, 0f);
+        if (r.showScreen && screen != null) sunPill(c, hh * SunRules.PILL_TOP + dy, screen, nowMin / 60);
+    }
+
+    /** The glass pill at the top right: "Phone use" over the total, and a bar for each of the 24 hours (a dot for an hour with none). */
+    private void sunPill(Canvas c, float top, ScreenTime.Result s, int nowHour) {
+        final DaySky.Panel q = skyQ;
+        final float h = SunRules.PILL_H;
+        final float right = DaySky.W - SunRules.PILL_RIGHT_GAP;
+        final String total = fluidDur((int) Math.round(s.totalMs / 60000.0));
+        float lw = measure("Phone use", SunRules.PILL_LABEL, REG, 0f);
+        float vw = plain(null, total, 0, 0, SunRules.PILL_VALUE, 0, BOLD, 0f);
+        final float bars = 23 * SunRules.BAR_STEP + SunRules.BAR_W;
+        final float width = SunRules.PILL_PAD + Math.max(lw, vw) + SunRules.PILL_PAD + bars + SunRules.PILL_PAD;
+        final float left = right - width;
+        glass(c, left, top, right, top + h, h / 2f, q.dark ? FluidRules.DARK_GLASS : FluidRules.LIGHT_GLASS,
+                q.dark ? FluidRules.DARK_GLASS_BORDER : FluidRules.LIGHT_GLASS_BORDER);
+        text(c, "Phone use", left + SunRules.PILL_PAD, top + 18f, SunRules.PILL_LABEL, q.mut, REG, Paint.Align.LEFT, 0f);
+        plain(c, total, left + SunRules.PILL_PAD, top + 33f, SunRules.PILL_VALUE, q.ink, BOLD, 0f);
+        final float x0 = right - SunRules.PILL_PAD - bars + SunRules.BAR_W / 2f;
+        final float tTop = top + (h - SunRules.BAR_TRACK) / 2f;
+        final float tBot = tTop + SunRules.BAR_TRACK;
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        for (int hr = 0; hr < 24; hr++) {
+            float cx = x0 + hr * SunRules.BAR_STEP;
+            p.setColor(DaySky.alpha(q.mut, 0.22f));
+            rect.set(cx - SunRules.BAR_W / 2f, tTop, cx + SunRules.BAR_W / 2f, tBot);
+            c.drawRoundRect(rect, SunRules.BAR_W / 2f, SunRules.BAR_W / 2f, p);
+            long ms = hr < s.hourMs.length ? s.hourMs[hr] : 0L;
+            if (hr > nowHour) continue;
+            p.setColor(DaySky.alpha(q.mut, 0.95f));
+            if (ms <= 0L) {
+                c.drawCircle(cx, tBot - SunRules.BAR_W / 2f, SunRules.BAR_W / 2f, p);
+            } else {
+                float bh = Math.max(3f, Math.min(1f, ms / 3600000f) * SunRules.BAR_TRACK);
+                rect.set(cx - SunRules.BAR_W / 2f, tBot - bh, cx + SunRules.BAR_W / 2f, tBot);
+                c.drawRoundRect(rect, SunRules.BAR_W / 2f, SunRules.BAR_W / 2f, p);
+            }
+        }
+    }
+
+    /** The arc, faint across the sky, with a warm trail behind the sun and the sun itself (dimmer while it is waiting at an end of the arc). */
+    private void sunArc(Canvas c, float endY, int nowMin) {
+        final DaySky.Panel q = skyQ;
+        final int sun = q.dark ? FluidRules.KIND_DARK[Routine.REST] : FluidRules.KIND_LIGHT[Routine.REST];   // the amber of the design
+        final float tSun = SunRules.dayFraction(nowMin);
+        final int n = 72;
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.BUTT);
+        float px = SunRules.arcX(0f), py = SunRules.arcY(0f, endY);
+        for (int i = 1; i <= n; i++) {
+            float t = i / (float) n;
+            float x = SunRules.arcX(t), y = SunRules.arcY(t, endY);
+            float mid = (i - 0.5f) / n;
+            float edge = Math.min(1f, Math.min(mid, 1f - mid) / 0.12f);   // both ends of the arc fade out
+            if (mid <= tSun) {
+                float g = tSun > 0f ? mid / tSun : 1f;
+                p.setColor(DaySky.alpha(sun, (0.05f + 0.9f * g * g) * edge));
+                p.setStrokeWidth(1.8f);
+            } else {
+                p.setColor(DaySky.alpha(q.ink, 0.22f * edge));
+                p.setStrokeWidth(1.2f);
+            }
+            c.drawLine(px, py, x, y, p);
+            px = x;
+            py = y;
+        }
+        final float sx = SunRules.arcX(tSun), sy = SunRules.arcY(tSun, endY);
+        final float a = SunRules.sunUp(nowMin) ? 1f : 0.45f;
+        p.setStyle(Paint.Style.FILL);
+        p.setShader(new RadialGradient(sx, sy, 19f, DaySky.alpha(sun, 0.34f * a), DaySky.alpha(sun, 0f), Shader.TileMode.CLAMP));   // a soft glow
+        c.drawCircle(sx, sy, 19f, p);
+        p.setShader(null);
+        p.setColor(DaySky.alpha(sun, a));
+        c.drawCircle(sx, sy, 6.4f, p);
+    }
+
+    /**
+     * The rail: a node and a short line for each slot, with its time and its name beside it. The one going on is bright, with a bigger node, a
+     * stronger line under it and a small knob that says "swipe right" (that is where the quick card opens from).
+     */
+    private void sunList(Canvas c, float top, float last, Routine.Schedule sc, Routine r, int cur, int tt, boolean withLive) {
+        if (Routine.hasQuiet(sc)) {
+            cur = Routine.visibleIndex(sc, cur);
+            sc = Routine.withoutQuiet(sc);
+        }
+        final int n = sc.slots.size();
+        skyEnd = top;
+        curUse = 0;
+        curLines = 0;
+        if (n == 0) return;
+        if (cur >= 0 && sc.slots.get(cur).block.kind == Routine.SLEEP) cur = -1;
+        int focus = cur;
+        if (focus < 0) {
+            focus = n - 1;
+            for (int i = 0; i < n; i++) {
+                if (sc.slots.get(i).start > tt) {
+                    focus = i;
+                    break;
+                }
+            }
+        }
+        final float avail = last - top;
+        final int[] rows = SunRules.visible(n, focus, sc.slots.get(n - 1).block.kind == Routine.SLEEP, SunRules.maxRows(avail));
+        final int count = rows.length;
+        final float pitch = SunRules.pitch(count, avail);
+        final DaySky.Panel q = skyQ;
+        final float right = DaySky.W - FluidRules.HEAD_LEFT;
+        final float x = SunRules.RAIL_X;
+
+        // the line between the nodes first, so the nodes sit on it
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        for (int j = 0; j + 1 < count; j++) {
+            boolean now = rows[j] == cur;
+            float y0 = top + j * pitch + (now ? SunRules.NODE_NOW_R : SunRules.NODE_R) + SunRules.SEG_GAP;
+            float y1 = top + (j + 1) * pitch - SunRules.NODE_R - SunRules.SEG_GAP;
+            if (y1 <= y0) continue;
+            p.setStrokeWidth(now ? 2f : 1.2f);
+            p.setColor(now ? DaySky.alpha(q.ink, 0.55f) : DaySky.alpha(q.mut, 0.35f));
+            c.drawLine(x, y0, x, y1, p);
+        }
+        p.setStyle(Paint.Style.FILL);
+        final int idleTitle = DaySky.mix(q.ink, q.mut, 0.45f);
+        for (int j = 0; j < count; j++) {
+            final int i = rows[j];
+            final Routine.Slot sl = sc.slots.get(i);
+            final boolean now = i == cur;
+            final boolean skipped = sl.block.skipped;
+            final boolean done = !now && sl.end <= tt && sl.block.kind != Routine.SLEEP && !skipped && !sl.block.isGap();
+            final float ny = top + j * pitch;
+            p.setStyle(Paint.Style.FILL);
+            if (now) {
+                p.setColor(DaySky.alpha(q.ink, 0.16f));
+                c.drawCircle(x, ny, SunRules.NODE_NOW_R + 3.5f, p);
+                p.setColor(DaySky.alpha(q.ink, 0.72f));
+                c.drawCircle(x, ny, SunRules.NODE_NOW_R, p);
+            } else {
+                p.setColor(DaySky.alpha(skipped ? q.doneInk : q.mut, 0.75f));
+                c.drawCircle(x, ny, SunRules.NODE_R, p);
+            }
+            text(c, Routine.formatTime(sl.start, r.fmt24), SunRules.TEXT_X, ny + SunRules.TIME_DROP, SunRules.TIME_SIZE,
+                    now ? q.ink : (skipped ? q.doneInk : q.mut), BOLD, Paint.Align.LEFT, 0f);
+            String tag = skyTag(sl);
+            float tagSize = 6.4f;
+            float tagW = tag == null ? 0 : measure(tag, tagSize, BOLD, 0.1f) + tagSize * 1.24f + 5f;
+            String phone = skyPhoneTag(sl, done);
+            float pw = phone == null ? 0 : plain(null, phone, 0, 0, 9.5f, 0, MED, 0f) + 10f;
+            String title = sl.block.title.isEmpty() ? "Untitled" : sl.block.title;
+            float room = right - SunRules.TEXT_X - tagW - pw - (now && withLive ? SunRules.KNOB_GAP + SunRules.KNOB_LEN + SunRules.KNOB_R + 4f : 0f);
+            title = fit(title, SunRules.TITLE_SIZE, REG, room);
+            float tbase = ny + SunRules.TITLE_DROP;
+            int ink = now ? q.ink : (skipped ? q.doneInk : idleTitle);
+            float tw = text(c, title, SunRules.TEXT_X, tbase, SunRules.TITLE_SIZE, ink, REG, Paint.Align.LEFT, 0f);
+            if (skipped) {
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(0.9f);
+                p.setStrokeCap(Paint.Cap.ROUND);
+                p.setColor(DaySky.alpha(q.doneInk, 0.9f));
+                c.drawLine(SunRules.TEXT_X, tbase - SunRules.TITLE_SIZE * 0.3f, SunRules.TEXT_X + tw, tbase - SunRules.TITLE_SIZE * 0.3f, p);
+                p.setStyle(Paint.Style.FILL);
+            }
+            if (tag != null) pill(c, tag, SunRules.TEXT_X + tw + 5f, tbase - 0.5f, tagSize, skipped ? q.mut : q.acc, skyPal, false);
+            if (phone != null) plain(c, phone, right - (pw - 10f), tbase - 1f, 9.5f, WARN, MED, 0f);
+            if (now && withLive) {
+                float kx0 = SunRules.TEXT_X + tw + tagW + SunRules.KNOB_GAP;
+                float kx1 = kx0 + SunRules.KNOB_LEN;
+                float ky = ny + SunRules.TITLE_DROP - SunRules.TITLE_SIZE * 0.34f;
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeCap(Paint.Cap.ROUND);
+                p.setStrokeWidth(2f);
+                p.setShader(new android.graphics.LinearGradient(kx0, 0, kx1, 0, DaySky.alpha(q.ink, 0f), DaySky.alpha(q.ink, 0.55f), Shader.TileMode.CLAMP));
+                c.drawLine(kx0, ky, kx1, ky, p);
+                p.setShader(null);
+                p.setStyle(Paint.Style.FILL);
+                p.setColor(DaySky.alpha(q.ink, 0.16f));
+                c.drawCircle(kx1, ky, SunRules.KNOB_R + 3f, p);
+                p.setColor(DaySky.alpha(q.ink, 0.88f));
+                c.drawCircle(kx1, ky, SunRules.KNOB_R, p);
+                if (!fluidMoving) {
+                    // where a swipe to the right or a long press opens the quick card, and what the walkthrough points at
+                    cardPx.set(16f * fluidK, (ny - 18f) * fluidK, right * fluidK, (ny + SunRules.TITLE_DROP + 10f) * fluidK);
+                    cardSet = true;
+                }
+            }
+        }
+        skyEnd = top + (count - 1) * pitch + SunRules.TITLE_DROP + 8f;
     }
 
     /** A length of time as the design writes it: "24m", "2h", "1h 36m". */
