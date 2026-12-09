@@ -31,6 +31,8 @@ final class HomePage extends Page {
     private LinearLayout nowBox;
     private LinearLayout alarmBox;
     private LinearLayout libraryBox;
+    /** Fluid Horizon: the to-do list of the slot going on, a card of its own under the Now card. */
+    private LinearLayout todoBox;
     private LinearLayout rateBox;
     private LinearLayout homeBox;
     private LinearLayout goalsBox;
@@ -94,6 +96,10 @@ final class HomePage extends Page {
         nowBox = new LinearLayout(a);
         nowBox.setOrientation(LinearLayout.VERTICAL);
         body.addView(nowBox, Ui.wide(a, 16));
+
+        todoBox = new LinearLayout(a);
+        todoBox.setOrientation(LinearLayout.VERTICAL);
+        body.addView(todoBox, Ui.wide(a, 0));
 
         alarmBox = new LinearLayout(a);
         alarmBox.setOrientation(LinearLayout.VERTICAL);
@@ -263,6 +269,7 @@ final class HomePage extends Page {
 
     private void buildNow() {
         nowBox.removeAllViews();
+        if (todoBox != null) todoBox.removeAllViews();
         Routine m = a.routine();
         long now = System.currentTimeMillis();
         Plan.DayPlan saved;
@@ -489,14 +496,24 @@ final class HomePage extends Page {
         final EarlyFinish.Offer offer = waiting ? null : EarlyFinish.of(p, nextDayOf(p), now);
         List<View> mains = new ArrayList<>();
         if (onBreak) {
-            mains.add(Glass.main(a, "Back to work", v -> {
+            View.OnClickListener back = v -> {
                 SlotActions.endBreak(a);
                 afterChange();
-            }));
-            if (offer != null) mains.add(Glass.glass(a, finishLabel(offer), v -> SlotSheets.finish(a, offer, this::afterChange)));
+            };
+            mains.add(Ui.fluid ? fb(true, Glyph.PLAY, "Back to work", back) : Glass.main(a, "Back to work", back));
+            if (offer != null) {
+                View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
+                mains.add(Ui.fluid ? fb(false, Glyph.CHECK, finishLabel(offer), fin) : Glass.glass(a, finishLabel(offer), fin));
+            }
         } else if (!waiting) {
-            if (offer != null) mains.add(Glass.main(a, finishLabel(offer), v -> SlotSheets.finish(a, offer, this::afterChange)));
-            if (SlotPlay.canBreak(p)) mains.add(Glass.glass(a, grid0() ? "Take a break" : "Break", v -> SlotSheets.takeBreak(a, p, this::afterChange)));
+            if (offer != null) {
+                View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
+                mains.add(Ui.fluid ? fb(true, Glyph.CHECK, finishLabel(offer), fin) : Glass.main(a, finishLabel(offer), fin));
+            }
+            if (SlotPlay.canBreak(p)) {
+                View.OnClickListener brk = v -> SlotSheets.takeBreak(a, p, this::afterChange);
+                mains.add(Ui.fluid ? fb(false, Glyph.PAUSE, grid0() ? "Take a break" : "Break", brk) : Glass.glass(a, grid0() ? "Take a break" : "Break", brk));
+            }
         }
         final boolean grid = Ui.fluid;
         if (!mains.isEmpty() && !grid) card.addView(Glass.row(a, 10, mains.toArray(new View[0])), Ui.wide(a, 22));
@@ -506,7 +523,8 @@ final class HomePage extends Page {
         if (!onBreak && !waiting) {
             boolean sameSlot = saved.cur >= 0 && saved.sc.slots.get(saved.cur).block.src == b.src && b.live != Routine.LIVE_CARRIED;
             if (sameSlot && SlotAdjust.of(saved, now) != null) {
-                chips.addView(Glass.chip(a, "Adjust time", v -> SlotSheets.adjustTime(a, this::afterChange)));
+                View.OnClickListener adj = v -> SlotSheets.adjustTime(a, this::afterChange);
+                chips.addView(Ui.fluid ? fb(false, Glyph.TIMER, "Adjust time", adj) : Glass.chip(a, "Adjust time", adj));
             }
             if (owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
                 // the part that is going on; a slot that began early has no slot before it to carry on (it was finished on purpose, and its later
@@ -514,7 +532,8 @@ final class HomePage extends Page {
                 final long partStart = partStartOf(saved, b, saved.tt);
                 final boolean beganEarly = b.live == Routine.LIVE_EARLY || (b.partMs > 0L && p.slotStartMs(p.cur) < b.partMs);
                 final boolean allowPrev = !beganEarly && b.live != Routine.LIVE_CARRIED && partBeforeRan(saved, p, b, saved.tt);
-                View changeChip = Glass.chip(a, "Change plan", v -> askNewName(saved.day.toString(), owner.src, owner.title, 0L, partStart, allowPrev, false));
+                View.OnClickListener chg = v -> askNewName(saved.day.toString(), owner.src, owner.title, 0L, partStart, allowPrev, false);
+                View changeChip = Ui.fluid ? fb(false, Glyph.CALENDAR, "Change plan", chg) : Glass.chip(a, "Change plan", chg);
                 a.mark("change", changeChip);   // for the guided walkthrough
                 chips.addView(changeChip);
             }
@@ -524,7 +543,9 @@ final class HomePage extends Page {
             Routine.Block ob = saved.sc.slots.get(sIdx).block;
             Todos t = Store.todosFor(a, saved.day, blocksOf(saved));
             int[] cnt = SlotTodo.counts(todoRows(saved, ob, t));   // the slot's things, its goals and what is on their lists
-            chips.addView(Glass.chip(a, cnt[1] == 0 ? "To-do" : "To-do  " + cnt[0] + "/" + cnt[1], v -> openTodos(saved, sIdx)));
+            String todoLabel = cnt[1] == 0 ? "To-do" : "To-do  " + cnt[0] + "/" + cnt[1];
+            View.OnClickListener td = v -> openTodos(saved, sIdx);
+            chips.addView(Ui.fluid ? fb(false, Glyph.LIST, todoLabel, td) : Glass.chip(a, todoLabel, td));
         }
         if (grid) {   // Fluid Horizon: every button in a grid of two, the main one first
             List<View> all = new ArrayList<>(mains);
@@ -533,13 +554,36 @@ final class HomePage extends Page {
                 chips.removeViewAt(0);
                 all.add(v);
             }
-            for (View v : all) if (v instanceof TextView) ((TextView) v).setMinHeight(a.dp(46));
             for (int i = 0; i < all.size(); i += 2) {
                 View[] pair = i + 1 < all.size() ? new View[]{all.get(i), all.get(i + 1)} : new View[]{all.get(i)};
                 card.addView(Glass.row(a, 10, pair), Ui.wide(a, i == 0 ? 18 : 10));
             }
         } else if (chips.getChildCount() > 0) card.addView(chips, Ui.wide(a, 14));
         addInlineTodos(card, saved, sIdx);
+    }
+
+    /** A button of the Fluid Horizon grid: a line icon and a word side by side, the main one in paper, the others a hairline ring. */
+    private View fb(boolean primary, int glyph, String label, View.OnClickListener click) {
+        LinearLayout pill = new LinearLayout(a);
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER);
+        pill.setMinimumHeight(a.dp(46));
+        pill.setPadding(a.dp(10), 0, a.dp(10), 0);
+        pill.setBackground(primary ? Glass.press(a, Glass.MAIN, 0, 23, Glass.RIPPLE_MAIN) : Glass.press(a, 0, Ui.EDGE, 23, Glass.RIPPLE));
+        pill.setClickable(true);
+        pill.setFocusable(true);
+        pill.setContentDescription(Lang.tr(label));
+        pill.setOnClickListener(click);
+        int ink = primary ? Glass.NAVY : Ui.INK;
+        pill.addView(new Glyph(a, glyph, ink), new LinearLayout.LayoutParams(a.dp(18), a.dp(18)));
+        TextView t = Ui.label(a, label, 14, ink, true);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        t.setFontFeatureSettings("tnum");
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = a.dp(8);
+        pill.addView(t, lp);
+        return pill;
     }
 
     private static boolean grid0() {
@@ -679,6 +723,10 @@ final class HomePage extends Page {
         List<SlotTodo.Row> rows = todoRows(saved, b, t);
         int[] cnt = SlotTodo.counts(rows);
         if (cnt[1] == 0) return;
+        if (Ui.fluid) {
+            fluidTodoCard(saved, sIdx, rows, cnt, t);
+            return;
+        }
         Expander.Part part = Expander.moreOnDark(a, card, "Your to-do list", "home_todo", true);
         part.setSummary(cnt[0] + " of " + cnt[1] + " done");
         for (final SlotTodo.Row row : rows) {
@@ -711,6 +759,91 @@ final class HomePage extends Page {
             if (row.type == SlotTodo.STEP) lp.leftMargin = a.dp(22);
             part.body.addView(cb, lp);
         }
+    }
+
+    /**
+     * Fluid Horizon: "Your to-do list" as a card of its own. The header says how many are done and opens and closes the card; each
+     * thing has a round box; "+ Add task" opens the slot's list to write a new one.
+     */
+    private void fluidTodoCard(final Plan.DayPlan saved, final int sIdx, List<SlotTodo.Row> rows, int[] cnt, final Todos t) {
+        if (todoBox == null) return;
+        final android.content.SharedPreferences sp = Store.prefs(a);
+        boolean open = sp.getBoolean("home_todo_open", true);
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(a.dp(18), a.dp(4), a.dp(18), a.dp(8));
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+
+        LinearLayout head = new LinearLayout(a);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setMinimumHeight(a.dp(52));
+        head.setClickable(true);
+        head.addView(Ui.label(a, "Your to-do list", 16, Ui.INK, true));
+        TextView done = Ui.label(a, cnt[0] + " of " + cnt[1] + " done", 12, Ui.TEAL_DARK, true);
+        done.setPadding(a.dp(10), a.dp(4), a.dp(10), a.dp(4));
+        done.setBackground(Ui.box(a, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 999));
+        done.setFontFeatureSettings("tnum");
+        LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dl.leftMargin = a.dp(10);
+        head.addView(done, dl);
+        head.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
+        final Glyph chev = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
+        chev.setRotation(open ? 180f : 0f);
+        head.addView(chev, new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
+        card.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final LinearLayout list = new LinearLayout(a);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setVisibility(open ? View.VISIBLE : View.GONE);
+        for (final SlotTodo.Row row : rows) {
+            if (row.type == SlotTodo.HEAD) {   // a goal that heads its own list: not a thing to tick
+                LinearLayout hl = new LinearLayout(a);
+                hl.setOrientation(LinearLayout.HORIZONTAL);
+                hl.setMinimumHeight(a.dp(40));
+                hl.setGravity(Gravity.CENTER_VERTICAL);
+                TextView h = Ui.label(a, row.text, 13, Ui.MUTED, true);
+                if (row.done) h.setPaintFlags(h.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                hl.addView(h, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                hl.addView(Ui.label(a, row.ticked + " of " + row.total, 13, Ui.MUTED, false));
+                list.addView(hl, Ui.wide(a, 0));
+                continue;
+            }
+            CheckBox cb = new CheckBox(a);
+            cb.setButtonDrawable(new CircleTick(a.dp(22), Ui.TEAL_DARK, Ui.MUTED, Ui.night ? 0xFF04201C : 0xFFFFFFFF, a.dp(1.6f)));
+            cb.setPadding(a.dp(10), 0, 0, 0);
+            cb.setMinHeight(a.dp(44));
+            cb.setText(row.byTime ? row.text + "  ·  " + Lang.tr("time reached") : row.text);
+            cb.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
+            cb.setTextColor(row.done ? Ui.MUTED : Ui.INK);
+            if (row.done) cb.setPaintFlags(cb.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            cb.setChecked(row.done);
+            cb.setEnabled(row.tickable());
+            cb.setOnCheckedChangeListener((v, on) -> {
+                if (!SlotTodo.tick(t, saved.day, row, on)) return;
+                Store.saveTodos(a, t);
+                a.previewChanged();
+                refreshNow();
+            });
+            LinearLayout.LayoutParams lp = Ui.wide(a, 0);
+            if (row.type == SlotTodo.STEP) lp.leftMargin = a.dp(22);
+            list.addView(cb, lp);
+        }
+        TextView add = Ui.label(a, "+ Add task", 15, Ui.TEAL_DARK, true);
+        add.setGravity(Gravity.CENTER_VERTICAL);
+        add.setMinHeight(a.dp(48));
+        add.setClickable(true);
+        add.setOnClickListener(v -> openTodos(saved, sIdx));
+        list.addView(add, Ui.wide(a, 0));
+        card.addView(list, Ui.wide(a, 0));
+
+        head.setOnClickListener(v -> {
+            boolean now = list.getVisibility() != View.VISIBLE;
+            list.setVisibility(now ? View.VISIBLE : View.GONE);
+            chev.animate().rotation(now ? 180f : 0f).setDuration(160).start();
+            sp.edit().putBoolean("home_todo_open", now).apply();
+        });
+        todoBox.addView(card, Ui.wide(a, 12));
     }
 
     private static int minuteOf(long ms) {
@@ -968,6 +1101,43 @@ final class HomePage extends Page {
             final LibraryMode lib = Store.library(a);
             long now = System.currentTimeMillis();
             boolean on = lib.on(now, Store.zone());
+            if (Ui.fluid) {   // a compact row: the book, the words, the switch and the way to its settings
+                LinearLayout line = new LinearLayout(a);
+                line.setOrientation(LinearLayout.HORIZONTAL);
+                line.setGravity(Gravity.CENTER_VERTICAL);
+                line.setPadding(a.dp(16), a.dp(12), a.dp(16), a.dp(12));
+                line.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+                Glyph book = new Glyph(a, Glyph.BOOK, Ui.MUTED);
+                book.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
+                book.setBackground(Ui.box(a, Ui.TONAL, 0, 999));
+                line.addView(book, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
+                LinearLayout words = new LinearLayout(a);
+                words.setOrientation(LinearLayout.VERTICAL);
+                words.addView(Ui.label(a, "Library mode", 15, Ui.INK, true));
+                TextView sub = Ui.label(a, on ? lib.status(now, Store.zone(), a.routine().fmt24) : "Silence notifications and lock distracting apps", 12, Ui.MUTED, false);
+                words.addView(sub, Ui.wide(a, 1));
+                LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                wl.leftMargin = a.dp(12);
+                line.addView(words, wl);
+                LinearLayout right = new LinearLayout(a);
+                right.setOrientation(LinearLayout.VERTICAL);
+                right.setGravity(Gravity.END);
+                Switch fsw = Ui.toggle(a, "", on, (s, isOn) -> {
+                    if (isOn != lib.on(System.currentTimeMillis(), Store.zone())) LibraryDialog.set(a, isOn, this::afterChange);
+                });
+                fsw.setContentDescription(Lang.tr("Library mode"));
+                right.addView(fsw, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                TextView more = Ui.label(a, Lang.tr("Settings") + " \u203A", 12, Ui.MUTED, false);
+                more.setPadding(a.dp(8), a.dp(6), 0, 0);
+                more.setClickable(true);
+                more.setOnClickListener(v -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
+                        .putExtra(LauncherSettingsActivity.EXTRA_SECTION, LauncherSettingsActivity.SEC_FOCUS)
+                        .putExtra(LauncherSettingsActivity.EXTRA_CARD, "quiet")));
+                right.addView(more);
+                line.addView(right);
+                libraryBox.addView(line, Ui.wide(a, 12));
+                return;
+            }
             LinearLayout card = new LinearLayout(a);
             card.setOrientation(LinearLayout.VERTICAL);
             card.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14));

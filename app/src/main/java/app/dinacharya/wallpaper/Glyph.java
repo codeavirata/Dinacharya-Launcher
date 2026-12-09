@@ -13,7 +13,7 @@ final class Glyph extends View {
     static final int HOME = 0, ROUTINE = 1, CHART = 2, CLOUD = 3, GEAR = 4, PALETTE = 5, BELL = 6, SHIELD = 7,
             HELP = 8, INFO = 9, PERSON = 10, TARGET = 11, CHEVRON = 12, GLOBE = 13, STAR = 14, MAIL = 15,
             LOCK = 16, CROWN = 17, SUNRISE = 18, CALENDAR = 19, HOURGLASS = 20, BOOK = 21, CHECKLIST = 22, TIMER = 23, CHECK = 24,
-            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32;
+            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
@@ -27,6 +27,44 @@ final class Glyph extends View {
         this.type = type;
         this.color = color;
         setWillNotDraw(false);
+    }
+
+    /** The same icon as a drawable of {@code sizePx}, for the start of a button's text. */
+    static android.graphics.drawable.Drawable drawable(final Context c, final int type, final int color, final int sizePx) {
+        final Glyph g = new Glyph(c, type, color);
+        return new android.graphics.drawable.Drawable() {
+            @Override
+            public void draw(Canvas canvas) {
+                canvas.save();
+                canvas.translate(getBounds().left, getBounds().top);
+                canvas.scale(getBounds().width() / 24f, getBounds().height() / 24f);
+                g.draw24(canvas);
+                canvas.restore();
+            }
+
+            @Override
+            public void setAlpha(int alpha) {
+            }
+
+            @Override
+            public void setColorFilter(android.graphics.ColorFilter filter) {
+            }
+
+            @Override
+            public int getOpacity() {
+                return android.graphics.PixelFormat.TRANSLUCENT;
+            }
+
+            @Override
+            public int getIntrinsicWidth() {
+                return sizePx;
+            }
+
+            @Override
+            public int getIntrinsicHeight() {
+                return sizePx;
+            }
+        };
     }
 
     void set(int type, int color) {
@@ -405,6 +443,28 @@ final class Glyph extends View {
                 stroke(2.2f);
                 c.drawLine(10.8f, 13.2f, 8.4f, 20f, p);
                 c.drawLine(19.2f, 13.2f, 16.8f, 20f, p);
+                break;
+            case PAUSE:   // a ring with two bars
+                c.drawCircle(12, 12, 9, p);
+                stroke(2.4f);
+                c.drawLine(9.6f, 8.8f, 9.6f, 15.2f, p);
+                c.drawLine(14.4f, 8.8f, 14.4f, 15.2f, p);
+                break;
+            case LIST:   // three lines with a dot before each
+                c.drawLine(10, 7, 20, 7, p);
+                c.drawLine(10, 12, 20, 12, p);
+                c.drawLine(10, 17, 20, 17, p);
+                c.drawLine(4.6f, 7, 4.8f, 7, p);
+                c.drawLine(4.6f, 12, 4.8f, 12, p);
+                c.drawLine(4.6f, 17, 4.8f, 17, p);
+                break;
+            case CHEVRON_DOWN:
+                stroke(2.2f);
+                a.reset();
+                a.moveTo(6, 9.5f);
+                a.lineTo(12, 15.5f);
+                a.lineTo(18, 9.5f);
+                c.drawPath(a, p);
                 break;
             case CHEVRON:
                 stroke(2.2f);
