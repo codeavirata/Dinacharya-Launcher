@@ -8,10 +8,15 @@ public class DaySkyTest {
 
     public static void main(String[] a) {
         // 1. The choice and who may use it.
-        ok("three choices, Simple first", DaySky.COUNT == 3 && DaySky.SIMPLE == 0 && DaySky.DAY == 1 && DaySky.SCENIC == 2);
-        ok("the default is Simple", DaySky.DEFAULT == DaySky.SIMPLE);
-        ok("each choice has a name and a line about it", DaySky.NAMES.length == 3 && DaySky.BLURBS.length == 3
-                && DaySky.NAMES[0].equals("Simple") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic"));
+        ok("four choices, the numbers that are kept never change", DaySky.COUNT == 4 && DaySky.SIMPLE == 0 && DaySky.DAY == 1 && DaySky.SCENIC == 2
+                && DaySky.FLUID == 3);
+        ok("the default is Fluid Horizon", DaySky.DEFAULT == DaySky.FLUID);
+        ok("they are shown as Simple, Fluid Horizon, Day sky, Scenic", DaySky.ORDER.length == 4 && DaySky.ORDER[0] == DaySky.SIMPLE
+                && DaySky.ORDER[1] == DaySky.FLUID && DaySky.ORDER[2] == DaySky.DAY && DaySky.ORDER[3] == DaySky.SCENIC);
+        ok("each choice has a name and a line about it", DaySky.NAMES.length == 4 && DaySky.BLURBS.length == 4
+                && DaySky.NAMES[0].equals("Simple") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic")
+                && DaySky.NAMES[3].equals("Fluid Horizon"));
+        ok("Fluid Horizon is free", DaySky.item(DaySky.FLUID) == DayPass.NONE && DaySky.allowed(DaySky.FLUID, false, false));
         ok("Simple is free", DaySky.item(DaySky.SIMPLE) == DayPass.NONE && DaySky.allowed(DaySky.SIMPLE, false, false));
         ok("Day sky is the Day sky item and Scenic the Scenic item", DaySky.item(DaySky.DAY) == DayPass.DAY_SKY
                 && DaySky.item(DaySky.SCENIC) == DayPass.DAY_SCENIC);
@@ -19,10 +24,10 @@ public class DaySkyTest {
         ok("Scenic needs its own item", !DaySky.allowed(DaySky.SCENIC, true, false) && DaySky.allowed(DaySky.SCENIC, false, true));
         ok("a saved choice that may be used is kept", DaySky.effective(DaySky.DAY, true, false) == DaySky.DAY
                 && DaySky.effective(DaySky.SCENIC, false, true) == DaySky.SCENIC && DaySky.effective(DaySky.SIMPLE, false, false) == DaySky.SIMPLE);
-        ok("a pass that ran out falls back to Simple", DaySky.effective(DaySky.DAY, false, true) == DaySky.SIMPLE
-                && DaySky.effective(DaySky.SCENIC, true, false) == DaySky.SIMPLE);
-        ok("a record that is not a choice falls back to Simple", DaySky.effective(-1, true, true) == DaySky.SIMPLE
-                && DaySky.effective(7, true, true) == DaySky.SIMPLE && !DaySky.valid(3) && !DaySky.valid(-2));
+        ok("a pass that ran out falls back to the free default", DaySky.effective(DaySky.DAY, false, true) == DaySky.DEFAULT
+                && DaySky.effective(DaySky.SCENIC, true, false) == DaySky.DEFAULT);
+        ok("a record that is not a choice falls back to the default", DaySky.effective(-1, true, true) == DaySky.DEFAULT
+                && DaySky.effective(7, true, true) == DaySky.DEFAULT && DaySky.valid(3) && !DaySky.valid(4) && !DaySky.valid(-2));
         ok("an unknown style may not be used", !DaySky.allowed(9, true, true));
 
         // 2. The two items sit with the other Pro items, open with Pro and need no reset.

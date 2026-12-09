@@ -49,8 +49,9 @@ final class PosterView extends View {
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
     boolean isNight() {
         try {
-            // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark
-            if (DayBackground.effective(getContext()) != DaySky.SIMPLE) return false;
+            // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
+            int look = DayBackground.effective(getContext());
+            if (look != DaySky.SIMPLE && look != DaySky.FLUID) return false;
             int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             return PosterRenderer.isNight(routine(), night == Configuration.UI_MODE_NIGHT_YES);
         } catch (RuntimeException e) {

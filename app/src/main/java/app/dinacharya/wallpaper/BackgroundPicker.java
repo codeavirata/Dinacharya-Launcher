@@ -32,8 +32,9 @@ final class BackgroundPicker {
 
     BackgroundPicker(MainActivity host, LinearLayout body) {
         a = host;
-        body.addView(Ui.label(a, "Choose what sits behind your schedule. Simple is the plain, flat look. Day sky and Scenic are live backgrounds: the sun "
-                + "crosses the sky through your day, and they use your colours.", 13, Ui.MUTED, false), Ui.wide(a, 8));
+        body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Simple is "
+                + "the plain, flat look. Day sky and Scenic are live backgrounds: the sun crosses the sky through your day, and they use your colours.",
+                13, Ui.MUTED, false), Ui.wide(a, 8));
         row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         body.addView(row, Ui.wide(a, 14));
@@ -57,7 +58,7 @@ final class BackgroundPicker {
         row.removeAllViews();
         int current = DayBackground.effective(a);
         for (int i = 0; i < DaySky.COUNT; i++) {
-            final int style = i;
+            final int style = DaySky.ORDER[i];
             boolean selected = current == style;
             boolean locked = !selected && !DayBackground.allowed(a, style);
             LinearLayout tile = new LinearLayout(a);
@@ -69,7 +70,7 @@ final class BackgroundPicker {
             ImageView img = new ImageView(a);
             img.setAdjustViewBounds(true);
             img.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            img.setImageBitmap(thumbs[i] != null ? thumbs[i] : Bitmap.createBitmap(TW / 10, TH / 10, Bitmap.Config.ARGB_8888));
+            img.setImageBitmap(thumbs[style] != null ? thumbs[style] : Bitmap.createBitmap(TW / 10, TH / 10, Bitmap.Config.ARGB_8888));
             img.setClipToOutline(true);
             img.setOutlineProvider(new ViewOutlineProvider() {
                 @Override
@@ -79,8 +80,8 @@ final class BackgroundPicker {
             });
             tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            tile.addView(Ui.tileName(a, DaySky.NAMES[i], selected, locked, 12), Ui.wrap(a, 6));
-            tile.setContentDescription(DaySky.NAMES[i] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
+            tile.addView(Ui.tileName(a, DaySky.NAMES[style], selected, locked, 12), Ui.wrap(a, 6));
+            tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             if (i > 0) lp.leftMargin = a.dp(8);

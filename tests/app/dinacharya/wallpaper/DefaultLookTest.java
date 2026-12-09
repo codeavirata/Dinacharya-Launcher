@@ -1,7 +1,7 @@
 package app.dinacharya.wallpaper;
 
 /**
- * What a new install looks like: the Simple background, the Teal colours, and the theme on Auto (light by day, the night colours when the phone
+ * What a new install looks like: the Fluid Horizon background, the Teal colours, and the theme on Auto (light by day, the night colours when the phone
  * is in dark mode). A routine that is already saved keeps the theme it has.
  */
 public class DefaultLookTest {
@@ -14,8 +14,9 @@ public class DefaultLookTest {
         ok("a new routine starts on the Auto theme", fresh.theme == Routine.THEME_AUTO && Routine.THEME_DEFAULT == Routine.THEME_AUTO);
         Routine sample = Routine.sample();
         ok("the routine of a new install starts on Teal and Auto", sample.palette == Routine.PAL_TEAL && sample.theme == Routine.THEME_AUTO);
-        ok("a new install starts on the Simple background", DaySky.DEFAULT == DaySky.SIMPLE);
-        ok("Simple is free, so nothing about the default needs Pro", DaySky.allowed(DaySky.DEFAULT, false, false));
+        ok("a new install starts on the Fluid Horizon background", DaySky.DEFAULT == DaySky.FLUID);
+        ok("the default is free, so nothing about it needs Pro", DaySky.allowed(DaySky.DEFAULT, false, false));
+        ok("Simple is still there, and free", DaySky.allowed(DaySky.SIMPLE, false, false));
 
         // What is saved stays as it is.
         for (int theme = 0; theme <= 2; theme++) {

@@ -207,6 +207,11 @@ final class PosterRenderer {
         drawNowMs = nowMs;
         buildUse(r.fmt24);
 
+        // Fluid Horizon (free, the default): twilight, a frosted card for the slot going on and the 24-hour line down the edge.
+        if (style == DaySky.FLUID) {
+            drawFluid(c, w, h, day, change, nowMs, night, screen);
+            return;
+        }
         // Day sky and Scenic (Pro): the same day on a live background. Simple, below, is the flat poster as it always was.
         if (style != DaySky.SIMPLE) {
             drawSky(c, w, h, day, change, nowMs, night, screen);
@@ -1103,6 +1108,337 @@ final class PosterRenderer {
         } finally {
             c.restoreToCount(keep);
         }
+    }
+
+    // ------------------------------------------------------------------ Fluid Horizon
+
+    private final FluidScene fluidScene = new FluidScene();
+    /** The unit of the to-do and phone-use lines on the card of Fluid Horizon: a line there is {@link FluidRules#LINE} (16.6) design units. */
+    private static final float FLUID_UNIT = CSS_UNIT * 1.35f;
+
+    /**
+     * The poster in the Fluid Horizon look: a twilight (or a dawn mist) with the clock and date at the top, the schedule low on the screen
+     * where a thumb reaches (a finished slot struck out, the slot going on on a frosted card with its to-dos, the rest as plain rows) and a
+     * 24-hour line down the right edge with a glowing mark at the minute it is now. The same day, to-do and phone-use lines as the other looks.
+     */
+    private void drawFluid(Canvas c, int w, int h, Plan.DayPlan day, Plan.Transition change, long nowMs, boolean dark,
+                           ScreenTime.Result screen) {
+        final Routine r = day.routine;
+        skyLook = r.palette >= 0 && r.palette < Routine.PALETTE_NAMES.length ? r.palette : 0;
+        float k = w / DaySky.W;
+        float hh = h / k;
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(nowMs);
+        int nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
+        skyQ = DaySky.fluid(skyLook, dark);
+        skyPal = new Palette(skyQ.sheet, dark ? FluidRules.DARK_GLASS : FluidRules.LIGHT_GLASS, skyQ.ink, skyQ.mut,
+                DaySky.alpha(skyQ.ink, 0.14f), skyQ.acc, dark ? 0xFF06201F : 0xFFFFFFFF, skyQ.k, new int[skyQ.k.length]);
+        // "Space at the top" moves the header and the schedule
+        float dy = Math.max(-40f, (r.topPct - 8) / 100f * hh);
+
+        int keep = c.save();
+        try {
+            c.scale(k, k);
+            fluidScene.draw(c, DaySky.W, hh, dark);
+            Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
+            float stripEnd = fluidHeader(c, hh, dy, r, cal, nowMin, head.adjusted, screen);
+            fluidScrubber(c, hh, nowMin);
+
+            // Fluid Horizon sits lower than the other looks: the credit is near the bottom, so 5% of the "space at the bottom" is not needed
+            final float page = hh - hh * Math.max(0, r.bottomPct - 5) / 100f;
+            float bottom = page - (r.showMark ? 34f : 8f);
+            float listTop = stripEnd + 18f;
+            if (change == null) {
+                fluidList(c, listTop, bottom, day.sc, r, day.cur, day.tt, true);
+            } else {
+                float span = (bottom - listTop) + 8f;
+                float shift = change.progress * span;
+                int clip = c.save();
+                c.clipRect(0, listTop - 4f, DaySky.W, bottom + 4f);
+                c.save();
+                c.translate(0, -shift);
+                fluidList(c, listTop, bottom, day.sc, r, day.cur, day.tt, true);
+                c.restore();
+                c.save();
+                c.translate(0, span - shift);
+                Plan.DayPlan nx = change.to;
+                fluidList(c, listTop, bottom, nx.sc, nx.routine, nx.cur, nx.tt, false);
+                c.restore();
+                c.restoreToCount(clip);
+            }
+            if (r.showMark) skyCredit(c, false, page - 26f, false);
+        } finally {
+            c.restoreToCount(keep);
+        }
+    }
+
+    /** The clock, the date with the phone use so far, and the strip of the hours of phone use. Returns where the header ends. */
+    private float fluidHeader(Canvas c, float hh, float dy, Routine r, Calendar cal, int nowMin, boolean adjusted, ScreenTime.Result screen) {
+        final float left = FluidRules.LEFT;
+        final Locale loc = Lang.locale();
+        float clockBase = hh * FluidRules.CLOCK_BASE + dy;
+        float px = left;
+        if (adjusted) px += pill(c, "ADJUSTED FOR TODAY", px, clockBase - 72f, 6.8f, skyQ.accText, skyPal, false) + 4f;
+        if (live.libraryEndMs > 0) pill(c, "LIBRARY MODE", px, clockBase - 72f, 6.8f, skyQ.accText, skyPal, false);
+        if (r.showClock) {
+            String full = Routine.formatTime(nowMin, r.fmt24);
+            int sp = full.indexOf(' ');
+            String digits = sp > 0 ? full.substring(0, sp) : full;
+            String ap = sp > 0 ? full.substring(sp + 1) : null;
+            float dw = text(c, digits, left - 2f, clockBase, 62f, skyQ.ink, LIGHT, Paint.Align.LEFT, -0.03f);
+            if (ap != null) text(c, ap, left + dw + 6f, clockBase, 15f, skyQ.accText, BOLD, Paint.Align.LEFT, 0.06f);
+        }
+        String date = new SimpleDateFormat("EEE, d MMM", loc).format(cal.getTime());
+        float dateBase = hh * FluidRules.DATE_BASE + dy;
+        String use = null;
+        if (r.showScreen && screen != null) use = "Phone use " + Routine.formatDuration((int) Math.round(screen.totalMs / 60000.0));
+        float dwid = text(c, date, left, dateBase, 14f, skyQ.mut, REG, Paint.Align.LEFT, 0f);
+        if (use != null) {
+            float dot = left + dwid + 10f;
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(skyQ.mut);
+            c.drawCircle(dot, dateBase - 4.6f, 1.2f, p);
+            text(c, use, dot + 10f, dateBase, 14f, skyQ.mut, REG, Paint.Align.LEFT, 0f);
+        }
+        float stripY = hh * FluidRules.STRIP_TOP + dy;
+        if (r.showScreen && screen != null) fluidStrip(c, left, stripY, screen, nowMin / 60);
+        return stripY + 8f;
+    }
+
+    /** One small mark for each hour of the day: how much of it the phone was used (a dash for the hours still to come). */
+    private void fluidStrip(Canvas c, float x0, float y, ScreenTime.Result s, int nowHour) {
+        final float step = 7.9f;
+        p.setStyle(Paint.Style.FILL);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        for (int hr = 0; hr < 24; hr++) {
+            float cx = x0 + 3f + hr * step;
+            long ms = hr < s.hourMs.length ? s.hourMs[hr] : 0L;
+            if (hr > nowHour || ms <= 0L) {
+                p.setColor(DaySky.alpha(skyQ.mut, hr > nowHour ? 0.28f : 0.4f));
+                rect.set(cx - 2.2f, y - 0.6f, cx + 2.2f, y + 0.6f);
+                c.drawRoundRect(rect, 0.6f, 0.6f, p);
+            } else {
+                float frac = Math.min(1f, ms / 3600000f);
+                float bh = 3f + frac * 9f;
+                p.setColor(hr == nowHour ? skyQ.acc : DaySky.alpha(skyQ.ink, 0.62f));
+                rect.set(cx - 1.6f, y - bh / 2f, cx + 1.6f, y + bh / 2f);
+                c.drawRoundRect(rect, 1.6f, 1.6f, p);
+            }
+        }
+    }
+
+    /** The 24-hour line on the right edge with its ticks every hour, its labels every six, and the glowing mark at this minute. */
+    private void fluidScrubber(Canvas c, float hh, int nowMin) {
+        final float x = DaySky.W - FluidRules.SCRUB_FROM_RIGHT;
+        final float top = hh * FluidRules.SCRUB_TOP;
+        final float bot = hh * FluidRules.SCRUB_BOTTOM;
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.BUTT);
+        p.setStrokeWidth(1f);
+        p.setColor(DaySky.alpha(skyQ.mut, 0.45f));
+        c.drawLine(x, top, x, bot, p);
+        for (int hr = 0; hr <= 24; hr++) {
+            float y = FluidRules.minuteY(hr * 60, top, bot);
+            boolean major = FluidRules.isMajorHour(hr);
+            p.setColor(DaySky.alpha(skyQ.mut, major ? 0.6f : 0.3f));
+            c.drawLine(x - (major ? 8f : 4f), y, x, y, p);
+            if (major) {
+                text(c, FluidRules.hourLabel(hr), x + 5f, y + 3.4f, 9.5f, DaySky.alpha(skyQ.mut, 0.85f), REG, Paint.Align.LEFT, 0f);
+            }
+        }
+        float ny = FluidRules.minuteY(nowMin, top, bot);
+        // the part of the day just gone fades up into the line
+        float tail = Math.max(top, ny - 54f);
+        if (ny > tail + 1f) {
+            p.setShader(new android.graphics.LinearGradient(0, tail, 0, ny, DaySky.alpha(skyQ.acc, 0f), DaySky.alpha(skyQ.acc, 0.9f), Shader.TileMode.CLAMP));
+            p.setStrokeWidth(1.6f);
+            c.drawLine(x, tail, x, ny, p);
+            p.setShader(null);
+        }
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(DaySky.alpha(skyQ.acc, 0.22f));
+        c.drawCircle(x, ny, 11f, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.6f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setColor(skyQ.acc);
+        c.drawLine(x - 5f, ny, x - 17f, ny, p);
+        p.setStyle(Paint.Style.FILL);
+        c.drawCircle(x - 17f, ny, 2f, p);
+        c.drawCircle(x, ny, 5f, p);
+    }
+
+    /** The least the plain rows are shrunk to, so a long day shows fewer rows rather than cramped ones. */
+    private static final float FLUID_MIN_ROWS = 0.82f;
+
+    /** The height of the rows in {@code rows}, with the plain rows (not the card) at the scale {@code s}. */
+    private float fluidNeed(Routine.Schedule sc, java.util.List<Integer> rows, int cur, int lines, float s) {
+        float t = 0;
+        for (int i : rows) {
+            boolean now = i == cur;
+            float rh = FluidRules.rowH(sc.slots.get(i).block.kind, now, lines);
+            t += (now ? rh : rh * s) + 2f;
+        }
+        return t - 2f;
+    }
+
+    /** The schedule: the slot before the one going on (struck), the one going on on its card, and what comes next, down to the night. */
+    private void fluidList(Canvas c, float top, float bottom, Routine.Schedule sc, Routine r, int cur, int tt, boolean withLive) {
+        if (Routine.hasQuiet(sc)) {
+            cur = Routine.visibleIndex(sc, cur);
+            sc = Routine.withoutQuiet(sc);
+        }
+        int n = sc.slots.size();
+        skyEnd = top;
+        curUse = 0;
+        curLines = 0;
+        if (n == 0) return;
+        if (cur >= 0 && sc.slots.get(cur).block.kind == Routine.SLEEP) cur = -1;
+        float avail = bottom - top;
+
+        // the rows: one finished slot, then everything after it
+        int focus = cur;
+        if (focus < 0) {
+            focus = n - 1;
+            for (int i = 0; i < n; i++) {
+                if (sc.slots.get(i).start > tt) {
+                    focus = i;
+                    break;
+                }
+            }
+        }
+        java.util.List<Integer> rows = new java.util.ArrayList<>();
+        for (int i = Math.max(0, focus - 1); i < n; i++) rows.add(i);
+        // The to-dos and phone use of the slot going on come first; then the rows are trimmed to fit: the ones just before the night go
+        // first, then the finished one, and only then the lines of the card itself.
+        int wantUse = withLive && cur >= 0 ? Math.min(useLines.size(), MAX_USE_LINES) : 0;
+        int wantTodo = withLive && cur >= 0 ? Math.min(live.items.size(), MAX_TODO_LINES) : 0;
+        curUse = wantUse;
+        curLines = wantTodo;
+        while (fluidNeed(sc, rows, cur, curUse + curLines, FLUID_MIN_ROWS) > avail) {
+            int last = rows.size() - 1;
+            int drop = sc.slots.get(rows.get(last)).block.kind == Routine.SLEEP ? last - 1 : last;
+            if (rows.size() > 2 && drop >= 0 && rows.get(drop) > focus) {
+                rows.remove(drop);
+            } else if (rows.get(0) < focus) {
+                rows.remove(0);
+            } else if (curLines > 0) {
+                curLines--;
+            } else if (curUse > 0) {
+                curUse--;
+            } else {
+                break;
+            }
+        }
+        int lines = curUse + curLines;
+        // the plain rows take what the card leaves, between the least they are shrunk to and a little more than their size
+        float s = FLUID_MIN_ROWS;
+        float one = fluidNeed(sc, rows, cur, lines, 1f);
+        float cards = fluidNeed(sc, rows, cur, lines, 0f);   // the card and the gaps only
+        float plain = one - cards;
+        if (plain > 0f) s = Math.max(FLUID_MIN_ROWS, Math.min(1.12f, (avail - cards) / plain));
+        skyS = s;
+        float need = fluidNeed(sc, rows, cur, lines, s);
+        float y = Math.max(top, bottom - need);
+        for (int i : rows) {
+            Routine.Slot sl = sc.slots.get(i);
+            boolean now = i == cur;
+            boolean done = !now && sl.end <= tt && sl.block.kind != Routine.SLEEP && !sl.block.skipped && !sl.block.isGap();
+            float h = FluidRules.rowH(sl.block.kind, now, lines) * (now ? 1f : s);
+            if (now) fluidCard(c, y, h, r, sl, tt);
+            else fluidRow(c, y, h, s, r, sl, done);
+            y += h + 2f;
+        }
+        skyEnd = y;
+    }
+
+    /** A row that is not the slot going on: a dot in the colour of its kind, its time, and its name (a finished or skipped one is struck out). */
+    private void fluidRow(Canvas c, float y, float h, float S, Routine r, Routine.Slot sl, boolean done) {
+        final DaySky.Panel q = skyQ;
+        final int kind = sl.block.kind;
+        final boolean isBreak = kind == Routine.REST;
+        final boolean skipped = sl.block.skipped;
+        final boolean dim = done || skipped;
+        final float cy = y + h / 2;
+        final float titleX = r.fmt24 ? 104f : 126f;
+        final float right = DaySky.W - FluidRules.RIGHT_GAP;
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(dim ? DaySky.alpha(q.doneInk, 0.9f) : q.k[kind]);
+        c.drawCircle(40f, cy, (isBreak ? 3.2f : 4f), p);
+        float tsz = (isBreak ? 13f : 15f);
+        float base = DaySky.baseline(cy - 10f, 20f, tsz);
+        text(c, Routine.formatTime(sl.start, r.fmt24), 56f, base, tsz, dim ? q.doneInk : q.mut, REG, Paint.Align.LEFT, 0f);
+        String tag = skyTag(sl);
+        float tagSize = 6.6f;
+        float tagW = tag == null ? 0 : measure(tag, tagSize, BOLD, 0.1f) + tagSize * 1.24f + 5f;
+        String phone = skyPhoneTag(sl, done);
+        float pw = phone == null ? 0 : plain(null, phone, 0, 0, 10f, 0, MED, 0f) + 10f;
+        float fs = isBreak ? 14f : 17f;
+        Typeface tf = isBreak ? REG : MED;
+        String title = sl.block.title.isEmpty() ? "Untitled" : sl.block.title;
+        title = fit(title, fs, tf, right - titleX - tagW - pw);
+        float tbase = DaySky.baseline(cy - 11f, 22f, fs);
+        float tw = text(c, title, titleX, tbase, fs, dim ? q.doneInk : (isBreak ? q.mut : q.ink), tf, Paint.Align.LEFT, 0f);
+        if (dim) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1f);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setColor(DaySky.alpha(q.doneInk, 0.9f));
+            c.drawLine(titleX, tbase - fs * 0.3f, titleX + tw, tbase - fs * 0.3f, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+        if (tag != null) pill(c, tag, titleX + tw + 5f, tbase - 0.5f, tagSize, skipped ? q.mut : q.acc, skyPal, false);
+        if (phone != null) plain(c, phone, right - (pw - 10f), tbase - 1f, 10f, WARN, MED, 0f);
+    }
+
+    /** The slot going on, on a frosted card: its name, its time and how long it has gone well, and its to-dos and phone use under them. */
+    private void fluidCard(Canvas c, float y, float h, Routine r, Routine.Slot sl, int tt) {
+        final DaySky.Panel q = skyQ;
+        final float left = FluidRules.LEFT;
+        final float right = DaySky.W - FluidRules.RIGHT_GAP;
+        final float top = y + 6f;
+        final float bottom = y + h - 6f;
+        glass(c, left, top, right, bottom, 20f, q.dark ? FluidRules.DARK_GLASS : FluidRules.LIGHT_GLASS,
+                q.dark ? FluidRules.DARK_GLASS_BORDER : FluidRules.LIGHT_GLASS_BORDER);
+        final int kind = sl.block.kind;
+        final int kc = q.acc;
+        float dotY = top + 16f + 13f;
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(DaySky.alpha(kc, 0.24f));
+        c.drawCircle(40f, dotY, 9f, p);
+        p.setColor(kc);
+        c.drawCircle(40f, dotY, 5f, p);
+
+        String tag = skyTag(sl);
+        float tagW = 0f;
+        if (tag != null) tagW = pill(c, tag, right - 14f, DaySky.baseline(top + 16f, 26f, 20f), 6.8f, q.accText, skyPal, true) + 8f;
+        String title = sl.block.title.isEmpty() ? Routine.KIND_NAMES[kind] : sl.block.title;
+        title = fit(title, 20f, BOLD, right - 56f - 14f - tagW);
+        text(c, title, 56f, DaySky.baseline(top + 16f, 26f, 20f), 20f, q.ink, BOLD, Paint.Align.LEFT, 0f);
+
+        String sub;
+        if (sl.block.live != 0 || live.breakUntilMs > 0) {
+            sub = skyNowText(sl, r, tt);
+        } else {
+            String range = Routine.formatTime(sl.start, r.fmt24) + " – " + Routine.formatTime(sl.end, r.fmt24);
+            if (live.use != null && live.use.known) {
+                long focused = Math.max(0L, live.use.workedMs - live.use.offMs);
+                sub = range + "  ·  Focused " + Routine.formatDuration((int) Math.round(focused / 60000.0));
+            } else {
+                sub = range + "  ·  " + Routine.formatDuration(Math.max(0, sl.end - tt)) + " left";
+            }
+        }
+        float subSize = r.fmt24 ? 13f : 12f;
+        text(c, fit(sub, subSize, MONO, right - 56f - 14f), 56f, DaySky.baseline(top + 16f + 26f, 20f, subSize), subSize, q.accText, MONO,
+                Paint.Align.LEFT, 0f);
+
+        float unit = FLUID_UNIT;
+        float barTop = bottom - 14f + 14f * unit;
+        if (curUse > 0) useBlock(c, unit, 56f, right - 16f, barTop, skyPal);
+        if (curLines > 0) todoBlock(c, unit, 56f, right - 16f, barTop, skyPal, kc);
     }
 
     // ---- the header

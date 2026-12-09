@@ -11,19 +11,22 @@ package app.dinacharya.wallpaper;
  * Everything is measured in the units of the approved design (a screen 390 wide); the renderer scales it to the real screen.
  */
 final class DaySky {
-    static final int SIMPLE = 0, DAY = 1, SCENIC = 2;
-    static final int COUNT = 3;
-    /** What a new install, and everyone who has never chosen, gets: today's flat poster. */
-    static final int DEFAULT = SIMPLE;
+    static final int SIMPLE = 0, DAY = 1, SCENIC = 2, FLUID = 3;
+    static final int COUNT = 4;
+    /** What a new install, and everyone who has never chosen, gets: Fluid Horizon (free). Simple stays for anyone who chose it. */
+    static final int DEFAULT = FLUID;
+    /** The order the choices are shown in (the numbers above are what is kept, so they never change): Simple, Fluid Horizon, Day sky, Scenic. */
+    static final int[] ORDER = {SIMPLE, FLUID, DAY, SCENIC};
     /** Where the choice is kept: with the other settings of the phone, not in the routine (so a backup of a routine is unchanged). */
     static final String K_STYLE = "day_style";
     /** The file of a backup that holds the choice, so a restore or a new phone brings the look back (it is no part of the routine). */
     static final String BACKUP_FILE = "prefs/day_style.txt";
-    static final String[] NAMES = {"Simple", "Day sky", "Scenic"};
+    static final String[] NAMES = {"Simple", "Day sky", "Scenic", "Fluid Horizon"};
     static final String[] BLURBS = {
             "Your day on a clean, flat design.",
             "A calm sky and hills that follow the sun through your day.",
             "Mountains, forest and a lake, with your slots on frosted cards.",
+            "A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.",
     };
 
     /** The width of the design, and the scale every size in this class is in. */
@@ -61,15 +64,15 @@ final class DaySky {
         return DayPass.NONE;
     }
 
-    /** True when a style may be used: Simple always, the others with Pro or a pass for that one. */
+    /** True when a style may be used: Simple and Fluid Horizon always, the others with Pro or a pass for that one. */
     static boolean allowed(int style, boolean dayOk, boolean scenicOk) {
-        if (style == SIMPLE) return true;
+        if (style == SIMPLE || style == FLUID) return true;
         if (style == DAY) return dayOk;
         if (style == SCENIC) return scenicOk;
         return false;
     }
 
-    /** What is really shown: the saved choice, or the free Simple when it is not known or its pass has run out (the saved choice is kept). */
+    /** What is really shown: the saved choice, or the free default when it is not known or its pass has run out (the saved choice is kept). */
     static int effective(int saved, boolean dayOk, boolean scenicOk) {
         return valid(saved) && allowed(saved, dayOk, scenicOk) ? saved : DEFAULT;
     }
@@ -290,6 +293,22 @@ final class DaySky {
         p.sheet = scenic ? (dark ? PANEL_DARK : PANEL_LIGHT) : (dark ? l.darkSheet : SHEET_LIGHT);
         p.doneInk = mix(p.ink, p.sheet, 0.3f);
         p.accText = dark ? p.acc : mix(p.acc, p.ink, 0.22f);
+        return p;
+    }
+
+    /** The colours of Fluid Horizon: the same ink and glass as the design, and the accent of the person's colour (Teal is the design's own). */
+    static Panel fluid(int palette, boolean dark) {
+        Look l = look(palette);
+        Panel p = new Panel();
+        p.dark = dark;
+        p.k = dark ? FluidRules.KIND_DARK : FluidRules.KIND_LIGHT;
+        p.ink = dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK;
+        p.mut = dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2;
+        p.doneInk = dark ? FluidRules.DARK_MUTED : FluidRules.LIGHT_MUTED;
+        p.acc = palette == 0 ? p.k[0] : (dark ? l.darkAcc : l.acc);
+        if (palette == 0 && !dark) p.acc = 0xFF0F766E;
+        p.accText = p.acc;
+        p.sheet = dark ? FluidRules.DARK_BG_BOTTOM : FluidRules.LIGHT_BG_BOTTOM;
         return p;
     }
 
