@@ -1,7 +1,7 @@
 # Glossary for the eight languages added after the first six (keep every chunk consistent with this)
 Files: new_en.tsv (id TAB English, escapes as in the .tsv), work2/<code>.tsv (id TAB translation). Built by build2.py into app/src/main/assets/lang/<code>.tsv.
 Codes: fr, it, ru, de, es, id, pt (Brazilian Portuguese), ar (Modern Standard Arabic, right-to-left).
-Brand/Latin: Dinacharya, Dinacharya Launcher, Pro, Google, Google Drive, Wi-Fi, PDF, OK-> translated. Digits always 0-9 (also in Arabic). {1} {2} marks and \n kept exactly.
+Brand/Latin: Dinacharya, Dinacharya Minimalist Launcher, Pro, Google, Google Drive, Wi-Fi, PDF, OK-> translated. Digits always 0-9 (also in Arabic). {1} {2} marks and \n kept exactly.
 Register: fr "vous"/infinitive on buttons; it "tu"; ru "вы"; de "du"; es "tú"; id neutral imperative / "Anda"; pt "você"; ar plain MSA imperative (masculine-plural-neutral). No gendered first person (use neutral wording).
 
 term        fr                it                ru                   de                 es                  id               pt                 ar

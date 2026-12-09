@@ -58,9 +58,9 @@ No battery limits	Tanpa batasan baterai
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
 Allow background activity	Izinkan aktivitas latar belakang
 Some phones stop apps unless you allow this in their own settings.	Beberapa ponsel menghentikan aplikasi kecuali Anda mengizinkannya di pengaturan mereka sendiri.
-Find Dinacharya Launcher and allow auto-start or background activity.	Cari Dinacharya Launcher dan izinkan mulai otomatis atau aktivitas latar belakang.
+Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Cari Dinacharya Minimalist Launcher dan izinkan mulai otomatis atau aktivitas latar belakang.
 Open Battery, and choose Unrestricted or Allow background activity.	Buka Baterai, lalu pilih Tidak dibatasi atau Izinkan aktivitas latar belakang.
-Open Settings, Apps, Dinacharya Launcher, Battery	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Baterai
+Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Baterai
 Alarms	Alarm
 Rings when a slot of your day starts	Berbunyi saat sebuah slot dalam hari Anda dimulai
 Missed alarms	Alarm terlewat
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	File cadangan berisi entri yang ti
 The backup file has too many entries.	File cadangan memiliki terlalu banyak entri.
 The backup file is too large.	File cadangan terlalu besar.
 The backup file is damaged.	File cadangan rusak.
-This is not a Dinacharya Launcher backup.	Ini bukan cadangan Dinacharya Launcher.
+This is not a Dinacharya Minimalist Launcher backup.	Ini bukan cadangan Dinacharya Minimalist Launcher.
 This backup was made by a newer version of the app. Update the app first.	Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi terlebih dahulu.
 The backup has no readable routine.	Cadangan tidak memiliki rutinitas yang bisa dibaca.
 Could not make a folder for the backup.	Tidak dapat membuat folder untuk cadangan.
@@ -175,11 +175,11 @@ Only when I tap “Back up”	Hanya saat saya mengetuk “Cadangkan”
 Daily	Harian
 Weekly	Mingguan
 Monthly	Bulanan
-Let Dinacharya Launcher run in the background	Biarkan Dinacharya Launcher berjalan di latar belakang
-So alarms are never late, set Dinacharya Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Launcher until you switch its filter to “All apps”.	Agar alarm tidak pernah terlambat, atur penggunaan baterai Dinacharya Launcher ke “Tidak dibatasi” (beberapa ponsel menyebutnya “Jangan optimalkan” atau “Tanpa batasan”).\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk Baterai (atau “Penggunaan baterai aplikasi”).\n3. Pilih Tidak dibatasi.\n\nDaftar baterai umum Android menyembunyikan Dinacharya Launcher sampai Anda mengubah filternya ke “Semua aplikasi”.
+Let Dinacharya Minimalist Launcher run in the background	Biarkan Dinacharya Minimalist Launcher berjalan di latar belakang
+So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	Agar alarm tidak pernah terlambat, atur penggunaan baterai Dinacharya Minimalist Launcher ke “Tidak dibatasi” (beberapa ponsel menyebutnya “Jangan optimalkan” atau “Tanpa batasan”).\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk Baterai (atau “Penggunaan baterai aplikasi”).\n3. Pilih Tidak dibatasi.\n\nDaftar baterai umum Android menyembunyikan Dinacharya Minimalist Launcher sampai Anda mengubah filternya ke “Semua aplikasi”.
 Open app info	Buka info aplikasi
 Battery list	Daftar baterai
-Switch the filter to All apps, then find Dinacharya Launcher.	Ubah filter ke Semua aplikasi, lalu cari Dinacharya Launcher.
+Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	Ubah filter ke Semua aplikasi, lalu cari Dinacharya Minimalist Launcher.
 Not signed in to Google.	Belum masuk ke Google.
 Could not reach Google Drive{1}	Tidak dapat menjangkau Google Drive{1}
 Backup failed: {1}	Pencadangan gagal: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	Android tida
 Test alarm set	Alarm uji coba diatur
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	Alarm berbunyi dalam 10 detik. Untuk mencobanya seperti yang sebenarnya, tekan tombol daya sekarang untuk mengunci ponsel.{1}
 Could not open that screen	Tidak dapat membuka layar itu
-Open Settings, Apps, Dinacharya Launcher, Alarms and reminders	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Alarm dan pengingat
-Open Settings, Apps, Dinacharya Launcher, Notifications	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Notifikasi
-Open Settings, Apps, Dinacharya Launcher, and allow full screen notifications	Buka Pengaturan, Aplikasi, Dinacharya Launcher, dan izinkan notifikasi layar penuh
+Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Alarm dan pengingat
+Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Notifikasi
+Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, dan izinkan notifikasi layar penuh
 Choose Alerting, and allow pop-up on screen.	Pilih Berbunyi dan izinkan pop-up di layar.
 Alarms are off, so nothing is set in Android.	Alarm mati, jadi tidak ada yang diatur di Android.
 Set in Android for {1}	Diatur di Android untuk {1}
@@ -388,7 +388,7 @@ Go back	Kembali
 Open anyway	Tetap buka
 Opening the lock screen…	Membuka layar kunci…
 This lock is strict. There is no way past it until it ends.	Kunci ini ketat. Tidak ada jalan melewatinya sampai berakhir.
-To break this lock, open the app from the Dinacharya Launcher home screen.	Untuk membuka kunci ini, buka aplikasi dari layar utama Dinacharya Launcher.
+To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	Untuk membuka kunci ini, buka aplikasi dari layar utama Dinacharya Minimalist Launcher.
 You can open it in {1} s	Anda dapat membukanya dalam {1} dtk
 You can open it now.	Anda dapat membukanya sekarang.
 Your home screen	Layar utama Anda
@@ -422,14 +422,14 @@ Every slot has its alarm off.	Setiap slot dimatikan lonceng-nya.
 Test	Uji coba
 Tip: allow background use so alarms are never late. Tap to open.	Tips: izinkan penggunaan di latar belakang agar alarm tidak pernah terlambat. Ketuk untuk membuka.
 Today's goals	Target hari ini
-Dinacharya Launcher closed unexpectedly last time	Dinacharya Launcher tertutup tiba-tiba terakhir kali
+Dinacharya Minimalist Launcher closed unexpectedly last time	Dinacharya Minimalist Launcher tertutup tiba-tiba terakhir kali
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	Mohon maaf. Ketuk Salin detail dan kirimkan ke pengembang agar bisa diperbaiki.
 Copy details	Salin detail
 Dismiss	Tutup
 Dinacharya problem report	Laporan masalah Dinacharya
 Details copied	Detail disalin
-Dinacharya Launcher is not your home app any more	Dinacharya Launcher bukan lagi aplikasi layar utama Anda
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Launcher your home app again?	Tombol Beranda sekarang membuka launcher lain. Ini terjadi setelah pembaruan atau pemasangan ulang, atau saat aplikasi layar utama lain dipilih. Jadikan Dinacharya Launcher aplikasi layar utama Anda lagi?
+Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher bukan lagi aplikasi layar utama Anda
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	Tombol Beranda sekarang membuka launcher lain. Ini terjadi setelah pembaruan atau pemasangan ulang, atau saat aplikasi layar utama lain dipilih. Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda lagi?
 Make it my home app	Jadikan aplikasi layar utama saya
 Stop asking	Jangan tanya lagi
 Open Settings, then Apps, Default apps, Home app	Buka Pengaturan, lalu Aplikasi, Aplikasi default, Aplikasi layar utama
@@ -473,7 +473,7 @@ Could not open the app info.	Info aplikasi tidak dapat dibuka.
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	Layar utama tidak dapat dimulai.\nAplikasi Anda baik-baik saja. Coba lagi, atau pilih aplikasi layar utama lain.
 Try again	Coba lagi
 Change home app	Ganti aplikasi layar utama
-Open Dinacharya Launcher	Buka Dinacharya Launcher
+Open Dinacharya Minimalist Launcher	Buka Dinacharya Minimalist Launcher
 Auto	Otomatis
 Dark	Gelap
 Light	Terang
@@ -487,12 +487,12 @@ Nothing	Tidak ada
 Change	Ubah
 Home app	Aplikasi layar utama
 A calmer home screen	Layar utama yang lebih tenang
-Dinacharya Launcher is your home app	Dinacharya Launcher adalah aplikasi layar utama Anda
+Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher adalah aplikasi layar utama Anda
 Not your home app yet	Belum menjadi aplikasi layar utama Anda
 Pressing Home shows this screen.	Menekan Beranda menampilkan layar ini.
 Press Try it to look first.	Tekan Coba dulu untuk melihat.
 Set	Atur
-The Dinacharya Launcher wallpaper is on	Wallpaper Dinacharya Launcher aktif
+The Dinacharya Minimalist Launcher wallpaper is on	Wallpaper Dinacharya Minimalist Launcher aktif
 Only the lock screen has it	Hanya layar kunci yang memilikinya
 Wallpaper not in place yet	Wallpaper belum terpasang
 Your day shows on the home screen, lock screen and recent apps.	Hari Anda tampil di layar utama, layar kunci, dan aplikasi terbaru.
@@ -543,7 +543,7 @@ Lock apps for a time	Kunci aplikasi untuk sementara waktu
 Add a locked group	Tambah grup terkunci
 More than one lock	Lebih dari satu kunci
 Hold locks and pauses everywhere	Pertahankan kunci dan jeda di mana saja
-Lets Dinacharya Launcher see which app is in front	Memungkinkan Dinacharya Launcher melihat aplikasi mana yang ada di depan
+Lets Dinacharya Minimalist Launcher see which app is in front	Memungkinkan Dinacharya Minimalist Launcher melihat aplikasi mana yang ada di depan
 Display over other apps	Tampilkan di atas aplikasi lain
 Lets the lock screen appear over an app	Memungkinkan layar kunci muncul di atas aplikasi
 Hidden apps	Aplikasi tersembunyi
@@ -583,7 +583,7 @@ Home	Beranda
 Routine	Rutinitas
 You’re all set	Semua sudah siap
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	Tekan tombol Beranda untuk melihat hari Anda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
-One more step: make Dinacharya Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Satu langkah lagi: jadikan Dinacharya Launcher aplikasi layar utama Anda, agar hari Anda yang Anda lihat saat menekan Beranda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
+One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Satu langkah lagi: jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda, agar hari Anda yang Anda lihat saat menekan Beranda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
 Stay here	Tetap di sini
 Go to my home screen	Ke layar utama saya
 Your video pass has ended	Pass video Anda telah berakhir
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	Berwarna abu-abu atau “Pengaturan terb
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
 Open Android’s battery list	Buka daftar baterai Android
 Your phone's maker stops apps in the background unless you allow it.	Pembuat ponsel Anda menghentikan aplikasi di latar belakang kecuali Anda mengizinkannya.
-Make Dinacharya Launcher your home app	Jadikan Dinacharya Launcher aplikasi layar utama Anda
+Make Dinacharya Minimalist Launcher your home app	Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda
 Pressing Home shows your day.	Menekan Beranda menampilkan hari Anda.
-Put the Dinacharya Launcher wallpaper in place	Pasang wallpaper Dinacharya Launcher
+Put the Dinacharya Minimalist Launcher wallpaper in place	Pasang wallpaper Dinacharya Minimalist Launcher
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	Hanya layar kunci yang memilikinya. Pada pratinjau Android, pilih Layar utama (atau keduanya).
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	Menampilkan hari Anda di layar kunci dan di aplikasi terbaru. Android meminta Anda mengonfirmasi satu kali.
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	Layar masuk Google tertutup tanpa akun. Jika Anda tidak menutupnya sendiri, Google belum menerima aplikasi ini. Ketuk “Periksa penyiapan” untuk membandingkan aplikasi ini dengan pengaturan Google Cloud Anda.
@@ -764,7 +764,7 @@ That report is no longer on the phone	Laporan itu tidak lagi ada di ponsel
 In your Google Drive backup.	Di cadangan Google Drive Anda.
 Goes into your Google Drive backup next time it runs.	Masuk ke cadangan Google Drive Anda saat dijalankan berikutnya.
 Tip: sign in under Backup to keep every day in your Google Drive.	Tips: masuk di Cadangan untuk menyimpan setiap hari di Google Drive Anda.
-Made on your phone by Dinacharya Launcher  ·  page {1} of {2}	Dibuat di ponsel Anda oleh Dinacharya Launcher  ·  halaman {1} dari {2}
+Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	Dibuat di ponsel Anda oleh Dinacharya Minimalist Launcher  ·  halaman {1} dari {2}
 Time by activity type, so far	Waktu menurut jenis aktivitas, sejauh ini
 Time by activity type	Waktu menurut jenis aktivitas
 Suggestions for tomorrow	Saran untuk besok
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	Perlu perhatian: {1}, dipertahankan
 Days with a score of 70 or more: {1} of {2}.	Hari dengan skor 70 atau lebih: {1} dari {2}.
 Habits appear after a few answered days.	Kebiasaan muncul setelah beberapa hari yang dijawab.
 Suggestions	Saran
-Open Settings, Apps, Dinacharya Launcher	Buka Pengaturan, Aplikasi, Dinacharya Launcher
+Open Settings, Apps, Dinacharya Minimalist Launcher	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher
 Android is holding this setting back	Android menahan pengaturan ini
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Android mengunci beberapa tombol untuk aplikasi yang dipasang dari berkas, bukan dari Google Play. Ini pembukaan kunci satu kali:\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk menu ⋮ di kanan atas.\n3. Pilih “Izinkan pengaturan terbatas” dan konfirmasi dengan PIN atau sidik jari Anda.\n4. Kembali dan nyalakan Akses penggunaan.\n\nJika ⋮ belum menampilkan pilihan itu, coba nyalakan Akses penggunaan satu kali dahulu: Android lalu menampilkannya.
 Teal	Hijau kebiruan
@@ -1009,7 +1009,7 @@ Space at bottom	Ruang di bawah
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Tambahkan ruang di atas jika layar kunci Anda menampilkan jam besar, dan ruang di bawah untuk dock aplikasi.
 The {1} colours	Warna {1}
 Phone use is read on this phone only. Nothing is sent anywhere.	Waktu layar hanya dibaca di ponsel ini. Tidak ada yang dikirim ke mana pun.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Launcher di daftar, lalu nyalakan.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Minimalist Launcher di daftar, lalu nyalakan.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Terima kasih telah mendukung aplikasi ini.
 This phone	Ponsel ini
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	Pertanyaan alarm, juga di layar kun
 Rings at the exact minute a slot starts.	Berbunyi tepat pada menit sebuah slot dimulai.
 Keeps alarms and backups on time on phones that stop apps.	Menjaga alarm dan cadangan tepat waktu di ponsel yang menghentikan aplikasi.
 {1} Not allowed yet.	{1} Belum diizinkan.
-Open the phone's Settings, then Apps, Dinacharya Launcher	Buka Pengaturan ponsel, lalu Aplikasi, Dinacharya Launcher
+Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	Buka Pengaturan ponsel, lalu Aplikasi, Dinacharya Minimalist Launcher
 Help	Bantuan
 Quick guide	Panduan singkat
-Dinacharya Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Launcher adalah layar utama Anda: tanpa aplikasi di atasnya, hanya hari Anda, dengan slot yang sedang berjalan disorot. Ketuk hari Anda untuk membuka dasbor, geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, tekan dan tahan untuk pengaturannya. Pengaturan > Layar utama memuat sisanya, dan Ikuti tur menunjukkan semuanya.
+Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher adalah layar utama Anda: tanpa aplikasi di atasnya, hanya hari Anda, dengan slot yang sedang berjalan disorot. Ketuk hari Anda untuk membuka dasbor, geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, tekan dan tahan untuk pengaturannya. Pengaturan > Layar utama memuat sisanya, dan Ikuti tur menunjukkan semuanya.
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	Pilih waktu mulai; setiap slot mengikutinya. Seret ≡ untuk memindahkan slot, geser ke kiri untuk menghapus, geser ke kanan untuk menambah satu di bawahnya. Ketuk ⋮ pada slot untuk catatan, duplikat, dan lainnya.
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	Di tab Rutinitas, tambahkan rutinitas lain dan ketuk hari-hari penggunaannya. Alarm, layar utama, dan laporan mengikuti yang tepat setiap hari.
 Weekdays and weekends	Hari kerja dan akhir pekan
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	Gratis, dan Pro jika Anda ingin lebih
 Your day is the wallpaper	Hari Anda adalah wallpaper
 Last check	Pemeriksaan terakhir
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	Tanpa ikon dan tanpa kekacauan. Seluruh layar utama Anda adalah hari Anda: waktu, tanggal, dan setiap slot, dengan slot yang sedang berjalan disorot.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Launcher is in the list too: tap it for the dashboard.	Semua aplikasi, sebagai daftar sederhana di atas keburaman lembut hari Anda. Ketik untuk mencari. Geser di sepanjang strip A sampai Z untuk melompat ke sebuah huruf. Tekan dan tahan aplikasi untuk menambah jeda, menyembunyikannya, atau membuka infonya. Dinacharya Launcher juga ada di daftar: ketuk untuk membuka dasbor.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	Semua aplikasi, sebagai daftar sederhana di atas keburaman lembut hari Anda. Ketik untuk mencari. Geser di sepanjang strip A sampai Z untuk melompat ke sebuah huruf. Tekan dan tahan aplikasi untuk menambah jeda, menyembunyikannya, atau membuka infonya. Dinacharya Minimalist Launcher juga ada di daftar: ketuk untuk membuka dasbor.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	Ketuk hari Anda untuk membuka dasbor. Geser ke bawah untuk notifikasi. Geser ke kiri untuk kamera dan ke kanan untuk telepon: keduanya dapat diubah ke aplikasi mana pun. Tekan dan tahan di mana saja untuk pengaturan.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	Atur waktu bangun Anda dan bentuk hari menjadi slot: Belajar, Istirahat, Makan, dan lainnya. Simpan satu rutinitas untuk hari kerja dan yang lain untuk akhir pekan atau hari ujian. Buka dasbor untuk mengeditnya.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Setiap slot dapat berbunyi saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur, alarm menanyakan kapan Anda tidur, dan jika Anda butuh waktu lebih, alarm memberi tahu berapa harganya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama.
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan aplikasi terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik sebuah kalimat. Gratis: kunci dua aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Atur di pengaturan layar utama.
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Skor untuk setiap hari, waktu ponsel per jam dan per aplikasi, target dengan rangkaian hari, dan saran yang jelas. Hari ini dan tiga hari terakhir gratis, dan masing-masing dapat disimpan sebagai PDF. Pro menambahkan setiap hari tersimpan dan tampilan minggu.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Masuk dengan Google untuk mencadangkan ke ruang pribadi di Drive Anda sendiri, dan memulihkan di ponsel baru. Pengaturan layar utama, rutinitas, dan laporan Anda semuanya ada di dalamnya.
-The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Wallpaper hidup Dinacharya Launcher menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya Launcher meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
+The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Wallpaper hidup Dinacharya Minimalist Launcher menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya Minimalist Launcher meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Apa pun yang masih kurang dari penyiapan tercantum di sini. Anda dapat melewatinya sekarang dan kembali dari Pengaturan.
 Skip	Lewati
 Next	Berikutnya
@@ -1190,7 +1190,7 @@ Stop here	Berhenti di sini
 It could not be opened. Please try again.	Tidak dapat dibuka. Silakan coba lagi.
 Thank you for watching.\n{1}	Terima kasih telah menonton.\n{1}
 This phone has no live wallpaper screen	Ponsel ini tidak memiliki layar wallpaper hidup
-Welcome to Dinacharya Launcher	Selamat datang di Dinacharya Launcher
+Welcome to Dinacharya Minimalist Launcher	Selamat datang di Dinacharya Minimalist Launcher
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	Layar utama yang tenang yang dibuat dari rutinitas harian Anda: seluruh hari Anda, langsung, tanpa yang lain di atasnya. Alarm yang bertanya, jeda atau kunci untuk aplikasi yang menarik Anda menjauh, dan laporan tentang bagaimana setiap hari berjalan.
 Get started	Mulai
 It takes about a minute. Every step can be skipped.	Butuh sekitar satu menit. Setiap langkah dapat dilewati.
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	Atau tonton video pendek untuk membuka beberapa di antaranya untuk sementara: 1 video membuka SATU saja selama sehari, 2 video selama 3 hari, 3 video seluruh grup tempat fitur itu berada.
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	Ketuk “Tonton video” di mana pun Anda melihat “Bagian dari Pro”, atau di layar Pro.
 What you set up with it goes back to the free version when the time is up.	Apa yang Anda atur dengannya kembali ke versi gratis saat waktunya habis.
-Dinacharya Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Launcher membaca aplikasi apa yang Anda pakai dan berapa lama, agar dapat menampilkan waktu ponsel Anda di layar utama dan di laporan, serta menghitung menit untuk batas harian aplikasi yang Anda atur di layar utama.
+Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher membaca aplikasi apa yang Anda pakai dan berapa lama, agar dapat menampilkan waktu ponsel Anda di layar utama dan di laporan, serta menghitung menit untuk batas harian aplikasi yang Anda atur di layar utama.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	Dibaca hanya di ponsel ini. Tidak dikirim ke pengembang atau siapa pun. Jika Anda menyalakan cadangan Google Drive, laporan tersimpan Anda (termasuk nama aplikasi yang paling sering Anda pakai) masuk ke ruang pribadi Anda sendiri di Drive Anda sendiri, dan tidak ke tempat lain.
-Next, Android's settings open. Find Dinacharya Launcher in the list and switch it on. You can switch it off there at any time.	Selanjutnya, pengaturan Android terbuka. Temukan Dinacharya Launcher di daftar dan nyalakan. Anda dapat mematikannya di sana kapan saja.
+Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	Selanjutnya, pengaturan Android terbuka. Temukan Dinacharya Minimalist Launcher di daftar dan nyalakan. Anda dapat mematikannya di sana kapan saja.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	Jika tombolnya berwarna abu-abu (“Pengaturan terbatas”), ketuk “Berwarna abu-abu?” untuk pembukaan kunci satu kali.
 {1} is open now.	{1} terbuka sekarang.
 Watch one more video to keep {1} open for 3 days.	Tonton satu video lagi untuk menjaga {1} tetap terbuka selama 3 hari.
@@ -2027,18 +2027,18 @@ An app can still be opened from Recents or App info.	Aplikasi masih bisa dibuka 
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Izinkan apa yang diminta Android, dan kunci berlaku dari mana pun aplikasi dibuka.
 Hold them everywhere	Berlakukan di mana saja
 Allow display over other apps?	Izinkan tampil di atas aplikasi lain?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Launcher shows its lock screen in front of that app.	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, Dinacharya Launcher menampilkan layar kuncinya di depan aplikasi itu.
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, Dinacharya Minimalist Launcher menampilkan layar kuncinya di depan aplikasi itu.
 Android asks you to allow this.	Android meminta Anda mengizinkannya.
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, ia juga perlu melihat aplikasi mana yang ada di depan.
 Only the name of that app is compared with your own list of locked apps.	Hanya nama aplikasi itu yang dibandingkan dengan daftar aplikasi terkunci milik Anda sendiri.
 Nothing is saved or sent.	Tidak ada yang disimpan atau dikirim.
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	Kunci yang hanya bekerja saat Anda membuka aplikasi dari layar utama ini mudah dihindari: buka saja aplikasi dari Terbaru atau Info aplikasi.
-With the strong lock on, Dinacharya Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Dengan kunci kuat menyala, Dinacharya Launcher juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, serta aplikasi yang sudah terbuka saat kunci dimulai.
+With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Dengan kunci kuat menyala, Dinacharya Minimalist Launcher juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, serta aplikasi yang sudah terbuka saat kunci dimulai.
 It starts by itself as soon as something is locked or paused.	Ia mulai sendiri begitu ada yang dikunci atau dijeda.
 The phone, Settings, the keyboard and system screens are never blocked.	Telepon, Pengaturan, papan ketik, dan layar sistem tidak pernah diblokir.
 It shows a small notification while it runs.	Ia menampilkan notifikasi kecil selama berjalan.
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	Ia hanya melihat nama aplikasi di depan, di ponsel ini, dan tidak menyimpan atau mengirim apa pun.
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Launcher to run in the background in the phone's battery settings.	Jika ponsel Anda menghentikan aplikasi latar belakang untuk menghemat baterai dan kunci berhenti berlaku, izinkan Dinacharya Launcher berjalan di latar belakang pada pengaturan baterai ponsel.
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	Jika ponsel Anda menghentikan aplikasi latar belakang untuk menghemat baterai dan kunci berhenti berlaku, izinkan Dinacharya Minimalist Launcher berjalan di latar belakang pada pengaturan baterai ponsel.
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Kunci kuat menyala, sehingga kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
 For now a lock holds only when you open an app from this home screen.	Untuk saat ini kunci hanya berlaku saat Anda membuka aplikasi dari layar utama ini.
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Izinkan dua hal di kartu Kunci kuat di bawah dan kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
@@ -2111,7 +2111,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	Berlaku ka
 Holds only when a slot of the types you pick is going on inside the hours you set.	Berlaku hanya bila slot dengan jenis yang Anda pilih sedang berlangsung dalam jam yang Anda atur.
 Holds at the hours you set, whatever you are doing.	Berlaku pada jam yang Anda atur, apa pun yang sedang Anda lakukan.
 A break, a slot you took off and the time between slots do not count.	Istirahat, slot yang Anda liburkan, dan waktu di antara slot tidak dihitung.
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Untuk benar-benar senyap, atau memakai Jangan Ganggu, Android memerlukan izin Anda untuk mengubahnya. Dinacharya Launcher hanya memakainya untuk ini dan tidak pernah membaca notifikasi Anda. Sampai Anda mengizinkannya, ponsel hanya bergetar.
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Untuk benar-benar senyap, atau memakai Jangan Ganggu, Android memerlukan izin Anda untuk mengubahnya. Dinacharya Minimalist Launcher hanya memakainya untuk ini dan tidak pernah membaca notifikasi Anda. Sampai Anda mengizinkannya, ponsel hanya bergetar.
 During	Selama
 or	atau
 library mode	mode perpustakaan
@@ -2343,7 +2343,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	Alarm sedang berjalan
 Dinacharya is not your home app	Dinacharya bukan aplikasi layar utama Anda
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Satu ketukan mengembalikan Dinacharya.
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Launcher your home app again?	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan atau pemasangan ulang, saat aplikasi layar utama lain dipilih, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Jadikan Dinacharya Launcher aplikasi layar utama Anda lagi?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan atau pemasangan ulang, saat aplikasi layar utama lain dipilih, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda lagi?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	Di beberapa ponsel, menutup aplikasi dari Info aplikasi (Paksa berhenti) mengembalikan tombol Beranda ke peluncur bawaan ponsel. Buka Dinacharya dari ikonnya dan ketuk Atur untuk mengembalikannya.
 +5 min	+5 mnt
 Stop	Berhenti
@@ -2442,7 +2442,7 @@ Free Pro days left: {1}	Sisa hari Pro gratis: {1}
 Could not reach the invite server. Please try again later.	Tidak dapat menjangkau server undangan. Coba lagi nanti.
 That did not work. Please try again.	Tidak berhasil. Silakan coba lagi.
 A friend joined: you earned {1} free Pro days	Seorang teman bergabung: Anda mendapat {1} hari Pro gratis
-I plan my day with Dinacharya Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Saya merencanakan hari dengan Dinacharya Launcher. Unduh dan pakai kode saya {1} untuk 7 hari Pro gratis: {2}
+I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Saya merencanakan hari dengan Dinacharya Minimalist Launcher. Unduh dan pakai kode saya {1} untuk 7 hari Pro gratis: {2}
 Share your code. You and your friend get free Pro days	Bagikan kode Anda. Anda dan teman Anda mendapat hari Pro gratis
 Start from a template	Mulai dari templat
 Share this routine	Bagikan rutinitas ini
@@ -2453,7 +2453,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	Pakai
 This routine could not be shared	Rutinitas ini tidak dapat dibagikan
 Copy a shared routine message (or your routine from the web app) first	Salin dulu pesan rutinitas yang dibagikan (atau rutinitas Anda dari aplikasi web)
-My daily routine “{1}” on Dinacharya Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Rutinitas harian saya “{1}” di Dinacharya Launcher.\nUntuk memakainya: salin seluruh pesan ini, buka Dinacharya > Rutinitas > Alat lainnya > Tempel rutinitas.\n\n{2}\n\nUnduh aplikasinya: {3}
+My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Rutinitas harian saya “{1}” di Dinacharya Minimalist Launcher.\nUntuk memakainya: salin seluruh pesan ini, buka Dinacharya > Rutinitas > Alat lainnya > Tempel rutinitas.\n\n{2}\n\nUnduh aplikasinya: {3}
 MY DAY	HARI SAYA
 Plan your day. Free on Google Play.	Rencanakan hari Anda. Gratis di Google Play.
 + {1} more	+ {1} lagi

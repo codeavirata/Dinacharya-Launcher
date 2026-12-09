@@ -247,7 +247,7 @@ public class MainActivity extends LangActivity {
                     .setTitle("You\u2019re all set")
                     .setMessage(home
                             ? "Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings."
-                            : "One more step: make Dinacharya Launcher your home app, so your day is what you see when you press Home. "
+                            : "One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. "
                             + "Everything else is here in the dashboard: your routine, insights, backup and settings.")
                     .setNegativeButton("Stay here", null);
             if (home) {

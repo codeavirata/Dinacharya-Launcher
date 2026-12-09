@@ -121,10 +121,10 @@ final class HomeRole {
         snooze(a);
         try {
         new DBuilder(a, theme)
-                .setTitle("Dinacharya Launcher is not your home app any more")
+                .setTitle("Dinacharya Minimalist Launcher is not your home app any more")
                 .setMessage("The Home button now opens another launcher. This happens after an update or a reinstall, when another "
                         + "home app is picked, or on some phones when the app is closed from App info (Force stop). "
-                        + "Make Dinacharya Launcher your home app again?")
+                        + "Make Dinacharya Minimalist Launcher your home app again?")
                 .setPositiveButton("Make it my home app", (d, w) -> request(a))
                 .setNegativeButton("Not now", (d, w) -> snooze(a))
                 .setNeutralButton("Stop asking", (d, w) -> forget(a))

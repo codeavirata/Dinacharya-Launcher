@@ -431,13 +431,13 @@ public class LauncherSettingsActivity extends LangActivity {
     private void homeAppCard() {
         boolean def = HomeRole.isDefault(this);
         LinearLayout c = card("home", "Home app",
-                def ? "Dinacharya Launcher is your home app" : "Not your home app yet").body;
+                def ? "Dinacharya Minimalist Launcher is your home app" : "Not your home app yet").body;
         addRow(c, note("No apps on the home screen: your day is the wallpaper. Swipe up for every app."), 6);
-        addRow(c, Ui.statusRow(this, def ? "Dinacharya Launcher is your home app" : "Not your home app yet",
+        addRow(c, Ui.statusRow(this, def ? "Dinacharya Minimalist Launcher is your home app" : "Not your home app yet",
                 def ? "Pressing Home shows this screen." : "Press Try it to look first.", def, "Set", () -> HomeRole.request(this)), 8);
         boolean wall = WallpaperSetup.settled(this);
         boolean lockOnly = WallpaperSetup.lockOnly(this);
-        addRow(c, Ui.statusRow(this, wall ? "The Dinacharya Launcher wallpaper is on" : lockOnly ? "Only the lock screen has it" : "Wallpaper not in place yet",
+        addRow(c, Ui.statusRow(this, wall ? "The Dinacharya Minimalist Launcher wallpaper is on" : lockOnly ? "Only the lock screen has it" : "Wallpaper not in place yet",
                 wall ? "Your day shows on the home screen, lock screen and recent apps."
                         : lockOnly ? "On Android’s preview, choose Home screen (or both)."
                         : "Android asks you to confirm once.", wall, "Set", () -> WallpaperSetup.open(this)), 2);
@@ -838,7 +838,7 @@ public class LauncherSettingsActivity extends LangActivity {
     private void holdsEverywhere(LinearLayout c, Expander.Part how) {
         if (GuardRules.wantsStrong(cfg)) {   // only while a strict lock or pause is set: the strict choice is what switches it on
             addRow(c, note(StrongMode.line(StrongMode.state(this))), 12);
-            addRow(c, Ui.statusRow(this, "Usage access", "Lets Dinacharya Launcher see which app is in front",
+            addRow(c, Ui.statusRow(this, "Usage access", "Lets Dinacharya Minimalist Launcher see which app is in front",
                     StrongMode.hasUsage(this), "Allow", () -> UsageAccess.ask(this, true)), 6);
             addRow(c, Ui.statusRow(this, "Display over other apps", "Lets the lock screen appear over an app",
                     StrongMode.hasOverlay(this), "Allow", () -> StrongMode.askOverlayExplained(this)), 2);
@@ -851,7 +851,7 @@ public class LauncherSettingsActivity extends LangActivity {
                 + "that show once a strict lock is set."), 8);
         addRow(how.body, note("It shows a small notification while it runs. It looks only at the name of the app in front, on this phone, "
                 + "and keeps and sends nothing. The phone, Settings, the keyboard and system screens are never blocked. If your phone stops "
-                + "background apps to save battery and the lock stops holding, allow Dinacharya Launcher to run in the background in the "
+                + "background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the "
                 + "phone's battery settings."), 8);
     }
 

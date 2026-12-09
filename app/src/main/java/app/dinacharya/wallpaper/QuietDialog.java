@@ -244,7 +244,7 @@ final class QuietDialog {
         new DBuilder(a, theme)
                 .setTitle("Do Not Disturb access")
                 .setMessage("To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. "
-                        + "Dinacharya Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.")
+                        + "Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.")
                 .setPositiveButton("Open settings", (d, w) -> openAccess(a))
                 .setNegativeButton("Not now", null)
                 .show();

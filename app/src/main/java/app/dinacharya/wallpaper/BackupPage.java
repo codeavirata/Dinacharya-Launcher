@@ -80,7 +80,7 @@ final class BackupPage extends Page {
         top.addView(head, Ui.wide(a, 12));
         Expander.Part about = Expander.more(a, top, "About this backup", "backup_about", false);
         about.body.addView(a.note("Back up your routines, settings, alarm answers and every day report to Google Drive. "
-                + "When you reinstall Dinacharya Launcher or move to a new phone, sign in with the same account and restore them. "
+                + "When you reinstall Dinacharya Minimalist Launcher or move to a new phone, sign in with the same account and restore them. "
                 + "The backup sits in a private space in your Drive: it does not show among your files and only this app can open it."),
                 Ui.wide(a, 4));
         errorLine = Ui.label(a, "", 13, Ui.RED, false);

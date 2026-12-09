@@ -211,7 +211,7 @@ message first (right after the user saves a lock or a pause, or from the Strong 
 `specialUse`, with a notification that says "Strong lock is on") looks at which app is in front, using the same Usage access the
 daily limits use, and, only when that app is one the user locked or paused, covers it with the same lock or pause screen the
 home screen shows. It reads nothing but the name of the app in front, compares it with the user's own list on the phone, keeps
-nothing and sends nothing. The phone and dialer, Settings, system screens, the keyboard, home apps and Dinacharya Launcher itself are
+nothing and sends nothing. The phone and dialer, Settings, system screens, the keyboard, home apps and Dinacharya Minimalist Launcher itself are
 never covered, so the user can always call, undo the setting or uninstall.
 
 What Play Console may ask, and a ready answer:
@@ -240,7 +240,7 @@ battery list, where the user chooses Unrestricted.
 
 ### Home screen (the `HOME` intent filter)
 
-The main activity declares the `HOME` category so the user can choose Dinacharya Launcher as the phone's home app
+The main activity declares the `HOME` category so the user can choose Dinacharya Minimalist Launcher as the phone's home app
 in Android's own setting (the app asks through Android's role request, which shows the system's question).
 No Play Console form is specific to this. If review asks how the "pause" works, the answer is: "The pause is a
 screen inside the app's own home screen, shown before the app opens an app the user chose to slow down. The

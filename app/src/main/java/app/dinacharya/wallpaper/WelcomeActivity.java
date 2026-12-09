@@ -119,7 +119,7 @@ public class WelcomeActivity extends LangActivity {
         sp.topMargin = dp(12);
         col.addView(stage, sp);
 
-        TextView title = text("Welcome to Dinacharya Launcher", 28, WHITE, true);
+        TextView title = text("Welcome to Dinacharya Minimalist Launcher", 28, WHITE, true);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tp.topMargin = dp(20);
         col.addView(title, tp);

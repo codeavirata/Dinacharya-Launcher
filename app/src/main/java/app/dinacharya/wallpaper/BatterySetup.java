@@ -18,13 +18,13 @@ final class BatterySetup {
     static void ask(final Activity a) {
         try {
             new DBuilder(a)
-                    .setTitle("Let Dinacharya Launcher run in the background")
-                    .setMessage("So alarms are never late, set Dinacharya Launcher’s battery use to “Unrestricted” (some phones say "
+                    .setTitle("Let Dinacharya Minimalist Launcher run in the background")
+                    .setMessage("So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say "
                             + "“Don’t optimise” or “No restrictions”).\n\n"
                             + "1. Tap “Open app info” below.\n"
                             + "2. Tap Battery (or “App battery usage”).\n"
                             + "3. Choose Unrestricted.\n\n"
-                            + "Android’s general battery list hides Dinacharya Launcher until you switch its filter to “All apps”.")
+                            + "Android’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.")
                     .setPositiveButton("Open app info", (d, w) -> RestrictedSettings.openAppInfo(a))
                     .setNeutralButton("Battery list", (d, w) -> openList(a))
                     .setNegativeButton("Not now", null)
@@ -38,7 +38,7 @@ final class BatterySetup {
     static void openList(Activity a) {
         try {
             a.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
-            Lang.toast(a, "Switch the filter to All apps, then find Dinacharya Launcher.", Toast.LENGTH_LONG).show();
+            Lang.toast(a, "Switch the filter to All apps, then find Dinacharya Minimalist Launcher.", Toast.LENGTH_LONG).show();
         } catch (RuntimeException e) {
             RestrictedSettings.openAppInfo(a);
         }

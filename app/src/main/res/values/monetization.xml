@@ -10,7 +10,7 @@
         (Monetize > Products > Subscriptions) with one auto-renewing base plan billed every month (Rs 49). It must match exactly.
 
         admob_app_id / admob_banner_id (Home) / admob_banner_insights_id / admob_banner_performance_id / admob_rewarded_id: these are the REAL ids from the AdMob account of
-        Code Avirata (app "Dinacharya Launcher", three Banner units, one per page, and three Rewarded units). They show real ads that pay.
+        Code Avirata (app "Dinacharya Minimalist Launcher", three Banner units, one per page, and three Rewarded units). They show real ads that pay.
         NEVER tap real ads on your own phone or let testers do it: that is invalid traffic and can get the AdMob
         account banned. To see ads safely on a phone, add it under AdMob > Settings > Test devices, or swap in
         Google's test ids: app ca-app-pub-3940256099942544~3347511713, banner ca-app-pub-3940256099942544/9214589741,

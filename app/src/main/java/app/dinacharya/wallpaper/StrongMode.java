@@ -211,9 +211,9 @@ final class StrongMode {
         try {
             new DBuilder(a)
                     .setTitle("Allow display over other apps?")
-                    .setMessage("To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Launcher shows "
+                    .setMessage("To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows "
                             + "its lock screen in front of that app. Android asks you to allow this.\n\n"
-                            + "Next, Android's settings open. Find Dinacharya Launcher in the list and switch it on. "
+                            + "Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. "
                             + "You can switch it off there at any time.")
                     .setPositiveButton("Continue", (d, w) -> askOverlay(a))
                     .setNegativeButton("Not now", (d, w) -> declined(a))

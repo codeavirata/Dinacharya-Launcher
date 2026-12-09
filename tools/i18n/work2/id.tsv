@@ -57,9 +57,9 @@
 57	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
 58	Izinkan aktivitas latar belakang
 59	Beberapa ponsel menghentikan aplikasi kecuali Anda mengizinkannya di pengaturan mereka sendiri.
-60	Cari Dinacharya Launcher dan izinkan mulai otomatis atau aktivitas latar belakang.
+60	Cari Dinacharya Minimalist Launcher dan izinkan mulai otomatis atau aktivitas latar belakang.
 61	Buka Baterai, lalu pilih Tidak dibatasi atau Izinkan aktivitas latar belakang.
-62	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Baterai
+62	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Baterai
 63	Alarm
 64	Berbunyi saat sebuah slot dalam hari Anda dimulai
 65	Alarm terlewat
@@ -87,7 +87,7 @@
 87	File cadangan memiliki terlalu banyak entri.
 88	File cadangan terlalu besar.
 89	File cadangan rusak.
-90	Ini bukan cadangan Dinacharya Launcher.
+90	Ini bukan cadangan Dinacharya Minimalist Launcher.
 91	Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi terlebih dahulu.
 92	Cadangan tidak memiliki rutinitas yang bisa dibaca.
 93	Tidak dapat membuat folder untuk cadangan.
@@ -174,11 +174,11 @@
 174	Harian
 175	Mingguan
 176	Bulanan
-177	Biarkan Dinacharya Launcher berjalan di latar belakang
-178	Agar alarm tidak pernah terlambat, atur penggunaan baterai Dinacharya Launcher ke “Tidak dibatasi” (beberapa ponsel menyebutnya “Jangan optimalkan” atau “Tanpa batasan”).\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk Baterai (atau “Penggunaan baterai aplikasi”).\n3. Pilih Tidak dibatasi.\n\nDaftar baterai umum Android menyembunyikan Dinacharya Launcher sampai Anda mengubah filternya ke “Semua aplikasi”.
+177	Biarkan Dinacharya Minimalist Launcher berjalan di latar belakang
+178	Agar alarm tidak pernah terlambat, atur penggunaan baterai Dinacharya Minimalist Launcher ke “Tidak dibatasi” (beberapa ponsel menyebutnya “Jangan optimalkan” atau “Tanpa batasan”).\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk Baterai (atau “Penggunaan baterai aplikasi”).\n3. Pilih Tidak dibatasi.\n\nDaftar baterai umum Android menyembunyikan Dinacharya Minimalist Launcher sampai Anda mengubah filternya ke “Semua aplikasi”.
 179	Buka info aplikasi
 180	Daftar baterai
-181	Ubah filter ke Semua aplikasi, lalu cari Dinacharya Launcher.
+181	Ubah filter ke Semua aplikasi, lalu cari Dinacharya Minimalist Launcher.
 182	Belum masuk ke Google.
 183	Tidak dapat menjangkau Google Drive{1}
 184	Pencadangan gagal: {1}
@@ -274,9 +274,9 @@
 274	Alarm uji coba diatur
 275	Alarm berbunyi dalam 10 detik. Untuk mencobanya seperti yang sebenarnya, tekan tombol daya sekarang untuk mengunci ponsel.{1}
 276	Tidak dapat membuka layar itu
-277	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Alarm dan pengingat
-278	Buka Pengaturan, Aplikasi, Dinacharya Launcher, Notifikasi
-279	Buka Pengaturan, Aplikasi, Dinacharya Launcher, dan izinkan notifikasi layar penuh
+277	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Alarm dan pengingat
+278	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Notifikasi
+279	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, dan izinkan notifikasi layar penuh
 280	Pilih Berbunyi dan izinkan pop-up di layar.
 281	Alarm mati, jadi tidak ada yang diatur di Android.
 282	Diatur di Android untuk {1}
@@ -387,7 +387,7 @@
 387	Tetap buka
 388	Membuka layar kunci…
 389	Kunci ini ketat. Tidak ada jalan melewatinya sampai berakhir.
-390	Untuk membuka kunci ini, buka aplikasi dari layar utama Dinacharya Launcher.
+390	Untuk membuka kunci ini, buka aplikasi dari layar utama Dinacharya Minimalist Launcher.
 391	Anda dapat membukanya dalam {1} dtk
 392	Anda dapat membukanya sekarang.
 393	Layar utama Anda
@@ -421,14 +421,14 @@
 421	Uji coba
 422	Tips: izinkan penggunaan di latar belakang agar alarm tidak pernah terlambat. Ketuk untuk membuka.
 423	Target hari ini
-424	Dinacharya Launcher tertutup tiba-tiba terakhir kali
+424	Dinacharya Minimalist Launcher tertutup tiba-tiba terakhir kali
 425	Mohon maaf. Ketuk Salin detail dan kirimkan ke pengembang agar bisa diperbaiki.
 426	Salin detail
 427	Tutup
 428	Laporan masalah Dinacharya
 429	Detail disalin
-430	Dinacharya Launcher bukan lagi aplikasi layar utama Anda
-431	Tombol Beranda sekarang membuka launcher lain. Ini terjadi setelah pembaruan atau pemasangan ulang, atau saat aplikasi layar utama lain dipilih. Jadikan Dinacharya Launcher aplikasi layar utama Anda lagi?
+430	Dinacharya Minimalist Launcher bukan lagi aplikasi layar utama Anda
+431	Tombol Beranda sekarang membuka launcher lain. Ini terjadi setelah pembaruan atau pemasangan ulang, atau saat aplikasi layar utama lain dipilih. Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda lagi?
 432	Jadikan aplikasi layar utama saya
 433	Jangan tanya lagi
 434	Buka Pengaturan, lalu Aplikasi, Aplikasi default, Aplikasi layar utama
@@ -474,7 +474,7 @@
 474	Layar utama tidak dapat dimulai.\nAplikasi Anda baik-baik saja. Coba lagi, atau pilih aplikasi layar utama lain.
 475	Coba lagi
 476	Ganti aplikasi layar utama
-477	Buka Dinacharya Launcher
+477	Buka Dinacharya Minimalist Launcher
 478	Otomatis
 479	Gelap
 480	Terang
@@ -488,12 +488,12 @@
 488	Ubah
 489	Aplikasi layar utama
 490	Layar utama yang lebih tenang
-491	Dinacharya Launcher adalah aplikasi layar utama Anda
+491	Dinacharya Minimalist Launcher adalah aplikasi layar utama Anda
 492	Belum menjadi aplikasi layar utama Anda
 493	Menekan Beranda menampilkan layar ini.
 494	Tekan Coba dulu untuk melihat.
 495	Atur
-496	Wallpaper Dinacharya Launcher aktif
+496	Wallpaper Dinacharya Minimalist Launcher aktif
 497	Hanya layar kunci yang memilikinya
 498	Wallpaper belum terpasang
 499	Hari Anda tampil di layar utama, layar kunci, dan aplikasi terbaru.
@@ -544,7 +544,7 @@
 544	Tambah grup terkunci
 545	Lebih dari satu kunci
 546	Pertahankan kunci dan jeda di mana saja
-547	Memungkinkan Dinacharya Launcher melihat aplikasi mana yang ada di depan
+547	Memungkinkan Dinacharya Minimalist Launcher melihat aplikasi mana yang ada di depan
 548	Tampilkan di atas aplikasi lain
 549	Memungkinkan layar kunci muncul di atas aplikasi
 550	Aplikasi tersembunyi
@@ -584,7 +584,7 @@
 584	Rutinitas
 585	Semua sudah siap
 586	Tekan tombol Beranda untuk melihat hari Anda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
-587	Satu langkah lagi: jadikan Dinacharya Launcher aplikasi layar utama Anda, agar hari Anda yang Anda lihat saat menekan Beranda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
+587	Satu langkah lagi: jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda, agar hari Anda yang Anda lihat saat menekan Beranda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
 588	Tetap di sini
 589	Ke layar utama saya
 590	Pass video Anda telah berakhir
@@ -670,9 +670,9 @@
 670	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
 671	Buka daftar baterai Android
 672	Pembuat ponsel Anda menghentikan aplikasi di latar belakang kecuali Anda mengizinkannya.
-673	Jadikan Dinacharya Launcher aplikasi layar utama Anda
+673	Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda
 674	Menekan Beranda menampilkan hari Anda.
-675	Pasang wallpaper Dinacharya Launcher
+675	Pasang wallpaper Dinacharya Minimalist Launcher
 676	Hanya layar kunci yang memilikinya. Pada pratinjau Android, pilih Layar utama (atau keduanya).
 677	Menampilkan hari Anda di layar kunci dan di aplikasi terbaru. Android meminta Anda mengonfirmasi satu kali.
 678	Layar masuk Google tertutup tanpa akun. Jika Anda tidak menutupnya sendiri, Google belum menerima aplikasi ini. Ketuk “Periksa penyiapan” untuk membandingkan aplikasi ini dengan pengaturan Google Cloud Anda.
@@ -766,7 +766,7 @@
 766	Di cadangan Google Drive Anda.
 767	Masuk ke cadangan Google Drive Anda saat dijalankan berikutnya.
 768	Tips: masuk di Cadangan untuk menyimpan setiap hari di Google Drive Anda.
-769	Dibuat di ponsel Anda oleh Dinacharya Launcher  ·  halaman {1} dari {2}
+769	Dibuat di ponsel Anda oleh Dinacharya Minimalist Launcher  ·  halaman {1} dari {2}
 770	Waktu menurut jenis aktivitas, sejauh ini
 771	Waktu menurut jenis aktivitas
 772	Saran untuk besok
@@ -830,7 +830,7 @@
 830	Hari dengan skor 70 atau lebih: {1} dari {2}.
 831	Kebiasaan muncul setelah beberapa hari yang dijawab.
 832	Saran
-833	Buka Pengaturan, Aplikasi, Dinacharya Launcher
+833	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher
 834	Android menahan pengaturan ini
 835	Android mengunci beberapa tombol untuk aplikasi yang dipasang dari berkas, bukan dari Google Play. Ini pembukaan kunci satu kali:\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk menu ⋮ di kanan atas.\n3. Pilih “Izinkan pengaturan terbatas” dan konfirmasi dengan PIN atau sidik jari Anda.\n4. Kembali dan nyalakan Akses penggunaan.\n\nJika ⋮ belum menampilkan pilihan itu, coba nyalakan Akses penggunaan satu kali dahulu: Android lalu menampilkannya.
 836	Hijau kebiruan
@@ -1012,7 +1012,7 @@
 1012	Tambahkan ruang di atas jika layar kunci Anda menampilkan jam besar, dan ruang di bawah untuk dock aplikasi.
 1013	Warna {1}
 1014	Waktu layar hanya dibaca di ponsel ini. Tidak ada yang dikirim ke mana pun.
-1015	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Launcher di daftar, lalu nyalakan.
+1015	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Minimalist Launcher di daftar, lalu nyalakan.
 1016	Dinacharya Pro ✓
 1017	Terima kasih telah mendukung aplikasi ini.
 1018	Ponsel ini
@@ -1021,10 +1021,10 @@
 1021	Berbunyi tepat pada menit sebuah slot dimulai.
 1022	Menjaga alarm dan cadangan tepat waktu di ponsel yang menghentikan aplikasi.
 1023	{1} Belum diizinkan.
-1024	Buka Pengaturan ponsel, lalu Aplikasi, Dinacharya Launcher
+1024	Buka Pengaturan ponsel, lalu Aplikasi, Dinacharya Minimalist Launcher
 1025	Bantuan
 1026	Panduan singkat
-1027	Dinacharya Launcher adalah layar utama Anda: tanpa aplikasi di atasnya, hanya hari Anda, dengan slot yang sedang berjalan disorot. Ketuk hari Anda untuk membuka dasbor, geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, tekan dan tahan untuk pengaturannya. Pengaturan > Layar utama memuat sisanya, dan Ikuti tur menunjukkan semuanya.
+1027	Dinacharya Minimalist Launcher adalah layar utama Anda: tanpa aplikasi di atasnya, hanya hari Anda, dengan slot yang sedang berjalan disorot. Ketuk hari Anda untuk membuka dasbor, geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, tekan dan tahan untuk pengaturannya. Pengaturan > Layar utama memuat sisanya, dan Ikuti tur menunjukkan semuanya.
 1028	Pilih waktu mulai; setiap slot mengikutinya. Seret ≡ untuk memindahkan slot, geser ke kiri untuk menghapus, geser ke kanan untuk menambah satu di bawahnya. Ketuk ⋮ pada slot untuk catatan, duplikat, dan lainnya.
 1029	Di tab Rutinitas, tambahkan rutinitas lain dan ketuk hari-hari penggunaannya. Alarm, layar utama, dan laporan mengikuti yang tepat setiap hari.
 1030	Hari kerja dan akhir pekan
@@ -1097,7 +1097,7 @@
 1097	Hari Anda adalah wallpaper
 1098	Pemeriksaan terakhir
 1099	Tanpa ikon dan tanpa kekacauan. Seluruh layar utama Anda adalah hari Anda: waktu, tanggal, dan setiap slot, dengan slot yang sedang berjalan disorot.
-1100	Semua aplikasi, sebagai daftar sederhana di atas keburaman lembut hari Anda. Ketik untuk mencari. Geser di sepanjang strip A sampai Z untuk melompat ke sebuah huruf. Tekan dan tahan aplikasi untuk menambah jeda, menyembunyikannya, atau membuka infonya. Dinacharya Launcher juga ada di daftar: ketuk untuk membuka dasbor.
+1100	Semua aplikasi, sebagai daftar sederhana di atas keburaman lembut hari Anda. Ketik untuk mencari. Geser di sepanjang strip A sampai Z untuk melompat ke sebuah huruf. Tekan dan tahan aplikasi untuk menambah jeda, menyembunyikannya, atau membuka infonya. Dinacharya Minimalist Launcher juga ada di daftar: ketuk untuk membuka dasbor.
 1101	Ketuk hari Anda untuk membuka dasbor. Geser ke bawah untuk notifikasi. Geser ke kiri untuk kamera dan ke kanan untuk telepon: keduanya dapat diubah ke aplikasi mana pun. Tekan dan tahan di mana saja untuk pengaturan.
 1102	Atur waktu bangun Anda dan bentuk hari menjadi slot: Belajar, Istirahat, Makan, dan lainnya. Simpan satu rutinitas untuk hari kerja dan yang lain untuk akhir pekan atau hari ujian. Buka dasbor untuk mengeditnya.
 1103	Setiap slot dapat berbunyi saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur, alarm menanyakan kapan Anda tidur, dan jika Anda butuh waktu lebih, alarm memberi tahu berapa harganya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama.
@@ -1105,7 +1105,7 @@
 1105	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan aplikasi terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik sebuah kalimat. Gratis: kunci dua aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Atur di pengaturan layar utama.
 1106	Skor untuk setiap hari, waktu ponsel per jam dan per aplikasi, target dengan rangkaian hari, dan saran yang jelas. Hari ini dan tiga hari terakhir gratis, dan masing-masing dapat disimpan sebagai PDF. Pro menambahkan setiap hari tersimpan dan tampilan minggu.
 1107	Masuk dengan Google untuk mencadangkan ke ruang pribadi di Drive Anda sendiri, dan memulihkan di ponsel baru. Pengaturan layar utama, rutinitas, dan laporan Anda semuanya ada di dalamnya.
-1108	Wallpaper hidup Dinacharya Launcher menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya Launcher meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
+1108	Wallpaper hidup Dinacharya Minimalist Launcher menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya Minimalist Launcher meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
 1109	Apa pun yang masih kurang dari penyiapan tercantum di sini. Anda dapat melewatinya sekarang dan kembali dari Pengaturan.
 1110	Lewati
 1111	Berikutnya
@@ -1193,7 +1193,7 @@
 1193	Tidak dapat dibuka. Silakan coba lagi.
 1194	Terima kasih telah menonton.\n{1}
 1195	Ponsel ini tidak memiliki layar wallpaper hidup
-1196	Selamat datang di Dinacharya Launcher
+1196	Selamat datang di Dinacharya Minimalist Launcher
 1197	Layar utama yang tenang yang dibuat dari rutinitas harian Anda: seluruh hari Anda, langsung, tanpa yang lain di atasnya. Alarm yang bertanya, jeda atau kunci untuk aplikasi yang menarik Anda menjauh, dan laporan tentang bagaimana setiap hari berjalan.
 1198	Mulai
 1199	Butuh sekitar satu menit. Setiap langkah dapat dilewati.
@@ -1251,9 +1251,9 @@
 1251	Atau tonton video pendek untuk membuka beberapa di antaranya untuk sementara: 1 video membuka SATU saja selama sehari, 2 video selama 3 hari, 3 video seluruh grup tempat fitur itu berada.
 1252	Ketuk “Tonton video” di mana pun Anda melihat “Bagian dari Pro”, atau di layar Pro.
 1253	Apa yang Anda atur dengannya kembali ke versi gratis saat waktunya habis.
-1254	Dinacharya Launcher membaca aplikasi apa yang Anda pakai dan berapa lama, agar dapat menampilkan waktu ponsel Anda di layar utama dan di laporan, serta menghitung menit untuk batas harian aplikasi yang Anda atur di layar utama.
+1254	Dinacharya Minimalist Launcher membaca aplikasi apa yang Anda pakai dan berapa lama, agar dapat menampilkan waktu ponsel Anda di layar utama dan di laporan, serta menghitung menit untuk batas harian aplikasi yang Anda atur di layar utama.
 1255	Dibaca hanya di ponsel ini. Tidak dikirim ke pengembang atau siapa pun. Jika Anda menyalakan cadangan Google Drive, laporan tersimpan Anda (termasuk nama aplikasi yang paling sering Anda pakai) masuk ke ruang pribadi Anda sendiri di Drive Anda sendiri, dan tidak ke tempat lain.
-1256	Selanjutnya, pengaturan Android terbuka. Temukan Dinacharya Launcher di daftar dan nyalakan. Anda dapat mematikannya di sana kapan saja.
+1256	Selanjutnya, pengaturan Android terbuka. Temukan Dinacharya Minimalist Launcher di daftar dan nyalakan. Anda dapat mematikannya di sana kapan saja.
 1257	Jika tombolnya berwarna abu-abu (“Pengaturan terbatas”), ketuk “Berwarna abu-abu?” untuk pembukaan kunci satu kali.
 1258	{1} terbuka sekarang.
 1259	Tonton satu video lagi untuk menjaga {1} tetap terbuka selama 3 hari.
@@ -2031,18 +2031,18 @@
 2031	Izinkan apa yang diminta Android, dan kunci berlaku dari mana pun aplikasi dibuka.
 2032	Berlakukan di mana saja
 2033	Izinkan tampil di atas aplikasi lain?
-2034	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, Dinacharya Launcher menampilkan layar kuncinya di depan aplikasi itu.
+2034	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, Dinacharya Minimalist Launcher menampilkan layar kuncinya di depan aplikasi itu.
 2035	Android meminta Anda mengizinkannya.
 2036	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, ia juga perlu melihat aplikasi mana yang ada di depan.
 2037	Hanya nama aplikasi itu yang dibandingkan dengan daftar aplikasi terkunci milik Anda sendiri.
 2038	Tidak ada yang disimpan atau dikirim.
 2039	Kunci yang hanya bekerja saat Anda membuka aplikasi dari layar utama ini mudah dihindari: buka saja aplikasi dari Terbaru atau Info aplikasi.
-2040	Dengan kunci kuat menyala, Dinacharya Launcher juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, serta aplikasi yang sudah terbuka saat kunci dimulai.
+2040	Dengan kunci kuat menyala, Dinacharya Minimalist Launcher juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, serta aplikasi yang sudah terbuka saat kunci dimulai.
 2041	Ia mulai sendiri begitu ada yang dikunci atau dijeda.
 2042	Telepon, Pengaturan, papan ketik, dan layar sistem tidak pernah diblokir.
 2043	Ia menampilkan notifikasi kecil selama berjalan.
 2044	Ia hanya melihat nama aplikasi di depan, di ponsel ini, dan tidak menyimpan atau mengirim apa pun.
-2045	Jika ponsel Anda menghentikan aplikasi latar belakang untuk menghemat baterai dan kunci berhenti berlaku, izinkan Dinacharya Launcher berjalan di latar belakang pada pengaturan baterai ponsel.
+2045	Jika ponsel Anda menghentikan aplikasi latar belakang untuk menghemat baterai dan kunci berhenti berlaku, izinkan Dinacharya Minimalist Launcher berjalan di latar belakang pada pengaturan baterai ponsel.
 2046	Kunci kuat menyala, sehingga kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
 2047	Untuk saat ini kunci hanya berlaku saat Anda membuka aplikasi dari layar utama ini.
 2048	Izinkan dua hal di kartu Kunci kuat di bawah dan kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
@@ -2115,7 +2115,7 @@
 2115	Berlaku hanya bila slot dengan jenis yang Anda pilih sedang berlangsung dalam jam yang Anda atur.
 2116	Berlaku pada jam yang Anda atur, apa pun yang sedang Anda lakukan.
 2117	Istirahat, slot yang Anda liburkan, dan waktu di antara slot tidak dihitung.
-2118	Untuk benar-benar senyap, atau memakai Jangan Ganggu, Android memerlukan izin Anda untuk mengubahnya. Dinacharya Launcher hanya memakainya untuk ini dan tidak pernah membaca notifikasi Anda. Sampai Anda mengizinkannya, ponsel hanya bergetar.
+2118	Untuk benar-benar senyap, atau memakai Jangan Ganggu, Android memerlukan izin Anda untuk mengubahnya. Dinacharya Minimalist Launcher hanya memakainya untuk ini dan tidak pernah membaca notifikasi Anda. Sampai Anda mengizinkannya, ponsel hanya bergetar.
 2119	Selama
 2120	atau
 2121	mode perpustakaan
@@ -2348,7 +2348,7 @@
 2348	Alarm sedang berjalan
 2349	Dinacharya bukan aplikasi layar utama Anda
 2350	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Satu ketukan mengembalikan Dinacharya.
-2351	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan atau pemasangan ulang, saat aplikasi layar utama lain dipilih, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Jadikan Dinacharya Launcher aplikasi layar utama Anda lagi?
+2351	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan atau pemasangan ulang, saat aplikasi layar utama lain dipilih, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda lagi?
 2352	Di beberapa ponsel, menutup aplikasi dari Info aplikasi (Paksa berhenti) mengembalikan tombol Beranda ke peluncur bawaan ponsel. Buka Dinacharya dari ikonnya dan ketuk Atur untuk mengembalikannya.
 2353	+5 mnt
 2354	Berhenti
@@ -2447,7 +2447,7 @@
 2447	Tidak dapat menjangkau server undangan. Coba lagi nanti.
 2448	Tidak berhasil. Silakan coba lagi.
 2449	Seorang teman bergabung: Anda mendapat {1} hari Pro gratis
-2450	Saya merencanakan hari dengan Dinacharya Launcher. Unduh dan pakai kode saya {1} untuk 7 hari Pro gratis: {2}
+2450	Saya merencanakan hari dengan Dinacharya Minimalist Launcher. Unduh dan pakai kode saya {1} untuk 7 hari Pro gratis: {2}
 2451	Bagikan kode Anda. Anda dan teman Anda mendapat hari Pro gratis
 2452	Mulai dari templat
 2453	Bagikan rutinitas ini
@@ -2458,7 +2458,7 @@
 2458	Pakai
 2459	Rutinitas ini tidak dapat dibagikan
 2460	Salin dulu pesan rutinitas yang dibagikan (atau rutinitas Anda dari aplikasi web)
-2461	Rutinitas harian saya “{1}” di Dinacharya Launcher.\nUntuk memakainya: salin seluruh pesan ini, buka Dinacharya > Rutinitas > Alat lainnya > Tempel rutinitas.\n\n{2}\n\nUnduh aplikasinya: {3}
+2461	Rutinitas harian saya “{1}” di Dinacharya Minimalist Launcher.\nUntuk memakainya: salin seluruh pesan ini, buka Dinacharya > Rutinitas > Alat lainnya > Tempel rutinitas.\n\n{2}\n\nUnduh aplikasinya: {3}
 2462	HARI SAYA
 2463	Rencanakan hari Anda. Gratis di Google Play.
 2464	+ {1} lagi

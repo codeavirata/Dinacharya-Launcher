@@ -58,9 +58,9 @@ No battery limits	Без ограничений батареи
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	Не даёт телефону усыплять приложение. Выберите для батареи значение «Без ограничений» на странице сведений о приложении.
 Allow background activity	Разрешить фоновую работу
 Some phones stop apps unless you allow this in their own settings.	Некоторые телефоны останавливают приложения, если это не разрешено в их собственных настройках.
-Find Dinacharya Launcher and allow auto-start or background activity.	Найдите Dinacharya Launcher и разрешите автозапуск или фоновую работу.
+Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Найдите Dinacharya Minimalist Launcher и разрешите автозапуск или фоновую работу.
 Open Battery, and choose Unrestricted or Allow background activity.	Откройте «Батарея» и выберите «Без ограничений» или «Разрешить фоновую работу».
-Open Settings, Apps, Dinacharya Launcher, Battery	Откройте «Настройки», «Приложения», Dinacharya Launcher, «Батарея»
+Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher, «Батарея»
 Alarms	Будильники
 Rings when a slot of your day starts	Звонит, когда начинается слот вашего дня
 Missed alarms	Пропущенные будильники
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	В файле резервной �
 The backup file has too many entries.	В файле резервной копии слишком много записей.
 The backup file is too large.	Файл резервной копии слишком большой.
 The backup file is damaged.	Файл резервной копии повреждён.
-This is not a Dinacharya Launcher backup.	Это не резервная копия Dinacharya Launcher.
+This is not a Dinacharya Minimalist Launcher backup.	Это не резервная копия Dinacharya Minimalist Launcher.
 This backup was made by a newer version of the app. Update the app first.	Эта резервная копия создана более новой версией приложения. Сначала обновите приложение.
 The backup has no readable routine.	В резервной копии нет читаемого распорядка.
 Could not make a folder for the backup.	Не удалось создать папку для резервной копии.
@@ -175,11 +175,11 @@ Only when I tap “Back up”	Только когда я нажму «Созда
 Daily	Ежедневно
 Weekly	Еженедельно
 Monthly	Ежемесячно
-Let Dinacharya Launcher run in the background	Разрешить Dinacharya Launcher работать в фоне
-So alarms are never late, set Dinacharya Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Launcher until you switch its filter to “All apps”.	Чтобы будильники никогда не опаздывали, выберите для Dinacharya Launcher расход батареи «Без ограничений» (на некоторых телефонах это «Не оптимизировать» или «Без ограничений»).\n\n1. Нажмите «Открыть сведения о приложении» ниже.\n2. Нажмите «Батарея» (или «Расход заряда приложением»).\n3. Выберите «Без ограничений».\n\nОбщий список батареи в Android скрывает Dinacharya Launcher, пока вы не переключите фильтр на «Все приложения».
+Let Dinacharya Minimalist Launcher run in the background	Разрешить Dinacharya Minimalist Launcher работать в фоне
+So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	Чтобы будильники никогда не опаздывали, выберите для Dinacharya Minimalist Launcher расход батареи «Без ограничений» (на некоторых телефонах это «Не оптимизировать» или «Без ограничений»).\n\n1. Нажмите «Открыть сведения о приложении» ниже.\n2. Нажмите «Батарея» (или «Расход заряда приложением»).\n3. Выберите «Без ограничений».\n\nОбщий список батареи в Android скрывает Dinacharya Minimalist Launcher, пока вы не переключите фильтр на «Все приложения».
 Open app info	Открыть сведения о приложении
 Battery list	Список батареи
-Switch the filter to All apps, then find Dinacharya Launcher.	Переключите фильтр на «Все приложения» и найдите Dinacharya Launcher.
+Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	Переключите фильтр на «Все приложения» и найдите Dinacharya Minimalist Launcher.
 Not signed in to Google.	Вход в Google не выполнен.
 Could not reach Google Drive{1}	Не удалось связаться с Google Диском{1}
 Backup failed: {1}	Не удалось создать копию: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	Android не
 Test alarm set	Тестовый будильник установлен
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	Он прозвонит через 10 секунд. Чтобы проверить всё как в жизни, сейчас нажмите кнопку питания и заблокируйте телефон.{1}
 Could not open that screen	Не удалось открыть этот экран
-Open Settings, Apps, Dinacharya Launcher, Alarms and reminders	Откройте «Настройки», «Приложения», Dinacharya Launcher, «Будильники и напоминания»
-Open Settings, Apps, Dinacharya Launcher, Notifications	Откройте «Настройки», «Приложения», Dinacharya Launcher, «Уведомления»
-Open Settings, Apps, Dinacharya Launcher, and allow full screen notifications	Откройте «Настройки», «Приложения», Dinacharya Launcher и разрешите полноэкранные уведомления
+Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher, «Будильники и напоминания»
+Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher, «Уведомления»
+Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher и разрешите полноэкранные уведомления
 Choose Alerting, and allow pop-up on screen.	Выберите «Со звуком» и разрешите всплывающие окна на экране.
 Alarms are off, so nothing is set in Android.	Будильники отключены, поэтому в Android ничего не установлено.
 Set in Android for {1}	Установлен в Android на {1}
@@ -388,7 +388,7 @@ Go back	Назад
 Open anyway	Всё равно открыть
 Opening the lock screen…	Открывается экран блокировки…
 This lock is strict. There is no way past it until it ends.	Эта блокировка строгая. Обойти её нельзя, пока она не закончится.
-To break this lock, open the app from the Dinacharya Launcher home screen.	Чтобы снять эту блокировку, откройте приложение с главного экрана Dinacharya Launcher.
+To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	Чтобы снять эту блокировку, откройте приложение с главного экрана Dinacharya Minimalist Launcher.
 You can open it in {1} s	Вы сможете открыть его через {1} с
 You can open it now.	Теперь вы можете его открыть.
 Your home screen	Ваш главный экран
@@ -422,14 +422,14 @@ Every slot has its alarm off.	У каждого слота отключён ко
 Test	Тест
 Tip: allow background use so alarms are never late. Tap to open.	Совет: разрешите работу в фоновом режиме, чтобы будильники никогда не опаздывали. Нажмите, чтобы открыть.
 Today's goals	Цели на сегодня
-Dinacharya Launcher closed unexpectedly last time	В прошлый раз Dinacharya Launcher неожиданно закрылся
+Dinacharya Minimalist Launcher closed unexpectedly last time	В прошлый раз Dinacharya Minimalist Launcher неожиданно закрылся
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	Приносим извинения. Нажмите «Копировать сведения» и отправьте их разработчику, чтобы это исправили.
 Copy details	Копировать сведения
 Dismiss	Закрыть
 Dinacharya problem report	Отчёт о проблеме Dinacharya
 Details copied	Сведения скопированы
-Dinacharya Launcher is not your home app any more	Dinacharya Launcher больше не ваше главное приложение
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Launcher your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, а также когда выбрано другое главное приложение. Снова сделать Dinacharya Launcher главным приложением?
+Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher больше не ваше главное приложение
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, а также когда выбрано другое главное приложение. Снова сделать Dinacharya Minimalist Launcher главным приложением?
 Make it my home app	Сделать главным приложением
 Stop asking	Больше не спрашивать
 Open Settings, then Apps, Default apps, Home app	Откройте «Настройки», затем «Приложения», «Приложения по умолчанию», «Главное приложение»
@@ -473,7 +473,7 @@ Could not open the app info.	Не удалось открыть сведения
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	Не удалось запустить главный экран.\nВаши приложения в порядке. Повторите попытку или выберите другое главное приложение.
 Try again	Повторить
 Change home app	Сменить главное приложение
-Open Dinacharya Launcher	Открыть Dinacharya Launcher
+Open Dinacharya Minimalist Launcher	Открыть Dinacharya Minimalist Launcher
 Auto	Авто
 Dark	Тёмная
 Light	Светлая
@@ -487,12 +487,12 @@ Nothing	Ничего
 Change	Изменить
 Home app	Главное приложение
 A calmer home screen	Более спокойный главный экран
-Dinacharya Launcher is your home app	Dinacharya Launcher — ваше главное приложение
+Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher — ваше главное приложение
 Not your home app yet	Пока не ваше главное приложение
 Pressing Home shows this screen.	Кнопка «Домой» показывает этот экран.
 Press Try it to look first.	Сначала нажмите «Попробовать», чтобы посмотреть.
 Set	Задать
-The Dinacharya Launcher wallpaper is on	Обои Dinacharya Launcher включены
+The Dinacharya Minimalist Launcher wallpaper is on	Обои Dinacharya Minimalist Launcher включены
 Only the lock screen has it	Они только на экране блокировки
 Wallpaper not in place yet	Обои ещё не установлены
 Your day shows on the home screen, lock screen and recent apps.	Ваш день показывается на главном экране, экране блокировки и в недавних приложениях.
@@ -543,7 +543,7 @@ Lock apps for a time	Заблокировать приложения на вре
 Add a locked group	Добавить заблокированную группу
 More than one lock	Больше одной блокировки
 Hold locks and pauses everywhere	Удерживать блокировки и паузы везде
-Lets Dinacharya Launcher see which app is in front	Позволяет Dinacharya Launcher видеть, какое приложение открыто на переднем плане
+Lets Dinacharya Minimalist Launcher see which app is in front	Позволяет Dinacharya Minimalist Launcher видеть, какое приложение открыто на переднем плане
 Display over other apps	Поверх других приложений
 Lets the lock screen appear over an app	Позволяет экрану блокировки появляться поверх приложения
 Hidden apps	Скрытые приложения
@@ -583,7 +583,7 @@ Home	Главная
 Routine	Распорядок
 You’re all set	Всё готово
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	Нажмите кнопку «Домой», чтобы увидеть свой день. Всё остальное здесь, на панели: ваш распорядок, аналитика, резервное копирование и настройки.
-One more step: make Dinacharya Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Остался один шаг: сделайте Dinacharya Launcher главным приложением, чтобы при нажатии «Домой» вы видели свой день. Всё остальное здесь, на панели: ваш распорядок, аналитика, резервное копирование и настройки.
+One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Остался один шаг: сделайте Dinacharya Minimalist Launcher главным приложением, чтобы при нажатии «Домой» вы видели свой день. Всё остальное здесь, на панели: ваш распорядок, аналитика, резервное копирование и настройки.
 Stay here	Остаться здесь
 Go to my home screen	Перейти на мой главный экран
 Your video pass has ended	Доступ за просмотр видео закончился
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	Недоступно или «Огран
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	Не даёт телефону усыпить приложение. Установите для батареи значение «Без ограничений» на странице сведений о приложении.
 Open Android’s battery list	Открыть список батареи Android
 Your phone's maker stops apps in the background unless you allow it.	Производитель вашего телефона останавливает приложения в фоне, если вы не разрешите это.
-Make Dinacharya Launcher your home app	Сделайте Dinacharya Launcher главным приложением
+Make Dinacharya Minimalist Launcher your home app	Сделайте Dinacharya Minimalist Launcher главным приложением
 Pressing Home shows your day.	Нажатие «Домой» показывает ваш день.
-Put the Dinacharya Launcher wallpaper in place	Установить обои Dinacharya Launcher
+Put the Dinacharya Minimalist Launcher wallpaper in place	Установить обои Dinacharya Minimalist Launcher
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	Они только на экране блокировки. В предпросмотре Android выберите «Главный экран» (или оба).
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	Показывает ваш день на экране блокировки и в недавних приложениях. Android попросит подтвердить один раз.
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	Экран входа Google закрылся без выбора аккаунта. Если вы не закрывали его сами, Google пока не принимает это приложение. Нажмите «Проверить настройку», чтобы сравнить это приложение с настройками Google Cloud.
@@ -764,7 +764,7 @@ That report is no longer on the phone	Этого отчёта больше не�
 In your Google Drive backup.	В вашей резервной копии на Google Диске.
 Goes into your Google Drive backup next time it runs.	Попадёт в резервную копию на Google Диске при следующем запуске.
 Tip: sign in under Backup to keep every day in your Google Drive.	Совет: войдите в «Резервное копирование», чтобы сохранять каждый день на Google Диске.
-Made on your phone by Dinacharya Launcher  ·  page {1} of {2}	Создано на вашем телефоне приложением Dinacharya Launcher  ·  страница {1} из {2}
+Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	Создано на вашем телефоне приложением Dinacharya Minimalist Launcher  ·  страница {1} из {2}
 Time by activity type, so far	Время по видам занятий, на данный момент
 Time by activity type	Время по видам занятий
 Suggestions for tomorrow	Предложения на завтра
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	Требует внимания: {1
 Days with a score of 70 or more: {1} of {2}.	Дней с баллом 70 и выше: {1} из {2}.
 Habits appear after a few answered days.	Привычки появляются после нескольких дней с ответами.
 Suggestions	Предложения
-Open Settings, Apps, Dinacharya Launcher	Откройте «Настройки», «Приложения», Dinacharya Launcher
+Open Settings, Apps, Dinacharya Minimalist Launcher	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher
 Android is holding this setting back	Android сдерживает эту настройку
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Android блокирует некоторые переключатели у приложения, установленного из файла, а не из Google Play. Это разовая разблокировка:\n\n1. Нажмите «Открыть сведения о приложении» ниже.\n2. Нажмите меню ⋮ вверху справа.\n3. Выберите «Разрешить ограниченные настройки» и подтвердите PIN-кодом или отпечатком.\n4. Вернитесь назад и включите доступ к статистике использования.\n\nЕсли в меню ⋮ этого пункта пока нет, сначала один раз попробуйте включить доступ к статистике использования: после этого Android его покажет.
 Teal	Бирюзовый
@@ -1009,7 +1009,7 @@ Space at bottom	Отступ снизу
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Добавьте отступ сверху, если на экране блокировки большие часы, и снизу — для панели приложений.
 The {1} colours	Цвета «{1}»
 Phone use is read on this phone only. Nothing is sent anywhere.	Экранное время считывается только на этом телефоне. Ничего никуда не отправляется.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	Чтобы показывать экранное время, Android нужно ваше согласие. Нажмите кнопку, найдите Dinacharya Launcher в списке и включите его.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	Чтобы показывать экранное время, Android нужно ваше согласие. Нажмите кнопку, найдите Dinacharya Minimalist Launcher в списке и включите его.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Спасибо, что поддерживаете приложение.
 This phone	Этот телефон
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	Вопрос будильника, 
 Rings at the exact minute a slot starts.	Звонит в точную минуту начала слота.
 Keeps alarms and backups on time on phones that stop apps.	Сохраняет точность будильников и резервных копий на телефонах, которые останавливают приложения.
 {1} Not allowed yet.	{1} Пока не разрешено.
-Open the phone's Settings, then Apps, Dinacharya Launcher	Откройте «Настройки» телефона, затем «Приложения», Dinacharya Launcher
+Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	Откройте «Настройки» телефона, затем «Приложения», Dinacharya Minimalist Launcher
 Help	Справка
 Quick guide	Краткое руководство
-Dinacharya Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Launcher — ваш главный экран: на нём нет приложений, только ваш день, где текущий слот выделен. Нажмите на день, чтобы открыть панель, смахните вверх — все приложения, вниз — уведомления, удерживайте — настройки. Остальное в разделе «Настройки» > «Главный экран», а «Пройти обзор» покажет всё.
+Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher — ваш главный экран: на нём нет приложений, только ваш день, где текущий слот выделен. Нажмите на день, чтобы открыть панель, смахните вверх — все приложения, вниз — уведомления, удерживайте — настройки. Остальное в разделе «Настройки» > «Главный экран», а «Пройти обзор» покажет всё.
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	Выберите время начала; каждый слот следует за ним. Перетащите ≡, чтобы переместить слот, смахните влево, чтобы удалить, вправо — чтобы добавить ниже. Нажмите ⋮ на слоте для заметок, дублирования и другого.
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	На вкладке «Распорядок» добавьте ещё один распорядок и нажмите на дни, в которые он используется. Будильники, главный экран и отчёты каждый день следуют нужному распорядку.
 Weekdays and weekends	Будни и выходные
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	Бесплатно, а Pro — если нужн�
 Your day is the wallpaper	Ваш день — это обои
 Last check	Последняя проверка
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	Никаких значков и лишнего. Весь ваш главный экран — это ваш день: время, дата и каждый слот, где текущий выделен.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Launcher is in the list too: tap it for the dashboard.	Все приложения простым списком на мягком размытии вашего дня. Вводите текст для поиска. Проведите пальцем по полосе от А до Я, чтобы перейти к букве. Удерживайте приложение, чтобы добавить паузу, скрыть его или открыть сведения. Dinacharya Launcher тоже есть в списке: нажмите на него, чтобы открыть панель.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	Все приложения простым списком на мягком размытии вашего дня. Вводите текст для поиска. Проведите пальцем по полосе от А до Я, чтобы перейти к букве. Удерживайте приложение, чтобы добавить паузу, скрыть его или открыть сведения. Dinacharya Minimalist Launcher тоже есть в списке: нажмите на него, чтобы открыть панель.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	Нажмите на свой день, чтобы открыть панель. Смахните вниз — уведомления. Смахните влево — камера, вправо — телефон: оба можно заменить любым приложением. Удерживайте в любом месте для настроек.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	Задайте время подъёма и разбейте день на слоты: «Учёба», «Отдых», «Приём пищи» и другие. Держите один распорядок для будней и другие для выходных или дней экзаменов. Откройте панель, чтобы изменить их.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Каждый слот может зазвонить при начале и задать один вопрос: продолжать или изменить план? Перед сном он спрашивает, когда вы легли, а если вам нужно больше времени, говорит, чего это стоит в часах сна. Вопрос появляется сам и снова, когда вы будите телефон или возвращаетесь на главный экран.
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Закройте приложения, которые съедают ваше время, на выбранные часы: каждый день или в некоторые дни, либо только на ближайший час. Заблокированное приложение серое в списке, а экран блокировки показывает, когда оно откроется снова. Блокировку можно снять, подождав полминуты и введя предложение. Бесплатно: блокировка двух приложений. Pro: группы приложений, сколько угодно блокировок и строгие блокировки, которые нельзя снять. Настраивается в настройках главного экрана.
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Балл за каждый день, время в телефоне по часам и по приложениям, цели с сериями и понятные предложения. Сегодня и последние три дня бесплатны, и каждый можно сохранить как PDF. Pro добавляет все сохранённые дни и обзор недели.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Войдите через Google, чтобы делать резервные копии в приватное пространство вашего Диска и восстанавливать их на новом телефоне. В них входят настройки главного экрана, ваши распорядки и отчёты.
-The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Живые обои Dinacharya Launcher показывают время, дату и каждый слот вашего дня, где текущий выделен, и обновляются сами. Они идут вместе с главным экраном: Dinacharya Launcher просит Android установить их, и вы подтверждаете один раз, чтобы они были и на экране блокировки, и в недавних приложениях.
+The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Живые обои Dinacharya Minimalist Launcher показывают время, дату и каждый слот вашего дня, где текущий выделен, и обновляются сами. Они идут вместе с главным экраном: Dinacharya Minimalist Launcher просит Android установить их, и вы подтверждаете один раз, чтобы они были и на экране блокировки, и в недавних приложениях.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Всё, чего ещё не хватает в настройке, перечислено здесь. Можно пропустить это сейчас и вернуться из «Настроек».
 Skip	Пропустить
 Next	Далее
@@ -1190,7 +1190,7 @@ Stop here	Остановиться
 It could not be opened. Please try again.	Не удалось открыть. Повторите попытку.
 Thank you for watching.\n{1}	Спасибо за просмотр.\n{1}
 This phone has no live wallpaper screen	На этом телефоне нет экрана живых обоев
-Welcome to Dinacharya Launcher	Добро пожаловать в Dinacharya Launcher
+Welcome to Dinacharya Minimalist Launcher	Добро пожаловать в Dinacharya Minimalist Launcher
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	Спокойный главный экран, созданный из вашего ежедневного распорядка: весь ваш день, в реальном времени, и ничего лишнего. Будильники, которые спрашивают, пауза или блокировка для отвлекающих приложений и отчёт о том, как прошёл каждый день.
 Get started	Начать
 It takes about a minute. Every step can be skipped.	Это займёт около минуты. Любой шаг можно пропустить.
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	Или смотрите короткие видео, чтобы на время открыть некоторые из них: 1 видео открывает только ОДНУ на день, 2 видео — на 3 дня, 3 видео — всю группу, к которой она относится.
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	Нажмите «Смотреть видео» везде, где видите «Входит в Pro», или на экране Pro.
 What you set up with it goes back to the free version when the time is up.	То, что вы с ним настроили, возвращается к бесплатной версии, когда время истекает.
-Dinacharya Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Launcher считывает, какими приложениями и сколько вы пользовались, чтобы показывать время в телефоне на главном экране и в отчётах и считать минуты для любого дневного лимита приложения, который вы задали на главном экране.
+Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher считывает, какими приложениями и сколько вы пользовались, чтобы показывать время в телефоне на главном экране и в отчётах и считать минуты для любого дневного лимита приложения, который вы задали на главном экране.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	Это считывается только на этом телефоне. Ничего не отправляется ни разработчику, ни кому-либо ещё. Если вы включите резервное копирование на Google Диск, ваши сохранённые отчёты (включая названия самых используемых приложений) попадут в ваше собственное приватное пространство на вашем Диске и больше никуда.
-Next, Android's settings open. Find Dinacharya Launcher in the list and switch it on. You can switch it off there at any time.	Далее откроются настройки Android. Найдите Dinacharya Launcher в списке и включите его. Там же его можно выключить в любой момент.
+Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	Далее откроются настройки Android. Найдите Dinacharya Minimalist Launcher в списке и включите его. Там же его можно выключить в любой момент.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	Если переключатель неактивен («Ограниченная настройка»), нажмите «Недоступно?» для разовой разблокировки.
 {1} is open now.	«{1}» открыто сейчас.
 Watch one more video to keep {1} open for 3 days.	Посмотрите ещё одно видео, чтобы «{1}» оставалось открытым 3 дня.
@@ -2027,18 +2027,18 @@ An app can still be opened from Recents or App info.	Приложение всё
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Разрешите то, что просит Android, и блокировка будет действовать, откуда бы ни открывалось приложение.
 Hold them everywhere	Включить везде
 Allow display over other apps?	Разрешить «Поверх других приложений»?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Launcher shows its lock screen in front of that app.	Чтобы блокировка действовала, когда приложение открывают из «Недавних», «О приложении» или уведомления, Dinacharya Launcher показывает свой экран блокировки поверх этого приложения.
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	Чтобы блокировка действовала, когда приложение открывают из «Недавних», «О приложении» или уведомления, Dinacharya Minimalist Launcher показывает свой экран блокировки поверх этого приложения.
 Android asks you to allow this.	Android просит вас это разрешить.
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	Чтобы блокировка действовала, когда приложение открывают из «Недавних», «О приложении» или уведомления, ему также нужно видеть, какое приложение сейчас на переднем плане.
 Only the name of that app is compared with your own list of locked apps.	Только название этого приложения сверяется с вашим собственным списком заблокированных приложений.
 Nothing is saved or sent.	Ничего не сохраняется и не отправляется.
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	Блокировку, которая работает только при открытии приложения с этого главного экрана, легко обойти: откройте приложение из «Недавних» или «О приложении».
-With the strong lock on, Dinacharya Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	При включённой усиленной блокировке Dinacharya Launcher также удерживает приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, а также приложение, уже открытое к началу блокировки.
+With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	При включённой усиленной блокировке Dinacharya Minimalist Launcher также удерживает приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, а также приложение, уже открытое к началу блокировки.
 It starts by itself as soon as something is locked or paused.	Она запускается сама, как только что-то блокируется или ставится на паузу.
 The phone, Settings, the keyboard and system screens are never blocked.	Телефон, «Настройки», клавиатура и системные экраны никогда не блокируются.
 It shows a small notification while it runs.	Во время работы она показывает небольшое уведомление.
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	Она смотрит только на название приложения на переднем плане, на этом телефоне, и ничего не хранит и не отправляет.
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Launcher to run in the background in the phone's battery settings.	Если ваш телефон останавливает фоновые приложения для экономии заряда и блокировка перестаёт действовать, разрешите Dinacharya Launcher работать в фоне в настройках батареи телефона.
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	Если ваш телефон останавливает фоновые приложения для экономии заряда и блокировка перестаёт действовать, разрешите Dinacharya Minimalist Launcher работать в фоне в настройках батареи телефона.
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Усиленная блокировка включена, поэтому блокировка также удерживает приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, и то, что открыто к началу блокировки.
 For now a lock holds only when you open an app from this home screen.	Пока блокировка действует, только когда вы открываете приложение с этого главного экрана.
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Разрешите два пункта в карточке «Усиленная блокировка» ниже, и она будет удерживать также приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, и то, что открыто к началу блокировки.
@@ -2111,7 +2111,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	Дейст
 Holds only when a slot of the types you pick is going on inside the hours you set.	Действует только когда идёт слот выбранных типов в заданные вами часы.
 Holds at the hours you set, whatever you are doing.	Действует в заданные вами часы, что бы вы ни делали.
 A break, a slot you took off and the time between slots do not count.	Перерыв, слот, взятый как отгул, и время между слотами не учитываются.
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Чтобы полностью отключить звук или использовать «Не беспокоить», Android нужно ваше разрешение на их изменение. Dinacharya Launcher использует его только для этого и никогда не читает ваши уведомления. Пока вы его не разрешили, телефон только вибрирует.
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Чтобы полностью отключить звук или использовать «Не беспокоить», Android нужно ваше разрешение на их изменение. Dinacharya Minimalist Launcher использует его только для этого и никогда не читает ваши уведомления. Пока вы его не разрешили, телефон только вибрирует.
 During	Во время
 or	или
 library mode	режим библиотеки
@@ -2343,7 +2343,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	Будильник идёт
 Dinacharya is not your home app	Dinacharya не является вашим главным приложением
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или на некоторых телефонах, когда приложение закрыто через «О приложении» (Остановить). Одно нажатие вернёт Dinacharya на место.
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Launcher your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, при выборе другого главного приложения или на некоторых телефонах, когда приложение закрыто через «О приложении» (Остановить). Снова сделать Dinacharya Launcher главным приложением?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, при выборе другого главного приложения или на некоторых телефонах, когда приложение закрыто через «О приложении» (Остановить). Снова сделать Dinacharya Minimalist Launcher главным приложением?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	На некоторых телефонах закрытие приложения через «О приложении» (Остановить) возвращает кнопку «Домой» к лаунчеру телефона. Откройте Dinacharya по значку и нажмите «Установить», чтобы вернуть его.
 +5 min	+5 мин
 Stop	Остановить
@@ -2442,7 +2442,7 @@ Free Pro days left: {1}	Осталось бесплатных дней Pro: {1}
 Could not reach the invite server. Please try again later.	Не удалось связаться с сервером приглашений. Повторите попытку позже.
 That did not work. Please try again.	Не получилось. Повторите попытку.
 A friend joined: you earned {1} free Pro days	Друг присоединился: вы получили {1} дн. Pro бесплатно
-I plan my day with Dinacharya Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Я планирую день с Dinacharya Launcher. Установите его и используйте мой код {1}, чтобы получить 7 дней Pro бесплатно: {2}
+I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Я планирую день с Dinacharya Minimalist Launcher. Установите его и используйте мой код {1}, чтобы получить 7 дней Pro бесплатно: {2}
 Share your code. You and your friend get free Pro days	Поделитесь своим кодом. Вы и ваш друг получите бесплатные дни Pro
 Start from a template	Начать с шаблона
 Share this routine	Поделиться этим распорядком
@@ -2453,7 +2453,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	Использовать
 This routine could not be shared	Не удалось поделиться этим распорядком
 Copy a shared routine message (or your routine from the web app) first	Сначала скопируйте сообщение с общим распорядком (или свой распорядок из веб-приложения)
-My daily routine “{1}” on Dinacharya Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Мой ежедневный распорядок «{1}» в Dinacharya Launcher.\nЧтобы использовать его: скопируйте всё это сообщение, откройте Dinacharya > Распорядок > Другие инструменты > Вставить распорядок.\n\n{2}\n\nСкачать приложение: {3}
+My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Мой ежедневный распорядок «{1}» в Dinacharya Minimalist Launcher.\nЧтобы использовать его: скопируйте всё это сообщение, откройте Dinacharya > Распорядок > Другие инструменты > Вставить распорядок.\n\n{2}\n\nСкачать приложение: {3}
 MY DAY	МОЙ ДЕНЬ
 Plan your day. Free on Google Play.	Планируйте свой день. Бесплатно в Google Play.
 + {1} more	+ ещё {1}

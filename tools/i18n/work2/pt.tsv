@@ -57,9 +57,9 @@
 57	Impede que o telefone coloque o app em repouso. Defina a bateria como Sem restrições na página de informações do app.
 58	Permitir atividade em segundo plano
 59	Alguns telefones interrompem apps a menos que você permita isso nas próprias configurações.
-60	Encontre o Dinacharya Launcher e permita a inicialização automática ou a atividade em segundo plano.
+60	Encontre o Dinacharya Minimalist Launcher e permita a inicialização automática ou a atividade em segundo plano.
 61	Abra Bateria e escolha Sem restrições ou Permitir atividade em segundo plano.
-62	Abra Configurações, Apps, Dinacharya Launcher, Bateria
+62	Abra Configurações, Apps, Dinacharya Minimalist Launcher, Bateria
 63	Alarmes
 64	Toca quando um bloco do seu dia começa
 65	Alarmes perdidos
@@ -87,7 +87,7 @@
 87	O arquivo de backup tem entradas demais.
 88	O arquivo de backup é grande demais.
 89	O arquivo de backup está danificado.
-90	Este não é um backup do Dinacharya Launcher.
+90	Este não é um backup do Dinacharya Minimalist Launcher.
 91	Este backup foi feito por uma versão mais nova do app. Atualize o app primeiro.
 92	O backup não tem nenhuma rotina legível.
 93	Não foi possível criar uma pasta para o backup.
@@ -174,11 +174,11 @@
 174	Diário
 175	Semanal
 176	Mensal
-177	Deixar o Dinacharya Launcher rodar em segundo plano
-178	Para que os alarmes nunca atrasem, defina o uso da bateria do Dinacharya Launcher como “Sem restrições” (alguns telefones dizem “Não otimizar” ou “Sem limitações”).\n\n1. Toque em “Abrir informações do app” abaixo.\n2. Toque em Bateria (ou “Uso da bateria do app”).\n3. Escolha Sem restrições.\n\nA lista geral de bateria do Android oculta o Dinacharya Launcher até você mudar o filtro para “Todos os apps”.
+177	Deixar o Dinacharya Minimalist Launcher rodar em segundo plano
+178	Para que os alarmes nunca atrasem, defina o uso da bateria do Dinacharya Minimalist Launcher como “Sem restrições” (alguns telefones dizem “Não otimizar” ou “Sem limitações”).\n\n1. Toque em “Abrir informações do app” abaixo.\n2. Toque em Bateria (ou “Uso da bateria do app”).\n3. Escolha Sem restrições.\n\nA lista geral de bateria do Android oculta o Dinacharya Minimalist Launcher até você mudar o filtro para “Todos os apps”.
 179	Abrir informações do app
 180	Lista da bateria
-181	Mude o filtro para Todos os apps e depois encontre o Dinacharya Launcher.
+181	Mude o filtro para Todos os apps e depois encontre o Dinacharya Minimalist Launcher.
 182	Não conectado ao Google.
 183	Não foi possível acessar o Google Drive{1}
 184	Falha no backup: {1}
@@ -274,9 +274,9 @@
 274	Alarme de teste definido
 275	Ele toca em 10 segundos. Para testar como será de verdade, aperte agora o botão de ligar para bloquear o telefone.{1}
 276	Não foi possível abrir essa tela
-277	Abra Configurações, Apps, Dinacharya Launcher, Alarmes e lembretes
-278	Abra Configurações, Apps, Dinacharya Launcher, Notificações
-279	Abra Configurações, Apps, Dinacharya Launcher e permita notificações em tela cheia
+277	Abra Configurações, Apps, Dinacharya Minimalist Launcher, Alarmes e lembretes
+278	Abra Configurações, Apps, Dinacharya Minimalist Launcher, Notificações
+279	Abra Configurações, Apps, Dinacharya Minimalist Launcher e permita notificações em tela cheia
 280	Escolha Com alerta e permita o pop-up na tela.
 281	Os alarmes estão desativados, então nada está definido no Android.
 282	Definido no Android para {1}
@@ -387,7 +387,7 @@
 387	Abrir mesmo assim
 388	Abrindo a tela de bloqueio…
 389	Este bloqueio é rigoroso. Não há como passar até ele acabar.
-390	Para quebrar este bloqueio, abra o app pela tela inicial do Dinacharya Launcher.
+390	Para quebrar este bloqueio, abra o app pela tela inicial do Dinacharya Minimalist Launcher.
 391	Você poderá abri-lo em {1} s
 392	Você já pode abri-lo.
 393	Sua tela inicial
@@ -421,14 +421,14 @@
 421	Teste
 422	Dica: permita o uso em segundo plano para que os alarmes nunca atrasem. Toque para abrir.
 423	Metas de hoje
-424	O Dinacharya Launcher fechou inesperadamente da última vez
+424	O Dinacharya Minimalist Launcher fechou inesperadamente da última vez
 425	Desculpe por isso. Toque em Copiar detalhes e envie ao desenvolvedor para que possa ser corrigido.
 426	Copiar detalhes
 427	Dispensar
 428	Relatório de problema do Dinacharya
 429	Detalhes copiados
-430	O Dinacharya Launcher não é mais o seu app inicial
-431	O botão Início agora abre outro launcher. Isso acontece depois de uma atualização ou reinstalação, ou quando outro app inicial é escolhido. Tornar o Dinacharya Launcher o seu app inicial de novo?
+430	O Dinacharya Minimalist Launcher não é mais o seu app inicial
+431	O botão Início agora abre outro launcher. Isso acontece depois de uma atualização ou reinstalação, ou quando outro app inicial é escolhido. Tornar o Dinacharya Minimalist Launcher o seu app inicial de novo?
 432	Tornar meu app inicial
 433	Não perguntar mais
 434	Abra Configurações, depois Apps, Apps padrão, App inicial
@@ -474,7 +474,7 @@
 474	Não foi possível iniciar a tela inicial.\nSeus apps estão bem. Tente de novo ou escolha outro app inicial.
 475	Tentar de novo
 476	Mudar o app inicial
-477	Abrir o Dinacharya Launcher
+477	Abrir o Dinacharya Minimalist Launcher
 478	Auto
 479	Escuro
 480	Claro
@@ -488,12 +488,12 @@
 488	Alterar
 489	App inicial
 490	Uma tela inicial mais calma
-491	O Dinacharya Launcher é o seu app inicial
+491	O Dinacharya Minimalist Launcher é o seu app inicial
 492	Ainda não é o seu app inicial
 493	Ao pressionar Início, esta tela aparece.
 494	Toque em Experimentar para ver antes.
 495	Definir
-496	O papel de parede do Dinacharya Launcher está ativado
+496	O papel de parede do Dinacharya Minimalist Launcher está ativado
 497	Só a tela de bloqueio o tem
 498	Papel de parede ainda não aplicado
 499	Seu dia aparece na tela inicial, na tela de bloqueio e nos apps recentes.
@@ -544,7 +544,7 @@
 544	Adicionar um grupo bloqueado
 545	Mais de um bloqueio
 546	Manter bloqueios e pausas em qualquer lugar
-547	Permite que o Dinacharya Launcher veja qual app está na frente
+547	Permite que o Dinacharya Minimalist Launcher veja qual app está na frente
 548	Exibir sobre outros apps
 549	Permite que a tela de bloqueio apareça sobre um app
 550	Apps ocultos
@@ -584,7 +584,7 @@
 584	Rotina
 585	Tudo pronto
 586	Pressione o botão Início para ver o seu dia. Todo o resto está aqui no painel: sua rotina, insights, backup e configurações.
-587	Mais uma etapa: torne o Dinacharya Launcher o seu app inicial, para que o seu dia seja o que você vê ao pressionar Início. Todo o resto está aqui no painel: sua rotina, insights, backup e configurações.
+587	Mais uma etapa: torne o Dinacharya Minimalist Launcher o seu app inicial, para que o seu dia seja o que você vê ao pressionar Início. Todo o resto está aqui no painel: sua rotina, insights, backup e configurações.
 588	Ficar aqui
 589	Ir para minha tela inicial
 590	Seu passe por vídeo terminou
@@ -670,9 +670,9 @@
 670	Impede que o telefone coloque o app em repouso. Defina a bateria como Sem restrições na página de informações do app.
 671	Abrir a lista de bateria do Android
 672	O fabricante do seu telefone para os apps em segundo plano, a menos que você permita.
-673	Torne o Dinacharya Launcher o seu app inicial
+673	Torne o Dinacharya Minimalist Launcher o seu app inicial
 674	Ao pressionar Início, você vê o seu dia.
-675	Aplicar o papel de parede do Dinacharya Launcher
+675	Aplicar o papel de parede do Dinacharya Minimalist Launcher
 676	Só a tela de bloqueio o tem. Na prévia do Android, escolha Tela inicial (ou ambas).
 677	Mostra o seu dia na tela de bloqueio e nos apps recentes. O Android pede que você confirme uma vez.
 678	A tela de login do Google fechou sem uma conta. Se você não a fechou, o Google ainda não aceita este app. Toque em “Verificar configuração” para comparar este app com suas configurações do Google Cloud.
@@ -766,7 +766,7 @@
 766	No seu backup do Google Drive.
 767	Vai para o seu backup do Google Drive na próxima execução.
 768	Dica: entre em Backup para guardar todos os dias no seu Google Drive.
-769	Criado no seu telefone pelo Dinacharya Launcher  ·  página {1} de {2}
+769	Criado no seu telefone pelo Dinacharya Minimalist Launcher  ·  página {1} de {2}
 770	Tempo por tipo de atividade, até agora
 771	Tempo por tipo de atividade
 772	Sugestões para amanhã
@@ -830,7 +830,7 @@
 830	Dias com pontuação de 70 ou mais: {1} de {2}.
 831	Os hábitos aparecem depois de alguns dias com respostas.
 832	Sugestões
-833	Abra Configurações, Apps, Dinacharya Launcher
+833	Abra Configurações, Apps, Dinacharya Minimalist Launcher
 834	O Android está retendo esta configuração
 835	O Android bloqueia algumas chaves de um app instalado a partir de um arquivo em vez do Google Play. É um desbloqueio feito uma única vez:\n\n1. Toque em “Abrir informações do app” abaixo.\n2. Toque no menu ⋮ no canto superior direito.\n3. Escolha “Permitir configurações restritas” e confirme com seu PIN ou impressão digital.\n4. Volte e ative o Acesso ao uso.\n\nSe o ⋮ ainda não mostrar essa opção, tente primeiro ativar o Acesso ao uso uma vez: o Android passa a mostrá-la.
 836	Verde-azulado
@@ -1012,7 +1012,7 @@
 1012	Adicione espaço no topo se a sua tela de bloqueio mostra um relógio grande, e embaixo para o dock de apps.
 1013	As cores {1}
 1014	O tempo de tela é lido só neste telefone. Nada é enviado a lugar nenhum.
-1015	Para mostrar o tempo de tela, o Android precisa da sua autorização. Toque no botão, encontre o Dinacharya Launcher na lista e ative.
+1015	Para mostrar o tempo de tela, o Android precisa da sua autorização. Toque no botão, encontre o Dinacharya Minimalist Launcher na lista e ative.
 1016	Dinacharya Pro ✓
 1017	Obrigado por apoiar o app.
 1018	Este telefone
@@ -1021,10 +1021,10 @@
 1021	Toca no minuto exato em que um bloco começa.
 1022	Mantém alarmes e backups no horário em telefones que param apps.
 1023	{1} Ainda não permitido.
-1024	Abra as Configurações do telefone, depois Apps, Dinacharya Launcher
+1024	Abra as Configurações do telefone, depois Apps, Dinacharya Minimalist Launcher
 1025	Ajuda
 1026	Guia rápido
-1027	O Dinacharya Launcher é a sua tela inicial: sem apps nela, só o seu dia, com o bloco em que você está destacado. Toque no seu dia para abrir o painel, deslize para cima para todos os apps, para baixo para as notificações, mantenha pressionado para as configurações. Configurações > Tela inicial tem o resto, e Fazer o tour mostra tudo.
+1027	O Dinacharya Minimalist Launcher é a sua tela inicial: sem apps nela, só o seu dia, com o bloco em que você está destacado. Toque no seu dia para abrir o painel, deslize para cima para todos os apps, para baixo para as notificações, mantenha pressionado para as configurações. Configurações > Tela inicial tem o resto, e Fazer o tour mostra tudo.
 1028	Escolha uma hora de início; cada bloco a acompanha. Arraste ≡ para mover um bloco, deslize para a esquerda para excluir, para a direita para adicionar um abaixo. Toque em ⋮ em um bloco para notas, duplicar e mais.
 1029	Na aba Rotina, adicione outra rotina e toque nos dias em que ela é usada. Alarmes, tela inicial e relatórios seguem a rotina certa a cada dia.
 1030	Dias úteis e fins de semana
@@ -1097,7 +1097,7 @@
 1097	Seu dia é o papel de parede
 1098	Última verificação
 1099	Sem ícones e sem bagunça. Toda a sua tela inicial é o seu dia: a hora, a data e cada bloco, com o bloco em que você está destacado.
-1100	Todos os apps, em uma lista simples sobre um desfoque suave do seu dia. Digite para pesquisar. Deslize pela faixa de A a Z para pular para uma letra. Mantenha um app pressionado para adicionar uma pausa, ocultá-lo ou abrir as informações dele. O Dinacharya Launcher também está na lista: toque nele para o painel.
+1100	Todos os apps, em uma lista simples sobre um desfoque suave do seu dia. Digite para pesquisar. Deslize pela faixa de A a Z para pular para uma letra. Mantenha um app pressionado para adicionar uma pausa, ocultá-lo ou abrir as informações dele. O Dinacharya Minimalist Launcher também está na lista: toque nele para o painel.
 1101	Toque no seu dia para abrir o painel. Deslize para baixo para as notificações. Deslize para a esquerda para a câmera e para a direita para o telefone: você pode trocar os dois por qualquer app. Mantenha pressionado em qualquer lugar para as configurações.
 1102	Defina a sua hora de acordar e organize o dia em blocos: Estudo, Descanso, Refeições e mais. Mantenha uma rotina para os dias úteis e outras para fins de semana ou dias de prova. Abra o painel para editá-las.
 1103	Cada bloco pode tocar quando começa e fazer uma pergunta: continuar ou mudar o plano? Na hora de dormir, ele pergunta quando você foi dormir, e se você precisa de mais tempo, diz quanto isso custa em sono. A pergunta aparece sozinha, e de novo quando você acorda o telefone ou volta para a tela inicial.
@@ -1105,7 +1105,7 @@
 1105	Feche os apps que consomem o seu tempo nas horas que você escolher: todos os dias ou em alguns dias, ou só na próxima hora. Um app bloqueado fica cinza na lista, e a tela de bloqueio mostra quando ele abre de novo. Você pode quebrar um bloqueio esperando meio minuto e digitando uma frase. Grátis: bloqueie dois apps. Pro: grupos de apps, quantos bloqueios quiser e bloqueios rigorosos que não podem ser quebrados. Configure nas configurações da tela inicial.
 1106	Uma pontuação para cada dia, o tempo de telefone por hora e por app, metas com sequências e sugestões claras. Hoje e os últimos três dias são grátis, e cada um pode ser salvo como PDF. O Pro adiciona todos os dias salvos e a visão da semana.
 1107	Entre com o Google para fazer backup em um espaço privado no seu próprio Drive e restaurar em um telefone novo. As configurações da tela inicial, suas rotinas e seus relatórios estão todos nele.
-1108	O papel de parede animado do Dinacharya Launcher mostra a hora, a data e cada bloco do seu dia, com o bloco em que você está destacado, e se mantém atualizado sozinho. Ele vem com a tela inicial: o Dinacharya Launcher pede ao Android que o aplique e você confirma uma vez, para que ele apareça também na tela de bloqueio e nos apps recentes.
+1108	O papel de parede animado do Dinacharya Minimalist Launcher mostra a hora, a data e cada bloco do seu dia, com o bloco em que você está destacado, e se mantém atualizado sozinho. Ele vem com a tela inicial: o Dinacharya Minimalist Launcher pede ao Android que o aplique e você confirma uma vez, para que ele apareça também na tela de bloqueio e nos apps recentes.
 1109	Tudo o que ainda falta na configuração está listado aqui. Você pode pular agora e voltar pelas Configurações.
 1110	Pular
 1111	Próximo
@@ -1193,7 +1193,7 @@
 1193	Não foi possível abrir. Tente de novo.
 1194	Obrigado por assistir.\n{1}
 1195	Este telefone não tem tela de papel de parede animado
-1196	Boas-vindas ao Dinacharya Launcher
+1196	Boas-vindas ao Dinacharya Minimalist Launcher
 1197	Uma tela inicial calma feita da sua rotina diária: o seu dia inteiro, ao vivo, sem mais nada nela. Alarmes que perguntam, uma pausa ou um bloqueio para os apps que puxam você para longe, e um relatório de como cada dia foi.
 1198	Começar
 1199	Leva cerca de um minuto. Cada etapa pode ser pulada.
@@ -1251,9 +1251,9 @@
 1251	Ou assista a vídeos curtos para liberar alguns deles por um tempo: 1 vídeo libera APENAS UM por um dia, 2 vídeos por 3 dias, 3 vídeos todo o grupo ao qual ele pertence.
 1252	Toque em «Assistir a vídeos» onde você vir «Parte do Pro», ou na tela do Pro.
 1253	O que você configurou com isso volta à versão grátis quando o tempo acaba.
-1254	O Dinacharya Launcher lê quais apps você usou e por quanto tempo, para poder mostrar o tempo de uso do telefone na tela inicial e nos relatórios, e contar os minutos de qualquer limite diário de app que você definir na tela inicial.
+1254	O Dinacharya Minimalist Launcher lê quais apps você usou e por quanto tempo, para poder mostrar o tempo de uso do telefone na tela inicial e nos relatórios, e contar os minutos de qualquer limite diário de app que você definir na tela inicial.
 1255	É lido somente neste telefone. Não é enviado ao desenvolvedor nem a ninguém. Se você ativar o backup no Google Drive, seus relatórios salvos (incluindo os nomes dos apps que você mais usou) vão para o seu próprio espaço privado no seu próprio Drive, e para nenhum outro lugar.
-1256	Em seguida, as configurações do Android são abertas. Encontre o Dinacharya Launcher na lista e ative-o. Você pode desativá-lo lá a qualquer momento.
+1256	Em seguida, as configurações do Android são abertas. Encontre o Dinacharya Minimalist Launcher na lista e ative-o. Você pode desativá-lo lá a qualquer momento.
 1257	Se a chave aparecer esmaecida («Configuração restrita»), toque em «Esmaecida?» para o desbloqueio único.
 1258	{1} está aberto agora.
 1259	Assista a mais um vídeo para manter {1} aberto por 3 dias.
@@ -2031,18 +2031,18 @@
 2031	Permita o que o Android pede, e um bloqueio vale de onde quer que o app seja aberto.
 2032	Valer em todo lugar
 2033	Permitir exibir sobre outros apps?
-2034	Para manter um bloqueio quando um app é aberto por Recentes, Informações do app ou uma notificação, o Dinacharya Launcher mostra sua tela de bloqueio na frente desse app.
+2034	Para manter um bloqueio quando um app é aberto por Recentes, Informações do app ou uma notificação, o Dinacharya Minimalist Launcher mostra sua tela de bloqueio na frente desse app.
 2035	O Android pede que você permita isso.
 2036	Para manter um bloqueio quando um app é aberto por Recentes, Informações do app ou uma notificação, ele também precisa ver qual app está na frente.
 2037	Só o nome desse app é comparado com a sua própria lista de apps bloqueados.
 2038	Nada é salvo nem enviado.
 2039	Um bloqueio que só funciona quando você abre um app desta tela inicial é fácil de contornar: abra o app por Recentes ou Informações do app.
-2040	Com o bloqueio forte ativado, o Dinacharya Launcher também segura um app aberto por Recentes, Informações do app, uma notificação, um widget ou outro app de tela inicial, e um app que já está aberto quando um bloqueio começa.
+2040	Com o bloqueio forte ativado, o Dinacharya Minimalist Launcher também segura um app aberto por Recentes, Informações do app, uma notificação, um widget ou outro app de tela inicial, e um app que já está aberto quando um bloqueio começa.
 2041	Ele começa sozinho assim que algo é bloqueado ou pausado.
 2042	O telefone, as Configurações, o teclado e as telas do sistema nunca são bloqueados.
 2043	Ele mostra uma pequena notificação enquanto funciona.
 2044	Ele só olha o nome do app que está na frente, neste telefone, e não guarda nem envia nada.
-2045	Se o seu telefone para apps em segundo plano para economizar bateria e o bloqueio deixa de valer, permita que o Dinacharya Launcher funcione em segundo plano nas configurações de bateria do telefone.
+2045	Se o seu telefone para apps em segundo plano para economizar bateria e o bloqueio deixa de valer, permita que o Dinacharya Minimalist Launcher funcione em segundo plano nas configurações de bateria do telefone.
 2046	O bloqueio forte está ativado, então um bloqueio também segura um app aberto por Recentes, Informações do app, uma notificação, um widget ou outro app de tela inicial, e um que está aberto quando o bloqueio começa.
 2047	Por enquanto um bloqueio só vale quando você abre um app desta tela inicial.
 2048	Permita as duas coisas no cartão Bloqueio forte abaixo e ele também segura um app aberto por Recentes, Informações do app, uma notificação, um widget ou outro app de tela inicial, e um que está aberto quando o bloqueio começa.
@@ -2115,7 +2115,7 @@
 2115	Vale só quando um bloco dos tipos que você escolher está em andamento dentro dos horários que você definir.
 2116	Vale nos horários que você definir, não importa o que esteja fazendo.
 2117	Uma pausa, um bloco que você tirou de folga e o tempo entre blocos não contam.
-2118	Para ficar totalmente silencioso, ou usar o Não perturbe, o Android precisa da sua permissão para alterá-lo. O Dinacharya Launcher só o usa para isso e nunca lê as suas notificações. Até você permitir, o telefone só vibra.
+2118	Para ficar totalmente silencioso, ou usar o Não perturbe, o Android precisa da sua permissão para alterá-lo. O Dinacharya Minimalist Launcher só o usa para isso e nunca lê as suas notificações. Até você permitir, o telefone só vibra.
 2119	Durante
 2120	ou
 2121	modo biblioteca
@@ -2348,7 +2348,7 @@
 2348	Alarme em andamento
 2349	O Dinacharya não é o seu app de início
 2350	O botão Início agora abre outro launcher. Isso acontece após uma atualização, ou em alguns celulares quando o app é fechado em Informações do app (Forçar parada). Um toque coloca o Dinacharya de volta.
-2351	O botão Início agora abre outro launcher. Isso acontece após uma atualização ou reinstalação, quando outro app de início é escolhido, ou em alguns celulares quando o app é fechado em Informações do app (Forçar parada). Tornar o Dinacharya Launcher o seu app de início de novo?
+2351	O botão Início agora abre outro launcher. Isso acontece após uma atualização ou reinstalação, quando outro app de início é escolhido, ou em alguns celulares quando o app é fechado em Informações do app (Forçar parada). Tornar o Dinacharya Minimalist Launcher o seu app de início de novo?
 2352	Em alguns celulares, fechar o app em Informações do app (Forçar parada) volta o botão Início para o launcher do celular. Abra o Dinacharya pelo ícone e toque em Definir para trazê-lo de volta.
 2353	+5 min
 2354	Parar
@@ -2447,7 +2447,7 @@
 2447	Não foi possível acessar o servidor de convites. Tente novamente mais tarde.
 2448	Não funcionou. Tente novamente.
 2449	Um amigo entrou: você ganhou {1} dias de Pro grátis
-2450	Eu planejo meu dia com o Dinacharya Launcher. Baixe e use meu código {1} para 7 dias de Pro grátis: {2}
+2450	Eu planejo meu dia com o Dinacharya Minimalist Launcher. Baixe e use meu código {1} para 7 dias de Pro grátis: {2}
 2451	Compartilhe seu código. Você e seu amigo ganham dias de Pro grátis
 2452	Começar de um modelo
 2453	Compartilhar esta rotina
@@ -2458,7 +2458,7 @@
 2458	Usar
 2459	Não foi possível compartilhar esta rotina
 2460	Copie primeiro uma mensagem de rotina compartilhada (ou sua rotina do app web)
-2461	Minha rotina diária «{1}» no Dinacharya Launcher.\nPara usá-la: copie esta mensagem inteira, abra Dinacharya > Rotina > Mais ferramentas > Colar uma rotina.\n\n{2}\n\nBaixe o app: {3}
+2461	Minha rotina diária «{1}» no Dinacharya Minimalist Launcher.\nPara usá-la: copie esta mensagem inteira, abra Dinacharya > Rotina > Mais ferramentas > Colar uma rotina.\n\n{2}\n\nBaixe o app: {3}
 2462	MEU DIA
 2463	Planeje seu dia. Grátis no Google Play.
 2464	+ {1} mais

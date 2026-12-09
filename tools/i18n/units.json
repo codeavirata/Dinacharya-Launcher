@@ -1149,13 +1149,13 @@
 "com.asus.mobilemanager.autostart.AutoStartActivity": [
 "AlarmHealth.java:190"
 ],
-"Find Dinacharya Launcher and allow auto-start or background activity.": [
+"Find Dinacharya Minimalist Launcher and allow auto-start or background activity.": [
 "AlarmHealth.java:200"
 ],
 "Open Battery, and choose Unrestricted or Allow background activity.": [
 "AlarmHealth.java:210"
 ],
-"Open Settings, Apps, Dinacharya Launcher, Battery": [
+"Open Settings, Apps, Dinacharya Minimalist Launcher, Battery": [
 "AlarmHealth.java:212"
 ],
 "app.dinacharya.wallpaper.ALARM": [
@@ -1553,7 +1553,7 @@
 "The backup file is damaged.": [
 "BackupArchive.java:115"
 ],
-"This is not a Dinacharya Launcher backup.": [
+"This is not a Dinacharya Minimalist Launcher backup.": [
 "BackupArchive.java:117",
 "BackupArchive.java:118"
 ],
@@ -2035,10 +2035,10 @@
 "Monthly": [
 "BackupPolicy.java:6"
 ],
-"So alarms are never late, set Dinacharya Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Launcher until you switch its filter to “All apps”.": [
+"So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.": [
 "BatterySetup.java:23"
 ],
-"Let Dinacharya Launcher run in the background": [
+"Let Dinacharya Minimalist Launcher run in the background": [
 "BatterySetup.java:22"
 ],
 "Open app info": [
@@ -2048,7 +2048,7 @@
 "Battery list": [
 "BatterySetup.java:30"
 ],
-"Switch the filter to All apps, then find Dinacharya Launcher.": [
+"Switch the filter to All apps, then find Dinacharya Minimalist Launcher.": [
 "BatterySetup.java:42"
 ],
 "boot-work": [
@@ -3213,15 +3213,15 @@
 "Could not open that screen": [
 "ExtraSections.java:356"
 ],
-"Open Settings, Apps, Dinacharya Launcher, Alarms and reminders": [
+"Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders": [
 "ExtraSections.java:368",
 "Permissions.java:182"
 ],
-"Open Settings, Apps, Dinacharya Launcher, Notifications": [
+"Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications": [
 "ExtraSections.java:384",
 "Permissions.java:152"
 ],
-"Open Settings, Apps, Dinacharya Launcher, and allow full screen notifications": [
+"Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications": [
 "ExtraSections.java:396",
 "Permissions.java:193"
 ],
@@ -3822,7 +3822,7 @@
 "GuardService.java:468",
 "LockScreen.java:129"
 ],
-"To break this lock, open the app from the Dinacharya Launcher home screen.": [
+"To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.": [
 "GuardService.java:470"
 ],
 "You can open it now.": [
@@ -4097,7 +4097,7 @@
 "home-goals": [
 "HomePage.java:676"
 ],
-"Dinacharya Launcher closed unexpectedly last time": [
+"Dinacharya Minimalist Launcher closed unexpectedly last time": [
 "HomePage.java:689"
 ],
 "Sorry about that. Tap Copy details and send them to the developer so it can be fixed.": [
@@ -4116,10 +4116,10 @@
 "Details copied": [
 "HomePage.java:712"
 ],
-"The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Launcher your home app again?": [
+"The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?": [
 "HomeRole.java:81"
 ],
-"Dinacharya Launcher is not your home app any more": [
+"Dinacharya Minimalist Launcher is not your home app any more": [
 "HomeRole.java:80"
 ],
 "Make it my home app": [
@@ -4596,7 +4596,7 @@
 "LauncherActivity.java:1218",
 "LauncherSettingsActivity.java:240"
 ],
-"Open Dinacharya Launcher": [
+"Open Dinacharya Minimalist Launcher": [
 "LauncherActivity.java:1219"
 ],
 "{1}:*": [
@@ -4795,7 +4795,7 @@
 "Home app": [
 "LauncherSettingsActivity.java:226"
 ],
-"Dinacharya Launcher is your home app": [
+"Dinacharya Minimalist Launcher is your home app": [
 "LauncherSettingsActivity.java:227",
 "LauncherSettingsActivity.java:229"
 ],
@@ -4819,7 +4819,7 @@
 "Permissions.java:78",
 "RoutinePage.java:1148"
 ],
-"The Dinacharya Launcher wallpaper is on": [
+"The Dinacharya Minimalist Launcher wallpaper is on": [
 "LauncherSettingsActivity.java:233"
 ],
 "Only the lock screen has it": [
@@ -5098,7 +5098,7 @@
 "set_strong_how": [
 "LauncherSettingsActivity.java:590"
 ],
-"Lets Dinacharya Launcher see which app is in front": [
+"Lets Dinacharya Minimalist Launcher see which app is in front": [
 "LauncherSettingsActivity.java:602"
 ],
 "Display over other apps": [
@@ -5369,7 +5369,7 @@
 "Type this to break the lock": [
 "LockScreen.java:228"
 ],
-"One more step: make Dinacharya Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.": [
+"One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.": [
 "MainActivity.java:175"
 ],
 "closed with result {1}": [
@@ -5808,13 +5808,13 @@
 "Your phone's maker stops apps in the background unless you allow it.": [
 "Permissions.java:71"
 ],
-"Make Dinacharya Launcher your home app": [
+"Make Dinacharya Minimalist Launcher your home app": [
 "Permissions.java:73"
 ],
 "Pressing Home shows your day.": [
 "Permissions.java:73"
 ],
-"Put the Dinacharya Launcher wallpaper in place": [
+"Put the Dinacharya Minimalist Launcher wallpaper in place": [
 "Permissions.java:74"
 ],
 "Only the lock screen has it. On Android’s preview, choose Home screen (or both).": [
@@ -6337,7 +6337,7 @@
 "Tip: sign in under Backup to keep every day in your Google Drive.": [
 "ReportActivity.java:52"
 ],
-"Made on your phone by Dinacharya Launcher  ·  page {1} of {2}": [
+"Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}": [
 "ReportPdf.java:37"
 ],
 "app.dinacharya.wallpaper.reports": [
@@ -6686,7 +6686,7 @@
 "com.google.android.feedback": [
 "RestrictedSettings.java:29"
 ],
-"Open Settings, Apps, Dinacharya Launcher": [
+"Open Settings, Apps, Dinacharya Minimalist Launcher": [
 "RestrictedSettings.java:55"
 ],
 "Android is holding this setting back": [
@@ -7537,7 +7537,7 @@
 "{1} Not allowed yet.": [
 "SettingsPage.java:419"
 ],
-"Dinacharya Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.": [
+"Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.": [
 "SettingsPage.java:450"
 ],
 "Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.": [
@@ -7552,7 +7552,7 @@
 "help_tip_{1}": [
 "SettingsPage.java:463"
 ],
-"Dinacharya Launcher {1} on Android {2} ({3} {4})\n\nAlarms:\n{5}\n\n{6}\n\n{7}\n\n{8}": [
+"Dinacharya Minimalist Launcher {1} on Android {2} ({3} {4})\n\nAlarms:\n{5}\n\n{6}\n\n{7}\n\n{8}": [
 "SettingsPage.java:474"
 ],
 "{1} (build {2})": [
@@ -7673,7 +7673,7 @@
 "Screen time is read on this phone only. Nothing is sent anywhere.": [
 "SettingsPage.java:313"
 ],
-"To show screen time, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.": [
+"To show screen time, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.": [
 "SettingsPage.java:314"
 ],
 "Dinacharya Pro ✓": [
@@ -7704,7 +7704,7 @@
 "SettingsPage.java:411",
 "Ui.java:170"
 ],
-"Open the phone's Settings, then Apps, Dinacharya Launcher": [
+"Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher": [
 "SettingsPage.java:438"
 ],
 "Help": [
@@ -7752,7 +7752,7 @@
 "Report copied": [
 "SettingsPage.java:480"
 ],
-"Dinacharya Launcher": [
+"Dinacharya Minimalist Launcher": [
 "SettingsPage.java:504"
 ],
 "A few settings so the alarms ring on time and the home screen works. Each one opens Android’s own screen and takes a moment. You can skip any of them.": [
@@ -8223,7 +8223,7 @@
 "No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.": [
 "TourActivity.java:51"
 ],
-"Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Launcher is in the list too: tap it for the dashboard.": [
+"Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.": [
 "TourActivity.java:52"
 ],
 "Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.": [
@@ -8247,7 +8247,7 @@
 "Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.": [
 "TourActivity.java:59"
 ],
-"The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.": [
+"The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.": [
 "TourActivity.java:61"
 ],
 "Anything still missing from the setup is listed here. You can skip it now and come back from Settings.": [
@@ -8473,7 +8473,7 @@
 "home screen": [
 "TourArt.java:410"
 ],
-"Dinacharya Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.\n\nIt is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.\n\nNext, Android's settings open. Find Dinacharya Launcher in the list and switch it on. You can switch it off there at any time.{1}": [
+"Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.\n\nIt is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.\n\nNext, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.{1}": [
 "UsageAccess.java:23"
 ],
 "Allow usage access?": [
@@ -8886,7 +8886,7 @@
 "DINACHARYA": [
 "WelcomeActivity.java:83"
 ],
-"Welcome to Dinacharya Launcher": [
+"Welcome to Dinacharya Minimalist Launcher": [
 "WelcomeActivity.java:96"
 ],
 "Get started": [

@@ -57,9 +57,9 @@
 57	Impedisce al telefono di sospendere l’app. Imposta la batteria su Senza limitazioni nella pagina info dell’app.
 58	Consenti attività in background
 59	Alcuni telefoni bloccano le app a meno che tu non lo consenta nelle loro impostazioni.
-60	Trova Dinacharya Launcher e consenti l’avvio automatico o l’attività in background.
+60	Trova Dinacharya Minimalist Launcher e consenti l’avvio automatico o l’attività in background.
 61	Apri Batteria e scegli Senza limitazioni o Consenti attività in background.
-62	Apri Impostazioni, App, Dinacharya Launcher, Batteria
+62	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Batteria
 63	Allarmi
 64	Suona quando inizia uno slot della tua giornata
 65	Allarmi persi
@@ -87,7 +87,7 @@
 87	Il file di backup contiene troppe voci.
 88	Il file di backup è troppo grande.
 89	Il file di backup è danneggiato.
-90	Questo non è un backup di Dinacharya Launcher.
+90	Questo non è un backup di Dinacharya Minimalist Launcher.
 91	Questo backup è stato creato da una versione più recente dell’app. Aggiorna prima l’app.
 92	Il backup non contiene una routine leggibile.
 93	Impossibile creare una cartella per il backup.
@@ -174,11 +174,11 @@
 174	Ogni giorno
 175	Ogni settimana
 176	Ogni mese
-177	Consenti a Dinacharya Launcher di funzionare in background
-178	Perché gli allarmi non siano mai in ritardo, imposta l’uso della batteria di Dinacharya Launcher su «Senza limitazioni» (su alcuni telefoni si legge «Non ottimizzare» o «Nessuna restrizione»).\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca Batteria (o «Utilizzo batteria app»).\n3. Scegli Senza limitazioni.\n\nL’elenco generale della batteria di Android nasconde Dinacharya Launcher finché non imposti il filtro su «Tutte le app».
+177	Consenti a Dinacharya Minimalist Launcher di funzionare in background
+178	Perché gli allarmi non siano mai in ritardo, imposta l’uso della batteria di Dinacharya Minimalist Launcher su «Senza limitazioni» (su alcuni telefoni si legge «Non ottimizzare» o «Nessuna restrizione»).\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca Batteria (o «Utilizzo batteria app»).\n3. Scegli Senza limitazioni.\n\nL’elenco generale della batteria di Android nasconde Dinacharya Minimalist Launcher finché non imposti il filtro su «Tutte le app».
 179	Apri info app
 180	Elenco batteria
-181	Imposta il filtro su Tutte le app, poi trova Dinacharya Launcher.
+181	Imposta il filtro su Tutte le app, poi trova Dinacharya Minimalist Launcher.
 182	Accesso a Google non eseguito.
 183	Impossibile raggiungere Google Drive{1}
 184	Backup non riuscito: {1}
@@ -274,9 +274,9 @@
 274	Sveglia di prova impostata
 275	Suona tra 10 secondi. Per provarla come sarà davvero, premi ora il tasto di accensione per bloccare il telefono.{1}
 276	Impossibile aprire quella schermata
-277	Apri Impostazioni, App, Dinacharya Launcher, Sveglie e promemoria
-278	Apri Impostazioni, App, Dinacharya Launcher, Notifiche
-279	Apri Impostazioni, App, Dinacharya Launcher e consenti le notifiche a schermo intero
+277	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Sveglie e promemoria
+278	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Notifiche
+279	Apri Impostazioni, App, Dinacharya Minimalist Launcher e consenti le notifiche a schermo intero
 280	Scegli Con avviso e consenti il pop-up sullo schermo.
 281	Le sveglie sono disattivate, quindi in Android non è impostato nulla.
 282	Impostata in Android per le {1}
@@ -387,7 +387,7 @@
 387	Apri comunque
 388	Apertura della schermata di blocco…
 389	Questo blocco è rigoroso. Non c’è modo di superarlo finché non finisce.
-390	Per interrompere questo blocco, apri l’app dalla schermata Home di Dinacharya Launcher.
+390	Per interrompere questo blocco, apri l’app dalla schermata Home di Dinacharya Minimalist Launcher.
 391	Potrai aprirla tra {1} s
 392	Ora puoi aprirla.
 393	La tua schermata Home
@@ -421,14 +421,14 @@
 421	Prova
 422	Suggerimento: consenti l’uso in background così le sveglie non sono mai in ritardo. Tocca per aprire.
 423	Obiettivi di oggi
-424	L’ultima volta Dinacharya Launcher si è chiuso in modo inatteso
+424	L’ultima volta Dinacharya Minimalist Launcher si è chiuso in modo inatteso
 425	Ci dispiace. Tocca Copia dettagli e inviali allo sviluppatore così può correggere il problema.
 426	Copia dettagli
 427	Ignora
 428	Rapporto sul problema di Dinacharya
 429	Dettagli copiati
-430	Dinacharya Launcher non è più la tua app Home
-431	Il tasto Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, oppure quando viene scelta un’altra app Home. Vuoi rendere di nuovo Dinacharya Launcher la tua app Home?
+430	Dinacharya Minimalist Launcher non è più la tua app Home
+431	Il tasto Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, oppure quando viene scelta un’altra app Home. Vuoi rendere di nuovo Dinacharya Minimalist Launcher la tua app Home?
 432	Rendila la mia app Home
 433	Non chiedere più
 434	Apri Impostazioni, poi App, App predefinite, App Home
@@ -474,7 +474,7 @@
 474	Non è stato possibile avviare la schermata Home.\nLe tue app sono a posto. Riprova, oppure scegli un’altra app Home.
 475	Riprova
 476	Cambia app Home
-477	Apri Dinacharya Launcher
+477	Apri Dinacharya Minimalist Launcher
 478	Auto
 479	Scuro
 480	Chiaro
@@ -488,12 +488,12 @@
 488	Cambia
 489	App Home
 490	Una schermata Home più calma
-491	Dinacharya Launcher è la tua app Home
+491	Dinacharya Minimalist Launcher è la tua app Home
 492	Non ancora la tua app Home
 493	Premendo Home appare questa schermata.
 494	Premi Prova per dare prima un’occhiata.
 495	Imposta
-496	Lo sfondo di Dinacharya Launcher è attivo
+496	Lo sfondo di Dinacharya Minimalist Launcher è attivo
 497	Solo la schermata di blocco lo ha
 498	Sfondo non ancora applicato
 499	La tua giornata appare nella schermata Home, nella schermata di blocco e nelle app recenti.
@@ -544,7 +544,7 @@
 544	Aggiungi un gruppo bloccato
 545	Più di un blocco
 546	Applica blocchi e pause ovunque
-547	Permette a Dinacharya Launcher di vedere quale app è in primo piano
+547	Permette a Dinacharya Minimalist Launcher di vedere quale app è in primo piano
 548	Mostra sopra altre app
 549	Permette alla schermata di blocco di apparire sopra un’app
 550	App nascoste
@@ -584,7 +584,7 @@
 584	Routine
 585	È tutto pronto
 586	Premi il tasto Home per vedere la tua giornata. Tutto il resto è qui nella dashboard: la tua routine, gli approfondimenti, il backup e le impostazioni.
-587	Ancora un passaggio: rendi Dinacharya Launcher la tua app Home, così la tua giornata è ciò che vedi quando premi Home. Tutto il resto è qui nella dashboard: la tua routine, gli approfondimenti, il backup e le impostazioni.
+587	Ancora un passaggio: rendi Dinacharya Minimalist Launcher la tua app Home, così la tua giornata è ciò che vedi quando premi Home. Tutto il resto è qui nella dashboard: la tua routine, gli approfondimenti, il backup e le impostazioni.
 588	Resta qui
 589	Vai alla mia schermata Home
 590	Il tuo accesso con il video è terminato
@@ -670,9 +670,9 @@
 670	Impedisce al telefono di mettere in stop l’app. Imposta la batteria su Senza restrizioni nella pagina info dell’app.
 671	Apri l’elenco batteria di Android
 672	Il produttore del tuo telefono ferma le app in background a meno che tu non lo consenta.
-673	Rendi Dinacharya Launcher la tua app Home
+673	Rendi Dinacharya Minimalist Launcher la tua app Home
 674	Premendo Home vedi la tua giornata.
-675	Applica lo sfondo di Dinacharya Launcher
+675	Applica lo sfondo di Dinacharya Minimalist Launcher
 676	Solo la schermata di blocco lo ha. Nell’anteprima di Android, scegli Schermata Home (o entrambe).
 677	Mostra la tua giornata sulla schermata di blocco e nelle app recenti. Android ti chiede di confermare una volta.
 678	La schermata di accesso di Google si è chiusa senza un account. Se non l’hai chiusa tu, Google non accetta ancora questa app. Tocca «Controlla configurazione» per confrontare questa app con le tue impostazioni di Google Cloud.
@@ -766,7 +766,7 @@
 766	Nel tuo backup su Google Drive.
 767	Andrà nel tuo backup su Google Drive alla prossima esecuzione.
 768	Suggerimento: accedi in Backup per tenere ogni giorno nel tuo Google Drive.
-769	Creato sul tuo telefono da Dinacharya Launcher  ·  pagina {1} di {2}
+769	Creato sul tuo telefono da Dinacharya Minimalist Launcher  ·  pagina {1} di {2}
 770	Tempo per tipo di attività, finora
 771	Tempo per tipo di attività
 772	Suggerimenti per domani
@@ -830,7 +830,7 @@
 830	Giorni con un punteggio di 70 o più: {1} su {2}.
 831	Le abitudini compaiono dopo alcuni giorni con risposte.
 832	Suggerimenti
-833	Apri Impostazioni, App, Dinacharya Launcher
+833	Apri Impostazioni, App, Dinacharya Minimalist Launcher
 834	Android sta trattenendo questa impostazione
 835	Android blocca alcuni interruttori per un’app installata da un file anziché da Google Play. È uno sblocco da fare una sola volta:\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca il menu ⋮ in alto a destra.\n3. Scegli «Consenti impostazioni limitate» e conferma con PIN o impronta.\n4. Torna indietro e attiva l’accesso ai dati di utilizzo.\n\nSe ⋮ non mostra ancora questa voce, prova prima ad attivare una volta l’accesso ai dati di utilizzo: Android la mostra a quel punto.
 836	Verde acqua
@@ -1012,7 +1012,7 @@
 1012	Aggiungi spazio in alto se la tua schermata di blocco mostra un grande orologio, e in basso per il dock delle app.
 1013	I colori {1}
 1014	Il tempo di schermo viene letto solo su questo telefono. Non viene inviato nulla da nessuna parte.
-1015	Per mostrare il tempo di schermo, Android ha bisogno del tuo consenso. Tocca il pulsante, trova Dinacharya Launcher nell’elenco e attivalo.
+1015	Per mostrare il tempo di schermo, Android ha bisogno del tuo consenso. Tocca il pulsante, trova Dinacharya Minimalist Launcher nell’elenco e attivalo.
 1016	Dinacharya Pro ✓
 1017	Grazie per sostenere l’app.
 1018	Questo telefono
@@ -1021,10 +1021,10 @@
 1021	Suona al minuto esatto in cui inizia uno slot.
 1022	Mantiene puntuali sveglie e backup sui telefoni che fermano le app.
 1023	{1} Non ancora consentito.
-1024	Apri le Impostazioni del telefono, poi App, Dinacharya Launcher
+1024	Apri le Impostazioni del telefono, poi App, Dinacharya Minimalist Launcher
 1025	Aiuto
 1026	Guida rapida
-1027	Dinacharya Launcher è la tua schermata Home: nessuna app, solo la tua giornata, con lo slot in cui ti trovi evidenziato. Tocca la tua giornata per aprire la dashboard, scorri su per tutte le app, giù per le notifiche, tieni premuto per le sue impostazioni. Impostazioni > Schermata Home ha il resto, e Fai il giro guidato mostra tutto.
+1027	Dinacharya Minimalist Launcher è la tua schermata Home: nessuna app, solo la tua giornata, con lo slot in cui ti trovi evidenziato. Tocca la tua giornata per aprire la dashboard, scorri su per tutte le app, giù per le notifiche, tieni premuto per le sue impostazioni. Impostazioni > Schermata Home ha il resto, e Fai il giro guidato mostra tutto.
 1028	Scegli un’ora di inizio; ogni slot la segue. Trascina ≡ per spostare uno slot, scorri a sinistra per eliminare, a destra per aggiungerne uno sotto. Tocca ⋮ su uno slot per note, duplicazione e altro.
 1029	Nella scheda Routine, aggiungi un’altra routine e tocca i giorni in cui viene usata. Sveglie, schermata Home e rapporti seguono ogni giorno quella giusta.
 1030	Giorni feriali e fine settimana
@@ -1097,7 +1097,7 @@
 1097	La tua giornata è lo sfondo
 1098	Ultimo controllo
 1099	Niente icone e niente disordine. L’intera schermata Home è la tua giornata: l’ora, la data e ogni slot, con quello in cui ti trovi evidenziato.
-1100	Tutte le app, in un semplice elenco su una sfocatura morbida della tua giornata. Scrivi per cercare. Scorri lungo la striscia dalla A alla Z per saltare a una lettera. Tieni premuta un’app per aggiungere una pausa, nasconderla o aprire le sue info. Anche Dinacharya Launcher è nell’elenco: toccalo per la dashboard.
+1100	Tutte le app, in un semplice elenco su una sfocatura morbida della tua giornata. Scrivi per cercare. Scorri lungo la striscia dalla A alla Z per saltare a una lettera. Tieni premuta un’app per aggiungere una pausa, nasconderla o aprire le sue info. Anche Dinacharya Minimalist Launcher è nell’elenco: toccalo per la dashboard.
 1101	Tocca la tua giornata per aprire la dashboard. Scorri giù per le notifiche. Scorri a sinistra per la fotocamera e a destra per il telefono: puoi cambiarli entrambi con qualsiasi app. Tieni premuto ovunque per le impostazioni.
 1102	Imposta l’ora della sveglia e dividi la giornata in slot: Studio, Riposo, Pasti e altro. Tieni una routine per i giorni feriali e altre per i fine settimana o i giorni d’esame. Apri la dashboard per modificarle.
 1103	Ogni slot può suonare quando inizia e fare una domanda: continuare o cambiare il piano? All’ora di dormire chiede quando sei andato a letto, e se ti serve più tempo ti dice quanto costa in sonno. La domanda compare da sola, e di nuovo quando riattivi il telefono o torni alla schermata Home.
@@ -1105,7 +1105,7 @@
 1105	Chiudi le app che ti rubano tempo per le ore che scegli: ogni giorno o in certi giorni, oppure solo per l’ora successiva. Un’app bloccata è in grigio nell’elenco, e la schermata di blocco mostra quando si riapre. Puoi interrompere un blocco aspettando mezzo minuto e scrivendo una frase. Gratis: blocca due app. Pro: gruppi di app, tutti i blocchi che vuoi e blocchi rigorosi che non si possono interrompere. Impostalo nelle impostazioni della Home.
 1106	Un punteggio per ogni giorno, il tempo sul telefono per ora e per app, obiettivi con serie e suggerimenti chiari. Oggi e gli ultimi tre giorni sono gratuiti, e ognuno può essere salvato come PDF. Pro aggiunge ogni giorno salvato e la vista settimanale.
 1107	Accedi con Google per fare il backup in uno spazio privato del tuo Drive e ripristinare su un nuovo telefono. Ci sono dentro le impostazioni della Home, le tue routine e i tuoi rapporti.
-1108	Lo sfondo animato di Dinacharya Launcher mostra l’ora, la data e ogni slot della tua giornata, con quello in cui ti trovi evidenziato, e si aggiorna da solo. Viene con la schermata Home: Dinacharya Launcher chiede ad Android di applicarlo e tu confermi una volta, così appare anche sulla schermata di blocco e nelle app recenti.
+1108	Lo sfondo animato di Dinacharya Minimalist Launcher mostra l’ora, la data e ogni slot della tua giornata, con quello in cui ti trovi evidenziato, e si aggiorna da solo. Viene con la schermata Home: Dinacharya Minimalist Launcher chiede ad Android di applicarlo e tu confermi una volta, così appare anche sulla schermata di blocco e nelle app recenti.
 1109	Tutto ciò che manca ancora alla configurazione è elencato qui. Puoi saltarlo ora e tornarci dalle Impostazioni.
 1110	Salta
 1111	Avanti
@@ -1193,7 +1193,7 @@
 1193	Impossibile aprirlo. Riprova.
 1194	Grazie per aver guardato.\n{1}
 1195	Questo telefono non ha una schermata per gli sfondi animati
-1196	Benvenuto in Dinacharya Launcher
+1196	Benvenuto in Dinacharya Minimalist Launcher
 1197	Una schermata Home calma costruita sulla tua routine quotidiana: tutta la tua giornata, dal vivo, senza nient’altro. Sveglie che chiedono, una pausa o un blocco per le app che ti distraggono, e un rapporto su come è andato ogni giorno.
 1198	Inizia
 1199	Ci vuole circa un minuto. Ogni passaggio si può saltare.
@@ -1251,9 +1251,9 @@
 1251	Oppure guarda brevi video per aprirne alcune per un po’: 1 video ne apre UNA sola per un giorno, 2 video per 3 giorni, 3 video l’intero gruppo a cui appartiene.
 1252	Tocca «Guarda i video» ovunque vedi «Fa parte di Pro», oppure nella schermata Pro.
 1253	Ciò che hai impostato con essa torna alla versione gratuita allo scadere del tempo.
-1254	Dinacharya Launcher legge quali app hai usato e per quanto tempo, così può mostrare il tuo tempo sul telefono nella schermata Home e nei rapporti, e contare i minuti di ogni limite giornaliero di un’app che imposti nella schermata Home.
+1254	Dinacharya Minimalist Launcher legge quali app hai usato e per quanto tempo, così può mostrare il tuo tempo sul telefono nella schermata Home e nei rapporti, e contare i minuti di ogni limite giornaliero di un’app che imposti nella schermata Home.
 1255	Viene letto solo su questo telefono. Non viene inviato allo sviluppatore né a nessun altro. Se attivi il backup su Google Drive, i tuoi rapporti salvati (inclusi i nomi delle app che hai usato di più) vanno nel tuo spazio privato nel tuo Drive, e da nessun’altra parte.
-1256	Poi si aprono le impostazioni di Android. Trova Dinacharya Launcher nell’elenco e attivalo. Puoi disattivarlo da lì in qualsiasi momento.
+1256	Poi si aprono le impostazioni di Android. Trova Dinacharya Minimalist Launcher nell’elenco e attivalo. Puoi disattivarlo da lì in qualsiasi momento.
 1257	Se l’interruttore è in grigio («Impostazione limitata»), tocca «In grigio?» per lo sblocco una tantum.
 1258	{1} è aperto ora.
 1259	Guarda ancora un video per tenere {1} aperto per 3 giorni.
@@ -2031,18 +2031,18 @@
 2031	Consenti ciò che Android chiede, e un blocco tiene ovunque l'app venga aperta.
 2032	Falli tenere ovunque
 2033	Consentire Mostra sopra altre app?
-2034	Per far tenere un blocco quando un'app viene aperta da Recenti, Info app o una notifica, Dinacharya Launcher mostra la sua schermata di blocco davanti a quell'app.
+2034	Per far tenere un blocco quando un'app viene aperta da Recenti, Info app o una notifica, Dinacharya Minimalist Launcher mostra la sua schermata di blocco davanti a quell'app.
 2035	Android ti chiede di consentirlo.
 2036	Per far tenere un blocco quando un'app viene aperta da Recenti, Info app o una notifica, deve anche vedere quale app è in primo piano.
 2037	Solo il nome di quell'app viene confrontato con il tuo elenco di app bloccate.
 2038	Non viene salvato né inviato nulla.
 2039	Un blocco che funziona solo quando apri un'app da questa schermata iniziale è facile da aggirare: apri l'app da Recenti o da Info app.
-2040	Con il blocco forte attivo, Dinacharya Launcher tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e un'app già aperta quando inizia un blocco.
+2040	Con il blocco forte attivo, Dinacharya Minimalist Launcher tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e un'app già aperta quando inizia un blocco.
 2041	Parte da solo non appena qualcosa è bloccato o in pausa.
 2042	Il telefono, le Impostazioni, la tastiera e le schermate di sistema non vengono mai bloccati.
 2043	Mostra una piccola notifica mentre è in esecuzione.
 2044	Guarda solo il nome dell'app in primo piano, su questo telefono, e non conserva né invia nulla.
-2045	Se il telefono ferma le app in background per risparmiare batteria e il blocco smette di tenere, consenti a Dinacharya Launcher di funzionare in background nelle impostazioni della batteria del telefono.
+2045	Se il telefono ferma le app in background per risparmiare batteria e il blocco smette di tenere, consenti a Dinacharya Minimalist Launcher di funzionare in background nelle impostazioni della batteria del telefono.
 2046	Il blocco forte è attivo, quindi un blocco tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e una già aperta quando inizia il blocco.
 2047	Per ora un blocco tiene solo quando apri un'app da questa schermata iniziale.
 2048	Consenti le due cose nella scheda Blocco forte qui sotto e tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e una già aperta quando inizia il blocco.
@@ -2115,7 +2115,7 @@
 2115	Vale solo quando è in corso uno slot dei tipi che scegli dentro gli orari che imposti.
 2116	Vale negli orari che imposti, qualunque cosa tu stia facendo.
 2117	Una pausa, uno slot preso in permesso e il tempo tra gli slot non contano.
-2118	Per andare in silenzio completo o usare Non disturbare, Android ha bisogno del tuo permesso per cambiarlo. Dinacharya Launcher lo usa solo per questo e non legge mai le tue notifiche. Finché non lo consenti, il telefono vibra soltanto.
+2118	Per andare in silenzio completo o usare Non disturbare, Android ha bisogno del tuo permesso per cambiarlo. Dinacharya Minimalist Launcher lo usa solo per questo e non legge mai le tue notifiche. Finché non lo consenti, il telefono vibra soltanto.
 2119	Durante
 2120	o
 2121	modalità biblioteca
@@ -2348,7 +2348,7 @@
 2348	Sveglia in corso
 2349	Dinacharya non è la tua app Home
 2350	Il pulsante Home ora apre un altro launcher. Succede dopo un aggiornamento, o su alcuni telefoni quando l'app viene chiusa da Info app (Forza arresto). Un tocco rimette Dinacharya al suo posto.
-2351	Il pulsante Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, quando viene scelta un'altra app Home, o su alcuni telefoni quando l'app viene chiusa da Info app (Forza arresto). Vuoi rendere di nuovo Dinacharya Launcher la tua app Home?
+2351	Il pulsante Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, quando viene scelta un'altra app Home, o su alcuni telefoni quando l'app viene chiusa da Info app (Forza arresto). Vuoi rendere di nuovo Dinacharya Minimalist Launcher la tua app Home?
 2352	Su alcuni telefoni, chiudere l'app da Info app (Forza arresto) riporta il pulsante Home al launcher del telefono. Apri Dinacharya dalla sua icona e tocca Imposta per ripristinarla.
 2353	+5 min
 2354	Ferma
@@ -2447,7 +2447,7 @@
 2447	Impossibile raggiungere il server degli inviti. Riprova più tardi.
 2448	Non ha funzionato. Riprova.
 2449	Un amico si è unito: hai guadagnato {1} giorni di Pro gratuiti
-2450	Pianifico la mia giornata con Dinacharya Launcher. Scaricala e usa il mio codice {1} per 7 giorni di Pro gratuiti: {2}
+2450	Pianifico la mia giornata con Dinacharya Minimalist Launcher. Scaricala e usa il mio codice {1} per 7 giorni di Pro gratuiti: {2}
 2451	Condividi il tuo codice. Tu e il tuo amico ricevete giorni di Pro gratuiti
 2452	Parti da un modello
 2453	Condividi questa routine
@@ -2458,7 +2458,7 @@
 2458	Usalo
 2459	Questa routine non può essere condivisa
 2460	Copia prima un messaggio di routine condivisa (o la tua routine dall'app web)
-2461	La mia routine quotidiana «{1}» su Dinacharya Launcher.\nPer usarla: copia tutto questo messaggio, apri Dinacharya > Routine > Altri strumenti > Incolla una routine.\n\n{2}\n\nScarica l'app: {3}
+2461	La mia routine quotidiana «{1}» su Dinacharya Minimalist Launcher.\nPer usarla: copia tutto questo messaggio, apri Dinacharya > Routine > Altri strumenti > Incolla una routine.\n\n{2}\n\nScarica l'app: {3}
 2462	LA MIA GIORNATA
 2463	Pianifica la tua giornata. Gratis su Google Play.
 2464	+ altri {1}

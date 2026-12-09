@@ -58,9 +58,9 @@ No battery limits	ব্যাটারির কোনো সীমা নে�
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	ফোনকে অ্যাপ ঘুম পাড়িয়ে দেওয়া থেকে আটকায়। অ্যাপের তথ্য পাতায় ব্যাটারি “সীমাহীন” করুন।
 Allow background activity	ব্যাকগ্রাউন্ড কার্যকলাপের অনুমতি দিন
 Some phones stop apps unless you allow this in their own settings.	কিছু ফোন নিজের সেটিংসে অনুমতি না দিলে অ্যাপ বন্ধ করে দেয়।
-Find Dinacharya Launcher and allow auto-start or background activity.	Dinacharya Launcher খুঁজুন এবং অটো-স্টার্ট বা ব্যাকগ্রাউন্ড কার্যকলাপের অনুমতি দিন।
+Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Dinacharya Minimalist Launcher খুঁজুন এবং অটো-স্টার্ট বা ব্যাকগ্রাউন্ড কার্যকলাপের অনুমতি দিন।
 Open Battery, and choose Unrestricted or Allow background activity.	ব্যাটারি খুলুন, এবং “সীমাহীন” বা “ব্যাকগ্রাউন্ড কার্যকলাপের অনুমতি দিন” বেছে নিন।
-Open Settings, Apps, Dinacharya Launcher, Battery	সেটিংস, অ্যাপ, Dinacharya Launcher, ব্যাটারি খুলুন
+Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	সেটিংস, অ্যাপ, Dinacharya Minimalist Launcher, ব্যাটারি খুলুন
 Alarms	অ্যালার্ম
 Rings when a slot of your day starts	আপনার দিনের স্লট শুরু হলে বাজে
 Missed alarms	মিস হওয়া অ্যালার্ম
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	ব্যাকআপ ফাইল
 The backup file has too many entries.	ব্যাকআপ ফাইলে অনেক বেশি এন্ট্রি আছে।
 The backup file is too large.	ব্যাকআপ ফাইলটি খুব বড়।
 The backup file is damaged.	ব্যাকআপ ফাইলটি নষ্ট।
-This is not a Dinacharya Launcher backup.	এটি Dinacharya Launcher-র ব্যাকআপ নয়।
+This is not a Dinacharya Minimalist Launcher backup.	এটি Dinacharya Minimalist Launcher-র ব্যাকআপ নয়।
 This backup was made by a newer version of the app. Update the app first.	এই ব্যাকআপ অ্যাপের নতুন সংস্করণে তৈরি। আগে অ্যাপ আপডেট করুন।
 The backup has no readable routine.	ব্যাকআপে পড়ার মতো কোনো রুটিন নেই।
 Could not make a folder for the backup.	ব্যাকআপের জন্য ফোল্ডার তৈরি করা যায়নি।
@@ -175,11 +175,11 @@ Only when I tap “Back up”	শুধু যখন আমি “ব্যা�
 Daily	প্রতিদিন
 Weekly	প্রতি সপ্তাহে
 Monthly	প্রতি মাসে
-Let Dinacharya Launcher run in the background	Dinacharya Launcher-কে ব্যাকগ্রাউন্ডে চলতে দিন
-So alarms are never late, set Dinacharya Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Launcher until you switch its filter to “All apps”.	অ্যালার্ম যেন কখনও দেরিতে না বাজে, তাই Dinacharya Launcher-র ব্যাটারি ব্যবহার “সীমাহীন” করুন (কিছু ফোনে “অপ্টিমাইজ করবেন না” বা “কোনো সীমা নেই” লেখা থাকে)।\n\n1. নিচে “অ্যাপের তথ্য খুলুন”-এ ট্যাপ করুন।\n2. ব্যাটারিতে (বা “অ্যাপের ব্যাটারি ব্যবহার”) ট্যাপ করুন।\n3. “সীমাহীন” বেছে নিন।\n\nAndroid-এর সাধারণ ব্যাটারি তালিকায় Dinacharya Launcher ততক্ষণ দেখা যায় না যতক্ষণ না আপনি ফিল্টার “সব অ্যাপ”-এ করেন।
+Let Dinacharya Minimalist Launcher run in the background	Dinacharya Minimalist Launcher-কে ব্যাকগ্রাউন্ডে চলতে দিন
+So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	অ্যালার্ম যেন কখনও দেরিতে না বাজে, তাই Dinacharya Minimalist Launcher-র ব্যাটারি ব্যবহার “সীমাহীন” করুন (কিছু ফোনে “অপ্টিমাইজ করবেন না” বা “কোনো সীমা নেই” লেখা থাকে)।\n\n1. নিচে “অ্যাপের তথ্য খুলুন”-এ ট্যাপ করুন।\n2. ব্যাটারিতে (বা “অ্যাপের ব্যাটারি ব্যবহার”) ট্যাপ করুন।\n3. “সীমাহীন” বেছে নিন।\n\nAndroid-এর সাধারণ ব্যাটারি তালিকায় Dinacharya Minimalist Launcher ততক্ষণ দেখা যায় না যতক্ষণ না আপনি ফিল্টার “সব অ্যাপ”-এ করেন।
 Open app info	অ্যাপের তথ্য খুলুন
 Battery list	ব্যাটারি তালিকা
-Switch the filter to All apps, then find Dinacharya Launcher.	ফিল্টার “সব অ্যাপ”-এ করুন, তারপর Dinacharya Launcher খুঁজুন।
+Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	ফিল্টার “সব অ্যাপ”-এ করুন, তারপর Dinacharya Minimalist Launcher খুঁজুন।
 Not signed in to Google.	Google-এ সাইন ইন করা নেই।
 Could not reach Google Drive{1}	Google ড্রাইভে পৌঁছানো যায়নি{1}
 Backup failed: {1}	ব্যাকআপ ব্যর্থ: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	\n\nAndroid 
 Test alarm set	টেস্ট অ্যালার্ম সেট হয়েছে
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	এটি 10 সেকেন্ডে বাজবে। আসল রূপে দেখতে এখনই পাওয়ার বোতাম টিপে ফোন লক করুন।{1}
 Could not open that screen	ওই স্ক্রিন খোলা যায়নি
-Open Settings, Apps, Dinacharya Launcher, Alarms and reminders	সেটিংস, অ্যাপ, Dinacharya Launcher, অ্যালার্ম ও রিমাইন্ডার খুলুন
-Open Settings, Apps, Dinacharya Launcher, Notifications	সেটিংস, অ্যাপ, Dinacharya Launcher, বিজ্ঞপ্তি খুলুন
-Open Settings, Apps, Dinacharya Launcher, and allow full screen notifications	সেটিংস, অ্যাপ, Dinacharya Launcher খুলুন, এবং ফুল-স্ক্রিন বিজ্ঞপ্তির অনুমতি দিন
+Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	সেটিংস, অ্যাপ, Dinacharya Minimalist Launcher, অ্যালার্ম ও রিমাইন্ডার খুলুন
+Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	সেটিংস, অ্যাপ, Dinacharya Minimalist Launcher, বিজ্ঞপ্তি খুলুন
+Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	সেটিংস, অ্যাপ, Dinacharya Minimalist Launcher খুলুন, এবং ফুল-স্ক্রিন বিজ্ঞপ্তির অনুমতি দিন
 Choose Alerting, and allow pop-up on screen.	“অ্যালার্টিং” বেছে নিন, এবং স্ক্রিনে পপ-আপের অনুমতি দিন।
 Alarms are off, so nothing is set in Android.	অ্যালার্ম বন্ধ, তাই Android-এ কিছুই সেট করা নেই।
 Set in Android for {1}	Android-এ {1}-এর জন্য সেট করা আছে
@@ -388,7 +388,7 @@ Go back	ফিরে যান
 Open anyway	তবুও খুলুন
 Opening the lock screen…	লক স্ক্রিন খুলছে…
 This lock is strict. There is no way past it until it ends.	এই লকটি কঠোর। শেষ না হওয়া পর্যন্ত এগোনোর কোনো পথ নেই।
-To break this lock, open the app from the Dinacharya Launcher home screen.	এই লক ভাঙতে অ্যাপটি Dinacharya Launcher-র হোম স্ক্রিন থেকে খুলুন।
+To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	এই লক ভাঙতে অ্যাপটি Dinacharya Minimalist Launcher-র হোম স্ক্রিন থেকে খুলুন।
 You can open it in {1} s	আপনি এটি {1} সেকেন্ডে খুলতে পারবেন
 You can open it now.	এখন আপনি এটি খুলতে পারেন।
 Your home screen	আপনার হোম স্ক্রিন
@@ -422,14 +422,14 @@ Every slot has its alarm off.	প্রতিটি স্লটের ঘণ্
 Test	টেস্ট
 Tip: allow background use so alarms are never late. Tap to open.	পরামর্শ: ব্যাকগ্রাউন্ড ব্যবহারের অনুমতি দিন, যাতে অ্যালার্ম কখনও দেরিতে না বাজে। খুলতে ট্যাপ করুন।
 Today's goals	আজকের লক্ষ্য
-Dinacharya Launcher closed unexpectedly last time	গতবার Dinacharya Launcher হঠাৎ বন্ধ হয়ে গিয়েছিল
+Dinacharya Minimalist Launcher closed unexpectedly last time	গতবার Dinacharya Minimalist Launcher হঠাৎ বন্ধ হয়ে গিয়েছিল
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	এর জন্য দুঃখিত। “বিবরণ কপি করুন”-এ ট্যাপ করে ডেভেলপারকে পাঠান, যাতে এটি ঠিক করা যায়।
 Copy details	বিবরণ কপি করুন
 Dismiss	বন্ধ করুন
 Dinacharya problem report	Dinacharya সমস্যার রিপোর্ট
 Details copied	বিবরণ কপি হয়েছে
-Dinacharya Launcher is not your home app any more	Dinacharya Launcher আর আপনার হোম অ্যাপ নয়
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Launcher your home app again?	এখন হোম বোতাম অন্য একটি লঞ্চার খোলে। আপডেট বা আবার ইনস্টল করার পরে, অথবা অন্য হোম অ্যাপ বেছে নিলে এমন হয়। Dinacharya Launcher-কে আবার আপনার হোম অ্যাপ করবেন?
+Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher আর আপনার হোম অ্যাপ নয়
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	এখন হোম বোতাম অন্য একটি লঞ্চার খোলে। আপডেট বা আবার ইনস্টল করার পরে, অথবা অন্য হোম অ্যাপ বেছে নিলে এমন হয়। Dinacharya Minimalist Launcher-কে আবার আপনার হোম অ্যাপ করবেন?
 Make it my home app	এটিকে আমার হোম অ্যাপ করুন
 Stop asking	আর জিজ্ঞাসা করবেন না
 Open Settings, then Apps, Default apps, Home app	সেটিংস, তারপর অ্যাপ, ডিফল্ট অ্যাপ, হোম অ্যাপ খুলুন
@@ -473,7 +473,7 @@ Could not open the app info.	অ্যাপের তথ্য খোলা য
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	হোম স্ক্রিন শুরু করা যায়নি।\nআপনার অ্যাপগুলো ঠিক আছে। আবার চেষ্টা করুন, অথবা অন্য একটি হোম অ্যাপ বেছে নিন।
 Try again	আবার চেষ্টা করুন
 Change home app	হোম অ্যাপ বদলান
-Open Dinacharya Launcher	Dinacharya Launcher খুলুন
+Open Dinacharya Minimalist Launcher	Dinacharya Minimalist Launcher খুলুন
 Auto	অটো
 Dark	ডার্ক
 Light	লাইট
@@ -487,12 +487,12 @@ Nothing	কিছু নয়
 Change	বদলান
 Home app	হোম অ্যাপ
 A calmer home screen	আরও শান্ত হোম স্ক্রিন
-Dinacharya Launcher is your home app	Dinacharya Launcher আপনার হোম অ্যাপ
+Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher আপনার হোম অ্যাপ
 Not your home app yet	এখনও আপনার হোম অ্যাপ নয়
 Pressing Home shows this screen.	হোম চাপলে এই স্ক্রিন দেখা যায়।
 Press Try it to look first.	আগে দেখতে “এখনই চেষ্টা করুন” চাপুন।
 Set	সেট করুন
-The Dinacharya Launcher wallpaper is on	Dinacharya Launcher ওয়ালপেপার চালু আছে
+The Dinacharya Minimalist Launcher wallpaper is on	Dinacharya Minimalist Launcher ওয়ালপেপার চালু আছে
 Only the lock screen has it	শুধু লক স্ক্রিনে আছে
 Wallpaper not in place yet	ওয়ালপেপার এখনও বসানো হয়নি
 Your day shows on the home screen, lock screen and recent apps.	আপনার দিন হোম স্ক্রিন, লক স্ক্রিন ও সাম্প্রতিক অ্যাপে দেখা যায়।
@@ -543,7 +543,7 @@ Lock apps for a time	কিছু সময়ের জন্য অ্যা�
 Add a locked group	লক করা গ্রুপ যোগ করুন
 More than one lock	একাধিক লক
 Hold locks and pauses everywhere	সব জায়গায় লক ও বিরতি ধরে রাখুন
-Lets Dinacharya Launcher see which app is in front	কোন অ্যাপ সামনে আছে তা Dinacharya Launcher-কে দেখতে দেয়
+Lets Dinacharya Minimalist Launcher see which app is in front	কোন অ্যাপ সামনে আছে তা Dinacharya Minimalist Launcher-কে দেখতে দেয়
 Display over other apps	অন্য অ্যাপের উপরে দেখান
 Lets the lock screen appear over an app	লক স্ক্রিনকে অ্যাপের উপরে আসতে দেয়
 Hidden apps	লুকানো অ্যাপ
@@ -583,7 +583,7 @@ Home	হোম
 Routine	রুটিন
 You’re all set	সব ঠিকঠাক
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	আপনার দিন দেখতে হোম বোতাম চাপুন। বাকি সবকিছু এখানে ড্যাশবোর্ডে আছে: আপনার রুটিন, ইনসাইটস, ব্যাকআপ ও সেটিংস।
-One more step: make Dinacharya Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	আর একটি ধাপ: Dinacharya Launcher-কে আপনার হোম অ্যাপ করুন, যাতে হোম চাপলে আপনার দিনটিই দেখা যায়। বাকি সবকিছু এখানে ড্যাশবোর্ডে আছে: আপনার রুটিন, ইনসাইটস, ব্যাকআপ ও সেটিংস।
+One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	আর একটি ধাপ: Dinacharya Minimalist Launcher-কে আপনার হোম অ্যাপ করুন, যাতে হোম চাপলে আপনার দিনটিই দেখা যায়। বাকি সবকিছু এখানে ড্যাশবোর্ডে আছে: আপনার রুটিন, ইনসাইটস, ব্যাকআপ ও সেটিংস।
 Stay here	এখানেই থাকুন
 Go to my home screen	আমার হোম স্ক্রিনে যান
 Your video pass has ended	আপনার ভিডিও পাস শেষ হয়েছে
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	ধূসর দেখাচ্ছে �
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	ফোনকে অ্যাপ ঘুম পাড়িয়ে দেওয়া থেকে আটকায়। অ্যাপের তথ্যের পাতায় ব্যাটারি “সীমাহীন” করুন।
 Open Android’s battery list	Android-এর ব্যাটারি তালিকা খুলুন
 Your phone's maker stops apps in the background unless you allow it.	আপনি অনুমতি না দিলে ফোন নির্মাতা ব্যাকগ্রাউন্ডে অ্যাপ বন্ধ করে দেয়।
-Make Dinacharya Launcher your home app	Dinacharya Launcher-কে আপনার হোম অ্যাপ করুন
+Make Dinacharya Minimalist Launcher your home app	Dinacharya Minimalist Launcher-কে আপনার হোম অ্যাপ করুন
 Pressing Home shows your day.	হোম চাপলে আপনার দিন দেখা যায়।
-Put the Dinacharya Launcher wallpaper in place	Dinacharya Launcher ওয়ালপেপার বসান
+Put the Dinacharya Minimalist Launcher wallpaper in place	Dinacharya Minimalist Launcher ওয়ালপেপার বসান
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	শুধু লক স্ক্রিনে আছে। Android-এর প্রিভিউতে হোম স্ক্রিন (বা দুটোই) বেছে নিন।
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	আপনার দিন লক স্ক্রিনে ও সাম্প্রতিক অ্যাপে দেখায়। Android একবার নিশ্চিত করতে বলে।
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	Google-এর সাইন-ইন স্ক্রিন কোনো অ্যাকাউন্ট ছাড়াই বন্ধ হয়ে গেছে। আপনি নিজে বন্ধ না করে থাকলে, Google এখনও এই অ্যাপ গ্রহণ করছে না। এই অ্যাপকে আপনার Google Cloud সেটিংসের সাথে মেলাতে “সেটআপ যাচাই করুন” চাপুন।
@@ -764,7 +764,7 @@ That report is no longer on the phone	সেই রিপোর্ট আর ফ
 In your Google Drive backup.	আপনার Google Drive ব্যাকআপে।
 Goes into your Google Drive backup next time it runs.	পরের বার ব্যাকআপ চললে আপনার Google Drive ব্যাকআপে যাবে।
 Tip: sign in under Backup to keep every day in your Google Drive.	পরামর্শ: প্রতিটি দিন আপনার Google Drive-এ রাখতে ব্যাকআপে সাইন ইন করুন।
-Made on your phone by Dinacharya Launcher  ·  page {1} of {2}	আপনার ফোনে Dinacharya Launcher দ্বারা তৈরি  ·  পৃষ্ঠা {1}/{2}
+Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	আপনার ফোনে Dinacharya Minimalist Launcher দ্বারা তৈরি  ·  পৃষ্ঠা {1}/{2}
 Time by activity type, so far	এখন পর্যন্ত কাজের ধরন অনুযায়ী সময়
 Time by activity type	কাজের ধরন অনুযায়ী সময়
 Suggestions for tomorrow	আগামীকালের জন্য পরামর্শ
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	মনোযোগ দরকার:
 Days with a score of 70 or more: {1} of {2}.	70 বা তার বেশি স্কোরের দিন: {2}-এর মধ্যে {1}।
 Habits appear after a few answered days.	কয়েক দিন উত্তর দেওয়ার পর অভ্যাস দেখা যায়।
 Suggestions	পরামর্শ
-Open Settings, Apps, Dinacharya Launcher	সেটিংস, তারপর অ্যাপ, তারপর Dinacharya Launcher খুলুন
+Open Settings, Apps, Dinacharya Minimalist Launcher	সেটিংস, তারপর অ্যাপ, তারপর Dinacharya Minimalist Launcher খুলুন
 Android is holding this setting back	Android এই সেটিং আটকে রেখেছে
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Google Play-র বদলে ফাইল থেকে ইনস্টল করা অ্যাপের কিছু সুইচ Android লক করে রাখে। এটি একবারের আনলক:\n\n1. নিচে “অ্যাপের তথ্য খুলুন” চাপুন।\n2. উপরে ডানদিকে ⋮ মেনু চাপুন।\n3. “সীমাবদ্ধ সেটিংসের অনুমতি দিন” বেছে নিন এবং আপনার PIN বা ফিঙ্গারপ্রিন্ট দিয়ে নিশ্চিত করুন।\n4. ফিরে গিয়ে ব্যবহারের অ্যাক্সেস চালু করুন।\n\nযদি ⋮-এ এই বিকল্প এখনও না দেখা যায়, আগে ব্যবহারের অ্যাক্সেস একবার চালু করার চেষ্টা করুন: তখন Android এটি দেখায়।
 Teal	টিল
@@ -1009,7 +1009,7 @@ Space at bottom	নিচের ফাঁকা জায়গা
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	আপনার লক স্ক্রিনে বড় ঘড়ি দেখালে উপরে ফাঁকা জায়গা বাড়ান, আর অ্যাপ ডকের জন্য নিচে।
 The {1} colours	{1} রং
 Phone use is read on this phone only. Nothing is sent anywhere.	স্ক্রিন টাইম শুধু এই ফোনেই পড়া হয়। কিছুই কোথাও পাঠানো হয় না।
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.	স্ক্রিন টাইম দেখাতে Android-এর আপনার অনুমতি দরকার। বোতামে ট্যাপ করুন, তালিকায় Dinacharya Launcher খুঁজে সেটি চালু করুন।
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	স্ক্রিন টাইম দেখাতে Android-এর আপনার অনুমতি দরকার। বোতামে ট্যাপ করুন, তালিকায় Dinacharya Minimalist Launcher খুঁজে সেটি চালু করুন।
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	অ্যাপটিকে সমর্থন করার জন্য ধন্যবাদ।
 This phone	এই ফোন
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	অ্যালার্মের �
 Rings at the exact minute a slot starts.	স্লট শুরু হওয়ার ঠিক মিনিটে বাজে।
 Keeps alarms and backups on time on phones that stop apps.	যেসব ফোন অ্যাপ বন্ধ করে দেয় সেখানে অ্যালার্ম ও ব্যাকআপ ঠিক সময়ে রাখে।
 {1} Not allowed yet.	{1} এখনো অনুমতি নেই।
-Open the phone's Settings, then Apps, Dinacharya Launcher	ফোনের সেটিংস খুলুন, তারপর অ্যাপস, Dinacharya Launcher
+Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	ফোনের সেটিংস খুলুন, তারপর অ্যাপস, Dinacharya Minimalist Launcher
 Help	সাহায্য
 Quick guide	দ্রুত গাইড
-Dinacharya Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Launcher আপনার হোম স্ক্রিন: এতে কোনো অ্যাপ নেই, শুধু আপনার দিন, আর আপনি যে স্লটে আছেন সেটি হাইলাইট করা। ড্যাশবোর্ড খুলতে আপনার দিনে ট্যাপ করুন, সব অ্যাপের জন্য উপরে সোয়াইপ করুন, বিজ্ঞপ্তির জন্য নিচে, আর এর সেটিংসের জন্য চেপে ধরে রাখুন। সেটিংস > হোম স্ক্রিনে বাকি সব আছে, আর ট্যুর দেখুন সবকিছু দেখায়।
+Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher আপনার হোম স্ক্রিন: এতে কোনো অ্যাপ নেই, শুধু আপনার দিন, আর আপনি যে স্লটে আছেন সেটি হাইলাইট করা। ড্যাশবোর্ড খুলতে আপনার দিনে ট্যাপ করুন, সব অ্যাপের জন্য উপরে সোয়াইপ করুন, বিজ্ঞপ্তির জন্য নিচে, আর এর সেটিংসের জন্য চেপে ধরে রাখুন। সেটিংস > হোম স্ক্রিনে বাকি সব আছে, আর ট্যুর দেখুন সবকিছু দেখায়।
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	একটি শুরুর সময় বেছে নিন; প্রতিটি স্লট তার সঙ্গে চলে। স্লট সরাতে ≡ টানুন, মুছতে বাঁয়ে সোয়াইপ করুন, আর নিচে নতুন যোগ করতে ডানে সোয়াইপ করুন। নোট, ডুপ্লিকেট করা ও আরও কিছুর জন্য স্লটে ⋮ ট্যাপ করুন।
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	রুটিন ট্যাবে আরেকটি রুটিন যোগ করুন এবং যেসব দিনে সেটি ব্যবহার হবে সেগুলোতে ট্যাপ করুন। অ্যালার্ম, হোম স্ক্রিন ও রিপোর্ট প্রতিদিন সঠিক রুটিন অনুসরণ করে।
 Weekdays and weekends	কর্মদিবস ও সপ্তাহান্ত
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	বিনামূল্যে, আর আরও 
 Your day is the wallpaper	আপনার দিনই ওয়ালপেপার
 Last check	শেষ যাচাই
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	কোনো আইকন নেই, কোনো জঞ্জাল নেই। আপনার পুরো হোম স্ক্রিনই আপনার দিন: সময়, তারিখ এবং প্রতিটি স্লট, আর আপনি যে স্লটে আছেন সেটি হাইলাইট করা।
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Launcher is in the list too: tap it for the dashboard.	প্রতিটি অ্যাপ, আপনার দিনের নরম ঝাপসা পটভূমির ওপর একটি সাদামাটা তালিকায়। খুঁজতে টাইপ করুন। কোনো অক্ষরে যেতে A থেকে Z পট্টির ওপর দিয়ে সরান। কোনো অ্যাপ চেপে ধরে রাখলে বিরতি যোগ করতে, লুকাতে বা তার তথ্য খুলতে পারবেন। Dinacharya Launcher-ও তালিকায় আছে: ড্যাশবোর্ডের জন্য এতে ট্যাপ করুন।
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	প্রতিটি অ্যাপ, আপনার দিনের নরম ঝাপসা পটভূমির ওপর একটি সাদামাটা তালিকায়। খুঁজতে টাইপ করুন। কোনো অক্ষরে যেতে A থেকে Z পট্টির ওপর দিয়ে সরান। কোনো অ্যাপ চেপে ধরে রাখলে বিরতি যোগ করতে, লুকাতে বা তার তথ্য খুলতে পারবেন। Dinacharya Minimalist Launcher-ও তালিকায় আছে: ড্যাশবোর্ডের জন্য এতে ট্যাপ করুন।
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	ড্যাশবোর্ড খুলতে আপনার দিনে ট্যাপ করুন। বিজ্ঞপ্তির জন্য নিচে সোয়াইপ করুন। ক্যামেরার জন্য বাঁয়ে আর ফোনের জন্য ডানে সোয়াইপ করুন: দুটোই আপনি যেকোনো অ্যাপে বদলাতে পারেন। সেটিংসের জন্য যেকোনো জায়গায় চেপে ধরে রাখুন।
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	আপনার ঘুম থেকে ওঠার সময় ঠিক করুন এবং দিনটিকে স্লটে সাজান: পড়াশোনা, বিশ্রাম, খাবার আরও অনেক কিছু। কর্মদিবসের জন্য একটি রুটিন রাখুন আর সপ্তাহান্ত বা পরীক্ষার দিনের জন্য অন্য রুটিন। সেগুলো বদলাতে ড্যাশবোর্ড খুলুন।
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	প্রতিটি স্লট শুরু হলে বাজতে পারে এবং একটি প্রশ্ন করতে পারে: চালিয়ে যাবেন, নাকি পরিকল্পনা বদলাবেন? ঘুমানোর সময় এটি জিজ্ঞেস করে আপনি কখন ঘুমিয়েছিলেন, আর আপনার আরও সময় লাগলে ঘুমের কতটা খরচ হবে তা জানায়। প্রশ্নটি নিজে থেকেই আসে, এবং ফোন জাগালে বা হোম স্ক্রিনে ফিরে এলে আবার আসে।
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	যে অ্যাপগুলো আপনার সময় খেয়ে ফেলে সেগুলো আপনার বেছে নেওয়া ঘণ্টার জন্য বন্ধ করুন: প্রতিদিন বা কয়েক দিন, অথবা শুধু পরের এক ঘণ্টার জন্য। লক করা অ্যাপ তালিকায় ধূসর দেখায়, আর লক স্ক্রিন দেখায় সেটি আবার কখন খুলবে। আধ মিনিট অপেক্ষা করে একটি বাক্য টাইপ করে আপনি লক ভাঙতে পারেন। বিনামূল্যে: দুটি অ্যাপ লক করুন। Pro: অ্যাপের গ্রুপ, যত খুশি লক, আর কঠোর লক যা ভাঙা যায় না। এটি হোম সেটিংসে সেট করুন।
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	প্রতিটি দিনের স্কোর, ঘণ্টা ও অ্যাপ অনুযায়ী ফোনের সময়, স্ট্রিকসহ লক্ষ্য, আর সহজ পরামর্শ। আজ ও গত তিন দিন বিনামূল্যে, এবং প্রতিটি PDF হিসেবে সংরক্ষণ করা যায়। Pro-তে প্রতিটি সংরক্ষিত দিন ও সাপ্তাহিক ভিউ যোগ হয়।
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	নিজের Drive-এর ব্যক্তিগত জায়গায় ব্যাকআপ নিতে Google দিয়ে সাইন ইন করুন, আর নতুন ফোনে রিস্টোর করুন। হোম সেটিংস, আপনার রুটিন ও আপনার রিপোর্ট সবই এতে আছে।
-The Dinacharya Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Dinacharya Launcher-র লাইভ ওয়ালপেপার সময়, তারিখ ও আপনার দিনের প্রতিটি স্লট দেখায়, আপনি যে স্লটে আছেন সেটি হাইলাইট করে, এবং নিজেকে হালনাগাদ রাখে। এটি হোম স্ক্রিনের সঙ্গে আসে: Dinacharya Launcher Android-কে এটি বসাতে বলে আর আপনি একবার নিশ্চিত করেন, তাই এটি আপনার লক স্ক্রিনে ও সাম্প্রতিক অ্যাপেও দেখা যায়।
+The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Dinacharya Minimalist Launcher-র লাইভ ওয়ালপেপার সময়, তারিখ ও আপনার দিনের প্রতিটি স্লট দেখায়, আপনি যে স্লটে আছেন সেটি হাইলাইট করে, এবং নিজেকে হালনাগাদ রাখে। এটি হোম স্ক্রিনের সঙ্গে আসে: Dinacharya Minimalist Launcher Android-কে এটি বসাতে বলে আর আপনি একবার নিশ্চিত করেন, তাই এটি আপনার লক স্ক্রিনে ও সাম্প্রতিক অ্যাপেও দেখা যায়।
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	সেটআপে এখনো যা বাকি আছে তা এখানে তালিকায় আছে। আপনি এখন এটি বাদ দিয়ে পরে সেটিংস থেকে ফিরে আসতে পারেন।
 Skip	বাদ দিন
 Next	পরবর্তী
@@ -1190,7 +1190,7 @@ Stop here	এখানেই থামুন
 It could not be opened. Please try again.	এটি খোলা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।
 Thank you for watching.\n{1}	দেখার জন্য ধন্যবাদ।\n{1}
 This phone has no live wallpaper screen	এই ফোনে লাইভ ওয়ালপেপারের স্ক্রিন নেই
-Welcome to Dinacharya Launcher	Dinacharya Launcher-তে স্বাগতম
+Welcome to Dinacharya Minimalist Launcher	Dinacharya Minimalist Launcher-তে স্বাগতম
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	আপনার দৈনন্দিন রুটিন থেকে তৈরি একটি শান্ত হোম স্ক্রিন: আপনার পুরো দিন, লাইভ, আর কিছুই নয়। যে অ্যালার্ম প্রশ্ন করে, মনোযোগ কেড়ে নেওয়া অ্যাপের জন্য বিরতি বা লক, আর প্রতিটি দিন কেমন গেল তার রিপোর্ট।
 Get started	শুরু করুন
 It takes about a minute. Every step can be skipped.	এতে প্রায় এক মিনিট লাগে। প্রতিটি ধাপ বাদ দেওয়া যায়।
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	অথবা কিছুক্ষণের জন্য এর কয়েকটি খুলতে ছোট ভিডিও দেখুন: 1টি ভিডিও এর মধ্যে মাত্র একটিকে একদিনের জন্য খোলে, 2টি ভিডিও 3 দিনের জন্য, 3টি ভিডিও সেটি যে গ্রুপে আছে পুরো সেই গ্রুপ।
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	যেখানেই “Pro-এর অংশ” দেখবেন সেখানে, অথবা Pro স্ক্রিনে, “ভিডিও দেখুন”-এ ট্যাপ করুন।
 What you set up with it goes back to the free version when the time is up.	এর মাধ্যমে আপনি যা সেট করেছেন, সময় শেষ হলে তা বিনামূল্যের সংস্করণে ফিরে যায়।
-Dinacharya Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Launcher আপনি কোন অ্যাপ কতক্ষণ ব্যবহার করেছেন তা পড়ে, যাতে হোম স্ক্রিনে ও আপনার রিপোর্টে ফোনের সময় দেখাতে পারে, এবং হোম স্ক্রিনে আপনার ঠিক করা যেকোনো দৈনিক অ্যাপ সীমার মিনিট গুনতে পারে।
+Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher আপনি কোন অ্যাপ কতক্ষণ ব্যবহার করেছেন তা পড়ে, যাতে হোম স্ক্রিনে ও আপনার রিপোর্টে ফোনের সময় দেখাতে পারে, এবং হোম স্ক্রিনে আপনার ঠিক করা যেকোনো দৈনিক অ্যাপ সীমার মিনিট গুনতে পারে।
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	এটি শুধু এই ফোনেই পড়া হয়। এটি ডেভেলপার বা অন্য কাউকে পাঠানো হয় না। আপনি Google Drive ব্যাকআপ চালু করলে আপনার সংরক্ষিত রিপোর্ট (সবচেয়ে বেশি ব্যবহৃত অ্যাপের নামসহ) আপনার নিজের Drive-এর ব্যক্তিগত জায়গায় যায়, আর কোথাও নয়।
-Next, Android's settings open. Find Dinacharya Launcher in the list and switch it on. You can switch it off there at any time.	এরপর Android-এর সেটিংস খুলবে। তালিকায় Dinacharya Launcher খুঁজে সেটি চালু করুন। আপনি সেখান থেকে যেকোনো সময় এটি বন্ধ করতে পারেন।
+Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	এরপর Android-এর সেটিংস খুলবে। তালিকায় Dinacharya Minimalist Launcher খুঁজে সেটি চালু করুন। আপনি সেখান থেকে যেকোনো সময় এটি বন্ধ করতে পারেন।
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	সুইচটি ধূসর থাকলে (“Restricted setting”), একবারের আনলকের জন্য “ধূসর দেখাচ্ছে?”-তে ট্যাপ করুন।
 {1} is open now.	{1} এখন খোলা আছে।
 Watch one more video to keep {1} open for 3 days.	{1} 3 দিন খোলা রাখতে আরও একটি ভিডিও দেখুন।
@@ -2027,18 +2027,18 @@ An app can still be opened from Recents or App info.	অ্যাপ এখন�
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Android যে অনুমতি চায় তা দিন, তাহলে অ্যাপ যেখান থেকেই খোলা হোক, লক কার্যকর থাকবে।
 Hold them everywhere	এগুলো সব জায়গায় কার্যকর করুন
 Allow display over other apps?	অন্য অ্যাপের উপরে দেখানোর অনুমতি দেবেন?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Launcher shows its lock screen in front of that app.	সাম্প্রতিক অ্যাপ, অ্যাপের তথ্য বা বিজ্ঞপ্তি থেকে অ্যাপ খুললেও লক কার্যকর রাখতে সেই অ্যাপের সামনে Dinacharya Launcher-এর লক স্ক্রিন দেখানো হয়।
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	সাম্প্রতিক অ্যাপ, অ্যাপের তথ্য বা বিজ্ঞপ্তি থেকে অ্যাপ খুললেও লক কার্যকর রাখতে সেই অ্যাপের সামনে Dinacharya Minimalist Launcher-এর লক স্ক্রিন দেখানো হয়।
 Android asks you to allow this.	এর জন্য Android আপনার অনুমতি চায়।
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	সাম্প্রতিক অ্যাপ, অ্যাপের তথ্য বা বিজ্ঞপ্তি থেকে অ্যাপ খুললেও লক কার্যকর রাখতে কোন অ্যাপ সামনে আছে সেটাও দেখা দরকার।
 Only the name of that app is compared with your own list of locked apps.	শুধু সেই অ্যাপের নামটি আপনার নিজের লক করা অ্যাপের তালিকার সঙ্গে মেলানো হয়।
 Nothing is saved or sent.	কিছুই সংরক্ষণ বা পাঠানো হয় না।
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	যে লক শুধু এই হোম স্ক্রিন থেকে অ্যাপ খুললে কাজ করে, তা এড়িয়ে যাওয়া সহজ: অ্যাপটি সাম্প্রতিক অ্যাপ বা অ্যাপের তথ্য থেকে খুলে নিন।
-With the strong lock on, Dinacharya Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	স্ট্রং লক চালু থাকলে Dinacharya Launcher সাম্প্রতিক অ্যাপ, অ্যাপের তথ্য, বিজ্ঞপ্তি, উইজেট বা অন্য হোম অ্যাপ থেকে খোলা অ্যাপকে এবং লক শুরুর সময় আগে থেকেই খোলা অ্যাপকেও আটকে দেয়।
+With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	স্ট্রং লক চালু থাকলে Dinacharya Minimalist Launcher সাম্প্রতিক অ্যাপ, অ্যাপের তথ্য, বিজ্ঞপ্তি, উইজেট বা অন্য হোম অ্যাপ থেকে খোলা অ্যাপকে এবং লক শুরুর সময় আগে থেকেই খোলা অ্যাপকেও আটকে দেয়।
 It starts by itself as soon as something is locked or paused.	কিছু লক বা বিরতিতে রাখা মাত্রই এটি নিজে থেকেই চালু হয়ে যায়।
 The phone, Settings, the keyboard and system screens are never blocked.	ফোন, সেটিংস, কিবোর্ড ও সিস্টেম স্ক্রিন কখনো আটকানো হয় না।
 It shows a small notification while it runs.	চলার সময় এটি একটি ছোট বিজ্ঞপ্তি দেখায়।
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	এটি এই ফোনেই শুধু সামনের অ্যাপের নামটি দেখে, এবং কিছুই সংরক্ষণ বা পাঠায় না।
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Launcher to run in the background in the phone's battery settings.	ব্যাটারি বাঁচাতে আপনার ফোন ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দিলে এবং লক কার্যকর থাকা বন্ধ হয়ে গেলে, ফোনের ব্যাটারি সেটিংসে Dinacharya Launcher-কে ব্যাকগ্রাউন্ডে চলতে দিন।
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	ব্যাটারি বাঁচাতে আপনার ফোন ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দিলে এবং লক কার্যকর থাকা বন্ধ হয়ে গেলে, ফোনের ব্যাটারি সেটিংসে Dinacharya Minimalist Launcher-কে ব্যাকগ্রাউন্ডে চলতে দিন।
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	স্ট্রং লক চালু আছে, তাই লক সাম্প্রতিক অ্যাপ, অ্যাপের তথ্য, বিজ্ঞপ্তি, উইজেট বা অন্য হোম অ্যাপ থেকে খোলা অ্যাপকে এবং লক শুরুর সময় খোলা থাকা অ্যাপকেও আটকে দেয়।
 For now a lock holds only when you open an app from this home screen.	আপাতত লক শুধু তখনই কার্যকর হয় যখন আপনি অ্যাপ এই হোম স্ক্রিন থেকে খোলেন।
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	নিচের স্ট্রং লক কার্ডে দুটিরই অনুমতি দিন, তাহলে এটি সাম্প্রতিক অ্যাপ, অ্যাপের তথ্য, বিজ্ঞপ্তি, উইজেট বা অন্য হোম অ্যাপ থেকে খোলা অ্যাপকে এবং লক শুরুর সময় খোলা থাকা অ্যাপকেও আটকাবে।
@@ -2146,7 +2146,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	বেছ�
 Holds only when a slot of the types you pick is going on inside the hours you set.	বেছে নেওয়া ধরনের স্লট আপনার ঠিক করা সময়ের মধ্যে চললে তবেই চালু থাকে।
 Holds at the hours you set, whatever you are doing.	আপনি যা-ই করুন, আপনার ঠিক করা সময়ে চালু থাকে।
 A break, a slot you took off and the time between slots do not count.	বিরতি, বাদ দেওয়া স্লট এবং স্লটের মাঝের সময় গোনা হয় না।
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	পুরোপুরি নীরব করতে বা ‘বিরক্ত করবেন না’ ব্যবহার করতে Android-কে তা বদলানোর অনুমতি দিতে হবে। Dinacharya Launcher এটি শুধু এই কাজেই ব্যবহার করে এবং আপনার বিজ্ঞপ্তি কখনও পড়ে না। অনুমতি না দেওয়া পর্যন্ত ফোন শুধু ভাইব্রেট করবে।
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	পুরোপুরি নীরব করতে বা ‘বিরক্ত করবেন না’ ব্যবহার করতে Android-কে তা বদলানোর অনুমতি দিতে হবে। Dinacharya Minimalist Launcher এটি শুধু এই কাজেই ব্যবহার করে এবং আপনার বিজ্ঞপ্তি কখনও পড়ে না। অনুমতি না দেওয়া পর্যন্ত ফোন শুধু ভাইব্রেট করবে।
 During	চলাকালীন
 or	বা
 library mode	লাইব্রেরি মোড
@@ -2378,7 +2378,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	অ্যালার্ম চলছে
 Dinacharya is not your home app	Dinacharya এখন আপনার হোম অ্যাপ নয়
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	এখন হোম বোতাম অন্য একটি লঞ্চার খোলে। আপডেটের পরে এমন হয়, অথবা কিছু ফোনে অ্যাপ তথ্য (Force stop) থেকে অ্যাপ বন্ধ করলে হয়। একটি ট্যাপেই Dinacharya ফিরে আসে।
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Launcher your home app again?	এখন হোম বোতাম অন্য একটি লঞ্চার খোলে। আপডেট বা পুনরায় ইনস্টলের পরে, অন্য হোম অ্যাপ বেছে নিলে, অথবা কিছু ফোনে অ্যাপ তথ্য (Force stop) থেকে অ্যাপ বন্ধ করলে এমন হয়। Dinacharya Launcher-কে আবার আপনার হোম অ্যাপ করবেন?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	এখন হোম বোতাম অন্য একটি লঞ্চার খোলে। আপডেট বা পুনরায় ইনস্টলের পরে, অন্য হোম অ্যাপ বেছে নিলে, অথবা কিছু ফোনে অ্যাপ তথ্য (Force stop) থেকে অ্যাপ বন্ধ করলে এমন হয়। Dinacharya Minimalist Launcher-কে আবার আপনার হোম অ্যাপ করবেন?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	কিছু ফোনে অ্যাপ তথ্য (Force stop) থেকে অ্যাপ বন্ধ করলে হোম বোতাম আবার ফোনের নিজস্ব লঞ্চারে ফিরে যায়। Dinacharya-কে তার আইকন থেকে খুলুন এবং ফিরিয়ে আনতে Set-এ ট্যাপ করুন।
 +5 min	+5 মিনিট
 Stop	থামান
@@ -2478,7 +2478,7 @@ Free Pro days left: {1}	বাকি বিনামূল্যে Pro-র দ�
 Could not reach the invite server. Please try again later.	আমন্ত্রণ সার্ভারে পৌঁছানো যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।
 That did not work. Please try again.	এটি কাজ করেনি। অনুগ্রহ করে আবার চেষ্টা করুন।
 A friend joined: you earned {1} free Pro days	একজন বন্ধু যোগ দিয়েছেন: আপনি {1} দিনের বিনামূল্যে Pro পেয়েছেন
-I plan my day with Dinacharya Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	আমার দিন Dinacharya Launcher দিয়েই সাজানো। এটি ডাউনলোড করুন আর আমার কোড {1} দিয়ে 7 দিন বিনামূল্যে Pro পান: {2}
+I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	আমার দিন Dinacharya Minimalist Launcher দিয়েই সাজানো। এটি ডাউনলোড করুন আর আমার কোড {1} দিয়ে 7 দিন বিনামূল্যে Pro পান: {2}
 Share your code. You and your friend get free Pro days	আপনার কোড শেয়ার করুন। আপনি ও আপনার বন্ধু বিনামূল্যে Pro-র দিন পাবেন
 Start from a template	টেমপ্লেট থেকে শুরু করুন
 Share this routine	এই রুটিন শেয়ার করুন
@@ -2489,7 +2489,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	ব্যবহার করুন
 This routine could not be shared	এই রুটিন শেয়ার করা যায়নি
 Copy a shared routine message (or your routine from the web app) first	আগে শেয়ার করা রুটিনের বার্তা (বা ওয়েব অ্যাপ থেকে আপনার রুটিন) কপি করুন
-My daily routine “{1}” on Dinacharya Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	আমার প্রতিদিনের রুটিন “{1}”, Dinacharya Launcher-এ।\nব্যবহার করতে: এই পুরো বার্তাটি কপি করুন, Dinacharya > রুটিন > আরও টুল > রুটিন পেস্ট করুন খুলুন।\n\n{2}\n\nঅ্যাপটি এখান থেকে নিন: {3}
+My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	আমার প্রতিদিনের রুটিন “{1}”, Dinacharya Minimalist Launcher-এ।\nব্যবহার করতে: এই পুরো বার্তাটি কপি করুন, Dinacharya > রুটিন > আরও টুল > রুটিন পেস্ট করুন খুলুন।\n\n{2}\n\nঅ্যাপটি এখান থেকে নিন: {3}
 MY DAY	আমার দিন
 Plan your day. Free on Google Play.	আপনার দিন পরিকল্পনা করুন। Google Play-তে বিনামূল্যে।
 + {1} more	+ আরও {1}

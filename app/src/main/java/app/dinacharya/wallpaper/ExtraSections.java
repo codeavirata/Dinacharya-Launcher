@@ -410,7 +410,7 @@ final class ExtraSections {
                 a.startActivity(i);
             }
         } catch (RuntimeException e) {
-            a.toastText("Open Settings, Apps, Dinacharya Launcher, Alarms and reminders");
+            a.toastText("Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders");
         }
     }
 
@@ -426,7 +426,7 @@ final class ExtraSections {
         try {
             a.startActivity(i);
         } catch (RuntimeException e) {
-            a.toastText("Open Settings, Apps, Dinacharya Launcher, Notifications");
+            a.toastText("Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications");
         }
     }
 
@@ -438,7 +438,7 @@ final class ExtraSections {
                 a.startActivity(i);
             }
         } catch (RuntimeException e) {
-            a.toastText("Open Settings, Apps, Dinacharya Launcher, and allow full screen notifications");
+            a.toastText("Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications");
         }
     }
 

@@ -5,7 +5,7 @@ Character limits are Google's.
 
 ## App name (max 30)
 
-    Dinacharya Launcher
+    Dinacharya Minimalist Launcher
 
 ## Short description (max 80)
 
@@ -13,16 +13,16 @@ Character limits are Google's.
 
 ## Full description (max 4000)
 
-    Dinacharya Launcher is a home screen with nothing on it but your day.
+    Dinacharya Minimalist Launcher is a home screen with nothing on it but your day.
 
     A HOME SCREEN WITHOUT APPS
     No icons, no folders, no clutter. The whole screen is your day: the time, the date and every slot,
     with the one you are in highlighted, in four colour themes. It is the live wallpaper that comes with
     the home screen (Android asks you to confirm it once), so it also shows on your lock screen and in
-    recent apps. Tap your day to open the dashboard.
+    recent apps. 
 
     EVERY APP, ONE SWIPE AWAY
-    Swipe up for every app, as a plain list with search and an A to Z strip, with the keyboard ready.
+    Swipe up for every app, as a plain list with search and an A to Z strip.
     Swipe down for notifications. Swipe left for the camera, right for the phone.
 
     A PAUSE BEFORE DISTRACTIONS
@@ -47,7 +47,7 @@ Character limits are Google's.
     When a slot starts it asks: start now, start after a few minutes, keep going with the last slot, make another
     plan or take it off. Each slot can ring, vibrate, be a silent notification or nothing. A start-of-day alarm
     rings until you start the day or put it off, after a line to read and an optional challenge. At bedtime it
-    asks when you are really going to sleep. A test alarm and checklist help alarms ring on time.
+    asks when you are really going to sleep. 
 
     TAKE A BREAK, TICK YOUR TO-DOS
     Take a break with − and +, or until the slot ends. To-do lists for a slot, which can repeat, show on the
@@ -55,7 +55,7 @@ Character limits are Google's.
 
     EDIT YOUR DAY YOUR WAY
     Drag to reorder, swipe to delete or add, add notes and activity types (Study, Exercise...). The day always
-    keeps its length. Add routines for weekends or exam days, or one just for tomorrow, and see the day shared by type.
+    keeps its length. Add routines for weekends or exam days, or one just for tomorrow.
 
     GOALS, SCORE AND REPORTS
     Set a daily goal for a slot of your day, with its own to-do list, and keep a streak.
@@ -67,11 +67,10 @@ Character limits are Google's.
     Restore on a new phone in a tap. Nothing is sent to the developer.
 
     FREE, WITH AN OPTIONAL UPGRADE
-    Dinacharya Launcher is free, with a small ad on three dashboard screens (never on the home screen, alarms, pause or
+    Dinacharya Minimalist Launcher is free, with a small ad on three dashboard screens (never on the home screen, alarms, pause or
     lock screens). Free keeps the home screen, alarms, to-dos and today's report. Dinacharya Pro is Rs 49 a month, or Rs 499
     once for life, and removes the ads and unlocks goals, every saved day, the weekly view, deeper analysis, any number of
-    pauses and locks, locked groups, extra routines and all colour themes. Cancel monthly any time. To try first, watch
-    three short videos: everything in Pro opens for a day, then goes back.
+    pauses and locks, locked groups, extra routines and all colour themes. Cancel monthly any time. 
 
     PRIVACY
     Your routine, answers and reports stay on your phone. A few anonymous usage numbers (setup finished, Pro page opened, Pro bought) go to Firebase Analytics; you can turn them off in Settings. The list of your apps and phone-use time are read on

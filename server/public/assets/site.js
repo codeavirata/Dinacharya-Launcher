@@ -1,4 +1,4 @@
-/* Dinacharya Launcher: the website's script.
+/* Dinacharya Minimalist Launcher: the website's script.
    Everything here only adds to a page that already reads well without it: the day bar's now-line, the phone that stays beside the words,
    a home screen you can run on your own clock, and ten small working copies of the app's own rules. The numbers and words come from the
    app (assets/data.js is made from its sources). Plain script, no libraries. */

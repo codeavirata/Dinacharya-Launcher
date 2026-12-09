@@ -555,7 +555,7 @@ final class SettingsPage extends Page {
         accessBtn.setVisibility(ok || !on ? View.GONE : View.VISIBLE);
         accessNote.setVisibility(on ? View.VISIBLE : View.GONE);
         accessNote.setText(ok ? "Phone use is read on this phone only. Nothing is sent anywhere."
-                : "To show phone use, Android needs your OK. Tap the button, find Dinacharya Launcher in the list and switch it on.");
+                : "To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.");
     }
 
     private void openUsageAccess() {
@@ -678,7 +678,7 @@ final class SettingsPage extends Page {
             try {
                 a.startActivity(new Intent(Settings.ACTION_SETTINGS));
             } catch (RuntimeException e2) {
-                a.toastText("Open the phone's Settings, then Apps, Dinacharya Launcher");
+                a.toastText("Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher");
             }
         }
     }
@@ -691,7 +691,7 @@ final class SettingsPage extends Page {
         int tipNo = 0;
         final Accordion helpParts = new Accordion();   // only one tip, or the problem report, is open at a time
         String[][] tips = {
-            {"Home screen", "Dinacharya Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. "
+            {"Home screen", "Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. "
                     + "Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all."},
             {"Routine", "Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. "
                     + "Tap ⋮ on a slot for notes, duplicating and more."},
@@ -714,7 +714,7 @@ final class SettingsPage extends Page {
         rep.addView(a.note(crash == null && notes.isEmpty()
                 ? "No problems have been written down. If something goes wrong, the details are kept here so you can send them."
                 : "Some problems were written down. Email them to the developer, or copy them."), Ui.wide(a, 4));
-        rep.addView(Ui.button(a, "Email problem report", true, v -> mail("Dinacharya Launcher problem report",
+        rep.addView(Ui.button(a, "Email problem report", true, v -> mail("Dinacharya Minimalist Launcher problem report",
                 "What went wrong (optional):\n\n\n" + reportText(crash, notes))), Ui.wide(a, 10));
         rep.addView(Ui.button(a, "Copy problem report", false, v -> {
             String text = reportText(crash, notes);
@@ -752,15 +752,15 @@ final class SettingsPage extends Page {
     /** Where feedback and problem reports go. */
     static final String SUPPORT_EMAIL = "codeavirata.support@gmail.com";
 
-    /** "Dinacharya Launcher 1.0 (build 86) on Android 14 (Google Pixel 6), language hi": what the developer needs to know first. */
+    /** "Dinacharya Minimalist Launcher 1.0 (build 86) on Android 14 (Google Pixel 6), language hi": what the developer needs to know first. */
     private String deviceLine() {
-        return "Dinacharya Launcher " + buildName(a) + " on Android " + Build.VERSION.RELEASE + " (" + Build.MANUFACTURER + " " + Build.MODEL + ")"
+        return "Dinacharya Minimalist Launcher " + buildName(a) + " on Android " + Build.VERSION.RELEASE + " (" + Build.MANUFACTURER + " " + Build.MODEL + ")"
                 + ", language " + Lang.current();
     }
 
     /** The feedback message, ready in the phone's email app: the words are the person's, the line at the end says which phone and version. */
     private void feedback() {
-        mail("Dinacharya Launcher feedback", "\n\n\n---\n" + deviceLine());
+        mail("Dinacharya Minimalist Launcher feedback", "\n\n\n---\n" + deviceLine());
     }
 
     /**
@@ -911,7 +911,7 @@ final class SettingsPage extends Page {
 
     private void about() {
         header("About");
-        LinearLayout card = Ui.section(a, body, "Dinacharya Launcher", null);
+        LinearLayout card = Ui.section(a, body, "Dinacharya Minimalist Launcher", null);
         card.addView(Ui.label(a, "Version " + buildName(a), 15, Ui.INK, true), Ui.wide(a, 6));
         card.addView(a.note("A minimal home screen that is your daily routine, with alarms for every slot, weekday and weekend routines, "
                 + "daily goals and reports, and a Google Drive backup. Dinacharya means “daily routine”."), Ui.wide(a, 6));

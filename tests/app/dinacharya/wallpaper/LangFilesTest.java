@@ -35,7 +35,7 @@ public class LangFilesTest {
     /** Names and words the same in several languages (an exam name, "app" in Spanish and Portuguese): allowed to come out as they went in. */
     static final Set<String> SAME_OK = new HashSet<>(Arrays.asList("UPSC Civil Services", "1 app: Chrome"));
     /** English words that stay as they are in every language: names, and the apps used in the samples. */
-    static final Set<String> KEEP = new HashSet<>(Arrays.asList("Dinacharya", "Launcher", "Pro", "Google", "Play", "Drive", "Android", "Chrome", "Maps",
+    static final Set<String> KEEP = new HashSet<>(Arrays.asList("Dinacharya", "Minimalist", "Launcher", "Pro", "Google", "Play", "Drive", "Android", "Chrome", "Maps",
             "Sunset", "Ocean", "Graphite", "Amber", "Lemon", "Civil", "Services", "YouTube", "Pixel", "Wi", "Fi", "PDF", "UPSC", "Amit", "Singh", "Yoga", "WhatsApp"));
     static final Pattern WORD = Pattern.compile("[A-Za-z]{3,}");
     static final Pattern MARK = Pattern.compile("\\{\\d+\\}");
@@ -48,7 +48,7 @@ public class LangFilesTest {
             "An app can still be opened from Recents or App info. Allow what Android asks for, and a lock holds wherever the app is opened from.",
             "Hold them everywhere",
             "Allow display over other apps?",
-            "To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Launcher shows its lock screen in front of that app. Android asks you to allow this.\n\nNext, Android's settings open. Find Dinacharya Launcher in the list and switch it on. You can switch it off there at any time.",
+            "To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app. Android asks you to allow this.\n\nNext, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.",
             "To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front. Only the name of that app is compared with your own list of locked apps. Nothing is saved or sent.",
             "On. Nothing is locked or paused yet, so nothing is being watched.",
             "Not holding yet: allow Usage access below.",
@@ -56,13 +56,13 @@ public class LangFilesTest {
             "Not holding yet: allow the two things below.",
             "Needs your permission: locks hold only from this home screen",
             "On: nothing is locked or paused yet",
-            "A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead. With the strong lock on, Dinacharya Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts. It starts by itself as soon as something is locked or paused. The phone, Settings, the keyboard and system screens are never blocked.",
+            "A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead. With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts. It starts by itself as soon as something is locked or paused. The phone, Settings, the keyboard and system screens are never blocked.",
             "The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.",
             "For now a lock holds only when you open an app from this home screen. Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.",
             "Locks work when you open an app from this home screen. They cannot stop an app that is already open, or one opened from Recents, a notification or another home app. The strong lock below does.",
             "Without strict, you can still break a lock: wait 30 seconds and type a sentence. A strict lock cannot be broken, and cannot be changed while it holds. For now locks hold only when you open an app from this home screen. Allow the two things in the Strong lock card in the home settings and they hold everywhere.",
             "Pick apps that pull you away. When you open one from this home screen, it waits a few seconds first, so you can go back or carry on. It never locks you out: Open anyway is always there. To hold them whichever way they open, allow the two things in the Strong lock card below.",
-            "It shows a small notification while it runs. It looks only at the name of the app in front, on this phone, and keeps and sends nothing. If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Launcher to run in the background in the phone's battery settings.",
+            "It shows a small notification while it runs. It looks only at the name of the app in front, on this phone, and keeps and sends nothing. If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.",
             // build 25: skipping a slot, Early sleep and Early wake, the wallpaper that Android removes, and alarms that Android clears
             "Skip this slot, start “Reading & notes” now",
             "Skip this slot and go to sleep",
@@ -453,7 +453,7 @@ public class LangFilesTest {
             Routine got = RoutineShare.read(shareOut);
             ok(code + ": a shared routine message still imports after it is translated", got != null && got.blocks.size() == shareSample.blocks.size());
             ok(code + ": a shared routine message is in the language, not English", !shareOut.startsWith("My daily routine") && shareOut.contains(RoutineShare.PLAY));
-            String inviteMsg = "I plan my day with Dinacharya Launcher. Get it and use my code ABCD2345 for 7 days of free Pro: https://x.test/i/ABCD2345";
+            String inviteMsg = "I plan my day with Dinacharya Minimalist Launcher. Get it and use my code ABCD2345 for 7 days of free Pro: https://x.test/i/ABCD2345";
             String inviteOut = t.translate(inviteMsg);
             ok(code + ": a shared invite keeps its code and link and is translated", inviteOut.contains("ABCD2345") && inviteOut.contains("https://x.test/i/ABCD2345") && !inviteOut.startsWith("I plan"));
             // the lines of the start-of-day alarm: every quote, and the sentences to type, come out in the language (the names of who said them stay)
