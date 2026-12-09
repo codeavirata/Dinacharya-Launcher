@@ -27,6 +27,7 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Spinner;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import java.time.LocalDate;
@@ -222,7 +223,7 @@ final class RoutinePage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        body.addView(RoutineSheets.header(a, "Routine", "Your day, slot by slot",
+        body.addView(RoutineSheets.header(a, "Routine", Ui.fluid ? "" : "Your day, slot by slot",
                 RoutineSheets.roundButton(a, RoutineSheets.Icon.GRID, "Templates", v -> openTemplates()),
                 RoutineSheets.roundButton(a, RoutineSheets.Icon.SHARE, "Share", v -> openShare())), new LinearLayout.LayoutParams(-1, WRAP));
 
@@ -235,7 +236,14 @@ final class RoutinePage extends Page {
         body.addView(alarmBanner, wide(12));
 
         // Which routine, and on which days.
-        LinearLayout pick = Ui.section(a, body, "Routines", null);
+        LinearLayout pick;
+        if (Ui.fluid) {   // Fluid Horizon: the chips stand on the page, with no card round them
+            pick = new LinearLayout(a);
+            pick.setOrientation(LinearLayout.VERTICAL);
+            body.addView(pick, wide(14));
+        } else {
+            pick = Ui.section(a, body, "Routines", null);
+        }
         a.mark("routines", pick);   // for the guided walkthrough
         HorizontalScrollView hs = new HorizontalScrollView(a);
         hs.setHorizontalScrollBarEnabled(false);
@@ -248,7 +256,7 @@ final class RoutinePage extends Page {
         pick.addView(routineActions, wide(10));
 
         // Start of day for the routine being edited.
-        LinearLayout start = Ui.section(a, body, "Start of day", "Set one time, the day follows");
+        LinearLayout start = Ui.fluid ? fluidStartCard(body) : Ui.section(a, body, "Start of day", "Set one time, the day follows");
         a.mark("startday", start);
         modeSeg = new Segmented(a, new String[]{"Wake-up time", "First task time"});
         modeSeg.setListener(i -> setMode(i == 1 ? Routine.MODE_TASK : Routine.MODE_WAKE));
@@ -273,17 +281,20 @@ final class RoutinePage extends Page {
         allotBox = allot.body;
 
         // Slots.
-        Ui.heading(a, body, "Slots", "Tap a name to rename it, ⋮ for more");
-        Expander.Part help = Expander.more(a, body, "How to edit slots", "routine_help", false);
-        help.body.addView(label("Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. "
-                + "Tap the arrow on a slot for its type, length, alarm and more. "
-                + "The day keeps its length: minutes only move from one slot to another.", 13, Ui.MUTED, false), wide(2));
-        body.addView(pair(button("＋  Add slot", true, v -> showAddDialog(defaultAddAfter())),
-                button("Add rests", false, v -> addRests())), wide(12));
+        if (!Ui.fluid) Ui.heading(a, body, "Slots", "Tap a name to rename it, ⋮ for more");
         rowsBox = column();
-        body.addView(rowsBox, wide(2));
+        body.addView(rowsBox, wide(Ui.fluid ? 14 : 2));
         a.mark("slots", rowsBox);
         dragger = new RowDragger(rowsBox, scroll, dp(10), dp(80), dp(30), (from, to) -> moveSlot(from, to));
+        if (!Ui.fluid) addSlotTools(body);
+        else {
+            body.addView(pair(button("＋  Add slot", true, v -> showAddDialog(defaultAddAfter())),
+                    button("Add rests", false, v -> addRests())), wide(14));
+            Expander.Part help = Expander.more(a, body, "How to edit slots", "routine_help", false);
+            help.body.addView(label("Hold the grip and drag to move a slot. Swipe a slot left to delete it, right to add one below it. "
+                    + "Tap the arrow on a slot for its type, length, alarm and more. "
+                    + "The day keeps its length: minutes only move from one slot to another.", 13, Ui.MUTED, false), wide(2));
+        }
         // Activity types (shared by all routines).
         LinearLayout types = Expander.card(a, body, "Activity types", "Give a slot a type", "Study, Exercise, Meal and the rest, by category",
                 "routine_types", false).body;
@@ -295,6 +306,61 @@ final class RoutinePage extends Page {
         a.addFooter(body);
         refreshExam();
     }
+
+    /** The first design's order: the help line and the two add buttons above the list. */
+    private void addSlotTools(LinearLayout body) {
+        Expander.Part help = Expander.more(a, body, "How to edit slots", "routine_help", false);
+        help.body.addView(label("Hold ≡ and drag to move a slot. Swipe a slot left to delete it, right to add one below it. "
+                + "Tap the arrow on a slot for its type, length, alarm and more. "
+                + "The day keeps its length: minutes only move from one slot to another.", 13, Ui.MUTED, false), wide(2));
+        body.addView(pair(button("＋  Add slot", true, v -> showAddDialog(defaultAddAfter())),
+                button("Add rests", false, v -> addRests())), wide(12));
+        // the buttons sit above the list: move them before it
+        int at = body.indexOfChild(rowsBox);
+        if (at >= 0) {
+            View tools2 = body.getChildAt(body.getChildCount() - 1);
+            View tools1 = body.getChildAt(body.getChildCount() - 2);
+            body.removeView(tools1);
+            body.removeView(tools2);
+            body.addView(tools1, at);
+            body.addView(tools2, at + 1);
+        }
+    }
+
+    /** The Start-of-day card of Fluid Horizon: the alarm time and the length of the day, the day shared by type, and the settings one tap away. */
+    private LinearLayout fluidStartCard(LinearLayout body) {
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(16), dp(6), dp(16), dp(10));
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+        LinearLayout head = row();
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setMinimumHeight(dp(52));
+        head.setClickable(true);
+        head.setOnClickListener(v -> pickTime());
+        head.addView(new Glyph(a, Glyph.ALARM, Ui.MUTED), new LinearLayout.LayoutParams(dp(22), dp(22)));
+        fluidAlarm = label("", 15, Ui.INK, true);
+        fluidAlarm.setFontFeatureSettings("tnum");
+        LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(0, WRAP, 1f);
+        al.leftMargin = dp(10);
+        head.addView(fluidAlarm, al);
+        fluidTotal = label("", 12, Ui.TEAL_DARK, true);
+        fluidTotal.setFontFeatureSettings("tnum");
+        fluidTotal.setPadding(dp(10), dp(4), dp(10), dp(4));
+        head.addView(fluidTotal);
+        card.addView(head, new LinearLayout.LayoutParams(MATCH, WRAP));
+        card.addView(Ui.rule(a), Ui.lp(a, MATCH, dp(1), 0));
+        card.addView(label("Time by type", 13, Ui.INK, true), wide(14));
+        fluidAllot = column();
+        card.addView(fluidAllot, wide(8));
+        Expander.Part settings = Expander.more(a, card, "Start of day settings", "routine_start", false);
+        body.addView(card, wide(12));
+        return settings.body;
+    }
+
+    private LinearLayout fluidAllot;
+    private TextView fluidAlarm;
+    private TextView fluidTotal;
 
     @Override
     void refresh() {
@@ -795,6 +861,14 @@ final class RoutinePage extends Page {
         facts.setText("Wake-up " + Routine.formatTime(sc.start, h24) + "   ·   First task " + first + "   ·   "
                 + (sc.hasSleep ? "Bedtime " + Routine.formatTime(sc.bedStart, h24) : "Day ends " + Routine.formatTime(sc.bedStart, h24))
                 + "\n" + note);
+        if (fluidAlarm != null) {
+            fluidAlarm.setText(Lang.tr(taskMode ? "First task" : "Wake-up alarm") + "  ·  " + Routine.formatTime(r.anchor, h24));
+            int tot = sc.total;
+            fluidTotal.setText((tot / 60) + "h " + String.format(java.util.Locale.ROOT, "%02d", tot % 60) + "m");
+            boolean full = tot == 1440;
+            fluidTotal.setTextColor(full ? Ui.TEAL_DARK : Ui.AMBER);
+            fluidTotal.setBackground(Ui.box(a, full ? (Ui.night ? 0x262DD4BF : 0xFFE6F4F1) : (Ui.night ? 0x26F59E0B : 0xFFFEF3C7), 0, 999));
+        }
         refreshAllot(r);
         updateTimes(sc);
     }
@@ -803,6 +877,7 @@ final class RoutinePage extends Page {
     private void refreshAllot(Routine r) {
         allotBox.removeAllViews();
         int total = r.totalMinutes();
+        if (fluidAllot != null) fillFluidAllot(r, total);
         if (total <= 0) return;
         List<Allotment.Item> items = Allotment.bySub(r);
         // One bar, a slice for each type in its own colour.
@@ -835,6 +910,40 @@ final class RoutinePage extends Page {
                 allotBox.addView(line, wide(3));
             }
         }
+    }
+
+    /** The bar of the Start-of-day card: a rounded piece for each kind of slot, two dp apart, and under it what each is worth. */
+    private void fillFluidAllot(Routine r, int total) {
+        fluidAllot.removeAllViews();
+        if (total <= 0) return;
+        int[] kinds = Allotment.byKind(r);
+        LinearLayout bar = row();
+        boolean first = true;
+        for (int k = 0; k < kinds.length; k++) {
+            if (kinds[k] <= 0) continue;
+            View seg = new View(a);
+            seg.setBackground(Ui.box(a, kindColor(k), 0, 5));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(10), kinds[k]);
+            if (!first) lp.leftMargin = dp(2);
+            first = false;
+            bar.addView(seg, lp);
+        }
+        fluidAllot.addView(bar, Ui.lp(a, MATCH, dp(10), 0));
+        Glass.Flow legend = new Glass.Flow(a, 14);
+        for (int k = 0; k < kinds.length; k++) {
+            if (kinds[k] <= 0) continue;
+            LinearLayout item = row();
+            item.setGravity(Gravity.CENTER_VERTICAL);
+            View dot = new View(a);
+            dot.setBackground(Ui.box(a, kindColor(k), 0, 6));
+            item.addView(dot, new LinearLayout.LayoutParams(dp(8), dp(8)));
+            TextView t = label(Lang.tr(Routine.KIND_NAMES[k]) + " " + Routine.formatDuration(kinds[k]), 12, Ui.MUTED, false);
+            t.setPadding(dp(6), 0, 0, 0);
+            t.setFontFeatureSettings("tnum");
+            item.addView(t);
+            legend.addView(item);
+        }
+        fluidAllot.addView(legend, wide(10));
     }
 
     private void setMode(int m) {
@@ -999,7 +1108,34 @@ final class RoutinePage extends Page {
         rowsBox.post(() -> a.routineChanged());
     }
 
+    /** The name of a slot, as a field you can type in. */
+    private EditText titleField(final Routine.Block b) {
+        final EditText title = new EditText(a);
+        title.setSingleLine(true);
+        title.setText(b.title);
+        title.setHint("Slot name");
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(Ui.INK);
+        title.setBackground(null);
+        title.setPadding(dp(4), dp(8), dp(4), dp(8));
+        title.setFilters(new InputFilter[]{new InputFilter.LengthFilter(80)});
+        final String[] goalSlot = {b.title};   // the name the goals of this slot have now: they follow it while it is being typed
+        title.addTextChangedListener(new Watcher() {
+            @Override
+            void changed(String s) {
+                if (s.equals(b.title)) return;
+                b.title = s;
+                if (!s.trim().isEmpty() && main().renameSlot(b.kind, goalSlot[0], s) > 0) goalSlot[0] = s;
+                a.persistSoon();
+                a.previewChanged();
+            }
+        });
+        return title;
+    }
+
     private View buildRow(final Routine r, final int index) {
+        if (Ui.fluid) return buildRowFluid(r, index);
         final Routine.Block b = r.blocks.get(index);
         LinearLayout card = row();
         card.setGravity(Gravity.NO_GRAVITY);
@@ -1041,27 +1177,7 @@ final class RoutinePage extends Page {
         times.addView(start);
         times.addView(end);
         l1.addView(times, new LinearLayout.LayoutParams(dp(80), WRAP));
-        EditText title = new EditText(a);
-        title.setSingleLine(true);
-        title.setText(b.title);
-        title.setHint("Slot name");
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(Ui.INK);
-        title.setBackground(null);
-        title.setPadding(dp(4), dp(8), dp(4), dp(8));
-        title.setFilters(new InputFilter[]{new InputFilter.LengthFilter(80)});
-        final String[] goalSlot = {b.title};   // the name the goals of this slot have now: they follow it while it is being typed
-        title.addTextChangedListener(new Watcher() {
-            @Override
-            void changed(String s) {
-                if (s.equals(b.title)) return;
-                b.title = s;
-                if (!s.trim().isEmpty() && main().renameSlot(b.kind, goalSlot[0], s) > 0) goalSlot[0] = s;
-                a.persistSoon();
-                a.previewChanged();
-            }
-        });
+        EditText title = titleField(b);
         l1.addView(title, new LinearLayout.LayoutParams(0, WRAP, 1f));
         body.addView(l1);
 
@@ -1102,6 +1218,15 @@ final class RoutinePage extends Page {
         body.addView(sumRow);
         body.addView(details);
 
+        final TextView len = addDetails(r, b, index, details);
+        drawDetails.run();
+
+        rowLabels.add(new TextView[]{start, end, len});
+        return card;
+    }
+
+    /** The part of a slot that opens: kind and type, length with − and +, the alarm and the menu. Returns the length's label. */
+    private TextView addDetails(final Routine r, final Routine.Block b, final int index, LinearLayout details) {
         // Line 2: kind and activity type.
         LinearLayout l2 = row();
         l2.setPadding(dp(30), 0, 0, 0);
@@ -1169,10 +1294,113 @@ final class RoutinePage extends Page {
         more.setOnClickListener(v -> showMenu(more, b, index));
         l3.addView(more);
         details.addView(l3, wide(2));
+        return len;
+    }
+
+    /**
+     * A slot of Fluid Horizon: one quiet card. On the first line the grip to drag it, a dot in its colour, its name and, under that, when
+     * it runs, how long and how it starts; then the alarm's switch and the arrow that opens the rest.
+     */
+    private View buildRowFluid(final Routine r, final int index) {
+        final Routine.Block b = r.blocks.get(index);
+        LinearLayout card = column();
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 16));
+        if (index == 0) a.mark("firstslot", card);   // for the guided walkthrough
+
+        LinearLayout line = row();
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setPadding(dp(2), dp(6), dp(6), dp(6));
+        line.setMinimumHeight(dp(64));
+        Grip grip = new Grip(a, Ui.MUTED);
+        grip.setContentDescription("Drag to move this slot");
+        grip.setOnTouchListener((v, e) -> {
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN && v.getParent() != null) {
+                v.getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            return dragger.onHandleTouch(index, e);
+        });
+        line.addView(grip, new LinearLayout.LayoutParams(dp(32), dp(48)));
+        View dot = new View(a);
+        dot.setBackground(Ui.box(a, kindColor(b.kind), 0, 6));
+        LinearLayout.LayoutParams dotP = new LinearLayout.LayoutParams(dp(10), dp(10));
+        dotP.rightMargin = dp(8);
+        line.addView(dot, dotP);
+
+        LinearLayout words = column();
+        EditText title = titleField(b);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setPadding(0, dp(4), dp(4), 0);
+        words.addView(title, new LinearLayout.LayoutParams(MATCH, WRAP));
+        final TextView meta = label("", 12, Ui.MUTED, false);
+        meta.setSingleLine(true);
+        meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        meta.setFontFeatureSettings("tnum");
+        words.addView(meta, new LinearLayout.LayoutParams(MATCH, WRAP));
+        line.addView(words, new LinearLayout.LayoutParams(0, WRAP, 1f));
+
+        final boolean[] busy = {false};
+        final Switch alarm = Ui.toggle(a, "", a.routine().alarmOn && b.alert != Routine.ALERT_NONE, (sw, on) -> {
+            if (busy[0]) return;
+            if (on && !a.routine().alarmOn) {   // the alarms as a whole are off: ask first, and leave the switch as it was
+                busy[0] = true;
+                sw.setChecked(false);
+                busy[0] = false;
+                askTurnOnAlarms();
+                return;
+            }
+            b.setAlert(on ? Routine.ALERT_RING : Routine.ALERT_NONE);
+            main().normalizeWake();   // the start-of-day alarm stays the first alert of the day
+            a.persist();
+            a.previewChanged();
+            rebuildSoon();
+        });
+        alarm.setContentDescription(Lang.tr("Alarm when this slot starts"));
+        alarm.setMinHeight(dp(44));
+        LinearLayout.LayoutParams swp = new LinearLayout.LayoutParams(WRAP, dp(44));
+        swp.leftMargin = dp(6);
+        line.addView(alarm, swp);
+
+        final Glyph chev = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
+        chev.setPadding(dp(8), dp(8), dp(8), dp(8));
+        line.addView(chev, new LinearLayout.LayoutParams(dp(40), dp(44)));
+        card.addView(line, new LinearLayout.LayoutParams(MATCH, WRAP));
+
+        if (b.note != null && !b.note.trim().isEmpty()) {
+            TextView note = label("📝  " + b.note.trim(), 13, Ui.MUTED, false);
+            note.setMaxLines(3);
+            note.setPadding(dp(44), dp(0), dp(14), dp(8));
+            note.setOnClickListener(v -> askNote(b));
+            card.addView(note);
+        }
+
+        final LinearLayout details = column();
+        details.setPadding(dp(14), 0, dp(10), dp(10));
+        card.addView(details);
+        final Runnable drawDetails = () -> {
+            boolean open = openRows.contains(b);
+            details.setVisibility(open ? View.VISIBLE : View.GONE);
+            chev.setRotation(open ? 180f : 0f);
+            chev.setContentDescription((b.title.isEmpty() ? Lang.tr(Routine.KIND_NAMES[b.kind]) : b.title) + ", "
+                    + Lang.tr(open ? "details shown. Tap to hide." : "details hidden. Tap to show."));
+        };
+        View.OnClickListener toggle = v -> {
+            if (!openRows.remove(b)) openRows.add(b);
+            drawDetails.run();
+        };
+        chev.setOnClickListener(toggle);
+        meta.setOnClickListener(toggle);
+        rowRefresh.add(drawDetails);
+        final TextView len = addDetails(r, b, index, details);
         drawDetails.run();
 
-        rowLabels.add(new TextView[]{start, end, len});
+        rowLabels.add(new TextView[]{new TextView(a), new TextView(a), len, meta});
         return card;
+    }
+
+    private static String alertWord(Routine.Block b) {
+        if (b.wake) return "Wake-up";
+        return b.alert == Routine.ALERT_RING ? "Ring" : b.alert == Routine.ALERT_VIBRATE ? "Vibrate" : b.alert == Routine.ALERT_SILENT ? "Silent" : "No alert";
     }
 
     private void showMenu(View anchor, final Routine.Block b, final int index) {
@@ -1763,6 +1991,10 @@ final class RoutinePage extends Page {
             t[0].setText(Routine.formatTime(s.start, h24));
             t[1].setText("to " + Routine.formatTime(s.end, h24));
             t[2].setText(Routine.formatDuration(s.block.mins));
+            if (t.length > 3 && t[3] != null) {   // the line under the name in Fluid Horizon: "06:30 – 09:00 · 2h 30m · Ring"
+                t[3].setText(Routine.formatTime(s.start, h24) + " \u2013 " + Routine.formatTime(s.end, h24) + "  \u00B7  " + Routine.formatDuration(s.block.mins)
+                        + (a.routine().alarmOn ? "  \u00B7  " + Lang.tr(alertWord(s.block)) : ""));
+            }
         }
         for (Runnable r : rowRefresh) r.run();
     }
