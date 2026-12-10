@@ -1247,6 +1247,9 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 119 (branch `theme_change`, not in main): the home screen and the launcher stay upright**
+- `LauncherActivity` (the home screen), `WelcomeActivity` (what the icon opens) and `MainActivity` (the dashboard) are fixed to portrait (`android:screenOrientation="portrait"`), so they do not turn with the phone. The other screens (reports, PDF views, settings pages) still follow the phone's rotation setting. Android 16 can ignore an orientation lock on a large screen (a tablet or an unfolded foldable, 600 dp wide or more); on phones the lock holds.
+
 **1.0, build 118 (branch `theme_change`, not in main): Insights has three tabs, Today so far, Analytics and Reports**
 - **Analytics** (`AnalyticsTab`): the pills (Daily, Weekly Trends, Monthly, Custom Range), one card with "Plan kept" and "Focus", the figures of the period under it (Plan kept, Focus and the change in points), and the app audit. Daily shows bars (separate days); weeks, months and a custom range show a **wave**: two smooth lines with a soft fill, a gap where nothing was saved, and a touch or drag that picks a point and shows its figures in the line under the chart (`WaveChart`).
 - **Reports** (`ReportsTab`): only the saved days. The week as seven score rings, today's report (free, with its PDF), the saved days newest first (each opens its own report; 14 shown, then "Show all saved days"), and "Export saved days (CSV)". The hero card, "Open Daily Archives", the export card and the big Pro card of build 117 are gone, because the two tabs repeated each other.
