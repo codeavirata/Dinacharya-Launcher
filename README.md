@@ -1247,6 +1247,9 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 116 (branch `theme_change`, not in main): the Library row "Settings" link was cut short ("Setting")**
+- Cause: in the Library row the column that holds the switch and the link was measured narrower than the word, so the last letter was cut off at the card edge. The column now has a width of its own (at least 88 dp, never shrunk); the words beside it ("Library mode", "Silence notifications...") give way instead.
+
 **1.0, build 115 (branch `theme_change`, not in main): "Share anonymous usage numbers" moved into About**
 - The switch is no longer in the Settings menu (Support group); it is on the About page, under the support email. Same switch, same wording, same setting. The privacy page now says Settings > About.
 

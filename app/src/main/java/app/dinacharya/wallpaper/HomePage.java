@@ -1124,10 +1124,12 @@ final class HomePage extends Page {
                 words.addView(sub, Ui.wide(a, 1));
                 LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
                 wl.leftMargin = a.dp(12);
+                wl.rightMargin = a.dp(4);
                 line.addView(words, wl);
                 LinearLayout right = new LinearLayout(a);
                 right.setOrientation(LinearLayout.VERTICAL);
                 right.setGravity(Gravity.END);
+                right.setMinimumWidth(a.dp(88));   // never narrower than "Settings" and its arrow: the words beside it give way, not this
                 Switch fsw = Ui.toggle(a, "", on, (s, isOn) -> {
                     if (isOn != lib.on(System.currentTimeMillis(), Store.zone())) LibraryDialog.set(a, isOn, this::afterChange);
                 });
@@ -1151,7 +1153,7 @@ final class HomePage extends Page {
                         .putExtra(LauncherSettingsActivity.EXTRA_SECTION, LauncherSettingsActivity.SEC_FOCUS)
                         .putExtra(LauncherSettingsActivity.EXTRA_CARD, "quiet")));
                 right.addView(more);
-                line.addView(right);
+                line.addView(right, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0f));
                 libraryBox.addView(line, Ui.wide(a, 12));
                 return;
             }
