@@ -165,8 +165,6 @@ final class SettingsPage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings ad privacy row", e);
         }
-        card3.addView(Ui.toggle(a, "Share anonymous usage numbers (no names, apps or routines)", Telemetry.enabled(a),
-                (sw, on) -> Telemetry.setEnabled(a, on)), Ui.wide(a, 6));
         itemAction(card3, Glyph.MAIL, "Send feedback", "Ideas, problems or questions, to the developer by email", this::feedback);
         itemAction(card3, Glyph.STAR, "Rate Dinacharya", "Give it a rating on Google Play", () -> RateApp.open(a));
         item(card3, Glyph.INFO, "About", "Version and developer", ABOUT);
@@ -258,11 +256,6 @@ final class SettingsPage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings ad privacy row", e);
         }
-        general.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
-        View share = Ui.toggle(a, "Share anonymous usage numbers (no names, apps or routines)", Telemetry.enabled(a),
-                (sw, on) -> Telemetry.setEnabled(a, on));
-        share.setPadding(a.dp(16), a.dp(6), a.dp(16), a.dp(6));
-        general.addView(share, Ui.wide(a, 0));
         row(general, Glyph.MAIL, "Send feedback", null, null, V_NONE, this::feedback);
         row(general, Glyph.STAR, "Rate Dinacharya", null, null, V_NONE, () -> RateApp.open(a));
         row(general, Glyph.INFO, "About", null, null, V_NONE, () -> show(ABOUT));
@@ -1379,6 +1372,8 @@ final class SettingsPage extends Page {
         card.addView(Ui.button(a, "Rate on Google Play", false, v -> RateApp.open(a)), Ui.wide(a, 14));
         card.addView(Ui.button(a, "Send feedback", false, v -> feedback()), Ui.wide(a, 8));
         card.addView(a.note("Support: " + SUPPORT_EMAIL), Ui.wide(a, 8));
+        card.addView(Ui.toggle(a, "Share anonymous usage numbers (no names, apps or routines)", Telemetry.enabled(a),
+                (sw, on) -> Telemetry.setEnabled(a, on)), Ui.wide(a, 10));
         a.addFooter(body);
     }
 }

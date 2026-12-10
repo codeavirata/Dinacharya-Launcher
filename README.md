@@ -1247,6 +1247,9 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 115 (branch `theme_change`, not in main): "Share anonymous usage numbers" moved into About**
+- The switch is no longer in the Settings menu (Support group); it is on the About page, under the support email. Same switch, same wording, same setting. The privacy page now says Settings > About.
+
 **1.0, build 114 (branch `theme_change`, not in main): one bottom bar, install no longer counted as Force stop, Library row link**
 - **Bottom bar:** Fluid Horizon now has the same bar as the other themes (the floating glass bar, a pill under the tab that is on), in its own colours. The hairline bar is gone (`HAIRLINE_BAR = false` in `MainActivity`).
 - **Update is not Force stop:** Android reports "stopped to install a new version" with the same code as Force stop from App info. `Keeper.endedByUpdate` tells them apart by the description ("installPackage..."), so after an update the wallpaper gets its 20 seconds to come back, no "closed from App info" note is shown, no problem is recorded, and the report says "It was stopped to install an update."
