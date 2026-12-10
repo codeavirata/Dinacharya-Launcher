@@ -16,7 +16,9 @@ import java.util.List;
 
 /** How your days are going: today so far, the last week, and every saved day. */
 public class PerformanceActivity extends LangActivity {
-    private static final int TAB_TODAY = 0, TAB_WEEK = 1, TAB_DAYS = 2;
+    static final int TAB_TODAY = 0, TAB_WEEK = 1, TAB_DAYS = 2;
+    /** Which tab to open on (one of the TAB_ numbers); the Reports tab of Insights uses it to open the week or the saved days. */
+    static final String EXTRA_TAB = "tab";
 
     private final Button[] tabs = new Button[3];
     private LinearLayout body;
@@ -28,6 +30,8 @@ public class PerformanceActivity extends LangActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        int asked = getIntent() == null ? TAB_TODAY : getIntent().getIntExtra(EXTRA_TAB, TAB_TODAY);
+        if (savedInstanceState == null && asked >= TAB_TODAY && asked <= TAB_DAYS) tab = asked;
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
 

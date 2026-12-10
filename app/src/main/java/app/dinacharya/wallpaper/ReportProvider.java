@@ -11,7 +11,7 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Lets other apps (Drive, mail, chat) read a report PDF that the app shares, and nothing else. */
+/** Lets other apps (Drive, mail, chat) read a report (PDF or CSV) that the app shares, and nothing else. */
 public class ReportProvider extends ContentProvider {
     static final String AUTHORITY = "app.dinacharya.launcher.reports";
 
@@ -51,7 +51,9 @@ public class ReportProvider extends ContentProvider {
     @Override
     public String getType(Uri uri) {
         String n = uri.getLastPathSegment();
-        return n != null && n.endsWith(".png") ? "image/png" : "application/pdf";
+        if (n != null && n.endsWith(".png")) return "image/png";
+        if (n != null && n.endsWith(".csv")) return "text/csv";
+        return "application/pdf";
     }
 
     @Override

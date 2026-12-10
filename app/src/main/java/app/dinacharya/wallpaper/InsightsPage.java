@@ -35,6 +35,7 @@ final class InsightsPage extends Page {
     private LinearLayout slotsBox;
     private LinearLayout phoneBox;
     private LinearLayout typesBox;
+    private ReportsTab reports;
     private int generation;
 
     private AdSlot adSlot;
@@ -91,16 +92,7 @@ final class InsightsPage extends Page {
         a.extras.buildHabits(stack);
         adSlot = new AdSlot(a, R.string.admob_banner_insights_id, a::openPro);
         body.addView(adSlot, Ui.wide(a, 16));
-        LinearLayout rep = Ui.section(a, Ui.modern ? reportsWrap : body, "Reports", "Every day, saved");
-        rep.addView(a.note("When a day ends its report is saved on this phone: score, phone use by hour and app, time per type, "
-                + "sleep and every slot. Open any day to save or share it as a PDF."), Ui.wide(a, 4));
-        rep.addView(Ui.button(a, "Open reports", true, v -> {
-            try {
-                a.startActivity(new Intent(a, PerformanceActivity.class));
-            } catch (RuntimeException e) {
-                a.toastText("Could not open Insights");
-            }
-        }), Ui.wide(a, 12));
+        reports = new ReportsTab(a, Ui.modern ? reportsWrap : body);
         a.addFooter(body);
     }
 
@@ -133,6 +125,7 @@ final class InsightsPage extends Page {
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || gen != generation) return;
                 show(t, streaks);
+                if (reports != null) reports.update(t, p);
             });
         }, "insights").start();
         a.extras.refreshHabits();

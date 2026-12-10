@@ -1247,6 +1247,14 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 117 (branch `theme_change`, not in main): Insights > Reports redesigned, with the weekly and monthly trends, an app audit and CSV export**
+- **Reports tab** (`ReportsTab`, drawn in the app theme's colours): a row of pills (Daily, Weekly Trends, Monthly, Custom Range; the last three carry a crown while they are Pro), the hero card "Every day, saved" with the week as seven small score rings and a tick under each saved day, **Open Daily Archives**, then three Pro cards (trend chart, app audit, export) and where the person stands with Pro.
+- **What is free and what is Pro (nothing moved):** today's report, its PDF and the score ring of today stay free. The other days of the week, saved days (`DayPass.REPORT_DAYS`), the weekly, monthly and custom views (`REPORT_WEEK`) and the audit (`ANALYSIS`) open with Pro or a video pass. While shut, each card shows what it holds, a padlock and an **example** drawn without numbers (never a made-up percentage); a tap opens the usual "Part of Pro" offer with the three-video day pass. The tab asks again each time it is drawn, so it closes when the pass ends (`PassReset`).
+- **Numbers** (`ReportsStats`, plain Java, tested by `ReportsStatsTest`, 52 checks): the Monday-to-Sunday strip; the trend (the 7 days before today, 8 weeks, 3 calendar months, or a range of up to 60 days picked with two date dialogs) as pairs of bars, **Plan kept** and **Focus**, with the change in points (this week against last week, this month against last month, otherwise the period against the one before); the audit (task slots only, share of their time with no other app, the three apps that broke in most, phone use in the hour before bed).
+- **Export:** "Export PDF / CSV" offers today's report as a PDF (free, as before) and every saved day as a CSV (Pro): one line a day, a header, a UTF-8 mark so spreadsheets read it right, and text that starts with `=`, `+`, `-` or `@` is made plain so it cannot run as a formula. `ReportProvider` serves `.csv` as `text/csv`.
+- **Drawing:** `ScoreRingStrip`, `TrendBars` and `MeterBar` are small Canvas views (no libraries), mirrored for right-to-left languages, with spoken descriptions. `PerformanceActivity` takes `EXTRA_TAB` so the buttons open the week, the days or today directly. 35 new lines in each of the 14 language files.
+- Not in this build, because the app has no such thing: "forecasts", a multi-day PDF, an Excel file, a "certified" PDF.
+
 **1.0, build 116 (branch `theme_change`, not in main): the Library row "Settings" link was cut short ("Setting")**
 - Cause: in the Library row the column that holds the switch and the link was measured narrower than the word, so the last letter was cut off at the card edge. The column now has a width of its own (at least 88 dp, never shrunk); the words beside it ("Library mode", "Silence notifications...") give way instead.
 
