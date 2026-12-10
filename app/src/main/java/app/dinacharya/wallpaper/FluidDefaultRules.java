@@ -22,7 +22,7 @@ final class FluidDefaultRules {
         if (done) return 0;
         int out = 0;
         if (colours >= 0 && colours != FLUID_COLOURS) out |= CHANGE_COLOURS;
-        if (style >= 0 && style != DaySky.FLUID) out |= CHANGE_STYLE;
+        if (style >= 0 && !DaySky.isFluid(style)) out |= CHANGE_STYLE;
         return out;
     }
 }

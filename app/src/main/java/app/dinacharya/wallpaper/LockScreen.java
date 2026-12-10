@@ -79,7 +79,7 @@ final class LockScreen {
         this.exit = exit;
 
         root = new FrameLayout(a);
-        fluidUi = DayBackground.effective(a) == DaySky.FLUID;
+        fluidUi = DaySky.isFluid(DayBackground.effective(a));
         if (fluidUi) root.setBackground(new FluidBackdrop(th.dark));
         else root.setBackgroundColor(th.scrim(0xF2));
         root.setClickable(true);

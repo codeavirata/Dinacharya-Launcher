@@ -56,7 +56,7 @@ final class PosterView extends View {
         try {
             // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
             int look = DayBackground.effective(getContext());
-            if (look != DaySky.SIMPLE && look != DaySky.FLUID) return false;
+            if (look != DaySky.SIMPLE && !DaySky.isFluid(look)) return false;
             int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             return PosterRenderer.isNight(routine(), night == Configuration.UI_MODE_NIGHT_YES);
         } catch (RuntimeException e) {
@@ -147,7 +147,6 @@ final class PosterView extends View {
             Routine routine = routine();
             long now = System.currentTimeMillis();
             renderer.setStyle(DayBackground.effective(getContext()));   // Simple, unless a Pro background is chosen and open
-            renderer.setLayout(DayBackground.layout(getContext()));   // Fluid Horizon: the timeline or the sun arc
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
                     night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));

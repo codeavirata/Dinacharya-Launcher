@@ -131,7 +131,6 @@ final class SleepPicker {
         if (choice == SleepReport.OFF) {
             PosterRenderer poster = new PosterRenderer();
             poster.setStyle(DayBackground.effective(c));   // Off keeps the day poster, in the background that is chosen for it
-            poster.setLayout(DayBackground.layout(c));
             poster.drawLive(cv, TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), zone, true, null, Store.posterExtras(c, r));
             return b;
         }

@@ -20,6 +20,7 @@ public class FluidDefaultTest {
                 && FluidDefaultRules.plan(false, -1, DaySky.SCENIC) == FluidDefaultRules.CHANGE_STYLE);
         check("both old choices are changed together", FluidDefaultRules.plan(false, 1, DaySky.SIMPLE) == both);
         check("Fluid Horizon already chosen is left alone", FluidDefaultRules.plan(false, FluidDefaultRules.FLUID_COLOURS, DaySky.FLUID) == none);
+        check("the sun arc look counts as Fluid Horizon and is left alone", FluidDefaultRules.plan(false, FluidDefaultRules.FLUID_COLOURS, DaySky.FLUID_SUN) == none);
         check("once done, a later choice is never touched", FluidDefaultRules.plan(true, 0, DaySky.SIMPLE) == none);
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
     }

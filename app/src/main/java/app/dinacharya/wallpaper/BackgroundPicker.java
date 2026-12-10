@@ -10,14 +10,15 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * The choice of the background behind the schedule, in Settings under "Home screen look": Simple, Day sky and Scenic side by side, each
- * shown as it looks now with the person's own day, colours and Light or Night setting (drawn with the same code as the wallpaper), the
- * chosen one ringed, and a lock on the ones that need Pro. Choosing saves at once and the wallpaper follows by itself. See {@link DayBackground}.
+ * The choice of the background behind the schedule, in Settings under "Home screen look": Simple, the two Fluid Horizon looks (the timeline
+ * and the sun arc), Day sky and Scenic in one row that slides sideways, each shown as it looks now with the person's own day, colours and
+ * Light or Night setting (drawn with the same code as the wallpaper), the chosen one ringed, and a lock on the ones that need Pro. Choosing saves at once and the wallpaper follows by itself. See {@link DayBackground}.
  */
 final class BackgroundPicker {
     /** The size the previews are drawn at; they are shown smaller. */
@@ -25,23 +26,41 @@ final class BackgroundPicker {
 
     private final MainActivity a;
     private final LinearLayout row;
+    private final HorizontalScrollView scroller;
     private final TextView blurb;
     private final Bitmap[] thumbs = new Bitmap[DaySky.COUNT];
     /** Counts the times the previews were asked for, so that a slow, older drawing never replaces a newer one. */
     private int generation;
+    /** The first time the row is drawn it is scrolled to the chosen look; after that it stays where the person left it. */
+    private boolean scrolledToChosen;
+    private View chosenTile;
 
     BackgroundPicker(MainActivity host, LinearLayout body) {
         a = host;
-        body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Simple is "
-                + "the plain, flat look. Day sky and Scenic are live backgrounds: the sun crosses the sky through your day, and they use your colours.",
-                13, Ui.MUTED, false), Ui.wide(a, 8));
+        if (!Ui.fluid) {
+            body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Simple is "
+                    + "the plain, flat look. Day sky and Scenic are live backgrounds: the sun crosses the sky through your day, and they use your colours.",
+                    13, Ui.MUTED, false), Ui.wide(a, 8));
+        }
+        // the looks sit in one row that slides sideways: five do not fit side by side at a size that can be read
+        scroller = new HorizontalScrollView(a);
+        scroller.setHorizontalScrollBarEnabled(false);
+        scroller.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        scroller.setClipToPadding(false);
         row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        body.addView(row, Ui.wide(a, 14));
-        blurb = Ui.label(a, "", 13, Ui.INK, false);
-        body.addView(blurb, Ui.wide(a, 10));
-        body.addView(Ui.label(a, "Day sky and Scenic are part of Pro. Night changes only the schedule; the sky stays as it is by day.",
-                12, Ui.MUTED, false), Ui.wide(a, 6));
+        scroller.addView(row, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // the page may be built while this part is hidden (another tab): the chosen look is brought into view when it is first laid out
+        scroller.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (!scrolledToChosen) scrollToChosen();
+        });
+        body.addView(scroller, Ui.wide(a, Ui.fluid ? 0 : 14));
+        blurb = Ui.label(a, "", 13, Ui.fluid ? Ui.MUTED : Ui.INK, false);
+        body.addView(blurb, Ui.wide(a, Ui.fluid ? 12 : 10));
+        if (!Ui.fluid) {
+            body.addView(Ui.label(a, "Day sky and Scenic are part of Pro. Night changes only the schedule; the sky stays as it is by day.",
+                    12, Ui.MUTED, false), Ui.wide(a, 6));
+        }
         fill();
         reload();
     }
@@ -54,9 +73,14 @@ final class BackgroundPicker {
         return g;
     }
 
+    /** The width of one look in the row, in dp: three whole ones and a part of the fourth show, so it is plain that the row slides. */
+    private static final int TILE_DP = 100;
+
     private void fill() {
+        final int keep = scroller.getScrollX();
         row.removeAllViews();
         int current = DayBackground.effective(a);
+        View chosen = null;
         for (int i = 0; i < DaySky.COUNT; i++) {
             final int style = DaySky.ORDER[i];
             boolean selected = current == style;
@@ -94,14 +118,30 @@ final class BackgroundPicker {
                 tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
 
-            tile.addView(Ui.tileName(a, DaySky.NAMES[style], selected, locked, 12), Ui.wrap(a, 6));
+            tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked, 12), Ui.wrap(a, 6));
+            if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
+                tile.addView(Ui.label(a, DaySky.SUB[style], 11, Ui.MUTED, false), Ui.wrap(a, 1));
+            }
             tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(a.dp(TILE_DP), ViewGroup.LayoutParams.WRAP_CONTENT);
             if (i > 0) lp.leftMargin = a.dp(8);
             row.addView(tile, lp);
+            if (selected) chosen = tile;
         }
         blurb.setText(Lang.tr(DaySky.BLURBS[current]));
+        chosenTile = chosen;
+        scroller.post(() -> {   // the row was emptied and filled again: put it back where it was
+            if (scrolledToChosen) scroller.scrollTo(keep, 0);
+            else scrollToChosen();
+        });
+    }
+
+    /** Slides the row so that the whole chosen look shows (once; it needs the row to have been laid out). */
+    private void scrollToChosen() {
+        if (chosenTile == null || scroller.getWidth() <= 0 || chosenTile.getRight() <= 0) return;
+        scrolledToChosen = true;
+        scroller.scrollTo(Math.max(0, chosenTile.getRight() + a.dp(8) - scroller.getWidth()), 0);
     }
 
     private void pick(int style) {
@@ -144,7 +184,6 @@ final class BackgroundPicker {
         Bitmap b = Bitmap.createBitmap(TW, TH, Bitmap.Config.ARGB_8888);
         PosterRenderer poster = new PosterRenderer();
         poster.setStyle(style);
-        poster.setLayout(DayBackground.layout(c));
         poster.drawLive(new Canvas(b), TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), Store.zone(), systemNight, null,
                 Store.posterExtras(c, r));
         return b;

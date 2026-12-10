@@ -288,11 +288,13 @@ public class PosterWallpaperService extends WallpaperService {
             Canvas canvas = null;
             try {
                 canvas = holder.lockCanvas();
+                // The surface is not cleared between frames: start every frame from plain black, so nothing of the last one (another minute,
+                // another theme, another look) can ever show through, whatever a look draws on top.
+                if (canvas != null) canvas.drawColor(0xFF000000);
                 if (canvas != null && !drawSleep(canvas, clock)) {
                     Routine r = Store.load(PosterWallpaperService.this);
                     long now = System.currentTimeMillis();
                     renderer.setStyle(DayBackground.effective(PosterWallpaperService.this));   // Simple, unless a Pro background is chosen and open
-                    renderer.setLayout(DayBackground.layout(PosterWallpaperService.this));   // Fluid Horizon: the timeline or the sun arc
                     renderer.drawLive(canvas, width, height, r, Store.overrides(PosterWallpaperService.this, r), now,
                             Store.zone(), systemIsNight(), r.showScreen ? ScreenTime.last : null,
                             Store.posterExtras(PosterWallpaperService.this, r));

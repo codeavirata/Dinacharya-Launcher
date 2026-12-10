@@ -8,14 +8,22 @@ public class DaySkyTest {
 
     public static void main(String[] a) {
         // 1. The choice and who may use it.
-        ok("four choices, the numbers that are kept never change", DaySky.COUNT == 4 && DaySky.SIMPLE == 0 && DaySky.DAY == 1 && DaySky.SCENIC == 2
-                && DaySky.FLUID == 3);
+        ok("five choices, the numbers that are kept never change", DaySky.COUNT == 5 && DaySky.SIMPLE == 0 && DaySky.DAY == 1 && DaySky.SCENIC == 2
+                && DaySky.FLUID == 3 && DaySky.FLUID_SUN == 4);
         ok("the default is Fluid Horizon", DaySky.DEFAULT == DaySky.FLUID);
-        ok("they are shown as Simple, Fluid Horizon, Day sky, Scenic", DaySky.ORDER.length == 4 && DaySky.ORDER[0] == DaySky.SIMPLE
-                && DaySky.ORDER[1] == DaySky.FLUID && DaySky.ORDER[2] == DaySky.DAY && DaySky.ORDER[3] == DaySky.SCENIC);
-        ok("each choice has a name and a line about it", DaySky.NAMES.length == 4 && DaySky.BLURBS.length == 4
+        ok("they are shown as Simple, Fluid Horizon, Fluid Horizon with the sun arc, Day sky, Scenic", DaySky.ORDER.length == 5
+                && DaySky.ORDER[0] == DaySky.SIMPLE && DaySky.ORDER[1] == DaySky.FLUID && DaySky.ORDER[2] == DaySky.FLUID_SUN
+                && DaySky.ORDER[3] == DaySky.DAY && DaySky.ORDER[4] == DaySky.SCENIC);
+        ok("each choice has a name and a line about it", DaySky.NAMES.length == 5 && DaySky.BLURBS.length == 5 && DaySky.SUB.length == 5
                 && DaySky.NAMES[0].equals("Simple") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic")
-                && DaySky.NAMES[3].equals("Fluid Horizon"));
+                && DaySky.NAMES[3].equals("Fluid Horizon") && DaySky.NAMES[4].equals("Fluid Horizon \u00B7 Sun arc"));
+        ok("both Fluid Horizon looks are one name under their picture, told apart by the line below it", DaySky.tileName(DaySky.FLUID).equals("Fluid Horizon")
+                && DaySky.tileName(DaySky.FLUID_SUN).equals("Fluid Horizon") && DaySky.SUB[DaySky.FLUID].equals("Timeline")
+                && DaySky.SUB[DaySky.FLUID_SUN].equals("Sun arc") && DaySky.tileName(DaySky.DAY).equals("Day sky") && DaySky.SUB[DaySky.DAY].isEmpty());
+        ok("both are Fluid looks and no other is", DaySky.isFluid(DaySky.FLUID) && DaySky.isFluid(DaySky.FLUID_SUN) && !DaySky.isFluid(DaySky.SIMPLE)
+                && !DaySky.isFluid(DaySky.DAY) && !DaySky.isFluid(DaySky.SCENIC) && !DaySky.isFluid(-1) && !DaySky.isFluid(9));
+        ok("the sun arc look is free", DaySky.item(DaySky.FLUID_SUN) == DayPass.NONE && DaySky.allowed(DaySky.FLUID_SUN, false, false));
+        ok("a saved sun arc look is kept when no pass is held", DaySky.effective(DaySky.FLUID_SUN, false, false) == DaySky.FLUID_SUN);
         ok("Fluid Horizon is free", DaySky.item(DaySky.FLUID) == DayPass.NONE && DaySky.allowed(DaySky.FLUID, false, false));
         ok("Simple is free", DaySky.item(DaySky.SIMPLE) == DayPass.NONE && DaySky.allowed(DaySky.SIMPLE, false, false));
         ok("Day sky is the Day sky item and Scenic the Scenic item", DaySky.item(DaySky.DAY) == DayPass.DAY_SKY
@@ -27,7 +35,7 @@ public class DaySkyTest {
         ok("a pass that ran out falls back to the free default", DaySky.effective(DaySky.DAY, false, true) == DaySky.DEFAULT
                 && DaySky.effective(DaySky.SCENIC, true, false) == DaySky.DEFAULT);
         ok("a record that is not a choice falls back to the default", DaySky.effective(-1, true, true) == DaySky.DEFAULT
-                && DaySky.effective(7, true, true) == DaySky.DEFAULT && DaySky.valid(3) && !DaySky.valid(4) && !DaySky.valid(-2));
+                && DaySky.effective(7, true, true) == DaySky.DEFAULT && DaySky.valid(3) && DaySky.valid(4) && !DaySky.valid(5) && !DaySky.valid(-2));
         ok("an unknown style may not be used", !DaySky.allowed(9, true, true));
 
         // 2. The two items sit with the other Pro items, open with Pro and need no reset.

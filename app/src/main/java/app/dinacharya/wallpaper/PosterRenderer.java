@@ -1043,15 +1043,14 @@ final class PosterRenderer {
     private float skyTod;
 
     void setStyle(int s) {
-        style = DaySky.valid(s) ? s : DaySky.SIMPLE;
+        int v = DaySky.valid(s) ? s : DaySky.SIMPLE;
+        layout = SunRules.layoutOf(v);
+        // the sun arc is Fluid Horizon with another layout of the home screen: everything but the layout is the same look
+        style = v == DaySky.FLUID_SUN ? DaySky.FLUID : v;
     }
 
-    /** The layout of the Fluid Horizon home screen: the timeline (the default) or the sun arc. Other looks ignore it. */
-    private int layout = SunRules.LAYOUT_DEFAULT;
-
-    void setLayout(int l) {
-        layout = SunRules.validLayout(l) ? l : SunRules.LAYOUT_DEFAULT;
-    }
+    /** The layout of the Fluid Horizon look being drawn: the timeline, or (the look "Fluid Horizon, Sun arc") the sun arc. */
+    private int layout = SunRules.TIMELINE;
 
     /**
      * The poster on a Day sky or Scenic background. The same day, the same to-do and phone-use lines, tags and notes as the flat poster; only

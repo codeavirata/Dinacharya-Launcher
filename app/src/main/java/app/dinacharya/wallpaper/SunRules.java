@@ -13,36 +13,20 @@ final class SunRules {
 
     // ------------------------------------------------------------------ the layouts
 
-    /** The two layouts of the Fluid Horizon home screen. The numbers are what is kept, so they never change. */
+    /** The two layouts of the Fluid Horizon home screen: they are two looks ({@link DaySky#FLUID} and {@link DaySky#FLUID_SUN}), not a setting. */
     static final int TIMELINE = 0, SUN_ARC = 1;
-    static final int LAYOUT_COUNT = 2;
-    /** What everyone who has never chosen gets: the timeline. */
-    static final int LAYOUT_DEFAULT = TIMELINE;
-    /** Where the choice is kept: with the other settings of the phone, not in the routine. */
-    static final String K_LAYOUT = "day_layout";
-    static final String[] LAYOUT_NAMES = {"Timeline", "Sun arc"};
 
-    /** The file of a backup that holds the layout, so a restore or a new phone brings it back. */
-    static final String BACKUP_FILE = "prefs/day_layout.txt";
-
-    static boolean validLayout(int v) {
-        return v >= 0 && v < LAYOUT_COUNT;
+    /** The layout a look is drawn in. */
+    static int layoutOf(int style) {
+        return style == DaySky.FLUID_SUN ? SUN_ARC : TIMELINE;
     }
 
-    /** The layout as the text a backup keeps. */
-    static byte[] backupText(int layout) {
-        return String.valueOf(validLayout(layout) ? layout : LAYOUT_DEFAULT).getBytes(java.nio.charset.StandardCharsets.UTF_8);
-    }
+    /** What builds 109 and 110 kept the layout under (a setting that is gone: the layout is the look now). */
+    static final String OLD_LAYOUT_KEY = "day_layout";
 
-    /** The layout read from a backup's file, or -1 when the backup has none (made before the layout existed) or the text is not a known layout. */
-    static int fromBackup(byte[] file) {
-        if (file == null) return -1;
-        try {
-            int v = Integer.parseInt(new String(file, java.nio.charset.StandardCharsets.UTF_8).trim());
-            return validLayout(v) ? v : -1;
-        } catch (NumberFormatException e) {
-            return -1;
-        }
+    /** The look a phone that chose the sun arc as a layout (builds 109 and 110) has now: the look "Fluid Horizon, Sun arc". Anything else stays. */
+    static int fromOldLayout(int style, int oldLayout) {
+        return style == DaySky.FLUID && oldLayout == SUN_ARC ? DaySky.FLUID_SUN : style;
     }
 
     // ------------------------------------------------------------------ the header

@@ -29,7 +29,7 @@ final class LauncherTheme {
         }
         boolean fluid = false;
         try {
-            fluid = DayBackground.effective(c) == DaySky.FLUID;
+            fluid = DaySky.isFluid(DayBackground.effective(c));
         } catch (RuntimeException ignored) {
             // the usual colours
         }

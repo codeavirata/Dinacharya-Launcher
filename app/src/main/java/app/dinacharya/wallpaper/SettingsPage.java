@@ -608,29 +608,14 @@ final class SettingsPage extends Page {
         DisplayMetrics dm = a.getResources().getDisplayMetrics();
         int pw = Math.min((int) (dm.widthPixels * 0.42f), a.dp(190));
         int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
-        if (Ui.fluid) {   // Fluid Horizon: "● LIVE PREVIEW", the scaled preview of your own day, and what it is made of
-            LinearLayout live = new LinearLayout(a);
-            live.setOrientation(LinearLayout.VERTICAL);
-            live.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
-            live.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
-            LinearLayout eb = new LinearLayout(a);
-            eb.setOrientation(LinearLayout.HORIZONTAL);
-            eb.setGravity(Gravity.CENTER_VERTICAL);
-            View dot = new View(a);
-            dot.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 5));
-            eb.addView(dot, new LinearLayout.LayoutParams(a.dp(8), a.dp(8)));
-            TextView ebText = Ui.eyebrow(a, "Live preview");
-            ebText.setPadding(a.dp(8), 0, 0, 0);
-            eb.addView(ebText);
-            live.addView(eb);
-            LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
+        if (Ui.fluid) {   // Fluid Horizon: the preview of your own day, on the page itself, and one quiet line saying what it is made of
+            LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 8);
             plp.gravity = Gravity.CENTER_HORIZONTAL;
-            live.addView(preview, plp);
+            lookBox.addView(preview, plp);
             liveCaption = Ui.label(a, lookCaption(), 13, Ui.MUTED, false);
             LinearLayout.LayoutParams cap = Ui.wrap(a, 12);
             cap.gravity = Gravity.CENTER_HORIZONTAL;
-            live.addView(liveCaption, cap);
-            lookBox.addView(live, Ui.wide(a, 4));
+            lookBox.addView(liveCaption, cap);
         } else {
         LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
         plp.gravity = Gravity.CENTER_HORIZONTAL;
@@ -640,7 +625,8 @@ final class SettingsPage extends Page {
         lookBox.addView(Ui.label(a, "Live preview", 12, Ui.MUTED, false), cap);
         }
 
-        LinearLayout card = Ui.section(a, lookBox, "Theme", null);
+        // Fluid Horizon keeps these as plain parts of the page, each with a small title and no card; the other looks keep their cards
+        LinearLayout card = Ui.fluid ? quiet(lookBox, "Theme", 28) : Ui.section(a, lookBox, "Theme", null);
         Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"});
         themeSeg.pick(r.theme, false);
         themeSeg.setListener(i -> {
@@ -649,40 +635,27 @@ final class SettingsPage extends Page {
             rebuildSwatches();
             a.previewChanged();
         });
-        card.addView(themeSeg, Ui.wide(a, 10));
+        card.addView(themeSeg, Ui.wide(a, Ui.fluid ? 0 : 10));
         LinearLayout colourHost = card;
-        if (Ui.fluid) {   // its own card in Fluid Horizon
-            colourHost = Ui.section(a, lookBox, "Colours", null);
+        if (Ui.fluid) {
+            colourHost = quiet(lookBox, "Colours", 26);
         } else {
             card.addView(Ui.label(a, "Colours", 13, Ui.MUTED, true), Ui.wrap(a, 16));
         }
         swatchBox = new LinearLayout(a);
         swatchBox.setOrientation(LinearLayout.HORIZONTAL);
-        colourHost.addView(swatchBox, Ui.wide(a, 6));
+        colourHost.addView(swatchBox, Ui.wide(a, Ui.fluid ? 0 : 6));
         rebuildSwatches();
 
-        // The background behind the schedule: Simple (free), Day sky and Scenic (Pro)
-        bgPicker = new BackgroundPicker(a, Ui.section(a, lookBox, "Background", null));
+        // The background behind the schedule: Simple and the two Fluid Horizon looks (free), Day sky and Scenic (Pro)
+        bgPicker = new BackgroundPicker(a, Ui.fluid ? quiet(lookBox, "Background", 26) : Ui.section(a, lookBox, "Background", null));
         if (Ui.fluid) {   // the colours of the whole app are chosen here too, in Fluid Horizon
-            LinearLayout appCols = Ui.section(a, lookBox, "App colours", null);
-            appCols.setPadding(0, a.dp(2), 0, a.dp(2));
+            LinearLayout appCols = quiet(lookBox, null, 22);
             row(appCols, Glyph.PALETTE, "App colours", null, coloursName(Ui.chosenColours(a)), V_PLAIN, () -> show(COLOURS));
         }
 
         // ---- Display: what the home screen shows, and its spacing
-        LinearLayout show = Ui.section(a, displayBox, "On the home screen", null);
-        if (Ui.fluid) {   // Fluid Horizon has two layouts of the home screen: your day as a timeline, or along a sun arc
-            show.addView(Ui.label(a, "Layout", 13, Ui.MUTED, true), Ui.wrap(a, 0));
-            Segmented layoutSeg = new Segmented(a, SunRules.LAYOUT_NAMES);
-            layoutSeg.pick(DayBackground.layout(a), false);
-            layoutSeg.setListener(i -> {
-                DayBackground.saveLayout(a, i);
-                a.previewChanged();   // the preview at the top of the page shows it now
-            });
-            show.addView(layoutSeg, Ui.wide(a, 8));
-            show.addView(Ui.label(a, "Choose how the Fluid Horizon home screen is laid out: your day as a timeline, or along a sun arc.",
-                    12, Ui.MUTED, false), Ui.wide(a, 10));
-        }
+        LinearLayout show = Ui.fluid ? quiet(displayBox, "On the home screen", 8) : Ui.section(a, displayBox, "On the home screen", null);
         show.addView(Ui.toggle(a, "24-hour clock", r.fmt24, (b, on) -> {
             r.fmt24 = on;
             a.persist();
@@ -711,19 +684,31 @@ final class SettingsPage extends Page {
         }), Ui.wide(a, 0));
         refreshAccess();
 
-        LinearLayout space = Ui.section(a, displayBox, "Spacing", null);
+        LinearLayout space = Ui.fluid ? quiet(displayBox, "Spacing", 28) : Ui.section(a, displayBox, "Spacing", null);
         addSlider(space, "Space at top", r.topPct, true);
         addSlider(space, "Space at bottom", r.bottomPct, false);
         space.addView(Ui.label(a, "Add top space if your lock screen shows a big clock, and bottom space for the app dock.",
                 12, Ui.MUTED, false), Ui.wide(a, 4));
 
         // ---- Sleep screen
-        new SleepPicker(a, Ui.section(a, sleepBox, "Sleep screen", null));
+        new SleepPicker(a, Ui.fluid ? quiet(sleepBox, null, 8) : Ui.section(a, sleepBox, "Sleep screen", null));
 
         tabs.setListener(i -> showLookTab(i, lookBox, displayBox, sleepBox));
         tabs.pick(lookTab, false);
         showLookTab(lookTab, lookBox, displayBox, sleepBox);
         a.addFooter(body);
+    }
+
+    /**
+     * Fluid Horizon, Home screen look: a part of the page with a small title over it and no card around it, so the page is one calm column.
+     * Returns the part to add the content to; {@code title} may be null.
+     */
+    private LinearLayout quiet(LinearLayout page, String title, float topDp) {
+        if (title != null) page.addView(Ui.label(a, title, 14, Ui.INK, true), Ui.wide(a, topDp));
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        page.addView(box, Ui.wide(a, title == null ? topDp : 10));
+        return box;
     }
 
     private void showLookTab(int tab, View lookBox, View displayBox, View sleepBox) {

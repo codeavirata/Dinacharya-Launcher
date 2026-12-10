@@ -36,7 +36,6 @@ final class BackupData {
         }
         // The background chosen for the schedule (Simple, Day sky, Scenic) is a number of its own, not a text like the ones above.
         if (p.contains(DaySky.K_STYLE)) out.put(DaySky.BACKUP_FILE, DaySky.backupText(DayBackground.saved(c)));
-        if (p.contains(SunRules.K_LAYOUT)) out.put(SunRules.BACKUP_FILE, SunRules.backupText(DayBackground.layout(c)));
         String lang = c.getSharedPreferences("language", Context.MODE_PRIVATE).getString("lang", null);
         if (lang != null) out.put("prefs/lang.txt", lang.getBytes(StandardCharsets.UTF_8));
         out.put("prefs/since.txt", String.valueOf(Store.since(c)).getBytes(StandardCharsets.UTF_8));
@@ -126,8 +125,6 @@ final class BackupData {
         // A backup made before the background was kept has none: the choice made on this phone stays.
         int style = DaySky.fromBackup(b.files.get(DaySky.BACKUP_FILE));
         if (style >= 0) ed.putInt(DaySky.K_STYLE, style);
-        int layout = SunRules.fromBackup(b.files.get(SunRules.BACKUP_FILE));
-        if (layout >= 0) ed.putInt(SunRules.K_LAYOUT, layout);
         byte[] lang = b.files.get("prefs/lang.txt");
         if (lang != null) {
             c.getSharedPreferences("language", Context.MODE_PRIVATE).edit()

@@ -470,7 +470,7 @@ public class LauncherActivity extends LangActivity {
     /** A small label that stays readable on the poster, light or dark: white words on a soft dark pill. */
     /** The edge of the little buttons on the home screen: teal in Fluid Horizon, amber in the other looks. */
     private int pillAccent() {
-        return DayBackground.effective(this) == DaySky.FLUID ? 0xFF2DD4BF : 0xFFFFC66B;
+        return DaySky.isFluid(DayBackground.effective(this)) ? 0xFF2DD4BF : 0xFFFFC66B;
     }
 
     private TextView chip(String s, float sp, int stroke) {
@@ -803,7 +803,7 @@ public class LauncherActivity extends LangActivity {
      * asked of the poster even while the live wallpaper is the one that is shown, since both draw the same day.
      */
     private RectF activeSlotRect() {
-        if (posterView == null || root == null || overlayKind != NONE || DayBackground.effective(this) != DaySky.FLUID) return null;
+        if (posterView == null || root == null || overlayKind != NONE || !DaySky.isFluid(DayBackground.effective(this))) return null;
         return posterView.activeSlotRectFor(root.getWidth(), root.getHeight());
     }
 
@@ -1074,7 +1074,7 @@ public class LauncherActivity extends LangActivity {
         refreshNow();   // what runs now decides which apps a lock by activity type hides
         drawerBlur = canBlur();
         drawerClosing = false;
-        drawerFluid = DayBackground.effective(this) == DaySky.FLUID;
+        drawerFluid = DaySky.isFluid(DayBackground.effective(this));
         FrameLayout d = new FrameLayout(this);
         // See-through: the poster or wallpaper shows faintly behind the list, blurred where the phone can do it.
         if (drawerFluid) {

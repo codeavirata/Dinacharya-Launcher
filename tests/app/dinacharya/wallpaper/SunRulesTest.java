@@ -1,8 +1,6 @@
 package app.dinacharya.wallpaper;
 
-import java.nio.charset.StandardCharsets;
-
-/** The numbers of the sun arc layout: the arc and where the sun is on it, the rail's spacing, and the kept choice of layout. */
+/** The numbers of the sun arc layout: the arc and where the sun is on it, the rail's spacing, and which look draws it. */
 public class SunRulesTest {
     static int fails = 0;
     static void ok(String n, boolean v) { System.out.println((v ? "PASS " : "FAIL ") + n); if (!v) fails++; }
@@ -68,20 +66,18 @@ public class SunRulesTest {
         ok("the pill is 44 high and 24 from the right edge", SunRules.PILL_H == 44f && SunRules.PILL_RIGHT_GAP == 24f);
         ok("the pill's 24 bars fit in its track", near(23 * SunRules.BAR_STEP + SunRules.BAR_W, 47.2, 0.001));
 
-        // the choice of layout
-        ok("there are two layouts, and the timeline is the default", SunRules.LAYOUT_COUNT == 2 && SunRules.LAYOUT_DEFAULT == SunRules.TIMELINE
-                && SunRules.LAYOUT_NAMES.length == 2 && SunRules.LAYOUT_NAMES[1].equals("Sun arc"));
-        ok("only the two layouts are valid", SunRules.validLayout(0) && SunRules.validLayout(1) && !SunRules.validLayout(2) && !SunRules.validLayout(-1));
-        for (int l = 0; l < SunRules.LAYOUT_COUNT; l++) {
-            ok("layout " + l + " survives the trip through a backup", SunRules.fromBackup(SunRules.backupText(l)) == l);
-        }
-        ok("a backup made before the layout existed has none, so this phone's choice stays", SunRules.fromBackup(null) == -1);
-        ok("text that is not a layout is ignored", SunRules.fromBackup("".getBytes(StandardCharsets.UTF_8)) == -1
-                && SunRules.fromBackup("sun".getBytes(StandardCharsets.UTF_8)) == -1 && SunRules.fromBackup("2".getBytes(StandardCharsets.UTF_8)) == -1
-                && SunRules.fromBackup("-1".getBytes(StandardCharsets.UTF_8)) == -1);
-        ok("an unknown layout is written as the default", SunRules.fromBackup(SunRules.backupText(9)) == SunRules.LAYOUT_DEFAULT);
-        ok("the backup file is under prefs/ (which the archive accepts) and its key does not clash with the look's",
-                SunRules.BACKUP_FILE.startsWith("prefs/") && !SunRules.BACKUP_FILE.equals(DaySky.BACKUP_FILE) && !SunRules.K_LAYOUT.equals(DaySky.K_STYLE));
+        // the layout is the look: "Fluid Horizon" is the timeline, "Fluid Horizon, Sun arc" is the sun arc, and nothing else is a layout
+        ok("the timeline look draws the timeline", SunRules.layoutOf(DaySky.FLUID) == SunRules.TIMELINE);
+        ok("the sun arc look draws the sun arc", SunRules.layoutOf(DaySky.FLUID_SUN) == SunRules.SUN_ARC);
+        ok("every other look draws the timeline layout (it is only used by the Fluid looks)", SunRules.layoutOf(DaySky.SIMPLE) == SunRules.TIMELINE
+                && SunRules.layoutOf(DaySky.DAY) == SunRules.TIMELINE && SunRules.layoutOf(DaySky.SCENIC) == SunRules.TIMELINE);
+
+        // a phone that chose the sun arc as a layout setting (builds 109 and 110) keeps it as a look
+        ok("Fluid Horizon with the old sun arc layout becomes the sun arc look", SunRules.fromOldLayout(DaySky.FLUID, SunRules.SUN_ARC) == DaySky.FLUID_SUN);
+        ok("Fluid Horizon with the old timeline layout stays Fluid Horizon", SunRules.fromOldLayout(DaySky.FLUID, SunRules.TIMELINE) == DaySky.FLUID);
+        ok("any other look is left alone, whatever the old layout was", SunRules.fromOldLayout(DaySky.SIMPLE, SunRules.SUN_ARC) == DaySky.SIMPLE
+                && SunRules.fromOldLayout(DaySky.DAY, SunRules.SUN_ARC) == DaySky.DAY && SunRules.fromOldLayout(DaySky.SCENIC, SunRules.SUN_ARC) == DaySky.SCENIC);
+        ok("the old layout's key does not clash with the look's", !SunRules.OLD_LAYOUT_KEY.equals(DaySky.K_STYLE));
 
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
         if (fails != 0) System.exit(1);
