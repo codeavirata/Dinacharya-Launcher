@@ -2275,7 +2275,6 @@ It is left out for today and “{1}” starts now. Your saved routine does not c
 Activity type	துணை வகை
 Swapped with {1}	{1} உடன் மாற்றப்பட்டது
 {1} for {2} min, then back to the plan	{1}, {2} நிமிடத்துக்கு, பிறகு திட்டத்துக்குத் திரும்பும்
-App colours	ஆப் நிறங்கள்
 Charcoal & Amber	கிராஃபைட் மற்றும் அம்பர்
 White & Black	வெள்ளை மற்றும் கருப்பு
 Dark glass with warm amber	சூடான அம்பருடன் இருண்ட கண்ணாடி போன்ற தோற்றம்
@@ -2283,7 +2282,7 @@ Light and clean, with black	இலகுவான, தூய்மையான, 
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள். வால்பேப்பருக்குத் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றம் உண்டு; அது முகப்புத் திரைத் தோற்றத்தில் உள்ளது.
 White & Black is part of Pro.	வெள்ளை மற்றும் கருப்பு Pro-வின் பகுதி.
 The White & Black look of the app	ஆப்பின் வெள்ளை மற்றும் கருப்புத் தோற்றம்
-Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: கிராஃபைட் மற்றும் அம்பர், சூடான அம்பருடன் இருண்ட கண்ணாடி போன்ற தோற்றம்; அல்லது வெள்ளை மற்றும் கருப்பு, கருப்புடன் இலகுவான தோற்றம். கிராஃபைட் மற்றும் அம்பர் இலவசம். வெள்ளை மற்றும் கருப்பு Pro-வின் பகுதி, அல்லது சிறிய வீடியோக்களைப் பார்த்தால் ஒரு நாளுக்கு இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் நிறங்கள்.
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: கிராஃபைட் மற்றும் அம்பர், சூடான அம்பருடன் இருண்ட கண்ணாடி போன்ற தோற்றம்; அல்லது வெள்ளை மற்றும் கருப்பு, கருப்புடன் இலகுவான தோற்றம். கிராஃபைட் மற்றும் அம்பர் இலவசம். வெள்ளை மற்றும் கருப்பு Pro-வின் பகுதி, அல்லது சிறிய வீடியோக்களைப் பார்த்தால் ஒரு நாளுக்கு இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் தீம்.
 Charcoal & Amber, selected	கிராஃபைட் மற்றும் அம்பர், தேர்ந்தெடுக்கப்பட்டது
 White & Black, selected	வெள்ளை மற்றும் கருப்பு, தேர்ந்தெடுக்கப்பட்டது
 White & Black, part of Pro	வெள்ளை மற்றும் கருப்பு, Pro-வின் பகுதி
@@ -2430,8 +2429,8 @@ A rating on Google Play helps other people find the app. It takes a few seconds.
 A rating on Google Play helps other people find the app. It takes a few seconds	Google Play-இல் நீங்கள் தரும் மதிப்பீடு, மற்றவர்கள் இந்த ஆப்பைக் கண்டுபிடிக்க உதவும். சில வினாடிகளே ஆகும்
 Rate on Google Play	Google Play-இல் மதிப்பிடுங்கள்
 Google Play could not be opened on this phone	இந்த ஃபோனில் Google Play-ஐத் திறக்க முடியவில்லை
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: டார்க், சூடான அம்பருடன் கண்ணாடி போன்ற தோற்றம்; லைட், வெள்ளை மற்றும் கருப்பு; அல்லது சிஸ்டம் இயல்புநிலை, இது உங்கள் ஃபோனின் டார்க் மோடைப் பின்பற்றும். மூன்றும் இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் நிறங்கள்.
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: டார்க், சூடான அம்பருடன் கண்ணாடி போன்ற தோற்றம்; லைட், வெள்ளை மற்றும் கருப்பு; அல்லது சிஸ்டம் இயல்புநிலை, இது உங்கள் ஃபோனின் டார்க் மோடைப் பின்பற்றும். மூன்றும் இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் நிறங்கள்
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: டார்க், சூடான அம்பருடன் கண்ணாடி போன்ற தோற்றம்; லைட், வெள்ளை மற்றும் கருப்பு; அல்லது சிஸ்டம் இயல்புநிலை, இது உங்கள் ஃபோனின் டார்க் மோடைப் பின்பற்றும். மூன்றும் இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் தீம்.
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme	முழு ஆப்பும் எப்படித் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்: டார்க், சூடான அம்பருடன் கண்ணாடி போன்ற தோற்றம்; லைட், வெள்ளை மற்றும் கருப்பு; அல்லது சிஸ்டம் இயல்புநிலை, இது உங்கள் ஃபோனின் டார்க் மோடைப் பின்பற்றும். மூன்றும் இலவசம். வால்பேப்பர் தனக்கே உரிய லைட், இரவு, தானியங்கி தோற்றத்தை வைத்திருக்கும். அமைக்க: அமைப்புகள் > ஆப் தீம்
 Give it a rating on Google Play	Google Play-இல் இதற்கு மதிப்பீடு தாருங்கள்
 System default	சிஸ்டம் இயல்புநிலை
 Follows your phone	உங்கள் ஃபோனைப் பின்பற்றும்
@@ -2634,3 +2633,4 @@ Search at your thumb	கட்டைவிரல் அருகில் தே
 Type a few letters to find an app. Replay this walkthrough in Settings, under General.	ஆப்பைக் கண்டுபிடிக்க சில எழுத்துகளை உள்ளிடுங்கள். இந்த வழிகாட்டியை அமைப்புகளில், பொது பிரிவில் மீண்டும் பார்க்கலாம்.
 Sun arc	சூரிய வளைவு
 Fluid Horizon · Sun arc	Fluid Horizon · சூரிய வளைவு
+App theme	ஆப் தீம்

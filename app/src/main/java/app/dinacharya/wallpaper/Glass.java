@@ -160,7 +160,7 @@ final class Glass {
      * White words sit on both (the card is built with the dark colours, see {@link #paint}).
      */
     static GradientDrawable hero(Context c, boolean night, float radiusDp) {
-        if (Ui.fluid) return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // Fluid Horizon: a quiet card with a hairline
+        if (Ui.modern) return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // Fluid Horizon: a quiet card with a hairline
         if (!night && Ui.lemon) return shape(c, 0xFFF5F27E, 0, radiusDp);   // Lemon & Black: the card of the running slot is lemon
         if (!night) return ground(c, false, radiusDp);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0x38FFFFFF, 0x14FFFFFF});
@@ -194,12 +194,12 @@ final class Glass {
 
     /** A main answer: filled white with dark words. */
     static TextView main(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, Ui.fluid ? 50 : 54, Ui.fluid ? 15 : 16, click);
+        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, Ui.modern ? 50 : 54, Ui.modern ? 15 : 16, click);
     }
 
     /** The other main answer, and the secondary ones that matter: glass with white words. */
     static TextView glass(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, Ui.fluid ? 46 : 54, Ui.fluid ? 15 : 16, click);
+        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, Ui.modern ? 46 : 54, Ui.modern ? 15 : 16, click);
     }
 
     /** A secondary answer: a smaller glass pill. */

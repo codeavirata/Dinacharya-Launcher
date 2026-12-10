@@ -67,7 +67,7 @@ final class BackupPage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        if (Ui.fluid) {
+        if (Ui.modern) {
             buildFluid(body);
             return;
         }
@@ -102,7 +102,7 @@ final class BackupPage extends Page {
         progress.setIndeterminate(true);
         progress.setVisibility(View.GONE);
         top.addView(progress, Ui.wide(a, 8));
-        backupBtn = Ui.fluid ? Ui.cta(a, "Back up now", v -> backUpNow()) : Ui.button(a, "Back up", true, v -> backUpNow());
+        backupBtn = Ui.modern ? Ui.cta(a, "Back up now", v -> backUpNow()) : Ui.button(a, "Back up", true, v -> backUpNow());
         top.addView(backupBtn, Ui.wide(a, 10));
 
         // Account.
@@ -153,7 +153,7 @@ final class BackupPage extends Page {
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
         Glyph cloud = new Glyph(a, Glyph.CLOUD_CHECK, Ui.TEAL_DARK);
-        cloud.setBackground(Ui.box(a, Ui.night ? 0xFF123530 : 0xFFE6F4F1, 0, 24));
+        cloud.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 24));
         cloud.setPadding(a.dp(11), a.dp(11), a.dp(11), a.dp(11));
         head.addView(cloud, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
         LinearLayout lines = new LinearLayout(a);
@@ -174,7 +174,7 @@ final class BackupPage extends Page {
         hero.addView(progress, Ui.wide(a, 8));
         backupBtn = Ui.cta(a, "Back up now", v -> backUpNow());
         backupBtn.setCompoundDrawablePadding(a.dp(8));
-        backupBtn.setCompoundDrawablesWithIntrinsicBounds(Glyph.drawable(a, Glyph.UPLOAD, 0xFFFFFFFF, a.dp(20)), null, null, null);
+        backupBtn.setCompoundDrawablesWithIntrinsicBounds(Glyph.drawable(a, Glyph.UPLOAD, Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL, a.dp(20)), null, null, null);
         hero.addView(backupBtn, Ui.wide(a, 14));
         body.addView(hero, Ui.wide(a, 16));
 
@@ -324,7 +324,7 @@ final class BackupPage extends Page {
         if (!built()) return;
         AccountStore s = acc();
         boolean in = s.signedIn();
-        if (Ui.fluid) {   // "Last backup: Today, 08:15 AM · 142 KB"
+        if (Ui.modern) {   // "Last backup: Today, 08:15 AM · 142 KB"
             lastLine.setText("Google Drive Backup");
             sizeLine.setText(s.lastOk() > 0 ? Lang.tr("Last backup") + ": " + Lang.tr(when(s.lastOk())) + "  \u00B7  " + BackupPolicy.size(s.lastSize())
                     : Lang.tr(in ? "Tap Back up now to make the first one." : "Sign in to start backing up."));
@@ -337,19 +337,19 @@ final class BackupPage extends Page {
         errorLine.setVisibility(err.isEmpty() ? View.GONE : View.VISIBLE);
         backupBtn.setEnabled(in && !working);
         backupBtn.setAlpha(in && !working ? 1f : 0.5f);
-        backupBtn.setText(working ? "Working…" : Ui.fluid ? "Back up now" : "Back up");
+        backupBtn.setText(working ? "Working…" : Ui.modern ? "Back up now" : "Back up");
         progress.setVisibility(working ? View.VISIBLE : View.GONE);
         restoreBtn.setEnabled(in && !working);
         restoreBtn.setAlpha(in && !working ? 1f : 0.5f);
 
         accountButtons.removeAllViews();
-        if (Ui.fluid) {
+        if (Ui.modern) {
             String email = s.email().isEmpty() ? s.name() : s.email();
             avatar.setText(in && !email.isEmpty() ? email.substring(0, 1).toUpperCase(Lang.locale()) : "?");
             accountLine.setText(in ? (email.isEmpty() ? Lang.tr("Signed in") : email) : Lang.tr("Not signed in"));
             accountLine.setTextColor(in ? Ui.INK : Ui.MUTED);
             status.setText(in ? "Connected" : "Sign in");
-            status.setTextColor(in ? (Ui.night ? 0xFF4ADE80 : 0xFF15803D) : 0xFFFFFFFF);
+            status.setTextColor(in ? (Ui.night ? 0xFF4ADE80 : 0xFF15803D) : Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL);
             status.setBackground(Ui.box(a, in ? (Ui.night ? 0xFF14301F : 0xFFDCFCE7) : (Ui.TEAL_DARK == 0xFF2DD4BF ? 0xFF0F766E : Ui.TEAL_DARK), 0, 999));
             if (in && AccountStore.CODE.equals(s.method())) accountButtons.addView(a.note("Signed in with a code."), Ui.wide(a, 6));
             if (!in) accountButtons.addView(Ui.cta(a, "Sign in with Google", v -> pickerSignIn()), Ui.wide(a, 12));

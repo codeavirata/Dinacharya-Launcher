@@ -2275,7 +2275,6 @@ It is left out for today and “{1}” starts now. Your saved routine does not c
 Activity type	उप-प्रकार
 Swapped with {1}	{1} सोबत अदलाबदल केली
 {1} for {2} min, then back to the plan	{1}, {2} मिनिटांसाठी, मग योजनेवर परत
-App colours	अॅपचे रंग
 Charcoal & Amber	ग्रेफाइट आणि अँबर
 White & Black	पांढरा आणि काळा
 Dark glass with warm amber	उबदार अँबरसह गडद काचेसारखा लुक
@@ -2283,7 +2282,7 @@ Light and clean, with black	हलका आणि स्वच्छ, काळ
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	संपूर्ण अॅप कसे दिसावे ते निवडा. वॉलपेपरचा स्वतःचा फिकट, रात्र आणि ऑटो लुक आहे, तो होम स्क्रीनचा लुक मध्ये आहे.
 White & Black is part of Pro.	पांढरा आणि काळा Pro चा भाग आहे.
 The White & Black look of the app	अॅपचा पांढरा आणि काळा लुक
-Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	संपूर्ण अॅप कसे दिसावे ते निवडा: ग्रेफाइट आणि अँबर, उबदार अँबरसह गडद काचेसारखा लुक, किंवा पांढरा आणि काळा, काळ्या रंगाचा फिकट लुक. ग्रेफाइट आणि अँबर मोफत आहे. पांढरा आणि काळा Pro चा भाग आहे, किंवा लहान व्हिडिओ पाहिल्यावर एका दिवसासाठी मोफत. वॉलपेपरचा स्वतःचा फिकट, रात्र आणि ऑटो लुक कायम राहतो. सेट करण्यासाठी: सेटिंग्ज > अॅपचे रंग.
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	संपूर्ण अॅप कसे दिसावे ते निवडा: ग्रेफाइट आणि अँबर, उबदार अँबरसह गडद काचेसारखा लुक, किंवा पांढरा आणि काळा, काळ्या रंगाचा फिकट लुक. ग्रेफाइट आणि अँबर मोफत आहे. पांढरा आणि काळा Pro चा भाग आहे, किंवा लहान व्हिडिओ पाहिल्यावर एका दिवसासाठी मोफत. वॉलपेपरचा स्वतःचा फिकट, रात्र आणि ऑटो लुक कायम राहतो. सेट करण्यासाठी: सेटिंग्ज > अॅप थीम.
 Charcoal & Amber, selected	ग्रेफाइट आणि अँबर, निवडलेले
 White & Black, selected	पांढरा आणि काळा, निवडलेले
 White & Black, part of Pro	पांढरा आणि काळा, Pro चा भाग
@@ -2430,8 +2429,8 @@ A rating on Google Play helps other people find the app. It takes a few seconds.
 A rating on Google Play helps other people find the app. It takes a few seconds	Google Play वर रेटिंग दिल्याने इतरांना हे अॅप शोधायला मदत होते. यासाठी काही सेकंदच लागतात
 Rate on Google Play	Google Play वर रेटिंग द्या
 Google Play could not be opened on this phone	या फोनवर Google Play उघडता आले नाही
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	संपूर्ण अॅप कसे दिसावे ते निवडा: गडद, उबदार अंबरसह काचेसारखे; फिकट, पांढरे आणि काळे; किंवा सिस्टम डीफॉल्ट, जे तुमच्या फोनच्या डार्क मोडनुसार बदलते. तिन्ही मोफत आहेत. वॉलपेपरचा स्वतःचा फिकट, रात्र आणि ऑटो लुक राहतो. सेट करण्यासाठी: सेटिंग्ज > अॅपचे रंग.
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours	संपूर्ण अॅप कसे दिसावे ते निवडा: गडद, उबदार अंबरसह काचेसारखे; फिकट, पांढरे आणि काळे; किंवा सिस्टम डीफॉल्ट, जे तुमच्या फोनच्या डार्क मोडनुसार बदलते. तिन्ही मोफत आहेत. वॉलपेपरचा स्वतःचा फिकट, रात्र आणि ऑटो लुक राहतो. सेट करण्यासाठी: सेटिंग्ज > अॅपचे रंग
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	संपूर्ण अॅप कसे दिसावे ते निवडा: गडद, उबदार अंबरसह काचेसारखे; फिकट, पांढरे आणि काळे; किंवा सिस्टम डीफॉल्ट, जे तुमच्या फोनच्या डार्क मोडनुसार बदलते. तिन्ही मोफत आहेत. वॉलपेपरचा स्वतःचा फिकट, रात्र आणि ऑटो लुक राहतो. सेट करण्यासाठी: सेटिंग्ज > अॅप थीम.
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme	संपूर्ण अॅप कसे दिसावे ते निवडा: गडद, उबदार अंबरसह काचेसारखे; फिकट, पांढरे आणि काळे; किंवा सिस्टम डीफॉल्ट, जे तुमच्या फोनच्या डार्क मोडनुसार बदलते. तिन्ही मोफत आहेत. वॉलपेपरचा स्वतःचा फिकट, रात्र आणि ऑटो लुक राहतो. सेट करण्यासाठी: सेटिंग्ज > अॅप थीम
 Give it a rating on Google Play	Google Play वर याला रेटिंग द्या
 System default	सिस्टम डीफॉल्ट
 Follows your phone	तुमच्या फोननुसार
@@ -2634,3 +2633,4 @@ Search at your thumb	अंगठ्याजवळ शोध
 Type a few letters to find an app. Replay this walkthrough in Settings, under General.	ॲप शोधण्यासाठी काही अक्षरे टाइप करा. हे वॉकथ्रू सेटिंग्जमध्ये, सामान्य अंतर्गत पुन्हा पाहता येते.
 Sun arc	सूर्य कमान
 Fluid Horizon · Sun arc	Fluid Horizon · सूर्य कमान
+App theme	अॅप थीम

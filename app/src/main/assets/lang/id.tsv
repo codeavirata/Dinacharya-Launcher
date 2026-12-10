@@ -2240,7 +2240,6 @@ It is left out for today and “{1}” starts now. Your saved routine does not c
 Activity type	Subjenis
 Swapped with {1}	Ditukar dengan {1}
 {1} for {2} min, then back to the plan	{1} selama {2} mnt, lalu kembali ke rencana
-App colours	Warna aplikasi
 Charcoal & Amber	Graphite & Amber
 White & Black	Putih & Hitam
 Dark glass with warm amber	Kaca gelap dengan ambar hangat
@@ -2248,7 +2247,7 @@ Light and clean, with black	Terang dan bersih, dengan hitam
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	Pilih tampilan seluruh aplikasi. Wallpaper punya tampilan Terang, Malam, dan Otomatis sendiri, di bawah Tampilan layar utama.
 White & Black is part of Pro.	Putih & Hitam termasuk dalam Pro.
 The White & Black look of the app	Tampilan Putih & Hitam aplikasi
-Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Pilih tampilan seluruh aplikasi: Graphite & Amber, kaca gelap dengan ambar hangat, atau Putih & Hitam, tampilan terang dengan hitam. Graphite & Amber gratis. Putih & Hitam termasuk dalam Pro, atau gratis selama sehari jika Anda menonton video singkat. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi.
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	Pilih tampilan seluruh aplikasi: Graphite & Amber, kaca gelap dengan ambar hangat, atau Putih & Hitam, tampilan terang dengan hitam. Graphite & Amber gratis. Putih & Hitam termasuk dalam Pro, atau gratis selama sehari jika Anda menonton video singkat. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Tema aplikasi.
 Charcoal & Amber, selected	Graphite & Amber, dipilih
 White & Black, selected	Putih & Hitam, dipilih
 White & Black, part of Pro	Putih & Hitam, termasuk Pro
@@ -2395,8 +2394,8 @@ A rating on Google Play helps other people find the app. It takes a few seconds.
 A rating on Google Play helps other people find the app. It takes a few seconds	Penilaian di Google Play membantu orang lain menemukan aplikasi ini. Hanya butuh beberapa detik
 Rate on Google Play	Beri nilai di Google Play
 Google Play could not be opened on this phone	Google Play tidak dapat dibuka di ponsel ini
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Pilih tampilan seluruh aplikasi: Gelap, kaca dengan ambar hangat; Terang, putih dengan hitam; atau Default sistem, yang mengikuti mode gelap ponsel Anda. Ketiganya gratis. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi.
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours	Pilih tampilan seluruh aplikasi: Gelap, kaca dengan ambar hangat; Terang, putih dengan hitam; atau Default sistem, yang mengikuti mode gelap ponsel Anda. Ketiganya gratis. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Warna aplikasi
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	Pilih tampilan seluruh aplikasi: Gelap, kaca dengan ambar hangat; Terang, putih dengan hitam; atau Default sistem, yang mengikuti mode gelap ponsel Anda. Ketiganya gratis. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Tema aplikasi.
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme	Pilih tampilan seluruh aplikasi: Gelap, kaca dengan ambar hangat; Terang, putih dengan hitam; atau Default sistem, yang mengikuti mode gelap ponsel Anda. Ketiganya gratis. Wallpaper tetap punya tampilan Terang, Malam, dan Otomatis sendiri. Cara mengatur: Pengaturan > Tema aplikasi
 Give it a rating on Google Play	Beri penilaian di Google Play
 System default	Default sistem
 Follows your phone	Mengikuti ponsel Anda
@@ -2630,3 +2629,4 @@ Search at your thumb	Cari di dekat ibu jari
 Type a few letters to find an app. Replay this walkthrough in Settings, under General.	Ketik beberapa huruf untuk menemukan aplikasi. Putar ulang panduan ini di Pengaturan, di bawah Umum.
 Sun arc	Busur matahari
 Fluid Horizon · Sun arc	Fluid Horizon · Busur matahari
+App theme	Tema aplikasi

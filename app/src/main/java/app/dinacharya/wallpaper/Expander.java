@@ -76,7 +76,7 @@ final class Expander {
             words.addView(summaryView, Ui.wide(c, 2));
             row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-            if (Ui.fluid) {   // Fluid Horizon: a thin chevron that turns over when the part opens
+            if (Ui.modern) {   // Fluid Horizon: a thin chevron that turns over when the part opens
                 arrow = new Glyph(c, Glyph.CHEVRON_DOWN, mutedColor);
                 LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(Ui.dp(c, 22), Ui.dp(c, 22));
                 ap.leftMargin = Ui.dp(c, 10);
@@ -144,7 +144,7 @@ final class Expander {
 
     /** A white card for one section, like {@link Ui#section}, whose heading opens and closes it. Returns the part; fill its body. */
     static Part card(Context c, LinearLayout page, String eyebrow, String title, String summary, String key, boolean openByDefault) {
-        Part p = new Part(c, eyebrow, title, summary, key, openByDefault, Ui.TEAL_DARK, Ui.INK, Ui.MUTED, Ui.fluid ? 18 : 20);
+        Part p = new Part(c, eyebrow, title, summary, key, openByDefault, Ui.TEAL_DARK, Ui.INK, Ui.MUTED, Ui.modern ? 18 : 20);
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(Ui.dp(c, 18), Ui.dp(c, 6), Ui.dp(c, 12), Ui.dp(c, 12));

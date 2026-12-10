@@ -30,7 +30,7 @@ public class ProActivity extends LangActivity {
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 24));
         sv.addView(body, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        if (Ui.fluid) {   // Fluid Horizon: a bar with the way back, the name and a close, and a hairline under it
+        if (Ui.modern) {   // Fluid Horizon: a bar with the way back, the name and a close, and a hairline under it
             LinearLayout root = new LinearLayout(this);
             root.setOrientation(LinearLayout.VERTICAL);
             LinearLayout bar = new LinearLayout(this);
@@ -92,7 +92,7 @@ public class ProActivity extends LangActivity {
             boolean owned = p.owned();
             boolean life = p.lifetimeOwned();
             boolean month = p.monthlyOwned();
-            if (Ui.fluid) {   // Fluid Horizon: a hero card, then the plans side by side
+            if (Ui.modern) {   // Fluid Horizon: a hero card, then the plans side by side
                 FrameLayout heroFrame = new FrameLayout(this);
                 heroFrame.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
                 heroFrame.addView(new HeroArt(this), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -103,7 +103,7 @@ public class ProActivity extends LangActivity {
                 TextView badge = Ui.label(this, "\u2726  DINACHARYA PRO", 12, Ui.TEAL_DARK, true);
                 badge.setLetterSpacing(0.06f);
                 badge.setPadding(Ui.dp(this, 12), Ui.dp(this, 5), Ui.dp(this, 12), Ui.dp(this, 5));
-                badge.setBackground(Ui.box(this, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 14));
+                badge.setBackground(Ui.box(this, Ui.ACCENT_SOFT, 0, 14));
                 hero.addView(badge, Ui.wrap(this, 0));
                 hero.addView(Ui.label(this, owned ? "You have Pro. Thank you!" : "Unlock your full routine", 28, Ui.INK, true), Ui.wide(this, 14));
                 hero.addView(Ui.label(this, "Zero ads, unlimited routines, strict locks, goals & themes.", 15, Ui.MUTED, false), Ui.wide(this, 6));
@@ -123,7 +123,7 @@ public class ProActivity extends LangActivity {
             }
 
             if (!owned || (month && !life)) {
-                if (Ui.fluid) addPlans(p, owned, month);
+                if (Ui.modern) addPlans(p, owned, month);
                 else {
                     if (!owned) addMonthly(p);
                     addLifetime(p, month);
@@ -138,11 +138,11 @@ public class ProActivity extends LangActivity {
                 body.addView(Ui.label(this, "Switched on for testing on this phone.", 14, Ui.TEAL_DARK, true), Ui.wide(this, 10));
             }
 
-            if (Ui.fluid) {
+            if (Ui.modern) {
                 fluidTrial(p, owned);
                 fluidCompare();
             }
-            if (!Ui.fluid && !owned && VideoPass.offered(this)) {
+            if (!Ui.modern && !owned && VideoPass.offered(this)) {
                 LinearLayout trial = Ui.section(this, body, "Try Pro free for a day", "Watch " + VideoProgress.NEED + " short videos");
                 trial.addView(small("Watch " + VideoProgress.NEED + " short videos and everything in Pro is open for 24 hours: every saved day and the week "
                         + "in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. "
@@ -150,7 +150,7 @@ public class ProActivity extends LangActivity {
                 ProPrompt.addOffer(this, trial, 10, this::render);
             }
 
-            if (!Ui.fluid) {
+            if (!Ui.modern) {
                 LinearLayout card = Ui.section(this, body, "What is free, and what Pro adds", null);
                 card.addView(small("Everything the app does, Free and Pro side by side, in groups you open one at a time.", Ui.MUTED), Ui.wide(this, 2));
                 card.addView(Ui.button(this, "Compare Free and Pro", false, v -> startActivity(new android.content.Intent(this, CompareActivity.class))),
@@ -158,7 +158,7 @@ public class ProActivity extends LangActivity {
             }
 
             Button restore = Ui.button(this, "Restore my purchase", false, v -> p.restore());
-            if (Ui.fluid) {   // a quiet underlined link, centred
+            if (Ui.modern) {   // a quiet underlined link, centred
                 restore.setBackground(null);
                 restore.setGravity(Gravity.CENTER);
                 restore.setTextColor(Ui.MUTED);
@@ -234,7 +234,7 @@ public class ProActivity extends LangActivity {
             if (on) {
                 GradientDrawable ring = new GradientDrawable();
                 ring.setCornerRadius(Ui.dp(this, 20));
-                ring.setColor(Ui.night ? 0xFF0F2A2B : 0xFFE6F4F1);
+                ring.setColor(Ui.ACCENT_SOFT);
                 ring.setStroke(Ui.dp(this, 2), Ui.TEAL);
                 c.setBackground(ring);
             }
@@ -302,7 +302,7 @@ public class ProActivity extends LangActivity {
             float d = getResources().getDisplayMetrics().density;
             paint.setStyle(android.graphics.Paint.Style.STROKE);
             paint.setStrokeWidth(1.2f * d);
-            int teal = Ui.night ? 0xFF2DD4BF : 0xFF0F766E;
+            int teal = Ui.TEAL_DARK;
             c.save();
             c.clipRect(0, 0, w, h);
             float cx = w - 56 * d, cy = 46 * d;
@@ -332,7 +332,7 @@ public class ProActivity extends LangActivity {
             banner.setOrientation(LinearLayout.HORIZONTAL);
             banner.setGravity(Gravity.CENTER_VERTICAL);
             banner.setPadding(Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16));
-            banner.setBackground(Ui.pressable(this, Ui.night ? 0xFF0F2A2B : 0xFFE6F4F1, Ui.night ? 0xFF1B4A47 : 0xFFB7DDD6, 20, Ui.RIPPLE));
+            banner.setBackground(Ui.pressable(this, Ui.ACCENT_SOFT, Ui.LINE, 20, Ui.RIPPLE));
             Glyph play = new Glyph(this, Glyph.PLAY, Ui.TEAL_DARK);
             banner.addView(play, new LinearLayout.LayoutParams(Ui.dp(this, 38), Ui.dp(this, 38)));
             LinearLayout words = new LinearLayout(this);

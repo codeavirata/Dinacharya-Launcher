@@ -2275,7 +2275,6 @@ It is left out for today and “{1}” starts now. Your saved routine does not c
 Activity type	উপ-ধরন
 Swapped with {1}	{1}-এর সাথে বদল হয়েছে
 {1} for {2} min, then back to the plan	{1}, {2} মিনিটের জন্য, তারপর পরিকল্পনায় ফিরে
-App colours	অ্যাপের রং
 Charcoal & Amber	গ্রাফাইট ও অ্যাম্বার
 White & Black	সাদা ও কালো
 Dark glass with warm amber	উষ্ণ অ্যাম্বারের সঙ্গে গাঢ় কাচের মতো লুক
@@ -2283,7 +2282,7 @@ Light and clean, with black	হালকা ও পরিষ্কার, কা
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	পুরো অ্যাপ কেমন দেখাবে তা বেছে নিন। ওয়ালপেপারের নিজস্ব লাইট, রাত ও অটো লুক আছে, যা হোম স্ক্রিনের লুকে পাবেন।
 White & Black is part of Pro.	সাদা ও কালো Pro-এর অংশ।
 The White & Black look of the app	অ্যাপের সাদা ও কালো লুক
-Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	পুরো অ্যাপ কেমন দেখাবে তা বেছে নিন: গ্রাফাইট ও অ্যাম্বার, উষ্ণ অ্যাম্বারের সঙ্গে গাঢ় কাচের মতো লুক, অথবা সাদা ও কালো, কালোর সঙ্গে হালকা লুক। গ্রাফাইট ও অ্যাম্বার বিনামূল্যে। সাদা ও কালো Pro-এর অংশ, অথবা ছোট ভিডিও দেখলে একদিনের জন্য বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, রাত ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপের রং।
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	পুরো অ্যাপ কেমন দেখাবে তা বেছে নিন: গ্রাফাইট ও অ্যাম্বার, উষ্ণ অ্যাম্বারের সঙ্গে গাঢ় কাচের মতো লুক, অথবা সাদা ও কালো, কালোর সঙ্গে হালকা লুক। গ্রাফাইট ও অ্যাম্বার বিনামূল্যে। সাদা ও কালো Pro-এর অংশ, অথবা ছোট ভিডিও দেখলে একদিনের জন্য বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, রাত ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপ থিম।
 Charcoal & Amber, selected	গ্রাফাইট ও অ্যাম্বার, বেছে নেওয়া
 White & Black, selected	সাদা ও কালো, বেছে নেওয়া
 White & Black, part of Pro	সাদা ও কালো, Pro-এর অংশ
@@ -2430,8 +2429,8 @@ A rating on Google Play helps other people find the app. It takes a few seconds.
 A rating on Google Play helps other people find the app. It takes a few seconds	Google Play-তে রেটিং দিলে অন্যরা অ্যাপটি খুঁজে পান। এতে মাত্র কয়েক সেকেন্ড লাগে
 Rate on Google Play	Google Play-তে রেটিং দিন
 Google Play could not be opened on this phone	এই ফোনে Google Play খোলা গেল না
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	পুরো অ্যাপটি কেমন দেখাবে বেছে নিন: ডার্ক, উষ্ণ অ্যাম্বারের সঙ্গে কাচের মতো; লাইট, সাদা ও কালো; অথবা সিস্টেম ডিফল্ট, যা আপনার ফোনের ডার্ক মোড অনুযায়ী বদলায়। তিনটিই বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, নাইট ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপের রং।
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours	পুরো অ্যাপটি কেমন দেখাবে বেছে নিন: ডার্ক, উষ্ণ অ্যাম্বারের সঙ্গে কাচের মতো; লাইট, সাদা ও কালো; অথবা সিস্টেম ডিফল্ট, যা আপনার ফোনের ডার্ক মোড অনুযায়ী বদলায়। তিনটিই বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, নাইট ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপের রং
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	পুরো অ্যাপটি কেমন দেখাবে বেছে নিন: ডার্ক, উষ্ণ অ্যাম্বারের সঙ্গে কাচের মতো; লাইট, সাদা ও কালো; অথবা সিস্টেম ডিফল্ট, যা আপনার ফোনের ডার্ক মোড অনুযায়ী বদলায়। তিনটিই বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, নাইট ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপ থিম।
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme	পুরো অ্যাপটি কেমন দেখাবে বেছে নিন: ডার্ক, উষ্ণ অ্যাম্বারের সঙ্গে কাচের মতো; লাইট, সাদা ও কালো; অথবা সিস্টেম ডিফল্ট, যা আপনার ফোনের ডার্ক মোড অনুযায়ী বদলায়। তিনটিই বিনামূল্যে। ওয়ালপেপারের নিজস্ব লাইট, নাইট ও অটো লুক থাকে। সেট করতে: সেটিংস > অ্যাপ থিম
 Give it a rating on Google Play	Google Play-তে এটিকে রেটিং দিন
 System default	সিস্টেম ডিফল্ট
 Follows your phone	আপনার ফোন অনুযায়ী
@@ -2634,3 +2633,4 @@ Search at your thumb	বুড়ো আঙুলের কাছে খোঁ�
 Type a few letters to find an app. Replay this walkthrough in Settings, under General.	অ্যাপ খুঁজতে কয়েকটি অক্ষর লিখুন। এই ওয়াকথ্রু সেটিংসে, সাধারণ-এর নিচে আবার দেখা যায়।
 Sun arc	সূর্যের চাপ
 Fluid Horizon · Sun arc	Fluid Horizon · সূর্যের চাপ
+App theme	অ্যাপ থিম

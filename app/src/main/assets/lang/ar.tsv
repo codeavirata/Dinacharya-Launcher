@@ -2240,7 +2240,6 @@ It is left out for today and “{1}” starts now. Your saved routine does not c
 Activity type	النوع الفرعي
 Swapped with {1}	بُدّلت مع {1}
 {1} for {2} min, then back to the plan	{1} لمدة {2} د، ثم العودة إلى الخطة
-App colours	ألوان التطبيق
 Charcoal & Amber	Graphite & Amber
 White & Black	أبيض وأسود
 Dark glass with warm amber	زجاج داكن مع كهرمان دافئ
@@ -2248,7 +2247,7 @@ Light and clean, with black	فاتح ونظيف، مع الأسود
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	اختر مظهر التطبيق كله. للخلفية مظهرها الخاص: فاتح والليل وتلقائي، تحت مظهر الشاشة الرئيسية.
 White & Black is part of Pro.	«أبيض وأسود» جزء من Pro.
 The White & Black look of the app	مظهر «أبيض وأسود» للتطبيق
-Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	اختر مظهر التطبيق كله: Graphite & Amber، زجاج داكن مع كهرمان دافئ، أو «أبيض وأسود»، مظهر فاتح مع الأسود. Graphite & Amber مجاني. «أبيض وأسود» جزء من Pro، أو مجاني ليوم واحد عند مشاهدة الفيديوهات القصيرة. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > ألوان التطبيق.
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	اختر مظهر التطبيق كله: Graphite & Amber، زجاج داكن مع كهرمان دافئ، أو «أبيض وأسود»، مظهر فاتح مع الأسود. Graphite & Amber مجاني. «أبيض وأسود» جزء من Pro، أو مجاني ليوم واحد عند مشاهدة الفيديوهات القصيرة. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > مظهر التطبيق.
 Charcoal & Amber, selected	Graphite & Amber، محدد
 White & Black, selected	أبيض وأسود، محدد
 White & Black, part of Pro	أبيض وأسود، جزء من Pro
@@ -2395,8 +2394,8 @@ A rating on Google Play helps other people find the app. It takes a few seconds.
 A rating on Google Play helps other people find the app. It takes a few seconds	يساعد التقييم على Google Play الآخرين في العثور على التطبيق. ويستغرق بضع ثوانٍ
 Rate on Google Play	قيّم على Google Play
 Google Play could not be opened on this phone	تعذّر فتح Google Play على هذا الهاتف
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	اختر مظهر التطبيق كله: داكن، زجاج مع كهرمان دافئ؛ فاتح، أبيض مع الأسود؛ أو افتراضي النظام، الذي يتبع الوضع الداكن في هاتفك. الثلاثة مجانية. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > ألوان التطبيق.
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours	اختر مظهر التطبيق كله: داكن، زجاج مع كهرمان دافئ؛ فاتح، أبيض مع الأسود؛ أو افتراضي النظام، الذي يتبع الوضع الداكن في هاتفك. الثلاثة مجانية. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > ألوان التطبيق
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	اختر مظهر التطبيق كله: داكن، زجاج مع كهرمان دافئ؛ فاتح، أبيض مع الأسود؛ أو افتراضي النظام، الذي يتبع الوضع الداكن في هاتفك. الثلاثة مجانية. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > مظهر التطبيق.
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme	اختر مظهر التطبيق كله: داكن، زجاج مع كهرمان دافئ؛ فاتح، أبيض مع الأسود؛ أو افتراضي النظام، الذي يتبع الوضع الداكن في هاتفك. الثلاثة مجانية. وتحتفظ الخلفية بمظهرها الخاص: فاتح والليل وتلقائي. الإعداد: الإعدادات > مظهر التطبيق
 Give it a rating on Google Play	امنحه تقييمًا على Google Play
 System default	افتراضي النظام
 Follows your phone	يتبع هاتفك
@@ -2630,3 +2629,4 @@ Search at your thumb	بحث في متناول إبهامك
 Type a few letters to find an app. Replay this walkthrough in Settings, under General.	اكتب بضعة حروف للعثور على تطبيق. أعد هذه الجولة من الإعدادات تحت عام.
 Sun arc	قوس الشمس
 Fluid Horizon · Sun arc	Fluid Horizon · قوس الشمس
+App theme	مظهر التطبيق

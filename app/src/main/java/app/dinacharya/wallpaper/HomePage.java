@@ -64,8 +64,8 @@ final class HomePage extends Page {
         head.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
-        hello = Ui.display(a, "", Ui.fluid ? 26 : 30, Ui.INK);
-        if (Ui.fluid) hello.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        hello = Ui.display(a, "", Ui.modern ? 26 : 30, Ui.INK);
+        if (Ui.modern) hello.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
         dateLine = Ui.label(a, "", 14, Ui.MUTED, false);
         words.addView(hello);
         words.addView(dateLine, Ui.wide(a, 2));
@@ -73,7 +73,7 @@ final class HomePage extends Page {
         avatar = Ui.label(a, "", 18, Ui.ON_FILL, true);
         avatar.setGravity(Gravity.CENTER);
         avatar.setOnClickListener(v -> a.go(MainActivity.TAB_BACKUP));
-        if (Ui.fluid) {   // Fluid Horizon: the greeting on the left, the "Day off" pill on the right (the account is on the Backup tab)
+        if (Ui.modern) {   // Fluid Horizon: the greeting on the left, the "Day off" pill on the right (the account is on the Backup tab)
             avatar.setVisibility(View.GONE);
             head.addView(avatar, new LinearLayout.LayoutParams(0, 0));
             head.addView(DayOffDialog.chip(a, this::afterChange));
@@ -250,7 +250,7 @@ final class HomePage extends Page {
         }
         card.addView(Ui.button(a, "Add or fix features", true, v -> a.startActivity(new Intent(a, SetupActivity.class)
                 .putExtra(SetupActivity.EXTRA_REVIEW, true))), Ui.wide(a, 10));
-        if (Ui.fluid) card.addView(Ui.button(a, "Show me around", false, v -> a.startWalkthrough()), Ui.wide(a, 6));
+        if (Ui.modern) card.addView(Ui.button(a, "Show me around", false, v -> a.startWalkthrough()), Ui.wide(a, 6));
         else card.addView(Ui.button(a, "Take the tour", false, v -> a.startActivity(new Intent(a, TourActivity.class))), Ui.wide(a, 6));
     }
 
@@ -259,7 +259,7 @@ final class HomePage extends Page {
      * main pill) and the app's own colours are put back after.
      */
     private void refreshNow() {
-        boolean island = !Ui.night && !Ui.lemon && !Ui.fluid;
+        boolean island = !Ui.night && !Ui.lemon && !Ui.modern;
         if (island) Glass.paint(true);
         try {
             buildNow();
@@ -289,7 +289,7 @@ final class HomePage extends Page {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(22), a.dp(20), a.dp(22), a.dp(22));
-        card.setBackground(Glass.hero(a, Ui.night, Ui.fluid ? 20 : 30));
+        card.setBackground(Glass.hero(a, Ui.night, Ui.modern ? 20 : 30));
         card.setOnClickListener(v -> a.go(MainActivity.TAB_ROUTINE));
 
         int next = -1;
@@ -318,27 +318,27 @@ final class HomePage extends Page {
             LinearLayout headRow = new LinearLayout(a);
             headRow.setOrientation(LinearLayout.HORIZONTAL);
             headRow.setGravity(Gravity.CENTER_VERTICAL);
-            if (Ui.fluid) {   // a teal pill ("NOW · 09:00 – 11:00") and the time left in plain words
+            if (Ui.modern) {   // a teal pill ("NOW · 09:00 – 11:00") and the time left in plain words
                 boolean plainNow = !dayOff && !onBreak && !noResponse && !waiting;
                 TextView pillT = Glass.text(a, (head + (plainNow ? " \u00B7 " + Routine.formatTime(s.start, m.fmt24) + " \u2013 "
                         + Routine.formatTime(s.end, m.fmt24) : dayOff ? "" : sub)).toUpperCase(Lang.locale()), 12, Ui.TEAL_DARK, true);
                 pillT.setLetterSpacing(0.04f);
                 pillT.setPadding(a.dp(12), a.dp(5), a.dp(12), a.dp(5));
-                pillT.setBackground(Glass.shape(a, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 14));
+                pillT.setBackground(Glass.shape(a, Ui.ACCENT_SOFT, 0, 14));
                 headRow.addView(pillT, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (!dayOff && !waiting) headRow.addView(Glass.text(a, Routine.formatDuration(left) + " left", 13, Glass.MUTE, false));
             } else {
             headRow.addView(Glass.eyebrow(a, head + (dayOff ? "" : sub), Glass.MUTE), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             }
-            if (!Ui.fluid && !dayOff && !waiting) {
+            if (!Ui.modern && !dayOff && !waiting) {
                 TextView leftChip = Glass.text(a, Routine.formatDuration(left) + " left", 12.5f, Glass.WHITE, true);
                 leftChip.setPadding(a.dp(12), a.dp(6), a.dp(12), a.dp(6));
                 leftChip.setBackground(Glass.shape(a, Glass.FILL_HI, 0, 16));
                 headRow.addView(leftChip);
             }
             card.addView(headRow);
-            TextView title = Glass.display(a, dayOff ? "Enjoy your day off" : titleOf(owner), Ui.fluid ? 22 : 32, Glass.WHITE);
-            if (Ui.fluid) title.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+            TextView title = Glass.display(a, dayOff ? "Enjoy your day off" : titleOf(owner), Ui.modern ? 22 : 32, Glass.WHITE);
+            if (Ui.modern) title.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
             title.setMaxLines(3);
             title.setEllipsize(android.text.TextUtils.TruncateAt.END);
             title.setLineSpacing(a.dp(2), 1f);
@@ -360,13 +360,13 @@ final class HomePage extends Page {
                 card.addView(Glass.note(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
                         + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24)), Ui.wide(a, 4));
             } else {
-                if (!Ui.fluid) card.addView(Glass.text(a, Routine.formatTime(s.start, m.fmt24) + " – " + Routine.formatTime(s.end, m.fmt24), 15, Glass.SOFT, false), Ui.wide(a, 8));
+                if (!Ui.modern) card.addView(Glass.text(a, Routine.formatTime(s.start, m.fmt24) + " – " + Routine.formatTime(s.end, m.fmt24), 15, Glass.SOFT, false), Ui.wide(a, 8));
                 String changed = changeNote(b, s, saved, owner, tt, m.fmt24);
                 if (!changed.isEmpty()) card.addView(Glass.text(a, changed, 13, Glass.GREEN, true), Ui.wide(a, 6));
             }
             if (!dayOff) {
                 float frac = Math.max(0.02f, Math.min(1f, (p.tt - s.start) / (float) Math.max(1, s.end - s.start)));
-                if (Ui.fluid) card.addView(Glass.bar(a, frac, Ui.TONAL, Ui.TEAL), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(8), 14));
+                if (Ui.modern) card.addView(Glass.bar(a, frac, Ui.TONAL, Ui.TEAL), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(8), 14));
                 else card.addView(Glass.bar(a, frac, 0x33FFFFFF, 0xFFFFFFFF), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(5), 18));
             }
             if (!dayOff && owner.note != null && !owner.note.trim().isEmpty()) {
@@ -501,22 +501,22 @@ final class HomePage extends Page {
                 SlotActions.endBreak(a);
                 afterChange();
             };
-            mains.add(Ui.fluid ? fb(true, Glyph.PLAY, "Back to work", back) : Glass.main(a, "Back to work", back));
+            mains.add(Ui.modern ? fb(true, Glyph.PLAY, "Back to work", back) : Glass.main(a, "Back to work", back));
             if (offer != null) {
                 View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
-                mains.add(Ui.fluid ? fb(false, Glyph.CHECK, finishLabel(offer), fin) : Glass.glass(a, finishLabel(offer), fin));
+                mains.add(Ui.modern ? fb(false, Glyph.CHECK, finishLabel(offer), fin) : Glass.glass(a, finishLabel(offer), fin));
             }
         } else if (!waiting) {
             if (offer != null) {
                 View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
-                mains.add(Ui.fluid ? fb(true, Glyph.CHECK, finishLabel(offer), fin) : Glass.main(a, finishLabel(offer), fin));
+                mains.add(Ui.modern ? fb(true, Glyph.CHECK, finishLabel(offer), fin) : Glass.main(a, finishLabel(offer), fin));
             }
             if (SlotPlay.canBreak(p)) {
                 View.OnClickListener brk = v -> SlotSheets.takeBreak(a, p, this::afterChange);
-                mains.add(Ui.fluid ? fb(false, Glyph.PAUSE, grid0() ? "Take a break" : "Break", brk) : Glass.glass(a, grid0() ? "Take a break" : "Break", brk));
+                mains.add(Ui.modern ? fb(false, Glyph.PAUSE, grid0() ? "Take a break" : "Break", brk) : Glass.glass(a, grid0() ? "Take a break" : "Break", brk));
             }
         }
-        final boolean grid = Ui.fluid;
+        final boolean grid = Ui.modern;
         if (!mains.isEmpty() && !grid) card.addView(Glass.row(a, 10, mains.toArray(new View[0])), Ui.wide(a, 22));
 
         Glass.Flow chips = new Glass.Flow(a, 8);
@@ -525,7 +525,7 @@ final class HomePage extends Page {
             boolean sameSlot = saved.cur >= 0 && saved.sc.slots.get(saved.cur).block.src == b.src && b.live != Routine.LIVE_CARRIED;
             if (sameSlot && SlotAdjust.of(saved, now) != null) {
                 View.OnClickListener adj = v -> SlotSheets.adjustTime(a, this::afterChange);
-                chips.addView(Ui.fluid ? fb(false, Glyph.TIMER, "Adjust time", adj) : Glass.chip(a, "Adjust time", adj));
+                chips.addView(Ui.modern ? fb(false, Glyph.TIMER, "Adjust time", adj) : Glass.chip(a, "Adjust time", adj));
             }
             if (owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
                 // the part that is going on; a slot that began early has no slot before it to carry on (it was finished on purpose, and its later
@@ -534,7 +534,7 @@ final class HomePage extends Page {
                 final boolean beganEarly = b.live == Routine.LIVE_EARLY || (b.partMs > 0L && p.slotStartMs(p.cur) < b.partMs);
                 final boolean allowPrev = !beganEarly && b.live != Routine.LIVE_CARRIED && partBeforeRan(saved, p, b, saved.tt);
                 View.OnClickListener chg = v -> askNewName(saved.day.toString(), owner.src, owner.title, 0L, partStart, allowPrev, false);
-                View changeChip = Ui.fluid ? fb(false, Glyph.CALENDAR, "Change plan", chg) : Glass.chip(a, "Change plan", chg);
+                View changeChip = Ui.modern ? fb(false, Glyph.CALENDAR, "Change plan", chg) : Glass.chip(a, "Change plan", chg);
                 a.mark("change", changeChip);   // for the guided walkthrough
                 chips.addView(changeChip);
             }
@@ -546,7 +546,7 @@ final class HomePage extends Page {
             int[] cnt = SlotTodo.counts(todoRows(saved, ob, t));   // the slot's things, its goals and what is on their lists
             String todoLabel = cnt[1] == 0 ? "To-do" : "To-do  " + cnt[0] + "/" + cnt[1];
             View.OnClickListener td = v -> openTodos(saved, sIdx);
-            chips.addView(Ui.fluid ? fb(false, Glyph.LIST, todoLabel, td) : Glass.chip(a, todoLabel, td));
+            chips.addView(Ui.modern ? fb(false, Glyph.LIST, todoLabel, td) : Glass.chip(a, todoLabel, td));
         }
         if (grid) {   // Fluid Horizon: every button in a grid of two, the main one first
             List<View> all = new ArrayList<>(mains);
@@ -588,14 +588,14 @@ final class HomePage extends Page {
     }
 
     private static boolean grid0() {
-        return Ui.fluid;
+        return Ui.modern;
     }
 
     /** The words on the main button: sleeping and waking early keep their own names. */
     private static String finishLabel(EarlyFinish.Offer o) {
         if (o.kind == EarlyFinish.SLEEP) return "Early sleep";
         if (o.curIsSleep) return "Early wake";
-        return Ui.fluid ? "Finish early" : "Finish";
+        return Ui.modern ? "Finish early" : "Finish";
     }
 
     /**
@@ -724,7 +724,7 @@ final class HomePage extends Page {
         List<SlotTodo.Row> rows = todoRows(saved, b, t);
         int[] cnt = SlotTodo.counts(rows);
         if (cnt[1] == 0) return;
-        if (Ui.fluid) {
+        if (Ui.modern) {
             fluidTodoCard(saved, sIdx, rows, cnt, t);
             return;
         }
@@ -783,7 +783,7 @@ final class HomePage extends Page {
         head.addView(Ui.label(a, "Your to-do list", 16, Ui.INK, true));
         TextView done = Ui.label(a, cnt[0] + " of " + cnt[1] + " done", 12, Ui.TEAL_DARK, true);
         done.setPadding(a.dp(10), a.dp(4), a.dp(10), a.dp(4));
-        done.setBackground(Ui.box(a, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 999));
+        done.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 999));
         done.setFontFeatureSettings("tnum");
         LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         dl.leftMargin = a.dp(10);
@@ -972,7 +972,7 @@ final class HomePage extends Page {
                         : "The alarm set for " + a.extras.when(diag.missedFor) + " never reached the app. The phone may be stopping it.";
                 card.addView(Ui.label(a, why, 13, Ui.MUTED, false), Ui.wide(a, 4));
                 card.addView(Ui.button(a, "Fix now", true, v -> openAlarmSettings()), Ui.wide(a, 12));
-            } else if (Ui.fluid) {
+            } else if (Ui.modern) {
                 // Fluid Horizon: when the alarms are fine there is nothing to say here. The next alarm and the test are under Settings, Alarms.
                 addWallpaperCard();   // these two only show when a step is left
                 addLockCard();
@@ -1107,7 +1107,7 @@ final class HomePage extends Page {
             final LibraryMode lib = Store.library(a);
             long now = System.currentTimeMillis();
             boolean on = lib.on(now, Store.zone());
-            if (Ui.fluid) {   // a compact row: the book, the words, the switch and the way to its settings
+            if (Ui.modern) {   // a compact row: the book, the words, the switch and the way to its settings
                 LinearLayout line = new LinearLayout(a);
                 line.setOrientation(LinearLayout.HORIZONTAL);
                 line.setGravity(Gravity.CENTER_VERTICAL);
@@ -1134,6 +1134,7 @@ final class HomePage extends Page {
                 fsw.setContentDescription(Lang.tr("Library mode"));
                 right.addView(fsw, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 TextView more = Ui.label(a, Lang.tr("Settings") + " \u203A", 12, Ui.MUTED, false);
+                more.setSingleLine(true);   // one line, never broken into "Setting" and "s"
                 more.setPadding(a.dp(8), a.dp(6), 0, 0);
                 more.setClickable(true);
                 more.setOnClickListener(v -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
@@ -1178,7 +1179,7 @@ final class HomePage extends Page {
     private void refreshRate() {
         if (rateBox == null) return;
         rateBox.removeAllViews();
-        if (Ui.fluid) return;   // Fluid Horizon: the Home tab keeps to the design's cards; "Rate Dinacharya" is a row of Settings
+        if (Ui.modern) return;   // Fluid Horizon: the Home tab keeps to the design's cards; "Rate Dinacharya" is a row of Settings
         try {
             if (!RateApp.due(a)) return;
             LinearLayout card = new LinearLayout(a);
@@ -1213,7 +1214,7 @@ final class HomePage extends Page {
 
     private void refreshGoals() {
         goalsBox.removeAllViews();
-        if (Ui.fluid) return;   // Fluid Horizon: the goals are a card of the Insights tab, not of Home
+        if (Ui.modern) return;   // Fluid Horizon: the goals are a card of the Insights tab, not of Home
         final Routine m = a.routine();
         if (m.goals.isEmpty()) return;
         final Context app = a.getApplicationContext();

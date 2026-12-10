@@ -55,12 +55,12 @@ final class InsightsPage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        title("Insights", Ui.fluid ? null : "How your days are going");
+        title("Insights", Ui.modern ? null : "How your days are going");
         final LinearLayout live = new LinearLayout(a);
         live.setOrientation(LinearLayout.VERTICAL);
         final LinearLayout reportsWrap = new LinearLayout(a);
         reportsWrap.setOrientation(LinearLayout.VERTICAL);
-        if (Ui.fluid) {   // "Today so far" and "Reports" as two tabs under the title
+        if (Ui.modern) {   // "Today so far" and "Reports" as two tabs under the title
             Segmented tabs = new Segmented(a, new String[]{"Today so far", "Reports"});
             tabs.setListener(i -> {
                 live.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
@@ -72,7 +72,7 @@ final class InsightsPage extends Page {
             body.addView(live, Ui.wide(a, 0));
             body.addView(reportsWrap, Ui.wide(a, 0));
         }
-        LinearLayout stack = Ui.fluid ? live : body;
+        LinearLayout stack = Ui.modern ? live : body;
         todayBox = new LinearLayout(a);
         todayBox.setOrientation(LinearLayout.VERTICAL);
         stack.addView(todayBox, Ui.wide(a, 0));
@@ -91,7 +91,7 @@ final class InsightsPage extends Page {
         a.extras.buildHabits(stack);
         adSlot = new AdSlot(a, R.string.admob_banner_insights_id, a::openPro);
         body.addView(adSlot, Ui.wide(a, 16));
-        LinearLayout rep = Ui.section(a, Ui.fluid ? reportsWrap : body, "Reports", "Every day, saved");
+        LinearLayout rep = Ui.section(a, Ui.modern ? reportsWrap : body, "Reports", "Every day, saved");
         rep.addView(a.note("When a day ends its report is saved on this phone: score, phone use by hour and app, time per type, "
                 + "sleep and every slot. Open any day to save or share it as a PDF."), Ui.wide(a, 4));
         rep.addView(Ui.button(a, "Open reports", true, v -> {
@@ -152,7 +152,7 @@ final class InsightsPage extends Page {
         List<TypeStats.Line> lines = TypeStats.of(today);
 
         // Today so far: the score, and where the time went.
-        if (Ui.fluid) {
+        if (Ui.modern) {
             fluidScoreCard(today);
             addTimeRingFluid(m, lines);
             goalsBox.addView(goalsCard(a, lines, streaks, "Daily goals", addGoalButton()), Ui.wide(a, 12));
@@ -228,7 +228,7 @@ final class InsightsPage extends Page {
         if (today.score >= 0) {
             TextView pill = Ui.label(a, Lang.tr(Analyzer.grade(today.score)), 11, scoreColor(today.score), true);
             pill.setPadding(a.dp(10), a.dp(3), a.dp(10), a.dp(3));
-            pill.setBackground(Ui.box(a, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 999));
+            pill.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 999));
             left.addView(pill, Ui.wide(a, 2));
         }
         row.addView(left, new LinearLayout.LayoutParams(WRAP_C, WRAP_C));
@@ -513,12 +513,12 @@ final class InsightsPage extends Page {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(18), a.dp(14), a.dp(18), a.dp(14));
-        card.setBackground(Ui.fluid ? Ui.box(a, Ui.SURFACE, Ui.EDGE, 20) : Ui.box(a, Ui.SURFACE, 0, 22));
+        card.setBackground(Ui.modern ? Ui.box(a, Ui.SURFACE, Ui.EDGE, 20) : Ui.box(a, Ui.SURFACE, 0, 22));
         LinearLayout head = new LinearLayout(a);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
         TypeStats.Summary sm = TypeStats.summary(lines);
-        if (Ui.fluid) {   // "Daily goals" and, under it, how many are completed
+        if (Ui.modern) {   // "Daily goals" and, under it, how many are completed
             LinearLayout words = new LinearLayout(a);
             words.setOrientation(LinearLayout.VERTICAL);
             words.addView(Ui.label(a, title, 16, Ui.INK, true));
@@ -529,7 +529,7 @@ final class InsightsPage extends Page {
         }
         if (trailing != null) head.addView(trailing, new LinearLayout.LayoutParams(a.dp(34), a.dp(34)));
         card.addView(head);
-        if (sm.goals > 0 && !Ui.fluid) {
+        if (sm.goals > 0 && !Ui.modern) {
             LinearLayout top = new LinearLayout(a);
             top.setOrientation(LinearLayout.HORIZONTAL);
             top.setGravity(Gravity.CENTER_VERTICAL);
@@ -573,12 +573,12 @@ final class InsightsPage extends Page {
         details.setOrientation(LinearLayout.VERTICAL);
         if (l.hasGoal()) {
             // a goal is one slim line: a ring, the name, and "1h 20 of 2h"
-            int ringDp = Ui.fluid ? 28 : 40;
-            top.addView(new GoalRing(a, ringDp, l.pct() / 100f, col, Ui.fluid ? "" : l.pct() + "", l.met()), new LinearLayout.LayoutParams(a.dp(ringDp), a.dp(ringDp)));
+            int ringDp = Ui.modern ? 28 : 40;
+            top.addView(new GoalRing(a, ringDp, l.pct() / 100f, col, Ui.modern ? "" : l.pct() + "", l.met()), new LinearLayout.LayoutParams(a.dp(ringDp), a.dp(ringDp)));
             LinearLayout words = new LinearLayout(a);
             words.setOrientation(LinearLayout.VERTICAL);
             words.setPadding(a.dp(12), 0, 0, 0);
-            if (Ui.fluid) {   // "Morning Study · 2h", then how far it has got
+            if (Ui.modern) {   // "Morning Study · 2h", then how far it has got
                 words.addView(Ui.label(a, l.label() + "  \u00B7  " + Routine.formatDuration(l.goalMin), 15, Ui.INK, true));
             } else {
                 words.addView(Ui.label(a, l.label() + (streak != null && streak > 0 ? "  🔥 " + streak : ""), 15, Ui.INK, true));
@@ -586,7 +586,7 @@ final class InsightsPage extends Page {
             words.addView(Ui.label(a, Routine.formatDuration(l.doneMin) + " of " + Routine.formatDuration(l.goalMin), 12,
                     l.met() ? Ui.TEAL_DARK : Ui.MUTED, l.met()), Ui.wide(a, 1));
             top.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if (Ui.fluid && streak != null && streak > 0) {   // an amber flame and the days it has held
+            if (Ui.modern && streak != null && streak > 0) {   // an amber flame and the days it has held
                 LinearLayout flame = new LinearLayout(a);
                 flame.setOrientation(LinearLayout.HORIZONTAL);
                 flame.setGravity(Gravity.CENTER_VERTICAL);

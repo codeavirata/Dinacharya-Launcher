@@ -18,7 +18,7 @@ final class Segmented extends LinearLayout {
     private Listener listener;
 
     Segmented(Context c, String[] labels) {
-        this(c, labels, Ui.fluid ? 44 : 40);
+        this(c, labels, Ui.modern ? 44 : 40);
     }
 
     /** {@code itemDp} is the height of one part: the track is 8dp taller than that. */
@@ -27,7 +27,7 @@ final class Segmented extends LinearLayout {
         setOrientation(LinearLayout.HORIZONTAL);
         int pad = Ui.dp(c, 4);
         setPadding(pad, pad, pad, pad);
-        setBackground(Ui.fluid ? Ui.box(c, Ui.TONAL, 0, 26) : Ui.box(c, Ui.SOFT, Ui.LINE, 16));   // Fluid Horizon: a pill track
+        setBackground(Ui.modern ? Ui.box(c, Ui.TONAL, 0, 26) : Ui.box(c, Ui.SOFT, Ui.LINE, 16));   // Fluid Horizon: a pill track
         items = new TextView[labels.length];
         for (int i = 0; i < labels.length; i++) {
             final int index = i;
@@ -60,7 +60,7 @@ final class Segmented extends LinearLayout {
         Context c = getContext();
         for (int i = 0; i < items.length; i++) {
             boolean on = i == index;
-            if (Ui.fluid) {   // the picked one is a raised pill (white by day, a lighter charcoal by night) with the main ink
+            if (Ui.modern) {   // the picked one is a raised pill (white by day, a lighter charcoal by night) with the main ink
                 items[i].setTextColor(on ? Ui.INK : Ui.MUTED);
                 items[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
                 items[i].setBackground(on ? Ui.box(c, Ui.night ? 0xFF262D33 : 0xFFFFFFFF, 0, 22) : Ui.pressable(c, 0x00FFFFFF, 0, 22, Ui.RIPPLE));

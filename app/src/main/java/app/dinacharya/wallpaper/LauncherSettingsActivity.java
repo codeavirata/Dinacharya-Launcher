@@ -69,8 +69,8 @@ public class LauncherSettingsActivity extends LangActivity {
         root.setOrientation(LinearLayout.VERTICAL);
 
         TextView back = Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
-        TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", Ui.fluid ? 26 : 22, Ui.INK, true);
-        if (Ui.fluid) {   // Fluid Horizon: a back arrow, the title, and a "?" in one row
+        TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", Ui.modern ? 26 : 22, Ui.INK, true);
+        if (Ui.modern) {   // Fluid Horizon: a back arrow, the title, and a "?" in one row
             LinearLayout bar = new LinearLayout(this);
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
@@ -365,7 +365,7 @@ public class LauncherSettingsActivity extends LangActivity {
 
     /** What the way back says: its words, or in Fluid Horizon an arrow that says them to a screen reader. */
     private void setBackLabel(String words) {
-        if (Ui.fluid) backView.setContentDescription(Lang.tr(words.replace("\u2039", "").trim()));
+        if (Ui.modern) backView.setContentDescription(Lang.tr(words.replace("\u2039", "").trim()));
         else backView.setText(Lang.tr(words));
     }
 
@@ -411,13 +411,13 @@ public class LauncherSettingsActivity extends LangActivity {
         LinearLayout t = new LinearLayout(this);
         t.setOrientation(LinearLayout.VERTICAL);
         t.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
-        if (Ui.fluid) {   // Fluid Horizon: a 20dp card with a hairline, a round tinted icon, a chevron, the name and its state in plain words
+        if (Ui.modern) {   // Fluid Horizon: a 20dp card with a hairline, a round tinted icon, a chevron, the name and its state in plain words
             t.setBackground(Ui.pressable(this, Ui.SURFACE, Ui.EDGE, 20, Ui.RIPPLE));
             LinearLayout top = new LinearLayout(this);
             top.setOrientation(LinearLayout.HORIZONTAL);
             top.setGravity(Gravity.CENTER_VERTICAL);
             Glyph fg = new Glyph(this, glyph, Ui.TEAL_DARK);
-            fg.setBackground(Ui.box(this, Ui.night ? 0x262DD4BF : 0xFFE6F4F1, 0, 22));
+            fg.setBackground(Ui.box(this, Ui.ACCENT_SOFT, 0, 22));
             fg.setPadding(Ui.dp(this, 11), Ui.dp(this, 11), Ui.dp(this, 11), Ui.dp(this, 11));
             top.addView(fg, new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44)));
             View gap = new View(this);
@@ -558,9 +558,9 @@ public class LauncherSettingsActivity extends LangActivity {
     private void showOverview(int open) {
         setBackLabel("‹  Back");
         titleView.setText(Lang.tr("Focus and locks"));
-        body.addView(note(Ui.fluid ? "Manage boundaries, app limits, and quiet hours" : "Decide which apps can interrupt your day."), Ui.wide(this, 2));
+        body.addView(note(Ui.modern ? "Manage boundaries, app limits, and quiet hours" : "Decide which apps can interrupt your day."), Ui.wide(this, 2));
         String[] ids = {"pauses", "locks", "quiet", "use"};
-        int[] glyphs = Ui.fluid ? new int[]{Glyph.HOURGLASS, Glyph.LOCK, Glyph.BOOK, Glyph.CHECKLIST}
+        int[] glyphs = Ui.modern ? new int[]{Glyph.HOURGLASS, Glyph.LOCK, Glyph.BOOK, Glyph.CHECKLIST}
                 : new int[]{Glyph.TARGET, Glyph.SHIELD, Glyph.BELL, Glyph.ROUTINE};
         String[] about = {"A short wait before apps open", "Lock apps for a time", "Library mode, and quiet rules for the ringer",
                 "See when you pick up the phone during a slot"};
@@ -585,7 +585,7 @@ public class LauncherSettingsActivity extends LangActivity {
     private void showSection(int idx, int open) {
         String id = cardIds.get(idx);
         setBackLabel(fromOverview ? "‹  Focus and locks" : "‹  Back");
-        titleView.setText(Lang.tr(Ui.fluid ? fluidTitle(id) : sectionTitle(id, open)));
+        titleView.setText(Lang.tr(Ui.modern ? fluidTitle(id) : sectionTitle(id, open)));
         // The card's own frame, found from the card itself: it does not depend on how many views the page holds before it. It is taken
         // out of the page it stands in (the one the four sections were built in; `host` is the page body again by now, so it is not the
         // place to take it from) and put on the body.
@@ -1071,7 +1071,7 @@ public class LauncherSettingsActivity extends LangActivity {
         } catch (RuntimeException e) {
             CrashLog.note(this, "home screen today", e);
         }
-        if (Ui.fluid) {   // Fluid Horizon: a summary card with a shield, then the teal button
+        if (Ui.modern) {   // Fluid Horizon: a summary card with a shield, then the teal button
             LinearLayout sum = new LinearLayout(this);
             sum.setOrientation(LinearLayout.VERTICAL);
             sum.setPadding(Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16));

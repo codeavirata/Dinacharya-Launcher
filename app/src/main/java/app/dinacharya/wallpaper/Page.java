@@ -119,7 +119,7 @@ abstract class Page {
 
     /** A big page title with a smaller line under it. */
     protected void title(String big, String small) {
-        final String help = Ui.fluid ? helpText() : null;
+        final String help = Ui.modern ? helpText() : null;
         if (help != null && !help.isEmpty()) {   // Fluid Horizon: a "?" at the right of the title says what the tab is for
             LinearLayout row = new LinearLayout(a);
             row.setOrientation(LinearLayout.HORIZONTAL);

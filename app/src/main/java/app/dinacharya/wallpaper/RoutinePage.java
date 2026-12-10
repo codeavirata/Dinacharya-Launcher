@@ -183,11 +183,11 @@ final class RoutinePage extends Page {
     }
 
     private TextView chip(String text, boolean on, int fill, View.OnClickListener click) {
-        TextView t = label(text, 14, on ? (Ui.fluid ? Ui.BTN_INK : Ui.ON_FILL) : Ui.INK, on);
+        TextView t = label(text, 14, on ? (Ui.modern ? Ui.BTN_INK : Ui.ON_FILL) : Ui.INK, on);
         t.setGravity(Gravity.CENTER);
         t.setSingleLine(true);
         t.setPadding(dp(14), dp(9), dp(14), dp(9));
-        if (Ui.fluid) {   // Fluid Horizon: the routine that is on is the solid main pill, the others a hairline pill
+        if (Ui.modern) {   // Fluid Horizon: the routine that is on is the solid main pill, the others a hairline pill
             t.setBackground(on ? Ui.pressable(a, Ui.BTN, 0, 22, 0x40808080) : Ui.pressable(a, 0x00FFFFFF, Ui.LINE, 22, Ui.RIPPLE));
             t.setOnClickListener(click);
             return t;
@@ -223,7 +223,7 @@ final class RoutinePage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        body.addView(RoutineSheets.header(a, "Routine", Ui.fluid ? "" : "Your day, slot by slot",
+        body.addView(RoutineSheets.header(a, "Routine", Ui.modern ? "" : "Your day, slot by slot",
                 RoutineSheets.roundButton(a, RoutineSheets.Icon.GRID, "Templates", v -> openTemplates()),
                 RoutineSheets.roundButton(a, RoutineSheets.Icon.SHARE, "Share", v -> openShare())), new LinearLayout.LayoutParams(-1, WRAP));
 
@@ -237,7 +237,7 @@ final class RoutinePage extends Page {
 
         // Which routine, and on which days.
         LinearLayout pick;
-        if (Ui.fluid) {   // Fluid Horizon: the chips stand on the page, with no card round them
+        if (Ui.modern) {   // Fluid Horizon: the chips stand on the page, with no card round them
             pick = new LinearLayout(a);
             pick.setOrientation(LinearLayout.VERTICAL);
             body.addView(pick, wide(14));
@@ -256,7 +256,7 @@ final class RoutinePage extends Page {
         pick.addView(routineActions, wide(10));
 
         // Start of day for the routine being edited.
-        LinearLayout start = Ui.fluid ? fluidStartCard(body) : Ui.section(a, body, "Start of day", "Set one time, the day follows");
+        LinearLayout start = Ui.modern ? fluidStartCard(body) : Ui.section(a, body, "Start of day", "Set one time, the day follows");
         a.mark("startday", start);
         modeSeg = new Segmented(a, new String[]{"Wake-up time", "First task time"});
         modeSeg.setListener(i -> setMode(i == 1 ? Routine.MODE_TASK : Routine.MODE_WAKE));
@@ -281,12 +281,12 @@ final class RoutinePage extends Page {
         allotBox = allot.body;
 
         // Slots.
-        if (!Ui.fluid) Ui.heading(a, body, "Slots", "Tap a name to rename it, ⋮ for more");
+        if (!Ui.modern) Ui.heading(a, body, "Slots", "Tap a name to rename it, ⋮ for more");
         rowsBox = column();
-        body.addView(rowsBox, wide(Ui.fluid ? 14 : 2));
+        body.addView(rowsBox, wide(Ui.modern ? 14 : 2));
         a.mark("slots", rowsBox);
         dragger = new RowDragger(rowsBox, scroll, dp(10), dp(80), dp(30), (from, to) -> moveSlot(from, to));
-        if (!Ui.fluid) addSlotTools(body);
+        if (!Ui.modern) addSlotTools(body);
         else {
             body.addView(pair(button("＋  Add slot", true, v -> showAddDialog(defaultAddAfter())),
                     button("Add rests", false, v -> addRests())), wide(14));
@@ -867,7 +867,7 @@ final class RoutinePage extends Page {
             fluidTotal.setText((tot / 60) + "h " + String.format(java.util.Locale.ROOT, "%02d", tot % 60) + "m");
             boolean full = tot == 1440;
             fluidTotal.setTextColor(full ? Ui.TEAL_DARK : Ui.AMBER);
-            fluidTotal.setBackground(Ui.box(a, full ? (Ui.night ? 0x262DD4BF : 0xFFE6F4F1) : (Ui.night ? 0x26F59E0B : 0xFFFEF3C7), 0, 999));
+            fluidTotal.setBackground(Ui.box(a, full ? Ui.ACCENT_SOFT : (Ui.night ? 0x26F59E0B : 0xFFFEF3C7), 0, 999));
         }
         refreshAllot(r);
         updateTimes(sc);
@@ -1135,7 +1135,7 @@ final class RoutinePage extends Page {
     }
 
     private View buildRow(final Routine r, final int index) {
-        if (Ui.fluid) return buildRowFluid(r, index);
+        if (Ui.modern) return buildRowFluid(r, index);
         final Routine.Block b = r.blocks.get(index);
         LinearLayout card = row();
         card.setGravity(Gravity.NO_GRAVITY);

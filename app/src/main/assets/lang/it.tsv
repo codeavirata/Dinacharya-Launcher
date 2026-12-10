@@ -2240,7 +2240,6 @@ It is left out for today and “{1}” starts now. Your saved routine does not c
 Activity type	Sottotipo
 Swapped with {1}	Scambiato con {1}
 {1} for {2} min, then back to the plan	{1} per {2} min, poi di nuovo al piano
-App colours	Colori dell'app
 Charcoal & Amber	Graphite & Amber
 White & Black	Bianco e nero
 Dark glass with warm amber	Vetro scuro con ambra calda
@@ -2248,7 +2247,7 @@ Light and clean, with black	Chiaro e pulito, con il nero
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	Scegli l'aspetto di tutta l'app. Lo sfondo ha il suo aspetto Chiaro, Notte e Auto, sotto Aspetto della schermata Home.
 White & Black is part of Pro.	Bianco e nero fa parte di Pro.
 The White & Black look of the app	L'aspetto Bianco e nero dell'app
-Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Scegli l'aspetto di tutta l'app: Graphite & Amber, vetro scuro con ambra calda, oppure Bianco e nero, un aspetto chiaro con il nero. Graphite & Amber è gratuito. Bianco e nero fa parte di Pro, o è gratis per un giorno se guardi i brevi video. Lo sfondo mantiene il suo aspetto Chiaro, Notte e Auto. Per impostarlo: Impostazioni > Colori dell'app.
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	Scegli l'aspetto di tutta l'app: Graphite & Amber, vetro scuro con ambra calda, oppure Bianco e nero, un aspetto chiaro con il nero. Graphite & Amber è gratuito. Bianco e nero fa parte di Pro, o è gratis per un giorno se guardi i brevi video. Lo sfondo mantiene il suo aspetto Chiaro, Notte e Auto. Per impostarlo: Impostazioni > Tema dell'app.
 Charcoal & Amber, selected	Graphite & Amber, selezionato
 White & Black, selected	Bianco e nero, selezionato
 White & Black, part of Pro	Bianco e nero, parte di Pro
@@ -2395,8 +2394,8 @@ A rating on Google Play helps other people find the app. It takes a few seconds.
 A rating on Google Play helps other people find the app. It takes a few seconds	Una valutazione su Google Play aiuta altre persone a trovare l'app. Richiede pochi secondi
 Rate on Google Play	Valuta su Google Play
 Google Play could not be opened on this phone	Impossibile aprire Google Play su questo telefono
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Scegli l'aspetto di tutta l'app: Scuro, vetro con ambra calda; Chiaro, bianco con nero; oppure Predefinito di sistema, che segue la modalità scura del telefono. Tutti e tre sono gratuiti. Lo sfondo mantiene il suo aspetto Chiaro, Notte e Auto. Per impostarlo: Impostazioni > Colori dell'app.
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours	Scegli l'aspetto di tutta l'app: Scuro, vetro con ambra calda; Chiaro, bianco con nero; oppure Predefinito di sistema, che segue la modalità scura del telefono. Tutti e tre sono gratuiti. Lo sfondo mantiene il suo aspetto Chiaro, Notte e Auto. Per impostarlo: Impostazioni > Colori dell'app
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	Scegli l'aspetto di tutta l'app: Scuro, vetro con ambra calda; Chiaro, bianco con nero; oppure Predefinito di sistema, che segue la modalità scura del telefono. Tutti e tre sono gratuiti. Lo sfondo mantiene il suo aspetto Chiaro, Notte e Auto. Per impostarlo: Impostazioni > Tema dell'app.
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme	Scegli l'aspetto di tutta l'app: Scuro, vetro con ambra calda; Chiaro, bianco con nero; oppure Predefinito di sistema, che segue la modalità scura del telefono. Tutti e tre sono gratuiti. Lo sfondo mantiene il suo aspetto Chiaro, Notte e Auto. Per impostarlo: Impostazioni > Tema dell'app
 Give it a rating on Google Play	Dai una valutazione su Google Play
 System default	Predefinito di sistema
 Follows your phone	Segue il telefono
@@ -2630,3 +2629,4 @@ Search at your thumb	Cerca a portata di pollice
 Type a few letters to find an app. Replay this walkthrough in Settings, under General.	Scrivi qualche lettera per trovare un’app. Rivedi questa guida in Impostazioni, sotto Generali.
 Sun arc	Arco solare
 Fluid Horizon · Sun arc	Fluid Horizon · Arco solare
+App theme	Tema dell'app

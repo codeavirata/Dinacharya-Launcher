@@ -123,7 +123,7 @@ final class SettingsPage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings pro card", e);
         }
-        if (Ui.fluid) {
+        if (Ui.modern) {
             menuFluid();
             return;
         }
@@ -146,7 +146,7 @@ final class SettingsPage extends Page {
         LinearLayout general = Ui.section(a, body, "General", null);
         itemAction(general, Glyph.GLOBE, "Language", languageSummary(),
                 () -> LanguageDialog.show(a, Ui.dialogTheme()));
-        item(general, Glyph.PALETTE, "App colours", coloursName(Ui.chosenColours(a)), COLOURS);
+        item(general, Glyph.PALETTE, "App theme", coloursName(Ui.chosenColours(a)), COLOURS);
         itemAction(general, Glyph.HELP, "Take the tour", "A short walk through what the app does",
                 () -> a.startActivity(new Intent(a, TourActivity.class)));
         itemAction(general, Glyph.TARGET, "Guided walkthrough", "Step by step, on your own screens", a::startWalkthrough);
@@ -298,7 +298,7 @@ final class SettingsPage extends Page {
 
     /** A row with a short value on the right (a pill when the value is a name, plain words when it is a pair). With the other colours, the long line stays under the title. */
     private void itemValue(LinearLayout parent, int icon, String title, String sub, String value, final Runnable action) {
-        if (!Ui.fluid || value == null || value.isEmpty()) {
+        if (!Ui.modern || value == null || value.isEmpty()) {
             itemAction(parent, icon, title, value == null || value.isEmpty() ? sub : value + ". " + sub, action);
             return;
         }
@@ -339,7 +339,7 @@ final class SettingsPage extends Page {
 
     /** The same with the look of the value chosen: V_PLAIN words, or a teal, green or amber pill. */
     private void row(LinearLayout parent, int icon, String title, String sub, String value, int kind, final Runnable action) {
-        boolean compact = Ui.fluid;
+        boolean compact = Ui.modern;
         if (compact && parent.getChildCount() > 0) {   // a hairline between two rows of a card
             parent.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
         }
@@ -367,8 +367,8 @@ final class SettingsPage extends Page {
             boolean pill = kind >= V_TEAL;
             int ink = Ui.MUTED, fill = 0;
             if (kind == V_TEAL) {
-                ink = Ui.night ? 0xFF38C8B8 : 0xFF0F766E;
-                fill = Ui.night ? 0xFF163233 : 0xFFE6F4F1;
+                ink = Ui.TEAL_DARK;
+                fill = Ui.ACCENT_SOFT;
             } else if (kind == V_GREEN) {
                 ink = Ui.night ? 0xFF5BC57F : 0xFF15803D;
                 fill = Ui.night ? 0xFF1D322B : 0xFFDCFCE7;
@@ -392,7 +392,7 @@ final class SettingsPage extends Page {
 
     /** "‹ Settings" and the page title. */
     private void header(String title) {
-        if (Ui.fluid) {   // Fluid Horizon: a back arrow and the title on one line
+        if (Ui.modern) {   // Fluid Horizon: a back arrow and the title on one line
             LinearLayout bar = new LinearLayout(a);
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
@@ -425,7 +425,7 @@ final class SettingsPage extends Page {
 
     /** Four tiles, each a small picture of the app in its colours: Dark (Graphite & Amber), Light (White & Black), Lemon (Lemon & Black) and System default. */
     private void colours() {
-        header("App colours");
+        header("App theme");
         body.addView(a.note("Choose how the whole app looks. System default follows your phone's dark mode. "
                 + "The wallpaper has its own Light, Night and Auto look, under Home screen look."), Ui.wide(a, 4));
         int[] order = {Ui.COLOURS_FLUID, Ui.COLOURS_GRAPHITE, Ui.COLOURS_PAPER, Ui.COLOURS_LEMON, Ui.COLOURS_SYSTEM};
@@ -586,7 +586,7 @@ final class SettingsPage extends Page {
         header("Home screen look");
         final Routine r = a.routine();
 
-        Segmented tabs = new Segmented(a, new String[]{Lang.tr("Look"), Lang.tr("Display"), Lang.tr("Sleep screen")}, Ui.fluid ? 32 : 40);
+        Segmented tabs = new Segmented(a, new String[]{Lang.tr("Look"), Lang.tr("Display"), Lang.tr("Sleep screen")}, Ui.modern ? 32 : 40);
         body.addView(tabs, Ui.wide(a, 4));
         body.setClipToPadding(false);   // Fluid Horizon: the preview, the row of looks and the colours run from one edge of the screen to the other
         final LinearLayout lookBox = new LinearLayout(a);
@@ -607,7 +607,7 @@ final class SettingsPage extends Page {
             a.registerPreview(preview);
         }
         if (preview.getParent() != null) ((ViewGroup) preview.getParent()).removeView(preview);
-        if (Ui.fluid) {
+        if (Ui.modern) {
             lookFluid(lookBox, r);
         } else {
             preview.setElevation(a.dp(3));
@@ -639,7 +639,7 @@ final class SettingsPage extends Page {
         }
 
         // ---- Display: what the home screen shows, and its spacing
-        LinearLayout show = Ui.fluid ? quiet(displayBox, "On the home screen", 8) : Ui.section(a, displayBox, "On the home screen", null);
+        LinearLayout show = Ui.modern ? quiet(displayBox, "On the home screen", 8) : Ui.section(a, displayBox, "On the home screen", null);
         show.addView(Ui.toggle(a, "24-hour clock", r.fmt24, (b, on) -> {
             r.fmt24 = on;
             a.persist();
@@ -668,14 +668,14 @@ final class SettingsPage extends Page {
         }), Ui.wide(a, 0));
         refreshAccess();
 
-        LinearLayout space = Ui.fluid ? quiet(displayBox, "Spacing", 28) : Ui.section(a, displayBox, "Spacing", null);
+        LinearLayout space = Ui.modern ? quiet(displayBox, "Spacing", 28) : Ui.section(a, displayBox, "Spacing", null);
         addSlider(space, "Space at top", r.topPct, true);
         addSlider(space, "Space at bottom", r.bottomPct, false);
         space.addView(Ui.label(a, "Add top space if your lock screen shows a big clock, and bottom space for the app dock.",
                 12, Ui.MUTED, false), Ui.wide(a, 4));
 
         // ---- Sleep screen
-        new SleepPicker(a, Ui.fluid ? quiet(sleepBox, null, 8) : Ui.section(a, sleepBox, "Sleep screen", null));
+        new SleepPicker(a, Ui.modern ? quiet(sleepBox, null, 8) : Ui.section(a, sleepBox, "Sleep screen", null));
 
         tabs.setListener(i -> showLookTab(i, lookBox, displayBox, sleepBox));
         tabs.pick(lookTab, false);
@@ -705,7 +705,7 @@ final class SettingsPage extends Page {
     /**
      * The Look part of Home screen look in Fluid Horizon, top to bottom: the live preview (a band across the screen, the top of your
      * home screen in a frame with its name under it), Theme, Background (the looks in a row that slides sideways), Colours (one big
-     * swatch for each, across the screen) and the App colours row.
+     * swatch for each, across the screen) and the App theme row.
      */
     private void lookFluid(LinearLayout lookBox, final Routine r) {
         final int edge = a.dp(BackgroundPicker.PAGE_EDGE_DP);
@@ -797,8 +797,8 @@ final class SettingsPage extends Page {
         lookBox.addView(swatchBox, sbl);
         rebuildSwatches();
 
-        // ---- App colours: one row, the whole app's colours are chosen on its own page
-        lookBox.addView(Ui.eyebrow(a, "App colours"), Ui.wide(a, 28));
+        // ---- App theme: one row, the whole app's colours are chosen on its own page
+        lookBox.addView(Ui.eyebrow(a, "App theme"), Ui.wide(a, 28));
         LinearLayout appRow = new LinearLayout(a);
         appRow.setOrientation(LinearLayout.HORIZONTAL);
         appRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -806,15 +806,15 @@ final class SettingsPage extends Page {
         appRow.setPadding(a.dp(14), 0, a.dp(10), 0);
         appRow.setBackground(Ui.pressable(a, Ui.SURFACE, Ui.LINE, 14, Ui.RIPPLE));
         appRow.addView(new Glyph(a, Glyph.PALETTE, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
-        TextView appName = Ui.label(a, "App colours", 15, Ui.INK, false);
+        TextView appName = Ui.label(a, "App theme", 15, Ui.INK, false);
         appName.setPadding(a.dp(12), 0, 0, 0);
         appRow.addView(appName, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         appRow.addView(Ui.label(a, coloursName(Ui.chosenColours(a)), 14, Ui.MUTED, false), Ui.wrap(a, 0));
         LinearLayout.LayoutParams chev = new LinearLayout.LayoutParams(a.dp(22), a.dp(22));
         chev.leftMargin = a.dp(4);
         appRow.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), chev);
-        appRow.setContentDescription(Lang.tr("App colours"));
-        appRow.setOnClickListener(v -> run(() -> show(COLOURS), "App colours"));
+        appRow.setContentDescription(Lang.tr("App theme"));
+        appRow.setOnClickListener(v -> run(() -> show(COLOURS), "App theme"));
         lookBox.addView(appRow, Ui.wide(a, 12));
     }
 
@@ -884,7 +884,7 @@ final class SettingsPage extends Page {
         final Routine r = a.routine();
         boolean night = nightNow();
         if (liveCaption != null) liveCaption.setText(lookCaption());
-        if (Ui.fluid) {   // round swatches of 44dp: the picked one ringed in teal, "PRO" under the ones that need it
+        if (Ui.modern) {   // round swatches of 44dp: the picked one ringed in teal, "PRO" under the ones that need it
             for (int i = 0; i < Routine.PALETTE_NAMES.length; i++) {
                 final int id = i;
                 int[] c = PosterRenderer.swatch(i, night);
@@ -1018,13 +1018,13 @@ final class SettingsPage extends Page {
         words.addView(Ui.label(a, owned ? "Dinacharya Pro \u2713" : "Dinacharya Pro", 18, ink, true));
         String pass = owned ? "" : VideoPass.line(a);
         words.addView(Ui.label(a, owned ? "Thank you for supporting the app."
-                : Ui.fluid && pass.isEmpty() ? "Goals, unlimited locks, themes & no ads"
+                : Ui.modern && pass.isEmpty() ? "Goals, unlimited locks, themes & no ads"
                 : !pass.isEmpty() ? pass
                 : VideoPass.offered(a)
                 ? "No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, colours. Or watch " + VideoProgress.NEED + " short videos for a free day of Pro"
                 : "No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, colours", 13, soft, false), Ui.wide(a, 3));
         card.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (Ui.fluid && !owned) {   // Fluid Horizon: the star, and a white "See Pro" pill
+        if (Ui.modern && !owned) {   // Fluid Horizon: the star, and a white "See Pro" pill
             Glyph star = new Glyph(a, Glyph.CROWN, 0xFFF59E0B);
             card.addView(star, 0, new LinearLayout.LayoutParams(a.dp(34), a.dp(34)));
             words.setPadding(a.dp(14), 0, a.dp(8), 0);
@@ -1075,7 +1075,7 @@ final class SettingsPage extends Page {
         } catch (RuntimeException ignored) {
             // assume no
         }
-        if (Ui.fluid) {   // what Dinacharya does, with the permission each feature needs, is chosen here
+        if (Ui.modern) {   // what Dinacharya does, with the permission each feature needs, is chosen here
             LinearLayout feats = Ui.section(a, body, "Features", null);
             feats.setPadding(0, a.dp(2), 0, a.dp(2));
             row(feats, Glyph.CHECKLIST, "Choose what Dinacharya does", null, null, V_NONE,
@@ -1316,11 +1316,11 @@ final class SettingsPage extends Page {
                         + "Set it up: Settings > Home screen > Home screen look, and Settings > Language.",
                 "Home screen look", () -> show(LOOK),
                 "Language", () -> LanguageDialog.show(a, Ui.dialogTheme()));
-        no = topic(card, parts, no, "App colours",
+        no = topic(card, parts, no, "App theme",
                 "Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. "
                         + "All three are free. The wallpaper keeps its own Light, Night and Auto look. "
-                        + "Set it up: Settings > App colours.",
-                "App colours", () -> show(COLOURS));
+                        + "Set it up: Settings > App theme.",
+                "App theme", () -> show(COLOURS));
         no = topic(card, parts, no, "Free and Pro",
                 "Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. "
                         + "When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.",

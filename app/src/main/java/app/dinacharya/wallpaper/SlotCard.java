@@ -252,7 +252,7 @@ final class SlotCard {
         cp.leftMargin = dp(a, 24);
         cp.rightMargin = dp(a, 24);
         cp.bottomMargin = dp(a, 40);
-        if (DayBackground.effective(a) == DaySky.FLUID_SUN && Ui.fluid) {
+        if (DayBackground.effective(a) == DaySky.FLUID_SUN) {
             // The sun arc picture: the card sits to the right (99 from the left, 20 from the right) so the rail stays in view beside it;
             // on a narrow screen it keeps at least 250 across.
             float wDp = a.getResources().getDisplayMetrics().widthPixels / a.getResources().getDisplayMetrics().density;

@@ -37,7 +37,7 @@ final class BackgroundPicker {
 
     BackgroundPicker(MainActivity host, LinearLayout body) {
         a = host;
-        if (!Ui.fluid) {
+        if (!Ui.modern) {
             body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Simple is "
                     + "the plain, flat look. Day sky and Scenic are live backgrounds: the sun crosses the sky through your day, and they use your colours.",
                     13, Ui.MUTED, false), Ui.wide(a, 8));
@@ -54,7 +54,7 @@ final class BackgroundPicker {
         scroller.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             if (!scrolledToChosen) scrollToChosen();
         });
-        if (Ui.fluid) {   // the row runs from one edge of the screen to the other, and the first look starts in line with the page
+        if (Ui.modern) {   // the row runs from one edge of the screen to the other, and the first look starts in line with the page
             int edge = a.dp(PAGE_EDGE_DP);
             scroller.setPadding(edge, 0, edge, 0);
             LinearLayout.LayoutParams sl = Ui.wide(a, 12);
@@ -64,9 +64,9 @@ final class BackgroundPicker {
         } else {
             body.addView(scroller, Ui.wide(a, 14));
         }
-        blurb = Ui.label(a, "", 13, Ui.fluid ? Ui.MUTED : Ui.INK, false);
-        body.addView(blurb, Ui.wide(a, Ui.fluid ? 14 : 10));
-        if (!Ui.fluid) {
+        blurb = Ui.label(a, "", 13, Ui.modern ? Ui.MUTED : Ui.INK, false);
+        body.addView(blurb, Ui.wide(a, Ui.modern ? 14 : 10));
+        if (!Ui.modern) {
             body.addView(Ui.label(a, "Day sky and Scenic are part of Pro. Night changes only the schedule; the sky stays as it is by day.",
                     12, Ui.MUTED, false), Ui.wide(a, 6));
         }
@@ -77,9 +77,9 @@ final class BackgroundPicker {
     private GradientDrawable ring(boolean selected) {
         GradientDrawable g = new GradientDrawable();
         // Fluid Horizon: a tile is a quiet pane, and the chosen one has a teal tint
-        g.setColor(!Ui.fluid ? 0 : selected ? (0x1F000000 | (Ui.TEAL_DARK & 0x00FFFFFF)) : Ui.SURFACE);
+        g.setColor(!Ui.modern ? 0 : selected ? (0x1F000000 | (Ui.TEAL_DARK & 0x00FFFFFF)) : Ui.SURFACE);
         g.setCornerRadius(a.dp(14));
-        g.setStroke(a.dp(selected ? (Ui.fluid ? 2f : 2.5f) : 1f), selected ? Ui.TEAL_DARK : Ui.LINE);
+        g.setStroke(a.dp(selected ? (Ui.modern ? 2f : 2.5f) : 1f), selected ? Ui.TEAL_DARK : Ui.LINE);
         return g;
     }
 
@@ -102,7 +102,7 @@ final class BackgroundPicker {
             LinearLayout tile = new LinearLayout(a);
             tile.setOrientation(LinearLayout.VERTICAL);
             tile.setGravity(Gravity.CENTER_HORIZONTAL);
-            tile.setPadding(a.dp(4), a.dp(Ui.fluid ? 8 : 4), a.dp(4), a.dp(Ui.fluid ? 10 : 8));
+            tile.setPadding(a.dp(4), a.dp(Ui.modern ? 8 : 4), a.dp(4), a.dp(Ui.modern ? 10 : 8));
             tile.setBackground(ring(selected));
 
             ImageView img = new ImageView(a);
@@ -116,14 +116,14 @@ final class BackgroundPicker {
                     o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), a.dp(10));
                 }
             });
-            if (Ui.fluid) {
+            if (Ui.modern) {
                 // the picture of the look at a set height, centred; a teal tick on its corner when it is the one in use, and a teal PRO on
                 // its foot when the look needs Pro
                 android.widget.FrameLayout holder = new android.widget.FrameLayout(a);
                 holder.setClipChildren(false);
                 holder.addView(img, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, a.dp(PICTURE_DP)));
                 if (selected) {
-                    Glyph tick = new Glyph(a, Glyph.CHECK, 0xFFFFFFFF);
+                    Glyph tick = new Glyph(a, Glyph.CHECK, Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL);
                     tick.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 11));
                     tick.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
                     android.widget.FrameLayout.LayoutParams tl = new android.widget.FrameLayout.LayoutParams(a.dp(22), a.dp(22));
@@ -147,14 +147,14 @@ final class BackgroundPicker {
                 tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
 
-            tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.fluid, 12), Ui.wrap(a, 6));
+            tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
             if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
                 tile.addView(Ui.label(a, DaySky.SUB[style], 11, Ui.MUTED, false), Ui.wrap(a, 1));
             }
             tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(a.dp(TILE_DP), ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (i > 0) lp.leftMargin = a.dp(Ui.fluid ? 12 : 8);
+            if (i > 0) lp.leftMargin = a.dp(Ui.modern ? 12 : 8);
             row.addView(tile, lp);
             if (selected) chosen = tile;
         }

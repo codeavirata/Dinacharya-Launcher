@@ -42,6 +42,16 @@ final class Ui {
     /** True while the colours in use are Fluid Horizon (set by {@link #nightNow}); {@link #night} then says dark or light. */
     static boolean fluid = false;
 
+    /**
+     * The design of every screen: the Fluid Horizon layouts (quiet cards with a hairline, compact menu rows, small capital headings, the
+     * calm Home and Routine). It is the same whatever the app theme is; the colours are the theme's own ({@link #fluid} says the theme
+     * is Fluid Horizon itself, and is only for what is drawn in its colours alone). The bottom tab bar keeps each theme's own design.
+     */
+    static final boolean modern = true;
+
+    /** The accent as a soft tint (a pill behind a teal word, an icon's disc): teal-tinted in Fluid Horizon, amber, grey or lemon in the others. */
+    static int ACCENT_SOFT = 0x33FFC66B;
+
     /** True while the colours in use are Lemon & Black (set by {@link #nightNow}; it only matters when {@link #night} is false). */
     static boolean lemon = false;
 
@@ -113,19 +123,20 @@ final class Ui {
                 AMBER = 0xFFB45309; AMBER_SOFT = 0xFFFEF3C7; RED = 0xFFE11D48; RIPPLE = 0x22000000;
             }
         }
+        ACCENT_SOFT = fluid ? (isNight ? 0x262DD4BF : 0xFFE6F4F1) : lemon && !isNight ? 0xFFF5F27E : isNight ? 0x33FFC66B : 0x14000000;
         Glass.paint(isNight);
     }
 
     /** The radius of a card on a page: 20dp in Fluid Horizon, 24dp in the other colours. */
     static float cardRadius() {
-        return fluid ? 20f : 24f;
+        return modern ? 20f : 24f;
     }
 
     /** The teal pill of a main call to action (Back up now, Get started, Start my day): teal with white words, 50dp. */
     static Button cta(Context c, String text, View.OnClickListener click) {
         Button b = button(c, text, false, click);
-        b.setTextColor(0xFFFFFFFF);
-        b.setBackground(pressable(c, fluid || night ? 0xFF0F766E : TEAL, 0, 25, 0x40FFFFFF));
+        b.setTextColor(fluid ? 0xFFFFFFFF : ON_FILL);   // Fluid Horizon: deep teal; the other themes: their own accent
+        b.setBackground(pressable(c, fluid ? 0xFF0F766E : TEAL, 0, 25, 0x40FFFFFF));
         b.setMinHeight(dp(c, 50));
         b.setMinimumHeight(dp(c, 50));
         return b;
@@ -317,10 +328,10 @@ final class Ui {
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setTextColor(primary ? BTN_INK : INK);
-        b.setBackground(primary ? pressable(c, BTN, 0, 25, 0x40808080) : pressable(c, TONAL, fluid ? 0 : EDGE, fluid ? 23 : 24, RIPPLE));
+        b.setBackground(primary ? pressable(c, BTN, 0, 25, 0x40808080) : pressable(c, TONAL, modern ? 0 : EDGE, modern ? 23 : 24, RIPPLE));
         b.setStateListAnimator(null);
-        b.setMinHeight(dp(c, fluid ? (primary ? 50 : 46) : 48));
-        b.setMinimumHeight(dp(c, fluid ? (primary ? 50 : 46) : 48));
+        b.setMinHeight(dp(c, modern ? (primary ? 50 : 46) : 48));
+        b.setMinimumHeight(dp(c, modern ? (primary ? 50 : 46) : 48));
         b.setPadding(dp(c, 18), dp(c, 12), dp(c, 18), dp(c, 12));
         b.setOnClickListener(click);
         return b;
@@ -364,8 +375,8 @@ final class Ui {
     }
 
     static TextView eyebrow(Context c, String text) {
-        TextView t = label(c, text.toUpperCase(java.util.Locale.ROOT), 11, fluid ? MUTED : TEAL_DARK, true);
-        t.setLetterSpacing(fluid ? 0.1f : 0.14f);
+        TextView t = label(c, text.toUpperCase(java.util.Locale.ROOT), 11, modern ? MUTED : TEAL_DARK, true);
+        t.setLetterSpacing(modern ? 0.1f : 0.14f);
         return t;
     }
 
@@ -374,7 +385,7 @@ final class Ui {
      * Returns the card; add the section's content to it.
      */
     static LinearLayout section(Context c, LinearLayout page, String eyebrow, String title) {
-        boolean outside = fluid && (title == null || title.isEmpty());   // Fluid Horizon: the small label sits above the card
+        boolean outside = modern && (title == null || title.isEmpty());   // Fluid Horizon: the small label sits above the card
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 16), dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 18));
@@ -390,7 +401,7 @@ final class Ui {
         card.setBackground(box(c, SURFACE, 0, cardRadius()));
         animateChangesLater(card);
         card.addView(eyebrow(c, eyebrow));
-        if (title != null && !title.isEmpty()) card.addView(label(c, title, fluid ? 18 : 20, INK, true), wide(c, 4));
+        if (title != null && !title.isEmpty()) card.addView(label(c, title, modern ? 18 : 20, INK, true), wide(c, 4));
         page.addView(card, wide(c, 16));
         return card;
     }

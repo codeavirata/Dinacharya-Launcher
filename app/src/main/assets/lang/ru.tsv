@@ -2240,7 +2240,6 @@ It is left out for today and “{1}” starts now. Your saved routine does not c
 Activity type	Подтип
 Swapped with {1}	Поменялось с {1}
 {1} for {2} min, then back to the plan	{1} на {2} мин, затем возврат к плану
-App colours	Цвета приложения
 Charcoal & Amber	Graphite & Amber
 White & Black	Белый и чёрный
 Dark glass with warm amber	Тёмное стекло с тёплым янтарём
@@ -2248,7 +2247,7 @@ Light and clean, with black	Светлый и чистый, с чёрным
 Choose how the whole app looks. The wallpaper has its own Light, Night and Auto look, under Home screen look.	Выберите внешний вид всего приложения. У обоев свой вид: Светлый, Ночь и Авто, в разделе «Вид главного экрана».
 White & Black is part of Pro.	«Белый и чёрный» входит в Pro.
 The White & Black look of the app	Оформление приложения «Белый и чёрный»
-Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Выберите внешний вид всего приложения: Graphite & Amber, тёмное стекло с тёплым янтарём, или «Белый и чёрный», светлое оформление с чёрным. Graphite & Amber бесплатно. «Белый и чёрный» входит в Pro или бесплатен на один день, если посмотреть короткие видео. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Цвета приложения.
+Choose how the whole app looks: Charcoal & Amber, dark glass with warm amber, or White & Black, a light look with black. Charcoal & Amber is free. White & Black is part of Pro, or free for a day when you watch the short videos. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	Выберите внешний вид всего приложения: Graphite & Amber, тёмное стекло с тёплым янтарём, или «Белый и чёрный», светлое оформление с чёрным. Graphite & Amber бесплатно. «Белый и чёрный» входит в Pro или бесплатен на один день, если посмотреть короткие видео. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Тема приложения.
 Charcoal & Amber, selected	Graphite & Amber, выбрано
 White & Black, selected	Белый и чёрный, выбрано
 White & Black, part of Pro	Белый и чёрный, входит в Pro
@@ -2395,8 +2394,8 @@ A rating on Google Play helps other people find the app. It takes a few seconds.
 A rating on Google Play helps other people find the app. It takes a few seconds	Оценка в Google Play помогает другим людям найти приложение. Это займёт несколько секунд
 Rate on Google Play	Оценить в Google Play
 Google Play could not be opened on this phone	Не удалось открыть Google Play на этом телефоне
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours.	Выберите внешний вид всего приложения: «Тёмный», стекло с тёплым янтарём; «Светлый», белый с чёрным; или «Как в системе», что следует тёмному режиму телефона. Все три бесплатны. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Цвета приложения.
-Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App colours	Выберите внешний вид всего приложения: «Тёмный», стекло с тёплым янтарём; «Светлый», белый с чёрным; или «Как в системе», что следует тёмному режиму телефона. Все три бесплатны. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Цвета приложения
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme.	Выберите внешний вид всего приложения: «Тёмный», стекло с тёплым янтарём; «Светлый», белый с чёрным; или «Как в системе», что следует тёмному режиму телефона. Все три бесплатны. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Тема приложения.
+Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. All three are free. The wallpaper keeps its own Light, Night and Auto look. Set it up: Settings > App theme	Выберите внешний вид всего приложения: «Тёмный», стекло с тёплым янтарём; «Светлый», белый с чёрным; или «Как в системе», что следует тёмному режиму телефона. Все три бесплатны. У обоев остаётся свой вид: Светлый, Ночь и Авто. Настройка: Настройки > Тема приложения
 Give it a rating on Google Play	Поставьте оценку в Google Play
 System default	Как в системе
 Follows your phone	Следует настройкам телефона
@@ -2630,3 +2629,4 @@ Search at your thumb	Поиск под большим пальцем
 Type a few letters to find an app. Replay this walkthrough in Settings, under General.	Введите несколько букв, чтобы найти приложение. Это руководство можно открыть снова в Настройках, в разделе «Общие».
 Sun arc	Дуга солнца
 Fluid Horizon · Sun arc	Fluid Horizon · Дуга солнца
+App theme	Тема приложения
