@@ -35,6 +35,7 @@ final class InsightsPage extends Page {
     private LinearLayout slotsBox;
     private LinearLayout phoneBox;
     private LinearLayout typesBox;
+    private AnalyticsTab analytics;
     private ReportsTab reports;
     private int generation;
 
@@ -59,18 +60,23 @@ final class InsightsPage extends Page {
         title("Insights", Ui.modern ? null : "How your days are going");
         final LinearLayout live = new LinearLayout(a);
         live.setOrientation(LinearLayout.VERTICAL);
+        final LinearLayout analyticsWrap = new LinearLayout(a);
+        analyticsWrap.setOrientation(LinearLayout.VERTICAL);
         final LinearLayout reportsWrap = new LinearLayout(a);
         reportsWrap.setOrientation(LinearLayout.VERTICAL);
-        if (Ui.modern) {   // "Today so far" and "Reports" as two tabs under the title
-            Segmented tabs = new Segmented(a, new String[]{"Today so far", "Reports"});
+        if (Ui.modern) {   // "Today so far", "Analytics" (the charts) and "Reports" (the saved days) as three tabs under the title
+            Segmented tabs = new Segmented(a, new String[]{"Today so far", "Analytics", "Reports"});
             tabs.setListener(i -> {
                 live.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
-                reportsWrap.setVisibility(i == 1 ? View.VISIBLE : View.GONE);
+                analyticsWrap.setVisibility(i == 1 ? View.VISIBLE : View.GONE);
+                reportsWrap.setVisibility(i == 2 ? View.VISIBLE : View.GONE);
             });
             body.addView(tabs, Ui.wide(a, 14));
             tabs.pick(0, false);
+            analyticsWrap.setVisibility(View.GONE);
             reportsWrap.setVisibility(View.GONE);
             body.addView(live, Ui.wide(a, 0));
+            body.addView(analyticsWrap, Ui.wide(a, 0));
             body.addView(reportsWrap, Ui.wide(a, 0));
         }
         LinearLayout stack = Ui.modern ? live : body;
@@ -92,6 +98,7 @@ final class InsightsPage extends Page {
         a.extras.buildHabits(stack);
         adSlot = new AdSlot(a, R.string.admob_banner_insights_id, a::openPro);
         body.addView(adSlot, Ui.wide(a, 16));
+        analytics = new AnalyticsTab(a, Ui.modern ? analyticsWrap : body);
         reports = new ReportsTab(a, Ui.modern ? reportsWrap : body);
         a.addFooter(body);
     }
@@ -125,6 +132,7 @@ final class InsightsPage extends Page {
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || gen != generation) return;
                 show(t, streaks);
+                if (analytics != null) analytics.update(t, p);
                 if (reports != null) reports.update(t, p);
             });
         }, "insights").start();

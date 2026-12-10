@@ -1247,6 +1247,13 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 118 (branch `theme_change`, not in main): Insights has three tabs, Today so far, Analytics and Reports**
+- **Analytics** (`AnalyticsTab`): the pills (Daily, Weekly Trends, Monthly, Custom Range), one card with "Plan kept" and "Focus", the figures of the period under it (Plan kept, Focus and the change in points), and the app audit. Daily shows bars (separate days); weeks, months and a custom range show a **wave**: two smooth lines with a soft fill, a gap where nothing was saved, and a touch or drag that picks a point and shows its figures in the line under the chart (`WaveChart`).
+- **Reports** (`ReportsTab`): only the saved days. The week as seven score rings, today's report (free, with its PDF), the saved days newest first (each opens its own report; 14 shown, then "Show all saved days"), and "Export saved days (CSV)". The hero card, "Open Daily Archives", the export card and the big Pro card of build 117 are gone, because the two tabs repeated each other.
+- **The curve** (`WaveMath`, tested by `WaveMathTest`, 18 checks): a monotone cubic, so the line never goes above the highest or below the lowest of its neighbours and a wave never claims a figure the days did not have.
+- **Free and Pro (nothing moved):** free users see a dimmed example wave with a padlock and no numbers on Analytics, and padlock rows (dates only) for the saved days on Reports; today stays open. The tabs ask again each time they are drawn, so they close when a pass ends.
+- 7 new lines in each of the 14 language files.
+
 **1.0, build 117 (branch `theme_change`, not in main): Insights > Reports redesigned, with the weekly and monthly trends, an app audit and CSV export**
 - **Reports tab** (`ReportsTab`, drawn in the app theme's colours): a row of pills (Daily, Weekly Trends, Monthly, Custom Range; the last three carry a crown while they are Pro), the hero card "Every day, saved" with the week as seven small score rings and a tick under each saved day, **Open Daily Archives**, then three Pro cards (trend chart, app audit, export) and where the person stands with Pro.
 - **What is free and what is Pro (nothing moved):** today's report, its PDF and the score ring of today stay free. The other days of the week, saved days (`DayPass.REPORT_DAYS`), the weekly, monthly and custom views (`REPORT_WEEK`) and the audit (`ANALYSIS`) open with Pro or a video pass. While shut, each card shows what it holds, a padlock and an **example** drawn without numbers (never a made-up percentage); a tap opens the usual "Part of Pro" offer with the three-video day pass. The tab asks again each time it is drawn, so it closes when the pass ends (`PassReset`).
