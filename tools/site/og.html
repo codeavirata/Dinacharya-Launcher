@@ -1,34 +1,37 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>og</title>
 <style>
-@font-face { font-family: "Lora"; font-weight: 700; src: url("../../server/public/assets/fonts/lora-bold.woff") format("woff"); }
+@font-face { font-family: "Lora"; font-weight: 400; src: url("../../server/public/assets/fonts/lora-regular.woff") format("woff"); }
 @font-face { font-family: "Lora"; font-style: italic; font-weight: 400; src: url("../../server/public/assets/fonts/lora-italic.woff") format("woff"); }
 @font-face { font-family: "Inter"; font-weight: 400; src: url("../../server/public/assets/fonts/inter-regular.woff") format("woff"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("../../server/public/assets/fonts/inter-semibold.woff") format("woff"); }
-html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FAF7F2; color: #1C2420; font-family: "Inter", sans-serif; }
-.card { position: relative; width: 1200px; height: 630px; background: #FAF7F2; }
-.left { position: absolute; left: 80px; top: 84px; width: 620px; }
-.brand { display: flex; align-items: center; gap: 20px; }
-.brand img { width: 84px; height: 84px; }
-.brand span { font: 700 56px/1 "Lora", serif; }
-.tag { margin: 40px 0 0; font: 700 62px/1.08 "Lora", serif; letter-spacing: -0.01em; }
-.sub { margin: 26px 0 0; font-size: 26px; line-height: 1.45; color: #5C6B64; max-width: 580px; }
-.by { position: absolute; left: 80px; bottom: 56px; font-size: 22px; font-weight: 600; color: #2D6A4F; }
-.ring { position: absolute; right: 90px; top: 80px; width: 440px; height: 440px; }
-.mid { position: absolute; right: 90px; top: 80px; width: 440px; height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.mid b { font: 400 54px/1 "Inter", sans-serif; letter-spacing: 0.02em; }
-.mid i { margin-top: 10px; font: italic 400 30px/1.2 "Lora", serif; color: #2D6A4F; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0B1F1D; color: #EAF6F3; font-family: "Inter", sans-serif; }
+.card { position: relative; width: 1200px; height: 630px; background: radial-gradient(900px 500px at 82% 20%, rgba(45, 212, 191, 0.20), transparent 70%), #0B1F1D; }
+.left { position: absolute; left: 72px; top: 76px; width: 640px; }
+.brand { display: flex; align-items: center; gap: 22px; }
+.brand img { width: 96px; height: 96px; }
+.brand span { font: 400 64px/1 "Lora", serif; }
+.tag { margin: 34px 0 0; font: italic 400 46px/1.15 "Lora", serif; color: #2DD4BF; }
+.sub { margin: 26px 0 0; font-size: 26px; line-height: 1.45; color: rgba(234, 246, 243, 0.82); max-width: 600px; }
+.by { position: absolute; left: 72px; bottom: 112px; font-size: 22px; font-weight: 600; color: #FBBF24; }
+.bar { position: absolute; left: 72px; width: 560px; bottom: 56px; height: 18px; display: flex; gap: 6px; }
+.bar i { display: block; height: 100%; border-radius: 9px; background: #2DD4BF; }
+.bar i:nth-child(2n) { background: #FBBF24; }
+.bar i:nth-child(3n) { background: #F2866B; }
+.bar i:nth-child(5n) { background: #7FA6F5; }
+.bar i:last-child { background: #6C74D9; }
+.now { position: absolute; bottom: 44px; left: 392px; width: 4px; height: 42px; background: #FBBF24; border-radius: 2px; box-shadow: 0 0 0 3px #0B1F1D; }
+.phone { position: absolute; right: 96px; top: 52px; width: 292px; height: 650px; border-radius: 44px; background: #04100f; padding: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 2px #1b3a37 inset; }
+.phone img { width: 272px; height: 604px; border-radius: 36px; object-fit: cover; object-position: top; display: block; }
 </style></head>
 <body><div class="card">
   <div class="left">
     <div class="brand"><img src="../../server/public/assets/img/logo.svg" alt=""><span>Dinacharya</span></div>
     <p class="tag">Your day, in slots.</p>
-    <p class="sub">A free Android home screen with alarms for every slot, app locks, Library mode, Quiet mode and honest insights.</p>
+    <p class="sub">A home screen with nothing on it but your day. Alarms that ask, a pause before distracting apps, locks, goals and daily reports.</p>
   </div>
   <div class="by">Free on Google Play &nbsp;·&nbsp; by Code Avirata</div>
-  <svg class="ring" viewBox="0 0 220 220" fill="none" stroke-width="20">
-    <path d="M114 18 A92 92 0 0 1 202 114" stroke="#5B6B9A"/><path d="M203 124 A92 92 0 0 1 174 178" stroke="#E8B268"/><path d="M168 183 A92 92 0 0 1 114 202" stroke="#2D6A4F"/>
-    <path d="M104 202 A92 92 0 0 1 56 184" stroke="#C9A24B"/><path d="M48 176 A92 92 0 0 1 18 120" stroke="#8B6FD6"/><path d="M18 106 A92 92 0 0 1 36 52" stroke="#3A9D95"/><path d="M42 44 A92 92 0 0 1 100 18" stroke="#B5686F"/>
-  </svg>
-  <div class="mid"><b>10:42</b><i>Deep work</i></div>
+  <div class="bar"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:2"></i><i style="flex:3"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:3"></i></div>
+  <div class="now"></div>
+  <div class="phone"><img src="../../server/public/assets/img/shots/01-home.webp" alt=""></div>
 </div></body></html>

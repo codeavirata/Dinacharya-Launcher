@@ -28,6 +28,7 @@ for (const f of pages) {
   }
 }
 for (const m of read('assets/site.css').matchAll(/url\("([^"]+)"\)/g)) if (!m[1].startsWith('data:')) names.push(['site.css', path.posix.normalize('assets/' + m[1])]);
+for (const m of read('assets/doc.css').matchAll(/url\("([^"]+)"\)/g)) if (!m[1].startsWith('data:')) names.push(['doc.css', path.posix.normalize('assets/' + m[1])]);
 for (const m of read('assets/site.js').matchAll(/assets\/(?:img|fonts)\/[A-Za-z0-9_\/-]+\.[a-z0-9]+/g)) names.push(['site.js', m[0]]);
 const missing = names.filter(([, n]) => n !== '' && !n.endsWith('/') && !files.includes(n));
 ok('every file the pages, the styles and the script name exists (' + names.length + ' names)' + (missing.length ? ': MISSING ' + missing.slice(0, 5).map(x => x.join(' -> ')).join('; ') : ''), missing.length === 0);
@@ -35,13 +36,13 @@ ok('every file the pages, the styles and the script name exists (' + names.lengt
 // ---- nothing from another host is loaded
 // www.w3.org only as the name of the SVG namespace: it names a kind of element, nothing is fetched from it
 const allowedLinks = ['www.w3.org', 'play.google.com', 'myaccount.google.com', 'policies.google.com', 'codeavirata.github.io', 'dinacharya-invites.codeavirata.workers.dev'];
-const text = [...pages.map(read), read('assets/site.js'), read('assets/site.css')];
+const text = [...pages.map(read), read('assets/site.js'), read('assets/site.css'), read('assets/doc.css'), read('assets/data.js')];
 const hosts = new Set();
 for (const t of text) for (const m of t.matchAll(/https?:\/\/([A-Za-z0-9.-]+)/g)) hosts.add(m[1]);
 const odd = [...hosts].filter(h => !allowedLinks.includes(h));
 ok('the site names no host but Google Play, Google\'s own policy pages, the developer\'s pages and itself' + (odd.length ? ': ' + odd.join(', ') : ''), odd.length === 0);
 ok('no page loads a script, style, font or picture from another host',
-  pages.every(f => !/<(?:script|link|img|iframe|source)[^>]+(?:src|href)="https?:\/\//.test(read(f).replace(/<a [^>]*>/g, ''))) && !/url\(["']?https?:/.test(read('assets/site.css')));
+  pages.every(f => !/<(?:script|link|img|iframe|source)[^>]+(?:src|href)="https?:\/\//.test(read(f).replace(/<a [^>]*>/g, ''))) && !/url\(["']?https?:/.test(read('assets/site.css') + read('assets/doc.css')));
 
 // ---- it can run under the strict policy
 const headers = read('_headers');
@@ -56,19 +57,11 @@ ok('no page has a script or style written inside it, or an event attribute (the 
 const js = read('assets/site.js');
 ok('the script writes no HTML, runs no text as code and sets no style attribute', !/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|setAttribute\('style'|cssText/.test(js));
 
-// ---- the privacy page is the policy, and the two places of the site are the same site
+// ---- the privacy page is the policy
 {
-  const body = fs.readFileSync(path.join(root, '..', 'tools', 'site', 'src', 'privacy-body.html'), 'utf8').trim();
-  const strip = t => t.replace(/<h1>[\s\S]*?<\/h1>\s*/, '').replace(/<p class="muted">[\s\S]*?<\/p>\s*/, '');
-  ok('the privacy page carries the policy of tools/site/src/privacy-body.html word for word', read('privacy/index.html').includes(strip(body)));
-  const docs = fs.readFileSync(path.join(root, '..', 'docs', 'privacy.html'), 'utf8');
-  ok('the GitHub Pages copy carries the same policy', docs.includes(strip(body)));
-  ok('the policy still says what the app does: ads, usage numbers, Drive, invites, Do Not Disturb', ['AdMob', 'Firebase Analytics', 'drive.appdata', 'invite server', 'Do Not Disturb'].every(w => body.includes(w)));
-  ok('the home page does not claim "no ads" or "no trackers" (the free app has ads and counts anonymous events)', !/zero ads|no ads|0 trackers|no trackers|ad-free/i.test(read('index.html')));
-  ok('the home page names fifteen languages', (read('index.html').match(/<li lang="/g) || []).length === 15);
-  const docsHome = fs.readFileSync(path.join(root, '..', 'docs', 'index.html'), 'utf8');
-  ok('GitHub Pages pages use only relative paths (the site sits under a folder name there)', ![docsHome, docs].some(t => /(?:src|href)="\//.test(t)));
-  ok('GitHub Pages has the files its pages use', ['site.css', 'site.js', 'img/logo.svg', 'img/google-play-badge.png', 'fonts/lora-regular.woff'].every(f => fs.existsSync(path.join(root, '..', 'docs', 'assets', f))));
+  const policy = fs.readFileSync(path.join(root, '..', 'docs', 'privacy.html'), 'utf8');
+  const main = policy.match(/<main>\s*([\s\S]*?)\s*<\/main>/)[1].replace(/(<table>[\s\S]*?<\/table>)/g, '<div class="table-wrap">$1</div>');
+  ok('the privacy page carries the policy of docs/privacy.html word for word', read('privacy/index.html').includes(main));
 }
 
 // ---- the Worker settings

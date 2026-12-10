@@ -3,268 +3,627 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dinacharya Launcher: your day, in slots</title>
-<meta name="description" content="Dinacharya Launcher is a free Android home screen that turns your day into slots: an alarm for each slot, app locks, Library mode, Quiet mode and honest insights. No account needed, in 15 languages.">
-<meta name="theme-color" content="#FAF7F2">
-<meta property="og:title" content="Dinacharya Launcher: your day, in slots">
-<meta property="og:description" content="A free Android home screen that turns your day into slots: alarms for each slot, app locks, Library mode, Quiet mode and honest insights.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Dinacharya Minimalist Launcher</title>
+<meta name="description" content="A home screen for Android with nothing on it but your day. Slot alarms that ask, a pause before distracting apps, locks, goals and daily reports. Free, in fifteen languages, from Code Avirata.">
+<meta name="theme-color" content="#0B1F1D">
+<meta property="og:title" content="Dinacharya Minimalist Launcher: your day, in slots">
+<meta property="og:description" content="A home screen with nothing on it but your day. Slot alarms that ask, a pause before distracting apps, locks, goals and daily reports.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dinacharya-invites.codeavirata.workers.dev/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/boot.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
+<a class="skip" href="#alarms">Skip to the features</a>
 
-<header class="head" id="top">
-  <div class="head-in">
-    <a class="brand" href="#top" aria-label="Dinacharya Launcher, back to the top" data-testid="nav-brand">
+<!-- The day bar: the logo's slot bars and amber now-line, used as the page's navigation. Chapters are slots, the line is where you are. -->
+<header class="daybar" id="top">
+  <div class="daybar-in">
+    <a class="brand" href="#top" aria-label="Dinacharya Minimalist Launcher, back to the top">
       <img src="assets/img/logo.svg" alt="" width="34" height="34">
-      <span>Dinacharya</span>
+      <span class="brand-name">Dinacharya</span>
     </a>
-    <nav class="links" aria-label="Page sections">
-      <a href="#about" data-testid="nav-link-about">About</a>
-      <a href="#try-day" data-testid="nav-link-try-a-day">Try a day</a>
-      <a href="#features" data-testid="nav-link-features">Features</a>
-      <a href="#how-it-works" data-testid="nav-link-rhythm">How a slot works</a>
-      <a href="#languages" data-testid="nav-link-languages">Languages</a>
-      <a href="#faq" data-testid="nav-link-faq">FAQ</a>
-      <a href="privacy/" data-testid="nav-link-privacy">Privacy</a>
+    <nav class="bar" id="bar" aria-label="The day, chapter by chapter">
+      <ol class="bar-slots">
+        <li style="--w:90"><a href="#alarms" data-ch="0"><span>Alarms</span></a></li>
+        <li style="--w:90"><a href="#routine" data-ch="1"><span>Routine</span></a></li>
+        <li style="--w:180"><a href="#home" data-ch="2"><span>Home</span></a></li>
+        <li style="--w:180"><a href="#pause" data-ch="3"><span>Pause</span></a></li>
+        <li style="--w:270"><a href="#quiet" data-ch="4"><span>Quiet</span></a></li>
+        <li style="--w:180"><a href="#insights" data-ch="5"><span>Insights</span></a></li>
+        <li style="--w:90"><a href="#yours" data-ch="6"><span>Yours</span></a></li>
+        <li style="--w:120"><a href="#free" data-ch="7"><span>Free</span></a></li>
+      </ol>
+      <div class="now" id="now" aria-hidden="true"><b id="now-time">5:00</b><i></i></div>
     </nav>
-    <a class="pill pill-dark head-cta" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener" data-testid="nav-cta-google-play">Get on Google Play</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open the menu" data-testid="nav-menu-button"><span></span><span></span><span></span></button>
+    <a class="btn btn-amber btn-small" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener">Get the app</a>
   </div>
-  <nav class="drawer" id="drawer" aria-label="Menu" hidden>
-    <a href="#about">About</a>
-    <a href="#try-day">Try a day</a>
-    <a href="#features">Features</a>
-    <a href="#how-it-works">How a slot works</a>
-    <a href="#languages">Languages</a>
-    <a href="#faq">FAQ</a>
-    <a href="privacy/">Privacy</a>
-    <a class="pill pill-dark" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener">Get on Google Play</a>
-  </nav>
 </header>
 
 <main id="main">
 
-<!-- ================= hero ================= -->
-<section class="hero" id="about" aria-labelledby="hero-title">
+<!-- ============================================================ HERO -->
+<section class="hero scene-dawn" aria-labelledby="h1">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="over">A free Android home screen · by Code Avirata</p>
-      <h1 id="hero-title">Your day, in slots. Your phone, in rhythm.</h1>
-      <p class="lede">Dinacharya turns the home screen into your daily routine. Every slot of your day has its own alarm that asks what you will do, a short pause before the apps that pull you away, and a quiet phone when it matters. It keeps an honest record of how the day went, with no account.</p>
-      <ul class="stats" aria-label="At a glance">
-        <li data-testid="stat-free"><b>Free</b> to use</li>
-        <li data-testid="stat-account"><b>No account</b> needed</li>
-        <li data-testid="stat-languages"><b>15</b> languages</li>
-        <li data-testid="stat-pro"><b>Pro</b> removes the ads</li>
-      </ul>
+      <h1 id="h1"><span class="h1-name">Dinacharya</span><span class="h1-tag">Your day, in slots.</span></h1>
+      <p class="lede">A home screen with nothing on it but your day. No icons, no folders. The time, the slot you are in, and a short pause before the apps that pull you away.</p>
       <div class="cta-row">
-        <a class="play" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener" data-testid="hero-cta-google-play"><img src="assets/img/google-play-badge.png" width="210" height="68" alt="Get it on Google Play"></a>
-        <a class="pill pill-line" href="#try-day" data-testid="hero-cta-simulate">Simulate a day</a>
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener"><img src="assets/img/google-play-badge.png" width="420" height="136" alt="Get it on Google Play"></a>
+        <a class="btn btn-ghost" href="#alarms">Watch a day go by</a>
       </div>
-      <p class="fine">Android 8.0 and newer.</p>
+      <p class="fine">Free on Android 8.0 and newer. English, <span lang="hi">हिन्दी</span>, <span lang="mr">मराठी</span>, <span lang="gu">ગુજરાતી</span>, <span lang="bn">বাংলা</span>, <span lang="ta">தமிழ்</span>, <span lang="te">తెలుగు</span>, <span lang="fr">Français</span>, <span lang="it">Italiano</span>, <span lang="ru">Русский</span>, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="id">Bahasa Indonesia</span>, <span lang="pt">Português</span> and <span lang="ar" dir="rtl">العربية</span>.</p>
     </div>
 
-    <div class="hero-card" aria-label="Your day as slots, with the slot you are in now">
-      <div class="clock-card" data-testid="hero-clock-card">
-        <svg class="ring" id="hero-ring" viewBox="0 0 220 220" role="img" aria-label="A ring of the 24 hours, split into the slots of an example day, with a marker at the time now"></svg>
-        <div class="ring-mid">
-          <span class="mono" id="hero-time">10:42</span>
-          <strong id="hero-slot">Deep work</strong>
-          <span id="hero-left">ends in 2 h 18 min</span>
+    <div class="hero-live">
+      <div class="live-phone" id="live">
+        <div class="device device-live">
+          <div class="screen">
+            <div class="statusbar" aria-hidden="true"><span id="live-clock">10:42</span><span class="sb-icons"><i></i><i></i><i></i></span></div>
+            <div class="poster" id="poster" aria-live="off"><img class="poster-still" src="assets/img/shots/home-screen.webp" width="600" height="1333" alt="The home screen of the app: the time and date, and every slot of the day."></div>
+          </div>
         </div>
       </div>
-      <ul class="legend" id="hero-legend" aria-label="The example day"></ul>
-      <p class="note">An example day. The ring follows your own clock.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= who it is for ================= -->
-<section class="band" id="for" aria-labelledby="for-title">
-  <div class="wrap">
-    <p class="over">Who it is for</p>
-    <h2 id="for-title">For days that need a shape</h2>
-    <div class="cards3">
-      <article class="card" data-testid="audience-students">
-        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect x="12" y="14" width="42" height="52" rx="4" fill="#E8DEC8"/><rect x="66" y="14" width="42" height="52" rx="4" fill="#EAE3D6"/><path d="M33 14v52M87 14v52" stroke="#2D6A4F" stroke-width="2"/><path d="M20 28h22M20 36h22M20 44h16M74 28h26M74 36h26M74 44h18" stroke="#2D6A4F" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg>
-        <h3>Students and exam aspirants</h3>
-        <p>Start from a ready-made day for UPSC, SSC and Banking, board exams, or JEE and NEET. Library mode keeps every alarm silent in the reading room, and a lock closes social apps for the hours you choose.</p>
-      </article>
-      <article class="card" data-testid="audience-professionals">
-        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect x="14" y="20" width="92" height="46" rx="5" fill="#EAE3D6"/><rect x="22" y="28" width="30" height="8" rx="4" fill="#2D6A4F"/><rect x="22" y="42" width="60" height="8" rx="4" fill="#2D6A4F" fill-opacity=".35"/><rect x="22" y="54" width="44" height="6" rx="3" fill="#2D6A4F" fill-opacity=".2"/><rect x="90" y="24" width="3" height="38" rx="1.5" fill="#E8B268"/></svg>
-        <h3>Working professionals</h3>
-        <p>Quiet mode sets the ringer for meetings and for the evening. A work-from-home day and an office day are different routines, and a weekend routine takes Saturday and Sunday by itself.</p>
-      </article>
-      <article class="card" data-testid="audience-calm">
-        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="46" r="26" fill="#EAE3D6"/><path d="M34 52c10-14 22-14 26-4 4-10 16-10 26 4" fill="none" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/><circle cx="82" cy="24" r="8" fill="#E8B268"/></svg>
-        <h3>Anyone after a calmer day</h3>
-        <p>A short pause before the apps you pick, slot alarms that ask instead of shout, and a record of how the day really went, so you can see the change for yourself.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= the day simulator ================= -->
-<section class="sim" id="try-day" aria-labelledby="sim-title">
-  <div class="wrap">
-    <p class="over over-light">Try a day</p>
-    <h2 id="sim-title">Drag the clock. Watch the phone change.</h2>
-    <p class="sim-lede">This is an example day, not your data. Move the time, or tap a slot, to see what the app does in each one: the ringer, the apps that wait or stay shut, and how far into the slot you are.</p>
-
-    <div class="sim-grid">
-      <div class="sim-controls">
-        <div class="slot-tabs" id="slot-tabs" role="group" aria-label="Slots of the example day"></div>
-        <label class="slider-label" for="time-slider"><span>Time of day</span><output class="mono" id="slider-out" for="time-slider">10:42</output></label>
-        <input class="slider" id="time-slider" type="range" min="0" max="1435" step="5" value="642" data-testid="interactive-time-slider" aria-valuetext="10:42, Deep work">
-        <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-        <button class="pill pill-ghost" type="button" id="sim-now" data-testid="sim-now">Use my clock</button>
-        <p class="sim-what" id="sim-what" aria-live="polite"></p>
-      </div>
-
-      <div class="phone" id="phone" data-slot="work" data-testid="phone-mockup">
-        <div class="screen">
-          <div class="status"><span class="mono" id="ph-time">10:42</span><span class="ring-state" id="ph-ring" data-testid="phone-ringer">Vibrate</span></div>
-          <div class="ph-slot">
-            <span class="badge" id="ph-badge" data-testid="phone-slot-badge">Deep work</span>
-            <div class="count" id="ph-count">ends in 2 h 18 min</div>
-          </div>
-          <div class="bar" aria-hidden="true"><i id="ph-bar"></i></div>
-          <div class="ph-label">Apps right now</div>
-          <ul class="apps" id="ph-apps" data-testid="phone-apps"></ul>
-          <div class="gauge-row">
-            <svg class="gauge" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="g-track"/><circle cx="32" cy="32" r="26" class="g-fill" id="ph-gauge" pathLength="100"/></svg>
-            <div><strong id="ph-pct">0%</strong><span>of this slot gone</span></div>
-          </div>
-          <p class="ph-foot" id="ph-foot"></p>
-        </div>
+      <div class="live-controls">
+        <p class="live-note needs-js" id="live-note">This is the home screen, running on your clock. Pick a day to see how it looks, or drag the clock to watch the slot change.</p>
+        <div class="chips" id="live-chips" role="group" aria-label="Choose a day to start from"></div>
+        <label class="scrub" for="live-range">
+          <span class="scrub-label">Move the clock</span>
+          <input type="range" id="live-range" min="0" max="1439" step="5" value="640">
+          <output id="live-out" for="live-range">10:42 am</output>
+        </label>
+        <button type="button" class="link-btn" id="live-reset" hidden>Back to my clock</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= features ================= -->
-<section class="band" id="features" aria-labelledby="feat-title">
+<!-- ============================================================ 1. ALARMS -->
+<section class="chapter scene-dawn" id="alarms" data-start="300" data-end="390" aria-labelledby="alarms-h">
   <div class="wrap">
-    <p class="over">What it does</p>
-    <h2 id="feat-title">Twelve things, each there for a reason</h2>
-    <div class="feat">
-      <article class="fc s4" data-testid="feature-slot-alarms"><h3>Alarms that ask</h3><p>When a slot starts you get one big button: Start. Beside it are Continue, Rest first, Change plan and Skip. Edits made at an alarm are for today only.</p></article>
-      <article class="fc s4" data-testid="feature-locks"><h3>Locks and pauses</h3><p>Put distracting apps in a group and lock it by the clock or by the kind of slot. A short pause comes before an app opens. A strict lock has no way past.</p></article>
-      <article class="fc s4" data-testid="feature-library"><h3>Library mode</h3><p>Every alarm of the app only vibrates. Switch it on from Home, or let it come on at fixed hours on the days you choose.</p></article>
-      <article class="fc s6" data-testid="feature-quiet"><h3>Quiet mode</h3><p>Rules set the ringer for you: Ring, Vibrate, Silent or Do Not Disturb, by the clock or while a kind of slot is on. When they overlap, the quietest wins, and when none holds the phone goes back as it was.</p></article>
-      <article class="fc s6" data-testid="feature-insights"><h3>Honest daily insights</h3><p>A score out of 100 with the working shown: plan kept, focus and sleep. It comes from your own day, on your phone. A part that cannot be measured is left out, never counted as zero.</p></article>
-      <article class="fc s3" data-testid="feature-no-account"><h3>No account</h3><p>Your routine, answers and reports stay on your phone. Signing in is only for the optional backup.</p></article>
-      <article class="fc s3" data-testid="feature-wakeup"><h3>A wake-up that stays</h3><p>Stop it with a tap, three sums, four slow breaths, a shake or a typed sentence. Starting the day is always one tap.</p></article>
-      <article class="fc s3" data-testid="feature-languages"><h3>15 languages</h3><p>Including Arabic, which reads from right to left. The app follows your phone or the language you pick.</p></article>
-      <article class="fc s3" data-testid="feature-backup"><h3>Backup in your own Drive</h3><p>One file in the private app space of your Google Drive. Other apps and the Drive file list cannot see it.</p></article>
-      <article class="fc s4" data-testid="feature-templates"><h3>Days that already work</h3><p>Start from Exam Specific, College, Working professional, Office day, Work from home, School day, Weekend or Homemaker, then change every slot. Your day always adds up to 24 hours.</p></article>
-      <article class="fc s4" data-testid="feature-home"><h3>A home screen with no apps on it</h3><p>Your day is the wallpaper. Swipe left for the camera, right for the phone, up for every app as a plain list with search.</p></article>
-      <article class="fc s4" data-testid="feature-share"><h3>Share a day, invite a friend</h3><p>Send a routine as a message with a code, or as a picture. Invite friends and you both get free Pro days.</p></article>
-    </div>
-    <p class="note pro-note">Dinacharya is free with small ads. Dinacharya Pro, monthly or for life, removes the ads and adds extras such as more routines, the Day sky and Scenic looks, strict pauses and phone use inside slots.</p>
-  </div>
-</section>
-
-<!-- ================= life of a slot ================= -->
-<section class="band band-warm" id="how-it-works" aria-labelledby="life-title">
-  <div class="wrap">
-    <p class="over">The life of a slot</p>
-    <h2 id="life-title">Ring, answer, run, review</h2>
-    <ol class="steps">
-      <li data-testid="step-ring"><span class="n mono">1</span><h3>Ring</h3><p>The alarm of the slot starts. It rings, vibrates, shows a silent notification, or stays off, as you chose for that slot.</p></li>
-      <li data-testid="step-answer"><span class="n mono">2</span><h3>Answer</h3><p>Tap Start, or rest first, continue the slot before, change the plan for today or skip. An alarm nobody answers stops by itself after five minutes and says so in your report.</p></li>
-      <li data-testid="step-run"><span class="n mono">3</span><h3>Run</h3><p>The slot is on. Your locks hold, Quiet mode sets the ringer, and the home screen shows the slot you are in and how long is left.</p></li>
-      <li data-testid="step-review"><span class="n mono">4</span><h3>Review</h3><p>At the end of the day the report shows what happened, not what you planned: time by activity, goals filled, and a score out of 100.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= languages ================= -->
-<section class="band" id="languages" aria-labelledby="lang-title">
-  <div class="wrap">
-    <p class="over">Languages</p>
-    <h2 id="lang-title">In fifteen languages, in their own scripts</h2>
-    <ul class="langs" data-testid="languages-grid">
-      <li lang="en"><b>English</b><span>English</span></li>
-      <li lang="hi"><b>हिन्दी</b><span>Hindi</span></li>
-      <li lang="mr"><b>मराठी</b><span>Marathi</span></li>
-      <li lang="bn"><b>বাংলা</b><span>Bengali</span></li>
-      <li lang="ta"><b>தமிழ்</b><span>Tamil</span></li>
-      <li lang="te"><b>తెలుగు</b><span>Telugu</span></li>
-      <li lang="gu"><b>ગુજરાતી</b><span>Gujarati</span></li>
-      <li lang="ar"><b dir="rtl">العربية</b><span>Arabic</span></li>
-      <li lang="es"><b>Español</b><span>Spanish</span></li>
-      <li lang="fr"><b>Français</b><span>French</span></li>
-      <li lang="de"><b>Deutsch</b><span>German</span></li>
-      <li lang="pt"><b>Português</b><span>Portuguese</span></li>
-      <li lang="it"><b>Italiano</b><span>Italian</span></li>
-      <li lang="id"><b>Bahasa Indonesia</b><span>Indonesian</span></li>
-      <li lang="ru"><b>Русский</b><span>Russian</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section class="band band-warm" id="faq" aria-labelledby="faq-title">
-  <div class="wrap faq-grid">
-    <div class="faq-side">
-      <p class="over">Questions</p>
-      <h2 id="faq-title">Before you install</h2>
-      <p>The short answers. The full policy is on the <a href="privacy/">privacy page</a>.</p>
-    </div>
-    <div class="faq-list" data-testid="faq-list">
-      <details data-testid="faq-launcher"><summary>Why a launcher, and not a timer?</summary><p>A timer lives in one app that you have to open. The home screen is the screen you open a hundred times a day, so the day sits where you already look. It can also ask at the start of a slot, lock the apps that pull you away and set the ringer, which a timer cannot do.</p></details>
-      <details data-testid="faq-quiet"><summary>How does Quiet mode work?</summary><p>You make rules: Ring, Vibrate, Silent or Do Not Disturb, by the clock, while a kind of slot is on, or both. The app asks you to allow Do Not Disturb access, and uses it only to switch Do Not Disturb on and off in the slots you chose. It never reads your notifications.</p></details>
-      <details data-testid="faq-data"><summary>Is my data kept on a server?</summary><p>Your routine, your answers at alarms and your reports stay on your phone. If you sign in with Google and back up, one file goes to a private space in your own Google Drive. The one server of mine, for invites, receives only IDs, never your name, your email or anything from your routine.</p></details>
-      <details data-testid="faq-free"><summary>Is it really free?</summary><p>Yes. The free version shows small ads, never on the home screen, the alarms, the pause and lock screens or the list of apps. Dinacharya Pro, monthly or for life, removes them and adds extras. You can also watch an optional video ad to try Pro features for a day.</p></details>
-      <details data-testid="faq-tracking"><summary>Does it track me?</summary><p>It counts a few anonymous events with Firebase Analytics, such as that setup was finished, and nothing you write or any app or routine name. You can switch it off in Settings. The free version also uses Google AdMob for ads. The privacy page lists all of it.</p></details>
-      <details data-testid="faq-force-stop"><summary>What if I force-stop the app?</summary><p>Android then removes the app's alarms and its live wallpaper. Open Dinacharya again and it sets the alarms back and asks for the wallpaper if it is missing. Meanwhile the launcher paints the day itself, so the screen is never blank.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= get the app ================= -->
-<section class="get" id="get-app" aria-labelledby="get-title">
-  <div class="wrap">
-    <div class="get-card">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">5:00</p>
       <div>
-        <h2 id="get-title">Get Dinacharya on your phone</h2>
-        <p>Free on Google Play, for Android 8.0 and newer.</p>
-        <ol class="how">
-          <li>Open Google Play and install Dinacharya Minimalist Launcher.</li>
-          <li>Open it and pick the kind of day you live (a ready-made one is fine).</li>
-          <li>Press Home and choose Dinacharya as your home app.</li>
-        </ol>
+        <h2 id="alarms-h">Alarms that ask, not just ring</h2>
+        <p class="lede">A normal alarm shouts and forgets. Dinacharya knows which slot is starting, so it asks you a question and keeps your answer. The day on your screen changes with it.</p>
       </div>
-      <div class="get-side">
-        <a class="play" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener" data-testid="cta-google-play"><img src="assets/img/google-play-badge.png" width="210" height="68" alt="Get it on Google Play"></a>
-        <p class="fine">Made by Code Avirata.</p>
+    </header>
+
+    <div class="chapter-body">
+      <div class="steps">
+
+        <article class="step" data-step>
+          <h3>Every slot asks what you will do</h3>
+          <p>When a slot starts you get one big button, Start. Next to it, Continue lets the slot before go on until a time you pick, and the new slot begins then. Under them are three quiet choices. Rest first waits 5, 10, 15 minutes or more, and the app asks again when the time is up. Change plan gives the slot another plan for today, carries the slot before into it, swaps it with another slot, or takes it off. Skip leaves the slot out for today and the next one starts at once; it asks you to confirm first.</p>
+          <p>If an earlier slot rang and nobody answered, the screen also offers Start it now for that slot. Each slot has its own alarm switch: ring, vibrate, a silent notification, or nothing at all. Edits made at an alarm are for today only, so your saved routine stays as you wrote it.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/alarm-slot.webp" width="600" height="1333" loading="lazy" alt="The alarm screen of the GS study slot: the time, the slot in a card with what comes next, the Start and Continue buttons, and the Rest first, Change plan and Skip choices under them." data-caption="The question a slot asks when it starts.">
+          </figure>
+        </article>
+
+        <article class="step needs-js" data-step>
+          <h3>Try the question</h3>
+          <p>This is the real choice, on a real slot from the UPSC day. Pick what you would do and watch the day move.</p>
+          <div class="demo" id="demo-ask" data-demo="ask"></div>
+        </article>
+
+        <article class="step" data-step>
+          <h3>A wake-up alarm that stays until you start the day</h3>
+          <p>The first slot of your day is the wake-up alarm. It keeps ringing for up to half an hour, until you start the day or put it off. Before it lets you put it off it shows a line to read, and a different motivating line comes each day.</p>
+          <p>You choose how it stops: a tap, three quick sums, four slow breaths, a shake of the phone, or a typed sentence. If you press delay in your sleep, ask for a challenge before it will wait. Starting the day is always one tap. There is also a button to take the day off.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/alarm-wake.webp" width="600" height="1333" loading="lazy" alt="The start-of-day alarm, with a line to read and a button to start the day." data-caption="The start-of-day alarm.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>At bedtime it asks when you are really going to sleep</h3>
+          <p>Going to sleep, or More time. More time asks again in 10, 15, 30 or 60 minutes, or a number you type. If you go to bed late, it shows how tomorrow can bend: keep the normal schedule, shift everything later, or skip the slots the extra sleep covers. Tasks, meals and sleep are never cut to make room.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/alarm-bedtime.webp" width="600" height="1333" loading="lazy" alt="The bedtime question, with Going to sleep and More time." data-caption="The bedtime question.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>If you do not answer, it says so</h3>
+          <p>An alarm that gets no answer stops by itself after five minutes and leaves a notification. The slot counts from the moment you answer, and the time before is marked No response in your report. Nothing in your routine changes.</p>
+          <p>Alarms are off until you switch them on. Settings has a test alarm that rings in ten seconds, and a checklist of what your phone still needs to allow, with a button for each line.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/alarm-reask.webp" width="600" height="1333" loading="lazy" alt="The question asked again after a missed alarm." data-caption="The question again, after a missed alarm.">
+            <img src="assets/img/shots/alarm-plan-ask.webp" width="600" height="1333" loading="lazy" alt="The alarm screen asking whether to plan the rest of the day." data-caption="Planning the rest of the day.">
+          </figure>
+        </article>
+
       </div>
+      <aside class="stage" aria-label="Screens from the app"></aside>
     </div>
   </div>
 </section>
 
+<!-- ============================================================ 2. ROUTINE -->
+<section class="chapter scene-morning flip" id="routine" data-start="390" data-end="480" aria-labelledby="routine-h">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">6:30</p>
+      <div>
+        <h2 id="routine-h">Build your day. It always adds up to 24 hours.</h2>
+        <p class="lede">Your routine is a list of slots. Each has a name, a length and a type, one after another until the day is full. Edit them as much as you like. Minutes only ever move from one slot to another, so none are lost and none are made up.</p>
+      </div>
+    </header>
+
+    <div class="chapter-body">
+      <div class="steps">
+
+        <article class="step" data-step>
+          <h3>Start from a day that already works</h3>
+          <p>A new person sees Exam Specific first: UPSC, SSC and Banking, Board exams, and JEE and NEET, each with its start time and the shape of the day as a bar. Templates adds Exam day and Revision week to that group, and, for every day, College, Working professional, Office day, Work from home, School day, Weekend and holiday and Homemaker, and the sample day. Pick one, then change every slot. You can undo it. A new routine can start from any of them too.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/routine-templates.webp" width="600" height="1333" loading="lazy" alt="The Templates sheet: Exam Specific days (UPSC Civil Services, SSC / Banking, Board exams, JEE / NEET) and Everyday days (College and more), each with its wake time and the shape of the day as a bar." data-caption="Templates: every ready-made day.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>See how the six days are shaped</h3>
+          <p>The picture shows the first templates. The bar shows the whole day. Pick one to see how much of it is study, meals, rest and sleep.</p>
+          <div class="demo" id="demo-shapes" data-demo="shapes"></div>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Slots you can bend</h3>
+          <p>Hold the handle and drag a slot to move it. Swipe left to delete one, swipe right to add one below. Minus and plus change a slot by 5 minutes, with the minutes moving to or from Sleep, and tapping the length lets you type it. Add rests puts a short Rest between back-to-back tasks. Add a note, such as the chapters to cover, and it shows on Home while the slot runs and on its alarm.</p>
+          <p>Every slot has a type: Study, Exercise, Meal, or one you add yourself. Each type keeps its own colour everywhere, in the lists, the charts and the bar of the day.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/02-routine.webp" width="600" height="1333" loading="lazy" alt="The Routine tab showing the UPSC day: start of day, the time by type bar and the list of slots." data-caption="The Routine tab.">
+            <img src="assets/img/shots/routine-slot-open.webp" width="600" height="1333" loading="lazy" alt="A slot opened to show its type, length, alarm and more." data-caption="A slot, opened.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Add, delete and resize: Sleep takes up the slack</h3>
+          <p>The day is always 24 hours, so minutes never vanish. Delete a slot and its time goes to Sleep. Add a slot and its time comes out of Sleep. Sleep stays between 4 and 12 hours, and Wake-up and Sleep themselves cannot be deleted. An Undo bar appears after each change. Try it on the UPSC day.</p>
+          <div class="demo" id="demo-take" data-demo="take"></div>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Weekdays, weekends and one-off days</h3>
+          <p>Tap New routine and choose Recurring: tick the days, and a Weekend routine takes Saturday and Sunday by itself. For an exam, a trip or a day off, choose One-time instead. It is listed under its date and is removed automatically once the date has passed. When tomorrow starts later, tonight's sleep stretches so the night ends exactly when tomorrow begins.</p>
+          <p>Extra routines are part of Dinacharya Pro. Your first routine is free, and a routine that already exists is never taken away.</p>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Send it to a friend</h3>
+          <p>Share sends your routine as a message with a code, sends your day as a picture, or pastes a routine a friend sent you. Your friend gets the same slots in a tap.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/routine-share.webp" width="600" height="1333" loading="lazy" alt="The Share sheet with choices to send the routine, send the day as a picture, or paste a routine." data-caption="Share your day.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Change today, or change it from tomorrow</h3>
+          <p>A slot that has already started today cannot be edited in the Routine tab, so the saved routine stays honest. To change today, use Change plan on Home. If you edit anyway, a sheet offers Save from tomorrow, which keeps today exactly as it was.</p>
+          <p>Prefer a firm rule? Strict routine, in Settings, locks the running day completely. Changes for tomorrow and later are never blocked.</p>
+        </article>
+
+      </div>
+      <aside class="stage" aria-label="Screens from the app"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 3. HOME -->
+<section class="chapter scene-bright" id="home" data-start="480" data-end="660" aria-labelledby="home-h">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">8:00</p>
+      <div>
+        <h2 id="home-h">A home screen with no apps on it</h2>
+        <p class="lede">This is the screen you open a hundred times a day, so it has almost nothing on it. Your day is the wallpaper, and every app is one swipe away.</p>
+      </div>
+    </header>
+
+    <div class="chapter-body">
+      <div class="steps">
+
+        <article class="step" data-step>
+          <h3>Your day is the wallpaper</h3>
+          <p>The screen shows the time, the date and every slot, with the one you are in highlighted. It is a live wallpaper that comes with the launcher, so your lock screen and recent apps show the same day. At midnight the old day scrolls away and the next one rises, ready by your wake-up time.</p>
+          <p>If Android ever loses the wallpaper, the launcher paints the day itself, so the screen is never blank.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/home-screen.webp" width="600" height="1333" loading="lazy" alt="The home screen: the time and date, then every slot of the day as a timeline, with the current slot highlighted." data-caption="The home screen.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>A sky behind your schedule that moves with your day</h3>
+          <p>Choose what sits behind the schedule in Settings, under Home screen look. Simple is the plain, flat look. Day sky is a quiet sky with the sun, two hills and your schedule on a white sheet. Scenic is a landscape of mountains, forest and a lake, with the schedule on frosted cards. The sun crosses the sky from morning to evening and the sky changes colour with the hour.</p>
+          <p>Your colours, Teal, Sunset, Ocean and Graphite, colour the sky. Night mode changes only the schedule panel to a dark one; the sky stays as it is by day, and the text stays easy to read. Simple is free. Day sky and Scenic are part of Pro.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/look-day-sky.webp" width="600" height="1333" loading="lazy" alt="The Day sky background in the Teal colours at 10:43 in the morning: a blue sky with the sun and hills above a white schedule sheet." data-caption="Day sky.">
+            <img src="assets/img/shots/look-scenic.webp" width="600" height="1333" loading="lazy" alt="The Scenic background in the Ocean colours in the afternoon: mountains, a forest and a lake behind frosted schedule cards." data-caption="Scenic.">
+            <img src="assets/img/shots/look-night-panel.webp" width="600" height="1333" loading="lazy" alt="Day sky with the Night setting: the sky and the sun as by day, and a dark schedule panel with the running slot, the phone use in it and its to-dos." data-caption="Night: only the schedule turns dark.">
+            <img src="assets/img/shots/look-scenic-slot.webp" width="600" height="1333" loading="lazy" alt="Scenic with the Night setting, the running slot showing its phone use and to-dos." data-caption="Scenic, at night mode.">
+          </figure>
+          <p class="fine">These pictures are drawn by the app's own code on a computer, with a different font from a phone's.</p>
+        </article>
+
+        <article class="step" data-step>
+          <h3>While you sleep, the wallpaper tells you how the day went</h3>
+          <p>From bedtime until your wake-up alarm, the wallpaper shows a calm night sky with the report of your day: the score, the apps you used most, social media and calls, and one tip for tomorrow. Tap it for the full report. Starry sky is free. Dusk hills and Aurora are part of Pro.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/sleep-screen.webp" width="600" height="1333" loading="lazy" alt="The Sleep screen: a starry night sky with the clock and the day report, with the score, plan kept, focus and sleep, the slots of the day, the most used apps, social media and calls." data-caption="The Sleep screen.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Every app, one swipe away</h3>
+          <p>Swipe up for all apps as a plain list with search and an A to Z strip. The keyboard is ready, so typing finds an app faster than hunting for an icon. Try each gesture below.</p>
+          <div class="demo" id="demo-gestures" data-demo="gestures"></div>
+          <figure class="shots">
+            <img src="assets/img/shots/home-screen-apps.webp" width="600" height="1333" loading="lazy" alt="The list of all apps over a dimmed view of the day, with a search box and a letter strip." data-caption="Swipe up: all apps.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>The dashboard, one tap away</h3>
+          <p>Tap your day to open the dashboard. Home shows the slot you are in, today's goals and to-do list, your alarms and what still needs setting up. Routine, Insights, Backup and Settings are the other four tabs.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/01-home.webp" width="600" height="1333" loading="lazy" alt="The Home tab of the dashboard, with the Now card showing the current slot and its buttons." data-caption="The Home tab.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>The Now card runs the slot you are in</h3>
+          <p>Finish early asks what comes next: start the next slot now, take a break first, or begin a new activity in the time that is left, with extra minutes taken from the next slot if it needs them. Break stops the slot for a few minutes, with minus and plus and a switch for until this slot ends, and the slot keeps its end. Adjust time moves minutes between slots, from the slots you choose. Change plan can replace what you are doing, continue the slot before, or swap two slots. All of it edits only today.</p>
+          <p>To-do holds the small tasks of the slot, and they can repeat. Day off takes the rest of today off.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/home-finish.webp" width="600" height="1333" loading="lazy" alt="The Finish sheet, with Start the next slot, Take a rest and New activity." data-caption="Finish early.">
+            <img src="assets/img/shots/home-break.webp" width="600" height="1333" loading="lazy" alt="The break sheet with minus and plus buttons and a switch for until this slot ends." data-caption="Take a break.">
+            <img src="assets/img/shots/home-adjust-time.webp" width="600" height="1333" loading="lazy" alt="The Adjust time sheet, with More time and Less time and the slots the minutes can come from." data-caption="Adjust time.">
+            <img src="assets/img/shots/home-change-plan.webp" width="600" height="1333" loading="lazy" alt="The Change plan sheet with Replace, Continue and Swap." data-caption="Change plan, for today only.">
+            <img src="assets/img/shots/home-todo.webp" width="600" height="1333" loading="lazy" alt="The to-do list of the running slot." data-caption="The slot's to-do list.">
+            <img src="assets/img/shots/home-day-off.webp" width="600" height="1333" loading="lazy" alt="The question before taking the rest of today off." data-caption="Take the rest of today off.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>When the day goes wrong, the screen says so</h3>
+          <p>Start a slot late and Home shows Started late, with the real time. A break gets its own row, and when it ends the screen reads Back to the slot, which ends at 4:30. Take the rest of today off and every alarm goes quiet. The app then asks whether to plan the rest of the day now, later, or leave it.</p>
+          <p>None of this touches your saved routine, and tomorrow always starts clean.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/home-day-off.webp" width="600" height="1333" loading="lazy" alt="The Day off confirmation sheet." data-caption="Taking the rest of today off.">
+          </figure>
+        </article>
+
+      </div>
+      <aside class="stage" aria-label="Screens from the app"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4. PAUSE AND LOCK -->
+<section class="chapter scene-bright scene-bright-2 flip" id="pause" data-start="660" data-end="840" aria-labelledby="pause-h">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">11:00</p>
+      <div>
+        <h2 id="pause-h">A pause before the apps that pull you away</h2>
+        <p class="lede">Willpower is a poor plan at eleven in the morning. Dinacharya puts a little friction between you and the apps you choose, and a hard wall if you ask for one.</p>
+      </div>
+    </header>
+
+    <div class="chapter-body">
+      <div class="steps">
+
+        <article class="step" data-step>
+          <h3>A short wait before the app opens</h3>
+          <p>During the kinds of slot you pick, such as study, a chosen app waits a few seconds before it opens. Go back is always there, and Open anyway comes when the wait is over. It is friction, not a lock, and every pause is counted in your report: went back 4 times, opened anyway 6 times.</p>
+          <p>Try it on a made-up app below. The short pause is free. The other kinds, in the next step, are part of Pro, and you can try them here anyway.</p>
+          <div class="demo" id="demo-pause" data-demo="pause"></div>
+          <figure class="shots">
+            <img src="assets/img/shots/pause.webp" width="600" height="1333" loading="lazy" alt="The pause screen in front of an app called Reels, counting down with Go back and Open anyway." data-caption="The pause screen.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Make the pause harder, or kinder</h3>
+          <p>Pro adds strict pauses, which wait longer, a daily limit in minutes for each app, and playful pauses. A quick sum, a sentence to type, slow breaths with a moving circle, or a question: why are you opening it? A real need opens the app at once. Other reasons get a kind sentence and a short wait.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/pause-strict.webp" width="600" height="1333" loading="lazy" alt="A strict pause screen with a longer wait." data-caption="A strict pause.">
+            <img src="assets/img/shots/focus-settings-pauses.webp" width="600" height="1333" loading="lazy" alt="Focus settings for pauses: the apps, the length of the wait and the kinds of slot." data-caption="Choosing the apps and the wait.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Lock a group of apps</h3>
+          <p>Put the apps that eat your time into a group, such as Social. Lock it by the clock, while a kind of slot is on, or only when both are true. You can also lock it for the next 30 minutes to 8 hours. Choose how it locks and see when it would hold across the UPSC day.</p>
+          <div class="demo" id="demo-lock" data-demo="lock"></div>
+          <figure class="shots">
+            <img src="assets/img/shots/lock-timed.webp" width="600" height="1333" loading="lazy" alt="A lock screen for the group Time wasters, showing when the lock ends and the time left." data-caption="Locked by the clock.">
+            <img src="assets/img/shots/lock-type.webp" width="600" height="1333" loading="lazy" alt="A lock screen that says Locked while you are on a task slot." data-caption="Locked while a task slot runs.">
+            <img src="assets/img/shots/lock-strict.webp" width="600" height="1333" loading="lazy" alt="A strict lock screen with no way past." data-caption="A strict lock.">
+            <img src="assets/img/shots/focus-settings-locks.webp" width="600" height="1333" loading="lazy" alt="Focus settings for locked groups." data-caption="Locked groups in Settings.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>A lock you can break, and one you cannot</h3>
+          <p>An ordinary lock can be broken: tap Break the lock, wait 30 seconds and type a sentence. A strict lock has no way past, and it cannot be changed while it holds. So that it can never take your whole day, the app refuses a strict lock that would hold for more than 12 hours in a row, or leave less than 2 free hours in any day.</p>
+          <p>Locked apps are greyed in the list of all apps, or hidden while the lock holds if you prefer.</p>
+        </article>
+
+        <article class="step" data-step>
+          <h3>The strong lock, if you want it everywhere</h3>
+          <p>Without it, a lock or a pause holds when you open an app from Dinacharya. The strong lock also holds an app opened from recent apps, a notification or another launcher. It needs two permissions, Usage access and Display over other apps, which Android makes you allow yourself. The app asks only when you save a lock or a pause.</p>
+          <p>The phone, emergency calls, Settings and the keyboard are never blocked. A strict lock is self-control, not a security wall: you can still change the home app or uninstall. The app says so plainly.</p>
+        </article>
+
+      </div>
+      <aside class="stage" aria-label="Screens from the app"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 5. QUIET -->
+<section class="chapter scene-afternoon" id="quiet" data-start="840" data-end="1110" aria-labelledby="quiet-h">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">2:00</p>
+      <div>
+        <h2 id="quiet-h">Quiet when it matters, and a record of your focus</h2>
+        <p class="lede">The library, a class and an exam hall all want a silent phone. The afternoon is also when you find out how much of a study slot you really gave to studying.</p>
+      </div>
+    </header>
+
+    <div class="chapter-body">
+      <div class="steps">
+
+        <article class="step" data-step>
+          <h3>Library mode</h3>
+          <p>With library mode on, every alarm of the app only vibrates, with no sound: the wake-up alarm, slot alarms, the bedtime question and the timers. The questions still appear on screen. Switch it on from Home and it stays on until you switch it off, or let it turn itself on at fixed hours on days you choose. A lock can follow it.</p>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Quiet mode sets the ringer for you</h3>
+          <p>Make rules that set the phone by themselves: Ring, Vibrate, Silent or Do Not Disturb, by the clock, while a kind of slot is on, or both. When rules overlap, the quietest one wins. When no rule holds any more, the phone goes back to how it was. Try three rules on the UPSC day.</p>
+          <div class="demo" id="demo-quiet" data-demo="quiet"></div>
+          <figure class="shots">
+            <img src="assets/img/shots/focus-settings-quiet.webp" width="600" height="1333" loading="lazy" alt="Library and Quiet mode settings." data-caption="Library mode and Quiet mode.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>See when you picked up the phone</h3>
+          <p>Phone use in slots is optional and part of Pro. It shows when you picked up the phone during a slot and how much of the slot you gave to the activity. Choose the apps that belong to an activity, such as a notes app for Study, and they do not count against you.</p>
+          <p>On the wallpaper, the slot you are in gets red marks where other phone use happened, and a line such as no phone use, focused 25 min. Reports keep the exact times of every stretch.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/focus-settings-use.webp" width="600" height="1333" loading="lazy" alt="Settings for phone use in slots, with the switch and the apps chosen for each activity." data-caption="Phone use in slots.">
+          </figure>
+        </article>
+
+      </div>
+      <aside class="stage" aria-label="Screens from the app"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 6. INSIGHTS -->
+<section class="chapter scene-dusk flip" id="insights" data-start="1110" data-end="1290" aria-labelledby="insights-h">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">6:30</p>
+      <div>
+        <h2 id="insights-h">See how the day really went</h2>
+        <p class="lede">At the end of the day the useful question is not what you planned but what happened. The report shows it plainly, from your own days, with no account and no internet.</p>
+      </div>
+    </header>
+
+    <div class="chapter-body">
+      <div class="steps">
+
+        <article class="step" data-step>
+          <h3>Today so far</h3>
+          <p>Insights shows your score and the parts it is made of. Below it, a ring of your time by activity type, and one row for each slot with the time worked, how much of it had an app in use and how much had none. Tap a slot to see each app, its breaks and the time its start was put off.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/03-insights.webp" width="600" height="1333" loading="lazy" alt="The Insights tab with the score, a ring chart of time by type and the slots so far." data-caption="Today so far.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>A score out of 100, with the working shown</h3>
+          <p>Plan kept counts for 40, Focus for 35 and Sleep for 25. A slot you kept counts in full, a changed one counts half, and one you took off or did not answer counts zero. A part that cannot be measured, such as focus without usage access, is left out and the others are scaled up. It is never counted as a zero.</p>
+          <div class="demo" id="demo-score" data-demo="score"></div>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Goals that belong to a slot</h3>
+          <p>A goal is tied to one slot of your routine: two hours of Answer writing, not two hours of Study. It fills as the slot's kept time adds up, and a streak counts the days in a row you reached it. Give a goal its own to-do list, and the same ticks show on Home, in Insights and on the wallpaper. Goals can repeat daily, every other day, on chosen days, or for one day only.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/insights-new-goal.webp" width="600" height="1333" loading="lazy" alt="The new goal sheet, where you choose a slot, a daily amount and how it repeats." data-caption="A new goal.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Every day saved, and any day as a PDF</h3>
+          <p>When a day ends, its report is saved on your phone. It shows every slot as kept, changed, skipped, no answer or not tracked, phone use by hour laid over your plan, your top five apps, sleep planned against actual, and suggestions. The suggestions come from plain rules on your own days, such as a slot you take off three times or phone use in the hour before bed. No AI service is involved.</p>
+          <p>Free shows today's report with its PDF. Pro keeps every saved day and adds the week view and the slot-by-slot analysis.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/performance.webp" width="600" height="1333" loading="lazy" alt="Performance and reports: today, week and days." data-caption="Performance and reports.">
+            <img src="assets/img/shots/report-yesterday.webp" width="600" height="1333" loading="lazy" alt="A saved day report with its score and slot analysis." data-caption="A saved day.">
+          </figure>
+        </article>
+
+      </div>
+      <aside class="stage" aria-label="Screens from the app"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 7. YOURS -->
+<section class="chapter scene-night" id="yours" data-start="1290" data-end="1380" aria-labelledby="yours-h">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">9:30</p>
+      <div>
+        <h2 id="yours-h">Yours: your language, your colours, your Drive</h2>
+        <p class="lede">Your routine, answers and reports stay on your phone. The rest of the evening is about making the app feel like yours.</p>
+      </div>
+    </header>
+
+    <div class="chapter-body">
+      <div class="steps">
+
+        <article class="step" data-step>
+          <h3>In fifteen languages</h3>
+          <p>English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic, which reads from right to left. The change shows at once. Times and dates stay in 0 to 9, so a schedule reads the same everywhere, and the names of your slots stay exactly as you typed them. These are the real words from the Now card.</p>
+          <div class="demo" id="demo-lang" data-demo="lang"></div>
+          <figure class="shots">
+            <img src="assets/img/shots/settings-language.webp" width="600" height="1333" loading="lazy" alt="The language sheet, from an earlier build that had seven languages." data-caption="The language sheet.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Dark or light, your choice</h3>
+          <p>App colours are Graphite and Amber for dark, White and Black for light, or System default to follow your phone. The wallpaper has its own Light, Night and Auto look, so the home screen can differ from the dashboard.</p>
+          <div class="demo" id="demo-look" data-demo="look"></div>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Back up like WhatsApp</h3>
+          <p>Sign in with Google and back up daily, weekly or monthly to a private space in your own Google Drive. The app cannot see your other Drive files. On a new phone, restore in a tap. Nothing is sent to the developer.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/04-backup.webp" width="600" height="1333" loading="lazy" alt="The Backup tab with a button to back up to Google Drive." data-caption="Backup to your own Drive.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Invite a friend, and both of you get Pro days</h3>
+          <p>Your code and one Share button. A friend who enters it gets 7 days of Pro at once. You get 7 days for each of your first four friends and 3 days for each of the next six, 46 in all, once the friend has opened the app on two different days. The app shows this schedule before you share.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/invite.webp" width="600" height="1333" loading="lazy" alt="The Invite friends screen with your code and a Share button." data-caption="Invite friends.">
+          </figure>
+        </article>
+
+        <article class="step" data-step>
+          <h3>Set up only what you choose</h3>
+          <p>The first time you open the app it asks what you want it to do, and nothing else. Five features are offered: Day alarms, Phone use and app limits, Pause and lock apps, Home screen and wallpaper, and Quiet phone. Under each one it lists, in plain words, what your phone will be asked to allow. Skip any page with Not now.</p>
+          <p>Settings also has a Feature guide that explains each feature in plain words and how to set it up, with a button under each one that opens the right place. If something goes wrong, Help can email a problem report to the developer, and Send feedback opens your email app with the address filled in. Nothing is sent unless you press send there.</p>
+          <figure class="shots">
+            <img src="assets/img/shots/setup-picked.webp" width="600" height="1333" loading="lazy" alt="The first-run feature chooser with two features ticked." data-caption="Choose what Dinacharya does.">
+            <img src="assets/img/shots/tour-2.webp" width="600" height="1333" loading="lazy" alt="A page of the first-run tour." data-caption="The short tour.">
+          </figure>
+        </article>
+
+      </div>
+      <aside class="stage" aria-label="Screens from the app"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 8. FREE AND PRIVATE -->
+<section class="finale scene-sleep" id="free" data-start="1380" data-end="1500" aria-labelledby="free-h">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="clock-num" aria-hidden="true">11:00</p>
+      <div>
+        <h2 id="free-h">Free to start, private by design</h2>
+        <p class="lede">Free keeps the home screen, alarms, to-dos and today's report. Pro unlocks the deeper parts. To try Pro first, watch three short videos and everything in it opens for a day, then goes back.</p>
+      </div>
+    </header>
+
+    <div class="free-grid">
+      <div class="compare" role="table" aria-label="Free and Pro, side by side">
+        <div class="cmp-head" role="row"><span role="columnheader">What you get</span><span role="columnheader">Free</span><span role="columnheader">Pro</span></div>
+        <div class="cmp-group" role="rowgroup">
+          <div class="cmp-row" role="row"><span role="cell">Home screen and live wallpaper of your day</span><span role="cell" class="yes" aria-label="Included">&#10003;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Slot alarms that ask, wake-up alarm, finish early, breaks, library mode</span><span role="cell" class="yes" aria-label="Included">&#10003;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">To-do list for every slot, with repeats</span><span role="cell" class="yes" aria-label="Included">&#10003;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Backup to your own Google Drive</span><span role="cell" class="yes" aria-label="Included">&#10003;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Today's report, with a PDF</span><span role="cell" class="yes" aria-label="Included">&#10003;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Every saved day, the week view, slot-by-slot analysis, habit cards</span><span role="cell" class="no" aria-label="Not included">&ndash;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Goals for a slot, with their own to-dos and streaks</span><span role="cell" class="no" aria-label="Not included">&ndash;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Apps with a pause before they open</span><span role="cell">1 app</span><span role="cell">Any number</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Strict pauses, daily limits, playful pauses</span><span role="cell" class="no" aria-label="Not included">&ndash;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Locks for a time</span><span role="cell">1 lock, 1 app</span><span role="cell">Groups of apps, as many as you like</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Strict locks that cannot be broken</span><span role="cell" class="no" aria-label="Not included">&ndash;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Phone use in slots</span><span role="cell" class="no" aria-label="Not included">&ndash;</span><span role="cell" class="yes" aria-label="Included">&#10003;</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Routines</span><span role="cell">One routine</span><span role="cell">Weekday, weekend and one-day routines</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Colour looks</span><span role="cell">The first look</span><span role="cell">All the looks</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Background behind the schedule</span><span role="cell">Simple</span><span role="cell">Simple, Day sky and Scenic</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Sleep screen: your day's report at night</span><span role="cell">Starry sky</span><span role="cell">Starry sky, Dusk hills and Aurora</span></div>
+          <div class="cmp-row" role="row"><span role="cell">Ads</span><span role="cell">A small ad on three dashboard screens</span><span role="cell">None</span></div>
+        </div>
+        <p class="fine">Pro is a monthly plan or one payment for life, through Google Play, which shows the current price. Cancel the monthly plan any time. Ads never appear on the home screen, alarms, pause or lock screens.</p>
+      </div>
+
+      <div class="private">
+        <h3>What leaves your phone</h3>
+        <ul class="plain">
+          <li>Your routine, answers and reports stay on the phone.</li>
+          <li>Your list of apps, your pauses and your phone-use time are read on the phone only.</li>
+          <li>Backup is optional and goes to your own Google Drive. Nothing is sent to the developer.</li>
+          <li>The free version shows ads, and Google AdMob collects what it needs to show them. Pro removes the ads.</li>
+          <li>Invites use a small server that holds invite codes and nothing else about you.</li>
+        </ul>
+        <h3>What the app does not ask for</h3>
+        <ul class="plain">
+          <li>No accessibility service.</li>
+          <li>No permission to see every app on the phone.</li>
+          <li>Display over other apps only if you use the strong lock.</li>
+        </ul>
+        <p class="fine">Read the full <a href="privacy/">privacy policy</a>.</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h3>Questions people ask</h3>
+      <details>
+        <summary>Can I go back to my old home screen?</summary>
+        <p>Yes, any time, in Android's Home app setting. Settings, Home screen, Change home app in Dinacharya takes you there too. Nothing is removed from your phone.</p>
+      </details>
+      <details>
+        <summary>Does a lock stop me from calling someone?</summary>
+        <p>No. The phone, emergency calls, Settings, permission screens and the keyboard are never covered, so you can always call, undo a setting or uninstall.</p>
+      </details>
+      <details>
+        <summary>Why does it ask for permissions?</summary>
+        <p>Only for the features you choose. Notifications and exact alarms are for slot alarms. Usage access is for phone use and daily limits. Display over other apps is for the strong lock. Do Not Disturb access is for Silent and Do Not Disturb quiet rules. Android makes you allow each one yourself, on its own screen.</p>
+      </details>
+      <details>
+        <summary>An alarm did not ring. What do I check?</summary>
+        <p>Open Settings, Alarms, and ring the test alarm. The checklist under it shows what Android still needs: exact alarms, the alarm screen over the lock screen, no battery limits and, on some phones, the maker's own background setting. Closing the app from App info with Force stop makes Android cancel its alarms, so open the app once after that.</p>
+      </details>
+      <details>
+        <summary>Which phones does it work on?</summary>
+        <p>Android 8.0 or newer. Phone makers differ in how they treat background apps, so the setup has a step for your phone's own battery list.</p>
+      </details>
+      <details>
+        <summary>Who makes it?</summary>
+        <p>Code Avirata. Write to <span class="mail">codeavirata.support@gmail.com</span> with ideas, problems or questions.</p>
+      </details>
+    </div>
+
+    <div class="finale-cta">
+      <img src="assets/img/logo.svg" alt="" width="72" height="72">
+      <h3>Sleep is a slot too.</h3>
+      <p>Get Dinacharya Minimalist Launcher and set your first day tonight.</p>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener"><img src="assets/img/google-play-badge.png" width="420" height="136" alt="Get it on Google Play"></a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <a class="brand brand-light" href="#top"><img src="assets/img/logo.svg" alt="" width="34" height="34"><span>Dinacharya</span></a>
-      <p>Your day, in slots. Your phone, in rhythm.</p>
-    </div>
-    <nav aria-label="Product"><h3>Product</h3><a href="#try-day">Try a day</a><a href="#features">Features</a><a href="#how-it-works">How a slot works</a><a href="#get-app">Get the app</a></nav>
-    <nav aria-label="Privacy"><h3>Ethos and privacy</h3><a href="privacy/">Privacy policy</a><a href="privacy/#what-the-app-uses-and-why">What the app uses</a><a href="privacy/#what-i-do-not-do">What I do not do</a></nav>
-    <nav aria-label="Languages"><h3>Languages</h3><a href="#languages">English, हिन्दी, मराठी</a><a href="#languages">বাংলা, தமிழ், తెలుగు</a><a href="#languages">ગુજરાતી, العربية, and 6 more</a></nav>
-    <nav aria-label="Contact"><h3>Contact</h3><a href="mailto:codeavirata.support@gmail.com">codeavirata.support@gmail.com</a><a href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener">Google Play page</a></nav>
+<footer class="foot scene-sleep">
+  <div class="wrap foot-in">
+    <p>&copy; 2026 Dinacharya Minimalist Launcher. Developed by Code Avirata.</p>
+    <p><a href="privacy/">Privacy policy</a> <span aria-hidden="true">&nbsp;</span> <span class="mail">codeavirata.support@gmail.com</span></p>
+    <p class="fine">The app named Reels in the pause and lock screens is made up for these pictures.</p>
   </div>
-  <div class="wrap foot-base"><p>© 2026 Code Avirata. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
 </footer>
 
+<script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
