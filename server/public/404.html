@@ -4,22 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found</title>
+<meta name="description" content="This page is not here.">
+<meta name="theme-color" content="#FAF7F2">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1F1D">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/doc.css">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="/" aria-label="Dinacharya Minimalist Launcher, home"><img src="/assets/img/logo.svg" alt="" width="34" height="34"><span>Dinacharya</span></a>
-    <a class="back" href="/">Back to the app page</a>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="head" id="top">
+  <div class="head-in">
+    <a class="brand" href="/" aria-label="Dinacharya Launcher, back to the top" data-testid="nav-brand">
+      <img src="/assets/img/logo.svg" alt="" width="34" height="34">
+      <span>Dinacharya</span>
+    </a>
+    <nav class="links" aria-label="Page sections">
+      <a href="/#about" data-testid="nav-link-about">About</a>
+      <a href="/#try-day" data-testid="nav-link-try-a-day">Try a day</a>
+      <a href="/#features" data-testid="nav-link-features">Features</a>
+      <a href="/#how-it-works" data-testid="nav-link-rhythm">How a slot works</a>
+      <a href="/#languages" data-testid="nav-link-languages">Languages</a>
+      <a href="/#faq" data-testid="nav-link-faq">FAQ</a>
+      <a href="/privacy/" data-testid="nav-link-privacy">Privacy</a>
+    </nav>
+    <a class="pill pill-dark head-cta" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener" data-testid="nav-cta-google-play">Get on Google Play</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open the menu" data-testid="nav-menu-button"><span></span><span></span><span></span></button>
   </div>
+  <nav class="drawer" id="drawer" aria-label="Menu" hidden>
+    <a href="/#about">About</a>
+    <a href="/#try-day">Try a day</a>
+    <a href="/#features">Features</a>
+    <a href="/#how-it-works">How a slot works</a>
+    <a href="/#languages">Languages</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/privacy/">Privacy</a>
+    <a class="pill pill-dark" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener">Get on Google Play</a>
+  </nav>
 </header>
-<main>
-  <h1>This page is not here</h1>
-  <p>The address may have a typo, or the page has moved. The app page has everything: what Dinacharya Minimalist Launcher does, with pictures, and the link to Google Play.</p>
-  <p><a href="/">Go to the app page</a></p>
+
+<main id="main">
+<section class="wrap lost">
+<p class="over">Page not found</p>
+<h1>This page is not here</h1>
+<p>The address may have a typo, or the page has moved. The app page has everything: what Dinacharya Launcher does, and the link to Google Play.</p>
+<p><a class="pill pill-dark" href="/">Go to the app page</a></p>
+</section>
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand brand-light" href="/"><img src="/assets/img/logo.svg" alt="" width="34" height="34"><span>Dinacharya</span></a>
+      <p>Your day, in slots. Your phone, in rhythm.</p>
+    </div>
+    <nav aria-label="Product"><h3>Product</h3><a href="/#try-day">Try a day</a><a href="/#features">Features</a><a href="/#how-it-works">How a slot works</a><a href="/#get-app">Get the app</a></nav>
+    <nav aria-label="Privacy"><h3>Ethos and privacy</h3><a href="/privacy/">Privacy policy</a><a href="/privacy/#what-the-app-uses-and-why">What the app uses</a><a href="/privacy/#what-i-do-not-do">What I do not do</a></nav>
+    <nav aria-label="Languages"><h3>Languages</h3><a href="/#languages">English, हिन्दी, मराठी</a><a href="/#languages">বাংলা, தமிழ், తెలుగు</a><a href="/#languages">ગુજરાતી, العربية, and 6 more</a></nav>
+    <nav aria-label="Contact"><h3>Contact</h3><a href="mailto:codeavirata.support@gmail.com">codeavirata.support@gmail.com</a><a href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener">Google Play page</a></nav>
+  </div>
+  <div class="wrap foot-base"><p>© 2026 Code Avirata. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+
+<script src="/assets/site.js"></script>
 </body>
 </html>

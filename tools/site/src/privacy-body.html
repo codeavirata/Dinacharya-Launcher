@@ -1,0 +1,88 @@
+<h1>Dinacharya Minimalist Launcher: privacy policy</h1>
+<p class="muted">App: Dinacharya Minimalist Launcher (package <code>app.dinacharya.launcher</code>) · Developer: Code Avirata · Last updated: 9 December 2026</p>
+
+<p>Dinacharya Minimalist Launcher is an Android app that works as a minimal home screen (a launcher) with no apps on it, shows your
+daily routine as the home screen itself (through a live wallpaper that comes with the app and draws your routine on the phone), rings alarms for the slots of your day and writes daily reports. This page says
+what the app does with information, in plain words.</p>
+
+<h2 id="the-short-version">The short version</h2>
+<ul>
+  <li>Your routine, your alarm answers, your reports and your phone-use figures stay on your phone.</li>
+  <li>The home screen reads which apps are installed on your phone only to show them to you. That list is never sent anywhere.</li>
+  <li>I have no account system of my own, and I cannot see what is in your app. The one thing I run is a small invite server. Your phone talks to it only if you open <em>Invite friends</em> or use an invite code, and then it sends only IDs, never your name, your email or anything from your routine (see &ldquo;Invites&rdquo; below).</li>
+  <li>If you choose to sign in with Google and back up, a copy goes to a private space in <em>your own</em> Google Drive.</li>
+  <li>The free version shows small ads served by Google AdMob, and optional video ads you can watch to try Pro features for a while (three videos open all the Pro features for a day). Having Dinacharya Pro (monthly or lifetime) removes them.</li>
+</ul>
+
+<h2 id="what-the-app-uses-and-why">What the app uses, and why</h2>
+<div class="table-wrap"><table>
+  <tr><th>Information</th><th>What it is used for</th><th>Where it goes</th></tr>
+  <tr><td>Your routine: slot names, times, notes, goals, settings</td><td>Showing your day on the home screen, ringing alarms, reports</td><td>Stored on your phone only (unless you turn on backup, see below)</td></tr>
+  <tr><td>Your answers at alarms and the reports built from them (kept, changed, taken off, no answer, score)</td><td>Reports, streaks, suggestions and PDFs</td><td>Stored on your phone only (unless you turn on backup)</td></tr>
+  <tr><td>Phone use: which apps were in front of you and for how long (needs the &ldquo;Usage access&rdquo; permission that you grant in Android settings)</td><td>Phone time on the home screen and in reports</td><td>Read and used on your phone. Not sent to the developer. If you turn on backup, the saved reports (which include the names of the apps you used most) are part of your backup in your own Drive.</td></tr>
+  <tr><td>The apps installed on your phone (their names and launch entries), read through Android&rsquo;s home-screen interface, which needs no special permission</td><td>Showing the list of all apps, searching it, opening an app you tap, and applying the pauses you chose</td><td>Used on your phone only. Not sent to the developer or to anyone else. Your own choices (hidden apps, shortcuts, pause rules, locked groups) and the number of times you went back or opened an app after a pause are kept on your phone and, if you turn on backup, are part of your backup in your own Drive.</td></tr>
+  <tr><td>Your Google account name and email (only if you sign in)</td><td>Showing who is signed in and saving your backup</td><td>Handled by Google sign-in. Not sent to the developer. (A one-way hash of your Google account&rsquo;s ID number is used for invites, see below.)</td></tr>
+  <tr><td>Anonymous usage numbers: a few counted events (setup finished, Pro page opened, Pro bought) and the device details listed under &ldquo;Anonymous usage numbers&rdquo;</td><td>Seeing whether the app works for people, and improving it</td><td>Sent to Google Firebase Analytics. Can be turned off in Settings. Contains no routine, app or personal content.</td></tr>
+  <tr><td>Invite IDs (only if you open <em>Invite friends</em> or use an invite code): a random ID made when the app is installed, a one-way hash of your phone&rsquo;s Android ID, and, if you are signed in with Google, a one-way hash of your Google account&rsquo;s ID number</td><td>Keeping your invite code the same after you reinstall the app, giving the free Pro days once to you and once to your friend, and stopping one person from claiming them again and again</td><td>Sent to my invite server, which runs on Cloudflare, and kept there. The Android ID and the Google ID are turned into hashes on your phone first. The ID itself, your name and your email are never sent. See &ldquo;Invites&rdquo; below.</td></tr>
+  <tr><td>A backup file (only if you turn it on)</td><td>Restoring your data on a new phone</td><td>Your own Google Drive, in the private app space that other apps and the Drive file list cannot see. One file; each backup replaces the last.</td></tr>
+  <tr><td>Advertising information (free version only)</td><td>Showing ads, measuring them, preventing fraud</td><td>Google AdMob. See &ldquo;Ads&rdquo; below. The invite IDs are not given to AdMob.</td></tr>
+  <tr><td>Purchase status (Dinacharya Pro)</td><td>Knowing whether to show ads and unlock the Pro features</td><td>Google Play handles the payment and the monthly renewal. The app only learns whether you own Pro (a lifetime purchase, or a monthly plan that is running). I never receive your card or payment details.</td></tr>
+  <tr><td>Problem notes</td><td>If the app has a problem it writes a short note so you can copy it and send it to me</td><td>Stored on your phone. It is shared only if you choose to copy and send it.</td></tr>
+</table></div>
+
+<h2 id="quiet-mode-do-not-disturb">Quiet mode (Do Not Disturb)</h2>
+<p>Quiet mode is optional. If you use it, the app asks you to allow &ldquo;Do Not Disturb access&rdquo; in Android settings. It uses this only to switch your phone&rsquo;s Do Not Disturb on and off during the slots you choose. The app never reads your notifications, their content or who sent them. You can turn Quiet mode off, or take the access away in Android settings, at any time.</p>
+
+<h2 id="google-sign-in-and-drive-backup">Google sign-in and Drive backup</h2>
+<p>Signing in is optional. When you sign in, the app asks Google for permission to use the app&rsquo;s own hidden
+space in your Drive (<code>drive.appdata</code>) and to read your name, your email and your account&rsquo;s ID number. It cannot see or change any other file in your Drive.
+The backup contains your routines, activity types, goals, notes, settings, your home screen choices, alarm answers and day reports. You can
+sign out in the app at any time. To delete the backup, open Google Drive on the web, go to
+<em>Settings &gt; Manage apps</em>, find Dinacharya Minimalist Launcher and choose <em>Delete hidden app data</em>. You can also remove
+the app&rsquo;s access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+<h2 id="invites">Invites</h2>
+<p>Invites are optional. If you open <em>Invite friends</em>, use an invite code or install through a friend&rsquo;s invite link, the app sends my invite server (hosted on Cloudflare) a random ID made when the app was installed, a one-way hash of your phone&rsquo;s Android ID and, if you are signed in with Google, a one-way hash of your Google account&rsquo;s ID number, together with the invite code. The server keeps only those hashes, the invite codes and which code a friend used. It never receives your name, your email or anything from your routine, and none of it is given to AdMob or used for ads. The hashes let your invite code stay the same after a reinstall and stop one person from claiming a reward more than once.</p>
+<p>To have your invite records removed, email me at the address under &ldquo;Contact&rdquo; with your invite code.</p>
+
+<h2 id="usage">Anonymous usage numbers</h2>
+<p>The app uses Firebase Analytics (Google) to count a few things, so I can see whether the app is working for people: that the setup was
+finished, that the Pro page was opened, and that Pro was bought (monthly or lifetime). It does not send what you write, the names of your
+routines, slots, groups or apps, your times, or your Google account. Firebase also receives what it needs to count anonymous users and
+sessions: an app-instance ID made by Firebase for this install, your phone&rsquo;s model and Android version, the app version, your country and
+language. The advertising ID is not used for this. It is on from the start and you can turn it off at any time in Settings, with the switch <em>Share anonymous usage numbers</em>. Google&rsquo;s notice is at
+<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+<h2 id="ads">Ads</h2>
+<p>The free version shows a small banner ad on the dashboard&rsquo;s Home, Insights and Performance screens, never on the home
+screen, the list of all apps, the alarm screen, the pause and lock screens or in a PDF. If you choose to, you can also watch
+short video ads to try Pro features for a while; a video is only ever shown when you tap the button for it. Ads are provided by Google AdMob. AdMob may collect and use your device&rsquo;s advertising ID, IP address,
+interactions with ads and diagnostic information, to show and measure ads and to prevent fraud. In the European
+Economic Area, the United Kingdom and some other places the app first shows Google&rsquo;s consent form, and you can change your
+choice later under <em>Settings &gt; Ad privacy choices</em>. You can reset or delete your advertising ID in Android
+settings (<em>Settings &gt; Privacy &gt; Ads</em>). Google&rsquo;s own notice is at
+<a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>. Dinacharya Pro removes
+the ads. The app does not give AdMob your invite IDs.</p>
+
+<h2 id="what-i-do-not-do">What I do not do</h2>
+<ul>
+  <li>I do not sell your information.</li>
+  <li>I do not read your messages, contacts, photos, files or location. The app does not ask for those permissions.</li>
+  <li>The app does not use an accessibility service and does not look inside other apps. A &ldquo;pause&rdquo; is a screen in the app&rsquo;s own home screen, shown before it opens an app you chose; you can always open the app after a few seconds. In Pro it can ask a quick sum, a sentence to type, slow breaths or why you are opening the app; the answers are checked on the phone and are not saved or sent anywhere.</li>
+  <li>The optional <strong>Strong lock</strong> works only after you allow the two permissions it needs, and you can switch it off in Settings. When it is working, a small service on your phone checks which app is in front (through the Usage access you gave) and, only if it is an app you locked or paused, shows the lock or pause screen over it (through &ldquo;Display over other apps&rdquo;, which you allow in Android settings). It compares only the app&rsquo;s name with your own list on the phone and then forgets it. Nothing is saved or sent, and the phone, Settings and system screens are never covered. You can turn it off, or take either permission away, at any time.</li>
+  <li>I do not use your routine or phone-use data for advertising. The ads come from Google and do not use what is inside the app.</li>
+</ul>
+
+<h2 id="keeping-and-deleting-your-data">Keeping and deleting your data</h2>
+<p>Data on your phone stays until you delete it in the app or uninstall the app. Uninstalling removes the app&rsquo;s data from the phone,
+but not a backup you made in your Drive (delete that as described above), and not the invite records on my server (delete those as described under &ldquo;Invites&rdquo;).</p>
+
+<h2 id="children">Children</h2>
+<p>Dinacharya Minimalist Launcher is not meant for children under 13, and I do not knowingly collect information from them.</p>
+
+<h2 id="changes">Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Home page: <a href="https://codeavirata.github.io/Dinacharya/">codeavirata.github.io/Dinacharya</a></p>
+<p>Code Avirata &middot; <a href="mailto:codeavirata.support@gmail.com"><strong>codeavirata.support@gmail.com</strong></a></p>

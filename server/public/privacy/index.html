@@ -3,28 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dinacharya Minimalist Launcher privacy policy</title>
+<title>Dinacharya Launcher privacy policy</title>
 <meta name="description" content="What Dinacharya Minimalist Launcher does with information, in plain words. Your routine and reports stay on your phone.">
-<meta name="theme-color" content="#0B1F1D">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/doc.css">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="../" aria-label="Dinacharya Minimalist Launcher, home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>Dinacharya</span></a>
-    <a class="back" href="../">Back to the app page</a>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="head" id="top">
+  <div class="head-in">
+    <a class="brand" href="../" aria-label="Dinacharya Launcher, back to the top" data-testid="nav-brand">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      <span>Dinacharya</span>
+    </a>
+    <nav class="links" aria-label="Page sections">
+      <a href="../#about" data-testid="nav-link-about">About</a>
+      <a href="../#try-day" data-testid="nav-link-try-a-day">Try a day</a>
+      <a href="../#features" data-testid="nav-link-features">Features</a>
+      <a href="../#how-it-works" data-testid="nav-link-rhythm">How a slot works</a>
+      <a href="../#languages" data-testid="nav-link-languages">Languages</a>
+      <a href="../#faq" data-testid="nav-link-faq">FAQ</a>
+      <a href="./" data-testid="nav-link-privacy">Privacy</a>
+    </nav>
+    <a class="pill pill-dark head-cta" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener" data-testid="nav-cta-google-play">Get on Google Play</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open the menu" data-testid="nav-menu-button"><span></span><span></span><span></span></button>
   </div>
+  <nav class="drawer" id="drawer" aria-label="Menu" hidden>
+    <a href="../#about">About</a>
+    <a href="../#try-day">Try a day</a>
+    <a href="../#features">Features</a>
+    <a href="../#how-it-works">How a slot works</a>
+    <a href="../#languages">Languages</a>
+    <a href="../#faq">FAQ</a>
+    <a href="./">Privacy</a>
+    <a class="pill pill-dark" href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener">Get on Google Play</a>
+  </nav>
 </header>
-<main>
+
+<main id="main">
+<section class="doc-head"><div class="wrap">
+<p class="over">Privacy policy</p>
 <h1>Dinacharya Minimalist Launcher: privacy policy</h1>
 <p class="muted">App: Dinacharya Minimalist Launcher (package <code>app.dinacharya.launcher</code>) · Developer: Code Avirata · Last updated: 9 December 2026</p>
-
+</div></section>
+<div class="wrap doc-grid">
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#the-short-version" data-testid="toc-the-short-version">The short version</a></li><li><a href="#what-the-app-uses-and-why" data-testid="toc-what-the-app-uses-and-why">What the app uses, and why</a></li><li><a href="#quiet-mode-do-not-disturb" data-testid="toc-quiet-mode-do-not-disturb">Quiet mode (Do Not Disturb)</a></li><li><a href="#google-sign-in-and-drive-backup" data-testid="toc-google-sign-in-and-drive-backup">Google sign-in and Drive backup</a></li><li><a href="#invites" data-testid="toc-invites">Invites</a></li><li><a href="#usage" data-testid="toc-usage">Anonymous usage numbers</a></li><li><a href="#ads" data-testid="toc-ads">Ads</a></li><li><a href="#what-i-do-not-do" data-testid="toc-what-i-do-not-do">What I do not do</a></li><li><a href="#keeping-and-deleting-your-data" data-testid="toc-keeping-and-deleting-your-data">Keeping and deleting your data</a></li><li><a href="#children" data-testid="toc-children">Children</a></li><li><a href="#changes" data-testid="toc-changes">Changes</a></li><li><a href="#contact" data-testid="toc-contact">Contact</a></li></ol></nav>
+<article class="doc" data-testid="privacy-policy">
 <p>Dinacharya Minimalist Launcher is an Android app that works as a minimal home screen (a launcher) with no apps on it, shows your
 daily routine as the home screen itself (through a live wallpaper that comes with the app and draws your routine on the phone), rings alarms for the slots of your day and writes daily reports. This page says
 what the app does with information, in plain words.</p>
 
-<h2>The short version</h2>
+<h2 id="the-short-version">The short version</h2>
 <ul>
   <li>Your routine, your alarm answers, your reports and your phone-use figures stay on your phone.</li>
   <li>The home screen reads which apps are installed on your phone only to show them to you. That list is never sent anywhere.</li>
@@ -33,7 +64,7 @@ what the app does with information, in plain words.</p>
   <li>The free version shows small ads served by Google AdMob, and optional video ads you can watch to try Pro features for a while (three videos open all the Pro features for a day). Having Dinacharya Pro (monthly or lifetime) removes them.</li>
 </ul>
 
-<h2>What the app uses, and why</h2>
+<h2 id="what-the-app-uses-and-why">What the app uses, and why</h2>
 <div class="table-wrap"><table>
   <tr><th>Information</th><th>What it is used for</th><th>Where it goes</th></tr>
   <tr><td>Your routine: slot names, times, notes, goals, settings</td><td>Showing your day on the home screen, ringing alarms, reports</td><td>Stored on your phone only (unless you turn on backup, see below)</td></tr>
@@ -49,10 +80,10 @@ what the app does with information, in plain words.</p>
   <tr><td>Problem notes</td><td>If the app has a problem it writes a short note so you can copy it and send it to me</td><td>Stored on your phone. It is shared only if you choose to copy and send it.</td></tr>
 </table></div>
 
-<h2>Quiet mode (Do Not Disturb)</h2>
+<h2 id="quiet-mode-do-not-disturb">Quiet mode (Do Not Disturb)</h2>
 <p>Quiet mode is optional. If you use it, the app asks you to allow &ldquo;Do Not Disturb access&rdquo; in Android settings. It uses this only to switch your phone&rsquo;s Do Not Disturb on and off during the slots you choose. The app never reads your notifications, their content or who sent them. You can turn Quiet mode off, or take the access away in Android settings, at any time.</p>
 
-<h2>Google sign-in and Drive backup</h2>
+<h2 id="google-sign-in-and-drive-backup">Google sign-in and Drive backup</h2>
 <p>Signing in is optional. When you sign in, the app asks Google for permission to use the app&rsquo;s own hidden
 space in your Drive (<code>drive.appdata</code>) and to read your name, your email and your account&rsquo;s ID number. It cannot see or change any other file in your Drive.
 The backup contains your routines, activity types, goals, notes, settings, your home screen choices, alarm answers and day reports. You can
@@ -69,11 +100,10 @@ the app&rsquo;s access at <a href="https://myaccount.google.com/permissions">mya
 finished, that the Pro page was opened, and that Pro was bought (monthly or lifetime). It does not send what you write, the names of your
 routines, slots, groups or apps, your times, or your Google account. Firebase also receives what it needs to count anonymous users and
 sessions: an app-instance ID made by Firebase for this install, your phone&rsquo;s model and Android version, the app version, your country and
-language. The advertising ID is not used for this. It is on from the start and you can turn it off at any time under <em>Settings &gt; Support &gt;
-Share anonymous usage numbers</em>. Google&rsquo;s notice is at
+language. The advertising ID is not used for this. It is on from the start and you can turn it off at any time in Settings, with the switch <em>Share anonymous usage numbers</em>. Google&rsquo;s notice is at
 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
 
-<h2>Ads</h2>
+<h2 id="ads">Ads</h2>
 <p>The free version shows a small banner ad on the dashboard&rsquo;s Home, Insights and Performance screens, never on the home
 screen, the list of all apps, the alarm screen, the pause and lock screens or in a PDF. If you choose to, you can also watch
 short video ads to try Pro features for a while; a video is only ever shown when you tap the button for it. Ads are provided by Google AdMob. AdMob may collect and use your device&rsquo;s advertising ID, IP address,
@@ -84,7 +114,7 @@ settings (<em>Settings &gt; Privacy &gt; Ads</em>). Google&rsquo;s own notice is
 <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>. Dinacharya Pro removes
 the ads. The app does not give AdMob your invite IDs.</p>
 
-<h2>What I do not do</h2>
+<h2 id="what-i-do-not-do">What I do not do</h2>
 <ul>
   <li>I do not sell your information.</li>
   <li>I do not read your messages, contacts, photos, files or location. The app does not ask for those permissions.</li>
@@ -93,19 +123,37 @@ the ads. The app does not give AdMob your invite IDs.</p>
   <li>I do not use your routine or phone-use data for advertising. The ads come from Google and do not use what is inside the app.</li>
 </ul>
 
-<h2>Keeping and deleting your data</h2>
+<h2 id="keeping-and-deleting-your-data">Keeping and deleting your data</h2>
 <p>Data on your phone stays until you delete it in the app or uninstall the app. Uninstalling removes the app&rsquo;s data from the phone,
 but not a backup you made in your Drive (delete that as described above), and not the invite records on my server (delete those as described under &ldquo;Invites&rdquo;).</p>
 
-<h2>Children</h2>
+<h2 id="children">Children</h2>
 <p>Dinacharya Minimalist Launcher is not meant for children under 13, and I do not knowingly collect information from them.</p>
 
-<h2>Changes</h2>
+<h2 id="changes">Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with a new date.</p>
 
-<h2>Contact</h2>
+<h2 id="contact">Contact</h2>
 <p>Home page: <a href="https://codeavirata.github.io/Dinacharya/">codeavirata.github.io/Dinacharya</a></p>
 <p>Code Avirata &middot; <a href="mailto:codeavirata.support@gmail.com"><strong>codeavirata.support@gmail.com</strong></a></p>
+</article>
+</div>
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand brand-light" href="../"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>Dinacharya</span></a>
+      <p>Your day, in slots. Your phone, in rhythm.</p>
+    </div>
+    <nav aria-label="Product"><h3>Product</h3><a href="../#try-day">Try a day</a><a href="../#features">Features</a><a href="../#how-it-works">How a slot works</a><a href="../#get-app">Get the app</a></nav>
+    <nav aria-label="Privacy"><h3>Ethos and privacy</h3><a href="./">Privacy policy</a><a href="./#what-the-app-uses-and-why">What the app uses</a><a href="./#what-i-do-not-do">What I do not do</a></nav>
+    <nav aria-label="Languages"><h3>Languages</h3><a href="../#languages">English, हिन्दी, मराठी</a><a href="../#languages">বাংলা, தமிழ், తెలుగు</a><a href="../#languages">ગુજરાતી, العربية, and 6 more</a></nav>
+    <nav aria-label="Contact"><h3>Contact</h3><a href="mailto:codeavirata.support@gmail.com">codeavirata.support@gmail.com</a><a href="https://play.google.com/store/apps/details?id=app.dinacharya.launcher" rel="noopener">Google Play page</a></nav>
+  </div>
+  <div class="wrap foot-base"><p>© 2026 Code Avirata. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+
+<script src="../assets/site.js"></script>
 </body>
 </html>
