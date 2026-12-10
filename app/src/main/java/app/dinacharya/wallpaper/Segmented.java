@@ -18,6 +18,11 @@ final class Segmented extends LinearLayout {
     private Listener listener;
 
     Segmented(Context c, String[] labels) {
+        this(c, labels, Ui.fluid ? 44 : 40);
+    }
+
+    /** {@code itemDp} is the height of one part: the track is 8dp taller than that. */
+    Segmented(Context c, String[] labels, int itemDp) {
         super(c);
         setOrientation(LinearLayout.HORIZONTAL);
         int pad = Ui.dp(c, 4);
@@ -30,8 +35,8 @@ final class Segmented extends LinearLayout {
             t.setText(labels[i]);
             t.setGravity(Gravity.CENTER);
             t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-            t.setMinHeight(Ui.dp(c, Ui.fluid ? 44 : 40));
-            t.setMinimumHeight(Ui.dp(c, Ui.fluid ? 44 : 40));
+            t.setMinHeight(Ui.dp(c, itemDp));
+            t.setMinimumHeight(Ui.dp(c, itemDp));
             t.setPadding(Ui.dp(c, 6), 0, Ui.dp(c, 6), 0);
             t.setOnClickListener(v -> pick(index, true));
             items[i] = t;

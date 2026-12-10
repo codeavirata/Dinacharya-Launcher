@@ -586,10 +586,12 @@ final class SettingsPage extends Page {
         header("Home screen look");
         final Routine r = a.routine();
 
-        Segmented tabs = new Segmented(a, new String[]{Lang.tr("Look"), Lang.tr("Display"), Lang.tr("Sleep screen")});
+        Segmented tabs = new Segmented(a, new String[]{Lang.tr("Look"), Lang.tr("Display"), Lang.tr("Sleep screen")}, Ui.fluid ? 32 : 40);
         body.addView(tabs, Ui.wide(a, 4));
+        body.setClipToPadding(false);   // Fluid Horizon: the preview, the row of looks and the colours run from one edge of the screen to the other
         final LinearLayout lookBox = new LinearLayout(a);
         lookBox.setOrientation(LinearLayout.VERTICAL);
+        lookBox.setClipChildren(false);
         final LinearLayout displayBox = new LinearLayout(a);
         displayBox.setOrientation(LinearLayout.VERTICAL);
         final LinearLayout sleepBox = new LinearLayout(a);
@@ -605,53 +607,35 @@ final class SettingsPage extends Page {
             a.registerPreview(preview);
         }
         if (preview.getParent() != null) ((ViewGroup) preview.getParent()).removeView(preview);
-        DisplayMetrics dm = a.getResources().getDisplayMetrics();
-        int pw = Math.min((int) (dm.widthPixels * 0.42f), a.dp(190));
-        int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
-        if (Ui.fluid) {   // Fluid Horizon: the preview of your own day, on the page itself, and one quiet line saying what it is made of
-            LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 8);
+        if (Ui.fluid) {
+            lookFluid(lookBox, r);
+        } else {
+            preview.setElevation(a.dp(3));
+            preview.setClipToOutline(false);
+            preview.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
+            DisplayMetrics dm = a.getResources().getDisplayMetrics();
+            int pw = Math.min((int) (dm.widthPixels * 0.42f), a.dp(190));
+            int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
+            LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
             plp.gravity = Gravity.CENTER_HORIZONTAL;
             lookBox.addView(preview, plp);
-            liveCaption = Ui.label(a, lookCaption(), 13, Ui.MUTED, false);
-            LinearLayout.LayoutParams cap = Ui.wrap(a, 12);
+            LinearLayout.LayoutParams cap = Ui.wrap(a, 6);
             cap.gravity = Gravity.CENTER_HORIZONTAL;
-            lookBox.addView(liveCaption, cap);
-        } else {
-        LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
-        plp.gravity = Gravity.CENTER_HORIZONTAL;
-        lookBox.addView(preview, plp);
-        LinearLayout.LayoutParams cap = Ui.wrap(a, 6);
-        cap.gravity = Gravity.CENTER_HORIZONTAL;
-        lookBox.addView(Ui.label(a, "Live preview", 12, Ui.MUTED, false), cap);
-        }
+            lookBox.addView(Ui.label(a, "Live preview", 12, Ui.MUTED, false), cap);
 
-        // Fluid Horizon keeps these as plain parts of the page, each with a small title and no card; the other looks keep their cards
-        LinearLayout card = Ui.fluid ? quiet(lookBox, "Theme", 28) : Ui.section(a, lookBox, "Theme", null);
-        Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"});
-        themeSeg.pick(r.theme, false);
-        themeSeg.setListener(i -> {
-            r.theme = i;
-            a.persist();
-            rebuildSwatches();
-            a.previewChanged();
-        });
-        card.addView(themeSeg, Ui.wide(a, Ui.fluid ? 0 : 10));
-        LinearLayout colourHost = card;
-        if (Ui.fluid) {
-            colourHost = quiet(lookBox, "Colours", 26);
-        } else {
+            LinearLayout card = Ui.section(a, lookBox, "Theme", null);
+            Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"});
+            themeSeg.pick(r.theme, false);
+            themeSeg.setListener(i -> themeChosen(r, i));
+            card.addView(themeSeg, Ui.wide(a, 10));
             card.addView(Ui.label(a, "Colours", 13, Ui.MUTED, true), Ui.wrap(a, 16));
-        }
-        swatchBox = new LinearLayout(a);
-        swatchBox.setOrientation(LinearLayout.HORIZONTAL);
-        colourHost.addView(swatchBox, Ui.wide(a, Ui.fluid ? 0 : 6));
-        rebuildSwatches();
+            swatchBox = new LinearLayout(a);
+            swatchBox.setOrientation(LinearLayout.HORIZONTAL);
+            card.addView(swatchBox, Ui.wide(a, 6));
+            rebuildSwatches();
 
-        // The background behind the schedule: Simple and the two Fluid Horizon looks (free), Day sky and Scenic (Pro)
-        bgPicker = new BackgroundPicker(a, Ui.fluid ? quiet(lookBox, "Background", 26) : Ui.section(a, lookBox, "Background", null));
-        if (Ui.fluid) {   // the colours of the whole app are chosen here too, in Fluid Horizon
-            LinearLayout appCols = quiet(lookBox, null, 22);
-            row(appCols, Glyph.PALETTE, "App colours", null, coloursName(Ui.chosenColours(a)), V_PLAIN, () -> show(COLOURS));
+            // The background behind the schedule: Simple and the two Fluid Horizon looks (free), Day sky and Scenic (Pro)
+            bgPicker = new BackgroundPicker(a, Ui.section(a, lookBox, "Background", null));
         }
 
         // ---- Display: what the home screen shows, and its spacing
@@ -699,16 +683,162 @@ final class SettingsPage extends Page {
         a.addFooter(body);
     }
 
+    private void themeChosen(Routine r, int i) {
+        r.theme = i;
+        a.persist();
+        rebuildSwatches();
+        a.previewChanged();
+    }
+
     /**
-     * Fluid Horizon, Home screen look: a part of the page with a small title over it and no card around it, so the page is one calm column.
-     * Returns the part to add the content to; {@code title} may be null.
+     * Fluid Horizon, Home screen look: a part of the page with its small heading over it and no card around it, so the page is one calm
+     * column. Returns the part to add the content to; {@code title} may be null.
      */
     private LinearLayout quiet(LinearLayout page, String title, float topDp) {
-        if (title != null) page.addView(Ui.label(a, title, 14, Ui.INK, true), Ui.wide(a, topDp));
+        if (title != null) page.addView(Ui.eyebrow(a, title), Ui.wide(a, topDp));
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
-        page.addView(box, Ui.wide(a, title == null ? topDp : 10));
+        page.addView(box, Ui.wide(a, title == null ? topDp : 12));
         return box;
+    }
+
+    /**
+     * The Look part of Home screen look in Fluid Horizon, top to bottom: the live preview (a band across the screen, the top of your
+     * home screen in a frame with its name under it), Theme, Background (the looks in a row that slides sideways), Colours (one big
+     * swatch for each, across the screen) and the App colours row.
+     */
+    private void lookFluid(LinearLayout lookBox, final Routine r) {
+        final int edge = a.dp(BackgroundPicker.PAGE_EDGE_DP);
+        DisplayMetrics dm = a.getResources().getDisplayMetrics();
+        int pw = Math.min((int) (dm.widthPixels * 0.345f), a.dp(190));   // the frame, bezel and all
+        int bezel = a.dp(4);
+        int cropH = (int) (pw * 1.28f);   // the frame shows the top of the home screen; the caption sits where it is cut
+
+        // ---- the band: a hairline above and below, across the whole width
+        LinearLayout band = new LinearLayout(a);
+        band.setOrientation(LinearLayout.VERTICAL);
+        band.setClipChildren(false);
+        band.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        LinearLayout inner = new LinearLayout(a);
+        inner.setOrientation(LinearLayout.VERTICAL);
+        inner.setPadding(edge, a.dp(12), edge, a.dp(13));
+        band.addView(inner, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        band.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        LinearLayout.LayoutParams bandLp = Ui.wide(a, 10);
+        bandLp.leftMargin = -edge;
+        bandLp.rightMargin = -edge;
+        lookBox.addView(band, bandLp);
+
+        LinearLayout eb = new LinearLayout(a);   // "● LIVE PREVIEW"
+        eb.setOrientation(LinearLayout.HORIZONTAL);
+        eb.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(a);
+        dot.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 5));
+        eb.addView(dot, new LinearLayout.LayoutParams(a.dp(8), a.dp(8)));
+        TextView ebText = Ui.eyebrow(a, "Live preview");
+        ebText.setPadding(a.dp(8), 0, 0, 0);
+        eb.addView(ebText);
+        inner.addView(eb);
+
+        PreviewFrame frame = new PreviewFrame(a, bezel);
+        int screenW = pw - 2 * bezel;
+        int fullH = (int) (screenW * (dm.heightPixels / (float) dm.widthPixels));
+        preview.setElevation(0);
+        final int corner = a.dp(16);
+        preview.setClipToOutline(true);
+        preview.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, android.graphics.Outline o) {
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), corner);   // its foot is below the frame, so only the top corners show
+            }
+        });
+        android.widget.FrameLayout.LayoutParams pl = new android.widget.FrameLayout.LayoutParams(screenW, fullH);
+        pl.leftMargin = bezel;
+        pl.topMargin = bezel;
+        frame.addView(preview, pl);
+        LinearLayout.LayoutParams flp = Ui.lp(a, pw, cropH, 8);
+        flp.gravity = Gravity.CENTER_HORIZONTAL;
+        inner.addView(frame, flp);
+
+        LinearLayout pill = new LinearLayout(a);   // "● Day sky · Graphite · Auto", where the frame is cut
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        pill.setPadding(a.dp(14), a.dp(5), a.dp(14), a.dp(5));
+        pill.setBackground(Ui.box(a, Ui.SURFACE, Ui.LINE, 16));
+        View pdot = new View(a);
+        pdot.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 4));
+        LinearLayout.LayoutParams pdl = new LinearLayout.LayoutParams(a.dp(6), a.dp(6));
+        pdl.rightMargin = a.dp(8);
+        pill.addView(pdot, pdl);
+        liveCaption = Ui.label(a, lookCaption(), 13, Ui.MUTED, false);
+        pill.addView(liveCaption);
+        LinearLayout.LayoutParams pillLp = Ui.wrap(a, -1);
+        pillLp.gravity = Gravity.CENTER_HORIZONTAL;
+        inner.addView(pill, pillLp);
+
+        // ---- Theme
+        lookBox.addView(Ui.eyebrow(a, "Theme"), Ui.wide(a, 19));
+        Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"}, 32);
+        themeSeg.pick(r.theme, false);
+        themeSeg.setListener(i -> themeChosen(r, i));
+        lookBox.addView(themeSeg, Ui.wide(a, 12));
+
+        // ---- Background
+        lookBox.addView(Ui.eyebrow(a, "Background"), Ui.wide(a, 19));
+        bgPicker = new BackgroundPicker(a, lookBox);
+
+        // ---- Colours: the swatches use the whole width, so the four are spread evenly
+        lookBox.addView(Ui.eyebrow(a, "Colours"), Ui.wide(a, 26));
+        swatchBox = new LinearLayout(a);
+        swatchBox.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams sbl = Ui.wide(a, 8);
+        sbl.leftMargin = -edge;
+        sbl.rightMargin = -edge;
+        lookBox.addView(swatchBox, sbl);
+        rebuildSwatches();
+
+        // ---- App colours: one row, the whole app's colours are chosen on its own page
+        lookBox.addView(Ui.eyebrow(a, "App colours"), Ui.wide(a, 28));
+        LinearLayout appRow = new LinearLayout(a);
+        appRow.setOrientation(LinearLayout.HORIZONTAL);
+        appRow.setGravity(Gravity.CENTER_VERTICAL);
+        appRow.setMinimumHeight(a.dp(44));
+        appRow.setPadding(a.dp(14), 0, a.dp(10), 0);
+        appRow.setBackground(Ui.pressable(a, Ui.SURFACE, Ui.LINE, 14, Ui.RIPPLE));
+        appRow.addView(new Glyph(a, Glyph.PALETTE, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
+        TextView appName = Ui.label(a, "App colours", 15, Ui.INK, false);
+        appName.setPadding(a.dp(12), 0, 0, 0);
+        appRow.addView(appName, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        appRow.addView(Ui.label(a, coloursName(Ui.chosenColours(a)), 14, Ui.MUTED, false), Ui.wrap(a, 0));
+        LinearLayout.LayoutParams chev = new LinearLayout.LayoutParams(a.dp(22), a.dp(22));
+        chev.leftMargin = a.dp(4);
+        appRow.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), chev);
+        appRow.setContentDescription(Lang.tr("App colours"));
+        appRow.setOnClickListener(v -> run(() -> show(COLOURS), "App colours"));
+        lookBox.addView(appRow, Ui.wide(a, 12));
+    }
+
+    /** The frame of the preview: a bezel around the top of the home screen, open at the foot (where the caption is). */
+    private static final class PreviewFrame extends android.widget.FrameLayout {
+        private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.RectF box = new android.graphics.RectF();
+        private final float radius;
+
+        PreviewFrame(Context c, int bezelPx) {
+            super(c);
+            setWillNotDraw(false);
+            radius = bezelPx * 5f;
+            paint.setColor(Ui.LINE);
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas canvas) {
+            canvas.save();
+            canvas.clipRect(0, 0, getWidth(), getHeight());
+            box.set(0, 0, getWidth(), getHeight() + radius * 2);   // the bottom corners are below the frame, so the foot is open
+            canvas.drawRoundRect(box, radius, radius, paint);
+            canvas.restore();
+        }
     }
 
     private void showLookTab(int tab, View lookBox, View displayBox, View sleepBox) {

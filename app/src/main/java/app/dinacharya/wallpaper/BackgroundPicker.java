@@ -54,9 +54,18 @@ final class BackgroundPicker {
         scroller.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             if (!scrolledToChosen) scrollToChosen();
         });
-        body.addView(scroller, Ui.wide(a, Ui.fluid ? 0 : 14));
+        if (Ui.fluid) {   // the row runs from one edge of the screen to the other, and the first look starts in line with the page
+            int edge = a.dp(PAGE_EDGE_DP);
+            scroller.setPadding(edge, 0, edge, 0);
+            LinearLayout.LayoutParams sl = Ui.wide(a, 12);
+            sl.leftMargin = -edge;
+            sl.rightMargin = -edge;
+            body.addView(scroller, sl);
+        } else {
+            body.addView(scroller, Ui.wide(a, 14));
+        }
         blurb = Ui.label(a, "", 13, Ui.fluid ? Ui.MUTED : Ui.INK, false);
-        body.addView(blurb, Ui.wide(a, Ui.fluid ? 12 : 10));
+        body.addView(blurb, Ui.wide(a, Ui.fluid ? 14 : 10));
         if (!Ui.fluid) {
             body.addView(Ui.label(a, "Day sky and Scenic are part of Pro. Night changes only the schedule; the sky stays as it is by day.",
                     12, Ui.MUTED, false), Ui.wide(a, 6));
@@ -67,7 +76,8 @@ final class BackgroundPicker {
 
     private GradientDrawable ring(boolean selected) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(0);
+        // Fluid Horizon: a tile is a quiet pane, and the chosen one has a teal tint
+        g.setColor(!Ui.fluid ? 0 : selected ? (0x1F000000 | (Ui.TEAL_DARK & 0x00FFFFFF)) : Ui.SURFACE);
         g.setCornerRadius(a.dp(14));
         g.setStroke(a.dp(selected ? (Ui.fluid ? 2f : 2.5f) : 1f), selected ? Ui.TEAL_DARK : Ui.LINE);
         return g;
@@ -75,6 +85,10 @@ final class BackgroundPicker {
 
     /** The width of one look in the row, in dp: three whole ones and a part of the fourth show, so it is plain that the row slides. */
     private static final int TILE_DP = 100;
+    /** The side padding of a page (see {@link Page}): what a row that runs edge to edge steps out of. */
+    static final int PAGE_EDGE_DP = 16;
+    /** Fluid Horizon: the height of the picture of a look in its tile, in dp (its width follows). */
+    private static final int PICTURE_DP = 126;
 
     private void fill() {
         final int keep = scroller.getScrollX();
@@ -88,7 +102,7 @@ final class BackgroundPicker {
             LinearLayout tile = new LinearLayout(a);
             tile.setOrientation(LinearLayout.VERTICAL);
             tile.setGravity(Gravity.CENTER_HORIZONTAL);
-            tile.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(8));
+            tile.setPadding(a.dp(4), a.dp(Ui.fluid ? 8 : 4), a.dp(4), a.dp(Ui.fluid ? 10 : 8));
             tile.setBackground(ring(selected));
 
             ImageView img = new ImageView(a);
@@ -102,30 +116,45 @@ final class BackgroundPicker {
                     o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), a.dp(10));
                 }
             });
-            if (Ui.fluid && selected) {   // a teal tick on the corner of the one in use
+            if (Ui.fluid) {
+                // the picture of the look at a set height, centred; a teal tick on its corner when it is the one in use, and a teal PRO on
+                // its foot when the look needs Pro
                 android.widget.FrameLayout holder = new android.widget.FrameLayout(a);
-                holder.addView(img, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                Glyph tick = new Glyph(a, Glyph.CHECK, 0xFFFFFFFF);
-                tick.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 11));
-                tick.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
-                android.widget.FrameLayout.LayoutParams tl = new android.widget.FrameLayout.LayoutParams(a.dp(22), a.dp(22));
-                tl.gravity = Gravity.TOP | Gravity.END;
-                tl.topMargin = a.dp(5);
-                tl.rightMargin = a.dp(5);
-                holder.addView(tick, tl);
-                tile.addView(holder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                holder.setClipChildren(false);
+                holder.addView(img, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, a.dp(PICTURE_DP)));
+                if (selected) {
+                    Glyph tick = new Glyph(a, Glyph.CHECK, 0xFFFFFFFF);
+                    tick.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 11));
+                    tick.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
+                    android.widget.FrameLayout.LayoutParams tl = new android.widget.FrameLayout.LayoutParams(a.dp(22), a.dp(22));
+                    tl.gravity = Gravity.TOP | Gravity.END;
+                    tl.topMargin = a.dp(-3);
+                    tl.rightMargin = a.dp(-8);
+                    holder.addView(tick, tl);
+                }
+                if (DaySky.item(style) != DayPass.NONE) {
+                    TextView pro = Ui.label(a, "PRO", 10, Ui.TEAL_DARK, true);
+                    pro.setPadding(a.dp(8), a.dp(2), a.dp(8), a.dp(2));
+                    pro.setBackground(Ui.box(a, Ui.night ? 0xE60B1014 : 0xF2FFFFFF, Ui.TEAL_DARK, 10));
+                    android.widget.FrameLayout.LayoutParams pl = new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+                    pl.bottomMargin = a.dp(6);
+                    holder.addView(pro, pl);
+                }
+                tile.setClipChildren(false);
+                tile.addView(holder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             } else {
                 tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
 
-            tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked, 12), Ui.wrap(a, 6));
+            tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.fluid, 12), Ui.wrap(a, 6));
             if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
                 tile.addView(Ui.label(a, DaySky.SUB[style], 11, Ui.MUTED, false), Ui.wrap(a, 1));
             }
             tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(a.dp(TILE_DP), ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (i > 0) lp.leftMargin = a.dp(8);
+            if (i > 0) lp.leftMargin = a.dp(Ui.fluid ? 12 : 8);
             row.addView(tile, lp);
             if (selected) chosen = tile;
         }
