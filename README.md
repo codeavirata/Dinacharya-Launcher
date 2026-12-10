@@ -1247,6 +1247,11 @@ close the app: they are written down and that one job is skipped.
 
 ### Version notes
 
+**1.0, build 114 (branch `theme_change`, not in main): one bottom bar, install no longer counted as Force stop, Library row link**
+- **Bottom bar:** Fluid Horizon now has the same bar as the other themes (the floating glass bar, a pill under the tab that is on), in its own colours. The hairline bar is gone (`HAIRLINE_BAR = false` in `MainActivity`).
+- **Update is not Force stop:** Android reports "stopped to install a new version" with the same code as Force stop from App info. `Keeper.endedByUpdate` tells them apart by the description ("installPackage..."), so after an update the wallpaper gets its 20 seconds to come back, no "closed from App info" note is shown, no problem is recorded, and the report says "It was stopped to install an update."
+- **Home, Library row:** the "Settings" link is its own row: the word on one line with a small arrow glyph after it (no "›" character, no number-width font feature).
+
 **1.0, build 113 (branch `theme_change`, not in main): one design for every app theme, and "App colours" is now "App theme"**
 - **One design:** the Fluid Horizon layouts (quiet cards with a hairline, compact menu rows, small capital headings, the calm Home and Routine, Insights tabs, Backup, Pro, Focus and locks, Settings menu, the Look page of build 112) now draw in **every** app theme (Dark, Light, Lemon, System default), in that theme's own colours. In code `Ui.modern` (always true) is the design; `Ui.fluid` now only means "the theme is Fluid Horizon" and is kept for what is drawn in its colours alone (its palette, ground, the alarm screen, the welcome, setup and tour screens, the walkthrough, the report skin).
 - **Tab bar:** unchanged, it keeps each theme's own design (Fluid Horizon's hairline bar with a dot; the others' pill bar).

@@ -1133,9 +1133,19 @@ final class HomePage extends Page {
                 });
                 fsw.setContentDescription(Lang.tr("Library mode"));
                 right.addView(fsw, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                TextView more = Ui.label(a, Lang.tr("Settings") + " \u203A", 12, Ui.MUTED, false);
-                more.setSingleLine(true);   // one line, never broken into "Setting" and "s"
+                // "Settings" and a small arrow, in a row of their own: the word is never shared with the arrow's glyph and never broken
+                LinearLayout more = new LinearLayout(a);
+                more.setOrientation(LinearLayout.HORIZONTAL);
+                more.setGravity(Gravity.CENTER_VERTICAL);
                 more.setPadding(a.dp(8), a.dp(6), 0, 0);
+                TextView moreText = Ui.label(a, "Settings", 12, Ui.MUTED, false);
+                moreText.setFontFeatureSettings(null);
+                moreText.setSingleLine(true);
+                moreText.setEllipsize(null);
+                moreText.setIncludeFontPadding(false);
+                more.addView(moreText, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                more.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(14), a.dp(14)));
+                more.setContentDescription(Lang.tr("Settings"));
                 more.setClickable(true);
                 more.setOnClickListener(v -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
                         .putExtra(LauncherSettingsActivity.EXTRA_SECTION, LauncherSettingsActivity.SEC_FOCUS)

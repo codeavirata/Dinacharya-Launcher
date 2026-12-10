@@ -77,12 +77,22 @@ final class Keeper {
             long ts = info.getTimestamp();
             if (ts <= d.exitSeen) break;
             newest = Math.max(newest, ts);
-            if (tellAt == 0 && AlarmWatch.worthTelling(info.getReason())) {
+            if (tellAt == 0 && AlarmWatch.worthTelling(info.getReason()) && !endedByUpdate(info)) {
                 tellAt = ts;
                 tellReason = info.getReason();
             }
         }
         if (newest > d.exitSeen) AlarmScheduler.noteExit(c, tellAt, tellReason, newest);
+    }
+
+    /**
+     * True when Android stopped the app only to install a new version over it (the description says "installPackage..."). Android reports
+     * that with the same code as Force stop from App info, but it is not the person closing the app: the update brings the wallpaper back
+     * by itself, so the new process is given its moment, and nobody is told the app was force stopped.
+     */
+    static boolean endedByUpdate(ApplicationExitInfo info) {
+        String why = info == null ? null : info.getDescription();
+        return why != null && why.toLowerCase(java.util.Locale.ROOT).contains("installpackage");
     }
 
     /**
@@ -98,7 +108,7 @@ final class Keeper {
             if (list == null || list.isEmpty()) return false;
             ApplicationExitInfo info = list.get(0);
             long started = System.currentTimeMillis() - (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime());
-            return info.getReason() == ApplicationExitInfo.REASON_USER_REQUESTED && info.getTimestamp() <= started + 2000L;
+            return info.getReason() == ApplicationExitInfo.REASON_USER_REQUESTED && !endedByUpdate(info) && info.getTimestamp() <= started + 2000L;
         } catch (RuntimeException e) {
             return false;
         }
@@ -120,7 +130,7 @@ final class Keeper {
             for (ApplicationExitInfo info : list) {
                 if (sb.length() > 0) sb.append(" | ");
                 sb.append(Math.max(0, now - info.getTimestamp()) / 1000).append(" s ago: ")
-                        .append(AlarmWatch.what(info.getReason())).append(" [code ").append(info.getReason())
+                        .append(endedByUpdate(info) ? "It was stopped to install an update." : AlarmWatch.what(info.getReason())).append(" [code ").append(info.getReason())
                         .append(", status ").append(info.getStatus()).append(", importance ").append(info.getImportance()).append(']');
                 String why = info.getDescription();
                 if (why != null && !why.isEmpty()) sb.append(" \"").append(why.length() > 100 ? why.substring(0, 100) : why).append('"');

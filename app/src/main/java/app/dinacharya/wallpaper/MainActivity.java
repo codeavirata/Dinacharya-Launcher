@@ -61,6 +61,8 @@ public class MainActivity extends LangActivity {
     private final TextView[] tabLabels = new TextView[5];
     private final View[] tabPills = new View[5];
     private final View[] tabDots = new View[5];
+    /** The bottom bar is one design in every app theme: the floating glass bar with a pill under the tab that is on. */
+    private static final boolean HAIRLINE_BAR = false;
     private FrameLayout content;
     private int tab = -1;
     private final List<PosterView> previews = new ArrayList<>();
@@ -719,7 +721,7 @@ public class MainActivity extends LangActivity {
 
         LinearLayout nav = new LinearLayout(this);
         nav.setOrientation(LinearLayout.HORIZONTAL);
-        if (Ui.fluid) {   // Fluid Horizon: a bar of its own across the width, a hairline on top, nothing floating
+        if (HAIRLINE_BAR) {   // Fluid Horizon: a bar of its own across the width, a hairline on top, nothing floating
             nav.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
                     new android.graphics.drawable.ColorDrawable(Ui.BAR), hairlineTop()}));
             nav.setPadding(dp(4), dp(6), dp(4), dp(4));
@@ -739,12 +741,12 @@ public class MainActivity extends LangActivity {
             FrameLayout pill = new FrameLayout(this);
             pill.setBackground(Ui.box(this, Ui.TONAL, 0, 16));
             Glyph g = new Glyph(this, TAB_ICONS[i], Ui.MUTED);
-            pill.addView(g, new FrameLayout.LayoutParams(dp(Ui.fluid ? 22 : 24), dp(Ui.fluid ? 22 : 24), Gravity.CENTER));
-            item.addView(pill, new LinearLayout.LayoutParams(dp(56), dp(Ui.fluid ? 28 : 30)));
+            pill.addView(g, new FrameLayout.LayoutParams(dp(HAIRLINE_BAR ? 22 : 24), dp(HAIRLINE_BAR ? 22 : 24), Gravity.CENTER));
+            item.addView(pill, new LinearLayout.LayoutParams(dp(56), dp(HAIRLINE_BAR ? 28 : 30)));
             TextView label = Ui.label(this, TAB_NAMES[i], 11.5f, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
-            item.addView(label, Ui.wrap(this, Ui.fluid ? 1 : 3));
-            if (Ui.fluid) {   // the dot under the tab that is on
+            item.addView(label, Ui.wrap(this, HAIRLINE_BAR ? 1 : 3));
+            if (HAIRLINE_BAR) {   // the dot under the tab that is on
                 View dot = new View(this);
                 dot.setBackground(Ui.box(this, Ui.TEAL, 0, 2));
                 LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(4), dp(4));
@@ -800,7 +802,7 @@ public class MainActivity extends LangActivity {
             room[3] = b;
             if (guide != null) guide.roomChanged();
             content.setPadding(l, t, r, 0);
-            if (Ui.fluid) {
+            if (HAIRLINE_BAR) {
                 navWrap.setPadding(l, 0, r, 0);
                 nav.setPadding(dp(4), dp(6), dp(4), dp(4) + b);
             }
@@ -1095,7 +1097,7 @@ public class MainActivity extends LangActivity {
     private void markTab(int t) {
         for (int i = 0; i < 5; i++) {
             boolean on = i == t;
-            if (Ui.fluid) {   // the tab that is on is teal, with a small dot under its name; the others are quiet
+            if (HAIRLINE_BAR) {   // the tab that is on is teal, with a small dot under its name; the others are quiet
                 tabIcons[i].setColor(on ? Ui.TEAL_DARK : Ui.MUTED);
                 tabLabels[i].setTextColor(on ? Ui.TEAL_DARK : Ui.MUTED);
                 tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
