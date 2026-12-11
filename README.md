@@ -291,7 +291,7 @@ day can be edited until it ends. Set it per activity type (a strict lock group p
 overrides its type.
 
 **Monk mode** lives inside Disciple mode. It holds the whole phone, **3 hours at most**, on one calm screen with a **Timer**,
-**Hourglass** or **Candle** (all drawn live: the sand falls, the candle burns down) and an optional sound (Soft Rain, Forest Night,
+**Hourglass** or **Candle** (all drawn live: the sand falls; the candle burns down, wax drips run down its side and set there, a puddle of wax spreads on the ground, and now and then a drop falls into it) and an optional sound (Soft Rain, Forest Night,
 Warm Fire, made in the app). There is **no exit** until the time ends; phone calls and an emergency call always work. It can mute
 notifications (Do Not Disturb, alarms only) and ends with a "Monk mode complete" screen (time focused, distractions, focus %, slot
 to-dos done).
