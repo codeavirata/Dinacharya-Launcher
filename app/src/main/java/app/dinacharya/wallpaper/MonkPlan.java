@@ -15,8 +15,12 @@ public final class MonkPlan {
     /** The rest between two runs, in minutes. */
     public static final int GAP_MIN = 10;
     public static final long GAP_MS = GAP_MIN * 60000L;
-    /** A run shorter than this is not worth starting (and a slot with less left is not asked about). */
+    /** A slot with less than this left (after the rest) is not asked about: it is not worth a run. */
     public static final long MIN_MS = 5 * 60000L;
+    /** The shortest run the person can start from the Home tab, and the longest: any whole number of minutes in between. */
+    public static final int RUN_MIN = 1;
+    public static final int RUN_MAX = ZenRules.MAX_MIN;
+    public static final long RUN_MIN_MS = RUN_MIN * 60000L;
 
     /** What to do about a slot that is held by Monk mode. */
     public static final int NO = 0, ASK = 1, WAIT = 2;
@@ -45,20 +49,32 @@ public final class MonkPlan {
         return from > nowMs ? WAIT : ASK;
     }
 
-    /** When a run that begins at {@code startMs} for {@code wantedMs} ends: the time asked for, at least {@link #MIN_MS}, at most 3 hours. */
+    /** When a run that begins at {@code startMs} for {@code wantedMs} ends: the time asked for, at least 1 minute, at most 3 hours. */
     public static long endOf(long startMs, long wantedMs) {
-        long len = Math.max(MIN_MS, Math.min(ZenRules.MAX_MS, wantedMs));
+        long len = Math.max(RUN_MIN_MS, Math.min(ZenRules.MAX_MS, wantedMs));
         return startMs + len;
     }
 
+    /** What a person types as minutes, as a number of minutes from 1 to 180: nothing or nonsense gives {@code fallback}, too small or too big is cut. */
+    public static int minutes(String text, int fallback) {
+        int fb = Math.max(RUN_MIN, Math.min(RUN_MAX, fallback));
+        if (text == null) return fb;
+        String t = text.trim();
+        if (t.isEmpty() || t.length() > 9) return t.isEmpty() ? fb : (t.matches("[0-9]+") ? RUN_MAX : fb);
+        for (int i = 0; i < t.length(); i++) if (t.charAt(i) < '0' || t.charAt(i) > '9') return fb;
+        int v = Integer.parseInt(t);
+        return Math.max(RUN_MIN, Math.min(RUN_MAX, v));
+    }
+
     /**
-     * The lengths offered when starting from the Home tab, in milliseconds, shortest first: 15 minutes, 30 minutes, 1, 2 and 3 hours, and "until the
-     * next slot starts" when that is between {@link #MIN_MS} and 3 hours away (and not the same as one of the others).
+     * The quick lengths offered when starting from the Home tab, in milliseconds, shortest first: 15 minutes, 30 minutes, 1, 2 and 3 hours, and "until
+     * the next slot starts" when that is between 1 minute and 3 hours away (and not the same as one of the others). Any length from 1 to 180 minutes
+     * can also be typed ({@link #minutes}).
      */
     public static long[] choices(long nowMs, long nextSlotStartMs) {
         long[] base = {15 * 60000L, 30 * 60000L, 60 * 60000L, 120 * 60000L, ZenRules.MAX_MS};
         long until = nextSlotStartMs - nowMs;
-        boolean extra = nextSlotStartMs > 0 && until >= MIN_MS && until <= ZenRules.MAX_MS;
+        boolean extra = nextSlotStartMs > 0 && until >= RUN_MIN_MS && until <= ZenRules.MAX_MS;
         if (extra) {
             for (long b : base) {
                 if (Math.abs(b - until) < 60000L) {

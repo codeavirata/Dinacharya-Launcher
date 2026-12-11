@@ -15,7 +15,8 @@ public class MonkPlanTest {
     public static void main(String[] args) {
         // ---- the cap
         ok("a run is never longer than 3 hours", MonkPlan.endOf(T9, 10 * H) == T9 + 3 * H);
-        ok("a run is never shorter than 5 minutes", MonkPlan.endOf(T9, M) == T9 + 5 * M);
+        ok("a run can be 1 minute, and never shorter", MonkPlan.endOf(T9, M) == T9 + M && MonkPlan.endOf(T9, 0) == T9 + M && MonkPlan.endOf(T9, -5) == T9 + M);
+        ok("any minute from 1 to 180 is kept", MonkPlan.endOf(T9, 37 * M) == T9 + 37 * M && MonkPlan.endOf(T9, 180 * M) == T9 + 180 * M && MonkPlan.endOf(T9, 181 * M) == T9 + 180 * M);
         ok("an ordinary length is kept", MonkPlan.endOf(T9, 90 * M) == T9 + 90 * M);
         ZenRules.State man = ZenRules.beginManual("2026-12-12", "Focus", T9, 5 * H, 0, 0, 60, false);
         ok("a manual run is cut to 3 hours", man.endMs - man.startMs == 3 * H && man.manual() && man.src == -1);
@@ -81,7 +82,9 @@ public class MonkPlanTest {
         long[] c4 = MonkPlan.choices(T9, T9 + H);
         ok("a slot in exactly 1 hour is not a duplicate", c4.length == 5);
         long[] c5 = MonkPlan.choices(T9, T9 + 3 * M);
-        ok("a slot in 3 minutes adds nothing", c5.length == 5);
+        ok("a slot in 3 minutes is offered as 'until it starts'", c5.length == 6 && c5[0] == 3 * M);
+        long[] c5b = MonkPlan.choices(T9, T9 + 30 * 1000L);
+        ok("a slot in 30 seconds adds nothing", c5b.length == 5);
         long[] c6 = MonkPlan.choices(T9, T9 + 3 * H);
         ok("a slot in exactly 3 hours is not a duplicate", c6.length == 5);
         long[] c7 = MonkPlan.choices(T9, T9 + 3 * H - 7 * M);
@@ -89,6 +92,18 @@ public class MonkPlanTest {
         boolean sorted = true;
         for (long[] c : new long[][]{c1, c2, c3, c4, c5, c6, c7}) for (int i = 1; i < c.length; i++) if (c[i] <= c[i - 1]) sorted = false;
         ok("always shortest first, none longer than 3 hours", sorted && c2[c2.length - 1] <= 3 * H && c7[c7.length - 1] <= 3 * H);
+
+        // ---- what is typed
+        ok("typed 1 is 1", MonkPlan.minutes("1", 60) == 1);
+        ok("typed 180 is 180", MonkPlan.minutes("180", 60) == 180);
+        ok("typed 0 becomes 1", MonkPlan.minutes("0", 60) == 1);
+        ok("typed 181 becomes 180", MonkPlan.minutes("181", 60) == 180);
+        ok("typed a huge number becomes 180", MonkPlan.minutes("99999999999999", 60) == 180 && MonkPlan.minutes("2147483648", 60) == 180);
+        ok("typed nothing keeps what was there", MonkPlan.minutes("", 45) == 45 && MonkPlan.minutes("  ", 45) == 45 && MonkPlan.minutes(null, 45) == 45);
+        ok("typed nonsense keeps what was there", MonkPlan.minutes("abc", 45) == 45 && MonkPlan.minutes("-5", 45) == 45 && MonkPlan.minutes("1.5", 45) == 45);
+        ok("spaces around are fine", MonkPlan.minutes(" 25 ", 45) == 25);
+        ok("what was there is cut too", MonkPlan.minutes("", 500) == 180 && MonkPlan.minutes("", 0) == 1);
+        ok("every minute from 1 to 180 is itself", java.util.stream.IntStream.rangeClosed(1, 180).allMatch(i -> MonkPlan.minutes(String.valueOf(i), 60) == i));
 
         // ---- a clock that was set back cannot stretch a run
         ZenRules.State s = ZenRules.beginManual("d", "t", T9, 3 * H, 0, 0, 60, false);

@@ -54,6 +54,11 @@ public class ZenActivity extends Activity {
     /** The person started it from the Home tab: no slot, and a length to choose. */
     private boolean manualMode;
     private long manualMs = 3600000L;
+    /** "Custom" is chosen: the person types or slides any whole number of minutes from 1 to 180. */
+    private boolean customOn;
+    private int customMin = 60;
+    private TextView manualLasts;
+    private boolean typing;
     private ZenRules.State st;
     private boolean h24;
 
@@ -234,6 +239,8 @@ public class ZenActivity extends Activity {
             long lastEnd = ZenStore.lastEnd(this);
             if (MonkPlan.mayStart(now, false, lastEnd)) {
                 manualMode = true;
+                customOn = false;
+                manualMs = 3600000L;
                 showSetup(null);
                 return;
             }
@@ -368,29 +375,38 @@ public class ZenActivity extends Activity {
         }
         col.addView(card, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 18));
 
-        // HOW LONG (only when the person starts it themselves): 15 minutes up to 3 hours, and until the next slot starts
+        // HOW LONG (only when the person starts it themselves): quick lengths, until the next slot starts, or any minute from 1 to 180
         if (n == null) {
+            manualLasts = lasts;
             col.addView(eyebrow("How long?"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
             long next = SlotNow.read(this).nextStartMs;
             long[] choices = MonkPlan.choices(now, next);
             LinearLayout lengths = new LinearLayout(this);
             lengths.setOrientation(LinearLayout.VERTICAL);
             LinearLayout rowL = null;
-            for (int i = 0; i < choices.length; i++) {
+            for (int i = 0; i <= choices.length; i++) {   // the last one is "Custom"
                 if (i % 3 == 0) {
                     rowL = new LinearLayout(this);
                     lengths.addView(rowL, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, i == 0 ? 0 : 10));
                 }
-                final long len = choices[i];
-                boolean untilNext = next > 0 && Math.abs(len - (next - now)) < 60000L && len != 15 * 60000L && len != 30 * 60000L
+                final boolean isCustom = i == choices.length;
+                final long len = isCustom ? 0L : choices[i];
+                boolean untilNext = !isCustom && next > 0 && Math.abs(len - (next - now)) < 60000L && len != 15 * 60000L && len != 30 * 60000L
                         && len != 3600000L && len != 7200000L && len != ZenRules.MAX_MS;
-                String label = untilNext ? cap(Tr.t("until")) + " " + clock(next) : ZenRules.span(len);
-                boolean on = Math.abs(len - manualMs) < 1000L;
+                String label = isCustom ? "Custom" : untilNext ? cap(Tr.t("until")) + " " + clock(next) : ZenRules.span(len);
+                boolean on = isCustom ? customOn : !customOn && Math.abs(len - manualMs) < 1000L;
                 TextView chip = tv(label, 14f, on ? 0xFF0B1424 : 0xFFFFFFFF, true);
                 chip.setGravity(Gravity.CENTER);
                 chip.setBackground(shape(on ? accent : 0x14FFFFFF, on ? accent : 0x2AFFFFFF, 22));
                 chip.setOnClickListener(v -> {
-                    manualMs = len;
+                    if (isCustom) {
+                        customOn = true;
+                        customMin = (int) Math.max(MonkPlan.RUN_MIN, Math.min(MonkPlan.RUN_MAX, Math.round(manualMs / 60000.0)));
+                        manualMs = customMin * 60000L;
+                    } else {
+                        customOn = false;
+                        manualMs = len;
+                    }
                     showSetup(null);
                 });
                 LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1f);
@@ -398,6 +414,7 @@ public class ZenActivity extends Activity {
                 rowL.addView(chip, cp);
             }
             col.addView(lengths, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+            if (customOn) col.addView(customRow(accent), lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12));
         }
 
         // FOCUS VISUAL
@@ -498,6 +515,148 @@ public class ZenActivity extends Activity {
         mark.setColors(accent, 0x99FFFFFF);
         col.addView(mark, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
         hideBars();
+    }
+
+    /** Rewrites "Holds your phone for ... until ..." for the length now chosen (the page is not drawn again, so a typed number keeps its keyboard). */
+    private void updateManualLasts() {
+        if (manualLasts == null) return;
+        long now = System.currentTimeMillis();
+        long end = MonkPlan.endOf(now, manualMs);
+        manualLasts.setText(Tr.t("Holds your phone for") + " " + ZenRules.span(end - now) + "  \u00b7  " + Tr.t("until") + " " + clock(end));
+    }
+
+    /** The custom length: minus, a number to type (1 to 180), plus, and a slider under them. */
+    private LinearLayout customRow(final int accent) {
+        final LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        final android.widget.EditText field = new android.widget.EditText(this);
+        final SeekBar bar = new SeekBar(this);
+        final int[] value = {customMin};
+        final Runnable apply = () -> {
+            customMin = value[0];
+            manualMs = customMin * 60000L;
+            updateManualLasts();
+            bar.setProgress(customMin - MonkPlan.RUN_MIN);
+        };
+        final TextView minus = stepButton("\u2212");
+        final TextView plus = stepButton("+");
+        minus.setOnClickListener(v -> {
+            value[0] = Math.max(MonkPlan.RUN_MIN, value[0] - 1);
+            typing = true;
+            field.setText(String.valueOf(value[0]));
+            typing = false;
+            apply.run();
+        });
+        plus.setOnClickListener(v -> {
+            value[0] = Math.min(MonkPlan.RUN_MAX, value[0] + 1);
+            typing = true;
+            field.setText(String.valueOf(value[0]));
+            typing = false;
+            apply.run();
+        });
+        field.setText(String.valueOf(value[0]));
+        field.setTextColor(0xFFFFFFFF);
+        field.setTextSize(22f);
+        field.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        field.setGravity(Gravity.CENTER);
+        field.setSingleLine(true);
+        field.setSelectAllOnFocus(true);
+        field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(3)});
+        field.setBackground(shape(0x14FFFFFF, 0x2AFFFFFF, 14));
+        field.setContentDescription(Lang.tr("Minutes"));
+        field.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence c, int a, int b, int d) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence c, int a, int b, int d) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable e) {
+                if (typing) return;
+                String text = e.toString();
+                if (text.trim().isEmpty()) return;   // being retyped: the length stays as it was until a number is there
+                value[0] = MonkPlan.minutes(text, value[0]);
+                apply.run();
+                if (value[0] != parseOr(text, value[0]) && value[0] == MonkPlan.RUN_MAX) {   // 181 and more: shown as 180 at once
+                    typing = true;
+                    field.setText(String.valueOf(value[0]));
+                    field.setSelection(field.getText().length());
+                    typing = false;
+                }
+            }
+        });
+        field.setOnFocusChangeListener((v, focus) -> {
+            if (focus) return;
+            typing = true;
+            field.setText(String.valueOf(value[0]));   // "0" or nothing: shown as the length that is really set
+            typing = false;
+        });
+        line.addView(minus, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(0, dp(48), 1f);
+        fp.leftMargin = dp(10);
+        fp.rightMargin = dp(10);
+        line.addView(field, fp);
+        line.addView(plus, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        TextView unit = tv("Minutes", 13f, 0xB3FFFFFF, true);
+        LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        up.leftMargin = dp(12);
+        line.addView(unit, up);
+        box.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        bar.setMax(MonkPlan.RUN_MAX - MonkPlan.RUN_MIN);
+        bar.setProgress(value[0] - MonkPlan.RUN_MIN);
+        try {
+            bar.setProgressTintList(ColorStateList.valueOf(accent));
+            bar.setThumbTintList(ColorStateList.valueOf(accent));
+        } catch (RuntimeException ignored) {
+            // the default look
+        }
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
+                if (!fromUser) return;
+                value[0] = p + MonkPlan.RUN_MIN;
+                typing = true;
+                field.setText(String.valueOf(value[0]));
+                typing = false;
+                customMin = value[0];
+                manualMs = customMin * 60000L;
+                updateManualLasts();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar s) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar s) {
+            }
+        });
+        box.addView(bar, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+        return box;
+    }
+
+    private static int parseOr(String text, int fallback) {
+        try {
+            return Integer.parseInt(text.trim());
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+
+    private TextView stepButton(String sign) {
+        TextView t = tv(sign, 24f, 0xFFFFFFFF, true);
+        t.setGravity(Gravity.CENTER);
+        t.setBackground(shape(0x1AFFFFFF, 0x2AFFFFFF, 24));
+        t.setContentDescription(sign.equals("+") ? Lang.tr("More") : Lang.tr("Less"));
+        return t;
     }
 
     private static String cap(String s) {

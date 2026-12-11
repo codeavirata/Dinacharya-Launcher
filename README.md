@@ -299,8 +299,8 @@ to-dos done).
 *Two ways to start, one 3-hour rule.*
 - **A slot asks.** A slot in Monk mode asks every time it begins ("Enter Monk mode" or "Not now"). Answer late and the run still ends
   with the slot; a slot longer than 3 hours is cut at 3 hours and does not start again.
-- **You start it from the Home tab** ("Start Monk mode"): choose 15 minutes, 30 minutes, 1, 2 or 3 hours, or "until the next slot
-  starts" when that is within 3 hours.
+- **You start it from the Home tab** ("Start Monk mode"): choose 15 minutes, 30 minutes, 1, 2 or 3 hours, "until the next slot
+  starts" when that is within 3 hours, or **Custom**: type or slide any whole number of minutes from 1 to 180.
 - Only **one run at a time**, never longer than 3 hours from when it really began, and a **new run can begin only 10 minutes after the
   last one ended** (the Home row then says when). If a slot's Monk mode begins in the middle of a run, it does not ask and does not
   extend the run; when the run ends and the slot still has time (at least 5 minutes after the 10-minute rest), it asks once for the
