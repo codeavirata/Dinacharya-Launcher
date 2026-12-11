@@ -439,7 +439,7 @@ final class GroupDialog {
     }
 
     private static String strictText(int open) {
-        return DayPass.has(open, DayPass.LOCK_STRICT) ? "Strict: no way past until it ends" : "Strict: no way past (Pro)";
+        return DayPass.has(open, DayPass.LOCK_STRICT) ? "Disciple mode: no way past until it ends" : "Disciple mode: no way past (Pro)";
     }
 
     private static String titleText(int open, boolean existing) {
