@@ -37,6 +37,11 @@ public final class LockRules {
 
         /** When the slot began (0 when not known): the start of the bar that shows how much of a lock has passed. */
         public long startMs;
+        /**
+         * The slot is strict (see {@link FocusMode}): while it runs every lock holds without a way past it and nothing about the locks can be
+         * changed, whatever the groups themselves say.
+         */
+        public boolean strict;
 
         public Slot(int kind, String sub, long endMs, long libraryEndMs, boolean libraryOpen) {
             this.kind = kind;
@@ -50,12 +55,19 @@ public final class LockRules {
         public Slot withLibrary(long endMs, boolean open) {
             Slot s = new Slot(kind, sub, this.endMs, endMs, open);
             s.startMs = startMs;
+            s.strict = strict;
             return s;
         }
 
         /** The same slot, which began at {@code ms}. */
         public Slot startedAt(long ms) {
             startMs = ms;
+            return this;
+        }
+
+        /** The same slot, strict or not. */
+        public Slot strictly(boolean on) {
+            strict = on;
             return this;
         }
     }
@@ -292,7 +304,9 @@ public final class LockRules {
                 long window = windowEnd(g, nowMs, zone);
                 boolean byType = !byLibrary && during(g, slot, nowMs)
                         && (combined(g) ? until == Math.min(window, slot.endMs) : until == slot.endMs);
-                best = new Hit(g, until, g.strict && DayPass.has(open, DayPass.LOCK_STRICT),
+                // a strict slot holds every lock that ends with it, whatever the group says
+                boolean slotStrict = slot != null && slot.strict && slot.endMs > nowMs && until <= slot.endMs && DayPass.has(open, DayPass.LOCK_STRICT);
+                best = new Hit(g, until, (g.strict && DayPass.has(open, DayPass.LOCK_STRICT)) || slotStrict,
                         byType ? typeName(LauncherConfig.typeKey(slot.kind, slot.sub)) : "", byLibrary, byLibrary && slot.libraryOpen);
                 best.startMs = byLibrary || byType ? slot.startMs : windowStart(g.days, g.startMin, g.endMin, nowMs, zone);
             }
@@ -329,6 +343,8 @@ public final class LockRules {
         for (LauncherConfig.Group g : c.groups) {
             if (g.strict && active(c, g, open)) best = Math.max(best, lockedUntil(g, nowMs, zone, slot));
         }
+        // a strict slot that is running: the locks cannot be changed until it ends
+        if (slot != null && slot.strict && slot.endMs > nowMs) best = Math.max(best, slot.endMs);
         return best;
     }
 

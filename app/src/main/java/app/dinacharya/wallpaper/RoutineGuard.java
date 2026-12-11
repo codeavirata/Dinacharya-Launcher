@@ -86,6 +86,11 @@ final class RoutineGuard {
             Set<Integer> lived = RoutineLock.inGrace(setupAt(c), System.currentTimeMillis()) ? new TreeSet<Integer>() : RoutineLock.lived(p);
             String v = RoutineLock.violation(saved, edited, p.day, lived, strict(c));
             boolean canPin = saved.tempFor(p.day) == null;
+            // A strict slot that is running: today's schedule cannot be edited until it ends (the change can still start tomorrow).
+            SlotNow now = SlotNow.read(c);
+            if (now.strict && !RoutineLock.sameDay(saved.forDay(p.day), edited.forDay(p.day))) {
+                return new Verdict(true, now.title, p.day, canPin, null, false);
+            }
             if (v != null) return new Verdict(true, v, p.day, canPin, null, false);
             boolean sameToday = RoutineLock.sameDay(saved.forDay(p.day), edited.forDay(p.day));
             // The edit leaves today as it is, but the saved routine's signature changes with it, which would drop today's Change plan edits.

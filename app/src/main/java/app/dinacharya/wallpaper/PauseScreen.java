@@ -141,6 +141,13 @@ final class PauseScreen {
             exit.open();
         });
         col.addView(escape, wide(12));
+        SlotNow strictNow = SlotNow.read(a);
+        if (strictNow.strict) {   // a strict slot: no way past the pause, only back to the day
+            escape.setVisibility(View.GONE);
+            TextView note = text(Strict.note(a, strictNow.endMs), 14, th.muted, false);
+            note.setGravity(Gravity.CENTER);
+            col.addView(note, wide(12));
+        }
         if (fluidUi) {   // the quiet credit at the foot of the card
             BrandMark mark = new BrandMark(a);
             mark.setColors(th.accent, th.muted);

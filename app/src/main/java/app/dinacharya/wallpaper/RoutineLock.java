@@ -54,13 +54,13 @@ public final class RoutineLock {
         sb.append('#').append(r.anchor).append(':').append(r.mode);
         for (Routine.Block b : r.blocks) {
             sb.append('|').append(b.kind).append(':').append(b.mins).append(':').append(b.alert).append(':').append(b.wake ? 1 : 0)
-                    .append(':').append(b.sub).append(':').append(b.title);
+                    .append(':').append(b.sub).append(':').append(b.title).append(':').append(b.focus);
         }
     }
 
     private static boolean sameBlock(Routine.Block x, Routine.Block y) {
         return x.kind == y.kind && x.mins == y.mins && x.alert == y.alert && x.wake == y.wake
-                && x.title.equals(y.title) && x.sub.equals(y.sub);
+                && x.title.equals(y.title) && x.sub.equals(y.sub) && x.focus == y.focus;
     }
 
     /** True when the two routines give the day the same start and the same slots (notes do not count). */

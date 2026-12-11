@@ -2672,3 +2672,54 @@ Export saved days (CSV)	تصدير الأيام المحفوظة (CSV)
 Export saved days (CSV)  ·  Pro	تصدير الأيام المحفوظة (CSV)  ·  Pro
 No saved day	لا يوجد يوم محفوظ
 Today's report is free. The saved days and their export are part of Pro.	تقرير اليوم مجاني. الأيام المحفوظة وتصديرها جزء من Pro.
+Zen Space	مساحة زِن
+What is Zen Space?	ما هي مساحة زِن؟
+Zen Space holds the whole phone while this slot runs: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. You are asked before every Zen Space starts.	تحتجز مساحة زِن الهاتف بالكامل طوال تشغيل هذه الفترة: شاشة هادئة بمؤقّت أو ساعة رملية أو شمعة وصوت خافت. تستمر حتى تنتهي الفترة، 3 ساعات كحد أقصى. لا توجد طريقة للخروج قبل ذلك، وزر الرجوع لا يفعل شيئًا. المكالمات الهاتفية ومكالمات الطوارئ تعمل دائمًا. يُسأل عنها قبل بدء كل مساحة زِن.
+Holds your phone for	تحتجز هاتفك لمدة
+until	حتى
+Zen Space lasts 3 hours at most. The slot goes on after it.	تستمر مساحة زِن 3 ساعات كحد أقصى. وتتابع الفترة بعدها.
+Focus visual	مشهد التركيز
+Ambient sound	الصوت المحيط
+Timer	مؤقّت
+Hourglass	ساعة رملية
+Candle	شمعة
+Silence	صمت
+Soft Rain	مطر خفيف
+Forest Night	ليل الغابة
+Warm Fire	نار دافئة
+Mute all notifications during Zen Space	كتم كل الإشعارات أثناء مساحة زِن
+Silence incoming calls, alerts, and distractions	كتم المكالمات الواردة والتنبيهات والمشتتات
+To hold other apps too	لاحتجاز التطبيقات الأخرى أيضًا
+Without Usage access and Display over other apps, Zen Space still holds the home screen and Back, but another app can be opened from Recents.	من دون إذن الوصول إلى الاستخدام والعرض فوق التطبيقات الأخرى، تحتجز مساحة زِن الشاشة الرئيسية وزر الرجوع، لكن يمكن فتح تطبيق آخر من التطبيقات الأخيرة.
+Allow Usage access	السماح بالوصول إلى الاستخدام
+Allow Display over other apps	السماح بالعرض فوق التطبيقات الأخرى
+Zen Space keeps your timer visible in full-screen focus mode. There is no way out until it ends.	تُبقي مساحة زِن المؤقّت ظاهرًا في وضع تركيز بملء الشاشة. لا توجد طريقة للخروج حتى تنتهي.
+Enter Zen Space  →	ادخل مساحة زِن  →
+Volume	مستوى الصوت
+Ends	تنتهي
+Locked until	مقفل حتى
+calls always work	المكالمات تعمل دائمًا
+Emergency call	مكالمة طوارئ
+Remaining	المتبقي
+Zen Space complete	اكتملت مساحة زِن
+focused	تركيز
+distraction	تشتت
+distractions	تشتتات
+Slot to-dos completed	مهام الفترة المنجزة
+of	من
+Return to your day	العودة إلى يومك
+No phone app was found	لم يُعثر على تطبيق الهاتف
+Less than a minute left	أقل من دقيقة متبقية
+left	متبقٍ
+This slot is strict. It cannot be changed until it ends.	هذه الفترة صارمة. لا يمكن تغييرها حتى تنتهي.
+This slot is strict. It cannot be changed until	هذه الفترة صارمة. لا يمكن تغييرها حتى
+Strict slot	فترة صارمة
+Strict and Zen Space	صارم ومساحة زِن
+Follow the activity type	اتباع نوع النشاط
+Normal	عادي
+Strict	صارم
+Strict with Zen Space	صارم مع مساحة زِن
+Strict slots and Zen Space	الفترات الصارمة ومساحة زِن
+Zen Space while these activities run	مساحة زِن أثناء هذه الأنشطة
+A strict slot has no break, no change and no way past its locks. Zen Space holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	الفترة الصارمة بلا استراحة ولا تغيير ولا طريقة لتجاوز أقفالها. تحتجز مساحة زِن الهاتف بالكامل بمؤقّت أو ساعة رملية أو شمعة حتى تنتهي الفترة، 3 ساعات كحد أقصى. يُسأل عنها قبل بدء كل مرة. المكالمات الهاتفية ومكالمات الطوارئ تعمل دائمًا.
+Open Settings, Apps, Special access, Do Not Disturb access	افتح الإعدادات، التطبيقات، وصول خاص، الوصول إلى عدم الإزعاج

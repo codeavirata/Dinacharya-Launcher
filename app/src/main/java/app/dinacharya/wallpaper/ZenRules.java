@@ -1,0 +1,261 @@
+package app.dinacharya.wallpaper;
+
+import java.util.Locale;
+
+/**
+ * Zen Space: a slot held by one full-screen focus screen (a timer, an hourglass or a candle) with a soft ambient sound, until the slot ends.
+ * It never lasts more than {@value #MAX_MIN} minutes, there is no way out of it before then, and the person is asked before every one starts.
+ * This class holds the rules and the arithmetic of the pictures; it uses no Android classes.
+ */
+public final class ZenRules {
+    /** Zen Space lasts for this many minutes at most, whatever the slot's length. */
+    public static final int MAX_MIN = 180;
+    public static final long MAX_MS = MAX_MIN * 60000L;
+
+    public static final int VIS_TIMER = 0, VIS_HOURGLASS = 1, VIS_CANDLE = 2;
+    public static final String[] VIS_NAMES = {"Timer", "Hourglass", "Candle"};
+    public static final int SND_NONE = 0, SND_RAIN = 1, SND_FOREST = 2, SND_FIRE = 3;
+    public static final String[] SND_NAMES = {"Silence", "Soft Rain", "Forest Night", "Warm Fire"};
+
+    private ZenRules() {
+    }
+
+    public static int visual(int v) {
+        return v >= VIS_TIMER && v <= VIS_CANDLE ? v : VIS_TIMER;
+    }
+
+    public static int sound(int s) {
+        return s >= SND_NONE && s <= SND_FIRE ? s : SND_NONE;
+    }
+
+    public static int volume(int v) {
+        return Math.max(0, Math.min(100, v));
+    }
+
+    // ------------------------------------------------------------------ how long, and when to ask
+
+    /** When Zen Space ends if it begins at {@code startMs} in a slot that ends at {@code slotEndMs}: the slot's end, or {@value #MAX_MIN} minutes on. */
+    public static long endMs(long startMs, long slotEndMs) {
+        if (slotEndMs <= startMs) return startMs;
+        return Math.min(slotEndMs, startMs + MAX_MS);
+    }
+
+    /** True when the slot goes on after Zen Space has ended (it was cut at the limit). */
+    public static boolean cut(long startMs, long slotEndMs) {
+        return slotEndMs > startMs + MAX_MS;
+    }
+
+    /** Names one run of a slot, so that it is asked about once ("2026-12-11#3#1765400000000"). */
+    public static String key(String day, int src, long slotStartMs) {
+        return (day == null ? "" : day) + "#" + src + "#" + slotStartMs;
+    }
+
+    /**
+     * Whether to ask now: a slot that is held by Zen Space is going on, it has not been asked about yet, and no Zen Space runs. Asking
+     * happens once for each run of a slot; an answer of "Not now" is an answer.
+     */
+    public static boolean shouldAsk(boolean slotZen, String slotKey, String lastAskedKey, boolean zenRunning, long nowMs, long slotEndMs) {
+        if (!slotZen || zenRunning || slotKey == null || slotKey.isEmpty() || slotEndMs <= nowMs) return false;
+        return !slotKey.equals(lastAskedKey);
+    }
+
+    // ------------------------------------------------------------------ the pictures
+
+    /** How much of the time has passed, 0 to 1. */
+    public static float progress(long startMs, long endMs, long nowMs) {
+        if (endMs <= startMs) return 1f;
+        float f = (nowMs - startMs) / (float) (endMs - startMs);
+        return Math.max(0f, Math.min(1f, f));
+    }
+
+    public static long remainingMs(long endMs, long nowMs) {
+        return Math.max(0L, endMs - nowMs);
+    }
+
+    /** The big clock of the timer: "01:36:14". */
+    public static String clock(long remainingMs) {
+        long s = (Math.max(0L, remainingMs) + 999L) / 1000L;
+        return String.format(Locale.US, "%02d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60);
+    }
+
+    /** "1h 36m", "42m": a length of time, short. */
+    public static String span(long ms) {
+        long m = Math.max(0L, ms) / 60000L;
+        long h = m / 60;
+        return h > 0 ? h + "h " + (m % 60) + "m" : m + "m";
+    }
+
+    /** "1h 36m left", "42m left", "Less than a minute left" (in the person's language through {@link Tr}). */
+    public static String left(long remainingMs) {
+        if (remainingMs <= 0) return Tr.t("Done");
+        if (remainingMs < 60000L) return Tr.t("Less than a minute left");
+        return span(remainingMs + 59999L) + " " + Tr.t("left");
+    }
+
+    /** "1h 36m focused", "42m focused". */
+    public static String focused(long ms) {
+        return span(ms) + " " + Tr.t("focused");
+    }
+
+    /** How many of the {@code ticks} marks around the ring are still lit: the ones that stand for time to come. */
+    public static int litTicks(float progress, int ticks) {
+        float left = 1f - Math.max(0f, Math.min(1f, progress));
+        return Math.max(0, Math.min(ticks, (int) Math.ceil(left * ticks - 1e-4)));
+    }
+
+    /** The hourglass: how much of the sand is still in the top bulb (1 at the start, 0 at the end). */
+    public static float sandTop(float progress) {
+        return 1f - Math.max(0f, Math.min(1f, progress));
+    }
+
+    /** The hourglass: how much has piled up in the bottom bulb. */
+    public static float sandBottom(float progress) {
+        return Math.max(0f, Math.min(1f, progress));
+    }
+
+    /** True while the thin stream of sand falls between the bulbs: from the first grain to the last. */
+    public static boolean streaming(float progress) {
+        return progress < 1f;
+    }
+
+    /** The candle: how tall it still is, as a share of its first height. It burns down to a stub and goes out with the time. */
+    public static float candleHeight(float progress) {
+        float p = Math.max(0f, Math.min(1f, progress));
+        return 1f - 0.86f * p;
+    }
+
+    /** The flame: a size between about 0.88 and 1.12, never still, the same for the same moment (so it can be tested and drawn again). */
+    public static float flame(long nowMs) {
+        double t = nowMs / 1000.0;
+        double v = Math.sin(t * 7.3) * 0.5 + Math.sin(t * 12.1 + 1.3) * 0.3 + Math.sin(t * 3.1 + 0.4) * 0.2;
+        return (float) (1.0 + 0.12 * v);
+    }
+
+    /** How far the flame leans, -1 to 1. */
+    public static float sway(long nowMs) {
+        double t = nowMs / 1000.0;
+        return (float) (Math.sin(t * 2.3) * 0.6 + Math.sin(t * 5.7 + 2.0) * 0.4);
+    }
+
+    // ------------------------------------------------------------------ the end
+
+    /** How much of the time was spent on the screen, in whole percent. */
+    public static int focusPercent(long totalMs, long awayMs) {
+        if (totalMs <= 0) return 100;
+        double f = 1.0 - Math.max(0L, Math.min(totalMs, awayMs)) / (double) totalMs;
+        return (int) Math.round(f * 100.0);
+    }
+
+    // ------------------------------------------------------------------ what is saved while it runs
+
+    /** One Zen Space, from its start to the person seeing that it is complete. Saved as one line so it survives a restart. */
+    public static final class State {
+        public String key = "";
+        public String day = "";
+        public int src = -1;
+        public String title = "";
+        public int kind = -1;
+        public long startMs;
+        public long endMs;
+        /** When the slot itself ends (later than {@link #endMs} when Zen Space was cut at the limit). */
+        public long slotEndMs;
+        public int visual = VIS_TIMER;
+        public int sound = SND_NONE;
+        public int volume = 60;
+        public boolean mute;
+        /** The notification filter that was set before Zen Space muted the phone (-1 when it did not). */
+        public int prevFilter = -1;
+        public int distractions;
+        public long awayMs;
+        /** The person has seen the end screen. */
+        public boolean done;
+
+        public boolean live(long nowMs) {
+            return !done && endMs > nowMs;
+        }
+
+        public boolean ended(long nowMs) {
+            return !done && endMs <= nowMs && startMs > 0;
+        }
+
+        public long totalMs() {
+            return Math.max(0L, endMs - startMs);
+        }
+
+        /** Tabs and line breaks cannot be in a title: it is kept on one line. */
+        private static String line(String s) {
+            return s == null ? "" : s.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ');
+        }
+
+        public String serialize() {
+            return "ZEN1\t" + line(key) + "\t" + line(day) + "\t" + src + "\t" + line(title) + "\t" + kind + "\t" + startMs + "\t" + endMs + "\t"
+                    + slotEndMs + "\t" + visual + "\t" + sound + "\t" + volume + "\t" + (mute ? 1 : 0) + "\t" + prevFilter + "\t" + distractions
+                    + "\t" + awayMs + "\t" + (done ? 1 : 0);
+        }
+
+        /** Reads what {@link #serialize} wrote; null when it is not that. */
+        public static State parse(String text) {
+            if (text == null) return null;
+            String[] p = text.split("\t", -1);
+            if (p.length < 17 || !p[0].equals("ZEN1")) return null;
+            try {
+                State s = new State();
+                s.key = p[1];
+                s.day = p[2];
+                s.src = Integer.parseInt(p[3]);
+                s.title = p[4];
+                s.kind = Integer.parseInt(p[5]);
+                s.startMs = Long.parseLong(p[6]);
+                s.endMs = Long.parseLong(p[7]);
+                s.slotEndMs = Long.parseLong(p[8]);
+                s.visual = visual(Integer.parseInt(p[9]));
+                s.sound = sound(Integer.parseInt(p[10]));
+                s.volume = volume(Integer.parseInt(p[11]));
+                s.mute = p[12].equals("1");
+                s.prevFilter = Integer.parseInt(p[13]);
+                s.distractions = Math.max(0, Integer.parseInt(p[14]));
+                s.awayMs = Math.max(0L, Long.parseLong(p[15]));
+                s.done = p[16].equals("1");
+                // Never longer than the limit, whatever the saved text says.
+                if (s.endMs - s.startMs > MAX_MS) s.endMs = s.startMs + MAX_MS;
+                return s;
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+    }
+
+    /** Starts a Zen Space now in a slot: the cap applied, the person's choices carried in. */
+    public static State begin(String day, int src, int kind, String title, long slotStartMs, long slotEndMs, long nowMs,
+                              int visual, int sound, int volume, boolean mute) {
+        State s = new State();
+        s.key = key(day, src, slotStartMs);
+        s.day = day;
+        s.src = src;
+        s.kind = kind;
+        s.title = title == null ? "" : title;
+        s.startMs = nowMs;
+        s.slotEndMs = slotEndMs;
+        s.endMs = endMs(nowMs, slotEndMs);
+        s.visual = visual(visual);
+        s.sound = sound(sound);
+        s.volume = volume(volume);
+        s.mute = mute;
+        return s;
+    }
+
+    // ------------------------------------------------------------------ who may stay in front
+
+    /**
+     * Whether an app may be in front while Zen Space runs: this app, the phone and the call screens (answering a call and calling an emergency
+     * number always work), the system's own screens and the keyboard. Everything else is sent back to Zen Space.
+     */
+    public static boolean allowed(String pkg, String ownPkg, java.util.Set<String> phone) {
+        if (pkg == null || pkg.isEmpty()) return true;   // between two screens: nothing to decide yet
+        if (pkg.equals(ownPkg)) return true;
+        if (phone != null && phone.contains(pkg)) return true;
+        return pkg.equals("com.android.systemui") || pkg.equals("com.android.phone") || pkg.equals("com.android.server.telecom")
+                || pkg.equals("com.android.incallui") || pkg.equals("com.android.emergency") || pkg.equals("com.google.android.dialer")
+                || pkg.equals("com.android.dialer") || pkg.equals("com.android.cellbroadcastreceiver");
+    }
+}

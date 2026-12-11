@@ -87,6 +87,11 @@ final class SlotActions {
     /** "Start after N min": the slot's first minutes are not worked, and it asks again then. Returns when. */
     static long startAfter(Context c, AlarmPlanner.Event e, int minutes) {
         long now = System.currentTimeMillis();
+        SlotNow strictNow = SlotNow.read(c);
+        if (strictNow.strict && strictNow.src == e.src) {   // a strict slot cannot be put off: "later" starts it now
+            startNow(c, e);
+            return now;
+        }
         long until = SlotPlay.startAfter(now, minutes, e.slotEndMs > 0 ? e.slotEndMs : now + minutes * 60000L + 120000L);
         Store.history(c).append(Ev.ack(now, e.day, e.src, e.title, "C", ""));
         Store.history(c).append(Ev.delay(now, e.day, e.src, e.title, until));
@@ -248,6 +253,7 @@ final class SlotActions {
     /** "Take a break" in the slot that is running. Returns when it ends, or -1 when no slot can take one now. */
     static long takeBreak(Context c, int minutes) {
         try {
+            if (Strict.refuse(c)) return -1;   // a strict slot: no break, no change, no early finish
             Routine base = Store.load(c);
             long now = System.currentTimeMillis();
             // the slot that is going on now, which may have begun early or be the second part of a slot that had a break
@@ -301,6 +307,7 @@ final class SlotActions {
      */
     static boolean adjustTime(Context c, int otherIndex, int minutes) {
         try {
+            if (Strict.refuse(c)) return false;   // a strict slot: no break, no change, no early finish
             if (minutes == 0) return false;
             Routine base = Store.load(c);
             long now = System.currentTimeMillis();
@@ -330,6 +337,7 @@ final class SlotActions {
      */
     static boolean finishWithActivity(Context c, String name, int kind, String sub, int fromLeft, int fromNext) {
         try {
+            if (Strict.refuse(c)) return false;   // a strict slot: no break, no change, no early finish
             Routine base = Store.load(c);
             long now = System.currentTimeMillis();
             Overrides ov = Store.overrides(c, base);
@@ -404,6 +412,7 @@ final class SlotActions {
      */
     static long finishEarly(Context c, int how, int minutes) {
         try {
+            if (Strict.refuse(c)) return -1;   // a strict slot: no break, no change, no early finish
             Routine base = Store.load(c);
             long now = System.currentTimeMillis();
             Plan.DayPlan saved = Plan.resolve(base, Store.overrides(c, base), now, Store.zone());
@@ -478,6 +487,7 @@ final class SlotActions {
      */
     static long earlyWake(Context c) {
         try {
+            if (Strict.refuse(c)) return -1;   // a strict slot: no break, no change, no early finish
             Routine base = Store.load(c);
             long now = System.currentTimeMillis();
             Overrides ov = Store.overrides(c, base);
@@ -566,6 +576,7 @@ final class SlotActions {
      */
     static Skipped skipSlot(Context c, AlarmPlanner.Event e) {
         try {
+            if (Strict.refuse(c)) return null;   // a strict slot: no break, no change, no early finish
             Skipped sk = whatSkipping(c, e);
             if (sk == null) return null;
             Routine base = Store.load(c);
@@ -641,6 +652,7 @@ final class SlotActions {
      */
     static boolean takeDayOff(Context c, long planAtMs) {
         try {
+            if (Strict.refuse(c)) return false;   // a strict slot: no break, no change, no early finish
             Routine base = Store.load(c);
             long now = System.currentTimeMillis();
             Plan.DayPlan saved = Plan.resolve(base, Store.overrides(c, base), now, Store.zone());

@@ -494,7 +494,10 @@ final class HomePage extends Page {
         final boolean waiting = b.live == Routine.LIVE_WAIT;
         a.mark("now", card);   // for the guided walkthrough
         if (waiting) addWaitChoices(card, saved, p);
-        final EarlyFinish.Offer offer = waiting ? null : EarlyFinish.of(p, nextDayOf(p), now);
+        // a strict slot: no early finish, no break, no change of time or plan until it ends
+        final SlotNow strictNow = SlotNow.read(a);
+        final boolean strict = strictNow.strict;
+        final EarlyFinish.Offer offer = waiting || strict ? null : EarlyFinish.of(p, nextDayOf(p), now);
         List<View> mains = new ArrayList<>();
         if (onBreak) {
             View.OnClickListener back = v -> {
@@ -511,7 +514,7 @@ final class HomePage extends Page {
                 View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
                 mains.add(Ui.modern ? fb(true, Glyph.CHECK, finishLabel(offer), fin) : Glass.main(a, finishLabel(offer), fin));
             }
-            if (SlotPlay.canBreak(p)) {
+            if (!strict && SlotPlay.canBreak(p)) {
                 View.OnClickListener brk = v -> SlotSheets.takeBreak(a, p, this::afterChange);
                 mains.add(Ui.modern ? fb(false, Glyph.PAUSE, grid0() ? "Take a break" : "Break", brk) : Glass.glass(a, grid0() ? "Take a break" : "Break", brk));
             }
@@ -523,11 +526,11 @@ final class HomePage extends Page {
         final Routine.Block owner = ownerBlock(saved, b, saved.tt);
         if (!onBreak && !waiting) {
             boolean sameSlot = saved.cur >= 0 && saved.sc.slots.get(saved.cur).block.src == b.src && b.live != Routine.LIVE_CARRIED;
-            if (sameSlot && SlotAdjust.of(saved, now) != null) {
+            if (!strict && sameSlot && SlotAdjust.of(saved, now) != null) {
                 View.OnClickListener adj = v -> SlotSheets.adjustTime(a, this::afterChange);
                 chips.addView(Ui.modern ? fb(false, Glyph.TIMER, "Adjust time", adj) : Glass.chip(a, "Adjust time", adj));
             }
-            if (owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
+            if (!strict && owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
                 // the part that is going on; a slot that began early has no slot before it to carry on (it was finished on purpose, and its later
                 // rows after a break carry no "early" tag, so the part's planned start tells), and a slot that is itself carried on has none either
                 final long partStart = partStartOf(saved, b, saved.tt);
@@ -560,6 +563,10 @@ final class HomePage extends Page {
                 card.addView(Glass.row(a, 10, pair), Ui.wide(a, i == 0 ? 18 : 10));
             }
         } else if (chips.getChildCount() > 0) card.addView(chips, Ui.wide(a, 14));
+        if (strict) {
+            TextView note = Glass.eyebrow(a, Strict.note(a, strictNow.endMs), Glass.FAINT);
+            card.addView(note, Ui.wide(a, 12));
+        }
         addInlineTodos(card, saved, sIdx);
     }
 

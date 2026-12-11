@@ -282,6 +282,22 @@ uninstall. It stops itself when you switch it off, when nothing is locked or pau
 name of the app in front is compared with your own list (nothing is saved or sent). The settings card, the Pro prompts and the
 text next to locks and pauses say whether it is on.
 
+### Strict slots and Zen Space (Pro)
+
+A slot can be **strict**: it has no break, no early finish, no change of plan, no swap, skip or day off, its app locks and pauses
+cannot be broken (no "Break the lock", no "Open anyway", the strong lock cannot be switched off), and neither the slot nor the day
+can be edited until it ends. Set it per activity type (in a strict lock group) or per slot (the **Strict and Zen Space** row of a
+slot: *Follow the activity type*, *Normal*, *Strict*, *Strict with Zen Space*); a slot's own choice overrides its type.
+
+**Zen Space** lives inside strict. It holds the whole phone for the slot, **3 hours at most**, on one calm screen with a **Timer**,
+**Hourglass** or **Candle** (all drawn live: the sand falls, the candle burns down) and an optional sound (Soft Rain, Forest Night,
+Warm Fire, made in the app). There is **no exit** until the time ends; phone calls and an emergency call always work. It asks
+**every time** before it starts ("Enter Zen Space" or "Not now"). It can mute notifications (Do Not Disturb, alarms only) and ends
+with a Zen Space complete screen (time focused, distractions, focus %, slot to-dos done).
+
+*Limits.* Without Usage access and Display over other apps, it holds the home screen and Back only; another app can be opened
+from Recents. Power-off and Settings from outside cannot be prevented. Not yet run on a real phone.
+
 *Honest limits.* It cannot be a security wall (a person can switch it off, use Android's app info or uninstall); a strict lock
 is still self-control. It has **never run on a real phone**: phone makers differ in how they treat background services and
 screens started from them, so try it on your phone and expect fixes; if the phone kills background apps, allow Dinacharya

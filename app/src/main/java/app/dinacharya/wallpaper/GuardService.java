@@ -249,7 +249,8 @@ public class GuardService extends Service {
         final long now = System.currentTimeMillis();
         lastBeat = now;
         refreshConfig(now);
-        if ((cfgOk && !GuardRules.shouldRun(cfg)) || !StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
+        final boolean zen = ZenStore.running(this);   // Zen Space holds the whole phone: it needs the watcher even when no lock is set
+        if ((cfgOk && !GuardRules.shouldRun(cfg) && !zen) || !StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
             main.post(this::stopSelf);   // switched off by hand, nothing locked or paused any more, or a permission was taken away
             return 5000L;
         }
@@ -263,6 +264,7 @@ public class GuardService extends Service {
             return 1000L;
         }
         readEvents(now);
+        if (zen) return zenStep(now);
         GuardLoop.Out out = loop.look(cfg, front.front(), coverPackage, safeSet(now), getPackageName(), Pro.open(this), now,
                 Store.zone(), tracker, env);
         if (out.dropCover) main.post(this::removeCover);
@@ -273,6 +275,58 @@ public class GuardService extends Service {
             main.post(() -> present(shownPkg, verdict, slotTitle));
         }
         return out.nextMs;
+    }
+
+    private long lastZenBack;
+
+    /**
+     * Zen Space is running: whatever is in front must be this app, the phone or a call screen, the system's own screens or the keyboard. Anything
+     * else is sent back to Zen Space (no more than about once a second).
+     */
+    private long zenStep(long now) {
+        String f = front.front();
+        if (!cover().isEmpty()) main.post(this::removeCover);
+        if (!ZenRules.allowed(f, getPackageName(), zenPhone(now))) {
+            if (now - lastZenBack > 1200L) {
+                lastZenBack = now;
+                main.post(() -> {
+                    try {
+                        startActivity(ZenActivity.intent(this));
+                    } catch (RuntimeException e) {
+                        CrashLog.note(this, "zen back", e);
+                    }
+                });
+            }
+            return 400L;
+        }
+        return 700L;
+    }
+
+    private String cover() {
+        return coverPackage;
+    }
+
+    private Set<String> zenPhone;
+    private long zenPhoneAt;
+
+    /** The phone app (what opens for a call or an emergency call) and the keyboard: the packages Zen Space lets through besides the system's. */
+    private Set<String> zenPhone(long now) {
+        if (zenPhone != null && now - zenPhoneAt < 60000L) return zenPhone;
+        Set<String> s = new HashSet<>();
+        try {
+            ResolveInfo dial = pm.resolveActivity(new Intent(Intent.ACTION_DIAL), PackageManager.MATCH_DEFAULT_ONLY);
+            if (dial != null && dial.activityInfo != null && dial.activityInfo.packageName != null
+                    && !"android".equals(dial.activityInfo.packageName)) {
+                s.add(dial.activityInfo.packageName);
+            }
+            String ime = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+            if (ime != null && ime.contains("/")) s.add(ime.substring(0, ime.indexOf('/')));
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "zen phone list", e);
+        }
+        zenPhone = s;
+        zenPhoneAt = now;
+        return s;
     }
 
     /** What part of the day it is, read at most every 20 seconds. */

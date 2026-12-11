@@ -36,6 +36,7 @@ final class DayOffDialog {
         }
         t.setContentDescription(Lang.tr("Take the rest of today off"));
         t.setOnClickListener(v -> {
+            if (Strict.refuse(a)) return;   // a strict slot: the day cannot be taken off until it ends
             boolean off = false;
             try {
                 off = DayOff.pending(Store.load(a), Store.alarmState(a), System.currentTimeMillis());
