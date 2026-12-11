@@ -8,7 +8,7 @@ package app.dinacharya.wallpaper;
  */
 public final class FocusMode {
     public static final int FOLLOW = 0, NORMAL = 1, STRICT = 2, ZEN = 3;
-    public static final String[] NAMES = {"Follow the activity type", "Normal", "Strict", "Strict with Zen Space"};
+    public static final String[] NAMES = {"Follow the activity type", "Normal", "Disciple mode", "Monk mode"};
 
     private FocusMode() {
     }
@@ -66,9 +66,9 @@ public final class FocusMode {
         return false;
     }
 
-    /** What a slot is, in words for the person: "Normal", "Strict", "Strict with Zen Space" (a slot that follows says what it follows). */
+    /** What a slot is, in words for the person: "Normal", "Disciple mode", "Monk mode" (a slot that follows says what it follows). */
     public static String describe(int mode, boolean strict, boolean zen) {
-        if (clamp(mode) == FOLLOW) return zen ? "Strict with Zen Space (from its activity type)" : strict ? "Strict (from its activity type)" : "Normal";
+        if (clamp(mode) == FOLLOW) return zen ? "Monk mode (from its activity type)" : strict ? "Disciple mode (from its activity type)" : "Normal";
         return NAMES[clamp(mode)];
     }
 }

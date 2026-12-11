@@ -2676,12 +2676,8 @@ Export saved days (CSV)	सेव किए दिन एक्सपोर्�
 Export saved days (CSV)  ·  Pro	सेव किए दिन एक्सपोर्ट (CSV)  ·  Pro
 No saved day	कोई सेव किया दिन नहीं
 Today's report is free. The saved days and their export are part of Pro.	आज की रिपोर्ट मुफ़्त है। सेव किए दिन और उनका एक्सपोर्ट Pro का हिस्सा हैं।
-Zen Space	ज़ेन स्पेस
-What is Zen Space?	ज़ेन स्पेस क्या है?
-Zen Space holds the whole phone while this slot runs: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. You are asked before every Zen Space starts.	ज़ेन स्पेस इस स्लॉट के चलने तक पूरा फ़ोन थामे रखता है: टाइमर, रेतघड़ी या मोमबत्ती और हल्की आवाज़ के साथ एक शांत स्क्रीन। यह स्लॉट के खत्म होने तक चलता है, ज़्यादा से ज़्यादा 3 घंटे। उससे पहले बाहर निकलने का कोई रास्ता नहीं है और वापस बटन कुछ नहीं करता। फ़ोन कॉल और आपातकालीन कॉल हमेशा काम करते हैं। हर ज़ेन स्पेस शुरू होने से पहले आपसे पूछा जाता है।
 Holds your phone for	आपका फ़ोन थामे रखता है
 until	तक
-Zen Space lasts 3 hours at most. The slot goes on after it.	ज़ेन स्पेस ज़्यादा से ज़्यादा 3 घंटे चलता है। उसके बाद स्लॉट जारी रहता है।
 Focus visual	फ़ोकस दृश्य
 Ambient sound	आसपास की आवाज़
 Timer	टाइमर
@@ -2691,21 +2687,16 @@ Silence	शांति
 Soft Rain	हल्की बारिश
 Forest Night	जंगल की रात
 Warm Fire	गर्म अलाव
-Mute all notifications during Zen Space	ज़ेन स्पेस के दौरान सभी सूचनाएँ म्यूट करें
 Silence incoming calls, alerts, and distractions	आने वाली कॉल, अलर्ट और ध्यान भटकाने वाली चीज़ें शांत करें
 To hold other apps too	दूसरे ऐप भी थामे रखने के लिए
-Without Usage access and Display over other apps, Zen Space still holds the home screen and Back, but another app can be opened from Recents.	उपयोग की पहुँच और दूसरे ऐप के ऊपर दिखाने की अनुमति के बिना ज़ेन स्पेस होम स्क्रीन और वापस बटन को थामे रखता है, लेकिन हाल के ऐप से दूसरा ऐप खोला जा सकता है।
 Allow Usage access	उपयोग की पहुँच दें
 Allow Display over other apps	दूसरे ऐप के ऊपर दिखाने की अनुमति दें
-Zen Space keeps your timer visible in full-screen focus mode. There is no way out until it ends.	ज़ेन स्पेस आपका टाइमर फ़ुल-स्क्रीन फ़ोकस मोड में दिखाता रहता है। खत्म होने तक बाहर निकलने का कोई रास्ता नहीं है।
-Enter Zen Space  →	ज़ेन स्पेस में जाएँ  →
 Volume	आवाज़
 Ends	खत्म
 Locked until	तक बंद
 calls always work	कॉल हमेशा काम करते हैं
 Emergency call	आपातकालीन कॉल
 Remaining	बचा हुआ
-Zen Space complete	ज़ेन स्पेस पूरा हुआ
 focused	फ़ोकस में
 distraction	ध्यान भटकना
 distractions	ध्यान भटकने
@@ -2715,15 +2706,27 @@ Return to your day	अपने दिन पर लौटें
 No phone app was found	कोई फ़ोन ऐप नहीं मिला
 Less than a minute left	एक मिनट से कम बचा
 left	बचे
-This slot is strict. It cannot be changed until it ends.	यह स्लॉट सख़्त है। इसे खत्म होने तक बदला नहीं जा सकता।
-This slot is strict. It cannot be changed until	यह स्लॉट सख़्त है। इसे तब तक बदला नहीं जा सकता:
-Strict slot	सख़्त स्लॉट
-Strict and Zen Space	सख़्त और ज़ेन स्पेस
 Follow the activity type	गतिविधि के प्रकार जैसा
 Normal	सामान्य
-Strict	सख़्त
-Strict with Zen Space	ज़ेन स्पेस के साथ सख़्त
-Strict slots and Zen Space	सख़्त स्लॉट और ज़ेन स्पेस
-Zen Space while these activities run	इन गतिविधियों के दौरान ज़ेन स्पेस
-A strict slot has no break, no change and no way past its locks. Zen Space holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	सख़्त स्लॉट में न ब्रेक होता है, न बदलाव, और न ही उसके लॉक से बचने का कोई रास्ता। ज़ेन स्पेस स्लॉट खत्म होने तक, ज़्यादा से ज़्यादा 3 घंटे, टाइमर, रेतघड़ी या मोमबत्ती के साथ पूरा फ़ोन थामे रखता है। हर बार शुरू होने से पहले आपसे पूछा जाता है। फ़ोन कॉल और आपातकालीन कॉल हमेशा काम करते हैं।
 Open Settings, Apps, Special access, Do Not Disturb access	सेटिंग्स खोलें, ऐप्स, विशेष पहुँच, परेशान न करें की पहुँच
+Monk mode	मॉन्क मोड
+What is Monk mode?	मॉन्क मोड क्या है?
+Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.	मॉन्क मोड पूरा फ़ोन थामे रखता है: टाइमर, रेतघड़ी या मोमबत्ती और हल्की आवाज़ के साथ एक शांत स्क्रीन। यह स्लॉट के खत्म होने तक चलता है, या उतनी देर जितनी आप होम टैब से खुद शुरू करते समय चुनें, ज़्यादा से ज़्यादा 3 घंटे। उससे पहले बाहर निकलने का कोई रास्ता नहीं है और वापस बटन कुछ नहीं करता। फ़ोन कॉल और आपातकालीन कॉल हमेशा काम करते हैं। स्लॉट हर मॉन्क मोड से पहले पूछता है। नया मॉन्क मोड पिछले के खत्म होने के 10 मिनट बाद शुरू हो सकता है।
+Monk mode lasts 3 hours at most. The slot goes on after it.	मॉन्क मोड ज़्यादा से ज़्यादा 3 घंटे चलता है। उसके बाद स्लॉट जारी रहता है।
+Mute all notifications during Monk mode	मॉन्क मोड के दौरान सभी सूचनाएँ म्यूट करें
+Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	उपयोग की पहुँच और दूसरे ऐप के ऊपर दिखाने की अनुमति के बिना मॉन्क मोड होम स्क्रीन और वापस बटन को थामे रखता है, लेकिन हाल के ऐप से दूसरा ऐप खोला जा सकता है।
+Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.	मॉन्क मोड आपका टाइमर फ़ुल-स्क्रीन फ़ोकस मोड में दिखाता रहता है। खत्म होने तक बाहर निकलने का कोई रास्ता नहीं है।
+Enter Monk mode  →	मॉन्क मोड में जाएँ  →
+Monk mode complete	मॉन्क मोड पूरा हुआ
+This slot is in Disciple mode. It cannot be changed until it ends.	यह स्लॉट शिष्य मोड में है। इसे खत्म होने तक बदला नहीं जा सकता।
+This slot is in Disciple mode. It cannot be changed until	यह स्लॉट शिष्य मोड में है। इसे तब तक बदला नहीं जा सकता:
+Disciple mode	शिष्य मोड
+Disciple and Monk mode	शिष्य और मॉन्क मोड
+Monk mode while these activities run	इन गतिविधियों के दौरान मॉन्क मोड
+A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	सख़्त समूह अपनी गतिविधियों के स्लॉट को शिष्य मोड में रखता है: न ब्रेक, न बदलाव और न उनके लॉक से बचने का रास्ता। मॉन्क मोड इसके साथ स्लॉट खत्म होने तक, ज़्यादा से ज़्यादा 3 घंटे, टाइमर, रेतघड़ी या मोमबत्ती के साथ पूरा फ़ोन थामे रखता है। हर बार शुरू होने से पहले आपसे पूछा जाता है। फ़ोन कॉल और आपातकालीन कॉल हमेशा काम करते हैं।
+Start Monk mode	मॉन्क मोड शुरू करें
+Holds the whole phone, 3 hours at most	पूरा फ़ोन थामे रखता है, ज़्यादा से ज़्यादा 3 घंटे
+How long?	कितनी देर?
+Focus session	फ़ोकस सत्र
+Available again at	फिर उपलब्ध होगा
+A new Monk mode can start 10 minutes after the last one ends.	नया मॉन्क मोड पिछले के खत्म होने के 10 मिनट बाद शुरू हो सकता है।

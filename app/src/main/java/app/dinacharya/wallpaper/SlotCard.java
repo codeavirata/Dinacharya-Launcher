@@ -159,7 +159,7 @@ final class SlotCard {
         final SlotNow strictNow = SlotNow.read(a);
         final boolean strict = strictNow.strict;   // a strict slot: no early finish, no break, no change of plan
         if (strict) {
-            addRow(a, card, Glyph.LOCK, "Strict slot", Strict.clock(a, strictNow.endMs), ink, ink2, hair, acc, dark, v -> Strict.refuse(a));
+            addRow(a, card, Glyph.LOCK, "Disciple mode", Strict.clock(a, strictNow.endMs), ink, ink2, hair, acc, dark, v -> Strict.refuse(a));
         }
         if (!waiting && !strict) {
             final EarlyFinish.Offer offer = SlotActions.earlyOffer(a);

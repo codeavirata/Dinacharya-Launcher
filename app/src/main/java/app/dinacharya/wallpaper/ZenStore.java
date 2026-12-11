@@ -27,6 +27,12 @@ final class ZenStore {
         }
     }
 
+    /** When the last run ended (0 when there was none): a new run can begin only after the rest that follows it ({@link MonkPlan}). */
+    static long lastEnd(Context c) {
+        ZenRules.State s = state(c);
+        return s != null && s.startMs > 0 ? s.endMs : 0L;
+    }
+
     /** The one that is running now, or null. */
     static ZenRules.State live(Context c) {
         ZenRules.State s = state(c);

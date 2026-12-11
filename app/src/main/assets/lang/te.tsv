@@ -2676,12 +2676,8 @@ Export saved days (CSV)	సేవ్ చేసిన రోజులను ఎ�
 Export saved days (CSV)  ·  Pro	సేవ్ చేసిన రోజులను ఎగుమతి (CSV)  ·  Pro
 No saved day	సేవ్ చేసిన రోజు లేదు
 Today's report is free. The saved days and their export are part of Pro.	నేటి నివేదిక ఉచితం. సేవ్ చేసిన రోజులు, వాటి ఎగుమతి Proలో భాగం.
-Zen Space	జెన్ స్పేస్
-What is Zen Space?	జెన్ స్పేస్ అంటే ఏమిటి?
-Zen Space holds the whole phone while this slot runs: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. You are asked before every Zen Space starts.	ఈ స్లాట్ నడుస్తున్నంతసేపు జెన్ స్పేస్ మొత్తం ఫోన్‌ను పట్టుకొని ఉంచుతుంది: టైమర్, ఇసుక గడియారం లేదా కొవ్వొత్తి, మృదువైన శబ్దంతో ఒక ప్రశాంతమైన స్క్రీన్. ఇది స్లాట్ ముగిసే వరకు, గరిష్ఠంగా 3 గంటలు ఉంటుంది. అప్పటి వరకు బయటకు వెళ్లే మార్గం లేదు, వెనుక బటన్ ఏమీ చేయదు. ఫోన్ కాల్స్, అత్యవసర కాల్స్ ఎల్లప్పుడూ పనిచేస్తాయి. ప్రతి జెన్ స్పేస్ మొదలయ్యే ముందు మిమ్మల్ని అడుగుతుంది.
 Holds your phone for	మీ ఫోన్‌ను పట్టుకొని ఉంచే సమయం
 until	వరకు
-Zen Space lasts 3 hours at most. The slot goes on after it.	జెన్ స్పేస్ గరిష్ఠంగా 3 గంటలు ఉంటుంది. ఆ తర్వాత స్లాట్ కొనసాగుతుంది.
 Focus visual	ఫోకస్ దృశ్యం
 Ambient sound	పరిసర శబ్దం
 Timer	టైమర్
@@ -2691,21 +2687,16 @@ Silence	నిశ్శబ్దం
 Soft Rain	మృదువైన వాన
 Forest Night	అడవి రాత్రి
 Warm Fire	వెచ్చని మంట
-Mute all notifications during Zen Space	జెన్ స్పేస్ సమయంలో అన్ని నోటిఫికేషన్లను మ్యూట్ చేయండి
 Silence incoming calls, alerts, and distractions	వచ్చే కాల్స్, హెచ్చరికలు, అంతరాయాలను నిశ్శబ్దం చేయండి
 To hold other apps too	ఇతర యాప్‌లను కూడా పట్టుకొని ఉంచడానికి
-Without Usage access and Display over other apps, Zen Space still holds the home screen and Back, but another app can be opened from Recents.	వినియోగ యాక్సెస్, ఇతర యాప్‌ల పైన చూపే అనుమతి లేకపోతే జెన్ స్పేస్ హోమ్ స్క్రీన్‌ను, వెనుక బటన్‌ను పట్టుకొని ఉంచుతుంది, కానీ ఇటీవలి వాటి నుండి మరో యాప్ తెరవవచ్చు.
 Allow Usage access	వినియోగ యాక్సెస్ ఇవ్వండి
 Allow Display over other apps	ఇతర యాప్‌ల పైన చూపే అనుమతి ఇవ్వండి
-Zen Space keeps your timer visible in full-screen focus mode. There is no way out until it ends.	జెన్ స్పేస్ మీ టైమర్‌ను ఫుల్-స్క్రీన్ ఫోకస్ మోడ్‌లో కనిపించేలా ఉంచుతుంది. ముగిసే వరకు బయటకు వెళ్లే మార్గం లేదు.
-Enter Zen Space  →	జెన్ స్పేస్‌లోకి వెళ్లండి  →
 Volume	వాల్యూమ్
 Ends	ముగింపు
 Locked until	వరకు లాక్
 calls always work	కాల్స్ ఎల్లప్పుడూ పనిచేస్తాయి
 Emergency call	అత్యవసర కాల్
 Remaining	మిగిలినది
-Zen Space complete	జెన్ స్పేస్ పూర్తయింది
 focused	ఫోకస్‌లో
 distraction	అంతరాయం
 distractions	అంతరాయాలు
@@ -2715,15 +2706,27 @@ Return to your day	మీ రోజుకు తిరిగి వెళ్ల�
 No phone app was found	ఫోన్ యాప్ కనుగొనబడలేదు
 Less than a minute left	ఒక నిమిషం కంటే తక్కువ మిగిలి ఉంది
 left	మిగిలింది
-This slot is strict. It cannot be changed until it ends.	ఈ స్లాట్ కఠినమైనది. ఇది ముగిసే వరకు మార్చలేరు.
-This slot is strict. It cannot be changed until	ఈ స్లాట్ కఠినమైనది. దీన్ని ఈ సమయం వరకు మార్చలేరు:
-Strict slot	కఠినమైన స్లాట్
-Strict and Zen Space	కఠినం మరియు జెన్ స్పేస్
 Follow the activity type	కార్యకలాప రకాన్ని అనుసరించు
 Normal	సాధారణం
-Strict	కఠినం
-Strict with Zen Space	జెన్ స్పేస్‌తో కఠినం
-Strict slots and Zen Space	కఠినమైన స్లాట్లు, జెన్ స్పేస్
-Zen Space while these activities run	ఈ కార్యకలాపాలు నడుస్తున్నప్పుడు జెన్ స్పేస్
-A strict slot has no break, no change and no way past its locks. Zen Space holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	కఠినమైన స్లాట్‌లో విరామం లేదు, మార్పు లేదు, దాని లాక్‌లను తప్పించుకునే మార్గం లేదు. జెన్ స్పేస్ స్లాట్ ముగిసే వరకు, గరిష్ఠంగా 3 గంటలు, టైమర్, ఇసుక గడియారం లేదా కొవ్వొత్తితో మొత్తం ఫోన్‌ను పట్టుకొని ఉంచుతుంది. ప్రతిసారీ మొదలయ్యే ముందు మిమ్మల్ని అడుగుతుంది. ఫోన్ కాల్స్, అత్యవసర కాల్స్ ఎల్లప్పుడూ పనిచేస్తాయి.
 Open Settings, Apps, Special access, Do Not Disturb access	సెట్టింగ్స్ తెరవండి, యాప్స్, ప్రత్యేక యాక్సెస్, అంతరాయం కలిగించవద్దు యాక్సెస్
+Monk mode	మాంక్ మోడ్
+What is Monk mode?	మాంక్ మోడ్ అంటే ఏమిటి?
+Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.	మాంక్ మోడ్ మొత్తం ఫోన్‌ను పట్టుకొని ఉంచుతుంది: టైమర్, ఇసుక గడియారం లేదా కొవ్వొత్తి, మృదువైన శబ్దంతో ఒక ప్రశాంతమైన స్క్రీన్. ఇది స్లాట్ ముగిసే వరకు, లేదా హోమ్ ట్యాబ్ నుండి మీరే మొదలుపెట్టేటప్పుడు ఎంచుకున్న సమయం వరకు, గరిష్ఠంగా 3 గంటలు ఉంటుంది. అప్పటి వరకు బయటకు వెళ్లే మార్గం లేదు, వెనుక బటన్ ఏమీ చేయదు. ఫోన్ కాల్స్, అత్యవసర కాల్స్ ఎల్లప్పుడూ పనిచేస్తాయి. ప్రతి మాంక్ మోడ్ ముందు స్లాట్ అడుగుతుంది. కొత్తది మునుపటిది ముగిసిన 10 నిమిషాల తర్వాత మొదలవ్వచ్చు.
+Monk mode lasts 3 hours at most. The slot goes on after it.	మాంక్ మోడ్ గరిష్ఠంగా 3 గంటలు ఉంటుంది. ఆ తర్వాత స్లాట్ కొనసాగుతుంది.
+Mute all notifications during Monk mode	మాంక్ మోడ్ సమయంలో అన్ని నోటిఫికేషన్లను మ్యూట్ చేయండి
+Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	వినియోగ యాక్సెస్, ఇతర యాప్‌ల పైన చూపే అనుమతి లేకపోతే మాంక్ మోడ్ హోమ్ స్క్రీన్‌ను, వెనుక బటన్‌ను పట్టుకొని ఉంచుతుంది, కానీ ఇటీవలి వాటి నుండి మరో యాప్ తెరవవచ్చు.
+Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.	మాంక్ మోడ్ మీ టైమర్‌ను ఫుల్-స్క్రీన్ ఫోకస్ మోడ్‌లో కనిపించేలా ఉంచుతుంది. ముగిసే వరకు బయటకు వెళ్లే మార్గం లేదు.
+Enter Monk mode  →	మాంక్ మోడ్‌లోకి వెళ్లండి  →
+Monk mode complete	మాంక్ మోడ్ పూర్తయింది
+This slot is in Disciple mode. It cannot be changed until it ends.	ఈ స్లాట్ శిష్య మోడ్‌లో ఉంది. ఇది ముగిసే వరకు మార్చలేరు.
+This slot is in Disciple mode. It cannot be changed until	ఈ స్లాట్ శిష్య మోడ్‌లో ఉంది. దీన్ని ఈ సమయం వరకు మార్చలేరు:
+Disciple mode	శిష్య మోడ్
+Disciple and Monk mode	శిష్య మరియు మాంక్ మోడ్
+Monk mode while these activities run	ఈ కార్యకలాపాలు నడుస్తున్నప్పుడు మాంక్ మోడ్
+A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	కఠినమైన గ్రూప్ తన కార్యకలాపాల స్లాట్లను శిష్య మోడ్‌లో ఉంచుతుంది: విరామం లేదు, మార్పు లేదు, వాటి లాక్‌లను తప్పించుకునే మార్గం లేదు. మాంక్ మోడ్ అదనంగా స్లాట్ ముగిసే వరకు, గరిష్ఠంగా 3 గంటలు, టైమర్, ఇసుక గడియారం లేదా కొవ్వొత్తితో మొత్తం ఫోన్‌ను పట్టుకొని ఉంచుతుంది. ప్రతిసారీ మొదలయ్యే ముందు మిమ్మల్ని అడుగుతుంది. ఫోన్ కాల్స్, అత్యవసర కాల్స్ ఎల్లప్పుడూ పనిచేస్తాయి.
+Start Monk mode	మాంక్ మోడ్ ప్రారంభించండి
+Holds the whole phone, 3 hours at most	మొత్తం ఫోన్‌ను పట్టుకొని ఉంచుతుంది, గరిష్ఠంగా 3 గంటలు
+How long?	ఎంత సేపు?
+Focus session	ఫోకస్ సెషన్
+Available again at	మళ్లీ అందుబాటులో ఉండే సమయం
+A new Monk mode can start 10 minutes after the last one ends.	కొత్త మాంక్ మోడ్ మునుపటిది ముగిసిన 10 నిమిషాల తర్వాత మొదలవ్వచ్చు.

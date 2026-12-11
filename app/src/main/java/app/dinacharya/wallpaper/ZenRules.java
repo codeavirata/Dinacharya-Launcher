@@ -169,6 +169,28 @@ public final class ZenRules {
         public long awayMs;
         /** The person has seen the end screen. */
         public boolean done;
+        /** The phone's own stopwatch (time since it started, sleep included) when this began: a clock set back cannot stretch the run. 0 when not known. */
+        public long startElapsed;
+
+        /** True for a run that the person started from the Home tab (it belongs to no slot). */
+        public boolean manual() {
+            return key != null && key.startsWith(MANUAL_KEY);
+        }
+
+        /**
+         * Checks the run against the phone's stopwatch: when the clock was set back so that more time seems left than really is, the run ends
+         * when its real length is up. Returns true when the end moved. After a restart of the phone the stopwatch starts again, and nothing is changed.
+         */
+        public boolean sync(long nowMs, long nowElapsed) {
+            if (startElapsed <= 0 || nowElapsed < startElapsed || endMs <= startMs) return false;
+            long len = endMs - startMs;
+            long end = MonkPlan.guardEnd(startMs, endMs, nowMs, nowElapsed - startElapsed);
+            if (end == endMs) return false;
+            endMs = end;
+            startMs = end - len;   // the length stays the same, so that it is checked the same way next time
+            if (slotEndMs < endMs) slotEndMs = endMs;
+            return true;
+        }
 
         public boolean live(long nowMs) {
             return !done && endMs > nowMs;
@@ -190,7 +212,7 @@ public final class ZenRules {
         public String serialize() {
             return "ZEN1\t" + line(key) + "\t" + line(day) + "\t" + src + "\t" + line(title) + "\t" + kind + "\t" + startMs + "\t" + endMs + "\t"
                     + slotEndMs + "\t" + visual + "\t" + sound + "\t" + volume + "\t" + (mute ? 1 : 0) + "\t" + prevFilter + "\t" + distractions
-                    + "\t" + awayMs + "\t" + (done ? 1 : 0);
+                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed;
         }
 
         /** Reads what {@link #serialize} wrote; null when it is not that. */
@@ -216,6 +238,7 @@ public final class ZenRules {
                 s.distractions = Math.max(0, Integer.parseInt(p[14]));
                 s.awayMs = Math.max(0L, Long.parseLong(p[15]));
                 s.done = p[16].equals("1");
+                if (p.length > 17) s.startElapsed = Math.max(0L, Long.parseLong(p[17]));
                 // Never longer than the limit, whatever the saved text says.
                 if (s.endMs - s.startMs > MAX_MS) s.endMs = s.startMs + MAX_MS;
                 return s;
@@ -223,6 +246,27 @@ public final class ZenRules {
                 return null;
             }
         }
+    }
+
+    /** The key of a run that the person started from the Home tab. */
+    public static final String MANUAL_KEY = "manual#";
+
+    /** Starts a run now from the Home tab, for {@code wantedMs} (cut to 3 hours): it belongs to no slot. */
+    public static State beginManual(String day, String title, long nowMs, long wantedMs, int visual, int sound, int volume, boolean mute) {
+        State s = new State();
+        s.key = MANUAL_KEY + nowMs;
+        s.day = day;
+        s.src = -1;
+        s.kind = -1;
+        s.title = title == null ? "" : title;
+        s.startMs = nowMs;
+        s.endMs = MonkPlan.endOf(nowMs, wantedMs);
+        s.slotEndMs = s.endMs;
+        s.visual = visual(visual);
+        s.sound = sound(sound);
+        s.volume = volume(volume);
+        s.mute = mute;
+        return s;
     }
 
     /** Starts a Zen Space now in a slot: the cap applied, the person's choices carried in. */

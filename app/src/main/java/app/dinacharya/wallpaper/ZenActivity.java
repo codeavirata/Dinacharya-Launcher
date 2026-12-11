@@ -10,6 +10,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.os.PowerManager;
 import android.view.Gravity;
 import android.view.View;
@@ -31,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Zen Space. Three screens in one: the question ("Enter Zen Space", with the picture, sound and muting to choose), the screen that holds the phone while
+ * Monk mode (once called Zen Space). Three screens in one: the question ("Enter Monk mode", with the picture, sound and muting to choose), the screen that holds the phone while
  * it runs (a timer, an hourglass or a candle, with a soft ambient sound), and the one that says it is complete. While it runs there is no way out:
  * no exit button, Back does nothing, Home comes back here and any other app that comes to the front is sent back by the strong lock's watcher
  * ({@link GuardService}). Calls and emergency calls always work. It never lasts more than 3 hours ({@link ZenRules#MAX_MIN}), and what it needs to
@@ -39,6 +40,7 @@ import java.util.List;
  */
 public class ZenActivity extends Activity {
     private static final int NONE = 0, SETUP = 1, LIVE = 2, DONE = 3;
+    private static final String EXTRA_MANUAL = "manual";
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private final ZenSound sound = new ZenSound();
@@ -49,6 +51,9 @@ public class ZenActivity extends Activity {
     private int visual, soundId, volume;
     private boolean mute;
     private SlotNow slot;
+    /** The person started it from the Home tab: no slot, and a length to choose. */
+    private boolean manualMode;
+    private long manualMs = 3600000L;
     private ZenRules.State st;
     private boolean h24;
 
@@ -67,6 +72,7 @@ public class ZenActivity extends Activity {
         public void run() {
             if (phase != LIVE || st == null) return;
             long now = System.currentTimeMillis();
+            if (st.sync(now, SystemClock.elapsedRealtime())) ZenStore.save(ZenActivity.this, st);
             if (now >= st.endMs) {
                 complete();
                 return;
@@ -78,6 +84,11 @@ public class ZenActivity extends Activity {
 
     static Intent intent(Context c) {
         return new Intent(c, ZenActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+    }
+
+    /** The Home tab's "Start Monk mode": the question for a run of the person's own length (a slot that is waiting to be asked comes first). */
+    static Intent intentManual(Context c) {
+        return intent(c).putExtra(EXTRA_MANUAL, true);
     }
 
     // ------------------------------------------------------------------ life
@@ -109,7 +120,9 @@ public class ZenActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (phase != LIVE) route();
+        if (phase == LIVE) return;
+        if (phase == SETUP && manualMode && !intent.getBooleanExtra(EXTRA_MANUAL, false)) return;   // the page that is open stays
+        route();
     }
 
     @Override
@@ -139,7 +152,7 @@ public class ZenActivity extends Activity {
     protected void onResume() {
         super.onResume();
         hideBars();
-        if (askedAccess && phase == SETUP && slot != null) {
+        if (askedAccess && phase == SETUP && (slot != null || manualMode)) {
             askedAccess = false;
             if (ZenMute.hasAccess(this)) {   // they allowed it: the switch they tried to turn on is on
                 mute = true;
@@ -150,6 +163,7 @@ public class ZenActivity extends Activity {
         }
         if (phase == LIVE) {
             long now = System.currentTimeMillis();
+            if (st != null && st.sync(now, SystemClock.elapsedRealtime())) ZenStore.save(this, st);
             if (st != null && now >= st.endMs) complete();
         }
     }
@@ -210,11 +224,20 @@ public class ZenActivity extends Activity {
             showDone(s);
             return;
         }
-        SlotNow n = SlotNow.read(this);
-        if (n.zen && n.kind >= 0 && n.endMs > now
-                && ZenRules.shouldAsk(true, ZenRules.key(n.day, n.src, n.startMs), ZenStore.asked(this), false, now, n.endMs)) {
-            showSetup(n);
+        manualMode = false;
+        // a slot that is held by Monk mode and has not been asked about comes first; the Home tab's start is the answer to it
+        if (ZenGate.slotAsk(this, now, s) == MonkPlan.ASK) {
+            showSetup(SlotNow.read(this));
             return;
+        }
+        if (getIntent().getBooleanExtra(EXTRA_MANUAL, false) && ZenGate.pro(this)) {
+            long lastEnd = ZenStore.lastEnd(this);
+            if (MonkPlan.mayStart(now, false, lastEnd)) {
+                manualMode = true;
+                showSetup(null);
+                return;
+            }
+            Lang.toast(this, Tr.t("Available again at") + " " + clock(MonkPlan.availableAt(lastEnd)), android.widget.Toast.LENGTH_LONG).show();
         }
         leave();
     }
@@ -265,7 +288,7 @@ public class ZenActivity extends Activity {
 
     private String slotName(String title, int kind) {
         if (title != null && !title.trim().isEmpty()) return title.trim();
-        return kind >= 0 && kind < Routine.KIND_NAMES.length ? Lang.tr(Routine.KIND_NAMES[kind]) : "Zen Space";
+        return kind >= 0 && kind < Routine.KIND_NAMES.length ? Lang.tr(Routine.KIND_NAMES[kind]) : Lang.tr("Focus session");
     }
 
     private TextView pillTag(String text, int accent) {
@@ -313,36 +336,69 @@ public class ZenActivity extends Activity {
         back.setContentDescription(Lang.tr("Not now"));
         back.setOnClickListener(v -> notNow());
         top.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
-        TextView name = tv("Zen Space", 20f, 0xFFFFFFFF, true);
+        TextView name = tv("Monk mode", 20f, 0xFFFFFFFF, true);
         name.setGravity(Gravity.CENTER);
         top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView help = tv("?", 18f, 0xFFFFFFFF, true);
         help.setGravity(Gravity.CENTER);
         help.setBackground(shape(0x1AFFFFFF, 0, 22));
-        help.setContentDescription(Lang.tr("What is Zen Space?"));
-        help.setOnClickListener(v -> new DBuilder(this).setTitle("Zen Space")
-                .setMessage("Zen Space holds the whole phone while this slot runs: one calm screen with a timer, an hourglass or a candle, and a soft sound. "
-                        + "It lasts until the slot ends, 3 hours at most. There is no way out before then, and Back does nothing. "
-                        + "Phone calls and emergency calls always work. You are asked before every Zen Space starts.")
+        help.setContentDescription(Lang.tr("What is Monk mode?"));
+        help.setOnClickListener(v -> new DBuilder(this).setTitle("Monk mode")
+                .setMessage("Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. "
+                        + "It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. "
+                        + "There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. "
+                        + "A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.")
                 .setPositiveButton("OK", null).show());
         top.addView(help, new LinearLayout.LayoutParams(dp(44), dp(44)));
         col.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // what it is for: the slot, and how long it holds
-        long end = ZenRules.endMs(now, n.endMs);
+        // what it is for: the slot (or a time of the person's own), and how long it holds
+        final long end = n != null ? ZenRules.endMs(now, n.endMs) : MonkPlan.endOf(now, manualMs);
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(18), dp(16), dp(18), dp(16));
         card.setBackground(shape(0x14FFFFFF, 0x22FFFFFF, 18));
-        TextView slotT = tv(slotName(n.title, n.kind), 19f, 0xFFFFFFFF, true);
+        TextView slotT = tv(n != null ? slotName(n.title, n.kind) : "Focus session", 19f, 0xFFFFFFFF, true);
         card.addView(slotT);
         TextView lasts = tv(Tr.t("Holds your phone for") + " " + ZenRules.span(end - now) + "  ·  " + Tr.t("until") + " " + clock(end), 14f, 0xB3FFFFFF, false);
         card.addView(lasts, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
-        if (ZenRules.cut(now, n.endMs)) {
-            TextView cut = tv("Zen Space lasts 3 hours at most. The slot goes on after it.", 12.5f, 0x99FFFFFF, false);
+        if (n != null && ZenRules.cut(now, n.endMs)) {
+            TextView cut = tv("Monk mode lasts 3 hours at most. The slot goes on after it.", 12.5f, 0x99FFFFFF, false);
             card.addView(cut, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
         }
         col.addView(card, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 18));
+
+        // HOW LONG (only when the person starts it themselves): 15 minutes up to 3 hours, and until the next slot starts
+        if (n == null) {
+            col.addView(eyebrow("How long?"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
+            long next = SlotNow.read(this).nextStartMs;
+            long[] choices = MonkPlan.choices(now, next);
+            LinearLayout lengths = new LinearLayout(this);
+            lengths.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout rowL = null;
+            for (int i = 0; i < choices.length; i++) {
+                if (i % 3 == 0) {
+                    rowL = new LinearLayout(this);
+                    lengths.addView(rowL, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, i == 0 ? 0 : 10));
+                }
+                final long len = choices[i];
+                boolean untilNext = next > 0 && Math.abs(len - (next - now)) < 60000L && len != 15 * 60000L && len != 30 * 60000L
+                        && len != 3600000L && len != 7200000L && len != ZenRules.MAX_MS;
+                String label = untilNext ? cap(Tr.t("until")) + " " + clock(next) : ZenRules.span(len);
+                boolean on = Math.abs(len - manualMs) < 1000L;
+                TextView chip = tv(label, 14f, on ? 0xFF0B1424 : 0xFFFFFFFF, true);
+                chip.setGravity(Gravity.CENTER);
+                chip.setBackground(shape(on ? accent : 0x14FFFFFF, on ? accent : 0x2AFFFFFF, 22));
+                chip.setOnClickListener(v -> {
+                    manualMs = len;
+                    showSetup(null);
+                });
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+                if (i % 3 != 0) cp.leftMargin = dp(10);
+                rowL.addView(chip, cp);
+            }
+            col.addView(lengths, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+        }
 
         // FOCUS VISUAL
         col.addView(eyebrow("Focus visual"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
@@ -386,7 +442,7 @@ public class ZenActivity extends Activity {
         muteRow.setBackground(shape(0x10FFFFFF, 0x22FFFFFF, 16));
         LinearLayout words = new LinearLayout(this);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.addView(tv("Mute all notifications during Zen Space", 15f, 0xFFFFFFFF, true));
+        words.addView(tv("Mute all notifications during Monk mode", 15f, 0xFFFFFFFF, true));
         words.addView(tv("Silence incoming calls, alerts, and distractions", 12.5f, 0x99FFFFFF, false), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 3));
         muteRow.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final Switch sw = new Switch(this);
@@ -413,7 +469,7 @@ public class ZenActivity extends Activity {
             need.setPadding(dp(16), dp(14), dp(16), dp(14));
             need.setBackground(shape(0x14FFB454, 0x44FFB454, 16));
             need.addView(tv("To hold other apps too", 14.5f, 0xFFFFFFFF, true));
-            need.addView(tv("Without Usage access and Display over other apps, Zen Space still holds the home screen and Back, but another app can be opened from Recents.",
+            need.addView(tv("Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.",
                     12.5f, 0xB3FFFFFF, false), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 4));
             LinearLayout btns = new LinearLayout(this);
             if (!StrongMode.hasUsage(this)) btns.addView(smallButton("Allow Usage access", v -> UsageAccess.ask(this, true)));
@@ -422,14 +478,16 @@ public class ZenActivity extends Activity {
             col.addView(need, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
         }
 
-        TextView info = tv("Zen Space keeps your timer visible in full-screen focus mode. There is no way out until it ends.", 12.5f, 0x99FFFFFF, false);
+        TextView info = tv("Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.", 12.5f, 0x99FFFFFF, false);
         info.setLineSpacing(dp(2), 1f);
         col.addView(info, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
+        TextView gap = tv("A new Monk mode can start 10 minutes after the last one ends.", 12.5f, 0x99FFFFFF, false);
+        col.addView(gap, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
 
-        TextView enter = tv("Enter Zen Space  →", 17f, 0xFF0B1424, true);
+        TextView enter = tv("Enter Monk mode  →", 17f, 0xFF0B1424, true);
         enter.setGravity(Gravity.CENTER);
         enter.setBackground(shape(accent, 0, 28));
-        enter.setOnClickListener(v -> enter(n));
+        enter.setOnClickListener(v -> enter(n));   // n is null when the person started it from the Home tab
         col.addView(enter, lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(56), 18));
         TextView later = tv("Not now", 14.5f, 0xB3FFFFFF, true);
         later.setGravity(Gravity.CENTER);
@@ -440,6 +498,10 @@ public class ZenActivity extends Activity {
         mark.setColors(accent, 0x99FFFFFF);
         col.addView(mark, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
         hideBars();
+    }
+
+    private static String cap(String s) {
+        return s == null || s.isEmpty() ? "" : s.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + s.substring(1);
     }
 
     private TextView eyebrow(String text) {
@@ -540,7 +602,7 @@ public class ZenActivity extends Activity {
     }
 
     private void notNow() {
-        // "Not now" is an answer: the slot goes on as a strict slot, and Zen Space is not asked about again for this run
+        // "Not now" is an answer: the slot goes on as a Disciple mode slot, and Monk mode is not asked about again for this run
         if (slot != null) ZenStore.setAsked(this, ZenRules.key(slot.day, slot.src, slot.startMs));
         sound.stop();
         leave();
@@ -548,21 +610,39 @@ public class ZenActivity extends Activity {
 
     // ------------------------------------------------------------------ 2. while it runs
 
-    /** "Enter Zen Space": it begins now, and lasts to the end of the slot (3 hours at most). */
+    /** "Enter Monk mode": it begins now, and lasts to the end of the slot, or for the length chosen, 3 hours at most. */
     private void enter(SlotNow n) {
         long now = System.currentTimeMillis();
-        ZenRules.State s = ZenRules.begin(n.day, n.src, n.kind, n.title, n.startMs, n.endMs, now, visual, soundId, volume, mute);
-        ZenStore.setAsked(this, s.key);
+        if (!MonkPlan.mayStart(now, ZenStore.running(this), ZenStore.lastEnd(this))) {   // the rest after the last run is not over, or one is going
+            leave();
+            return;
+        }
+        ZenRules.State s = n != null
+                ? ZenRules.begin(n.day, n.src, n.kind, n.title, n.startMs, n.endMs, now, visual, soundId, volume, mute)
+                : ZenRules.beginManual(slotDayNow(), "", now, manualMs, visual, soundId, volume, mute);
+        s.startElapsed = SystemClock.elapsedRealtime();
+        if (n != null) ZenStore.setAsked(this, s.key);
         if (mute) s.prevFilter = ZenMute.on(this);
         ZenStore.save(this, s);
+        manualMode = false;
         StrongMode.ensureForZen(this);
         SlotNow.changed();
         showLive(s);
     }
 
+    /** Today's date as the plan counts it (a run that began after midnight belongs to that day). */
+    private String slotDayNow() {
+        try {
+            return java.time.LocalDate.now(Store.zone()).toString();
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
     private void showLive(ZenRules.State s) {
         phase = LIVE;
         st = s;
+        if (s.sync(System.currentTimeMillis(), SystemClock.elapsedRealtime())) ZenStore.save(this, s);   // a clock set back does not give time back
         visual = s.visual;
         soundId = s.sound;
         volume = s.volume;
@@ -591,7 +671,7 @@ public class ZenActivity extends Activity {
         root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(col);
 
-        col.addView(pillTag("Zen Space", accent), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        col.addView(pillTag("Monk mode", accent), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         titleText = tv(slotName(st.title, st.kind), 26f, 0xFFFFFFFF, true);
         titleText.setGravity(Gravity.CENTER);
         titleText.setMaxLines(2);
@@ -732,7 +812,7 @@ public class ZenActivity extends Activity {
         Insets.pad(col);
         col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
-        TextView tag = tv("Zen Space complete", 12f, accent, true);
+        TextView tag = tv("Monk mode complete", 12f, accent, true);
         tag.setText(tag.getText().toString().toUpperCase(java.util.Locale.ROOT));
         tag.setLetterSpacing(0.2f);
         col.addView(tag);
@@ -749,7 +829,7 @@ public class ZenActivity extends Activity {
         chips.addView(statChip(ZenRules.focusPercent(total, s.awayMs) + "% " + Tr.t("focus"), accent));
         col.addView(chips, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
 
-        int[] todo = todoCounts(s);
+        int[] todo = s.manual() ? null : todoCounts(s);
         if (todo != null && todo[1] > 0) {
             TextView t = tv(Tr.t("Slot to-dos completed") + ": " + todo[0] + " " + Tr.t("of") + " " + todo[1], 14f, 0xCCFFFFFF, false);
             col.addView(t, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 20));

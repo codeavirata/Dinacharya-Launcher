@@ -282,18 +282,29 @@ uninstall. It stops itself when you switch it off, when nothing is locked or pau
 name of the app in front is compared with your own list (nothing is saved or sent). The settings card, the Pro prompts and the
 text next to locks and pauses say whether it is on.
 
-### Strict slots and Zen Space (Pro)
+### Disciple mode and Monk mode (Pro)
 
-A slot can be **strict**: it has no break, no early finish, no change of plan, no swap, skip or day off, its app locks and pauses
-cannot be broken (no "Break the lock", no "Open anyway", the strong lock cannot be switched off), and neither the slot nor the day
-can be edited until it ends. Set it per activity type (in a strict lock group) or per slot (the **Strict and Zen Space** row of a
-slot: *Follow the activity type*, *Normal*, *Strict*, *Strict with Zen Space*); a slot's own choice overrides its type.
+A slot can be in **Disciple mode**: it has no break, no early finish, no change of plan, no swap, skip or day off, its app locks and
+pauses cannot be broken (no "Break the lock", no "Open anyway", the strong lock cannot be switched off), and neither the slot nor the
+day can be edited until it ends. Set it per activity type (a strict lock group puts its activity slots in Disciple mode) or per slot
+(the **Disciple and Monk mode** row of a slot: *Follow the activity type*, *Normal*, *Disciple mode*, *Monk mode*); a slot's own choice
+overrides its type.
 
-**Zen Space** lives inside strict. It holds the whole phone for the slot, **3 hours at most**, on one calm screen with a **Timer**,
+**Monk mode** lives inside Disciple mode. It holds the whole phone, **3 hours at most**, on one calm screen with a **Timer**,
 **Hourglass** or **Candle** (all drawn live: the sand falls, the candle burns down) and an optional sound (Soft Rain, Forest Night,
-Warm Fire, made in the app). There is **no exit** until the time ends; phone calls and an emergency call always work. It asks
-**every time** before it starts ("Enter Zen Space" or "Not now"). It can mute notifications (Do Not Disturb, alarms only) and ends
-with a Zen Space complete screen (time focused, distractions, focus %, slot to-dos done).
+Warm Fire, made in the app). There is **no exit** until the time ends; phone calls and an emergency call always work. It can mute
+notifications (Do Not Disturb, alarms only) and ends with a "Monk mode complete" screen (time focused, distractions, focus %, slot
+to-dos done).
+
+*Two ways to start, one 3-hour rule.*
+- **A slot asks.** A slot in Monk mode asks every time it begins ("Enter Monk mode" or "Not now"). Answer late and the run still ends
+  with the slot; a slot longer than 3 hours is cut at 3 hours and does not start again.
+- **You start it from the Home tab** ("Start Monk mode"): choose 15 minutes, 30 minutes, 1, 2 or 3 hours, or "until the next slot
+  starts" when that is within 3 hours.
+- Only **one run at a time**, never longer than 3 hours from when it really began, and a **new run can begin only 10 minutes after the
+  last one ended** (the Home row then says when). If a slot's Monk mode begins in the middle of a run, it does not ask and does not
+  extend the run; when the run ends and the slot still has time (at least 5 minutes after the 10-minute rest), it asks once for the
+  rest, as a fresh run with its own 3 hours. A phone clock set back cannot stretch a run (the phone's own stopwatch is checked).
 
 *Limits.* Without Usage access and Display over other apps, it holds the home screen and Back only; another app can be opened
 from Recents. Power-off and Settings from outside cannot be prevented. Not yet run on a real phone.

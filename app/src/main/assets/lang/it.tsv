@@ -2672,12 +2672,8 @@ Export saved days (CSV)	Esporta i giorni salvati (CSV)
 Export saved days (CSV)  ·  Pro	Esporta i giorni salvati (CSV)  ·  Pro
 No saved day	Nessun giorno salvato
 Today's report is free. The saved days and their export are part of Pro.	Il report di oggi è gratuito. I giorni salvati e la loro esportazione fanno parte di Pro.
-Zen Space	Zen Space
-What is Zen Space?	Che cos’è Zen Space?
-Zen Space holds the whole phone while this slot runs: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. You are asked before every Zen Space starts.	Zen Space tiene bloccato tutto il telefono finché questo slot è in corso: una schermata calma con timer, clessidra o candela e un suono morbido. Dura fino alla fine dello slot, al massimo 3 ore. Prima non c’è via d’uscita e Indietro non fa nulla. Le chiamate e le chiamate di emergenza funzionano sempre. Ti viene chiesto prima di ogni Zen Space.
 Holds your phone for	Tiene bloccato il telefono per
 until	fino alle
-Zen Space lasts 3 hours at most. The slot goes on after it.	Zen Space dura al massimo 3 ore. Lo slot continua dopo.
 Focus visual	Immagine di concentrazione
 Ambient sound	Suono ambientale
 Timer	Timer
@@ -2687,21 +2683,16 @@ Silence	Silenzio
 Soft Rain	Pioggia lieve
 Forest Night	Notte nel bosco
 Warm Fire	Fuoco caldo
-Mute all notifications during Zen Space	Silenzia tutte le notifiche durante Zen Space
 Silence incoming calls, alerts, and distractions	Silenzia chiamate in arrivo, avvisi e distrazioni
 To hold other apps too	Per tenere bloccate anche le altre app
-Without Usage access and Display over other apps, Zen Space still holds the home screen and Back, but another app can be opened from Recents.	Senza accesso all’utilizzo e visualizzazione sopra le altre app, Zen Space tiene comunque la schermata Home e Indietro, ma un’altra app può essere aperta dai Recenti.
 Allow Usage access	Consenti accesso all’utilizzo
 Allow Display over other apps	Consenti visualizzazione sopra le altre app
-Zen Space keeps your timer visible in full-screen focus mode. There is no way out until it ends.	Zen Space tiene visibile il timer in modalità concentrazione a schermo intero. Non c’è via d’uscita finché non finisce.
-Enter Zen Space  →	Entra in Zen Space  →
 Volume	Volume
 Ends	Finisce alle
 Locked until	Bloccato fino alle
 calls always work	le chiamate funzionano sempre
 Emergency call	Chiamata di emergenza
 Remaining	Rimanente
-Zen Space complete	Zen Space completato
 focused	di concentrazione
 distraction	distrazione
 distractions	distrazioni
@@ -2711,15 +2702,27 @@ Return to your day	Torna alla tua giornata
 No phone app was found	Nessuna app Telefono trovata
 Less than a minute left	Meno di un minuto rimasto
 left	rimasti
-This slot is strict. It cannot be changed until it ends.	Questo slot è rigoroso. Non può essere modificato finché non finisce.
-This slot is strict. It cannot be changed until	Questo slot è rigoroso. Non può essere modificato fino alle
-Strict slot	Slot rigoroso
-Strict and Zen Space	Rigoroso e Zen Space
 Follow the activity type	Segui il tipo di attività
 Normal	Normale
-Strict	Rigoroso
-Strict with Zen Space	Rigoroso con Zen Space
-Strict slots and Zen Space	Slot rigorosi e Zen Space
-Zen Space while these activities run	Zen Space durante queste attività
-A strict slot has no break, no change and no way past its locks. Zen Space holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	Uno slot rigoroso non ha pause, modifiche né modo di aggirare i suoi blocchi. Zen Space tiene bloccato tutto il telefono con timer, clessidra o candela fino alla fine dello slot, al massimo 3 ore. Ti viene chiesto prima di ciascuno. Le chiamate e le chiamate di emergenza funzionano sempre.
 Open Settings, Apps, Special access, Do Not Disturb access	Apri Impostazioni, App, Accesso speciale, Accesso a Non disturbare
+Monk mode	Modalità monaco
+What is Monk mode?	Che cos’è la modalità monaco?
+Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.	La modalità monaco tiene bloccato tutto il telefono: una schermata calma con timer, clessidra o candela e un suono morbido. Dura fino alla fine dello slot, o per il tempo che scegli quando la avvii tu dalla scheda Home, al massimo 3 ore. Prima non c’è via d’uscita e Indietro non fa nulla. Le chiamate e le chiamate di emergenza funzionano sempre. Uno slot chiede prima di ogni modalità monaco. Una nuova può iniziare 10 minuti dopo la fine dell’ultima.
+Monk mode lasts 3 hours at most. The slot goes on after it.	La modalità monaco dura al massimo 3 ore. Lo slot continua dopo.
+Mute all notifications during Monk mode	Silenzia tutte le notifiche durante la modalità monaco
+Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	Senza accesso all’utilizzo e visualizzazione sopra le altre app, la modalità monaco tiene comunque la schermata Home e Indietro, ma un’altra app può essere aperta dai Recenti.
+Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.	La modalità monaco tiene visibile il timer a schermo intero. Non c’è via d’uscita finché non finisce.
+Enter Monk mode  →	Entra in modalità monaco  →
+Monk mode complete	Modalità monaco completata
+This slot is in Disciple mode. It cannot be changed until it ends.	Questo slot è in modalità discepolo. Non può essere modificato finché non finisce.
+This slot is in Disciple mode. It cannot be changed until	Questo slot è in modalità discepolo. Non può essere modificato fino alle
+Disciple mode	Modalità discepolo
+Disciple and Monk mode	Modalità discepolo e monaco
+Monk mode while these activities run	Modalità monaco durante queste attività
+A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	Un gruppo rigoroso mette gli slot delle sue attività in modalità discepolo: niente pause, modifiche né modo di aggirare i blocchi. La modalità monaco tiene bloccato anche tutto il telefono con timer, clessidra o candela fino alla fine dello slot, al massimo 3 ore. Ti viene chiesto prima di ciascuno. Le chiamate e le chiamate di emergenza funzionano sempre.
+Start Monk mode	Avvia la modalità monaco
+Holds the whole phone, 3 hours at most	Tiene bloccato tutto il telefono, al massimo 3 ore
+How long?	Per quanto tempo?
+Focus session	Sessione di concentrazione
+Available again at	Di nuovo disponibile alle
+A new Monk mode can start 10 minutes after the last one ends.	Una nuova modalità monaco può iniziare 10 minuti dopo la fine dell’ultima.

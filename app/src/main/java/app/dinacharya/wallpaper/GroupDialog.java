@@ -275,11 +275,11 @@ final class GroupDialog {
         });
         moreBody.addView(strict, Ui.wide(c, 2));
         // Zen Space: while a slot of the chosen activity types runs, the whole phone is held by the Zen screen (asked first, 3 hours at most)
-        final Switch zen = Ui.toggle(c, "Zen Space while these activities run", d.zen, (sw, on) -> d.zen = on);
+        final Switch zen = Ui.toggle(c, "Monk mode while these activities run", d.zen, (sw, on) -> d.zen = on);
         moreBody.addView(zen, Ui.wide(c, 2));
-        final TextView zenNote = Ui.label(c, "A strict slot has no break, no change and no way past its locks. Zen Space holds the whole phone "
-                + "with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. "
-                + "Phone calls and emergency calls always work.", 12, Ui.MUTED, false);
+        final TextView zenNote = Ui.label(c, "A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. "
+                + "Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. "
+                + "You are asked before each one starts. Phone calls and emergency calls always work.", 12, Ui.MUTED, false);
         zenNote.setLineSpacing(Ui.dp(c, 2), 1f);
         moreBody.addView(zenNote, Ui.wide(c, 4));
         TextView note = Ui.label(c, "Without strict, you can still break a lock: wait 30 seconds and type a sentence. "

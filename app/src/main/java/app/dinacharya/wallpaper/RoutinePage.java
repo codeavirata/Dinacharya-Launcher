@@ -1297,13 +1297,13 @@ final class RoutinePage extends Page {
         l3.addView(more);
         details.addView(l3, wide(2));
 
-        // Line 4: Strict and Zen Space for this slot (or follow what its activity type says).
+        // Line 4: Disciple mode and Monk mode for this slot (or follow what its activity type says).
         final TextView focus = label(focusLine(b), 13, Ui.INK, true);
         focus.setGravity(Gravity.CENTER_VERTICAL);
         focus.setMinHeight(dp(40));
         focus.setPadding(dp(14), dp(6), dp(14), dp(6));
         focus.setBackground(Ui.pressable(a, Ui.SOFT, 0, 12, Ui.RIPPLE));
-        focus.setContentDescription("Strict and Zen Space for this slot. Tap to change.");
+        focus.setContentDescription("Disciple mode and Monk mode for this slot. Tap to change.");
         focus.setOnClickListener(v -> pickFocus(focus, b));
         details.addView(focus, wide(6));
         return len;
@@ -1321,13 +1321,13 @@ final class RoutinePage extends Page {
         }
         boolean strict = FocusMode.strict(b.focus, ts, true), zen = FocusMode.zen(b.focus, ts, tz, true);
         String word = FocusMode.clamp(b.focus) == FocusMode.FOLLOW
-                ? (zen ? Lang.tr("Follow the activity type") + " (" + Lang.tr("Strict with Zen Space") + ")"
-                : strict ? Lang.tr("Follow the activity type") + " (" + Lang.tr("Strict") + ")" : Lang.tr("Follow the activity type"))
+                ? (zen ? Lang.tr("Follow the activity type") + " (" + Lang.tr("Monk mode") + ")"
+                : strict ? Lang.tr("Follow the activity type") + " (" + Lang.tr("Disciple mode") + ")" : Lang.tr("Follow the activity type"))
                 : Lang.tr(FocusMode.NAMES[FocusMode.clamp(b.focus)]);
-        return Lang.tr("Strict and Zen Space") + ": " + word;
+        return Lang.tr("Disciple and Monk mode") + ": " + word;
     }
 
-    /** The four ways a slot can be held: it follows its type, or it is normal, strict, or strict with Zen Space (Pro). */
+    /** The four ways a slot can be held: it follows its type, or it is normal, in Disciple mode or in Monk mode (Pro). */
     private void pickFocus(final TextView line, final Routine.Block b) {
         GlassMenu gm = new GlassMenu(a);
         for (int i = 0; i < FocusMode.NAMES.length; i++) {
@@ -1342,7 +1342,7 @@ final class RoutinePage extends Page {
                 a.previewChanged();
                 line.setText(focusLine(b));
             };
-            if (mode >= FocusMode.STRICT) ProPrompt.show(a, DayPass.LOCK_STRICT, "Strict slots and Zen Space", Ui.dialogTheme(), apply);
+            if (mode >= FocusMode.STRICT) ProPrompt.show(a, DayPass.LOCK_STRICT, "Disciple and Monk mode", Ui.dialogTheme(), apply);
             else apply.run();
         });
     }

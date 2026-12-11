@@ -2672,12 +2672,8 @@ Export saved days (CSV)	Экспорт сохранённых дней (CSV)
 Export saved days (CSV)  ·  Pro	Экспорт сохранённых дней (CSV)  ·  Pro
 No saved day	Нет сохранённого дня
 Today's report is free. The saved days and their export are part of Pro.	Отчёт за сегодня бесплатный. Сохранённые дни и их экспорт входят в Pro.
-Zen Space	Zen Space
-What is Zen Space?	Что такое Zen Space?
-Zen Space holds the whole phone while this slot runs: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. You are asked before every Zen Space starts.	Zen Space удерживает весь телефон, пока идёт этот слот: один спокойный экран с таймером, песочными часами или свечой и мягким звуком. Он длится до конца слота, не больше 3 часов. До этого выхода нет, а «Назад» ничего не делает. Звонки и экстренные вызовы работают всегда. Перед каждым Zen Space тебя спросят.
 Holds your phone for	Удерживает телефон на
 until	до
-Zen Space lasts 3 hours at most. The slot goes on after it.	Zen Space длится не больше 3 часов. Слот продолжится после него.
 Focus visual	Образ для фокуса
 Ambient sound	Фоновый звук
 Timer	Таймер
@@ -2687,21 +2683,16 @@ Silence	Тишина
 Soft Rain	Мягкий дождь
 Forest Night	Лесная ночь
 Warm Fire	Тёплый огонь
-Mute all notifications during Zen Space	Отключить все уведомления на время Zen Space
 Silence incoming calls, alerts, and distractions	Беззвучно для входящих звонков, сигналов и отвлечений
 To hold other apps too	Чтобы удерживать и другие приложения
-Without Usage access and Display over other apps, Zen Space still holds the home screen and Back, but another app can be opened from Recents.	Без доступа к данным об использовании и показа поверх других окон Zen Space всё равно удерживает главный экран и «Назад», но другое приложение можно открыть из недавних.
 Allow Usage access	Разрешить доступ к данным об использовании
 Allow Display over other apps	Разрешить показ поверх других окон
-Zen Space keeps your timer visible in full-screen focus mode. There is no way out until it ends.	Zen Space держит таймер на виду в полноэкранном режиме фокуса. Выхода нет, пока он не закончится.
-Enter Zen Space  →	Войти в Zen Space  →
 Volume	Громкость
 Ends	Закончится в
 Locked until	Заблокировано до
 calls always work	звонки всегда работают
 Emergency call	Экстренный вызов
 Remaining	Осталось
-Zen Space complete	Zen Space завершён
 focused	в фокусе
 distraction	отвлечение
 distractions	отвлечений
@@ -2711,15 +2702,27 @@ Return to your day	Вернуться к твоему дню
 No phone app was found	Приложение для звонков не найдено
 Less than a minute left	Осталось меньше минуты
 left	осталось
-This slot is strict. It cannot be changed until it ends.	Этот слот строгий. Его нельзя изменить, пока он не закончится.
-This slot is strict. It cannot be changed until	Этот слот строгий. Его нельзя изменить до
-Strict slot	Строгий слот
-Strict and Zen Space	Строгий режим и Zen Space
 Follow the activity type	Как у типа занятия
 Normal	Обычный
-Strict	Строгий
-Strict with Zen Space	Строгий с Zen Space
-Strict slots and Zen Space	Строгие слоты и Zen Space
-Zen Space while these activities run	Zen Space во время этих занятий
-A strict slot has no break, no change and no way past its locks. Zen Space holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	У строгого слота нет перерыва, изменений и способа обойти его блокировки. Zen Space удерживает весь телефон с таймером, песочными часами или свечой до конца слота, не больше 3 часов. Перед каждым запуском тебя спросят. Звонки и экстренные вызовы работают всегда.
 Open Settings, Apps, Special access, Do Not Disturb access	Откройте Настройки, Приложения, Специальный доступ, Доступ к режиму «Не беспокоить»
+Monk mode	Режим монаха
+What is Monk mode?	Что такое режим монаха?
+Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.	Режим монаха удерживает весь телефон: один спокойный экран с таймером, песочными часами или свечой и мягким звуком. Он длится до конца слота или столько, сколько ты выбрал, запуская его сам на вкладке «Главная», но не больше 3 часов. До этого выхода нет, а «Назад» ничего не делает. Звонки и экстренные вызовы работают всегда. Слот спрашивает перед каждым режимом монаха. Новый можно начать через 10 минут после конца предыдущего.
+Monk mode lasts 3 hours at most. The slot goes on after it.	Режим монаха длится не больше 3 часов. Слот продолжится после него.
+Mute all notifications during Monk mode	Отключить все уведомления в режиме монаха
+Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	Без доступа к данным об использовании и показа поверх других окон режим монаха всё равно удерживает главный экран и «Назад», но другое приложение можно открыть из недавних.
+Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.	Режим монаха держит таймер на виду в полноэкранном режиме фокуса. Выхода нет, пока он не закончится.
+Enter Monk mode  →	Войти в режим монаха  →
+Monk mode complete	Режим монаха завершён
+This slot is in Disciple mode. It cannot be changed until it ends.	Этот слот в режиме ученика. Его нельзя изменить, пока он не закончится.
+This slot is in Disciple mode. It cannot be changed until	Этот слот в режиме ученика. Его нельзя изменить до
+Disciple mode	Режим ученика
+Disciple and Monk mode	Режимы ученика и монаха
+Monk mode while these activities run	Режим монаха во время этих занятий
+A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	Строгая группа переводит слоты своих занятий в режим ученика: без перерыва, без изменений и без способа обойти их блокировки. Режим монаха дополнительно удерживает весь телефон с таймером, песочными часами или свечой до конца слота, не больше 3 часов. Перед каждым запуском тебя спросят. Звонки и экстренные вызовы работают всегда.
+Start Monk mode	Начать режим монаха
+Holds the whole phone, 3 hours at most	Удерживает весь телефон, не больше 3 часов
+How long?	Как долго?
+Focus session	Сеанс фокуса
+Available again at	Снова доступно в
+A new Monk mode can start 10 minutes after the last one ends.	Новый режим монаха можно начать через 10 минут после конца предыдущего.

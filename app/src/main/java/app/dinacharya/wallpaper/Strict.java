@@ -54,15 +54,15 @@ final class Strict {
         return Routine.formatTime(z.getHour() * 60 + z.getMinute(), Store.load(c).fmt24);
     }
 
-    /** The sentence for a button that does nothing: "This slot is strict. It cannot be changed until 9:00 PM." */
+    /** The sentence for a button that does nothing: "This slot is in Disciple mode. It cannot be changed until 9:00 PM." */
     static String note(Context c, long untilMs) {
         String when = "";
         if (untilMs > 0) {
             ZonedDateTime z = Instant.ofEpochMilli(untilMs).atZone(Store.zone());
             when = Routine.formatTime(z.getHour() * 60 + z.getMinute(), Store.load(c).fmt24);
         }
-        return when.isEmpty() ? Lang.tr("This slot is strict. It cannot be changed until it ends.")
-                : Lang.tr("This slot is strict. It cannot be changed until") + " " + when + ".";
+        return when.isEmpty() ? Lang.tr("This slot is in Disciple mode. It cannot be changed until it ends.")
+                : Lang.tr("This slot is in Disciple mode. It cannot be changed until") + " " + when + ".";
     }
 
     /**
