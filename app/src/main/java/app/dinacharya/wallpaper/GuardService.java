@@ -278,6 +278,7 @@ public class GuardService extends Service {
     }
 
     private long lastZenBack;
+    private long lastShade;
 
     /**
      * Zen Space is running: whatever is in front must be this app, the phone or a call screen, the system's own screens or the keyboard. Anything
@@ -286,6 +287,10 @@ public class GuardService extends Service {
     private long zenStep(long now) {
         String f = front.front();
         if (!cover().isEmpty()) main.post(this::removeCover);
+        if ("com.android.systemui".equals(f) && now - lastShade > 500L) {   // the notification shade or quick settings: shut it again
+            lastShade = now;
+            main.post(() -> StatusBar.collapse(this));
+        }
         if (!ZenRules.allowed(f, getPackageName(), zenPhone(now))) {
             if (now - lastZenBack > 1200L) {
                 lastZenBack = now;

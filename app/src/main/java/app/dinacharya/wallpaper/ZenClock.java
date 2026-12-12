@@ -159,8 +159,9 @@ final class ZenClock {
                 store(c, fresh);
                 if (d != 0L) {
                     ZenRules.State s = ZenStore.peek(c);
-                    if (s != null && !s.done && !s.over && s.startMs > 0) {
-                        s.shift(d);
+                    if (s != null && s.startMs > 0) {
+                        if (!s.done && !s.over) s.shift(d);
+                        else s.shiftEnded(d);   // a finished run's end moves with the clock too, or the rest after it would be wrong
                         ZenStore.save(c, s);
                     }
                 }

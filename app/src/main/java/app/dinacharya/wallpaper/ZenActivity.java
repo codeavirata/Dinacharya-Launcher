@@ -190,6 +190,7 @@ public class ZenActivity extends Activity {
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) hideBars();
+        else if (phase == LIVE) StatusBar.collapse(this);   // the notification shade or quick settings was pulled down: it is closed again
     }
 
     /** No way out while it runs. Before and after, Back answers "not now" and "return to your day". */
@@ -952,6 +953,7 @@ public class ZenActivity extends Activity {
             ZenMute.off(this, st.prevFilter);
             st.prevFilter = -1;
             st.over = true;   // it ended by the trusted clock: it cannot come back, whatever the phone's clock is set to
+            st.stamp(now());   // and the rest after it counts from here
             ZenStore.save(this, st);
             StrongMode.ensure(this);   // the watcher goes back to what the locks need (or stops)
             SlotNow.changed();
@@ -1046,6 +1048,7 @@ public class ZenActivity extends Activity {
     private void returnToDay() {
         if (st != null) {
             st.done = true;
+            st.stamp(now());
             ZenStore.save(this, st);
         }
         phase = NONE;
