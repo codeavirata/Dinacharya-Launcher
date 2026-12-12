@@ -183,6 +183,16 @@ public final class ZenRules {
          * where it is and does not move with the clock. 0 while unknown; {@link #NO_REST} for a run that never really ran.
          */
         public long ended;
+        /**
+         * How much of the run was used before the phone was last started again (the stopwatch begins at zero at a restart, so what was used before it is
+         * carried here). Used so far = {@code base} + the stopwatch since {@link #startElapsed}.
+         */
+        public long base;
+        /** The most that was seen used, written every 15 seconds: after a restart the run goes on from here, so a restart gives no more than 15 seconds back. */
+        public long seen;
+
+        /** How often what was used is written down: 15 seconds. */
+        public static final long SEEN_STEP_MS = 15000L;
 
         /** The value of {@link #ended} for a run that never really ran (written by a wrong clock): long ago, so no rest follows it. */
         public static final long NO_REST = 1L;
@@ -199,7 +209,7 @@ public final class ZenRules {
         public boolean sync(long nowMs, long nowElapsed) {
             if (startElapsed <= 0 || nowElapsed < startElapsed || endMs <= startMs) return false;
             long len = endMs - startMs;
-            long end = MonkPlan.guardEnd(startMs, endMs, nowMs, nowElapsed - startElapsed);
+            long end = MonkPlan.guardEnd(startMs, endMs, nowMs, base + (nowElapsed - startElapsed));
             if (end == endMs) return false;
             endMs = end;
             startMs = end - len;   // the length stays the same, so that it is checked the same way next time
@@ -232,9 +242,40 @@ public final class ZenRules {
         public boolean stopwatchOver(long nowElapsed, long boot) {
             if (done || over || startMs <= 0 || startElapsed <= 0 || startBoot != boot || nowElapsed < startElapsed) return false;
             long len = endMs - startMs;
-            if (len <= 0 || nowElapsed - startElapsed < len) return false;
+            if (len <= 0 || base + (nowElapsed - startElapsed) < len) return false;
             over = true;
             return true;
+        }
+
+        /**
+         * Looks at the run with all the clocks at once and settles it: carries what was used across a restart of the phone, writes down what was used,
+         * and ends the run when its end has come ({@link #markOver}), when the stopwatch says its length has been used ({@link #stopwatchOver}), when it
+         * began in the future ({@link #fromFuture}), cuts it ({@link #cap}) and writes when it ended ({@link #stamp}). One place, so that the same rules
+         * hold wherever the run is read. Returns true when something changed (it has to be saved).
+         */
+        public boolean refresh(long nowMs, long nowElapsed, long boot) {
+            boolean ch = false;
+            if (!done && !over && startMs > 0 && startElapsed > 0) {
+                if (startBoot != boot || nowElapsed < startElapsed) {
+                    // the phone was started again: the stopwatch begins at zero, so go on from what was seen used
+                    base = Math.max(base, seen);
+                    startElapsed = Math.max(1L, nowElapsed);
+                    startBoot = boot;
+                    ch = true;
+                } else {
+                    long used = base + (nowElapsed - startElapsed);
+                    if (used - seen >= SEEN_STEP_MS) {
+                        seen = used;
+                        ch = true;
+                    }
+                }
+            }
+            ch |= markOver(nowMs);
+            ch |= stopwatchOver(nowElapsed, boot);
+            ch |= fromFuture(nowMs);
+            ch |= cap(nowMs);
+            ch |= stamp(nowMs);
+            return ch;
         }
 
         /**
@@ -297,6 +338,10 @@ public final class ZenRules {
             slotEndMs = o.slotEndMs;
             if (o.over) over = true;
             if (ended == 0L && o.ended > 0L) ended = o.ended;
+            base = o.base;
+            seen = o.seen;
+            startElapsed = o.startElapsed;
+            startBoot = o.startBoot;
         }
 
         /** Cuts the end so that the run is never further from now than its own length ({@link TrustedClock#capEnd}). Returns true when it changed. */
@@ -323,7 +368,7 @@ public final class ZenRules {
         public String serialize() {
             return "ZEN1\t" + line(key) + "\t" + line(day) + "\t" + src + "\t" + line(title) + "\t" + kind + "\t" + startMs + "\t" + endMs + "\t"
                     + slotEndMs + "\t" + visual + "\t" + sound + "\t" + volume + "\t" + (mute ? 1 : 0) + "\t" + prevFilter + "\t" + distractions
-                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed + "\t" + (over ? 1 : 0) + "\t" + startBoot + "\t" + ended;
+                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed + "\t" + (over ? 1 : 0) + "\t" + startBoot + "\t" + ended + "\t" + base + "\t" + seen;
         }
 
         /** Reads what {@link #serialize} wrote; null when it is not that. */
@@ -353,6 +398,10 @@ public final class ZenRules {
                 if (p.length > 18) s.over = p[18].equals("1");
                 if (p.length > 19) s.startBoot = Math.max(0L, Long.parseLong(p[19]));
                 if (p.length > 20) s.ended = Math.max(0L, Long.parseLong(p[20]));
+                if (p.length > 22) {
+                    s.base = Math.max(0L, Long.parseLong(p[21]));
+                    s.seen = Math.max(0L, Long.parseLong(p[22]));
+                }
                 // Never longer than the limit, whatever the saved text says.
                 if (s.endMs - s.startMs > MAX_MS) s.endMs = s.startMs + MAX_MS;
                 return s;

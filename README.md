@@ -313,7 +313,13 @@ change). So setting the phone's clock forward or back changes nothing: a run is 
 and the phone is not held past the end. Without a network it goes on from the last reading, or from the phone's clock at the
 moment the phone started; when the network answers later and finds that guess wrong, a run that is going is moved by the same
 amount and keeps the time it had left. A run, once over, is marked over for good, and three more ways out never depend on a clock being right: the phone's stopwatch (a run ends when its
-length has passed on it), a run that began in the future by the trusted time (written by a wrong clock) is let go, and the 10-minute rest
+length has passed on it), a run that began in the future by the trusted time (written by a wrong clock) is let go, and what was used of a run is written down every 15 seconds,
+so a restart of the phone gives back at most 15 seconds (the run goes on from what was used, with no clock needed; the phone being off is not
+counted). `MonkCapTest` tries thousands of simulated phones, each with a run of a random length from 1 to 180 minutes, a clock set forward and
+back by up to 3 days, a network that comes and goes and finds the guess wrong, and restarts, and checks that the time the phone is held is never
+more than the run's length (within a look of 60 seconds and 15 seconds per restart) and that a run that has let go never comes back. One run
+is at most 3 hours; a new one can begin 10 minutes after it ends. A person can still end a run *early* by putting the clock forward
+after a restart with no network (the cap is on how long, not on ending early). Also: the 10-minute rest
 after a run counts from when it really ended. That moment is written down once when the run is over (so "Available again at" stays put
 and does not move with the clock), moves with the clock when the network corrects it, and is never later than now.
 
