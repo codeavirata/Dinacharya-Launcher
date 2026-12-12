@@ -176,6 +176,8 @@ public final class ZenRules {
          * afterwards: a clock put back cannot bring a finished run back.
          */
         public boolean over;
+        /** Which start of the phone {@link #startElapsed} belongs to (0 when not known): the stopwatch begins again at a restart. */
+        public long startBoot;
 
         /** True for a run that the person started from the Home tab (it belongs to no slot). */
         public boolean manual() {
@@ -210,6 +212,36 @@ public final class ZenRules {
             if (done || over || startMs <= 0 || endMs > nowMs) return false;
             over = true;
             return true;
+        }
+
+        /** A run that begins later than {@code FUTURE_MS} from now cannot be real: it was written by a clock that was set wrong. */
+        public static final long FUTURE_MS = 5L * 60000L;
+
+        /**
+         * Ends the run when the phone's stopwatch says its length has passed since it began. The stopwatch cannot be set, so this does not depend on any
+         * clock: it is the last way out. It only counts when the phone has not been restarted since. Returns true when it just changed.
+         */
+        public boolean stopwatchOver(long nowElapsed, long boot) {
+            if (done || over || startMs <= 0 || startElapsed <= 0 || startBoot != boot || nowElapsed < startElapsed) return false;
+            long len = endMs - startMs;
+            if (len <= 0 || nowElapsed - startElapsed < len) return false;
+            over = true;
+            return true;
+        }
+
+        /**
+         * Ends a run that begins in the future (by the trusted time): the saved times came from a clock that was wrong, so there is no way to know how much
+         * of it was left, and holding the phone for a day because of it is worse. Returns true when it just changed.
+         */
+        public boolean fromFuture(long nowMs) {
+            if (done || over || startMs <= 0 || startMs <= nowMs + FUTURE_MS) return false;
+            over = true;
+            return true;
+        }
+
+        /** When the run ended, for the rest that follows it: a finished run never ended later than now, whatever clock wrote it. */
+        public long endedAt(long nowMs) {
+            return startMs <= 0 ? 0L : (over || done ? Math.min(endMs, nowMs) : endMs);
         }
 
         /** Moves the run by {@code d} milliseconds (the trusted clock found time to be {@code d} later than it had thought). */
@@ -253,7 +285,7 @@ public final class ZenRules {
         public String serialize() {
             return "ZEN1\t" + line(key) + "\t" + line(day) + "\t" + src + "\t" + line(title) + "\t" + kind + "\t" + startMs + "\t" + endMs + "\t"
                     + slotEndMs + "\t" + visual + "\t" + sound + "\t" + volume + "\t" + (mute ? 1 : 0) + "\t" + prevFilter + "\t" + distractions
-                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed + "\t" + (over ? 1 : 0);
+                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed + "\t" + (over ? 1 : 0) + "\t" + startBoot;
         }
 
         /** Reads what {@link #serialize} wrote; null when it is not that. */
@@ -281,6 +313,7 @@ public final class ZenRules {
                 s.done = p[16].equals("1");
                 if (p.length > 17) s.startElapsed = Math.max(0L, Long.parseLong(p[17]));
                 if (p.length > 18) s.over = p[18].equals("1");
+                if (p.length > 19) s.startBoot = Math.max(0L, Long.parseLong(p[19]));
                 // Never longer than the limit, whatever the saved text says.
                 if (s.endMs - s.startMs > MAX_MS) s.endMs = s.startMs + MAX_MS;
                 return s;

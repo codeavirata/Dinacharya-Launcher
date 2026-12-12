@@ -143,6 +143,42 @@ public class TrustedClockTest {
         ok("a run that was seen to the end is not cut", !fin.cap(T0 - 30 * H));
         ok("a run with no length is left alone", TrustedClock.capEnd(T0, T0, T0) == T0);
 
+        // ---- a run that is stuck (written by a clock that was wrong, as in the report): it must let go
+        long day = 24 * H;
+        ZenRules.State stuck = ZenRules.beginManual("2026-12-11", "", T0 + day, H, 0, 0, 60, false);   // began "tomorrow" by a clock set forward
+        ok("a run that begins a day in the future is not real", stuck.fromFuture(T0) && stuck.over && !stuck.live(T0) && stuck.ended(T0));
+        ZenRules.State soon = ZenRules.beginManual("2026-12-11", "", T0 + 2 * M, H, 0, 0, 60, false);
+        ok("a run that began 2 minutes ahead of the trusted clock is left alone", !soon.fromFuture(T0) && !soon.over);
+        ZenRules.State seen = ZenRules.beginManual("2026-12-11", "", T0 + day, H, 0, 0, 60, false);
+        seen.done = true;
+        ok("a run that was already seen is not touched", !seen.fromFuture(T0));
+
+        ZenRules.State sw = ZenRules.beginManual("2026-12-11", "", T0, 30 * M, 0, 0, 60, false);
+        sw.startElapsed = 5 * H;
+        sw.startBoot = 7L;
+        ok("the stopwatch alone does not end a run before its length", !sw.stopwatchOver(5 * H + 29 * M, 7L) && !sw.over);
+        ok("the stopwatch ends a run when its length has passed, with no clock", sw.stopwatchOver(5 * H + 30 * M, 7L) && sw.over);
+        ZenRules.State sw2 = ZenRules.beginManual("2026-12-11", "", T0, 30 * M, 0, 0, 60, false);
+        sw2.startElapsed = 5 * H;
+        sw2.startBoot = 7L;
+        ok("another start of the phone: the stopwatch is not used", !sw2.stopwatchOver(9 * H, 8L));
+        ok("a stopwatch that went back is not used", !sw2.stopwatchOver(H, 7L));
+        ZenRules.State sw3 = ZenRules.beginManual("2026-12-11", "", T0, 30 * M, 0, 0, 60, false);
+        ok("a run with no stopwatch reading (an older save) is not touched", !sw3.stopwatchOver(99 * H, 0L));
+        ZenRules.State swBack = ZenRules.State.parse(sw2.serialize());
+        ok("the stopwatch start and the start of the phone are saved", swBack != null && swBack.startBoot == 7L && swBack.startElapsed == 5 * H);
+
+        // ---- the rest after a run is counted from when it really ended
+        ZenRules.State rest = ZenRules.beginManual("2026-12-11", "", T0 + day, H, 0, 0, 60, false);   // written by a clock a day ahead
+        rest.over = true;
+        ok("a finished run that seems to end tomorrow ended now, for the rest", rest.endedAt(T0) == T0);
+        ZenRules.State rest2 = ZenRules.beginManual("2026-12-11", "", T0 - 2 * H, H, 0, 0, 60, false);
+        rest2.over = true;
+        ok("a finished run that ended an hour ago ended an hour ago", rest2.endedAt(T0) == T0 - H);
+        ZenRules.State goes = ZenRules.beginManual("2026-12-11", "", T0, H, 0, 0, 60, false);
+        ok("a run that is going ends at its end", goes.endedAt(T0 + M) == goes.endMs && new ZenRules.State().endedAt(T0) == 0L);
+        ok("the rest after such a run is over in 10 minutes, not a day", MonkPlan.mayStart(T0 + 11 * M, false, rest.endedAt(T0)) && !MonkPlan.mayStart(T0 + 5 * M, false, rest.endedAt(T0)));
+
         // ---- the anchor is saved as text
         TrustedClock.Anchor saved2 = TrustedClock.Anchor.parse(an.serialize());
         ok("an anchor survives being saved", saved2 != null && saved2.ms == an.ms && saved2.elapsed == an.elapsed && saved2.boot == an.boot && saved2.net);

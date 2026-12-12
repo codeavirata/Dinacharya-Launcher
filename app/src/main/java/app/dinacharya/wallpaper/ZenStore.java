@@ -37,6 +37,8 @@ final class ZenStore {
         try {
             long now = ZenClock.now(c);
             boolean changed = s.markOver(now);
+            changed |= s.stopwatchOver(android.os.SystemClock.elapsedRealtime(), ZenClock.bootId(c));   // no clock at all: the phone's own stopwatch
+            changed |= s.fromFuture(now);
             changed |= s.cap(now);
             if (changed) save(c, s);
         } catch (RuntimeException e) {
@@ -48,7 +50,7 @@ final class ZenStore {
     /** When the last run ended (0 when there was none): a new run can begin only after the rest that follows it ({@link MonkPlan}). */
     static long lastEnd(Context c) {
         ZenRules.State s = state(c);
-        return s != null && s.startMs > 0 ? s.endMs : 0L;
+        return s == null ? 0L : s.endedAt(ZenClock.now(c));
     }
 
     /** The one that is running now, or null. */
