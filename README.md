@@ -312,7 +312,9 @@ and never waiting for it), kept moving by the phone's **stopwatch** (time since 
 change). So setting the phone's clock forward or back changes nothing: a run is not ended early, a finished run does not come back,
 and the phone is not held past the end. Without a network it goes on from the last reading, or from the phone's clock at the
 moment the phone started; when the network answers later and finds that guess wrong, a run that is going is moved by the same
-amount and keeps the time it had left. A run, once over, is marked over for good. After a restart with no network, a run is never
+amount and keeps the time it had left. A run, once over, is marked over for good, and three more ways out never depend on a clock being right: the phone's stopwatch (a run ends when its
+length has passed on it), a run that began in the future by the trusted time (written by a wrong clock) is let go, and the 10-minute rest
+after a run counts from when it really ended. After a restart with no network, a run is never
 held longer than its own length from then. The part of the code that decides this is `TrustedClock` and `Sntp` (pure Java,
 `TrustedClockTest`); `ZenClock` supplies the readings. The rest of the app (slots, alarms, Insights) still goes by the phone's clock;
 a slot's times are brought into Monk mode's clock when Monk mode compares them.

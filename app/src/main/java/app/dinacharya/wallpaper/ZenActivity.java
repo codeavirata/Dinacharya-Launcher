@@ -79,7 +79,7 @@ public class ZenActivity extends Activity {
             long now = now();
             st.adopt(ZenStore.peek(ZenActivity.this));   // the network may have moved the run (the clock was found to be off)
             if (st.sync(now, SystemClock.elapsedRealtime())) ZenStore.save(ZenActivity.this, st);
-            if (now >= st.endMs) {
+            if (now >= st.endMs || st.stopwatchOver(SystemClock.elapsedRealtime(), ZenClock.bootId(ZenActivity.this))) {
                 complete();
                 return;
             }
@@ -175,7 +175,7 @@ public class ZenActivity extends Activity {
         if (phase == LIVE) {
             long now = now();
             if (st != null && st.sync(now, SystemClock.elapsedRealtime())) ZenStore.save(this, st);
-            if (st != null && now >= st.endMs) complete();
+            if (st != null && (now >= st.endMs || st.stopwatchOver(SystemClock.elapsedRealtime(), ZenClock.bootId(this)))) complete();
         }
     }
 
@@ -786,6 +786,7 @@ public class ZenActivity extends Activity {
                 ? ZenRules.begin(n.day, n.src, n.kind, n.title, n.startMs, n.endMs, now, visual, soundId, volume, mute)
                 : ZenRules.beginManual(slotDayNow(), "", now, manualMs, visual, soundId, volume, mute);
         s.startElapsed = SystemClock.elapsedRealtime();
+        s.startBoot = ZenClock.bootId(this);
         if (n != null) ZenStore.setAsked(this, s.key);
         if (mute) s.prevFilter = ZenMute.on(this);
         ZenStore.save(this, s);

@@ -18,7 +18,7 @@ final class ZenGate {
         SlotNow n = ZenClock.slotNow(c);   // its times counted by the trusted clock, like `now`
         if (!n.zen || n.kind < 0 || n.endMs <= now) return MonkPlan.NO;
         boolean running = last != null && last.live(now);
-        long lastEnd = last != null && last.startMs > 0 ? last.endMs : 0L;
+        long lastEnd = last != null ? last.endedAt(now) : 0L;
         return MonkPlan.ask(true, ZenRules.key(n.day, n.src, n.startMs), ZenStore.asked(c), running, now, n.endMs, lastEnd);
     }
 

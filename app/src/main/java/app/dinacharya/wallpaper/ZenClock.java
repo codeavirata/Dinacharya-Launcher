@@ -36,7 +36,7 @@ final class ZenClock {
     }
 
     /** Which start of the phone this is: the count of starts when Android keeps it (it cannot be changed by the person), else 0. */
-    private static long boot(Context c) {
+    static long bootId(Context c) {
         try {
             return Settings.Global.getLong(c.getContentResolver(), Settings.Global.BOOT_COUNT, 0L);
         } catch (RuntimeException e) {
@@ -72,7 +72,7 @@ final class ZenClock {
             synchronized (ZenClock.class) {
                 load(c);
                 long el = SystemClock.elapsedRealtime();
-                long boot = boot(c);
+                long boot = bootId(c);
                 long before = TrustedClock.valid(anchor, el, boot) ? TrustedClock.now(anchor, el) : wall;
                 ZenRules.State s = ZenStore.peek(c);
                 boolean protect = s != null && s.live(before) && s.startMs > 0;
@@ -150,7 +150,7 @@ final class ZenClock {
         try {
             synchronized (ZenClock.class) {
                 load(c);
-                long boot = boot(c);
+                long boot = bootId(c);
                 long el = SystemClock.elapsedRealtime();
                 long wall = System.currentTimeMillis();
                 TrustedClock.Anchor old = TrustedClock.valid(anchor, el, boot) ? anchor : TrustedClock.fromPhone(wall, el, boot);
