@@ -78,6 +78,17 @@ final class ZenViews {
             return fixed >= 0f ? fixed : ZenRules.progress(startMs, endMs, System.currentTimeMillis());
         }
 
+        /**
+         * Sets a gradient to draw with. The paint's own colour still counts: its alpha multiplies whatever the shader paints, so a paint left at a
+         * faint colour by the drawing before (a 6% white, a 35% highlight) made the sand, the candle and its drips nearly invisible. It is
+         * made opaque here, every time, so a shader is always drawn as the shader says. Nothing in this file calls {@code setShader} with a
+         * gradient any other way ({@code ZenPaintTest} looks).
+         */
+        void shader(Shader s) {
+            p.setColor(0xFFFFFFFF);
+            p.setShader(s);
+        }
+
         float dp(float v) {
             return v * getResources().getDisplayMetrics().density;
         }
@@ -110,7 +121,7 @@ final class ZenViews {
 
         void dot(Canvas canvas, float x, float y, float r, int color) {
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new RadialGradient(x, y, r * 3.2f, new int[]{alpha(color, 0.55f), alpha(color, 0f)}, null, Shader.TileMode.CLAMP));
+            shader(new RadialGradient(x, y, r * 3.2f, new int[]{alpha(color, 0.55f), alpha(color, 0f)}, null, Shader.TileMode.CLAMP));
             canvas.drawCircle(x, y, r * 3.2f, p);
             p.setShader(null);
             p.setColor(0xFFFFFFFF);
@@ -213,7 +224,7 @@ final class ZenViews {
             float half = yMid - yTop;
             // a soft light behind the glass
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new RadialGradient(cx, h * 0.5f, Math.max(w, h) * 0.55f, new int[]{alpha(accent, 0.20f), alpha(accent, 0f)}, null, Shader.TileMode.CLAMP));
+            shader(new RadialGradient(cx, h * 0.5f, Math.max(w, h) * 0.55f, new int[]{alpha(accent, 0.20f), alpha(accent, 0f)}, null, Shader.TileMode.CLAMP));
             canvas.drawCircle(cx, h * 0.5f, Math.max(w, h) * 0.55f, p);
             p.setShader(null);
 
@@ -242,7 +253,7 @@ final class ZenViews {
                 path.lineTo(cx + gw + 2, yMid);
                 path.lineTo(cx - gw - 2, yMid);
                 path.close();
-                p.setShader(new LinearGradient(0, level, 0, yMid, sand, 0xFFC9A869, Shader.TileMode.CLAMP));
+                shader(new LinearGradient(0, level, 0, yMid, sand, 0xFFC9A869, Shader.TileMode.CLAMP));
                 canvas.drawPath(path, p);
                 p.setShader(null);
                 canvas.restore();
@@ -263,27 +274,53 @@ final class ZenViews {
                 path.quadTo(cx + gw * 0.35f, level, cx + gw + 2, level);
                 path.lineTo(cx + gw + 2, yBot);
                 path.close();
-                p.setShader(new LinearGradient(0, level - mound, 0, yBot, sand, 0xFFB89A5E, Shader.TileMode.CLAMP));
+                shader(new LinearGradient(0, level - mound, 0, yBot, sand, 0xFFB89A5E, Shader.TileMode.CLAMP));
                 canvas.drawPath(path, p);
                 p.setShader(null);
                 canvas.restore();
             }
-            // the falling grains: a thin line with beads that run down it
+            // the falling grains: a thin stream with grains that run down it, and a few that jump where it lands
             if (stream) {
                 float from = yMid - dp(2);
                 float to = Math.max(peakY, from + dp(8));
+                float len = to - from;
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeCap(Paint.Cap.ROUND);
-                p.setStrokeWidth(dp(1.4f));
-                p.setColor(alpha(sand, 0.8f));
+                p.setStrokeWidth(dp(2.2f));
+                p.setColor(alpha(sand, 0.90f));
                 canvas.drawLine(cx, from, cx, to, p);
                 p.setStyle(Paint.Style.FILL);
-                float len = to - from;
-                int beads = 7;
+                // grains running down the stream (they fall faster as they go), lighter and bigger so that they are seen
+                int beads = 9;
                 for (int i = 0; i < beads; i++) {
-                    float t = ((now % 900L) / 900f + i / (float) beads) % 1f;
-                    p.setColor(alpha(0xFFFFFFFF, 0.9f * (1f - t * 0.4f)));
-                    canvas.drawCircle(cx + (i % 2 == 0 ? -1 : 1) * dp(0.6f), from + len * t, dp(1.3f), p);
+                    float t = ((now % 700L) / 700f + i / (float) beads) % 1f;
+                    float fall = t * t * 0.6f + t * 0.4f;
+                    p.setColor(alpha(0xFFFFF4D8, 0.95f - 0.25f * t));
+                    canvas.drawCircle(cx + (float) Math.sin(i * 1.9 + t * 4.0) * dp(0.9f), from + len * fall, dp(1.7f), p);
+                }
+                // grains that jump from the top of the pile and fall back
+                for (int i = 0; i < 5; i++) {
+                    float t = ((now + i * 230L) % 1150L) / 1150f;
+                    float side = (i % 2 == 0 ? -1f : 1f) * (0.4f + 0.18f * i);
+                    float hop = 4f * t * (1f - t);
+                    p.setColor(alpha(sand, 0.9f * (1f - t)));
+                    canvas.drawCircle(cx + side * t * gw * 0.35f, to - hop * dp(9f), dp(1.3f), p);
+                }
+                // the sand at the top draws in toward the neck: a faint ripple that turns
+                if (topFill > 0.02f) {
+                    float level = yMid - half * topFill;
+                    float dip = Math.min(half * 0.10f, half * topFill * 0.6f);
+                    float shift = (float) Math.sin(now / 420.0) * gw * 0.10f;
+                    p.setStyle(Paint.Style.STROKE);
+                    p.setStrokeWidth(dp(1.2f));
+                    p.setColor(alpha(0xFFFFF4D8, 0.35f));
+                    canvas.save();
+                    canvas.clipPath(top);
+                    path.reset();
+                    path.moveTo(cx - gw * 0.8f + shift, level + dip * 0.4f);
+                    path.quadTo(cx, level + dip * 1.8f, cx + gw * 0.8f + shift, level + dip * 0.4f);
+                    canvas.drawPath(path, p);
+                    canvas.restore();
                 }
             }
             // the glass: an outline, a bright edge on the left, and the two caps
@@ -323,7 +360,7 @@ final class ZenViews {
             canvas.translate(x, y);
             canvas.scale(1f, flat);
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new RadialGradient(0f, 0f, r, colors, stops, Shader.TileMode.CLAMP));
+            shader(new RadialGradient(0f, 0f, r, colors, stops, Shader.TileMode.CLAMP));
             canvas.drawCircle(0f, 0f, r, p);
             p.setShader(null);
             canvas.restore();
@@ -356,7 +393,7 @@ final class ZenViews {
                 float gr = rr * 1.0f;
                 float gy = cy + rr * 0.05f;
                 p.setStyle(Paint.Style.FILL);
-                p.setShader(new RadialGradient(cx, gy, gr, new int[]{alpha(0xFFFF9A3C, 0.30f * flick), alpha(0xFFFF7A1C, 0.10f), 0x00000000},
+                shader(new RadialGradient(cx, gy, gr, new int[]{alpha(0xFFFF9A3C, 0.30f * flick), alpha(0xFFFF7A1C, 0.10f), 0x00000000},
                         new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
                 canvas.drawCircle(cx, gy, gr, p);
                 p.setShader(null);
@@ -399,7 +436,7 @@ final class ZenViews {
             p.setColor(0xFF8F6E35);
             canvas.drawPath(path, p);
             puddlePath(0f);
-            p.setShader(new RadialGradient(cx - prx * 0.15f, baseY - pry * 0.2f, prx, new int[]{0xFFFFF0C8, 0xFFF3D391, 0xFFB8903F}, new float[]{0f, 0.6f, 1f},
+            shader(new RadialGradient(cx - prx * 0.15f, baseY - pry * 0.2f, prx, new int[]{0xFFFFF0C8, 0xFFF3D391, 0xFFB8903F}, new float[]{0f, 0.6f, 1f},
                     Shader.TileMode.CLAMP));
             canvas.drawPath(path, p);
             p.setShader(null);
@@ -418,14 +455,14 @@ final class ZenViews {
 
             // the candle: round, lit from the front, and warmer near the flame
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new LinearGradient(bodyL, 0, bodyR, 0, new int[]{0xFFBFA57A, 0xFFF4E3BE, 0xFFFFF5DC, 0xFFE3CB9C, 0xFF9E845B},
+            shader(new LinearGradient(bodyL, 0, bodyR, 0, new int[]{0xFFBFA57A, 0xFFF4E3BE, 0xFFFFF5DC, 0xFFE3CB9C, 0xFF9E845B},
                     new float[]{0f, 0.18f, 0.42f, 0.78f, 1f}, Shader.TileMode.CLAMP));
             canvas.drawRect(bodyL, topY, bodyR, baseY, p);
-            p.setShader(new LinearGradient(0, topY, 0, baseY, 0x00000000, alpha(0xFF281405, 0.28f), Shader.TileMode.CLAMP));
+            shader(new LinearGradient(0, topY, 0, baseY, 0x00000000, alpha(0xFF281405, 0.28f), Shader.TileMode.CLAMP));
             canvas.drawRect(bodyL, topY, bodyR, baseY, p);
             if (burning) {
                 float lit = Math.min(ch, full * 0.5f);
-                p.setShader(new LinearGradient(0, topY, 0, topY + lit, alpha(0xFFFFC060, 0.45f * flick), alpha(0xFFFFC060, 0f), Shader.TileMode.CLAMP));
+                shader(new LinearGradient(0, topY, 0, topY + lit, alpha(0xFFFFC060, 0.45f * flick), alpha(0xFFFFC060, 0f), Shader.TileMode.CLAMP));
                 canvas.drawRect(bodyL, topY, bodyR, topY + lit, p);
             }
             p.setShader(null);
@@ -445,7 +482,7 @@ final class ZenViews {
                 rect.set(xC - wd / 2f + dp(1.2f), yT, xC + wd / 2f + dp(1.2f), yEnd);
                 canvas.drawRoundRect(rect, wd / 2f, wd / 2f, p);
                 if (!ground) canvas.drawCircle(xC + dp(1), yB + wd * 0.25f, wd * 0.72f, p);
-                p.setShader(new LinearGradient(xC - wd / 2f, 0, xC + wd / 2f, 0, new int[]{0xFFE9D7AE, 0xFFFFF7E0, 0xFFDCC593},
+                shader(new LinearGradient(xC - wd / 2f, 0, xC + wd / 2f, 0, new int[]{0xFFE9D7AE, 0xFFFFF7E0, 0xFFDCC593},
                         new float[]{0f, 0.4f, 1f}, Shader.TileMode.CLAMP));
                 rect.set(xC - wd / 2f, yT - dp(1), xC + wd / 2f, yEnd);
                 canvas.drawRoundRect(rect, wd / 2f, wd / 2f, p);
@@ -466,7 +503,7 @@ final class ZenViews {
             canvas.translate(cx, baseY);
             canvas.scale(1f, 0.26f);
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new RadialGradient(0f, 0f, cw * 0.62f, 0xFFFFF0C8, 0xFFE8C98A, Shader.TileMode.CLAMP));
+            shader(new RadialGradient(0f, 0f, cw * 0.62f, 0xFFFFF0C8, 0xFFE8C98A, Shader.TileMode.CLAMP));
             rect.set(-cw * 0.62f, -cw * 0.62f, cw * 0.62f, cw * 0.62f);
             canvas.drawArc(rect, 0f, 180f, true, p);
             p.setShader(null);
@@ -478,10 +515,10 @@ final class ZenViews {
             canvas.translate(cx, topY);
             canvas.scale(1f, ry / rx);
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new LinearGradient(-rx, 0, rx, 0, new int[]{0xFFE6CF9F, 0xFFFFF4D6, 0xFFD8BE8A}, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+            shader(new LinearGradient(-rx, 0, rx, 0, new int[]{0xFFE6CF9F, 0xFFFFF4D6, 0xFFD8BE8A}, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
             canvas.drawCircle(0f, 0f, rx, p);
             float hot = burning ? flick : 0.9f;
-            p.setShader(new RadialGradient(0f, 0f, rx * 0.82f, new int[]{alpha(0xFFFFF3C0, 0.98f), alpha(0xFFFFD98A, 0.95f * Math.min(1f, hot)), 0xFFF2C46B},
+            shader(new RadialGradient(0f, 0f, rx * 0.82f, new int[]{alpha(0xFFFFF3C0, 0.98f), alpha(0xFFFFD98A, 0.95f * Math.min(1f, hot)), 0xFFF2C46B},
                     new float[]{0f, 0.7f, 1f}, Shader.TileMode.CLAMP));
             canvas.drawCircle(0f, 0f, rx * 0.82f, p);
             p.setShader(null);
@@ -570,7 +607,7 @@ final class ZenViews {
             path.cubicTo(cx + halfW * 1.0f + lean * 0.3f, baseY - height * 0.62f, cx + halfW * 1.6f, baseY - height * 0.15f, cx, baseY);
             path.close();
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new LinearGradient(0, baseY - height, 0, baseY, outer, inner, Shader.TileMode.CLAMP));
+            shader(new LinearGradient(0, baseY - height, 0, baseY, outer, inner, Shader.TileMode.CLAMP));
             canvas.drawPath(path, p);
             p.setShader(null);
         }
