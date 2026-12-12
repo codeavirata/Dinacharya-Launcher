@@ -323,8 +323,11 @@ after a restart with no network (the cap is on how long, not on ending early). A
 after a run counts from when it really ended. That moment is written down once when the run is over (so "Available again at" stays put
 and does not move with the clock), moves with the clock when the network corrects it, and is never later than now.
 
-*The notification bar.* While Monk mode runs, the notification shade and quick settings are shut again as soon as they open (the screen
-losing focus, and the watcher seeing the system's own screen in front, both close them: `StatusBar`). Android gives an ordinary app no way to
+*The notification bar.* While Monk mode runs the screen is **pinned** (`startLockTask`): Android then switches off the status bar, the
+notification shade, quick settings and the home and recents keys. Android asks the person to confirm ("Start") each time a run begins, and the
+phone's own way out (hold Back and Overview, or switch off) stays. If pinning is declined or the phone does not allow it, the shade is shut
+again as soon as it opens (the screen losing focus, repeated every 150 ms until focus is back, and the watcher seeing the system's own screen in
+front, both close it: `StatusBar`). Android gives an ordinary app no way to
 switch the shade off, so it may flash open for a moment on some phones; it uses the `EXPAND_STATUS_BAR` permission the app already has and a
 call that not every phone allows (then it falls back to the system's close broadcast). After a restart with no network, a run is never
 held longer than its own length from then. The part of the code that decides this is `TrustedClock` and `Sntp` (pure Java,
