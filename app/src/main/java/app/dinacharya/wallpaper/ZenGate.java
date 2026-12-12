@@ -15,7 +15,7 @@ final class ZenGate {
 
     /** What the slot going on asks for now ({@link MonkPlan#ASK}, {@link MonkPlan#WAIT} or {@link MonkPlan#NO}), given the last run saved. */
     static int slotAsk(Context c, long now, ZenRules.State last) {
-        SlotNow n = SlotNow.read(c);
+        SlotNow n = ZenClock.slotNow(c);   // its times counted by the trusted clock, like `now`
         if (!n.zen || n.kind < 0 || n.endMs <= now) return MonkPlan.NO;
         boolean running = last != null && last.live(now);
         long lastEnd = last != null && last.startMs > 0 ? last.endMs : 0L;
@@ -25,7 +25,7 @@ final class ZenGate {
     /** Opens Monk mode when it is due. Returns true when it did (the caller has nothing more to show). */
     static boolean check(Activity a) {
         try {
-            long now = System.currentTimeMillis();
+            long now = ZenClock.now(a);
             ZenRules.State s = ZenStore.state(a);
             boolean open = s != null && (s.live(now) || s.ended(now));
             if (!open) open = slotAsk(a, now, s) == MonkPlan.ASK;
@@ -41,7 +41,7 @@ final class ZenGate {
 
     /** True when the person may start Monk mode from the Home tab now: Pro, none running, and the rest after the last run is over. */
     static boolean mayStartNow(Context c) {
-        long now = System.currentTimeMillis();
+        long now = ZenClock.now(c);
         return MonkPlan.mayStart(now, ZenStore.running(c), ZenStore.lastEnd(c));
     }
 

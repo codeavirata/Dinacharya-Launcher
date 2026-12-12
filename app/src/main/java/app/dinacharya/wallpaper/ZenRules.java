@@ -171,6 +171,11 @@ public final class ZenRules {
         public boolean done;
         /** The phone's own stopwatch (time since it started, sleep included) when this began: a clock set back cannot stretch the run. 0 when not known. */
         public long startElapsed;
+        /**
+         * The run reached its end by the trusted clock ({@link TrustedClock}). Once it did, it never runs again, whatever the phone's clock is set to
+         * afterwards: a clock put back cannot bring a finished run back.
+         */
+        public boolean over;
 
         /** True for a run that the person started from the Home tab (it belongs to no slot). */
         public boolean manual() {
@@ -193,11 +198,47 @@ public final class ZenRules {
         }
 
         public boolean live(long nowMs) {
-            return !done && endMs > nowMs;
+            return !done && !over && endMs > nowMs;
         }
 
         public boolean ended(long nowMs) {
-            return !done && endMs <= nowMs && startMs > 0;
+            return !done && (over || endMs <= nowMs) && startMs > 0;
+        }
+
+        /** Marks the run as over when its end has come. Returns true when it just changed. */
+        public boolean markOver(long nowMs) {
+            if (done || over || startMs <= 0 || endMs > nowMs) return false;
+            over = true;
+            return true;
+        }
+
+        /** Moves the run by {@code d} milliseconds (the trusted clock found time to be {@code d} later than it had thought). */
+        public void shift(long d) {
+            if (d == 0L || startMs <= 0) return;
+            startMs += d;
+            endMs += d;
+            slotEndMs += d;
+        }
+
+        /** Takes the times from the saved copy of the same run (another part of the app moved it). */
+        public void adopt(State o) {
+            if (o == null || key == null || !key.equals(o.key)) return;
+            startMs = o.startMs;
+            endMs = o.endMs;
+            slotEndMs = o.slotEndMs;
+            if (o.over) over = true;
+        }
+
+        /** Cuts the end so that the run is never further from now than its own length ({@link TrustedClock#capEnd}). Returns true when it changed. */
+        public boolean cap(long nowMs) {
+            if (done || over || startMs <= 0) return false;
+            long len = endMs - startMs;
+            long end = TrustedClock.capEnd(startMs, endMs, nowMs);
+            if (end == endMs) return false;
+            endMs = end;
+            startMs = end - len;   // the length stays the same
+            if (slotEndMs < endMs) slotEndMs = endMs;
+            return true;
         }
 
         public long totalMs() {
@@ -212,7 +253,7 @@ public final class ZenRules {
         public String serialize() {
             return "ZEN1\t" + line(key) + "\t" + line(day) + "\t" + src + "\t" + line(title) + "\t" + kind + "\t" + startMs + "\t" + endMs + "\t"
                     + slotEndMs + "\t" + visual + "\t" + sound + "\t" + volume + "\t" + (mute ? 1 : 0) + "\t" + prevFilter + "\t" + distractions
-                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed;
+                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed + "\t" + (over ? 1 : 0);
         }
 
         /** Reads what {@link #serialize} wrote; null when it is not that. */
@@ -239,6 +280,7 @@ public final class ZenRules {
                 s.awayMs = Math.max(0L, Long.parseLong(p[15]));
                 s.done = p[16].equals("1");
                 if (p.length > 17) s.startElapsed = Math.max(0L, Long.parseLong(p[17]));
+                if (p.length > 18) s.over = p[18].equals("1");
                 // Never longer than the limit, whatever the saved text says.
                 if (s.endMs - s.startMs > MAX_MS) s.endMs = s.startMs + MAX_MS;
                 return s;

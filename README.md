@@ -304,7 +304,18 @@ to-dos done).
 - Only **one run at a time**, never longer than 3 hours from when it really began, and a **new run can begin only 10 minutes after the
   last one ended** (the Home row then says when). If a slot's Monk mode begins in the middle of a run, it does not ask and does not
   extend the run; when the run ends and the slot still has time (at least 5 minutes after the 10-minute rest), it asks once for the
-  rest, as a fresh run with its own 3 hours. A phone clock set back cannot stretch a run (the phone's own stopwatch is checked).
+  rest, as a fresh run with its own 3 hours.
+
+*The clock Monk mode goes by.* Not the phone's clock, which can be set. Monk mode uses the **network's time** (asked of
+`time.android.com`, `time.google.com` or `pool.ntp.org` over a small UDP request, on its own thread, about every 30 minutes
+and never waiting for it), kept moving by the phone's **stopwatch** (time since the phone started, which a person cannot
+change). So setting the phone's clock forward or back changes nothing: a run is not ended early, a finished run does not come back,
+and the phone is not held past the end. Without a network it goes on from the last reading, or from the phone's clock at the
+moment the phone started; when the network answers later and finds that guess wrong, a run that is going is moved by the same
+amount and keeps the time it had left. A run, once over, is marked over for good. After a restart with no network, a run is never
+held longer than its own length from then. The part of the code that decides this is `TrustedClock` and `Sntp` (pure Java,
+`TrustedClockTest`); `ZenClock` supplies the readings. The rest of the app (slots, alarms, Insights) still goes by the phone's clock;
+a slot's times are brought into Monk mode's clock when Monk mode compares them.
 
 *Limits.* Without Usage access and Display over other apps, it holds the home screen and Back only; another app can be opened
 from Recents. Power-off and Settings from outside cannot be prevented. Not yet run on a real phone.

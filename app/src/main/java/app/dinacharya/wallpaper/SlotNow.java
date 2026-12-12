@@ -44,6 +44,19 @@ final class SlotNow {
     private SlotNow() {
     }
 
+    /**
+     * Moves the times of the slot by {@code d} milliseconds, to count them by another clock ({@link ZenClock}). When the slot began is left alone: it
+     * names the slot, so it must not change between one look and the next.
+     */
+    void shift(long d) {
+        if (d == 0L) return;
+        if (endMs > 0) endMs += d;
+        if (runEndMs > 0) runEndMs += d;
+        if (breakEndMs > 0) breakEndMs += d;
+        if (nextStartMs > 0) nextStartMs += d;
+        if (libraryEndMs > 0) libraryEndMs += d;
+    }
+
     /** The slot as the locks by activity type see it: none while a break is on, nothing is running or the slot was taken off. */
     LockRules.Slot toLock() {
         LockRules.Slot s = kind < 0 || runEndMs <= 0 ? LockRules.Slot.NONE : new LockRules.Slot(kind, sub, runEndMs).startedAt(startMs).strictly(strict);
