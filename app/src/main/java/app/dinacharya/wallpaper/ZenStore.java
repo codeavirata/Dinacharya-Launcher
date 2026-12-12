@@ -36,11 +36,7 @@ final class ZenStore {
         if (s == null) return null;
         try {
             long now = ZenClock.now(c);
-            boolean changed = s.markOver(now);
-            changed |= s.stopwatchOver(android.os.SystemClock.elapsedRealtime(), ZenClock.bootId(c));   // no clock at all: the phone's own stopwatch
-            changed |= s.fromFuture(now);
-            changed |= s.cap(now);
-            changed |= s.stamp(now);   // when a finished run ended is written once: the rest after it does not move with the clock
+            boolean changed = s.refresh(now, android.os.SystemClock.elapsedRealtime(), ZenClock.bootId(c));   // all the clocks at once, in one place
             if (changed) save(c, s);
         } catch (RuntimeException e) {
             CrashLog.note(c, "zen state", e);
