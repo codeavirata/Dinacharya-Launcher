@@ -189,9 +189,24 @@ public class ZenActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) hideBars();
-        else if (phase == LIVE) StatusBar.collapse(this);   // the notification shade or quick settings was pulled down: it is closed again
+        h.removeCallbacks(shadeGuard);
+        if (hasFocus) {
+            hideBars();
+        } else if (phase == LIVE) {
+            StatusBar.collapse(this);   // the notification shade or quick settings was pulled down: it is closed again, and again until focus is back
+            h.postDelayed(shadeGuard, 150L);
+        }
     }
+
+    /** While the screen has no focus in the middle of a run (the shade is open, or something is in front), close the shade again and again. */
+    private final Runnable shadeGuard = new Runnable() {
+        @Override
+        public void run() {
+            if (phase != LIVE || hasWindowFocus()) return;
+            StatusBar.collapse(ZenActivity.this);
+            h.postDelayed(this, 150L);
+        }
+    };
 
     /** No way out while it runs. Before and after, Back answers "not now" and "return to your day". */
     @Override
@@ -258,6 +273,7 @@ public class ZenActivity extends Activity {
 
     private void leave() {
         phase = NONE;
+        StatusBar.unpin(this);
         finish();
     }
 
@@ -821,6 +837,7 @@ public class ZenActivity extends Activity {
         StrongMode.ensureForZen(this);
         sound.play(s.sound, s.volume);
         buildLive();
+        StatusBar.pin(this, s.key);   // the status bar, the shade and the keys go (Android asks once for each run)
         h.removeCallbacks(tick);
         h.post(tick);
     }
@@ -957,6 +974,7 @@ public class ZenActivity extends Activity {
             ZenStore.save(this, st);
             StrongMode.ensure(this);   // the watcher goes back to what the locks need (or stops)
             SlotNow.changed();
+            StatusBar.unpin(this);
             showDone(st);
         } else {
             leave();
@@ -965,6 +983,7 @@ public class ZenActivity extends Activity {
 
     private void showDone(final ZenRules.State s) {
         phase = DONE;
+        StatusBar.unpin(this);
         st = s;
         final int accent = ZenViews.accent(s.visual);
         root.removeAllViews();
