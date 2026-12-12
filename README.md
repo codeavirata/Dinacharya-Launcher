@@ -314,7 +314,13 @@ and the phone is not held past the end. Without a network it goes on from the la
 moment the phone started; when the network answers later and finds that guess wrong, a run that is going is moved by the same
 amount and keeps the time it had left. A run, once over, is marked over for good, and three more ways out never depend on a clock being right: the phone's stopwatch (a run ends when its
 length has passed on it), a run that began in the future by the trusted time (written by a wrong clock) is let go, and the 10-minute rest
-after a run counts from when it really ended. After a restart with no network, a run is never
+after a run counts from when it really ended. That moment is written down once when the run is over (so "Available again at" stays put
+and does not move with the clock), moves with the clock when the network corrects it, and is never later than now.
+
+*The notification bar.* While Monk mode runs, the notification shade and quick settings are shut again as soon as they open (the screen
+losing focus, and the watcher seeing the system's own screen in front, both close them: `StatusBar`). Android gives an ordinary app no way to
+switch the shade off, so it may flash open for a moment on some phones; it uses the `EXPAND_STATUS_BAR` permission the app already has and a
+call that not every phone allows (then it falls back to the system's close broadcast). After a restart with no network, a run is never
 held longer than its own length from then. The part of the code that decides this is `TrustedClock` and `Sntp` (pure Java,
 `TrustedClockTest`); `ZenClock` supplies the readings. The rest of the app (slots, alarms, Insights) still goes by the phone's clock;
 a slot's times are brought into Monk mode's clock when Monk mode compares them.

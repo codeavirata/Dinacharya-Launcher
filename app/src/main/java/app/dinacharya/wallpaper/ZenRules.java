@@ -178,6 +178,14 @@ public final class ZenRules {
         public boolean over;
         /** Which start of the phone {@link #startElapsed} belongs to (0 when not known): the stopwatch begins again at a restart. */
         public long startBoot;
+        /**
+         * When the run really ended (trusted time), written once when it is over or seen: the rest that follows a run counts from here, so it stays
+         * where it is and does not move with the clock. 0 while unknown; {@link #NO_REST} for a run that never really ran.
+         */
+        public long ended;
+
+        /** The value of {@link #ended} for a run that never really ran (written by a wrong clock): long ago, so no rest follows it. */
+        public static final long NO_REST = 1L;
 
         /** True for a run that the person started from the Home tab (it belongs to no slot). */
         public boolean manual() {
@@ -239,9 +247,33 @@ public final class ZenRules {
             return true;
         }
 
-        /** When the run ended, for the rest that follows it: a finished run never ended later than now, whatever clock wrote it. */
+        /** Where the end of a finished run is counted from: its own end, or {@link #NO_REST} when that is more than 5 minutes ahead of now (a wrong clock). */
+        public static long restFrom(long endMs, long nowMs) {
+            return endMs > nowMs + FUTURE_MS ? NO_REST : Math.min(endMs, nowMs);
+        }
+
+        /**
+         * Writes {@link #ended} once for a run that is over or seen, and keeps a written one from being later than now. Returns true when it changed.
+         * The first time it fixes the moment; after that it never moves with the clock.
+         */
+        public boolean stamp(long nowMs) {
+            if (startMs <= 0 || !(over || done)) return false;
+            if (ended == 0L) {
+                ended = restFrom(endMs, nowMs);
+                return true;
+            }
+            if (ended > nowMs) {   // a moment that has not come yet cannot be when something ended
+                ended = nowMs;
+                return true;
+            }
+            return false;
+        }
+
+        /** When the run ended, for the rest that follows it (0 when there is none); a run that is going ends at its end. */
         public long endedAt(long nowMs) {
-            return startMs <= 0 ? 0L : (over || done ? Math.min(endMs, nowMs) : endMs);
+            if (startMs <= 0) return 0L;
+            if (over || done) return ended > 0L ? Math.min(ended, nowMs) : restFrom(endMs, nowMs);
+            return endMs;
         }
 
         /** Moves the run by {@code d} milliseconds (the trusted clock found time to be {@code d} later than it had thought). */
@@ -252,6 +284,11 @@ public final class ZenRules {
             slotEndMs += d;
         }
 
+        /** The clock was found to be {@code d} milliseconds off: a moment that was written down already (the end of a finished run) moves with it. */
+        public void shiftEnded(long d) {
+            if (ended > NO_REST) ended = Math.max(NO_REST + 1L, ended + d);
+        }
+
         /** Takes the times from the saved copy of the same run (another part of the app moved it). */
         public void adopt(State o) {
             if (o == null || key == null || !key.equals(o.key)) return;
@@ -259,6 +296,7 @@ public final class ZenRules {
             endMs = o.endMs;
             slotEndMs = o.slotEndMs;
             if (o.over) over = true;
+            if (ended == 0L && o.ended > 0L) ended = o.ended;
         }
 
         /** Cuts the end so that the run is never further from now than its own length ({@link TrustedClock#capEnd}). Returns true when it changed. */
@@ -285,7 +323,7 @@ public final class ZenRules {
         public String serialize() {
             return "ZEN1\t" + line(key) + "\t" + line(day) + "\t" + src + "\t" + line(title) + "\t" + kind + "\t" + startMs + "\t" + endMs + "\t"
                     + slotEndMs + "\t" + visual + "\t" + sound + "\t" + volume + "\t" + (mute ? 1 : 0) + "\t" + prevFilter + "\t" + distractions
-                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed + "\t" + (over ? 1 : 0) + "\t" + startBoot;
+                    + "\t" + awayMs + "\t" + (done ? 1 : 0) + "\t" + startElapsed + "\t" + (over ? 1 : 0) + "\t" + startBoot + "\t" + ended;
         }
 
         /** Reads what {@link #serialize} wrote; null when it is not that. */
@@ -314,6 +352,7 @@ public final class ZenRules {
                 if (p.length > 17) s.startElapsed = Math.max(0L, Long.parseLong(p[17]));
                 if (p.length > 18) s.over = p[18].equals("1");
                 if (p.length > 19) s.startBoot = Math.max(0L, Long.parseLong(p[19]));
+                if (p.length > 20) s.ended = Math.max(0L, Long.parseLong(p[20]));
                 // Never longer than the limit, whatever the saved text says.
                 if (s.endMs - s.startMs > MAX_MS) s.endMs = s.startMs + MAX_MS;
                 return s;

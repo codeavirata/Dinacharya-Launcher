@@ -40,6 +40,7 @@ final class ZenStore {
             changed |= s.stopwatchOver(android.os.SystemClock.elapsedRealtime(), ZenClock.bootId(c));   // no clock at all: the phone's own stopwatch
             changed |= s.fromFuture(now);
             changed |= s.cap(now);
+            changed |= s.stamp(now);   // when a finished run ended is written once: the rest after it does not move with the clock
             if (changed) save(c, s);
         } catch (RuntimeException e) {
             CrashLog.note(c, "zen state", e);

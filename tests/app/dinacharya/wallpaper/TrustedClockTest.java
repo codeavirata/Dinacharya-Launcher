@@ -171,13 +171,55 @@ public class TrustedClockTest {
         // ---- the rest after a run is counted from when it really ended
         ZenRules.State rest = ZenRules.beginManual("2026-12-11", "", T0 + day, H, 0, 0, 60, false);   // written by a clock a day ahead
         rest.over = true;
-        ok("a finished run that seems to end tomorrow ended now, for the rest", rest.endedAt(T0) == T0);
+        ok("a finished run that seems to end tomorrow gets no rest (it never really ran)", rest.endedAt(T0) == ZenRules.State.NO_REST);
         ZenRules.State rest2 = ZenRules.beginManual("2026-12-11", "", T0 - 2 * H, H, 0, 0, 60, false);
         rest2.over = true;
         ok("a finished run that ended an hour ago ended an hour ago", rest2.endedAt(T0) == T0 - H);
         ZenRules.State goes = ZenRules.beginManual("2026-12-11", "", T0, H, 0, 0, 60, false);
         ok("a run that is going ends at its end", goes.endedAt(T0 + M) == goes.endMs && new ZenRules.State().endedAt(T0) == 0L);
-        ok("the rest after such a run is over in 10 minutes, not a day", MonkPlan.mayStart(T0 + 11 * M, false, rest.endedAt(T0)) && !MonkPlan.mayStart(T0 + 5 * M, false, rest.endedAt(T0)));
+        ok("the rest after such a run is not a day: the next run may begin at once", MonkPlan.mayStart(T0, false, rest.endedAt(T0)) && MonkPlan.mayStart(T0 + 5 * M, false, rest.endedAt(T0 + 5 * M)));
+
+        // ---- the rest after a run does not move with the clock (the report: "available again" kept growing with the time)
+        ZenRules.State fin2 = ZenRules.beginManual("2026-12-12", "", T0, 30 * M, 0, 0, 60, false);
+        long after = T0 + 31 * M;
+        ok("a run that ends is over", fin2.markOver(after) && fin2.over && fin2.ended == 0L);
+        ok("the end is written once, as the run's own end", fin2.stamp(after) && fin2.ended == fin2.endMs);
+        long at1 = MonkPlan.availableAt(fin2.endedAt(after));
+        long at2 = MonkPlan.availableAt(fin2.endedAt(after + 4 * M));
+        long at3 = MonkPlan.availableAt(fin2.endedAt(after + 2 * H));
+        ok("the time it is available again stays put as the clock goes on", at1 == at2 && at2 == at3 && at1 == T0 + 30 * M + 10 * M);
+        ok("and it is free after 10 minutes", !MonkPlan.mayStart(T0 + 39 * M, false, fin2.endedAt(T0 + 39 * M)) && MonkPlan.mayStart(T0 + 41 * M, false, fin2.endedAt(T0 + 41 * M)));
+        ok("writing it again changes nothing", !fin2.stamp(after + H) && fin2.ended == fin2.endMs);
+
+        // the saved run from the report: written by a clock a day ahead, already marked over by the last build, with no end written
+        ZenRules.State legacy = ZenRules.beginManual("2026-12-11", "", T0 + day, H, 0, 0, 60, false);
+        legacy.over = true;
+        ok("an older saved run that seems to end tomorrow gets no rest", legacy.stamp(T0) && legacy.ended == ZenRules.State.NO_REST);
+        ok("and it never holds the next run back, however the clock goes", MonkPlan.mayStart(T0, false, legacy.endedAt(T0)) && MonkPlan.mayStart(T0 + 3 * H, false, legacy.endedAt(T0 + 3 * H)));
+        ZenRules.State legacy2 = ZenRules.beginManual("2026-12-12", "", T0 - 20 * M, 5 * M, 0, 0, 60, false);
+        legacy2.done = true;
+        ok("an older seen run keeps its own end for the rest", legacy2.stamp(T0) && legacy2.ended == legacy2.endMs);
+        ZenRules.State fut = ZenRules.beginManual("2026-12-12", "", T0, H, 0, 0, 60, false);
+        fut.over = true;
+        fut.ended = T0 + 5 * H;   // a moment that has not come
+        ok("an end that has not come yet is brought back to now, once", fut.stamp(T0) && fut.ended == T0 && !fut.stamp(T0 + M));
+        ok("a run that never ran and a run not yet over need no stamp", !new ZenRules.State().stamp(T0) && !ZenRules.beginManual("d", "", T0, H, 0, 0, 60, false).stamp(T0));
+
+        // the network moves the clock after a run finished: the end moves with it, so the rest stays 10 minutes
+        ZenRules.State mv = ZenRules.beginManual("2026-12-12", "", T0, 30 * M, 0, 0, 60, false);
+        mv.over = true;
+        mv.stamp(T0 + 31 * M);
+        mv.shiftEnded(-3 * H);   // the clock was found to be 3 hours ahead of the truth
+        long nowAfter = T0 + 31 * M - 3 * H;
+        mv.stamp(nowAfter);
+        ok("when the clock was found 3 hours ahead, the end moved back with it", mv.ended <= nowAfter && MonkPlan.availableAt(mv.endedAt(nowAfter)) - nowAfter <= 10 * M);
+        ZenRules.State noShift = ZenRules.beginManual("2026-12-12", "", T0, 30 * M, 0, 0, 60, false);
+        noShift.over = true;
+        noShift.ended = ZenRules.State.NO_REST;
+        noShift.shiftEnded(5 * H);
+        ok("a run with no rest stays with none when the clock moves", noShift.ended == ZenRules.State.NO_REST);
+        ZenRules.State sv = ZenRules.State.parse(fin2.serialize());
+        ok("the end is saved with the run", sv != null && sv.ended == fin2.ended && sv.over);
 
         // ---- the anchor is saved as text
         TrustedClock.Anchor saved2 = TrustedClock.Anchor.parse(an.serialize());
