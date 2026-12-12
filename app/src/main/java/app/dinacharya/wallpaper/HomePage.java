@@ -1212,7 +1212,7 @@ final class HomePage extends Page {
         if (monkBox == null) return;
         monkBox.removeAllViews();
         try {
-            long now = System.currentTimeMillis();
+            long now = ZenClock.now(a);
             final boolean pro = ZenGate.pro(a);
             final long lastEnd = ZenStore.lastEnd(a);
             final boolean ready = MonkPlan.mayStart(now, ZenStore.running(a), lastEnd);

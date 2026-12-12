@@ -18,13 +18,31 @@ final class ZenStore {
         return c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
-    /** The Zen Space that was started last (running, or ended and not yet seen), or null. */
-    static ZenRules.State state(Context c) {
+    /** The saved run exactly as it is, with no look at the clock. */
+    static ZenRules.State peek(Context c) {
         try {
             return ZenRules.State.parse(prefs(c).getString(K_STATE, null));
         } catch (RuntimeException e) {
             return null;
         }
+    }
+
+    /**
+     * The Zen Space that was started last (running, or ended and not yet seen), or null. Seen by the trusted clock ({@link ZenClock}): a run whose end
+     * has come is marked as over for good, and one that seems to last longer than its own length is cut to it.
+     */
+    static ZenRules.State state(Context c) {
+        ZenRules.State s = peek(c);
+        if (s == null) return null;
+        try {
+            long now = ZenClock.now(c);
+            boolean changed = s.markOver(now);
+            changed |= s.cap(now);
+            if (changed) save(c, s);
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "zen state", e);
+        }
+        return s;
     }
 
     /** When the last run ended (0 when there was none): a new run can begin only after the rest that follows it ({@link MonkPlan}). */
@@ -36,7 +54,7 @@ final class ZenStore {
     /** The one that is running now, or null. */
     static ZenRules.State live(Context c) {
         ZenRules.State s = state(c);
-        return s != null && s.live(System.currentTimeMillis()) ? s : null;
+        return s != null && s.live(ZenClock.now(c)) ? s : null;
     }
 
     /** True when a Zen Space is running now. */

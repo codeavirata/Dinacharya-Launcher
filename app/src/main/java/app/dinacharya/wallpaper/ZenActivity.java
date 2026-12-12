@@ -76,7 +76,8 @@ public class ZenActivity extends Activity {
         @Override
         public void run() {
             if (phase != LIVE || st == null) return;
-            long now = System.currentTimeMillis();
+            long now = now();
+            st.adopt(ZenStore.peek(ZenActivity.this));   // the network may have moved the run (the clock was found to be off)
             if (st.sync(now, SystemClock.elapsedRealtime())) ZenStore.save(ZenActivity.this, st);
             if (now >= st.endMs) {
                 complete();
@@ -86,6 +87,11 @@ public class ZenActivity extends Activity {
             h.postDelayed(this, 500L);
         }
     };
+
+    /** The time Monk mode goes by: the network's, kept by the phone's stopwatch, so the phone's own clock cannot move it ({@link ZenClock}). */
+    private long now() {
+        return ZenClock.now(this);
+    }
 
     static Intent intent(Context c) {
         return new Intent(c, ZenActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
@@ -136,7 +142,7 @@ public class ZenActivity extends Activity {
         hideBars();
         if (phase == LIVE && st != null && awayAt > 0L) {
             // the person was somewhere else for a while: one distraction, and the time away is not focus
-            long now = System.currentTimeMillis();
+            long now = now();
             st.distractions++;
             st.awayMs += Math.max(0L, now - awayAt);
             awayAt = 0L;
@@ -147,9 +153,9 @@ public class ZenActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
-        if (phase == LIVE && st != null && st.live(System.currentTimeMillis()) && awayAt == 0L) {
+        if (phase == LIVE && st != null && st.live(now()) && awayAt == 0L) {
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-            if (pm == null || pm.isInteractive()) awayAt = System.currentTimeMillis();   // the screen turning off is not a distraction
+            if (pm == null || pm.isInteractive()) awayAt = now();   // the screen turning off is not a distraction
         }
     }
 
@@ -167,7 +173,7 @@ public class ZenActivity extends Activity {
             return;
         }
         if (phase == LIVE) {
-            long now = System.currentTimeMillis();
+            long now = now();
             if (st != null && st.sync(now, SystemClock.elapsedRealtime())) ZenStore.save(this, st);
             if (st != null && now >= st.endMs) complete();
         }
@@ -219,7 +225,7 @@ public class ZenActivity extends Activity {
     // ------------------------------------------------------------------ which screen
 
     private void route() {
-        long now = System.currentTimeMillis();
+        long now = now();
         ZenRules.State s = ZenStore.state(this);
         if (s != null && s.live(now)) {
             showLive(s);
@@ -232,7 +238,7 @@ public class ZenActivity extends Activity {
         manualMode = false;
         // a slot that is held by Monk mode and has not been asked about comes first; the Home tab's start is the answer to it
         if (ZenGate.slotAsk(this, now, s) == MonkPlan.ASK) {
-            showSetup(SlotNow.read(this));
+            showSetup(ZenClock.slotNow(this));
             return;
         }
         if (getIntent().getBooleanExtra(EXTRA_MANUAL, false) && ZenGate.pro(this)) {
@@ -319,7 +325,7 @@ public class ZenActivity extends Activity {
     private void showSetup(final SlotNow n) {
         phase = SETUP;
         slot = n;
-        final long now = System.currentTimeMillis();
+        final long now = now();
         final int accent = ZenViews.accent(visual);
         root.removeAllViews();
         root.setBackground(background(visual));
@@ -379,7 +385,7 @@ public class ZenActivity extends Activity {
         if (n == null) {
             manualLasts = lasts;
             col.addView(eyebrow("How long?"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
-            long next = SlotNow.read(this).nextStartMs;
+            long next = ZenClock.slotNow(this).nextStartMs;
             long[] choices = MonkPlan.choices(now, next);
             LinearLayout lengths = new LinearLayout(this);
             lengths.setOrientation(LinearLayout.VERTICAL);
@@ -520,7 +526,7 @@ public class ZenActivity extends Activity {
     /** Rewrites "Holds your phone for ... until ..." for the length now chosen (the page is not drawn again, so a typed number keeps its keyboard). */
     private void updateManualLasts() {
         if (manualLasts == null) return;
-        long now = System.currentTimeMillis();
+        long now = now();
         long end = MonkPlan.endOf(now, manualMs);
         manualLasts.setText(Tr.t("Holds your phone for") + " " + ZenRules.span(end - now) + "  \u00b7  " + Tr.t("until") + " " + clock(end));
     }
@@ -771,7 +777,7 @@ public class ZenActivity extends Activity {
 
     /** "Enter Monk mode": it begins now, and lasts to the end of the slot, or for the length chosen, 3 hours at most. */
     private void enter(SlotNow n) {
-        long now = System.currentTimeMillis();
+        long now = now();
         if (!MonkPlan.mayStart(now, ZenStore.running(this), ZenStore.lastEnd(this))) {   // the rest after the last run is not over, or one is going
             leave();
             return;
@@ -792,7 +798,7 @@ public class ZenActivity extends Activity {
     /** Today's date as the plan counts it (a run that began after midnight belongs to that day). */
     private String slotDayNow() {
         try {
-            return java.time.LocalDate.now(Store.zone()).toString();
+            return java.time.Instant.ofEpochMilli(now()).atZone(Store.zone()).toLocalDate().toString();
         } catch (RuntimeException e) {
             return "";
         }
@@ -801,7 +807,7 @@ public class ZenActivity extends Activity {
     private void showLive(ZenRules.State s) {
         phase = LIVE;
         st = s;
-        if (s.sync(System.currentTimeMillis(), SystemClock.elapsedRealtime())) ZenStore.save(this, s);   // a clock set back does not give time back
+        if (s.sync(now(), SystemClock.elapsedRealtime())) ZenStore.save(this, s);   // a clock set back does not give time back
         visual = s.visual;
         soundId = s.sound;
         volume = s.volume;
@@ -859,7 +865,7 @@ public class ZenActivity extends Activity {
                 ZenStore.save(this, st);
                 ZenStore.choose(this, visual, soundId, volume, mute);
                 buildLive();
-                refreshLive(System.currentTimeMillis());
+                refreshLive(now());
             });
             visualTabs.add(t);
             seg.addView(t, new LinearLayout.LayoutParams(0, dp(40), 1f));
@@ -944,6 +950,7 @@ public class ZenActivity extends Activity {
         if (st != null) {
             ZenMute.off(this, st.prevFilter);
             st.prevFilter = -1;
+            st.over = true;   // it ended by the trusted clock: it cannot come back, whatever the phone's clock is set to
             ZenStore.save(this, st);
             StrongMode.ensure(this);   // the watcher goes back to what the locks need (or stops)
             SlotNow.changed();
