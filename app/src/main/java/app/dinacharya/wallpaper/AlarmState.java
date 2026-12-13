@@ -15,6 +15,20 @@ public final class AlarmState {
     /** The time of the last alarm that was started, so the same alarm never rings twice. */
     public long lastFired;
 
+    /** How far ahead of now the time of the last alarm may be before it is taken for a mistake of the clock: 2 minutes. */
+    public static final long FUTURE_SLACK_MS = 120000L;
+
+    /**
+     * An alarm that was started cannot have been due later than now. When the phone's clock was set forward, an alarm of a later time rang at once and
+     * this stayed in the future after the clock was put right, so every alarm before it was skipped as "already rung". Brings it back to now.
+     * Returns true when it changed (it has to be saved).
+     */
+    public boolean fixFuture(long nowMs) {
+        if (lastFired <= nowMs + FUTURE_SLACK_MS) return false;
+        lastFired = nowMs;
+        return true;
+    }
+
     /** A break taken inside a slot: from, until (milliseconds), the slot it belongs to and its end. 0 when there is none. */
     public long breakFrom;
     public long breakTo;
