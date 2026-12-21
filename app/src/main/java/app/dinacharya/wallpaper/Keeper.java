@@ -143,6 +143,7 @@ final class Keeper {
 
     /** An alarm that never reached the app is told once, as a notification, with a way to open the app. */
     private static void tellMissed(Context c) {
+        if (!Modes.schedules(c)) return;   // Simple sets no alarms, so none is missed
         AlarmScheduler.Diag d = AlarmScheduler.diag(c);
         if (d.missedFor <= 0 || d.missedNoted == d.missedFor) return;
         AlarmScheduler.noteMissedTold(c, d.missedFor);

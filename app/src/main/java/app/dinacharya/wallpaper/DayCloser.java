@@ -45,6 +45,7 @@ final class DayCloser {
     /** Builds and saves reports for every finished day that has none. Safe to call often; does file work, so not on the main thread. */
     static void closeFinished(Context context) {
         Context c = context.getApplicationContext();
+        if (!Modes.schedules(c)) return;   // Simple keeps no day reports
         synchronized (LOCK) {
             Routine base = Store.load(c);
             Overrides ov = Store.overrides(c, base);
@@ -80,12 +81,16 @@ final class DayCloser {
     private static void doSchedule(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
-        Routine base = Store.load(c);
-        Overrides ov = Store.overrides(c, base);
-        Plan.DayPlan p = Plan.resolve(base, ov, System.currentTimeMillis(), Store.zone());
         Intent i = new Intent(c, DayCloseReceiver.class);
         i.setAction(ACTION);
         PendingIntent op = PendingIntent.getBroadcast(c, 4003, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (!Modes.schedules(c)) {   // Simple: no day to close
+            am.cancel(op);
+            return;
+        }
+        Routine base = Store.load(c);
+        Overrides ov = Store.overrides(c, base);
+        Plan.DayPlan p = Plan.resolve(base, ov, System.currentTimeMillis(), Store.zone());
         // An inexact alarm is enough here, and it needs no special permission.
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, p.endMs + 60000L, op);
     }

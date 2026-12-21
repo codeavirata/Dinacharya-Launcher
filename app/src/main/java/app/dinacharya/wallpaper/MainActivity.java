@@ -36,6 +36,8 @@ import java.util.List;
  */
 public class MainActivity extends LangActivity {
     static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_INSIGHTS = 2, TAB_BACKUP = 3, TAB_SETTINGS = 4;
+    /** How the app is used (see {@link AppMode}): Simple has no Routine and no Insights tab. Read when the screen is made; a switch remakes it. */
+    private int appMode = AppMode.ROUTINE;
     private static final String[] TAB_NAMES = {"Home", "Routine", "Insights", "Backup", "Settings"};
     private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
     static final int REQ_GOOGLE = 81;
@@ -99,7 +101,7 @@ public class MainActivity extends LangActivity {
             while (warmNext < order.length) {
                 int t = order[warmNext++];
                 Page p = pages[t];
-                if (p == null || p.built()) continue;
+                if (p == null || p.built() || !AppMode.shows(appMode, t)) continue;   // a tab this style does not have is never built
                 try {
                     p.view();
                     if (t == TAB_ROUTINE) {   // its slots are the longest to draw
@@ -151,7 +153,8 @@ public class MainActivity extends LangActivity {
         startOfDayByDefault();
         Store.since(this);
         extras = new ExtraSections(this);
-        pages[TAB_HOME] = new HomePage(this);
+        appMode = Modes.get(this);
+        pages[TAB_HOME] = homePage();
         pages[TAB_ROUTINE] = new RoutinePage(this);
         pages[TAB_INSIGHTS] = new InsightsPage(this);
         pages[TAB_BACKUP] = new BackupPage(this);
@@ -248,7 +251,7 @@ public class MainActivity extends LangActivity {
         } else if ("change_plan".equals(open) || "slot_todos".equals(open)) {
             // from the quick card on the home screen: the Home tab, on that very sheet
             go(TAB_HOME);
-            ((HomePage) pages[TAB_HOME]).quick(open);
+            if (pages[TAB_HOME] instanceof HomePage) ((HomePage) pages[TAB_HOME]).quick(open);   // Simple has no slot to open
         }
     }
 
@@ -701,6 +704,43 @@ public class MainActivity extends LangActivity {
         });
     }
 
+    /** The Home tab of the way the app is used: the day (Routine) or the calm wallpaper (Simple). */
+    private Page homePage() {
+        return appMode == AppMode.SIMPLE ? new SimpleHomePage(this) : new HomePage(this);
+    }
+
+    /** True when the app is used in the Simple way. */
+    boolean simpleMode() {
+        return appMode == AppMode.SIMPLE;
+    }
+
+    /**
+     * Switches between Routine and Simple (Settings asks first). Nothing is deleted: Simple sets the routine aside and Routine brings it back.
+     * The screen is made again, so the tabs, the Home tab, the alarms and the wallpaper all follow.
+     */
+    boolean switchMode(int mode) {
+        if (mode == appMode) return false;
+        if (mode == AppMode.SIMPLE) {
+            // Simple takes the schedule away, and with it a strict slot's locks: it must never be a way out of Disciple or Monk mode
+            boolean held;
+            try {
+                held = SlotNow.readRaw(this).strict || ZenStore.live(this) != null;
+            } catch (RuntimeException e) {
+                held = true;   // when in doubt, it waits
+            }
+            if (held) {
+                toastText("A strict slot or Monk mode is on. You can switch to Simple when it ends.");
+                return false;
+            }
+        }
+        Modes.set(this, mode);
+        AlarmScheduler.reschedule(this);   // sets the day's alarm in Routine, takes it away in Simple
+        DayCloser.schedule(this);
+        previewChanged();
+        recreate();
+        return true;
+    }
+
     // ------------------------------------------------------------------ the frame: pages, bottom bar, undo bar
 
     /** A one-pixel-high line along the top of a layer drawable (the hairline over the Fluid Horizon bottom bar). */
@@ -756,6 +796,7 @@ public class MainActivity extends LangActivity {
                 tabDots[i] = dot;
             }
             item.setOnClickListener(v -> go(t));
+            if (!AppMode.shows(appMode, i)) item.setVisibility(View.GONE);   // Simple: no Routine, no Insights (the others share the bar)
             tabIcons[i] = g;
             tabLabels[i] = label;
             tabPills[i] = pill;
@@ -884,6 +925,10 @@ public class MainActivity extends LangActivity {
                     return true;
                 case MotionEvent.ACTION_UP: {
                     int next = swipe.release(e.getX(), e.getY(), e.getEventTime(), tab, pages.length, getWidth());
+                    if (next != TabSwipe.STAY) {   // a swipe skips the tabs this style does not have
+                        next = AppMode.step(appMode, tab, next > tab ? 1 : -1);
+                        if (next < 0) next = TabSwipe.STAY;
+                    }
                     if (dragging) endDrag(next, e.getX() - grabX);
                     else if (next != TabSwipe.STAY) go(next);
                     return true;
@@ -910,7 +955,7 @@ public class MainActivity extends LangActivity {
             View cur = pages[tab].view();
             int w = Math.max(1, cur.getWidth());
             int dir = offset < 0 ? 1 : offset > 0 ? -1 : 0;
-            int want = dir == 0 ? -1 : tab + dir;
+            int want = dir == 0 ? -1 : AppMode.step(appMode, tab, dir);   // the next tab this style has, on that side
             if (want < 0 || want >= pages.length) want = -1;
             if (want != neighbour) {
                 retire(neighbour);
@@ -1055,6 +1100,7 @@ public class MainActivity extends LangActivity {
     /** Shows a tab. */
     void go(int t) {
         if (t < 0 || t >= pages.length) t = TAB_HOME;
+        t = AppMode.landing(appMode, t);   // a tab this style does not have opens Home
         if (t == tab) {
             showed(t);
             return;
@@ -1346,7 +1392,7 @@ public class MainActivity extends LangActivity {
         content.removeAllViews();
         previews.clear();
         extras = new ExtraSections(this);
-        pages[TAB_HOME] = new HomePage(this);
+        pages[TAB_HOME] = homePage();
         pages[TAB_ROUTINE] = new RoutinePage(this);
         pages[TAB_INSIGHTS] = new InsightsPage(this);
         pages[TAB_SETTINGS] = new SettingsPage(this);

@@ -12,6 +12,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         if (e == null) return;
         Context c = context.getApplicationContext();
         boolean test = AlarmPlanner.isTest(e);
+        if (!test && !Modes.schedules(c)) return;   // an alarm that was already set when the app was switched to Simple does not ring
         // Library mode is looked at when the alarm rings, not when it was set, so switching it on or off in between is always right:
         // an alarm that would ring only vibrates while it is on.
         try {

@@ -69,6 +69,14 @@ final class SlotNow {
     }
 
     static SlotNow read(Context c) {
+        // Simple has no schedule: no slot is going on, so no slot lock, no quiet rule and no strict slot holds. (Switching to Simple
+        // is refused while a strict slot or Monk mode holds, so this can never be a way out of one.)
+        if (Modes.simple(c)) return empty();
+        return readRaw(c);
+    }
+
+    /** The slot going on in the saved routine, whichever way the app is used (to tell whether a strict slot still holds). */
+    static SlotNow readRaw(Context c) {
         SlotNow n = new SlotNow();
         try {
             Routine base = Store.load(c);
