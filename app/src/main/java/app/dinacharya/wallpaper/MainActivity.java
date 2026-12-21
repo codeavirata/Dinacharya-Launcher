@@ -318,6 +318,7 @@ public class MainActivity extends LangActivity {
         ui.postDelayed(() -> InviteOffer.maybeShow(this), 2500);   // the offer waits for the other first-run questions
         InviteSync.opened(this);   // free Pro days from invites: counts a day of use for a friend's record, collects rewards in the background
         RateApp.used(this);   // counts the days the app is in use, for the card that offers a rating on Google Play
+        AppUpdate.onDashboard(this);   // looks for a new version on Google Play every few hours; never during Monk mode
         // The alarms and the wallpaper are looked at again every time the dashboard comes up (settlePass above saved first).
         Keeper.ensure(this, "dashboard");
         if (HomeRole.lost(this) && !homeOffered) {
