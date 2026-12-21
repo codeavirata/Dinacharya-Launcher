@@ -44,6 +44,8 @@ public class PosterWallpaperService extends WallpaperService {
         private final SleepArt sleepArt = new SleepArt();
         /** The sleep screen now showing, or null when the poster is. Decided once a minute, and when a setting changes. */
         private SleepScreen.Window sleep;
+        /** Simple mode draws a calm picture with the time and date instead of the poster. */
+        private final CalmPainter calm = new CalmPainter();
         /** The stars of the sleep screen twinkle about four times a second: slow enough to save battery, fast enough to look alive. */
         private static final long SLEEP_FRAME_MS = 250L;
         private boolean sleepAnimates;
@@ -157,6 +159,7 @@ public class PosterWallpaperService extends WallpaperService {
                 }
                 handler.removeCallbacksAndMessages(null);
                 sleepArt.release();
+                calm.release();
                 Store.prefs(PosterWallpaperService.this).unregisterOnSharedPreferenceChangeListener(this);
                 if (receiverOn) {
                     receiverOn = false;
@@ -178,6 +181,7 @@ public class PosterWallpaperService extends WallpaperService {
                     handler.removeCallbacks(tick);
                     handler.removeCallbacks(anim);
                     sleepArt.release();   // its pictures are rebuilt in a moment when the screen comes back
+                    calm.release();
                 }
             });
         }
@@ -211,6 +215,7 @@ public class PosterWallpaperService extends WallpaperService {
         /** Reads today's screen time in the background, then redraws. Does nothing if the user turned it off. */
         private void refreshScreen() {
             if (!visible) return;
+            if (Modes.simple(PosterWallpaperService.this)) return;   // Simple has no screen time, slot use or sleep report to read
             if (Store.load(PosterWallpaperService.this).showScreen) {
                 ScreenTime.refresh(PosterWallpaperService.this, () -> safe("screen time", this::drawFrame));
             }
@@ -227,7 +232,7 @@ public class PosterWallpaperService extends WallpaperService {
             long now = System.currentTimeMillis();
             long delay = 60000L - (now % 60000L) + 150L;
             // A to-do list longer than its room moves on to its next page every few seconds, but only while the screen is showing.
-            if (renderer.scrolling() && sleep == null) delay = Math.min(delay, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
+            if (renderer.scrolling() && sleep == null && !Modes.simple(PosterWallpaperService.this)) delay = Math.min(delay, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
             handler.postDelayed(tick, delay);
             // the sleep screen's stars twinkle between the minutes
             if (sleep != null && sleepAnimates) handler.postDelayed(anim, SLEEP_FRAME_MS);
@@ -281,7 +286,8 @@ public class PosterWallpaperService extends WallpaperService {
             if (width <= 0 || height <= 0) return;
             long clock = System.currentTimeMillis();
             // Which screen: the day report while the Sleep slot runs (when it is chosen), the poster otherwise.
-            sleep = clock < sleepOffUntil ? null : SleepScreen.now(PosterWallpaperService.this, clock);
+            final boolean simple = Modes.simple(PosterWallpaperService.this);   // Simple: a calm picture, never the poster or the sleep screen
+            sleep = simple || clock < sleepOffUntil ? null : SleepScreen.now(PosterWallpaperService.this, clock);
             sleepAnimates = sleep != null && SleepScreen.animates(PosterWallpaperService.this);
             if (sleep == null) sleepArt.release();
             SurfaceHolder holder = getSurfaceHolder();
@@ -291,7 +297,9 @@ public class PosterWallpaperService extends WallpaperService {
                 // The surface is not cleared between frames: start every frame from plain black, so nothing of the last one (another minute,
                 // another theme, another look) can ever show through, whatever a look draws on top.
                 if (canvas != null) canvas.drawColor(0xFF000000);
-                if (canvas != null && !drawSleep(canvas, clock)) {
+                if (canvas != null && simple) {
+                    calm.draw(canvas, width, height, PosterWallpaperService.this, System.currentTimeMillis(), true);
+                } else if (canvas != null && !drawSleep(canvas, clock)) {
                     Routine r = Store.load(PosterWallpaperService.this);
                     long now = System.currentTimeMillis();
                     renderer.setStyle(DayBackground.effective(PosterWallpaperService.this));   // Simple, unless a Pro background is chosen and open

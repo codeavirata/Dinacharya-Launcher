@@ -254,7 +254,7 @@ public class WelcomeActivity extends LangActivity {
     /** On to the setup. This screen is finished with, so Back from the setup does not return to it. */
     private void start() {
         try {
-            startActivity(new Intent(this, SetupActivity.class));
+            startActivity(new Intent(this, ChooseActivity.class));   // the style first (Simple or Routine), then what that style needs
             finish();
         } catch (RuntimeException e) {
             CrashLog.note(this, "welcome start", e);

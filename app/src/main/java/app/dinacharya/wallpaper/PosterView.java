@@ -13,6 +13,7 @@ import android.view.View;
  */
 final class PosterView extends View {
     private final PosterRenderer renderer = new PosterRenderer();
+    private final CalmPainter calm = new CalmPainter();
     private final Path clip = new Path();
     private final RectF bounds = new RectF();
     private final Runnable minuteTick = new Runnable() {
@@ -53,6 +54,7 @@ final class PosterView extends View {
 
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
     boolean isNight() {
+        if (Modes.simple(getContext())) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {
             // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
             int look = DayBackground.effective(getContext());
@@ -144,8 +146,12 @@ final class PosterView extends View {
     private void paint(Canvas canvas, int w, int h, boolean shown) {
         try {
             int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-            Routine routine = routine();
             long now = System.currentTimeMillis();
+            if (Modes.simple(getContext())) {   // Simple: the calm picture with the time and date, as the live wallpaper draws it
+                calm.draw(canvas, w, h, getContext(), now, true);
+                return;
+            }
+            Routine routine = routine();
             renderer.setStyle(DayBackground.effective(getContext()));   // Simple, unless a Pro background is chosen and open
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
                     night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
@@ -169,6 +175,7 @@ final class PosterView extends View {
      */
     RectF activeSlotRectFor(int w, int h) {
         if (w <= 0 || h <= 0) return null;
+        if (Modes.simple(getContext())) return null;   // Simple has no slot card
         try {
             android.graphics.Picture pic = new android.graphics.Picture();
             Canvas c = pic.beginRecording(w, h);

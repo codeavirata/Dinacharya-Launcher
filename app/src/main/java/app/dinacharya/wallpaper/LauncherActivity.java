@@ -444,7 +444,8 @@ public class LauncherActivity extends LangActivity {
         if (wallPill != null) {
             boolean setupDone = Store.prefs(this).getBoolean(SetupActivity.PREF_SETUP_DONE, false);
             wallPill.setVisibility(setupDone && WallpaperWatch.needsAttention(st) ? View.VISIBLE : View.GONE);
-            wallPill.setText(st == WallpaperWatch.LOST ? "Bring back your day wallpaper" : "Set your day wallpaper");
+            if (Modes.simple(this)) wallPill.setText(st == WallpaperWatch.LOST ? "Bring back your wallpaper" : "Set your wallpaper");
+            else wallPill.setText(st == WallpaperWatch.LOST ? "Bring back your day wallpaper" : "Set your day wallpaper");
         }
         // Just started, or just confirmed: Android may still be putting it in place, so look once more a moment later.
         long again = WallpaperSetup.checkAgainMs(this);
@@ -973,7 +974,7 @@ public class LauncherActivity extends LangActivity {
                 }
             }
             // while the sleep screen is on the wallpaper, a tap opens the day's report, as its hint says
-            if (SleepScreen.reportOnTap(LauncherActivity.this)) {
+            if (!Modes.simple(LauncherActivity.this) && SleepScreen.reportOnTap(LauncherActivity.this)) {
                 openDayReport();
                 return true;
             }

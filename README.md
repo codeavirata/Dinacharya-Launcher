@@ -128,6 +128,23 @@ Tapping the lit place goes on, as does **Next**. The screen under it cannot be t
 
 The first eleven are on the dashboard and the last three on the home screen (`LauncherActivity`), and the two hand the walkthrough over to each other, so **Back** from step 12 returns to step 11. A step whose place is not on the screen that day (the slot going on, at a moment with no slot) is shown without the spotlight and finger, so the walkthrough never gets stuck. It changes nothing, saves nothing (only that it was finished) and needs no permission. In the code: `WalkSteps` (the steps and the way through them), `GestureMotion` and `GuidePlace` (the finger's timing and the card's place; no Android classes; `WalkStepsTest`, `GestureMotionTest`, `GuidePlaceTest`), `GuideOverlay` (the three layers) and `GestureCoachView` (the finger), and `MainActivity.mark` (each screen says where its places are).
 
+## Simple style and calm wallpapers
+
+The first screen after the welcome is **Choose your style**, with nothing chosen for you:
+
+- **Simple**: a calm wallpaper and a quiet home screen. No schedule, no alarms, no slot notices, no day reports. The dashboard shows **Home**, **Backup** and **Settings**; the Routine and Insights tabs are not there.
+- **Routine**: the app as it always was (the setup, the slots, the alarms that ask, the reports). Every alarm still starts **off**: nothing rings until you switch it on.
+
+People who already use the app are not asked: with no choice saved the app stays in Routine and nothing about their alarms changes (`AppMode`, pref `app_mode`; unset means Routine).
+
+- **Switching** is **Settings > Style** (the first row). Nothing is deleted when you switch: the routine, the alarms' settings and the reports are set aside and come back as they were. Switching to Simple is refused while a strict slot (Disciple mode) or Monk mode is on, and the toast says so; it works when that ends.
+- **What Simple turns off** (`Modes.schedules`): `SlotNow.read` returns an empty reading (so no slot locks or quiet rules), `AlarmScheduler` cancels its alarm and arms nothing, `AlarmReceiver` ignores a real alarm, and the day closing and the missed-day note do nothing. `SlotNow.readRaw` still gives the true reading, for the switch check.
+- **The wallpaper.** Six wallpapers are drawn by the app (Soft dawn, Still lake, Warm dunes, Misty hills, Quiet sage, Still night) and work with no connection. The live wallpaper, the preview and the home screen's own backdrop all use the same painter (`CalmPainter`): the picture, the time and the date, in a light or dark ink to suit the picture. The time follows the phone's 12 or 24 hour setting.
+- **Extra pictures from the website.** The wallpaper screen (`CalmGalleryActivity`) asks the Worker's static site for `/calm/manifest.tsv` and downloads a picture only when it is tapped. Every fetch (`CalmSync`) is pinned: https, the `calm/` folder of the invite server only, no redirects, a size cap of 3,000,000 bytes, a SHA-256 that must match the list, and a check that the picture decodes. A bad file is dropped and the old wallpaper stays. Nothing is sent but the request itself.
+- **Adding a wallpaper.** Put a 1080x2400 JPEG in `server/public/calm/`, add a line to `tools/calm/list.tsv` (id, name, file, `light` or `dark` ink), run `python3 tools/calm/manifest.py` (it writes `manifest.tsv` with the sizes and hashes), run `bash tests/run-core-tests.sh` (`CalmCatalogTest` checks every picture against the list), then run the **Deploy invite server** workflow on `main`. The pictures here were made by `tools/calm/make_wallpapers.py` and can be replaced by any picture you like.
+- **First run in Simple.** After the style, the wallpaper screen opens in setup mode; **Use this wallpaper** saves it, marks the setup and the tour as done, and opens the dashboard with the home-app page of the setup on top, so the phone is asked to make Dinacharya the home app and nothing else.
+- **Tests.** `AppModeTest` (tabs, landing tab, swipe skipping) and `CalmCatalogTest` (the list's rules, picking, colours, the clock, and the real site files). The screens and the live wallpaper need a phone and are not covered by the core tests.
+
 ## A calmer layout: parts that open and close
 
 To keep each screen short, details sit behind a header that opens and closes. A header is at least 48 dp tall, shows a short line of
@@ -1548,6 +1565,12 @@ close the app: they are written down and that one job is skipped.
 - Translated into Hindi, Marathi, Gujarati, Bengali, Tamil and Telugu.
 - Tests: `RateTest` (51 suites in all).
 
+**1.0, build 132 (branch `simple_mode`, not in main): Simple style and calm wallpapers**
+- A style choice after the welcome (Simple or Routine), a switch in Settings, six built-in calm wallpapers and extra ones from the website. See "Simple style and calm wallpapers".
+- Existing users stay in Routine, alarms untouched. Simple has no alarms, slots, day reports or Insights.
+- New screens only (`ChooseActivity`, `CalmGalleryActivity`, `SimpleHomePage`), built from the app's own look (`Ui` tokens); the existing screens are not changed except for the **Style** row in Settings and the tab bar showing three tabs in Simple.
+- Privacy: the wallpaper list and a chosen picture are plain downloads from the app's own website; no ID is sent.
+
 **1.0, build 131: updates inside the app**
 - **What it does.** When the dashboard comes up, the app asks Google Play (in-app updates) whether a new version is there, at most once every 6 hours. If there is, Google Play's own sheet offers it, the download runs in the background, and the app restarts to finish it the next time the dashboard comes up. It asks at most once in 2 days and 3 times for one version (Google Play's own automatic updates carry on after that). Only an update marked **critical (priority 5)** in the Play Console is a full-screen update that is offered every time.
 - **When it stays out of the way.** Never during a Monk mode run or an alarm, and never from the home screen, the app list or the wallpaper: only the dashboard looks.
@@ -1850,12 +1873,14 @@ The full policy is `docs/privacy.html` (the page you give to Google Play).
 
 Your routine, answers and reports stay on the phone. The home screen reads the list of apps on the phone
 only to show it on the phone; the list, your pauses and your choices are never sent anywhere (they are
-included in your own Drive backup only if you turn that on). Data leaves the phone in three cases only:
+included in your own Drive backup only if you turn that on). Data leaves the phone in these cases only:
 your own backup, sent to your own Google Drive after you sign in; in the free version, what
 Google AdMob collects to show ads (advertising ID, IP address, ad interactions, diagnostics); and,
 only if the person uses invites, a random install ID, a one-way hash of the Android ID and (when signed
 in) a one-way hash of the Google account ID, sent to the invite server (see "The invite server" and
-"Stable invite ids"). Buying Pro removes the ads. Payments are handled by Google Play; the app only
+"Stable invite ids"). In the Simple style the wallpaper screen also downloads the list of extra
+wallpapers, and a picture when it is tapped, from the app's own website; that request carries no ID
+(see "Simple style and calm wallpapers"). Buying Pro removes the ads. Payments are handled by Google Play; the app only
 learns whether Pro is owned. The developer's only server is the invite server, which holds those IDs
 and invite codes and nothing from the routine. The app asks for:
 
