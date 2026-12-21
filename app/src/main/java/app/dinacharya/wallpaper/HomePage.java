@@ -31,6 +31,8 @@ final class HomePage extends Page {
     private LinearLayout nowBox;
     private LinearLayout alarmBox;
     private LinearLayout libraryBox;
+    /** The row that starts Monk mode by hand (Pro). */
+    private LinearLayout monkBox;
     /** Fluid Horizon: the to-do list of the slot going on, a card of its own under the Now card. */
     private LinearLayout todoBox;
     private LinearLayout rateBox;
@@ -43,6 +45,7 @@ final class HomePage extends Page {
             refreshNow();
             refreshAlarmCard();
             refreshLibrary();
+            refreshMonk();
             scroll.postDelayed(this, 60000L - (System.currentTimeMillis() % 60000L) + 200L);
         }
     };
@@ -108,6 +111,10 @@ final class HomePage extends Page {
         libraryBox = new LinearLayout(a);
         libraryBox.setOrientation(LinearLayout.VERTICAL);
         body.addView(libraryBox, Ui.wide(a, 0));
+
+        monkBox = new LinearLayout(a);
+        monkBox.setOrientation(LinearLayout.VERTICAL);
+        body.addView(monkBox, Ui.wide(a, 0));
 
         a.extras.buildChanges(body);
 
@@ -175,6 +182,7 @@ final class HomePage extends Page {
         a.extras.refresh();
         refreshAlarmCard();
         refreshLibrary();
+        refreshMonk();
         refreshGoals();
         refreshRate();
         adSlot.refresh();
@@ -494,7 +502,10 @@ final class HomePage extends Page {
         final boolean waiting = b.live == Routine.LIVE_WAIT;
         a.mark("now", card);   // for the guided walkthrough
         if (waiting) addWaitChoices(card, saved, p);
-        final EarlyFinish.Offer offer = waiting ? null : EarlyFinish.of(p, nextDayOf(p), now);
+        // a strict slot: no early finish, no break, no change of time or plan until it ends
+        final SlotNow strictNow = SlotNow.read(a);
+        final boolean strict = strictNow.strict;
+        final EarlyFinish.Offer offer = waiting || strict ? null : EarlyFinish.of(p, nextDayOf(p), now);
         List<View> mains = new ArrayList<>();
         if (onBreak) {
             View.OnClickListener back = v -> {
@@ -511,7 +522,7 @@ final class HomePage extends Page {
                 View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
                 mains.add(Ui.modern ? fb(true, Glyph.CHECK, finishLabel(offer), fin) : Glass.main(a, finishLabel(offer), fin));
             }
-            if (SlotPlay.canBreak(p)) {
+            if (!strict && SlotPlay.canBreak(p)) {
                 View.OnClickListener brk = v -> SlotSheets.takeBreak(a, p, this::afterChange);
                 mains.add(Ui.modern ? fb(false, Glyph.PAUSE, grid0() ? "Take a break" : "Break", brk) : Glass.glass(a, grid0() ? "Take a break" : "Break", brk));
             }
@@ -523,11 +534,11 @@ final class HomePage extends Page {
         final Routine.Block owner = ownerBlock(saved, b, saved.tt);
         if (!onBreak && !waiting) {
             boolean sameSlot = saved.cur >= 0 && saved.sc.slots.get(saved.cur).block.src == b.src && b.live != Routine.LIVE_CARRIED;
-            if (sameSlot && SlotAdjust.of(saved, now) != null) {
+            if (!strict && sameSlot && SlotAdjust.of(saved, now) != null) {
                 View.OnClickListener adj = v -> SlotSheets.adjustTime(a, this::afterChange);
                 chips.addView(Ui.modern ? fb(false, Glyph.TIMER, "Adjust time", adj) : Glass.chip(a, "Adjust time", adj));
             }
-            if (owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
+            if (!strict && owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
                 // the part that is going on; a slot that began early has no slot before it to carry on (it was finished on purpose, and its later
                 // rows after a break carry no "early" tag, so the part's planned start tells), and a slot that is itself carried on has none either
                 final long partStart = partStartOf(saved, b, saved.tt);
@@ -560,6 +571,10 @@ final class HomePage extends Page {
                 card.addView(Glass.row(a, 10, pair), Ui.wide(a, i == 0 ? 18 : 10));
             }
         } else if (chips.getChildCount() > 0) card.addView(chips, Ui.wide(a, 14));
+        if (strict) {
+            TextView note = Glass.eyebrow(a, Strict.note(a, strictNow.endMs), Glass.FAINT);
+            card.addView(note, Ui.wide(a, 12));
+        }
         addInlineTodos(card, saved, sIdx);
     }
 
@@ -859,6 +874,7 @@ final class HomePage extends Page {
         refreshNow();
         refreshAlarmCard();
         refreshLibrary();
+        refreshMonk();
         a.extras.refresh();
     }
 
@@ -1183,6 +1199,64 @@ final class HomePage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "library card", e);
         }
+    }
+
+    // ------------------------------------------------------------------ Monk mode
+
+    /**
+     * The one place on Home that starts Monk mode by hand: it holds the whole phone for a time the person chooses, 3 hours at most. A slot that is
+     * held by Monk mode asks by itself ({@link ZenGate}); this is for the rest of the day. While one runs, or in the rest after one, it says when it can
+     * start again (a new run begins only {@value MonkPlan#GAP_MIN} minutes after the last one ends).
+     */
+    private void refreshMonk() {
+        if (monkBox == null) return;
+        monkBox.removeAllViews();
+        try {
+            long now = ZenClock.now(a);
+            final boolean pro = ZenGate.pro(a);
+            final long lastEnd = ZenStore.lastEnd(a);
+            final boolean ready = MonkPlan.mayStart(now, ZenStore.running(a), lastEnd);
+            String sub = !pro ? Lang.tr("Holds the whole phone, 3 hours at most") + "  \u2022  Pro"
+                    : ready ? "Holds the whole phone, 3 hours at most"
+                    : Lang.tr("Available again at") + " " + Routine.formatTime(minuteOfDay(MonkPlan.availableAt(lastEnd)), a.routine().fmt24);
+            LinearLayout line = new LinearLayout(a);
+            line.setOrientation(LinearLayout.HORIZONTAL);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            line.setPadding(a.dp(16), a.dp(12), a.dp(16), a.dp(12));
+            line.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+            Glyph lock = new Glyph(a, Glyph.HOURGLASS, Ui.MUTED);
+            lock.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
+            lock.setBackground(Ui.box(a, Ui.TONAL, 0, 999));
+            line.addView(lock, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
+            LinearLayout words = new LinearLayout(a);
+            words.setOrientation(LinearLayout.VERTICAL);
+            words.addView(Ui.label(a, "Start Monk mode", 15, ready || !pro ? Ui.INK : Ui.MUTED, true));
+            words.addView(Ui.label(a, sub, 12, Ui.MUTED, false), Ui.wide(a, 1));
+            LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            wl.leftMargin = a.dp(12);
+            line.addView(words, wl);
+            line.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(14), a.dp(14)));
+            line.setClickable(true);
+            line.setContentDescription(Lang.tr("Start Monk mode"));
+            line.setOnClickListener(v -> startMonk());
+            monkBox.addView(line, Ui.wide(a, 12));
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "monk row", e);
+        }
+    }
+
+    private int minuteOfDay(long ms) {
+        java.time.ZonedDateTime z = java.time.Instant.ofEpochMilli(ms).atZone(Store.zone());
+        return z.getHour() * 60 + z.getMinute();
+    }
+
+    private void startMonk() {
+        if (!ZenGate.pro(a)) {
+            ProPrompt.show(a, DayPass.LOCK_STRICT, "Monk mode", Ui.dialogTheme(), this::startMonk);
+            return;
+        }
+        // Monk mode itself decides: a slot's question comes first, then the person's own, and the rest after a run is told in a note
+        a.startActivity(ZenActivity.intentManual(a));
     }
 
     // ------------------------------------------------------------------ rate on Google Play

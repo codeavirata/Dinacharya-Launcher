@@ -282,6 +282,61 @@ uninstall. It stops itself when you switch it off, when nothing is locked or pau
 name of the app in front is compared with your own list (nothing is saved or sent). The settings card, the Pro prompts and the
 text next to locks and pauses say whether it is on.
 
+### Disciple mode and Monk mode (Pro)
+
+A slot can be in **Disciple mode**: it has no break, no early finish, no change of plan, no swap, skip or day off, its app locks and
+pauses cannot be broken (no "Break the lock", no "Open anyway", the strong lock cannot be switched off), and neither the slot nor the
+day can be edited until it ends. Set it per activity type (a strict lock group puts its activity slots in Disciple mode) or per slot
+(the **Disciple and Monk mode** row of a slot: *Follow the activity type*, *Normal*, *Disciple mode*, *Monk mode*); a slot's own choice
+overrides its type.
+
+**Monk mode** lives inside Disciple mode. It holds the whole phone, **3 hours at most**, on one calm screen with a **Timer**,
+**Hourglass** or **Candle** (all drawn live: the sand falls; the candle burns down, wax drips run down its side and set there, a puddle of wax spreads on the ground, and now and then a drop falls into it) and an optional sound (Soft Rain, Forest Night,
+Warm Fire, made in the app). There is **no exit** until the time ends; phone calls and an emergency call always work. It can mute
+notifications (Do Not Disturb, alarms only) and ends with a "Monk mode complete" screen (time focused, distractions, focus %, slot
+to-dos done).
+
+*Two ways to start, one 3-hour rule.*
+- **A slot asks.** A slot in Monk mode asks every time it begins ("Enter Monk mode" or "Not now"). Answer late and the run still ends
+  with the slot; a slot longer than 3 hours is cut at 3 hours and does not start again.
+- **You start it from the Home tab** ("Start Monk mode"): choose 15 minutes, 30 minutes, 1, 2 or 3 hours, "until the next slot
+  starts" when that is within 3 hours, or **Custom**: type or slide any whole number of minutes from 1 to 180.
+- Only **one run at a time**, never longer than 3 hours from when it really began, and a **new run can begin only 10 minutes after the
+  last one ended** (the Home row then says when). If a slot's Monk mode begins in the middle of a run, it does not ask and does not
+  extend the run; when the run ends and the slot still has time (at least 5 minutes after the 10-minute rest), it asks once for the
+  rest, as a fresh run with its own 3 hours.
+
+*The clock Monk mode goes by.* Not the phone's clock, which can be set. Monk mode uses the **network's time** (asked of
+`time.android.com`, `time.google.com` or `pool.ntp.org` over a small UDP request, on its own thread, about every 30 minutes
+and never waiting for it), kept moving by the phone's **stopwatch** (time since the phone started, which a person cannot
+change). So setting the phone's clock forward or back changes nothing: a run is not ended early, a finished run does not come back,
+and the phone is not held past the end. Without a network it goes on from the last reading, or from the phone's clock at the
+moment the phone started; when the network answers later and finds that guess wrong, a run that is going is moved by the same
+amount and keeps the time it had left. A run, once over, is marked over for good, and three more ways out never depend on a clock being right: the phone's stopwatch (a run ends when its
+length has passed on it), a run that began in the future by the trusted time (written by a wrong clock) is let go, and what was used of a run is written down every 15 seconds,
+so a restart of the phone gives back at most 15 seconds (the run goes on from what was used, with no clock needed; the phone being off is not
+counted). `MonkCapTest` tries thousands of simulated phones, each with a run of a random length from 1 to 180 minutes, a clock set forward and
+back by up to 3 days, a network that comes and goes and finds the guess wrong, and restarts, and checks that the time the phone is held is never
+more than the run's length (within a look of 60 seconds and 15 seconds per restart) and that a run that has let go never comes back. One run
+is at most 3 hours; a new one can begin 10 minutes after it ends. A person can still end a run *early* by putting the clock forward
+after a restart with no network (the cap is on how long, not on ending early). Also: the 10-minute rest
+after a run counts from when it really ended. That moment is written down once when the run is over (so "Available again at" stays put
+and does not move with the clock), moves with the clock when the network corrects it, and is never later than now.
+
+*The notification bar.* While Monk mode runs the screen is **pinned** (`startLockTask`): Android then switches off the status bar, the
+notification shade, quick settings and the home and recents keys. Android asks the person to confirm ("Start") each time a run begins, and the
+phone's own way out (hold Back and Overview, or switch off) stays. If pinning is declined or the phone does not allow it, the shade is shut
+again as soon as it opens (the screen losing focus, repeated every 150 ms until focus is back, and the watcher seeing the system's own screen in
+front, both close it: `StatusBar`). Android gives an ordinary app no way to
+switch the shade off, so it may flash open for a moment on some phones; it uses the `EXPAND_STATUS_BAR` permission the app already has and a
+call that not every phone allows (then it falls back to the system's close broadcast). After a restart with no network, a run is never
+held longer than its own length from then. The part of the code that decides this is `TrustedClock` and `Sntp` (pure Java,
+`TrustedClockTest`); `ZenClock` supplies the readings. The rest of the app (slots, alarms, Insights) still goes by the phone's clock;
+a slot's times are brought into Monk mode's clock when Monk mode compares them.
+
+*Limits.* Without Usage access and Display over other apps, it holds the home screen and Back only; another app can be opened
+from Recents. Power-off and Settings from outside cannot be prevented. Not yet run on a real phone.
+
 *Honest limits.* It cannot be a security wall (a person can switch it off, use Android's app info or uninstall); a strict lock
 is still self-control. It has **never run on a real phone**: phone makers differ in how they treat background services and
 screens started from them, so try it on your phone and expect fixes; if the phone kills background apps, allow Dinacharya

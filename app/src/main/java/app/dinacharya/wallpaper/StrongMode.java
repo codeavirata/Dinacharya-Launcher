@@ -89,7 +89,7 @@ final class StrongMode {
     static void ensure(Context context) {
         final Context c = context.getApplicationContext();
         try {
-            if (state(c) == GuardRules.ON) {
+            if (state(c) == GuardRules.ON || zenWants(c)) {
                 if (running()) return;   // already looking at the screen: nothing to start
                 Intent i = new Intent(c, GuardService.class);
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
@@ -101,6 +101,20 @@ final class StrongMode {
             // Android may refuse to start a service from where we are (the app is in the background): the next screen opens it.
             CrashLog.note(c, "strong lock start", e);
         }
+    }
+
+    /** True when Zen Space is running and the watcher has what it needs to send other apps back (it runs for Zen Space even with no locks set). */
+    static boolean zenWants(Context c) {
+        try {
+            return ZenStore.running(c) && hasUsage(c) && hasOverlay(c);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Zen Space began or was found running: start the watcher (or keep it) for it. */
+    static void ensureForZen(Context c) {
+        ensure(c);
     }
 
     /**

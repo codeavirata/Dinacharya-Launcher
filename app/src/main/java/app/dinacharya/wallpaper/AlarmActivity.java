@@ -376,7 +376,10 @@ public class AlarmActivity extends LangActivity {
             // no sub type shown
         }
         final boolean slotKind = ev.kind == AlarmPlanner.SLOT || ev.kind == AlarmPlanner.START_AGAIN;
-        final SlotActions.Skipped skip = slotKind ? SlotActions.whatSkipping(this, ev) : null;
+        // A strict slot starts or it does not: no delay, no continuing the one before, no change of plan, no skip.
+        final SlotNow strictNow = slotKind ? SlotNow.read(this) : null;
+        final boolean strictStart = strictNow != null && strictNow.strict && strictNow.src == ev.src;
+        final SlotActions.Skipped skip = slotKind && !strictStart ? SlotActions.whatSkipping(this, ev) : null;
 
         // The top: the time now and what this is, small; the slot itself in one card; what comes after it.
         col.addView(Glass.display(this, clock(System.currentTimeMillis()), 46, Glass.WHITE));
@@ -421,12 +424,13 @@ public class AlarmActivity extends LangActivity {
         View spacer = new View(this);
         col.addView(spacer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        final SlotActions.Prev prev = ev.kind == AlarmPlanner.SLOT && fit >= SlotPlay.STEP ? SlotActions.previous(this, ev) : null;
+        final SlotActions.Prev prev = ev.kind == AlarmPlanner.SLOT && fit >= SlotPlay.STEP && !strictStart ? SlotActions.previous(this, ev) : null;
         java.util.List<View> mains = new java.util.ArrayList<>();
         mains.add(Glass.main(this, "Start", v -> {
             silence();
             SlotActions.startNow(this, ev);
             done(null);
+            ZenGate.check(this);   // a slot held by Zen Space: the question comes next
         }));
         if (prev != null) {
             mains.add(Glass.glass(this, "Continue", v -> {
@@ -440,7 +444,10 @@ public class AlarmActivity extends LangActivity {
         col.addView(Glass.row(this, 12, mains.toArray(new View[0])), Ui.wide(this, 22));
 
         Glass.Flow more = new Glass.Flow(this, 10);
-        if (fit >= SlotPlay.STEP) {
+        if (strictStart) {
+            col.addView(Glass.eyebrow(this, Strict.note(this, ev.slotEndMs), Glass.FAINT), Ui.wide(this, 4));
+        }
+        if (!strictStart && fit >= SlotPlay.STEP) {
             more.addView(Glass.chip(this, "Break first", v -> {
                 silence();
                 SlotSheets.restFirstSheet(this, ev.title, SlotPlay.DEFAULT_START_DELAY, fit, m -> {
@@ -449,7 +456,7 @@ public class AlarmActivity extends LangActivity {
                 });
             }));
         }
-        more.addView(Glass.chip(this, "Change plan", v -> {
+        if (!strictStart) more.addView(Glass.chip(this, "Change plan", v -> {
             silence();
             askChange();
         }));

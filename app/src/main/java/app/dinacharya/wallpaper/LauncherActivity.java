@@ -259,6 +259,7 @@ public class LauncherActivity extends LangActivity {
         try {
             // An alarm is ringing and nobody answered (the screen did not come up, or you came home first): show it now.
             if (AlarmService.showIfRinging(this)) return;
+            if (ZenGate.check(this)) return;   // Zen Space is running (or a Zen slot has begun): it holds the phone, and asks first
             HomeRole.look(this);   // remembers that Dinacharya is the home app, so a later loss can be noticed
             StrongMode.afterReturn(this);   // the strong lock runs whenever something is locked or paused and it is allowed; asks for the next permission
             PassSettle.run(this);   // a video pass that has ended gives back what was made with it

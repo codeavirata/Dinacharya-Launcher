@@ -34,6 +34,7 @@ final class GroupDialog {
         int end = 6 * 60;
         int days = LockRules.EVERY_DAY;
         boolean strict;
+        boolean zen;
         long untilMs;
         final List<String> during = new ArrayList<>();
         boolean hide;
@@ -67,6 +68,7 @@ final class GroupDialog {
             d.end = existing.endMin;
             d.days = existing.days;
             d.strict = existing.strict;
+            d.zen = existing.zen;
             d.untilMs = existing.untilMs;
             d.during.addAll(existing.during);
             d.hide = existing.hide;
@@ -269,8 +271,17 @@ final class GroupDialog {
                 return;
             }
             d.strict = on;
+            if (redraw[0] != null) redraw[0].run();
         });
         moreBody.addView(strict, Ui.wide(c, 2));
+        // Zen Space: while a slot of the chosen activity types runs, the whole phone is held by the Zen screen (asked first, 3 hours at most)
+        final Switch zen = Ui.toggle(c, "Monk mode while these activities run", d.zen, (sw, on) -> d.zen = on);
+        moreBody.addView(zen, Ui.wide(c, 2));
+        final TextView zenNote = Ui.label(c, "A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. "
+                + "Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. "
+                + "You are asked before each one starts. Phone calls and emergency calls always work.", 12, Ui.MUTED, false);
+        zenNote.setLineSpacing(Ui.dp(c, 2), 1f);
+        moreBody.addView(zenNote, Ui.wide(c, 4));
         TextView note = Ui.label(c, "Without strict, you can still break a lock: wait 30 seconds and type a sentence. "
                 + "A strict lock cannot be broken, and cannot be changed while it holds, so it can hold for 12 hours in a row at most "
                 + "and leaves at least 2 free hours every day. "
@@ -284,6 +295,9 @@ final class GroupDialog {
                 chips[i].setTextColor(on ? Ui.ON_FILL : Ui.INK);
                 chips[i].setBackground(Ui.box(c, on ? Ui.TEAL : Ui.SOFT, on ? 0 : Ui.LINE, 20));
             }
+            boolean zenOn = d.strict && LockMode.keepsTypes(d.by);   // Zen follows the activity types, so it needs a strict lock with some
+            zen.setVisibility(zenOn ? View.VISIBLE : View.GONE);
+            zenNote.setVisibility(zenOn ? View.VISIBLE : View.GONE);
             howNote.setText(LockMode.about(d.by));
             timePanel.setVisibility(d.by == LockMode.ACTIVITY ? View.GONE : View.VISIBLE);
             typePanel.setVisibility(d.by == LockMode.TIME ? View.GONE : View.VISIBLE);
@@ -316,7 +330,8 @@ final class GroupDialog {
             dlg.setTitle(titleText(open[0], existing != null));
         };
         dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            if (d.apps.isEmpty()) {
+            // a strict lock by activity type can hold no apps at all: it makes the slots strict (and Zen), which needs no apps
+            if (d.apps.isEmpty() && !(d.strict && LockMode.keepsTypes(d.by) && DayPass.has(open[0], DayPass.LOCK_STRICT))) {
                 Lang.toast(c, "Choose at least one app", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -375,6 +390,7 @@ final class GroupDialog {
             g.endMin = d.end;
             g.days = LockMode.daysToSave(d.by, d.days);
             g.strict = d.strict && strictOk;
+            g.zen = g.strict && d.zen && LockMode.keepsTypes(d.by);
             g.untilMs = d.untilMs;
             g.during.clear();
             if (LockMode.keepsTypes(d.by)) g.during.addAll(d.during);
@@ -423,7 +439,7 @@ final class GroupDialog {
     }
 
     private static String strictText(int open) {
-        return DayPass.has(open, DayPass.LOCK_STRICT) ? "Strict: no way past until it ends" : "Strict: no way past (Pro)";
+        return DayPass.has(open, DayPass.LOCK_STRICT) ? "Disciple mode: no way past until it ends" : "Disciple mode: no way past (Pro)";
     }
 
     private static String titleText(int open, boolean existing) {

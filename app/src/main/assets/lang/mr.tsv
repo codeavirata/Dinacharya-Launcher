@@ -2676,3 +2676,60 @@ Export saved days (CSV)	जतन केलेले दिवस एक्स�
 Export saved days (CSV)  ·  Pro	जतन केलेले दिवस एक्सपोर्ट (CSV)  ·  Pro
 No saved day	जतन केलेला दिवस नाही
 Today's report is free. The saved days and their export are part of Pro.	आजचा अहवाल मोफत आहे. जतन केलेले दिवस आणि त्यांचा एक्सपोर्ट Pro चा भाग आहेत.
+Holds your phone for	तुमचा फोन धरून ठेवतो
+until	पर्यंत
+Focus visual	फोकस दृश्य
+Ambient sound	सभोवतालचा आवाज
+Timer	टायमर
+Hourglass	वाळूचे घड्याळ
+Candle	मेणबत्ती
+Silence	शांतता
+Soft Rain	हलका पाऊस
+Forest Night	जंगलातील रात्र
+Warm Fire	उबदार शेकोटी
+Silence incoming calls, alerts, and distractions	येणारे कॉल, अलर्ट आणि लक्ष विचलित करणाऱ्या गोष्टी शांत करा
+To hold other apps too	इतर अ‍ॅप्सही धरून ठेवण्यासाठी
+Allow Usage access	वापर प्रवेश द्या
+Allow Display over other apps	इतर अ‍ॅप्सवर दाखवण्याची परवानगी द्या
+Volume	आवाज
+Ends	संपतो
+Locked until	पर्यंत बंद
+calls always work	कॉल नेहमी चालतात
+Emergency call	आणीबाणी कॉल
+Remaining	उरलेला
+focused	फोकसमध्ये
+distraction	लक्ष विचलन
+distractions	लक्ष विचलने
+Slot to-dos completed	पूर्ण झालेली स्लॉटची कामे
+of	पैकी
+Return to your day	तुमच्या दिवसाकडे परत जा
+No phone app was found	फोन अ‍ॅप सापडले नाही
+Less than a minute left	एका मिनिटापेक्षा कमी उरले
+left	उरले
+Follow the activity type	गतिविधीच्या प्रकाराप्रमाणे
+Normal	सामान्य
+Open Settings, Apps, Special access, Do Not Disturb access	सेटिंग्ज उघडा, अ‍ॅप्स, विशेष प्रवेश, व्यत्यय आणू नका प्रवेश
+Monk mode	मॉन्क मोड
+What is Monk mode?	मॉन्क मोड म्हणजे काय?
+Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.	मॉन्क मोड संपूर्ण फोन धरून ठेवतो: टायमर, वाळूचे घड्याळ किंवा मेणबत्ती आणि हलका आवाज असलेला एक शांत स्क्रीन. तो स्लॉट संपेपर्यंत चालतो, किंवा होम टॅबवरून स्वतः सुरू करताना तुम्ही निवडलेल्या वेळेपर्यंत, जास्तीत जास्त 3 तास. तोपर्यंत बाहेर पडण्याचा मार्ग नाही आणि मागे बटण काहीच करत नाही. फोन कॉल आणि आणीबाणी कॉल नेहमी चालतात. स्लॉट प्रत्येक मॉन्क मोडपूर्वी विचारतो. नवीन मॉन्क मोड मागील संपल्यानंतर 10 मिनिटांनी सुरू होऊ शकतो.
+Monk mode lasts 3 hours at most. The slot goes on after it.	मॉन्क मोड जास्तीत जास्त 3 तास चालतो. त्यानंतर स्लॉट पुढे चालू राहतो.
+Mute all notifications during Monk mode	मॉन्क मोड दरम्यान सर्व सूचना म्यूट करा
+Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	वापर प्रवेश आणि इतर अ‍ॅप्सवर दाखवण्याची परवानगी नसल्यास मॉन्क मोड होम स्क्रीन आणि मागे बटण धरून ठेवतो, पण अलीकडील अ‍ॅप्समधून दुसरे अ‍ॅप उघडता येते.
+Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.	मॉन्क मोड तुमचा टायमर फुल-स्क्रीन फोकस मोडमध्ये दाखवत राहतो. संपेपर्यंत बाहेर पडण्याचा मार्ग नाही.
+Enter Monk mode  →	मॉन्क मोडमध्ये जा  →
+Monk mode complete	मॉन्क मोड पूर्ण झाला
+This slot is in Disciple mode. It cannot be changed until it ends.	हा स्लॉट शिष्य मोडमध्ये आहे. तो संपेपर्यंत बदलता येत नाही.
+This slot is in Disciple mode. It cannot be changed until	हा स्लॉट शिष्य मोडमध्ये आहे. तो इतक्या वेळेपर्यंत बदलता येत नाही:
+Disciple mode	शिष्य मोड
+Disciple and Monk mode	शिष्य आणि मॉन्क मोड
+Monk mode while these activities run	या गतिविधी चालू असताना मॉन्क मोड
+A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	कडक गट त्याच्या गतिविधींचे स्लॉट शिष्य मोडमध्ये ठेवतो: ब्रेक नाही, बदल नाही आणि त्यांच्या लॉकमधून सुटण्याचा मार्गही नाही. मॉन्क मोड याशिवाय स्लॉट संपेपर्यंत, जास्तीत जास्त 3 तास, टायमर, वाळूचे घड्याळ किंवा मेणबत्तीसह संपूर्ण फोन धरून ठेवतो. प्रत्येक वेळी सुरू होण्यापूर्वी तुम्हाला विचारले जाते. फोन कॉल आणि आणीबाणी कॉल नेहमी चालतात.
+Start Monk mode	मॉन्क मोड सुरू करा
+Holds the whole phone, 3 hours at most	संपूर्ण फोन धरून ठेवतो, जास्तीत जास्त 3 तास
+How long?	किती वेळ?
+Focus session	फोकस सत्र
+Available again at	पुन्हा उपलब्ध होईल
+A new Monk mode can start 10 minutes after the last one ends.	नवीन मॉन्क मोड मागील संपल्यानंतर 10 मिनिटांनी सुरू होऊ शकतो.
+Disciple mode: no way past until it ends	शिष्य मोड: संपेपर्यंत पुढे जायला मार्ग नाही
+Disciple mode: no way past (Pro)	शिष्य मोड: पुढे जायला मार्ग नाही (Pro)
+Custom	कस्टम

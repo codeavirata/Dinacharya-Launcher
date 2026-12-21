@@ -156,7 +156,12 @@ final class SlotCard {
 
         // the actions
         final Routine.Block owner = ownerOf(saved, b, saved.tt);
-        if (!waiting) {
+        final SlotNow strictNow = SlotNow.read(a);
+        final boolean strict = strictNow.strict;   // a strict slot: no early finish, no break, no change of plan
+        if (strict) {
+            addRow(a, card, Glyph.LOCK, "Disciple mode", Strict.clock(a, strictNow.endMs), ink, ink2, hair, acc, dark, v -> Strict.refuse(a));
+        }
+        if (!waiting && !strict) {
             final EarlyFinish.Offer offer = SlotActions.earlyOffer(a);
             if (offer != null) {
                 String label = offer.kind == EarlyFinish.SLEEP ? "Go to sleep early" : (offer.curIsSleep ? "Wake up early" : "Finish early");
@@ -183,7 +188,7 @@ final class SlotCard {
                 });
             }
         }
-        if (!onBreak && !waiting && owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
+        if (!strict && !onBreak && !waiting && owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
             addRow(a, card, Glyph.CALENDAR, "Change plan for today", null, ink, ink2, hair, acc, dark, v -> host.changePlan());
         }
         final int sIdx = partIndex(saved, b, saved.tt);

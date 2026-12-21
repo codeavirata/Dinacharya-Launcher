@@ -2672,3 +2672,60 @@ Export saved days (CSV)	تصدير الأيام المحفوظة (CSV)
 Export saved days (CSV)  ·  Pro	تصدير الأيام المحفوظة (CSV)  ·  Pro
 No saved day	لا يوجد يوم محفوظ
 Today's report is free. The saved days and their export are part of Pro.	تقرير اليوم مجاني. الأيام المحفوظة وتصديرها جزء من Pro.
+Holds your phone for	تحتجز هاتفك لمدة
+until	حتى
+Focus visual	مشهد التركيز
+Ambient sound	الصوت المحيط
+Timer	مؤقّت
+Hourglass	ساعة رملية
+Candle	شمعة
+Silence	صمت
+Soft Rain	مطر خفيف
+Forest Night	ليل الغابة
+Warm Fire	نار دافئة
+Silence incoming calls, alerts, and distractions	كتم المكالمات الواردة والتنبيهات والمشتتات
+To hold other apps too	لاحتجاز التطبيقات الأخرى أيضًا
+Allow Usage access	السماح بالوصول إلى الاستخدام
+Allow Display over other apps	السماح بالعرض فوق التطبيقات الأخرى
+Volume	مستوى الصوت
+Ends	تنتهي
+Locked until	مقفل حتى
+calls always work	المكالمات تعمل دائمًا
+Emergency call	مكالمة طوارئ
+Remaining	المتبقي
+focused	تركيز
+distraction	تشتت
+distractions	تشتتات
+Slot to-dos completed	مهام الفترة المنجزة
+of	من
+Return to your day	العودة إلى يومك
+No phone app was found	لم يُعثر على تطبيق الهاتف
+Less than a minute left	أقل من دقيقة متبقية
+left	متبقٍ
+Follow the activity type	اتباع نوع النشاط
+Normal	عادي
+Open Settings, Apps, Special access, Do Not Disturb access	افتح الإعدادات، التطبيقات، وصول خاص، الوصول إلى عدم الإزعاج
+Monk mode	وضع الراهب
+What is Monk mode?	ما هو وضع الراهب؟
+Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.	يحتجز وضع الراهب الهاتف بالكامل: شاشة هادئة بمؤقّت أو ساعة رملية أو شمعة وصوت خافت. يستمر حتى تنتهي الفترة، أو للمدة التي تختارها حين تبدؤه بنفسك من تبويب الرئيسية، 3 ساعات كحد أقصى. لا توجد طريقة للخروج قبل ذلك، وزر الرجوع لا يفعل شيئًا. المكالمات الهاتفية ومكالمات الطوارئ تعمل دائمًا. تسأل الفترة قبل كل وضع راهب. ويمكن أن يبدأ الجديد بعد 10 دقائق من انتهاء السابق.
+Monk mode lasts 3 hours at most. The slot goes on after it.	يستمر وضع الراهب 3 ساعات كحد أقصى. وتتابع الفترة بعده.
+Mute all notifications during Monk mode	كتم كل الإشعارات أثناء وضع الراهب
+Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	من دون إذن الوصول إلى الاستخدام والعرض فوق التطبيقات الأخرى، يحتجز وضع الراهب الشاشة الرئيسية وزر الرجوع، لكن يمكن فتح تطبيق آخر من التطبيقات الأخيرة.
+Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.	يُبقي وضع الراهب المؤقّت ظاهرًا في وضع تركيز بملء الشاشة. لا توجد طريقة للخروج حتى ينتهي.
+Enter Monk mode  →	ادخل وضع الراهب  →
+Monk mode complete	اكتمل وضع الراهب
+This slot is in Disciple mode. It cannot be changed until it ends.	هذه الفترة في وضع التلميذ. لا يمكن تغييرها حتى تنتهي.
+This slot is in Disciple mode. It cannot be changed until	هذه الفترة في وضع التلميذ. لا يمكن تغييرها حتى
+Disciple mode	وضع التلميذ
+Disciple and Monk mode	وضع التلميذ ووضع الراهب
+Monk mode while these activities run	وضع الراهب أثناء هذه الأنشطة
+A strict group puts its activity slots in Disciple mode: no break, no change and no way past their locks. Monk mode also holds the whole phone with a timer, hourglass or candle until the slot ends, 3 hours at most. You are asked before each one starts. Phone calls and emergency calls always work.	تضع المجموعة الصارمة فترات أنشطتها في وضع التلميذ: بلا استراحة ولا تغيير ولا طريقة لتجاوز أقفالها. ويحتجز وضع الراهب الهاتف بالكامل أيضًا بمؤقّت أو ساعة رملية أو شمعة حتى تنتهي الفترة، 3 ساعات كحد أقصى. يُسأل عنه قبل بدء كل مرة. المكالمات الهاتفية ومكالمات الطوارئ تعمل دائمًا.
+Start Monk mode	ابدأ وضع الراهب
+Holds the whole phone, 3 hours at most	يحتجز الهاتف بالكامل، 3 ساعات كحد أقصى
+How long?	كم المدة؟
+Focus session	جلسة تركيز
+Available again at	متاح مرة أخرى في
+A new Monk mode can start 10 minutes after the last one ends.	يمكن أن يبدأ وضع راهب جديد بعد 10 دقائق من انتهاء السابق.
+Disciple mode: no way past until it ends	وضع التلميذ: لا سبيل لتجاوزه حتى ينتهي
+Disciple mode: no way past (Pro)	وضع التلميذ: لا سبيل لتجاوزه (Pro)
+Custom	مخصص

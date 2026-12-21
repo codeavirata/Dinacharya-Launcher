@@ -303,7 +303,15 @@ final class AlarmScheduler {
         Routine base = Store.load(c);
         Overrides ov = Store.overrides(c, base);
         AlarmState st = Store.alarmState(c);
-        long after = Math.max(System.currentTimeMillis(), st.lastFired);
+        long now = System.currentTimeMillis();
+        if (st.fixFuture(now)) {   // a clock that was set forward left the last alarm in the future: it would skip every alarm until then
+            try {
+                Store.saveAlarmState(c, st);
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "alarm state", e);
+            }
+        }
+        long after = Math.max(now, st.lastFired);
         AlarmPlanner.Event next = AlarmPlanner.next(base, ov, st, after, Store.zone());
         PendingIntent op = operation(c, next);
         if (next == null) {

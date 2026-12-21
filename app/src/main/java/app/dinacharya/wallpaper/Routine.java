@@ -30,6 +30,8 @@ public final class Routine {
     private static final int WAKE_FLAG = 10;
     /** Added to the alert column of a slot that is the hidden Free time of an empty day. */
     private static final int QUIET_FLAG = 100;
+    /** Added to the alert column: this times the {@link FocusMode} of the slot (0 to 3). */
+    private static final int FOCUS_UNIT = 1000;
     public static final int MAX_SUB_LEN = 24;
     public static final int MAX_QUOTE_LEN = 200;
     /** The activity type every kind of slot always has, and the one a slot gets when no other was chosen. */
@@ -69,6 +71,8 @@ public final class Routine {
          * (see {@link SlotOps#settleFree}).
          */
         public boolean quiet;
+        /** Strict and Zen Space for this slot: one of {@link FocusMode#FOLLOW} (the activity type decides), NORMAL, STRICT or ZEN. */
+        public int focus = FocusMode.FOLLOW;
 
         // Set only on the temporary copy made for one day; never saved.
         /** Index of this block in the saved routine, or -1 for a block made up for the day. */
@@ -107,6 +111,7 @@ public final class Routine {
             b.quiet = quiet;
             b.sub = sub;
             b.note = note;
+            b.focus = focus;
             b.src = src;
             b.skipped = skipped;
             b.changed = changed;
@@ -630,6 +635,7 @@ public final class Routine {
             c.quiet = b.quiet;
             c.sub = b.sub;
             c.note = b.note;
+            c.focus = b.focus;
             o.blocks.add(c);
         }
         o.tempDate = date;
@@ -670,6 +676,7 @@ public final class Routine {
             c.quiet = b.quiet;
             c.sub = b.sub;
             c.note = b.note;
+            c.focus = b.focus;
             o.blocks.add(c);
         }
         others.add(o);
@@ -1354,7 +1361,7 @@ public final class Routine {
 
     /** What the saved text holds for a block's alert: the mode, plus 10 for the wake-up slot. */
     private static int alertCode(Block b) {
-        return clampAlert(b.alert) + (b.wake ? WAKE_FLAG : 0) + (b.quiet ? QUIET_FLAG : 0);
+        return clampAlert(b.alert) + (b.wake ? WAKE_FLAG : 0) + (b.quiet ? QUIET_FLAG : 0) + FocusMode.clamp(b.focus) * FOCUS_UNIT;
     }
 
     private static int clampAlert(int a) {
@@ -1368,6 +1375,10 @@ public final class Routine {
             v = Integer.parseInt(field.trim());
         } catch (NumberFormatException e) {
             v = ALERT_RING;
+        }
+        if (v >= FOCUS_UNIT) {
+            b.focus = FocusMode.clamp(v / FOCUS_UNIT);
+            v %= FOCUS_UNIT;
         }
         if (v >= QUIET_FLAG) {
             b.quiet = true;
@@ -1456,6 +1467,7 @@ public final class Routine {
             nb.quiet = b.quiet;
             nb.sub = b.sub;
             nb.note = b.note;
+            nb.focus = b.focus;
             blocks.add(nb);
         }
         syncSubs();

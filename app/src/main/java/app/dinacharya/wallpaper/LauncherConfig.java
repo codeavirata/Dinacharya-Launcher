@@ -77,6 +77,11 @@ public final class LauncherConfig {
         public boolean both;
         /** Also lock the group while library mode is on. */
         public boolean library;
+        /**
+         * Strict groups only: while a slot of one of the chosen activity types runs, the whole phone is held by Zen Space (see {@link ZenRules}),
+         * and the person is asked before it starts. A slot can say otherwise for itself ({@link FocusMode}).
+         */
+        public boolean zen;
 
         Group(String name) {
             this.name = cleanGroupName(name);
@@ -349,6 +354,10 @@ public final class LauncherConfig {
             if (!g.both && !g.library) continue;
             sb.append("GY\t").append(i).append('\t').append(g.both ? 1 : 0).append('\t').append(g.library ? 1 : 0).append('\n');
         }
+        // Zen Space for a group, by its place in the list. An older version leaves these out.
+        for (int i = 0; i < groups.size(); i++) {
+            if (groups.get(i).zen) sb.append("GZ\t").append(i).append("\t1\n");
+        }
         // The apps that count as part of an activity type. An older version leaves these lines out.
         for (java.util.Map.Entry<String, List<String>> en : typeApps.entrySet()) {
             sb.append("AU\t").append(en.getKey());
@@ -418,6 +427,10 @@ public final class LauncherConfig {
                         c.groups.get(gi).both = p[2].trim().equals("1");
                         c.groups.get(gi).library = p[3].trim().equals("1");
                     }
+                } else if (ln.startsWith("GZ\t")) {
+                    String[] p = ln.split("\t", -1);
+                    int gi = p.length >= 3 ? num(p[1], -1, -1, MAX_GROUPS) : -1;
+                    if (gi >= 0 && gi < c.groups.size()) c.groups.get(gi).zen = p[2].trim().equals("1");
                 } else if (ln.startsWith("AU\t")) {
                     String[] p = ln.split("\t", -1);
                     if (p.length >= 3 && validDuring(p[1]) && !p[1].endsWith(":*")) {

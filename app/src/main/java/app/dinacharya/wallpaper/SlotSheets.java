@@ -49,6 +49,7 @@ final class SlotSheets {
 
     /** More or less time for the slot that is running, for today: the minutes come from, or go to, another slot of the day. */
     static void adjustTime(final Activity a, final Runnable changed) {
+        if (Strict.refuse(a)) return;   // a strict slot: nothing about it changes until it ends
         final SlotAdjust.Choices ch = SlotActions.adjustChoices(a);
         if (ch == null) {
             say(a, "This slot cannot be adjusted now");
@@ -169,6 +170,7 @@ final class SlotSheets {
 
     /** The slot that is running is done before its time. */
     static void finish(final Activity a, final EarlyFinish.Offer o, final Runnable changed) {
+        if (Strict.refuse(a)) return;   // a strict slot: nothing about it changes until it ends
         if (o.kind == EarlyFinish.SLEEP) {
             sleepNow(a, o, changed);
             return;
@@ -349,6 +351,7 @@ final class SlotSheets {
 
     /** How long a break? Round buttons in steps of five minutes, or until the slot ends; never past the end of the slot. */
     static void takeBreak(final Activity a, Plan.DayPlan p, final Runnable changed) {
+        if (Strict.refuse(a)) return;   // a strict slot: nothing about it changes until it ends
         final long now = System.currentTimeMillis();
         final int room = SlotPlay.roomMinutes(now, p.slotEndMs(p.cur));
         if (room < 1) {
@@ -551,6 +554,7 @@ final class SlotSheets {
      * was planned to begin (0 when the slot is in one piece or not known).
      */
     static void changePlan(final Activity a, final String day, final int src, final String title, long partStartMs, boolean allowPrev, final ChangeHost host) {
+        if (Strict.refuse(a)) return;   // a strict slot: nothing about it changes until it ends
         final Routine base = Store.load(a);
         final Overrides ov = Store.overrides(a, base);
         final LocalDate d = LocalDate.parse(day);
