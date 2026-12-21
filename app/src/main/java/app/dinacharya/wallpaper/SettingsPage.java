@@ -167,6 +167,7 @@ final class SettingsPage extends Page {
         }
         itemAction(card3, Glyph.MAIL, "Send feedback", "Ideas, problems or questions, to the developer by email", this::feedback);
         itemAction(card3, Glyph.STAR, "Rate Dinacharya", "Give it a rating on Google Play", () -> RateApp.open(a));
+        itemAction(card3, Glyph.UPLOAD, "App updates", "Look for a new version on Google Play", () -> AppUpdate.checkNow(a));
         item(card3, Glyph.INFO, "About", "Version and developer", ABOUT);
         a.addFooter(body);
     }
@@ -258,6 +259,7 @@ final class SettingsPage extends Page {
         }
         row(general, Glyph.MAIL, "Send feedback", null, null, V_NONE, this::feedback);
         row(general, Glyph.STAR, "Rate Dinacharya", null, null, V_NONE, () -> RateApp.open(a));
+        row(general, Glyph.UPLOAD, "App updates", null, AppUpdate.label(a), V_PLAIN, () -> AppUpdate.checkNow(a));
         row(general, Glyph.INFO, "About", null, null, V_NONE, () -> show(ABOUT));
         a.addFooter(body);
     }
