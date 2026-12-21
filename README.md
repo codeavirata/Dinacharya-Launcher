@@ -1548,6 +1548,14 @@ close the app: they are written down and that one job is skipped.
 - Translated into Hindi, Marathi, Gujarati, Bengali, Tamil and Telugu.
 - Tests: `RateTest` (51 suites in all).
 
+**1.0, build 131: updates inside the app**
+- **What it does.** When the dashboard comes up, the app asks Google Play (in-app updates) whether a new version is there, at most once every 6 hours. If there is, Google Play's own sheet offers it, the download runs in the background, and the app restarts to finish it the next time the dashboard comes up. It asks at most once in 2 days and 3 times for one version (Google Play's own automatic updates carry on after that). Only an update marked **critical (priority 5)** in the Play Console is a full-screen update that is offered every time.
+- **When it stays out of the way.** Never during a Monk mode run or an alarm, and never from the home screen, the app list or the wallpaper: only the dashboard looks.
+- **Settings > General > App updates** looks now and says what it found ("Up to date", "Update found", "Ready to install"). No card on Home, so the Fluid Horizon design is unchanged.
+- **Where it works.** Only on a phone where the app came from Google Play. A test APK (GitHub Actions) has nothing to update from, and the row says "From Google Play".
+- **Privacy.** Only Google Play's own question about this app; nothing of the person's data is sent by this code.
+- Tests: `UpdateRulesTest` (when to look, when to ask, three offers a version, critical updates, never during Monk mode or an alarm, a clock set back).
+
 **1.0, build 84: a slot you changed in the middle, answered on the right part**
 - **The cause.** A slot you change while it runs ("Change plan") is several parts with one number: the time before, the new plan, and what is left. Several answers looked up "the slot" by its number alone, so they landed on the first part (long over) or on the whole slot, and a second change wiped out the first.
 - **The alarm at the rest of a changed slot** (the 11:30 question of a slot changed at 10:00, say). **Continue** now carries on the replaced task, not the slot before. **Rest first** shows the wait on the rest, not as a late start of the earlier part. **Skip** takes off only the rest, and the next slot begins. **Change plan** again keeps the first change. **Swap** keeps what was done before. An alarm for a later part that nobody answers shows **No response** (`LivePlan`, `NoResponse.untilPart`, `Ev` answers now name the part: `src@plannedStart`; older ones read as before).
