@@ -94,8 +94,8 @@ public final class Translator {
                 out[i] = m.group(i + 1);
                 // A piece that holds the end of a sentence belongs to a longer text: let that be cut into its sentences instead.
                 if (out[i].contains(". ") || out[i].contains("! ") || out[i].contains("? ")) return null;
-                // a count or a time is a number with a unit: a piece with a colon and a space is two parts of a longer text
-                if (weak && (!hasDigit(out[i]) || out[i].contains(": "))) return null;
+                // a count or a time is a number with a unit: a piece with a colon and a space, or a middle dot, is parts of a longer text
+                if (weak && (!hasDigit(out[i]) || out[i].contains(": ") || out[i].indexOf('\u00B7') >= 0)) return null;
             }
             return out;
         }

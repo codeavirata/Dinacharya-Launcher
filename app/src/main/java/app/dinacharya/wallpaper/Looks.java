@@ -69,7 +69,7 @@ public final class Looks {
         t.bg = 0xFFF6FAF9; t.glow = 0xFFBDEBE2; t.surface = 0xFFEAEFEE; t.tonal = 0xFFCCE8E2; t.ink = 0xFF171D1C; t.muted = 0xFF3F4947;
         t.accent = 0xFF005F56; t.fill = 0xFF006A60; t.onFill = 0xFFFFFFFF; t.soft = 0xFFCCE8E2; t.line = 0xFFD3DCDA; t.edge = 0xFFE0E7E5; t.bar = 0xFFE4ECEA;
         t.tab = 0xFFCCE8E2; t.onTab = 0xFF05201C; t.amber = 0xFF7A5200; t.amberSoft = 0xFFFFDEA6; t.red = 0xFFBA1A1A;
-        t.hero = 0xFF005048; t.hero2 = 0xFF00796D; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF12A594, 0xFFE0A33A, 0xFF6FA3C0, 0xFFE07A93, 0xFF8B8FE8}; t.now = 0xFFB5F0E5; t.radius = 24;
+        t.hero = 0xFF005048; t.hero2 = 0xFF00796D; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF12A594, 0xFFE0A33A, 0xFF6FA3C0, 0xFFE07A93, 0xFF8B8FE8}; t.now = 0xFF9EF2E3; t.radius = 24;
         t = ALL[5] = new Tok();   // Twilight, dark
         t.dark = true;
         t.bg = 0xFF0B1514; t.glow = 0xFF14403B; t.surface = 0xFF1A2120; t.tonal = 0xFF334B47; t.ink = 0xFFDEE4E2; t.muted = 0xFFBEC9C6;
@@ -111,6 +111,64 @@ public final class Looks {
     public static int block(Tok t, int kind) {
         int k = t.kinds[Math.max(0, Math.min(t.kinds.length - 1, kind))];
         return DaySky.mix(t.surface, k, t.dark ? 0.22f : 0.42f);
+    }
+
+    // ------------------------------------------------------------------ the colours of the kinds of activity
+
+    /** What a slot is, for its colour: the six kinds the design has, and sleep. */
+    public static final int STUDY = 0, AFFAIRS = 1, EXERCISE = 2, MEAL = 3, OWN = 4, REST = 5, NIGHT = 6;
+
+    /** The kind of activity of a slot, from its category (task, rest, meal, personal, sleep) and its activity type. */
+    public static int type(int kind, String sub) {
+        String s = sub == null ? "" : sub.toLowerCase(java.util.Locale.ROOT);
+        if (s.contains("exercise") || s.contains("yoga") || s.contains("walk") || s.contains("sport")) return EXERCISE;
+        if (s.contains("current affairs") || s.contains("newspaper")) return AFFAIRS;
+        switch (kind) {
+            case 1: return REST;
+            case 2: return MEAL;
+            case 3: return OWN;
+            case 4: return NIGHT;
+            default: return STUDY;
+        }
+    }
+
+    // for each theme, light then dark: the ground of a slot, the words on it, and the strong form (a chart, a dot, the slot going on in Clean)
+    private static final int[][] GROUND = {
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFFD6E3FF, 0xFFFFDCC2, 0xFFC4EED0, 0xFFFFE08D, 0xFFF3DAFF, 0xFFE1E3EB, 0xFFDFE0FF},
+            {0xFF284777, 0xFF683C16, 0xFF1F5132, 0xFF5B4300, 0xFF563A6C, 0xFF44474E, 0xFF3B4279},
+            {0xFFCCE8E2, 0xFFE4DEFB, 0xFFDAE2F7, 0xFFFFDEA6, 0xFFFFD9E2, 0xFFDEE4E3, 0xFFDDE1F9},
+            {0xFF1F4B45, 0xFF3D3563, 0xFF2A3B5F, 0xFF55400F, 0xFF5A2F40, 0xFF303635, 0xFF333A5E}};
+    private static final int[][] WORDS = {
+            {0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33},
+            {0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33},
+            {0xFF00315F, 0xFF4A2000, 0xFF07381A, 0xFF3F2E00, 0xFF3B1452, 0xFF2B2E35, 0xFF1A1F5C},
+            {0xFFD6E3FF, 0xFFFFDCC2, 0xFFC4EED0, 0xFFFFE08D, 0xFFF3DAFF, 0xFFE1E3EB, 0xFFDFE0FF},
+            {0xFF05201C, 0xFF1F1148, 0xFF0B1B3E, 0xFF281900, 0xFF3E001D, 0xFF171D1C, 0xFF111A44},
+            {0xFFCCE8E2, 0xFFE4DEFB, 0xFFDAE2F7, 0xFFFFDEA6, 0xFFFFD9E2, 0xFFDEE4E2, 0xFFDDE1F9}};
+    private static final int[][] STRONG = {
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFF0B57D0, 0xFFC2570C, 0xFF198639, 0xFFB98900, 0xFF8E4EC6, 0xFF5F6470, 0xFF4F58C9},
+            {0xFFA9C7FF, 0xFFFFB782, 0xFF7ADB99, 0xFFF0C048, 0xFFDDB8FF, 0xFFB9BECB, 0xFFBDC2FF},
+            {0xFF006A60, 0xFF6A55B0, 0xFF3F5FA8, 0xFF805600, 0xFFA8365E, 0xFF6F7977, 0xFF4C57A0},
+            {0xFF82D5C8, 0xFFCFBDFF, 0xFFA9C7FF, 0xFFF2BF5B, 0xFFFFB1C8, 0xFF899390, 0xFFB9C1FF}};
+
+    private static int of(int[][] table, int design, boolean dark, int type) {
+        return table[(valid(design) ? design : SUNRISE) * 2 + (dark ? 1 : 0)][Math.max(0, Math.min(NIGHT, type))];
+    }
+
+    public static int ground(int design, boolean dark, int type) {
+        return of(GROUND, design, dark, type);
+    }
+
+    public static int words(int design, boolean dark, int type) {
+        return of(WORDS, design, dark, type);
+    }
+
+    public static int strong(int design, boolean dark, int type) {
+        return of(STRONG, design, dark, type);
     }
 
     // ------------------------------------------------------------------ what is free, and what an older version becomes

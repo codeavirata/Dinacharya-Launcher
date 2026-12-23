@@ -41,7 +41,17 @@ final class Insets {
             room.set(r[0], r[1], r[2], r[3]);
             return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : insets.consumeSystemWindowInsets();
         });
-        v.requestApplyInsets();
+        if (v.isAttachedToWindow()) v.requestApplyInsets();
+        else v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {   // asked for too early, the answer never comes
+            @Override
+            public void onViewAttachedToWindow(View a) {
+                a.requestApplyInsets();
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View a) {
+            }
+        });
     }
 
     /** Pads {@code v} by that room, on top of the padding it already has. */

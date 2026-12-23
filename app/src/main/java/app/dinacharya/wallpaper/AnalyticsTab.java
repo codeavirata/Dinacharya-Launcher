@@ -92,11 +92,11 @@ final class AnalyticsTab {
             boolean on = i == mode;
             TextView t = Ui.label(a, PILLS[i], 14, on ? Ui.ON_FILL : Ui.INK, on);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(Ui.dp(a, 44));
             t.setMinimumHeight(Ui.dp(a, 44));
             t.setPadding(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
             t.setBackground(on ? Ui.box(a, Ui.TEAL, 0, 22) : Ui.pressable(a, Ui.TONAL, 0, 22, Ui.RIPPLE));
             t.setSingleLine(true);
+            t.setMinHeight(Ui.dp(a, 44));
             if (locked) {
                 Drawable crown = Glyph.drawable(a, Glyph.CROWN, Ui.AMBER, Ui.dp(a, 14));
                 t.setCompoundDrawablesRelativeWithIntrinsicBounds(crown, null, null, null);
@@ -258,7 +258,7 @@ final class AnalyticsTab {
         box.setBackground(Ui.box(a, Ui.TONAL, 0, 14));
         box.setPadding(Ui.dp(a, 10), Ui.dp(a, 10), Ui.dp(a, 10), Ui.dp(a, 10));
         box.addView(Ui.label(a, value, 20, color, true));
-        TextView w = Ui.label(a, what, 11.5f, Ui.MUTED, false);
+        TextView w = Ui.label(a, what, 12, Ui.MUTED, false);
         box.addView(w, Ui.wide(a, 2));
         return box;
     }
@@ -393,8 +393,7 @@ final class AnalyticsTab {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(Ui.box(a, Ui.SURFACE, (Ui.AMBER & 0x00FFFFFF) | 0x66000000, Ui.cardRadius()));
         card.setPadding(Ui.dp(a, 18), Ui.dp(a, 16), Ui.dp(a, 18), Ui.dp(a, 18));
-        TextView tag = Ui.label(a, "PRO FEATURE", 11, Ui.AMBER, true);
-        tag.setLetterSpacing(0.1f);
+        TextView tag = Ui.label(a, "Pro feature", 12, Ui.AMBER, true);
         if (!open) {
             tag.setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph.drawable(a, Glyph.LOCK, Ui.AMBER, Ui.dp(a, 12)), null, null, null);
             tag.setCompoundDrawablePadding(Ui.dp(a, 6));

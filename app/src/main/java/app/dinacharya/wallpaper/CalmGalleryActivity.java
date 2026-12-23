@@ -34,7 +34,6 @@ public class CalmGalleryActivity extends LangActivity {
     private LinearLayout strip;
     private TextView nameLine;
     private TextView status;
-    private Button use;
     private boolean loading;
     private boolean noList;
 
@@ -51,66 +50,45 @@ public class CalmGalleryActivity extends LangActivity {
         Ui.screen(this, Ui.nightNow(this));
         selected = CalmStore.chosen(this);
 
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        ScrollView sv = new ScrollView(this);
-        sv.setFillViewport(true);
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(Ui.dp(this, 20), Ui.dp(this, 20), Ui.dp(this, 20), Ui.dp(this, 8));
-        sv.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
+        Kit.Frame f = Kit.frame(this, setup ? null : "Wallpaper", setup ? null : this::finish);
+        LinearLayout root = f.root, col = f.body;
         if (setup) {
-            col.addView(Ui.eyebrow(this, AppMode.title(AppMode.SIMPLE)));
-            col.addView(Ui.display(this, "Choose a calm wallpaper", 28, Ui.INK), Ui.wide(this, 8));
-            col.addView(Ui.label(this, "You can change it any time in Settings.", 15, Ui.MUTED, false), Ui.wide(this, 6));
-        } else {
-            LinearLayout bar = new LinearLayout(this);
-            bar.setOrientation(LinearLayout.HORIZONTAL);
-            bar.setGravity(Gravity.CENTER_VERTICAL);
-            TextView arrow = Ui.label(this, "\u2190", 26, Ui.INK, false);
-            arrow.setGravity(Gravity.CENTER);
-            arrow.setContentDescription(Lang.tr("Back"));
-            arrow.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
-            arrow.setOnClickListener(v -> finish());
-            bar.addView(arrow, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
-            TextView t = Ui.label(this, "Wallpaper", 26, Ui.INK, true);
-            t.setPadding(Ui.dp(this, 6), 0, 0, 0);
-            bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            col.addView(bar, Ui.wide(this, 0));
+            if (Kit.twilight()) col.addView(Kit.pill(this, Glyph.WALL, "Calm wallpapers"), Ui.wrap(this, 4));
+            else col.addView(Kit.over(this, "Calm wallpapers"), Ui.wide(this, 4));
+            TextView t = Ui.display(this, "Choose a calm wallpaper", Kit.twilight() ? 32 : 28, Ui.INK);
+            t.setPaddingRelative(Ui.dp(this, 4), 0, 0, 0);
+            col.addView(t, Ui.wide(this, 10));
         }
+        TextView lead = Ui.label(this, "You can change it any time in Settings.", 15, Ui.INK, false);
+        lead.setPaddingRelative(Ui.dp(this, 4), 0, 0, 0);
+        col.addView(lead, Ui.wide(this, setup ? 6 : 0));
 
         DisplayMetrics dm = getResources().getDisplayMetrics();
-        int pw = Math.min((int) (dm.widthPixels * 0.5f), Ui.dp(this, 210));
-        int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
         preview = new Preview(this);
-        preview.setElevation(Ui.dp(this, 3));
-        LinearLayout.LayoutParams plp = Ui.lp(this, pw, ph, 16);
-        plp.gravity = Gravity.CENTER_HORIZONTAL;
-        col.addView(preview, plp);
+        col.addView(preview, Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, Math.min(Ui.dp(this, 430), Math.round(dm.heightPixels * 0.46f)), 14));
 
         nameLine = Ui.label(this, "", 16, Ui.INK, true);
-        nameLine.setGravity(Gravity.CENTER);
-        col.addView(nameLine, Ui.wide(this, 12));
         status = Ui.label(this, "", 13, Ui.MUTED, false);
-        status.setGravity(Gravity.CENTER);
-        col.addView(status, Ui.wide(this, 4));
 
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
+        hs.setClipToPadding(false);
+        col.setClipChildren(false);
+        hs.setClipChildren(false);
         strip = new LinearLayout(this);
         strip.setOrientation(LinearLayout.HORIZONTAL);
         strip.setPadding(0, Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4));
         hs.addView(strip, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         col.addView(hs, Ui.wide(this, 14));
 
-        LinearLayout foot = new LinearLayout(this);
-        foot.setOrientation(LinearLayout.VERTICAL);
-        foot.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 14));
-        use = Ui.cta(this, "Use this wallpaper", v -> choose());
-        foot.addView(use, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(foot, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout says = Kit.line(this);
+        nameLine.setPaddingRelative(Ui.dp(this, 4), 0, Ui.dp(this, 12), 0);
+        says.addView(nameLine);
+        status.setGravity(Gravity.END);
+        says.addView(status, Kit.grow());
+        col.addView(says, Ui.wide(this, 10));
+        f.foot.setVisibility(View.VISIBLE);
+        f.foot.addView(Kit.answer(this, true, Glyph.CHECK_ROUND, "Use this wallpaper", v -> choose()), Ui.wide(this, 0));
         Insets.pad(root);
         setContentView(root);
 
@@ -167,7 +145,7 @@ public class CalmGalleryActivity extends LangActivity {
             t.setSelectedItem(it.id.equals(selected));
             t.setContentDescription(Lang.tr(it.name));
             t.setOnClickListener(v -> tap(it));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 68), Ui.dp(this, 120));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 76), Ui.dp(this, 96));
             lp.rightMargin = Ui.dp(this, 10);
             strip.addView(t, lp);
         }
@@ -255,7 +233,7 @@ public class CalmGalleryActivity extends LangActivity {
             int w = getWidth();
             int h = getHeight();
             if (w <= 0 || h <= 0) return;
-            float r = w * 0.07f;
+            float r = 28 * getResources().getDisplayMetrics().density;
             box.set(0, 0, w, h);
             clip.reset();
             clip.addRoundRect(box, r, r, Path.Direction.CW);
@@ -326,7 +304,7 @@ public class CalmGalleryActivity extends LangActivity {
             }
             canvas.restore();
             ring.setStrokeWidth(on ? w * 0.06f : w * 0.015f);
-            ring.setColor(on ? Ui.TEAL : 0x33000000);
+            ring.setColor(on ? Ui.TEAL_DARK : 0x33000000);
             canvas.drawRoundRect(box, r, r, ring);
         }
     }

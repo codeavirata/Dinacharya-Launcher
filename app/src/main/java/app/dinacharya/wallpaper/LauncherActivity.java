@@ -448,9 +448,10 @@ public class LauncherActivity extends LangActivity {
         root.setBackgroundColor(ours ? 0x00000000 : th.bg);
         if (wallPill != null) {
             boolean setupDone = Store.prefs(this).getBoolean(SetupActivity.PREF_SETUP_DONE, false);
-            wallPill.setVisibility(setupDone && WallpaperWatch.needsAttention(st) ? View.VISIBLE : View.GONE);
+            wallWanted = setupDone && WallpaperWatch.needsAttention(st);
             if (Modes.simple(this)) wallPill.setText(st == WallpaperWatch.LOST ? "Bring back your wallpaper" : "Set your wallpaper");
             else wallPill.setText(st == WallpaperWatch.LOST ? "Bring back your day wallpaper" : "Set your day wallpaper");
+            onePill();
         }
         // Just started, or just confirmed: Android may still be putting it in place, so look once more a moment later.
         long again = WallpaperSetup.checkAgainMs(this);
@@ -477,7 +478,8 @@ public class LauncherActivity extends LangActivity {
     /** A small label that stays readable on the poster, light or dark: white words on a soft dark pill. */
     /** The edge of the little buttons on the home screen: the accent of the theme. */
     private int pillAccent() {
-        return Looks.tok(th.design, true).accent;
+        int look = DayBackground.effective(this);
+        return look == DaySky.THEME ? Looks.tok(th.design, true).accent : DaySky.isFluid(look) ? 0xFF2DD4BF : 0xFFFFC66B;
     }
 
     private TextView chip(String s, float sp, int stroke) {
@@ -498,14 +500,14 @@ public class LauncherActivity extends LangActivity {
         home.setOrientation(LinearLayout.VERTICAL);
         int side = dp(28);
         // Small and low, so the poster stays visible: the day fills the screen down to its last slot.
-        home.setPadding(side, dp(24), side, dp(6));
+        home.setPadding(side, dp(24), side, dp(14));
         quiet = Modes.quietHome(this);
         names = null;
         if (quiet) buildNames();
         else home.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
         wallPill = chip("Bring back your day wallpaper", 13, pillAccent());
-        wallPill.setPadding(dp(16), dp(9), dp(16), dp(9));
+        wallPill.setPadding(dp(18), dp(10), dp(18), dp(10));
         wallPill.setVisibility(View.GONE);
         wallPill.setOnClickListener(v -> {
             Store.prefs(this).edit().putLong(PREF_WALL_ASKED, System.currentTimeMillis()).apply();
@@ -517,7 +519,7 @@ public class LauncherActivity extends LangActivity {
         home.addView(wallPill, wp);
 
         lockPill = chip("Make your locks hold everywhere", 13, pillAccent());
-        lockPill.setPadding(dp(16), dp(9), dp(16), dp(9));
+        lockPill.setPadding(dp(18), dp(10), dp(18), dp(10));
         lockPill.setVisibility(View.GONE);
         lockPill.setOnClickListener(v -> StrongMode.ask(this));
         LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -526,7 +528,7 @@ public class LauncherActivity extends LangActivity {
         home.addView(lockPill, lp2);
 
         defaultPill = chip("Make this your home app", 13, pillAccent());
-        defaultPill.setPadding(dp(16), dp(9), dp(16), dp(9));
+        defaultPill.setPadding(dp(18), dp(10), dp(18), dp(10));
         defaultPill.setOnClickListener(v -> {
             if (!HomeRole.isDefault(this)) HomeRole.request(this);
         });
@@ -735,11 +737,26 @@ public class LauncherActivity extends LangActivity {
         syncWallpaper();
         if (lockPill != null) {
             boolean setupDone = Store.prefs(this).getBoolean(SetupActivity.PREF_SETUP_DONE, false);
-            lockPill.setVisibility(setupDone && StrongMode.needsAttention(this) ? View.VISIBLE : View.GONE);
+            lockWanted = setupDone && StrongMode.needsAttention(this);
         }
-        // Only "make this your home app" is ever shown here; the wallpaper is asked for in the first-start setup.
-        defaultPill.setVisibility(HomeRole.isDefault(this) ? View.GONE : View.VISIBLE);
+        homeWanted = !HomeRole.isDefault(this);
+        onePill();
     }
+
+    /** Which of the buttons on the home screen still have something to ask. */
+    private boolean homeWanted, lockWanted, wallWanted;
+
+    /** One button at a time (the home app, then the locks, then the wallpaper), and the day ends above it, so no slot is ever covered. */
+    private void onePill() {
+        if (defaultPill == null || lockPill == null || wallPill == null) return;
+        defaultPill.setVisibility(homeWanted ? View.VISIBLE : View.GONE);
+        lockPill.setVisibility(!homeWanted && lockWanted ? View.VISIBLE : View.GONE);
+        wallPill.setVisibility(!homeWanted && !lockWanted && wallWanted ? View.VISIBLE : View.GONE);
+        if (posterView != null) posterView.setFootRoom(homeWanted || lockWanted || wallWanted ? PILL_ROOM : 0f);
+    }
+
+    /** The room the button on the home screen takes under the day, in the poster's own units (about a dp). */
+    private static final float PILL_ROOM = 40f;
 
     /** Works out which slot is running, for the focus rules and the log of paused apps. */
     private void refreshNow() {
@@ -1008,7 +1025,7 @@ public class LauncherActivity extends LangActivity {
      * asked of the poster even while the live wallpaper is the one that is shown, since both draw the same day.
      */
     private RectF activeSlotRect() {
-        if (posterView == null || root == null || overlayKind != NONE) return null;
+        if (posterView == null || root == null || overlayKind != NONE || !DayBackground.hasCard(DayBackground.effective(this))) return null;
         return posterView.activeSlotRectFor(root.getWidth(), root.getHeight());
     }
 
@@ -1294,7 +1311,7 @@ public class LauncherActivity extends LangActivity {
             // the window itself is blurred where the phone can (see applyDrawer), so the tint is lighter then; without it, the design's own fallback
             d.setBackgroundColor(th.scrim(drawerBlur ? 0xD8 : 0xF8));
         } else {
-            d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
+            d.setBackgroundColor(th.scrim(drawerBlur ? 0xE0 : 0xF5));
         }
         d.setClickable(true);
 
@@ -1353,9 +1370,11 @@ public class LauncherActivity extends LangActivity {
             wp.topMargin = dp(8);
             wp.bottomMargin = dp(8);
             stack.addView(wave, wp);
-            col.addView(stack, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            drawerTiles = DayBackground.effective(this) == DaySky.THEME;
             searchBarView = fluidSearchBar();
-            col.addView(searchBarView, searchBarParams());
+            if (drawerTiles) col.addView(searchBarView, searchBarParams());   // the design of the themes has the search at the top
+            col.addView(stack, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            if (!drawerTiles) col.addView(searchBarView, searchBarParams());
         } else {
             body.addView(drawerList, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
@@ -1411,9 +1430,13 @@ public class LauncherActivity extends LangActivity {
         }
     }
 
+    /** True when the list of all apps is dressed as the design of the themes has it: the search on top, a small tile before each name. */
+    private boolean drawerTiles;
+
     private LinearLayout.LayoutParams searchBarParams() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
-        lp.rightMargin = dp(24);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(drawerTiles ? 56 : 52));
+        lp.rightMargin = dp(drawerTiles ? 16 : 24);
+        lp.leftMargin = drawerTiles ? -dp(8) : 0;
         lp.topMargin = dp(8);
         lp.bottomMargin = dp(10);
         return lp;
@@ -1446,7 +1469,7 @@ public class LauncherActivity extends LangActivity {
             }
         };
         bar.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
-        search.setHint("Search apps...");
+        search.setHint(drawerTiles ? "Search apps" : "Search apps...");
         search.setHintTextColor(ink2);
         search.setTextColor(th.text);
         search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
@@ -1538,6 +1561,8 @@ public class LauncherActivity extends LangActivity {
     /** One line of the list of all apps: just the name. */
     private final class Row extends LinearLayout {
         final TextView label;
+        /** The first letter of the app on a small tile, in the colours of the theme. */
+        final TextView letter;
         /** The small tag after the name in Fluid Horizon: Dashboard, Locked or Paused. */
         final TextView tag;
         int introGen;
@@ -1549,11 +1574,18 @@ public class LauncherActivity extends LangActivity {
             setMinimumHeight(dp(52));
             setPadding(dp(4), dp(6), dp(12), dp(6));
             setBackground(ripple());
+            letter = text("", 15f, th.tok.onTab, false);
+            letter.setGravity(Gravity.CENTER);
+            letter.setTypeface(LookStore.words(th.design, true));
+            letter.setVisibility(View.GONE);
+            LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(dp(36), dp(36));
+            ll.setMarginEnd(dp(16));
+            addView(letter, ll);
             label = text("", Math.max(18, LauncherConfig.textSp(cfg.size) - 4), th.text, false);
             label.setSingleLine(true);
             label.setEllipsize(TextUtils.TruncateAt.END);
             addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            tag = text("", 11f, th.text, false);
+            tag = text("", 12f, th.text, false);
             tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             tag.setPadding(dp(10), dp(4), dp(10), dp(4));
             tag.setVisibility(View.GONE);
@@ -1564,8 +1596,17 @@ public class LauncherActivity extends LangActivity {
 
         /** Fluid Horizon: the name at 19sp, and a tag after it when the app is the dashboard, locked or paused. */
         void fluid(AppEntry e, boolean locked, boolean paused, boolean own) {
-            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
-            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, drawerTiles ? Math.max(15, LauncherConfig.textSp(cfg.size) - 6) : 19);
+            label.setTypeface(drawerTiles ? LookStore.words(th.design, false) : Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            letter.setVisibility(drawerTiles ? View.VISIBLE : View.GONE);
+            if (drawerTiles) {
+                String n = e.shown().trim();
+                letter.setText(n.isEmpty() ? "" : n.substring(0, n.offsetByCodePoints(0, 1)).toUpperCase(Lang.locale()));
+                GradientDrawable tile = new GradientDrawable();
+                tile.setCornerRadius(dp(th.design == Looks.CLEAN ? 18 : 12));
+                tile.setColor(th.tok.tab);
+                letter.setBackground(tile);
+            }
             label.setText(e.shown());
             label.setTextColor(th.text);
             String word = own ? "Dashboard" : (locked ? "Locked" : (paused ? "Paused" : null));
@@ -1653,9 +1694,9 @@ public class LauncherActivity extends LangActivity {
         }
         float scale = 1f - 0.06f * p;
         if (posterView != null) {
-            posterView.setScaleX(scale);
-            posterView.setScaleY(scale);
-            posterView.setAlpha(1f - 0.45f * p);
+            posterView.setScaleX(1f + 0.03f * p);   // a little nearer, so its edges never show beside the list
+            posterView.setScaleY(1f + 0.03f * p);
+            posterView.setAlpha(1f - 0.85f * p);
         }
         if (home != null) {
             home.setScaleX(scale);

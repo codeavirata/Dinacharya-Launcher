@@ -25,7 +25,20 @@ final class LauncherTheme {
     }
 
     static LauncherTheme of(Context c, LauncherConfig cfg) {
-        return new LauncherTheme(LookStore.design(c), LookStore.dark(c));
+        // Auto follows the light or dark of the app; Dark and Light are the choice made for the list of apps and the pause screen alone
+        int pick = pick(c, cfg);
+        boolean dark = pick == LauncherConfig.THEME_DARK || pick != LauncherConfig.THEME_LIGHT && LookStore.dark(c);
+        return new LauncherTheme(LookStore.design(c), dark);
+    }
+
+    /** Set once the person has chosen the colours of the list themselves. */
+    static final String PREF_PICKED = "list_theme_picked";
+
+    /** Auto, Dark or Light. Dark is what every phone began with; under a home screen that goes with the theme it counts as Auto until it is chosen. */
+    static int pick(Context c, LauncherConfig cfg) {
+        if (cfg == null) return LauncherConfig.THEME_AUTO;
+        if (cfg.theme == LauncherConfig.THEME_DARK && DayBackground.effective(c) == DaySky.THEME && !Store.prefs(c).getBoolean(PREF_PICKED, false)) return LauncherConfig.THEME_AUTO;
+        return cfg.theme;
     }
 
     /** The background colour with the given opacity (0 to 255), for the see-through screens over the poster. */

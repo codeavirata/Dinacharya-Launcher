@@ -24,27 +24,17 @@ final class MonkRow {
             String sub = !pro ? Lang.tr("Holds the whole phone, 3 hours at most") + "  \u2022  Pro"
                     : ready ? "Holds the whole phone, 3 hours at most"
                     : Lang.tr("Available again at") + " " + Routine.formatTime(minuteOfDay(MonkPlan.availableAt(lastEnd)), Modes.h24(a));
-            LinearLayout line = new LinearLayout(a);
-            line.setOrientation(LinearLayout.HORIZONTAL);
-            line.setGravity(Gravity.CENTER_VERTICAL);
-            line.setPadding(a.dp(16), a.dp(12), a.dp(16), a.dp(12));
-            line.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
-            Glyph glass = new Glyph(a, Glyph.HOURGLASS, Ui.MUTED);
-            glass.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
-            glass.setBackground(Ui.box(a, Ui.TONAL, 0, 999));
-            line.addView(glass, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
-            LinearLayout words = new LinearLayout(a);
-            words.setOrientation(LinearLayout.VERTICAL);
-            words.addView(Ui.label(a, "Start Monk mode", 15, ready || !pro ? Ui.INK : Ui.MUTED, true));
-            words.addView(Ui.label(a, sub, 12, Ui.MUTED, false), Ui.wide(a, 1));
-            LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            wl.leftMargin = a.dp(12);
-            line.addView(words, wl);
-            line.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(14), a.dp(14)));
-            line.setClickable(true);
+            LinearLayout list = Kit.column(a);
+            LinearLayout line = Kit.row(a, Kit.badge(a, Glyph.LOCK, 4), "Start Monk mode", sub, Kit.sunrise() ? null : Kit.chevron(a));
             line.setContentDescription(Lang.tr("Start Monk mode"));
             line.setOnClickListener(v -> start(a));
-            into.addView(line, Ui.wide(a, 12));
+            list.addView(line, Ui.wide(a, 0));
+            Kit.dressRows(list);
+            if (Kit.sunrise()) {   // a card, as the others of the page
+                line.setPadding(a.dp(18), a.dp(8), a.dp(18), a.dp(8));
+                line.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
+            }
+            into.addView(list, Ui.wide(a, 12));
         } catch (RuntimeException e) {
             CrashLog.note(a, "monk row", e);
         }

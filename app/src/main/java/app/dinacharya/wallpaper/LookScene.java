@@ -49,7 +49,7 @@ final class LookScene {
             p.setShader(new RadialGradient(w / 2f, 0, h * 0.52f, new int[]{t.glow, DaySky.mix(t.glow, t.bg, 0.55f), t.bg}, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
             c.drawRect(0, 0, w, h * 0.52f, p);
             p.setShader(null);
-            rings(c, w / 2f, h * 0.19f, t);
+            rings(c, w / 2f, 150f, t.accent);
             return;
         }
         boolean quiet = land <= 0;   // a screen of its own: a paler sky and hills, so that words read anywhere on it
@@ -82,24 +82,38 @@ final class LookScene {
         hill(c, w, h, land, 14f, 0.95f, 0.2f, g[2]);
     }
 
-    /** The sky of the Sunrise alarm by day: from yellow down to coral, with low hills light enough for the words of the theme. */
-    void morning(Canvas c, float w, float h) {
+    /** The sky of the Sunrise alarm: from yellow down to coral, over three hills that end in a dark one, which the last answers stand on. */
+    void morning(Canvas c, float w, float h, boolean dark) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(0xFF000000);
-        p.setShader(new LinearGradient(0, 0, 0, h, new int[]{0xFFFFD479, 0xFFFFBC80, 0xFFFAA388}, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, 0, 0, h, dark ? sky(true) : new int[]{0xFFFFD27A, 0xFFFFA97F, 0xFFF08C80}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, w, h, p);
         p.setShader(null);
-        hill(c, w, h, h * 0.92f - 110f, 30f, 0.9f, 0.5f, 0xFFF6A27F);
-        hill(c, w, h, h * 0.92f - 56f, 24f, 1.0f, 1.3f, 0xFFF19678);
-        hill(c, w, h, h * 0.92f, 14f, 0.95f, 0.2f, 0xFFEB8A72);
+        int[] g = hills(dark);
+        hill(c, w, h, h - 222f, 20f, 0.95f, 0.6f, g[0]);
+        hill(c, w, h, h - 188f, 16f, 1.05f, 1.4f, g[1]);
+        hill(c, w, h, h - 152f, 10f, 0.95f, 0.3f, g[2]);
     }
 
-    private void rings(Canvas c, float x, float y, Looks.Tok t) {
+    /** The night of Twilight: the light at the top and the rings in blue. */
+    void night(Canvas c, float w, float h, boolean dark) {
+        int top = dark ? 0xFF1B2B52 : 0xFFCBD9F6, mid = dark ? 0xFF0C1322 : 0xFFEAF0FA, low = dark ? 0xFF0A0F1A : 0xFFF6FAF9;
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(low);
+        c.drawRect(0, 0, w, h, p);
+        p.setColor(0xFF000000);
+        p.setShader(new RadialGradient(w / 2f, 0, h * 0.62f, new int[]{top, mid, low}, new float[]{0f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h * 0.62f, p);
+        p.setShader(null);
+        rings(c, w / 2f, 150f, dark ? 0xFFA9C7FF : 0xFF3F5FA8);
+    }
+
+    private void rings(Canvas c, float x, float y, int color) {
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(1f);
-        float[] r = {92f, 140f, 196f};
+        float[] r = {115f, 175f, 240f}, strength = {0.34f, 0.2f, 0.1f};
         for (int i = 0; i < r.length; i++) {
-            p.setColor(DaySky.alpha(t.accent, 0.24f - 0.07f * i));
+            p.setColor(DaySky.alpha(color, strength[i]));
             c.drawCircle(x, y, r[i], p);
         }
         p.setStyle(Paint.Style.FILL);

@@ -642,8 +642,8 @@ public class MainActivity extends LangActivity {
         try {
             new DBuilder(this)
                     .setTitle("New themes")
-                    .setMessage("Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. "
-                            + "You are on Twilight, and it stays free for you.")
+                    .setMessage("Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. "
+                            + "Your home screen keeps the look you chose; it can also go with the theme.")
                     .setPositiveButton("See the themes", (d, w) -> startActivity(new Intent(this, ThemeActivity.class)))
                     .setNegativeButton("Not now", null)
                     .show();
@@ -763,7 +763,7 @@ public class MainActivity extends LangActivity {
     private android.graphics.drawable.Drawable navGround() {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setColor(Ui.BAR);
-        float r = Ui.look == Looks.SUNRISE ? dp(32) : Ui.look == Looks.TWILIGHT ? dp(28) : 0f;
+        float r = Ui.look == Looks.SUNRISE ? dp(36) : Ui.look == Looks.TWILIGHT ? dp(28) : 0f;
         g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         return g;
     }
@@ -772,14 +772,74 @@ public class MainActivity extends LangActivity {
     private android.graphics.drawable.Drawable tabGround() {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setColor(Ui.T.tab);
-        float r = dp(16), foot = Ui.look == Looks.SUNRISE ? dp(8) : r;
+        float r = Ui.look == Looks.SUNRISE ? dp(17) : dp(16), foot = Ui.look == Looks.SUNRISE ? dp(6) : r;
         g.setCornerRadii(new float[]{r, r, r, r, foot, foot, foot, foot});
         return g;
+    }
+
+    private SunSky sky;
+    private boolean skyOn;
+
+    /** The sun behind the score of Insights is shown from now on (Sunrise only). */
+    void sunSky(boolean on) {
+        skyOn = on;
+        placeSky();
+    }
+
+    /** Keeps the sun with the page it belongs to: it goes up as the page is scrolled and sideways when the tabs are swiped. */
+    private void placeSky() {
+        if (sky == null) return;
+        Page p = pages[TAB_INSIGHTS];
+        boolean show = skyOn && p != null && p.built() && p.view().getVisibility() == View.VISIBLE && p.view().getParent() != null;
+        if (sky.getVisibility() != (show ? View.VISIBLE : View.INVISIBLE)) sky.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+        if (!show) return;
+        View v = p.view();
+        sky.place(room[1]);
+        if (sky.getTranslationX() != v.getTranslationX()) sky.setTranslationX(v.getTranslationX());
+        if (sky.getTranslationY() != -v.getScrollY()) sky.setTranslationY(-v.getScrollY());
+        if (sky.getAlpha() != v.getAlpha()) sky.setAlpha(v.getAlpha());
+    }
+
+    /** A sun of 300dp with two rings of light, its middle a little above the score. */
+    private static final class SunSky extends View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private int top = -1;
+
+        SunSky(Context c) {
+            super(c);
+            setVisibility(INVISIBLE);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        void place(int inset) {
+            if (top == inset) return;
+            top = inset;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas c) {
+            float dp = getResources().getDisplayMetrics().density, x = getWidth() / 2f, y = Math.max(0, top) + 54 * dp;
+            p.setColor(DaySky.alpha(0xFFFFC76B, Ui.night ? 0.10f : 0.18f));
+            c.drawCircle(x, y, 240 * dp, p);
+            p.setColor(DaySky.alpha(0xFFFFC76B, Ui.night ? 0.16f : 0.35f));
+            c.drawCircle(x, y, 190 * dp, p);
+            p.setColor(0xFFFFC76B);
+            c.drawCircle(x, y, 150 * dp, p);
+        }
     }
 
     private void buildShell() {
         FrameLayout root = new FrameLayout(this);
         shellRoot = root;
+        sky = Kit.sunrise() ? new SunSky(this) : null;
+        if (sky != null) {   // the large sun behind the score of Insights: it stands behind the bars of the phone too, and moves with the page
+            root.addView(sky, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            root.getViewTreeObserver().addOnPreDrawListener(() -> {
+                placeSky();
+                return true;
+            });
+        }
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         content = new SwipeFrame(this);
@@ -800,11 +860,13 @@ public class MainActivity extends LangActivity {
             item.setContentDescription(TAB_NAMES[i]);
             FrameLayout pill = new FrameLayout(this);
             Glyph g = new Glyph(this, TAB_ICONS[i], Ui.MUTED);
-            pill.addView(g, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
-            item.addView(pill, new LinearLayout.LayoutParams(dp(60), dp(32)));
+            final boolean sun = Kit.sunrise();   // an arch in Sunrise, a wide pill in the others
+            pill.addView(g, new FrameLayout.LayoutParams(dp(sun ? 22 : 24), dp(sun ? 22 : 24), Gravity.CENTER));
+            item.addView(pill, new LinearLayout.LayoutParams(dp(sun ? 48 : Kit.clean() ? 60 : 64), dp(sun ? 34 : 32)));
             TextView label = Ui.label(this, TAB_NAMES[i], 12, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
-            item.addView(label, Ui.wrap(this, 4));
+            label.setSingleLine(true);
+            item.addView(label, Ui.wrap(this, Kit.sunrise() ? 2 : 4));
             item.setOnClickListener(v -> go(t));
             if (!AppMode.shows(appMode, i)) item.setVisibility(View.GONE);   // Simple: no Routine, no Insights (the others share the bar)
             tabIcons[i] = g;
@@ -1152,7 +1214,7 @@ public class MainActivity extends LangActivity {
             boolean on = i == t;
             tabIcons[i].setColor(on ? Ui.T.onTab : Ui.MUTED);
             tabLabels[i].setTextColor(on ? Ui.INK : Ui.MUTED);
-            tabLabels[i].setTypeface(Typeface.create(on ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
+            tabLabels[i].setTypeface(Kit.sunrise() ? on ? LookStore.strong(Ui.look) : Ui.words(false) : Ui.words(true));
             tabPills[i].setBackground(on ? tabGround() : null);
         }
     }

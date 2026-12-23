@@ -238,9 +238,7 @@ final class SlotCard {
         sw.setChecked(lib);
         sw.setClickable(false);
         sw.setFocusable(false);
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        sw.setThumbTintList(new ColorStateList(states, new int[]{k.onFill, dark ? ink2 : 0xFFFFFFFF}));
-        sw.setTrackTintList(new ColorStateList(states, new int[]{k.fill, DaySky.alpha(ink, 0.3f)}));
+        Ui.dressSwitch(sw, acc, dark ? 0xFF04201C : 0xFFFFFFFF, ink2);
         libRow.addView(sw);
         libRow.setOnClickListener(v -> {
             host.close();
@@ -255,6 +253,13 @@ final class SlotCard {
         cp.leftMargin = dp(a, 24);
         cp.rightMargin = dp(a, 24);
         cp.bottomMargin = dp(a, 40);
+        if (DayBackground.effective(a) == DaySky.FLUID_SUN) {
+            // The sun arc picture: the card sits to the right (99 from the left, 20 from the right) so the rail stays in view beside it;
+            // on a narrow screen it keeps at least 250 across.
+            float wDp = a.getResources().getDisplayMetrics().widthPixels / a.getResources().getDisplayMetrics().density;
+            cp.leftMargin = dp(a, Math.max(24f, Math.min(99f, wDp - 20f - 250f)));
+            cp.rightMargin = dp(a, 20);
+        }
         overlay.addView(card, cp);
         Insets.pad(overlay);
         overlay.setContentDescription(title + ". Quick actions.");

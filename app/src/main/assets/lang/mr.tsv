@@ -2139,7 +2139,7 @@ New quiet rule	नवीन शांत नियम
 Quiet rule	शांत नियम
 The ringer is turned up to ring while the rule holds.	नियम लागू असेपर्यंत रिंगर रिंगवर राहील.
 The ringer is turned off: no sound and no vibration.	रिंगर बंद राहील: आवाज नाही, कंपन नाही.
-Do Not Disturb (priority only): notifications of other apps are held back, and calls from people your phone allows still ring.	‘व्यत्यय आणू नका’ (फक्त प्राधान्य): इतर अ‍ॅप्सच्या सूचना रोखल्या जातात आणि तुमच्या फोनमध्ये परवानगी असलेल्या लोकांचे कॉल येत राहतात.
+Do Not Disturb (priority only): notifications of other apps are held back, and calls from people your phone allows still ring.	‘व्यत्यय आणू नका’ (फक्त प्राधान्य): इतर अॅप्सच्या सूचना रोखल्या जातात आणि तुमच्या फोनमध्ये परवानगी असलेल्या लोकांचे कॉल येत राहतात.
 The ringer only vibrates while the rule holds.	नियम लागू असेपर्यंत रिंगर फक्त व्हायब्रेट होईल.
 Holds whenever a slot of the types you pick is going on, at any hour.	निवडलेल्या प्रकाराचा स्लॉट चालू असेल तेव्हा, कोणत्याही वेळी लागू असतो.
 Holds only when a slot of the types you pick is going on inside the hours you set.	निवडलेल्या प्रकाराचा स्लॉट तुम्ही ठरवलेल्या वेळेत चालू असेल तेव्हाच लागू होतो.
@@ -2687,9 +2687,9 @@ Soft Rain	हलका पाऊस
 Forest Night	जंगलातील रात्र
 Warm Fire	उबदार शेकोटी
 Silence incoming calls, alerts, and distractions	येणारे कॉल, अलर्ट आणि लक्ष विचलित करणाऱ्या गोष्टी शांत करा
-To hold other apps too	इतर अ‍ॅप्सही धरून ठेवण्यासाठी
+To hold other apps too	इतर अॅप्सही धरून ठेवण्यासाठी
 Allow Usage access	वापर प्रवेश द्या
-Allow Display over other apps	इतर अ‍ॅप्सवर दाखवण्याची परवानगी द्या
+Allow Display over other apps	इतर अॅप्सवर दाखवण्याची परवानगी द्या
 Volume	आवाज
 Ends	संपतो
 Locked until	पर्यंत बंद
@@ -2702,18 +2702,18 @@ distractions	लक्ष विचलने
 Slot to-dos completed	पूर्ण झालेली स्लॉटची कामे
 of	पैकी
 Return to your day	तुमच्या दिवसाकडे परत जा
-No phone app was found	फोन अ‍ॅप सापडले नाही
+No phone app was found	फोन अॅप सापडले नाही
 Less than a minute left	एका मिनिटापेक्षा कमी उरले
 left	उरले
 Follow the activity type	गतिविधीच्या प्रकाराप्रमाणे
 Normal	सामान्य
-Open Settings, Apps, Special access, Do Not Disturb access	सेटिंग्ज उघडा, अ‍ॅप्स, विशेष प्रवेश, व्यत्यय आणू नका प्रवेश
+Open Settings, Apps, Special access, Do Not Disturb access	सेटिंग्ज उघडा, अॅप्स, विशेष प्रवेश, व्यत्यय आणू नका प्रवेश
 Monk mode	मॉन्क मोड
 What is Monk mode?	मॉन्क मोड म्हणजे काय?
 Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.	मॉन्क मोड संपूर्ण फोन धरून ठेवतो: टायमर, वाळूचे घड्याळ किंवा मेणबत्ती आणि हलका आवाज असलेला एक शांत स्क्रीन. तो स्लॉट संपेपर्यंत चालतो, किंवा होम टॅबवरून स्वतः सुरू करताना तुम्ही निवडलेल्या वेळेपर्यंत, जास्तीत जास्त 3 तास. तोपर्यंत बाहेर पडण्याचा मार्ग नाही आणि मागे बटण काहीच करत नाही. फोन कॉल आणि आणीबाणी कॉल नेहमी चालतात. स्लॉट प्रत्येक मॉन्क मोडपूर्वी विचारतो. नवीन मॉन्क मोड मागील संपल्यानंतर 10 मिनिटांनी सुरू होऊ शकतो.
 Monk mode lasts 3 hours at most. The slot goes on after it.	मॉन्क मोड जास्तीत जास्त 3 तास चालतो. त्यानंतर स्लॉट पुढे चालू राहतो.
 Mute all notifications during Monk mode	मॉन्क मोड दरम्यान सर्व सूचना म्यूट करा
-Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	वापर प्रवेश आणि इतर अ‍ॅप्सवर दाखवण्याची परवानगी नसल्यास मॉन्क मोड होम स्क्रीन आणि मागे बटण धरून ठेवतो, पण अलीकडील अ‍ॅप्समधून दुसरे अ‍ॅप उघडता येते.
+Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.	वापर प्रवेश आणि इतर अॅप्सवर दाखवण्याची परवानगी नसल्यास मॉन्क मोड होम स्क्रीन आणि मागे बटण धरून ठेवतो, पण अलीकडील अॅप्समधून दुसरे अॅप उघडता येते.
 Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.	मॉन्क मोड तुमचा टायमर फुल-स्क्रीन फोकस मोडमध्ये दाखवत राहतो. संपेपर्यंत बाहेर पडण्याचा मार्ग नाही.
 Enter Monk mode  →	मॉन्क मोडमध्ये जा  →
 Monk mode complete	मॉन्क मोड पूर्ण झाला
@@ -2732,7 +2732,7 @@ A new Monk mode can start 10 minutes after the last one ends.	नवीन म�
 Disciple mode: no way past until it ends	शिष्य मोड: संपेपर्यंत पुढे जायला मार्ग नाही
 Disciple mode: no way past (Pro)	शिष्य मोड: पुढे जायला मार्ग नाही (Pro)
 Custom	कस्टम
-App updates	अ‍ॅप अपडेट
+App updates	अॅप अपडेट
 Look for a new version on Google Play	Google Play वर नवीन आवृत्ती शोधा
 Up to date	अद्ययावत
 Update found	अपडेट सापडले
@@ -2741,7 +2741,7 @@ From Google Play	Google Play वरून
 Check now	आता तपासा
 Updates come from Google Play on this phone	या फोनवर अपडेट Google Play वरून येतात
 You have the latest version	तुमच्याकडे नवीनतम आवृत्ती आहे
-Update ready. The app restarts to finish it.	अपडेट तयार आहे. पूर्ण करण्यासाठी अ‍ॅप पुन्हा सुरू होईल.
+Update ready. The app restarts to finish it.	अपडेट तयार आहे. पूर्ण करण्यासाठी अॅप पुन्हा सुरू होईल.
 Your style	तुमची शैली
 How do you want to use Dinacharya?	तुम्हाला Dinacharya कसे वापरायचे आहे?
 Pick one. You can switch any time in Settings, and nothing is deleted when you do.	एक निवडा. तुम्ही केव्हाही सेटिंग्जमध्ये बदलू शकता, आणि बदलल्यावर काहीही पुसले जात नाही.
@@ -2843,3 +2843,162 @@ Phone use {1}	फोन वापर {1}
 Strict lock	कडक लॉक
 Lock	लॉक
 Mindful pause	सजग विराम
+Phone so far: {1}	आतापर्यंत फोन: {1}
+in {1}	{1} मध्ये
+{1} total	एकूण {1}
+{1} group active	{1} गट सक्रिय
+{1} groups active	{1} गट सक्रिय
+Before opening {1}	{1} उघडण्यापूर्वी
+Before opening {1} during {2}	{2} दरम्यान {1} उघडण्यापूर्वी
+Focus and locks	फोकस आणि लॉक
+Alarms and phone	अलार्म आणि फोन
+General	सामान्य
+Not set	सेट नाही
+Earn Pro	Pro मिळवा
+See Pro ›	Pro पहा ›
+Goals, unlimited locks, themes & no ads	ध्येये, अमर्याद लॉक, थीम आणि जाहिराती नाहीत
+Shortcuts & app list	शॉर्टकट आणि अॅप यादी
+Permissions & features	परवानग्या आणि सुविधा
+Guided walkthrough	टप्प्याटप्प्याने ओळख
+Background	पार्श्वभूमी
+Display	डिस्प्ले
+Sleep screen	झोप स्क्रीन
+Day sky	दिवसाचे आकाश
+Scenic	निसर्गदृश्य
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	शांत संधिप्रकाश, धूसर काचेवर तुमचा दिवस, आणि कडेला 24 तासांची रेषा जी तुम्ही दिवसात कुठे आहात ते दाखवते.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	शांत संधिप्रकाश, ज्यात सूर्य दिवसभर कमानीवरून जातो, आणि त्याखाली रेषेवर तुमचे स्लॉट.
+A calm sky and hills that follow the sun through your day.	शांत आकाश आणि टेकड्या, ज्या दिवसभर सूर्यासोबत बदलतात.
+Mountains, forest and a lake, with your slots on frosted cards.	डोंगर, जंगल आणि तलाव, आणि धूसर कार्डांवर तुमचे स्लॉट.
+Your day on a clean, flat design.	स्वच्छ, साध्या डिझाइनमध्ये तुमचा दिवस.
+Daily Score	दिवसाचा स्कोअर
+Silence notifications and lock distracting apps	सूचना शांत करा आणि लक्ष विचलित करणारी अॅप लॉक करा
+Silence alerts & lock distracting apps	सूचना शांत करा आणि लक्ष विचलित करणारी अॅप लॉक करा
+Change plan for today	आजसाठी योजना बदला
++ Add task	+ काम जोडा
+Swap with which slot?	कोणत्या स्लॉटशी अदलाबदल?
+Dashboard	डॅशबोर्ड
+Paused	विरामावर
+Search apps...	अॅप शोधा...
+Uninstall	अनइंस्टॉल करा
+App pauses	अॅप विराम
+App list	अॅप यादी
+Shortcut	शॉर्टकट
+Library & Quiet	लायब्ररी आणि शांत
+Library on	लायब्ररी चालू
+Active	सक्रिय
+Strict	कडक
+None set	काहीही सेट नाही
+None yet	अजून काही नाही
+Today's summary	आजचा सारांश
+No pauses so far today	आज आतापर्यंत विराम नाही
+Manage boundaries, app limits, and quiet hours	मर्यादा, अॅपची वेळमर्यादा आणि शांत तास ठरवा
+Went back	परत गेलात
+Opened anyway	तरीही उघडले
+What is this?	हे काय आहे?
++ Lock apps	+ अॅप लॉक करा
+Take a slow breath	एक संथ श्वास घ्या
+Solve a quick sum	एक छोटी बेरीज सोडवा
+Type it to open	उघडण्यासाठी हे टाइप करा
+Say why you are opening it	हे का उघडत आहात ते सांगा
+Go back to your day	तुमच्या दिवसाकडे परत जा
+Strict locks cannot be broken until the slot ends.	स्लॉट संपेपर्यंत कडक लॉक तोडता येत नाहीत.
+Google Drive Backup	Google Drive बॅकअप
+Back up now	आता बॅकअप घ्या
+Backup settings	बॅकअप सेटिंग्ज
+Private app space	अॅपची खाजगी जागा
+Connected	जोडलेले आहे
+Last backup	मागील बॅकअप
+Recover your routine, goals, and history	तुमची दिनचर्या, ध्येये आणि इतिहास परत मिळवा
+Automatic backups run in the background when the phone is online and the battery is not low.	फोन ऑनलाइन असताना आणि बॅटरी कमी नसताना बॅकअप आपोआप पार्श्वभूमीत होतो.
+Tap Back up now to make the first one.	पहिला बॅकअप घेण्यासाठी “आता बॅकअप घ्या” वर टॅप करा.
+Unlock your full routine	तुमची पूर्ण दिनचर्या खुली करा
+Zero ads, unlimited routines, strict locks, goals & themes.	जाहिराती नाहीत, अमर्याद दिनचर्या, कडक लॉक, ध्येये आणि थीम.
+Lifetime	आजीवन
+Best value	सर्वोत्तम मूल्य
+Billed monthly · Cancel anytime	दरमहा पैसे · कधीही रद्द करा
+One-time payment · Own forever	एकदाच पैसे · कायमचे तुमचे
+once	एकदा
+Try Pro free for 24 hours	24 तास Pro मोफत वापरून पहा
+Compare Free & Pro	मोफत आणि Pro ची तुलना
+Feature	सुविधा
+Some	काही
+See every feature ›	प्रत्येक सुविधा पहा ›
+Pro feature	Pro सुविधा
+Weekly, monthly and custom trends	साप्ताहिक, मासिक आणि हव्या त्या कालावधीचे कल
+No days in this period yet	या कालावधीत अजून दिवस नाहीत
+The saved days	जतन केलेले दिवस
+Kept slots, and slots without an alarm, count as done.	पाळलेले स्लॉट आणि अलार्म नसलेले स्लॉट पूर्ण मानले जातात.
+Nothing is counted yet. Time counts as the slots of your plan pass.	अजून काही मोजलेले नाही. योजनेतील स्लॉट सरतात तसा वेळ मोजला जातो.
+No app was used in this slot.	या स्लॉटमध्ये कोणतेही अॅप वापरले नाही.
+Weekday, weekend and one-time routines	कामाचे दिवस, शनिवार-रविवार आणि एकदाच्या दिनचर्या
+Based on	कशावर आधारित
+Create routine	दिनचर्या तयार करा
+Empty day	रिकामा दिवस
+First task	पहिले काम
+Repeat on	पुनरावृत्तीचे दिवस
+Recurring	पुन्हा पुन्हा
+One-time	एकदाच
+Schedule	वेळापत्रक
+Start of day settings	दिवसाच्या सुरुवातीची सेटिंग्ज
+Wake-up	जाग
+No alert	सूचना नाही
++ New routine	+ नवीन दिनचर्या
+Add slots in Routine to plan this day	या दिवसाच्या योजनेसाठी दिनचर्येत स्लॉट जोडा
+Rest well, the day is done	आराम करा, दिवस पूर्ण झाला
+Your day has just begun	तुमचा दिवस आत्ताच सुरू झाला
+All your apps stay safe — swipe up anytime	तुमची सर्व अॅप सुरक्षित राहतात — कधीही वर स्वाइप करा
+Your routine stays private on your phone.	तुमची दिनचर्या तुमच्या फोनवर खाजगी राहते.
+Switch back to your old home screen anytime.	कधीही जुन्या होम स्क्रीनवर परत जा.
+No app clutter. Just your day.	अॅपची गर्दी नाही. फक्त तुमचा दिवस.
+Choose what you want	तुम्हाला हवे ते निवडा
+Home screen & wallpaper	होम स्क्रीन आणि वॉलपेपर
+Pause & lock apps	अॅपवर विराम आणि लॉक
+Phone use & app limits	फोनचा वापर आणि अॅप मर्यादा
+in {1} min	{1} मिनिटांत
+Sign in with Google first. Then your backup can be restored here.	आधी Google ने साइन इन करा. मग तुमचा बॅकअप येथे रिस्टोअर करता येईल.
+Calm wallpapers	शांत वॉलपेपर
+Everything the app does, Free and Pro side by side.	अॅप जे काही करते ते सर्व, Free आणि Pro शेजारी-शेजारी.
+Goes with the theme of the app: Sunrise, Clean or Twilight.	अॅपच्या थीमनुसार बदलते: सूर्योदय, साधे किंवा संधिप्रकाश.
+Keeps every alarm silent	प्रत्येक अलार्म शांत ठेवतो
+Keeps every alarm silent, with vibration only	प्रत्येक अलार्म शांत ठेवतो, फक्त व्हायब्रेशनसह
+1 activity	1 क्रियाकलाप
+{1} activities	{1} क्रियाकलाप
+Mark the phone use that is not part of a slot's activity	स्लॉटच्या कामाचा भाग नसलेला फोन वापर चिन्हांकित करा
+Decide which apps can interrupt your day	कोणते अॅप तुमच्या दिवसात व्यत्यय आणू शकतात ते ठरवा
+One tap makes it the screen the Home button opens.	एका टॅपने होम बटण हीच स्क्रीन उघडेल.
+The wallpaper is on	वॉलपेपर चालू आहे
+Try it, change it, or go back to your old one	वापरून पहा, बदला किंवा तुमच्या जुन्या स्क्रीनवर परत जा
+What swiping left and right opens	डावीकडे आणि उजवीकडे स्वाइप केल्यावर काय उघडते
+Apps kept out of the list of all apps	सर्व अॅप्सच्या यादीतून बाहेर ठेवलेले अॅप्स
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	Dinacharya चे नवीन डिझाइन तीन थीममध्ये आहे: सूर्योदय, साधे आणि संधिप्रकाश. तुम्ही संधिप्रकाश वर आहात आणि ती तुमच्यासाठी मोफत राहील. तुमची होम स्क्रीन तुम्ही निवडलेले रूप ठेवते; ती थीमनुसारही चालू शकते.
+Right now	आत्ता
+Is this the best use of the next few minutes?	पुढच्या काही मिनिटांचा हा सर्वोत्तम वापर आहे का?
+Tap a slot for its name, type, length and alarm. Hold it to move it.	नाव, प्रकार, कालावधी आणि अलार्मसाठी स्लॉटवर टॅप करा. हलवण्यासाठी दाबून ठेवा.
+Add slot	स्लॉट जोडा
+Days of this routine	या दिनक्रमाचे दिवस
+Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. The day keeps its length: minutes only move from one slot to another.	नाव, प्रकार, कालावधी, अलार्म आणि इतर गोष्टींसाठी स्लॉटवर टॅप करा. हलवण्यासाठी दाबून ठेवा आणि ओढा. हटवण्यासाठी डावीकडे, खाली नवीन जोडण्यासाठी उजवीकडे स्वाइप करा. दिवसाची लांबी तीच राहते: मिनिटे फक्त एका स्लॉटमधून दुसऱ्यात जातात.
+The alarms on the slots do not ring until you turn them on.	तुम्ही चालू करेपर्यंत स्लॉटचे अलार्म वाजत नाहीत.
+Alarm when this slot starts	हा स्लॉट सुरू झाल्यावर अलार्म
+A calm wallpaper and a quiet home screen	शांत वॉलपेपर आणि साधी होम स्क्रीन
+Your day in slots, with alarms that ask	स्लॉटमध्ये विभागलेला तुमचा दिवस, विचारणाऱ्या अलार्मसह
+The apps you name on your home screen	तुम्ही होम स्क्रीनवर नाव देता ते अॅप्स
+Pauses, locked apps, Library and Quiet mode	पॉज, लॉक केलेले अॅप्स, लायब्ररी आणि शांत मोड
+A short tour with your own screens	तुमच्याच स्क्रीनसह छोटी सफर
+Every feature in a few words	प्रत्येक वैशिष्ट्य थोडक्यात
+When something does not work	काहीतरी चालत नसेल तेव्हा
+By email, straight to the developer	ईमेलने, थेट डेव्हलपरकडे
+On Google Play	Google Play वर
+Version, privacy and credits	आवृत्ती, गोपनीयता आणि श्रेय
+Light or night	लाइट किंवा नाइट
+Use its home screen too	तिची होम स्क्रीनही वापरा
+Swipe a slot to the right to add one below it. Swipe left to delete it, tap it to rename it.	खाली नवीन स्लॉट जोडण्यासाठी स्लॉट उजवीकडे स्वाइप करा. हटवण्यासाठी डावीकडे स्वाइप करा, नाव बदलण्यासाठी टॅप करा.
+Press and hold a slot, then drag it up or down to move it. The times follow.	स्लॉट दाबून ठेवा, मग तो वर किंवा खाली ओढा. वेळा आपोआप बदलतात.
+Tap a slot to set its alarm: ring, vibrate, a silent notification or nothing. The first one wakes you.	अलार्म सेट करण्यासाठी स्लॉटवर टॅप करा: रिंग, व्हायब्रेट, मूक सूचना किंवा काहीच नाही. पहिला तुम्हाला उठवतो.
+All your apps stay safe. Swipe up anytime.	तुमचे सर्व अॅप्स सुरक्षित राहतात. कधीही वर स्वाइप करा.
+Well done.	छान केलेत.
+Enter Monk mode	मॉन्क मोडमध्ये जा
+so far	आतापर्यंत
+1 group	1 गट
+{1} groups	{1} गट
+First task {1}	पहिले काम {1}
+Wake-up {1} · First task {2} · {3}. {4}	उठणे {1} · पहिले काम {2} · {3}. {4}

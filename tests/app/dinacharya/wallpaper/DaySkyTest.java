@@ -8,13 +8,13 @@ public class DaySkyTest {
 
     public static void main(String[] a) {
         // 1. The choice and who may use it.
-        ok("five choices, the numbers that are kept never change", DaySky.COUNT == 5 && DaySky.SIMPLE == 0 && DaySky.DAY == 1 && DaySky.SCENIC == 2
+        ok("six choices, the numbers that are kept never change", DaySky.COUNT == 6 && DaySky.THEME == 5 && DaySky.SIMPLE == 0 && DaySky.DAY == 1 && DaySky.SCENIC == 2
                 && DaySky.FLUID == 3 && DaySky.FLUID_SUN == 4);
-        ok("the default is Fluid Horizon", DaySky.DEFAULT == DaySky.FLUID);
-        ok("they are shown as Simple, Fluid Horizon, Fluid Horizon with the sun arc, Day sky, Scenic", DaySky.ORDER.length == 5
-                && DaySky.ORDER[0] == DaySky.SIMPLE && DaySky.ORDER[1] == DaySky.FLUID && DaySky.ORDER[2] == DaySky.FLUID_SUN
-                && DaySky.ORDER[3] == DaySky.DAY && DaySky.ORDER[4] == DaySky.SCENIC);
-        ok("each choice has a name and a line about it", DaySky.NAMES.length == 5 && DaySky.BLURBS.length == 5 && DaySky.SUB.length == 5
+        ok("the default is the home screen of the theme", DaySky.DEFAULT == DaySky.THEME);
+        ok("they are shown as the theme's, Simple, Fluid Horizon, Fluid Horizon with the sun arc, Day sky, Scenic", DaySky.ORDER.length == 6 && DaySky.ORDER[0] == DaySky.THEME
+                && DaySky.ORDER[1] == DaySky.SIMPLE && DaySky.ORDER[2] == DaySky.FLUID && DaySky.ORDER[3] == DaySky.FLUID_SUN
+                && DaySky.ORDER[4] == DaySky.DAY && DaySky.ORDER[5] == DaySky.SCENIC);
+        ok("each choice has a name and a line about it", DaySky.NAMES.length == 6 && DaySky.BLURBS.length == 6 && DaySky.SUB.length == 6
                 && DaySky.NAMES[0].equals("Simple") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic")
                 && DaySky.NAMES[3].equals("Fluid Horizon") && DaySky.NAMES[4].equals("Fluid Horizon \u00B7 Sun arc"));
         ok("both Fluid Horizon looks are one name under their picture, told apart by the line below it", DaySky.tileName(DaySky.FLUID).equals("Fluid Horizon")
@@ -35,12 +35,12 @@ public class DaySkyTest {
         ok("a pass that ran out falls back to the free default", DaySky.effective(DaySky.DAY, false, true) == DaySky.DEFAULT
                 && DaySky.effective(DaySky.SCENIC, true, false) == DaySky.DEFAULT);
         ok("a record that is not a choice falls back to the default", DaySky.effective(-1, true, true) == DaySky.DEFAULT
-                && DaySky.effective(7, true, true) == DaySky.DEFAULT && DaySky.valid(3) && DaySky.valid(4) && !DaySky.valid(5) && !DaySky.valid(-2));
+                && DaySky.effective(7, true, true) == DaySky.DEFAULT && DaySky.valid(3) && DaySky.valid(4) && DaySky.valid(5) && !DaySky.valid(6) && !DaySky.valid(-2));
         ok("an unknown style may not be used", !DaySky.allowed(9, true, true));
 
         // 2. The two items sit with the other Pro items, open with Pro and need no reset.
-        ok("there are items 16 and 17 and they are valid", DayPass.DAY_SKY == 16 && DayPass.DAY_SCENIC == 17 && DayPass.LAST == 17
-                && DayPass.valid(16) && DayPass.valid(17) && !DayPass.valid(18));
+        ok("there are items 16 and 17 for the backgrounds, 18 and 19 for the themes, and they are valid", DayPass.DAY_SKY == 16 && DayPass.DAY_SCENIC == 17 && DayPass.LAST == 19
+                && DayPass.valid(16) && DayPass.valid(17) && DayPass.valid(18) && DayPass.valid(19) && !DayPass.valid(20));
         ok("Pro opens both", DayPass.has(DayPass.ALL, DayPass.DAY_SKY) && DayPass.has(DayPass.ALL, DayPass.DAY_SCENIC));
         ok("they are in the Looks group", DayPass.area(DayPass.DAY_SKY) == DayPass.AREA_LOOKS && DayPass.area(DayPass.DAY_SCENIC) == DayPass.AREA_LOOKS);
         ok("they have words", !DayPass.name(16).isEmpty() && !DayPass.title(17).isEmpty() && !DayPass.shortName(16).isEmpty());

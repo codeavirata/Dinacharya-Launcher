@@ -82,7 +82,7 @@ final class Drop implements Accordion.Foldable {
             v.setGravity(Gravity.CENTER);
             chip.addView(v);
             if (badgeNote != null && !badgeNote.isEmpty()) {
-                TextView n = Ui.label(c, badgeNote, 10, badgeInk, false);
+                TextView n = Ui.label(c, badgeNote, 12, badgeInk, false);
                 n.setGravity(Gravity.CENTER);
                 chip.addView(n);
             }

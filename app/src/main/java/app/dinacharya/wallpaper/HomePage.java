@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -26,9 +27,10 @@ import java.util.List;
 final class HomePage extends Page {
     private TextView hello;
     private TextView dateLine;
-    private TextView avatar;
     private LinearLayout crashBox;
     private LinearLayout nowBox;
+    /** What comes after the slot going on. */
+    private LinearLayout nextBox;
     private LinearLayout alarmBox;
     private LinearLayout libraryBox;
     /** The row that starts Monk mode by hand (Pro). */
@@ -61,58 +63,33 @@ final class HomePage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        // Greeting, with the account initial on the right (opens Backup).
-        LinearLayout head = new LinearLayout(a);
-        head.setOrientation(LinearLayout.HORIZONTAL);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout words = new LinearLayout(a);
-        words.setOrientation(LinearLayout.VERTICAL);
-        hello = Ui.display(a, "", 28, Ui.INK);
-        dateLine = Ui.label(a, "", 14, Ui.MUTED, false);
-        words.addView(hello);
-        words.addView(dateLine, Ui.wide(a, 2));
-        head.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        avatar = Ui.label(a, "", 18, Ui.ON_FILL, true);
-        avatar.setGravity(Gravity.CENTER);
-        avatar.setOnClickListener(v -> a.go(MainActivity.TAB_BACKUP));
-        if (Ui.modern) {   // Fluid Horizon: the greeting on the left, the "Day off" pill on the right (the account is on the Backup tab)
-            avatar.setVisibility(View.GONE);
-            head.addView(avatar, new LinearLayout.LayoutParams(0, 0));
-            head.addView(DayOffDialog.chip(a, this::afterChange));
-            body.addView(head);
-        } else {
-            head.addView(avatar, new LinearLayout.LayoutParams(a.dp(44), a.dp(44)));
-            body.addView(head);
-            // a small "Day off" chip on its own line, so the greeting keeps its room
-            LinearLayout dayOffRow = new LinearLayout(a);
-            dayOffRow.setOrientation(LinearLayout.HORIZONTAL);
-            dayOffRow.setGravity(Gravity.END);
-            dayOffRow.addView(DayOffDialog.chip(a, this::afterChange));
-            body.addView(dayOffRow, Ui.wide(a, 8));
+        // The greeting and the date, with the day off at the end (Twilight: the way to Backup there, and the day off on its own line)
+        final View off = DayOffDialog.chip(a, this::afterChange);
+        Kit.Head h = Kit.head(a, Glyph.ROUTINE, "", "", Kit.twilight() ? Kit.action(a, Glyph.CLOUD, "Backup status", v -> a.go(MainActivity.TAB_BACKUP)) : off);
+        hello = h.title;
+        dateLine = h.sub;
+        body.addView(h.view, Ui.wide(a, 0));
+        if (Kit.twilight()) {
+            LinearLayout own = new LinearLayout(a);
+            own.setGravity(Gravity.END);
+            own.addView(off);
+            body.addView(own, Ui.wide(a, 0));
         }
 
-        crashBox = new LinearLayout(a);
-        crashBox.setOrientation(LinearLayout.VERTICAL);
+        crashBox = Kit.column(a);
         body.addView(crashBox, Ui.wide(a, 0));
-
-        nowBox = new LinearLayout(a);
-        nowBox.setOrientation(LinearLayout.VERTICAL);
-        body.addView(nowBox, Ui.wide(a, 16));
-
-        todoBox = new LinearLayout(a);
-        todoBox.setOrientation(LinearLayout.VERTICAL);
+        nowBox = Kit.column(a);
+        body.addView(nowBox, Ui.wide(a, Kit.sunrise() ? 22 : Kit.clean() ? 8 : 8));
+        todoBox = Kit.column(a);
         body.addView(todoBox, Ui.wide(a, 0));
-
-        alarmBox = new LinearLayout(a);
-        alarmBox.setOrientation(LinearLayout.VERTICAL);
-        body.addView(alarmBox, Ui.wide(a, 0));
-
-        libraryBox = new LinearLayout(a);
-        libraryBox.setOrientation(LinearLayout.VERTICAL);
+        // what comes next and Library mode stand together: two cards, or one list in Clean
+        nextBox = Kit.column(a);
+        body.addView(nextBox, Ui.wide(a, 0));
+        libraryBox = Kit.column(a);
         body.addView(libraryBox, Ui.wide(a, 0));
-
-        monkBox = new LinearLayout(a);
-        monkBox.setOrientation(LinearLayout.VERTICAL);
+        alarmBox = Kit.column(a);
+        body.addView(alarmBox, Ui.wide(a, 0));
+        monkBox = Kit.column(a);
         body.addView(monkBox, Ui.wide(a, 0));
 
         a.extras.buildChanges(body);
@@ -165,16 +142,6 @@ final class HomePage extends Page {
         String part = h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
         String first = acc.signedIn() ? acc.firstName() : "";
         hello.setText(first.isEmpty() ? part : part + ", " + first);
-        String initial = first.isEmpty() ? "" : first.substring(0, 1).toUpperCase(Lang.locale());
-        avatar.setText(initial);
-        avatar.setBackground(Ui.box(a, initial.isEmpty() ? Ui.TONAL : Ui.TEAL, 0, 22));
-        avatar.setContentDescription(acc.signedIn() ? "Signed in as " + acc.email() + ". Open Backup." : "Not signed in. Open Backup.");
-        if (initial.isEmpty()) {
-            avatar.setText("☁");
-            avatar.setTextColor(Ui.TEAL_DARK);
-        } else {
-            avatar.setTextColor(Ui.ON_FILL);
-        }
         showCrashIfAny();
         refreshHomeCard();
         refreshNow();
@@ -268,6 +235,7 @@ final class HomePage extends Page {
 
     private void buildNow() {
         nowBox.removeAllViews();
+        nextBox.removeAllViews();
         if (todoBox != null) todoBox.removeAllViews();
         Routine m = a.routine();
         long now = System.currentTimeMillis();
@@ -282,15 +250,13 @@ final class HomePage extends Page {
             return;
         }
         String day = p.day.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Lang.locale()));
-        dateLine.setText(m.hasWeek() || m.tempFor(p.day) != null ? day + "  ·  " + m.forDay(p.day).name : day);
+        dateLine.setText(m.tempFor(p.day) != null ? day + " \u00B7 " + m.forDay(p.day).name : day);   // a day with a routine of its own says so
 
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.VERTICAL);
-        final boolean sunrise = Ui.look == Looks.SUNRISE;
-        if (!sunrise) {
-            card.setPadding(a.dp(20), a.dp(18), a.dp(20), a.dp(20));
-            card.setBackground(Ui.box(a, Ui.T.now, 0, 28));
-        }
+        // Sunrise has no card: the arc and the answers stand on the page. Clean: a white card. Twilight: a tinted one.
+        final boolean sunrise = Kit.sunrise();
+        final int heroInk = Kit.twilight() ? (Ui.night ? 0xFF9EF2E3 : 0xFF00201C) : Ui.INK;
+        final int heroQuiet = Kit.twilight() ? (Ui.night ? 0xFFC2F2E8 : 0xFF1C3B36) : Ui.MUTED;
+        LinearLayout card = sunrise ? Kit.column(a) : Kit.hero(a, Ui.T.now);
         card.setOnClickListener(v -> a.go(MainActivity.TAB_ROUTINE));
 
         int next = -1;
@@ -313,97 +279,177 @@ final class HomePage extends Page {
             Routine.Block b = s.block;
             final int tt = saved.tt;
             Routine.Block owner = ownerBlock(saved, b, tt);
-            String sub = owner.sub.isEmpty() || Routine.isOther(owner.sub) ? "" : "  ·  " + owner.sub;
+            String sub = owner.sub.isEmpty() || Routine.isOther(owner.sub) ? "" : " \u00B7 " + owner.sub;
             String head = dayOff ? "Day off" : onBreak ? "On a break" : noResponse ? "No response" : waiting ? "Starting later" : "Now";
             int left = Math.max(0, s.end - p.tt);
             boolean plainNow = !dayOff && !onBreak && !noResponse && !waiting;
-            LinearLayout top = card;
-            if (sunrise) {   // the words sit under the sun's arc
+            String headWords = head + (dayOff ? "" : sub), name = dayOff ? "Enjoy your day off" : titleOf(owner);
+            String range = Routine.formatTime(s.start, m.fmt24) + " \u2013 " + Routine.formatTime(s.end, m.fmt24);
+            String leftWords = Routine.formatDuration(left) + " left";
+            float frac = (p.tt - s.start) / (float) Math.max(1, s.end - s.start);
+            if (sunrise) {   // the words stand inside the sun's arc
                 int span = Math.max(1, p.sc.bedStart - p.sc.start);
                 DayArc arc = new DayArc(a, (p.tt - p.sc.start) / (float) span);
+                TextView one = Ui.label(a, headWords, 13, Ui.MUTED, false);
+                one.setGravity(Gravity.CENTER);
+                arc.words.addView(one, Ui.wide(a, 0));
+                TextView title = Ui.label(a, name, 22, Ui.INK, true);
+                title.setTypeface(LookStore.strong(Ui.look));
+                title.setLetterSpacing(-0.018f);
+                title.setGravity(Gravity.CENTER);
+                title.setMaxLines(2);
+                title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                arc.words.addView(title, Ui.wide(a, 0));
+                if (plainNow) {
+                    TextView two = Ui.label(a, leftWords, 15, Ui.MUTED, false);
+                    two.setGravity(Gravity.CENTER);
+                    arc.words.addView(two, Ui.wide(a, 0));
+                }
                 card.addView(arc, Ui.wide(a, 0));
-                LinearLayout ends = new LinearLayout(a);
-                ends.setOrientation(LinearLayout.HORIZONTAL);
-                ends.addView(Ui.label(a, "Wake " + Routine.formatTime(p.sc.start, m.fmt24), 13, Ui.MUTED, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                LinearLayout ends = Kit.line(a);
+                ends.setPadding(a.dp(4), a.dp(4), a.dp(4), 0);
+                ends.addView(Ui.label(a, "Wake " + Routine.formatTime(p.sc.start, m.fmt24), 13, Ui.MUTED, false), Kit.grow());
                 ends.addView(Ui.label(a, (p.sc.hasSleep ? "Bed " : "End ") + Routine.formatTime(p.sc.bedStart, m.fmt24), 13, Ui.MUTED, false));
-                card.addView(ends, Ui.wide(a, 4));
-                top = arc.words;
-            }
-            TextView headT = Glass.text(a, head + (dayOff ? "" : sub), 14, sunrise ? Ui.MUTED : Ui.look == Looks.TWILIGHT ? Ui.TEAL_DARK : Ui.INK, true);
-            top.addView(headT, sunrise ? Ui.wrap(a, 0) : Ui.wide(a, 0));
-            TextView title = Glass.display(a, dayOff ? "Enjoy your day off" : titleOf(owner), sunrise ? 24 : 28, Glass.WHITE);
-            title.setMaxLines(sunrise ? 2 : 3);
-            title.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            title.setLineSpacing(a.dp(2), 1f);
-            if (sunrise) title.setGravity(Gravity.CENTER);
-            top.addView(title, Ui.wide(a, 8));
-            if (plainNow) {
-                String range = Routine.formatTime(s.start, m.fmt24) + " \u2013 " + Routine.formatTime(s.end, m.fmt24);
-                TextView leftT = Glass.text(a, Routine.formatDuration(left) + " left", 14, Glass.MUTE, sunrise);
-                if (sunrise) {
-                    top.addView(leftT, Ui.wrap(a, 6));
-                } else {
-                    LinearLayout when = new LinearLayout(a);
-                    when.setOrientation(LinearLayout.HORIZONTAL);
-                    when.addView(Glass.text(a, range, 14, Glass.MUTE, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                    when.addView(leftT);
-                    top.addView(when, Ui.wide(a, 8));
+                card.addView(ends, Ui.wide(a, 0));
+            } else if (Kit.clean()) {
+                card.addView(Ui.label(a, headWords, 14, Ui.MUTED, true), Ui.wide(a, 0));
+                TextView title = Ui.display(a, name, 28, Ui.INK);
+                title.setMaxLines(3);
+                title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                card.addView(title, Ui.wide(a, 0));
+                if (plainNow) card.addView(Ui.label(a, range, 14, Ui.MUTED, false), Ui.wide(a, 2));
+                if (!dayOff) {
+                    View bar = Kit.progress(a, frac, Ui.TEAL, Ui.TONAL, 12);
+                    ((LinearLayout.LayoutParams) bar.getLayoutParams()).topMargin = a.dp(18);
+                    card.addView(bar);
+                    card.addView(Ui.label(a, leftWords, 14, Ui.INK, true), Ui.wide(a, 8));
+                }
+            } else {   // Twilight: a round icon beside the name, and the times as two small facts
+                LinearLayout top = Kit.line(a);
+                int type = Looks.type(owner.kind, owner.sub);
+                View orb = Kit.orb(a, dayOff ? Glyph.SUNRISE : onBreak ? Glyph.COFFEE : Kit.glyphOf(type), Ui.night ? 0xFF82D5C8 : 0xFF006A60, Ui.T.now, 56);
+                LinearLayout.LayoutParams ol = (LinearLayout.LayoutParams) orb.getLayoutParams();
+                ol.setMarginStart(a.dp(-6));
+                ol.topMargin = a.dp(-6);
+                ol.bottomMargin = a.dp(-6);
+                top.addView(orb, ol);
+                LinearLayout words = Kit.column(a);
+                words.addView(Ui.label(a, headWords, 13, heroInk, true), Ui.wide(a, 0));
+                TextView title = Ui.label(a, name, 24, heroInk, false);
+                title.setMaxLines(3);
+                title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                words.addView(title, Ui.wide(a, 0));
+                LinearLayout.LayoutParams wl = Kit.grow();
+                wl.setMarginStart(a.dp(10));
+                top.addView(words, wl);
+                card.addView(top, Ui.wide(a, 0));
+                if (plainNow) {
+                    Glass.Flow facts = new Glass.Flow(a, 8);
+                    int fill = DaySky.mix(Ui.T.now, Ui.night ? 0xFF82D5C8 : 0xFF006A60, 0.16f);
+                    facts.addView(Kit.fact(a, Glyph.CLOCK, range, fill, heroInk));
+                    facts.addView(Kit.fact(a, Glyph.HOURGLASS, leftWords, fill, heroInk));
+                    card.addView(facts, Ui.wide(a, 14));
+                }
+                if (!dayOff) {
+                    View bar = Kit.progress(a, frac, Ui.night ? 0xFF82D5C8 : 0xFF006A60, Ui.night ? 0xFF303635 : 0xFFDEE4E3, 4);
+                    ((LinearLayout.LayoutParams) bar.getLayoutParams()).topMargin = a.dp(14);
+                    card.addView(bar);
                 }
             }
             if (dayOff) {
-                card.addView(Glass.note(a, "No alarm will ring until you plan the day again, or tomorrow."), Ui.wide(a, 8));
+                card.addView(Glass.text(a, "No alarm will ring until you plan the day again, or tomorrow.", 14, heroQuiet, false), Ui.wide(a, 8));
                 if (state.planAt > now) {
-                    card.addView(Glass.text(a, "I will ask again at " + Routine.formatTime(minuteOf(state.planAt), m.fmt24), 14, Glass.WHITE, true), Ui.wide(a, 8));
+                    card.addView(Glass.text(a, "I will ask again at " + Routine.formatTime(minuteOf(state.planAt), m.fmt24), 14, heroInk, true), Ui.wide(a, 8));
                 }
             } else if (onBreak) {
-                card.addView(Glass.text(a, "Break until " + Routine.formatTime(s.end, m.fmt24) + "  ·  " + Routine.formatDuration(left) + " left", 15, Glass.SOFT, false), Ui.wide(a, 8));
-                card.addView(Glass.note(a, "Then back to " + titleOf(owner) + ", which ends at " + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24)), Ui.wide(a, 4));
+                card.addView(Glass.text(a, "Break until " + Routine.formatTime(s.end, m.fmt24) + " · " + Routine.formatDuration(left) + " left", 15, heroInk, false), Ui.wide(a, 8));
+                card.addView(Glass.text(a, "Then back to " + titleOf(owner) + ", which ends at " + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24), 14, heroQuiet, false), Ui.wide(a, 4));
             } else if (noResponse) {
-                card.addView(Glass.text(a, "No answer yet. The slot starts when you answer.", 15, Glass.SOFT, false), Ui.wide(a, 8));
-                card.addView(Glass.note(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
-                        + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24)), Ui.wide(a, 4));
+                card.addView(Glass.text(a, "No answer yet. The slot starts when you answer.", 15, heroInk, false), Ui.wide(a, 8));
+                card.addView(Glass.text(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
+                        + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24), 14, heroQuiet, false), Ui.wide(a, 4));
             } else if (waiting) {
-                card.addView(Glass.text(a, "Starts at " + Routine.formatTime(s.end, m.fmt24) + "  ·  in " + Routine.formatDuration(left), 15, Glass.SOFT, false), Ui.wide(a, 8));
-                card.addView(Glass.note(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
-                        + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24)), Ui.wide(a, 4));
+                card.addView(Glass.text(a, "Starts at " + Routine.formatTime(s.end, m.fmt24) + " · in " + Routine.formatDuration(left), 15, heroInk, false), Ui.wide(a, 8));
+                card.addView(Glass.text(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
+                        + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24), 14, heroQuiet, false), Ui.wide(a, 4));
             } else {
                 String changed = changeNote(b, s, saved, owner, tt, m.fmt24);
-                if (!changed.isEmpty()) card.addView(Glass.text(a, changed, 13, Glass.GREEN, true), Ui.wide(a, 6));
-            }
-            if (!dayOff) {
-                float frac = Math.max(0.02f, Math.min(1f, (p.tt - s.start) / (float) Math.max(1, s.end - s.start)));
-                if (!sunrise || !plainNow) card.addView(Glass.bar(a, frac, DaySky.alpha(Ui.TEAL_DARK, 0.24f), Ui.TEAL), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(8), 14));
+                if (!changed.isEmpty()) card.addView(Glass.text(a, changed, 13, Kit.twilight() ? heroInk : Ui.TEAL_DARK, true), Ui.wide(a, 6));
             }
             if (!dayOff && owner.note != null && !owner.note.trim().isEmpty()) {
-                TextView note = Glass.text(a, "📝  " + owner.note.trim(), 13.5f, Glass.SOFT, false);
+                TextView note = Glass.text(a, "📝  " + owner.note.trim(), 14, heroInk, false);
                 note.setMaxLines(3);
                 card.addView(note, Ui.wide(a, 14));
             }
             if (dayOff) addDayOffActions(card);
             else addNowActions(card, saved, p, now, state);
         } else {
-            card.addView(Glass.eyebrow(a, "Now", Glass.MUTE));
-            card.addView(Glass.display(a, "Free time", 32, Glass.WHITE), Ui.wide(a, 14));
+            card.addView(Ui.label(a, "Now", 14, heroQuiet, true), Ui.wide(a, 0));
+            card.addView(Ui.display(a, "Free time", 28, heroInk), Ui.wide(a, 6));
         }
         if (next >= 0 && !dayOff) {
             Routine.Slot s = p.sc.slots.get(next);
             int in = Math.max(0, s.start - p.tt);
-            LinearLayout nc = new LinearLayout(a);   // what comes after it, on a card of its own
-            nc.setOrientation(LinearLayout.VERTICAL);
-            nc.setPadding(a.dp(20), a.dp(14), a.dp(20), a.dp(14));
-            nc.setBackground(Ui.pressable(a, Ui.SURFACE, Ui.EDGE, Ui.cardRadius(), Ui.RIPPLE));
-            nc.addView(Glass.text(a, "Next up", 13, Glass.MUTE, false));
-            nc.addView(Glass.text(a, titleOf(s.block), 17, Glass.WHITE, true), Ui.wide(a, 4));
-            nc.addView(Glass.text(a, Routine.formatTime(s.start, m.fmt24) + "  \u00B7  in " + Routine.formatDuration(in), 14, Glass.MUTE, false), Ui.wide(a, 4));
             final int nextIndex = SlotPlay.indexOfPart(saved, s.block.slotSrc(), s.start);
             final Plan.DayPlan plan = saved;
-            nc.setOnClickListener(v -> openTodos(plan, nextIndex));
-            nc.addView(Glass.text(a, "Tap it to add a to-do list for it.", 12, Glass.MUTE, false), Ui.wide(a, 4));
-            nowBox.addView(card);
-            nowBox.addView(nc, Ui.wide(a, 12));
-            return;
+            addNext(titleOf(s.block), Routine.formatTime(s.start, m.fmt24), Routine.formatDuration(in), Looks.type(s.block.kind, s.block.sub), v -> openTodos(plan, nextIndex));
         }
-        nowBox.addView(card);
+        nowBox.addView(card, Ui.wide(a, 0));
+        nextWithLibrary();
+    }
+
+    /** The slot after this one, as the design of the theme has it. A tap opens its to-do list. */
+    private void addNext(String name, String time, String in, int type, View.OnClickListener open) {
+        View row;
+        if (Kit.clean()) {
+            row = Kit.row(a, Kit.typeBadge(a, type), name, Lang.tr("Next up") + " \u00B7 " + time, null);
+        } else if (Kit.sunrise()) {
+            LinearLayout l = Kit.line(a);
+            l.setPadding(a.dp(20), a.dp(16), a.dp(20), a.dp(16));
+            l.setBackground(Ui.pressable(a, Ui.SURFACE, 0, 28, Ui.RIPPLE));
+            LinearLayout words = Kit.column(a);
+            words.addView(Ui.label(a, "Next up", 13, Ui.MUTED, false), Ui.wide(a, 0));
+            words.addView(Ui.label(a, name, 16, Ui.INK, true), Ui.wide(a, 0));
+            l.addView(words, Kit.grow());
+            l.addView(Ui.label(a, time, 15, Ui.INK, true), Kit.start(a, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12));
+            row = l;
+        } else {
+            LinearLayout l = Kit.card(a);
+            l.setBackground(Ui.pressable(a, Ui.SURFACE, 0, 24, Ui.RIPPLE));
+            LinearLayout top = Kit.line(a);
+            top.addView(Kit.typeBadge(a, type));
+            LinearLayout words = Kit.column(a);
+            words.addView(Ui.label(a, "Next up", 12, Ui.MUTED, true), Ui.wide(a, 0));
+            words.addView(Ui.label(a, name, 16, Ui.INK, true), Ui.wide(a, 0));
+            words.addView(Ui.label(a, time + " \u00B7 in " + in, 14, Ui.MUTED, false), Ui.wide(a, 0));
+            LinearLayout.LayoutParams wl = Kit.grow();
+            wl.setMarginStart(a.dp(16));
+            top.addView(words, wl);
+            top.addView(Kit.chevron(a));
+            l.addView(top, Ui.wide(a, 0));
+            l.addView(Ui.label(a, "Tap it to add a to-do list for it.", 12, Ui.MUTED, false), Ui.wide(a, 8));
+            row = l;
+        }
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setOnClickListener(open);
+        nextBox.addView(row, Ui.wide(a, Kit.clean() ? 22 : Kit.sunrise() ? 14 : 12));
+    }
+
+    /** Clean: what comes next and Library mode are one list, round at its two ends. */
+    private void nextWithLibrary() {
+        if (!Kit.clean() || libraryBox == null || nextBox == null) return;
+        boolean both = nextBox.getChildCount() > 0;
+        join(nextBox, true, libraryBox.getChildCount() == 0, 22);
+        join(libraryBox, !both, true, both ? 2 : 22);
+    }
+
+    private void join(LinearLayout box, boolean first, boolean last, float top) {
+        if (box.getChildCount() == 0) return;
+        View v = box.getChildAt(0);
+        float t = first ? 20 : 4, f = last ? 20 : 4;
+        v.setBackground(Kit.touch(a, Kit.corners(a, Ui.SURFACE, t, t, f, f), t, t, f, f, Ui.RIPPLE));
+        v.setLayoutParams(Ui.wide(a, top));
     }
 
     private static String titleOf(Routine.Block b) {
@@ -513,31 +559,29 @@ final class HomePage extends Page {
                 SlotActions.endBreak(a);
                 afterChange();
             };
-            mains.add(Ui.modern ? fb(true, Glyph.PLAY, "Back to work", back) : Glass.main(a, "Back to work", back));
+            mains.add(Ui.modern ? Kit.answer(a, true, Glyph.PLAY, "Back to work", back) : Glass.main(a, "Back to work", back));
             if (offer != null) {
                 View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
-                mains.add(Ui.modern ? fb(false, Glyph.CHECK, finishLabel(offer), fin) : Glass.glass(a, finishLabel(offer), fin));
+                mains.add(Ui.modern ? Kit.answer(a, false, Glyph.CHECK, finishLabel(offer), fin) : Glass.glass(a, finishLabel(offer), fin));
             }
         } else if (!waiting) {
             if (offer != null) {
                 View.OnClickListener fin = v -> SlotSheets.finish(a, offer, this::afterChange);
-                mains.add(Ui.modern ? fb(true, Glyph.CHECK, finishLabel(offer), fin) : Glass.main(a, finishLabel(offer), fin));
+                mains.add(Ui.modern ? Kit.answer(a, true, Glyph.CHECK, finishLabel(offer), fin) : Glass.main(a, finishLabel(offer), fin));
             }
             if (!strict && SlotPlay.canBreak(p)) {
                 View.OnClickListener brk = v -> SlotSheets.takeBreak(a, p, this::afterChange);
-                mains.add(Ui.modern ? fb(false, Glyph.PAUSE, grid0() ? "Take a break" : "Break", brk) : Glass.glass(a, grid0() ? "Take a break" : "Break", brk));
+                mains.add(Ui.modern ? Kit.answer(a, false, Glyph.COFFEE, "Break", brk) : Glass.glass(a, "Break", brk));
             }
         }
-        final boolean grid = Ui.modern;
-        if (!mains.isEmpty() && !grid) card.addView(Glass.row(a, 10, mains.toArray(new View[0])), Ui.wide(a, 22));
-
-        Glass.Flow chips = new Glass.Flow(a, 8);
+        final List<Kit.Small> smalls = new ArrayList<>();
+        int changeAt = -1;
         final Routine.Block owner = ownerBlock(saved, b, saved.tt);
         if (!onBreak && !waiting) {
             boolean sameSlot = saved.cur >= 0 && saved.sc.slots.get(saved.cur).block.src == b.src && b.live != Routine.LIVE_CARRIED;
             if (!strict && sameSlot && SlotAdjust.of(saved, now) != null) {
                 View.OnClickListener adj = v -> SlotSheets.adjustTime(a, this::afterChange);
-                chips.addView(Ui.modern ? tile(Glyph.TIMER, "Adjust time", adj) : Glass.chip(a, "Adjust time", adj));
+                smalls.add(new Kit.Small(Glyph.TIMER, "Adjust time", adj));
             }
             if (!strict && owner.src >= 0 && !owner.skipped && owner.kind != Routine.SLEEP) {
                 // the part that is going on; a slot that began early has no slot before it to carry on (it was finished on purpose, and its later
@@ -546,9 +590,8 @@ final class HomePage extends Page {
                 final boolean beganEarly = b.live == Routine.LIVE_EARLY || (b.partMs > 0L && p.slotStartMs(p.cur) < b.partMs);
                 final boolean allowPrev = !beganEarly && b.live != Routine.LIVE_CARRIED && partBeforeRan(saved, p, b, saved.tt);
                 View.OnClickListener chg = v -> askNewName(saved.day.toString(), owner.src, owner.title, 0L, partStart, allowPrev, false);
-                View changeChip = Ui.modern ? tile(Glyph.CALENDAR, "Change plan", chg) : Glass.chip(a, "Change plan", chg);
-                a.mark("change", changeChip);   // for the guided walkthrough
-                chips.addView(changeChip);
+                changeAt = smalls.size();
+                smalls.add(new Kit.Small(Glyph.SWAP, "Change plan", chg));
             }
         }
         final int sIdx = partIndex(saved, b, saved.tt);
@@ -558,96 +601,35 @@ final class HomePage extends Page {
             int[] cnt = SlotTodo.counts(todoRows(saved, ob, t));   // the slot's things, its goals and what is on their lists
             String todoLabel = cnt[1] == 0 ? "To-do" : "To-do  " + cnt[0] + "/" + cnt[1];
             View.OnClickListener td = v -> openTodos(saved, sIdx);
-            chips.addView(Ui.modern ? tile(Glyph.LIST, todoLabel, td) : Glass.chip(a, todoLabel, td));
+            smalls.add(new Kit.Small(Glyph.LIST, todoLabel, td));
         }
-        if (grid) {   // the main answers side by side, then the smaller ones as one joined strip of tiles
-            if (!mains.isEmpty()) card.addView(Glass.row(a, 8, mains.toArray(new View[0])), Ui.wide(a, 18));
-            List<View> small = new ArrayList<>();
-            while (chips.getChildCount() > 0) {
-                View v = chips.getChildAt(0);
-                chips.removeViewAt(0);
-                small.add(v);
+        if (!mains.isEmpty()) {   // Finish is the wider one, except in Sunrise, where the two are alike
+            LinearLayout row = Kit.line(a);
+            for (int i = 0; i < mains.size(); i++) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, i == 0 && !Kit.sunrise() && mains.size() > 1 ? 1.45f : 1f);
+                if (i > 0) lp.setMarginStart(a.dp(Kit.sunrise() ? 10 : 8));
+                row.addView(mains.get(i), lp);
             }
-            for (int i = 0; i < small.size(); i++) join(small.get(i), i == 0, i == small.size() - 1);
-            if (!small.isEmpty()) {
-                LinearLayout line = Glass.row(a, 4, small.toArray(new View[0]));
-                line.setGravity(Gravity.FILL_VERTICAL);
-                for (int i = 0; i < line.getChildCount(); i++) line.getChildAt(i).getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
-                card.addView(line, Ui.wide(a, 8));
-            }
-        } else if (chips.getChildCount() > 0) card.addView(chips, Ui.wide(a, 14));
+            card.addView(row, Ui.wide(a, Kit.sunrise() ? 20 : 16));
+        }
+        if (!smalls.isEmpty()) {
+            final int change = changeAt;
+            card.addView(Kit.smalls(a, smalls, (i, v) -> {
+                if (i == change) a.mark("change", v);   // for the guided walkthrough
+            }), Ui.wide(a, Kit.sunrise() ? 10 : Kit.clean() ? 16 : 10));
+        }
         if (strict) {
-            TextView note = Glass.eyebrow(a, Strict.note(a, strictNow.endMs), Glass.FAINT);
+            TextView note = Ui.label(a, Strict.note(a, strictNow.endMs), 14, Kit.twilight() ? (Ui.night ? 0xFFC2F2E8 : 0xFF1C3B36) : Ui.MUTED, true);
             card.addView(note, Ui.wide(a, 12));
         }
         addInlineTodos(card, saved, sIdx);
-    }
-
-    /** One of the smaller answers: an icon over its words. {@link #join} gives it its background. */
-    private View tile(int glyph, String label, View.OnClickListener click) {
-        LinearLayout t = new LinearLayout(a);
-        t.setOrientation(LinearLayout.VERTICAL);
-        t.setGravity(Gravity.CENTER);
-        t.setMinimumHeight(a.dp(72));
-        t.setPadding(a.dp(6), a.dp(10), a.dp(6), a.dp(10));
-        t.setClickable(true);
-        t.setFocusable(true);
-        t.setContentDescription(Lang.tr(label));
-        t.setOnClickListener(click);
-        t.addView(new Glyph(a, glyph, Ui.INK), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
-        TextView w = Ui.label(a, label, 12.5f, Ui.INK, true);
-        w.setGravity(Gravity.CENTER);
-        w.setMaxLines(2);
-        t.addView(w, Ui.wide(a, 6));
-        return t;
-    }
-
-    /** The tiles stand together as one strip: round at its two ends, nearly square where they meet. */
-    private void join(View v, boolean first, boolean last) {
-        float big = a.dp(24), small = a.dp(6);
-        float l = first ? big : small, r = last ? big : small;
-        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-        g.setColor(Ui.look == Looks.SUNRISE ? Ui.SURFACE : Ui.look == Looks.TWILIGHT ? DaySky.mix(Ui.T.now, Ui.night ? 0xFF000000 : 0xFFFFFFFF, 0.3f) : DaySky.mix(Ui.SURFACE, Ui.TONAL, 0.55f));
-        g.setCornerRadii(new float[]{l, l, r, r, r, r, l, l});
-        android.graphics.drawable.GradientDrawable mask = new android.graphics.drawable.GradientDrawable();
-        mask.setColor(0xFFFFFFFF);
-        mask.setCornerRadii(new float[]{l, l, r, r, r, r, l, l});
-        v.setBackground(new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(Ui.RIPPLE), g, mask));
-    }
-
-    /** One of the main answers: a line icon and a word side by side, the first one filled, the other one tinted. */
-    private View fb(boolean primary, int glyph, String label, View.OnClickListener click) {
-        LinearLayout pill = new LinearLayout(a);
-        pill.setOrientation(LinearLayout.HORIZONTAL);
-        pill.setGravity(Gravity.CENTER);
-        pill.setMinimumHeight(a.dp(56));
-        pill.setPadding(a.dp(10), 0, a.dp(10), 0);
-        pill.setBackground(primary ? Glass.press(a, Glass.MAIN, 0, 28, Glass.RIPPLE_MAIN) : Glass.press(a, Ui.TONAL, 0, 28, Glass.RIPPLE));
-        pill.setClickable(true);
-        pill.setFocusable(true);
-        pill.setContentDescription(Lang.tr(label));
-        pill.setOnClickListener(click);
-        int ink = primary ? Glass.NAVY : Ui.INK;
-        pill.addView(new Glyph(a, glyph, ink), new LinearLayout.LayoutParams(a.dp(20), a.dp(20)));
-        TextView t = Ui.label(a, label, 15, ink, true);
-        t.setSingleLine(true);
-        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        t.setFontFeatureSettings("tnum");
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = a.dp(8);
-        pill.addView(t, lp);
-        return pill;
-    }
-
-    private static boolean grid0() {
-        return Ui.modern;
     }
 
     /** The words on the main button: sleeping and waking early keep their own names. */
     private static String finishLabel(EarlyFinish.Offer o) {
         if (o.kind == EarlyFinish.SLEEP) return "Early sleep";
         if (o.curIsSleep) return "Early wake";
-        return Ui.modern ? "Finish early" : "Finish";
+        return "Finish";
     }
 
     /**
@@ -809,7 +791,7 @@ final class HomePage extends Page {
                 refreshNow();
             });
             LinearLayout.LayoutParams lp = Ui.wide(a, 0);
-            if (row.type == SlotTodo.STEP) lp.leftMargin = a.dp(22);
+            if (row.type == SlotTodo.STEP) lp.setMarginStart(a.dp(22));
             part.body.addView(cb, lp);
         }
     }
@@ -825,7 +807,7 @@ final class HomePage extends Page {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(18), a.dp(4), a.dp(18), a.dp(8));
-        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+        card.setBackground(Ui.box(a, Ui.SURFACE, 0, Kit.cardR()));
 
         LinearLayout head = new LinearLayout(a);
         head.setOrientation(LinearLayout.HORIZONTAL);
@@ -838,7 +820,7 @@ final class HomePage extends Page {
         done.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 999));
         done.setFontFeatureSettings("tnum");
         LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        dl.leftMargin = a.dp(10);
+        dl.setMarginStart(a.dp(10));
         head.addView(done, dl);
         head.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
         final Glyph chev = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
@@ -879,7 +861,7 @@ final class HomePage extends Page {
                 refreshNow();
             });
             LinearLayout.LayoutParams lp = Ui.wide(a, 0);
-            if (row.type == SlotTodo.STEP) lp.leftMargin = a.dp(22);
+            if (row.type == SlotTodo.STEP) lp.setMarginStart(a.dp(22));
             list.addView(cb, lp);
         }
         TextView add = Ui.label(a, "+ Add task", 15, Ui.TEAL_DARK, true);
@@ -1081,13 +1063,13 @@ final class HomePage extends Page {
     private void calmCard(String title, String text, String button, View.OnClickListener go) {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14));
-        card.setBackground(Ui.box(a, Ui.TONAL, 0, 22));
+        card.setPadding(a.dp(20), a.dp(16), a.dp(20), a.dp(20));
+        card.setBackground(Ui.box(a, Ui.TONAL, 0, Ui.cardRadius()));
         card.addView(Ui.eyebrow(a, "Next step"));
         card.addView(Ui.label(a, title, 18, Ui.INK, true), Ui.wide(a, 4));
         card.addView(Ui.label(a, text, 13, Ui.MUTED, false), Ui.wide(a, 4));
-        card.addView(Ui.button(a, button, true, go), Ui.wide(a, 12));
-        alarmBox.addView(card, Ui.wide(a, 16));
+        card.addView(Ui.button(a, button, true, go), Ui.wide(a, 16));
+        alarmBox.addView(card, Ui.wide(a, 12));
     }
 
     /**
@@ -1160,79 +1142,24 @@ final class HomePage extends Page {
             final LibraryMode lib = Store.library(a);
             long now = System.currentTimeMillis();
             boolean on = lib.on(now, Store.zone());
-            if (Ui.modern) {   // a compact row: the book, the words, the switch and the way to its settings
-                LinearLayout line = new LinearLayout(a);
-                line.setOrientation(LinearLayout.HORIZONTAL);
-                line.setGravity(Gravity.CENTER_VERTICAL);
-                line.setPadding(a.dp(16), a.dp(12), a.dp(16), a.dp(12));
-                line.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
-                Glyph book = new Glyph(a, Glyph.BOOK, Ui.MUTED);
-                book.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
-                book.setBackground(Ui.box(a, Ui.TONAL, 0, 999));
-                line.addView(book, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
-                LinearLayout words = new LinearLayout(a);
-                words.setOrientation(LinearLayout.VERTICAL);
-                words.addView(Ui.label(a, "Library mode", 15, Ui.INK, true));
-                TextView sub = Ui.label(a, on ? lib.status(now, Store.zone(), a.routine().fmt24) : "Silence notifications and lock distracting apps", 12, Ui.MUTED, false);
-                words.addView(sub, Ui.wide(a, 1));
-                LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                wl.leftMargin = a.dp(12);
-                wl.rightMargin = a.dp(4);
-                line.addView(words, wl);
-                LinearLayout right = new LinearLayout(a);
-                right.setOrientation(LinearLayout.VERTICAL);
-                right.setGravity(Gravity.END);
-                right.setMinimumWidth(a.dp(88));   // never narrower than "Settings" and its arrow: the words beside it give way, not this
-                Switch fsw = Ui.toggle(a, "", on, (s, isOn) -> {
-                    if (isOn != lib.on(System.currentTimeMillis(), Store.zone())) LibraryDialog.set(a, isOn, this::afterChange);
-                });
-                fsw.setContentDescription(Lang.tr("Library mode"));
-                right.addView(fsw, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                // "Settings" and a small arrow, in a row of their own: the word is never shared with the arrow's glyph and never broken
-                LinearLayout more = new LinearLayout(a);
-                more.setOrientation(LinearLayout.HORIZONTAL);
-                more.setGravity(Gravity.CENTER_VERTICAL);
-                more.setPadding(a.dp(8), a.dp(6), 0, 0);
-                TextView moreText = Ui.label(a, "Settings", 12, Ui.MUTED, false);
-                moreText.setFontFeatureSettings(null);
-                moreText.setSingleLine(true);
-                moreText.setEllipsize(null);
-                moreText.setIncludeFontPadding(false);
-                more.addView(moreText, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                more.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(14), a.dp(14)));
-                more.setContentDescription(Lang.tr("Settings"));
-                more.setClickable(true);
-                more.setOnClickListener(v -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
-                        .putExtra(LauncherSettingsActivity.EXTRA_SECTION, LauncherSettingsActivity.SEC_FOCUS)
-                        .putExtra(LauncherSettingsActivity.EXTRA_CARD, "quiet")));
-                right.addView(more);
-                line.addView(right, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0f));
-                libraryBox.addView(line, Ui.wide(a, 12));
-                return;
-            }
-            LinearLayout card = new LinearLayout(a);
-            card.setOrientation(LinearLayout.VERTICAL);
-            card.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14));
-            card.setBackground(Ui.box(a, on ? Ui.TONAL : Ui.SURFACE, 0, 22));
-            card.addView(Ui.eyebrow(a, "Library mode"));
-            card.addView(Ui.label(a, on ? lib.status(now, Store.zone(), a.routine().fmt24) : "Off", 16, Ui.INK, true), Ui.wide(a, 2));
-            card.addView(Ui.label(a, on
-                    ? "Every alarm only vibrates, with no sound."
-                    : "Keeps every alarm silent, with vibration only, for the library, a class or an exam.", 12, Ui.MUTED, false), Ui.wide(a, 2));
-            LinearLayout row = new LinearLayout(a);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            Switch sw = Ui.toggle(a, "Library mode", on, (s, isOn) -> {
+            // the switch, with the length and the rest of its settings one tap on the row away
+            Switch fsw = Ui.toggle(a, "", on, (sw, isOn) -> {
                 if (isOn != lib.on(System.currentTimeMillis(), Store.zone())) LibraryDialog.set(a, isOn, this::afterChange);
             });
-            row.addView(sw, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = a.dp(8);
-            row.addView(Ui.button(a, "Settings", false, v -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
+            fsw.setContentDescription(Lang.tr("Library mode"));
+            fsw.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            String about = on ? lib.status(now, Store.zone(), a.routine().fmt24)
+                    : Kit.sunrise() ? "Keeps every alarm silent" : Kit.clean() ? "Keeps every alarm silent, with vibration only"
+                    : "Keeps every alarm silent, with vibration only, for the library, a class or an exam.";
+            LinearLayout line = Kit.row(a, Kit.sunrise() ? null : Kit.badge(a, Glyph.BOOK, 1), "Library mode", about, fsw);
+            if (Kit.sunrise()) line.setPadding(a.dp(20), a.dp(14), a.dp(20), a.dp(14));
+            line.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
+            line.setClickable(true);
+            line.setOnClickListener(v -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
                     .putExtra(LauncherSettingsActivity.EXTRA_SECTION, LauncherSettingsActivity.SEC_FOCUS)
-                    .putExtra(LauncherSettingsActivity.EXTRA_CARD, "quiet"))), lp);
-            card.addView(row, Ui.wide(a, 10));
-            libraryBox.addView(card, Ui.wide(a, 12));
+                    .putExtra(LauncherSettingsActivity.EXTRA_CARD, "quiet")));
+            libraryBox.addView(line, Ui.wide(a, Kit.sunrise() ? 10 : 12));
+            nextWithLibrary();
         } catch (RuntimeException e) {
             CrashLog.note(a, "library card", e);
         }
@@ -1270,7 +1197,7 @@ final class HomePage extends Page {
                 rateBox.removeAllViews();
             }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = a.dp(8);
+            lp.setMarginStart(a.dp(8));
             row.addView(Ui.button(a, "Not now", false, v -> {
                 RateApp.later(a);
                 rateBox.removeAllViews();
@@ -1325,10 +1252,10 @@ final class HomePage extends Page {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        l.rightMargin = a.dp(5);
+        l.setMarginEnd(a.dp(5));
         row.addView(Ui.button(a, "Copy details", false, v -> copy(crash + "\n\n" + CrashLog.notes(a))), l);
         LinearLayout.LayoutParams r = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        r.leftMargin = a.dp(5);
+        r.setMarginStart(a.dp(5));
         row.addView(Ui.button(a, "Dismiss", false, v -> {
             CrashLog.clearCrash(a);
             crashBox.removeAllViews();

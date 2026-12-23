@@ -21,17 +21,18 @@ final class DayOffDialog {
      * the other ways to a day off do. {@code changed} runs once the day is off (and after the plan question).
      */
     static android.widget.TextView chip(final Activity a, final Runnable changed) {
-        android.widget.TextView t = Ui.label(a, "Day off", 14, Ui.TEAL_DARK, true);
+        // Sunrise: a filled pill. Clean: a blue word. Twilight: an outlined chip with a calendar.
+        android.widget.TextView t = Ui.label(a, "Day off", 14, Kit.clean() ? Ui.TEAL_DARK : Ui.INK, true);
         t.setGravity(android.view.Gravity.CENTER);
-        t.setMinHeight(Ui.dp(a, 34));
-        t.setPadding(Ui.dp(a, 14), Ui.dp(a, 6), Ui.dp(a, 14), Ui.dp(a, 6));
-        t.setBackground(Ui.pressable(a, Ui.SURFACE, Ui.TEAL, 17, Ui.RIPPLE));
-        if (Ui.modern) {   // Fluid Horizon: a hairline pill with a calendar before the words
-            t.setTextColor(Ui.INK);
-            t.setMinHeight(Ui.dp(a, 40));
-            t.setPadding(Ui.dp(a, 14), Ui.dp(a, 6), Ui.dp(a, 16), Ui.dp(a, 6));
-            t.setBackground(Ui.pressable(a, 0, Ui.EDGE, 20, Ui.RIPPLE));
-            t.setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph.drawable(a, Glyph.CALENDAR, Ui.INK, Ui.dp(a, 18)), null, null, null);
+        t.setMinHeight(Ui.dp(a, 48));
+        t.setPadding(Ui.dp(a, Kit.sunrise() ? 18 : Kit.clean() ? 10 : 14), 0, Ui.dp(a, Kit.sunrise() ? 18 : Kit.clean() ? 10 : 14), 0);
+        if (Kit.sunrise()) t.setBackground(Ui.pressable(a, Ui.TONAL, 0, 24, Ui.RIPPLE));
+        else if (Kit.clean()) t.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
+        else {
+            int up = Ui.dp(a, 4);
+            t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, 0x00FFFFFF, Ui.night ? 0xFF899390 : 0xFF6F7977, 12, Ui.RIPPLE), 0, up, 0, up));
+            t.setPadding(Ui.dp(a, 14), 0, Ui.dp(a, 14), 0);
+            t.setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph.drawable(a, Glyph.ROUTINE, Ui.INK, Ui.dp(a, 18)), null, null, null);
             t.setCompoundDrawablePadding(Ui.dp(a, 8));
         }
         t.setContentDescription(Lang.tr("Take the rest of today off"));
@@ -58,7 +59,7 @@ final class DayOffDialog {
     static void confirm(final Activity a, final Runnable taken, final Runnable answered) {
         final Glass.Sheet sheet = new Glass.Sheet(a, "Take the rest of today off?",
                 "No alarm will ring for the rest of today. The slot going on ends now, and the slots still to come count as skipped. "
-                        + "Tomorrow starts as usual.");
+                        + "Tomorrow starts as usual.").icon(Glyph.SUN);
         android.widget.LinearLayout box = new android.widget.LinearLayout(a);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         box.addView(Glass.main(a, "Take it off", v -> {
@@ -78,7 +79,7 @@ final class DayOffDialog {
     /** "Plan your day?" with the three answers. {@code done} runs after the person has answered (and the planner, if wanted, was opened). */
     static void askPlan(final Activity a, final Runnable done) {
         final Glass.Sheet sheet = new Glass.Sheet(a, "Plan your day?",
-                "No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?").cancelable(false);
+                "No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?").icon(Glyph.CALENDAR).cancelable(false);
         android.widget.LinearLayout box = new android.widget.LinearLayout(a);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         box.addView(Glass.main(a, "Plan now", v -> {
@@ -115,7 +116,7 @@ final class DayOffDialog {
             labels.add("This evening, " + Routine.formatTime(18 * 60, h24));
             times.add(evening.toInstant().toEpochMilli());
         }
-        final Glass.Sheet sheet = new Glass.Sheet(a, "Ask me again", null).cancelable(false);
+        final Glass.Sheet sheet = new Glass.Sheet(a, "Ask me again", null).icon(Glyph.BELL).cancelable(false);
         android.widget.LinearLayout box = new android.widget.LinearLayout(a);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         for (int i = 0; i < labels.size(); i++) {

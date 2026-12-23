@@ -31,12 +31,13 @@ final class TourArt extends View {
 
     /** Sets the colours the art is drawn in: those of the theme in use. */
     private static void palette() {
-        Looks.Tok t = Looks.tok(Ui.look, true);   // the tour is always in the dark form of the theme
-        WHITE = t.ink; MUTED = t.muted; TEAL = t.accent; TEAL_DEEP = Looks.tok(Ui.look, false).accent;
+        Looks.Tok t = Looks.tok(Ui.look, Ui.night);
+        WHITE = t.ink; MUTED = t.muted; TEAL = t.accent; TEAL_DEEP = Ui.look == Looks.TWILIGHT ? t.now : t.tonal;
+        PHONE = DaySky.mix(t.surface, t.bg, 0.5f); RIM = t.tonal;
         PANEL = t.surface; PANEL2 = t.tonal;
         AMBER = 0xFFF2BC5B; BLUE = 0xFF7DA9C4; CORAL = 0xFFFB8D8D; LILAC = 0xFFB79BEA;
     }
-    private static final int PHONE = 0xFF000000;
+    private static int PHONE = 0xFF000000, RIM = 0x66FFFFFF;
 
     private int page;
     private final float d;
@@ -151,7 +152,7 @@ final class TourArt extends View {
         void phone(float cx, float top, float height) {
             float width = height * 0.52f;
             fill(cx - width / 2, top, cx + width / 2, top + height, 16 * d, PHONE);
-            outline(cx - width / 2, top, cx + width / 2, top + height, 16 * d, 0x66FFFFFF, 1.5f * d);
+            outline(cx - width / 2, top, cx + width / 2, top + height, 16 * d, RIM, 5 * d);
         }
 
         /** A small bell centred on (x, y). */
@@ -211,7 +212,7 @@ final class TourArt extends View {
             phone(cx, top, ph);
             float pw = ph * 0.52f, x = cx - pw / 2 + pw * 0.1f;
             text("Search apps", x, top + ph * 0.11f, pw * 0.085f, MUTED, 0, false, false);
-            line(x, top + ph * 0.135f, cx + pw / 2 - pw * 0.2f, top + ph * 0.135f, 0x44FFFFFF, 1.2f * d);
+            line(x, top + ph * 0.135f, cx + pw / 2 - pw * 0.2f, top + ph * 0.135f, DaySky.alpha(WHITE, 0.27f), 1.2f * d);
             String[] names = {"Books", "Calculator", "Calendar", "Camera", "Clock", "Contacts", "Drive"};
             for (int i = 0; i < names.length; i++) {
                 text(names[i], x, top + ph * 0.23f + i * ph * 0.095f, pw * 0.085f, WHITE, 0, false, false);
@@ -231,7 +232,7 @@ final class TourArt extends View {
             float cx = w / 2, cy = h / 2;
             float pw = Math.min(w, h) * 0.34f, ph = pw * 1.5f;
             fill(cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2, 12 * d, PHONE);
-            outline(cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2, 12 * d, 0x66FFFFFF, 1.5f * d);
+            outline(cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2, 12 * d, RIM, 5 * d);
             text("10:42", cx, cy + pw * 0.08f, pw * 0.3f, WHITE, 1, false, true);
             float gap = 10 * d;
             // up

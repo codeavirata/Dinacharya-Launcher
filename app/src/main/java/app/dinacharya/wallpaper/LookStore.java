@@ -9,7 +9,7 @@ final class LookStore {
     static final String K_DESIGN = "look_design", K_MODE = "look_mode", K_KEPT = "look_kept", K_NEWS = "look_news";
     static final String BACKUP_FILE = "prefs/look.txt";
 
-    private static Typeface poppins;
+    private static Typeface poppins, poppinsText, poppinsBold;
 
     private LookStore() {
     }
@@ -25,6 +25,7 @@ final class LookStore {
                 SharedPreferences.Editor e = p.edit();
                 if (p.getBoolean(SetupActivity.PREF_SETUP_DONE, false)) {
                     e.putInt(K_DESIGN, Looks.TWILIGHT).putInt(K_MODE, Looks.modeFromOld(p.getInt("app_colours", 4))).putBoolean(K_KEPT, true).putBoolean(K_NEWS, true);
+                    if (!p.contains(DaySky.K_STYLE)) e.putInt(DaySky.K_STYLE, DaySky.FLUID);   // the home screen they had stays the one they see
                 } else {
                     e.putInt(K_DESIGN, Looks.SUNRISE).putInt(K_MODE, Looks.AUTO);
                 }
@@ -97,9 +98,26 @@ final class LookStore {
     static void loadType(Context c) {
         try {
             poppins = Typeface.createFromAsset(c.getAssets(), "fonts/Poppins-Medium.ttf");
+            poppinsText = Typeface.createFromAsset(c.getAssets(), "fonts/Poppins-Regular.ttf");
+            poppinsBold = Typeface.createFromAsset(c.getAssets(), "fonts/Poppins-SemiBold.ttf");
         } catch (RuntimeException e) {
             CrashLog.note(c, "typeface", e);
         }
+    }
+
+    /** The typeface of ordinary words in a theme, plain or a little heavier: Poppins in Sunrise, the phone's own in the others. */
+    static Typeface words(int design, boolean medium) {
+        if (design == Looks.SUNRISE) {
+            Typeface t = medium ? poppins : poppinsText;
+            if (t != null) return t;
+        }
+        return Typeface.create(medium ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL);
+    }
+
+    /** The heaviest of a theme, for the one name a screen is about. */
+    static Typeface strong(int design) {
+        if (design == Looks.SUNRISE && poppinsBold != null) return poppinsBold;
+        return Typeface.create("sans-serif-medium", Typeface.NORMAL);
     }
 
     /** The typeface of headings and large numbers in a theme: Poppins in Sunrise, the phone's own in Clean, and its light one in Twilight. */

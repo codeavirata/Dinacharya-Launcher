@@ -22,6 +22,14 @@ final class LookBackdrop extends Drawable {
     private boolean bright;
     private android.view.View part;
 
+    private boolean blue;
+
+    /** The night of Twilight, for the bedtime question: the same light and rings in a deep blue. */
+    LookBackdrop night() {
+        blue = true;
+        return this;
+    }
+
     /** For a view that covers a part of the window: its piece of the picture, so that it runs on under the bars of the phone. */
     LookBackdrop within(android.view.View v) {
         part = v;
@@ -53,7 +61,8 @@ final class LookBackdrop extends Drawable {
         c.clipRect(getBounds());
         c.translate(getBounds().left - dx, getBounds().top - dy);
         c.scale(k, k);
-        if (bright && design == Looks.SUNRISE && !dark) scene.morning(c, DaySky.W, h / k);
+        if (bright && design == Looks.SUNRISE) scene.morning(c, DaySky.W, h / k, dark);
+        else if (blue && design == Looks.TWILIGHT) scene.night(c, DaySky.W, h / k, dark);
         else scene.draw(c, DaySky.W, h / k, design, dark, 0f, 0f);
         c.restoreToCount(save);
     }
