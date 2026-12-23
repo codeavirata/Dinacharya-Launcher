@@ -102,6 +102,34 @@ final class PosterRenderer {
         p.setShader(null);
     }
 
+    /** How many slots the older looks show on the lock screen: the one going on and the next ones, at a size that can be read. */
+    private static final int LOCK_ROWS = 7;
+
+    /** The part of the day that is shown under the clock of a locked phone. */
+    private static Routine.Schedule lockedDay(Routine.Schedule sc, int cur, int tt) {
+        final int n = sc.slots.size();
+        int from = cur;
+        if (from < 0) {
+            from = Math.max(0, n - 1);
+            for (int i = 0; i < n; i++) {
+                if (sc.slots.get(i).start > tt) {
+                    from = i;
+                    break;
+                }
+            }
+        }
+        Routine.Schedule out = new Routine.Schedule();
+        out.start = sc.start;
+        out.total = sc.total;
+        out.mode = sc.mode;
+        out.firstTaskStart = sc.firstTaskStart;
+        out.bedStart = sc.bedStart;
+        out.hasSleep = sc.hasSleep;
+        System.arraycopy(sc.byKind, 0, out.byKind, 0, out.byKind.length);
+        for (int i = from; i < Math.min(n, from + LOCK_ROWS); i++) out.slots.add(sc.slots.get(i));
+        return out;
+    }
+
     /** Blends colour a toward colour b: 0 gives a, 1 gives b. */
     private static int mix(int a, int b, float f) {
         int r = Math.round(((a >> 16) & 255) * (1 - f) + ((b >> 16) & 255) * f);
@@ -556,6 +584,11 @@ final class PosterRenderer {
         if (Routine.hasQuiet(sc)) {   // the hidden Free time of an empty day is not a row: the day is drawn without it
             cur = Routine.visibleIndex(sc, cur);
             sc = Routine.withoutQuiet(sc);
+        }
+        if (lockTop > 0f) {
+            int now = cur;
+            cur = cur >= 0 ? 0 : -1;
+            sc = lockedDay(sc, now, tt);
         }
         int n = sc.slots.size();
         if (n == 0) return listTop;
@@ -2624,6 +2657,11 @@ final class PosterRenderer {
         if (Routine.hasQuiet(sc)) {   // the hidden Free time of an empty day is not a row: the day is drawn without it
             cur = Routine.visibleIndex(sc, cur);
             sc = Routine.withoutQuiet(sc);
+        }
+        if (lockTop > 0f) {
+            int now = cur;
+            cur = cur >= 0 ? 0 : -1;
+            sc = lockedDay(sc, now, tt);
         }
         int n = sc.slots.size();
         skyEnd = listTop;
