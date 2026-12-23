@@ -28,7 +28,7 @@ public class PosterWallpaperService extends WallpaperService {
 
     /** The home screen has the person's attention, which it never has under a lock screen: the phone is unlocked, whatever else says so later. */
     static void homeSeen() {
-        
+        for (PosterEngine e : new java.util.ArrayList<>(UP)) e.safe("home seen", e::unlocked);
     }
 
     @Override
@@ -155,7 +155,7 @@ public class PosterWallpaperService extends WallpaperService {
                 f.addAction(Intent.ACTION_DATE_CHANGED);
                 f.addAction(Intent.ACTION_SCREEN_OFF);
                 f.addAction(Intent.ACTION_SCREEN_ON);
-                //   // unlocked: the poster of the home screen, with its own clock
+                f.addAction(Intent.ACTION_USER_PRESENT);   // unlocked: the poster of the home screen, with its own clock
                 if (Build.VERSION.SDK_INT >= 33) {
                     registerReceiver(clockChanged, f, Context.RECEIVER_NOT_EXPORTED);
                 } else {
@@ -194,7 +194,7 @@ public class PosterWallpaperService extends WallpaperService {
         @Override
         public android.os.Bundle onCommand(String action, int x, int y, int z, android.os.Bundle extras, boolean resultRequested) {
             safe("command", () -> {
-                if ("none".equals(action)) {
+                if ("android.wallpaper.keyguardgoingaway".equals(action)) {
                     unlocked();
                 } else if ("android.wallpaper.goingtosleep".equals(action)) unlocked = false;
             });
