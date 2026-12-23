@@ -18,7 +18,7 @@ public class DaySkyTest {
                 && DaySky.NAMES[0].equals("Timeline") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic")
                 && DaySky.NAMES[3].equals("Fluid Horizon") && DaySky.NAMES[4].equals("Fluid Horizon \u00B7 Sun arc"));
         ok("both Fluid Horizon looks are one name under their picture, told apart by the line below it", DaySky.tileName(DaySky.FLUID).equals("Fluid Horizon")
-                && DaySky.tileName(DaySky.FLUID_SUN).equals("Fluid Horizon") && DaySky.SUB[DaySky.FLUID].equals("Timeline")
+                && DaySky.tileName(DaySky.FLUID_SUN).equals("Fluid Horizon") && DaySky.SUB[DaySky.FLUID].equals("Day line")
                 && DaySky.SUB[DaySky.FLUID_SUN].equals("Sun arc") && DaySky.tileName(DaySky.DAY).equals("Day sky") && DaySky.SUB[DaySky.DAY].isEmpty());
         ok("both are Fluid looks and no other is", DaySky.isFluid(DaySky.FLUID) && DaySky.isFluid(DaySky.FLUID_SUN) && !DaySky.isFluid(DaySky.SIMPLE)
                 && !DaySky.isFluid(DaySky.DAY) && !DaySky.isFluid(DaySky.SCENIC) && !DaySky.isFluid(-1) && !DaySky.isFluid(9));
