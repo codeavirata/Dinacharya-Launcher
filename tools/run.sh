@@ -18,5 +18,6 @@ lk() { kprefs "$base$(T $2 $3 "$(D $4)$5")"; lock; shot $1 1; }
 todo="<string name=\"todos\">2026-11-27&#9;S6&#9;0&#9;Read chapter 4&#10;2026-11-27&#9;S6&#9;1&#9;Note the articles&#10;</string>"
 adb shell settings put secure lock_screen_show_notifications 0
 adb shell input keyevent 3; sleep 3
-lk lk_flat 1 1 0; lk lk_day 1 1 1; lk lk_scen 1 1 2; lk lk_sun 1 1 4 "$todo"; lk lk_c 1 1 5; lk lk_s 0 1 5; lk lk_flatd 1 2 0
-at 1950; lk lk_eve 1 1 0; at 2233; lk lk_sleep 1 0 5
+adb shell settings put secure lock_screen_show_notifications 1
+frames() { adb shell input swipe 540 1900 540 400 150; for n in 1 2 3 4 5 6; do shot $1_$n 0; done; sleep 3; shot $1_end 0; }
+for look in "sun 1 1 4" "flat 1 1 0" "clean 1 1 5"; do set -- $look; nm=$1; kprefs "$base$(T $2 $3 "$(D $4)")"; adb shell input keyevent 3; sleep 2; shot ul_${nm}_home 0; lock; shot ul_${nm}_lock 1; frames ul_$nm; lock; shot ul_${nm}_lock2 1; frames ul_${nm}b; done
