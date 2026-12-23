@@ -23,6 +23,14 @@ import android.view.SurfaceHolder;
  */
 public class PosterWallpaperService extends WallpaperService {
 
+    /** The wallpapers that are up now, to be told when the home screen is seen. Used on the main thread only. */
+    private static final java.util.ArrayList<PosterEngine> UP = new java.util.ArrayList<>();
+
+    /** The home screen has the person's attention, which it never has under a lock screen: the phone is unlocked, whatever else says so later. */
+    static void homeSeen() {
+        for (PosterEngine e : new java.util.ArrayList<>(UP)) e.safe("home seen", e::unlocked);
+    }
+
     @Override
     public Engine onCreateEngine() {
         return new PosterEngine();
@@ -35,8 +43,42 @@ public class PosterWallpaperService extends WallpaperService {
         private final PosterRenderer renderer = new PosterRenderer();
         private boolean visible;
         private boolean receiverOn;
-        /** The phone said it is being unlocked: the home screen is drawn at once, before Android calls the phone unlocked. */
-        private boolean unlocking;
+        /**
+         * The phone was unlocked and has not gone to sleep since. Kept until then, because for a moment after unlocking some phones still answer
+         * that they are locked.
+         */
+        private boolean unlocked;
+        /** What was drawn last is the lock screen, without the clock of the poster. */
+        private boolean drawnLocked;
+        /** How often the wallpaper looks whether the lock screen is gone, while it is showing. */
+        private static final long LOCK_LOOK_MS = 300L;
+
+        /**
+         * While the lock screen is showing: looks a few times a second whether it is gone. Not every phone says so in time, and the home screen
+         * must not stay without its clock. It ends with the lock screen, or when the screen goes dark.
+         */
+        private final Runnable lockLook = new Runnable() {
+            @Override
+            public void run() {
+                safe("lock look", () -> {
+                    if (!visible || !drawnLocked) return;
+                    if (lockTop(Store.load(PosterWallpaperService.this)) <= 0f) redraw();
+                    else handler.postDelayed(this, LOCK_LOOK_MS);
+                });
+            }
+        };
+
+        private void redraw() {
+            drawFrame();
+            refreshScreen();
+            scheduleNext();
+        }
+
+        /** The phone is unlocked (or about to be): the home screen, with its clock, from now until the screen goes off. */
+        private void unlocked() {
+            unlocked = true;
+            if (drawnLocked) redraw();
+        }
         private int width;
         private int height;
         /** The screens this engine draws for when it is the real wallpaper (0 in a preview). */
@@ -81,11 +123,12 @@ public class PosterWallpaperService extends WallpaperService {
             public void onReceive(Context context, Intent intent) {
                 safe("clock", () -> {
                     String what = intent == null ? null : intent.getAction();
-                    if (Intent.ACTION_SCREEN_OFF.equals(what) || Intent.ACTION_USER_PRESENT.equals(what)) unlocking = false;
-                    if (Intent.ACTION_SCREEN_OFF.equals(what)) return;   // drawn when the screen comes back
-                    drawFrame();
-                    refreshScreen();
-                    scheduleNext();
+                    if (Intent.ACTION_USER_PRESENT.equals(what)) unlocked = true;
+                    if (Intent.ACTION_SCREEN_OFF.equals(what)) {
+                        unlocked = false;
+                        if (!visible) return;   // drawn when the screen comes back
+                    }
+                    redraw();
                 });
             }
         };
@@ -103,6 +146,7 @@ public class PosterWallpaperService extends WallpaperService {
         public void onCreate(SurfaceHolder holder) {
             super.onCreate(holder);
             safe("start", () -> {
+                if (!isPreview()) UP.add(this);
                 setTouchEventsEnabled(false);
                 Store.prefs(PosterWallpaperService.this).registerOnSharedPreferenceChangeListener(this);
                 IntentFilter f = new IntentFilter();
@@ -132,6 +176,16 @@ public class PosterWallpaperService extends WallpaperService {
             }
         }
 
+        /**
+         * The screens the other wallpapers that are up draw for. When Android starts the wallpaper again, the new one can be up before the old
+         * one is told to stop; the old one must not take the note away that the new one is there.
+         */
+        private int othersScreens() {
+            int all = 0;
+            for (PosterEngine e : UP) if (e != this) all |= e.screens;
+            return all;
+        }
+
         /** The home screen, the lock screen or both (older phones cannot say, so the home screen is assumed). */
         private int currentScreens() {
             int f = 0;
@@ -151,9 +205,8 @@ public class PosterWallpaperService extends WallpaperService {
         public android.os.Bundle onCommand(String action, int x, int y, int z, android.os.Bundle extras, boolean resultRequested) {
             safe("command", () -> {
                 if ("android.wallpaper.keyguardgoingaway".equals(action)) {
-                    unlocking = true;
-                    drawFrame();
-                } else if ("android.wallpaper.goingtosleep".equals(action)) unlocking = false;
+                    unlocked();
+                } else if ("android.wallpaper.goingtosleep".equals(action)) unlocked = false;
             });
             return super.onCommand(action, x, y, z, extras, resultRequested);
         }
@@ -170,11 +223,9 @@ public class PosterWallpaperService extends WallpaperService {
                 }
             }
             if (f == WallpaperSetup.HOME) return 0f;   // the lock screen has a wallpaper of its own
-            if (f != WallpaperSetup.LOCK) {
-                if (unlocking) return 0f;
-                android.app.KeyguardManager k = (android.app.KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
-                if (k == null || !k.isKeyguardLocked()) return 0f;
-            }
+            if (unlocked) return 0f;
+            android.app.KeyguardManager k = (android.app.KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+            if (k == null || !k.isKeyguardLocked()) return 0f;
             return r.lockPct / 100f;
         }
 
@@ -184,16 +235,17 @@ public class PosterWallpaperService extends WallpaperService {
             safe("screens changed", () -> {
                 if (isPreview()) return;
                 int now = currentScreens();
-                WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, now);
+                WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, now | othersScreens());
                 screens = now;
             });
         }
 
         @Override
         public void onDestroy() {
+            UP.remove(this);
             safe("stop", () -> {
                 if (screens != 0) {
-                    WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, 0);
+                    WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, othersScreens());
                     screens = 0;
                 }
                 handler.removeCallbacksAndMessages(null);
@@ -219,6 +271,7 @@ public class PosterWallpaperService extends WallpaperService {
                 } else {
                     handler.removeCallbacks(tick);
                     handler.removeCallbacks(anim);
+                    handler.removeCallbacks(lockLook);
                     sleepArt.release();   // its pictures are rebuilt in a moment when the screen comes back
                     calm.release();
                 }
@@ -238,6 +291,7 @@ public class PosterWallpaperService extends WallpaperService {
             visible = false;
             handler.removeCallbacks(tick);
             handler.removeCallbacks(anim);
+            handler.removeCallbacks(lockLook);
             sleepArt.release();
             super.onSurfaceDestroyed(holder);
         }
@@ -326,6 +380,9 @@ public class PosterWallpaperService extends WallpaperService {
             if (sleep == null) sleepArt.release();
             final float lock = lockTop(Store.load(PosterWallpaperService.this));
             sleepArt.lockTop = lock;
+            drawnLocked = lock > 0f;
+            handler.removeCallbacks(lockLook);
+            if (drawnLocked && visible) handler.postDelayed(lockLook, LOCK_LOOK_MS);
             SurfaceHolder holder = getSurfaceHolder();
             Canvas canvas = null;
             try {
