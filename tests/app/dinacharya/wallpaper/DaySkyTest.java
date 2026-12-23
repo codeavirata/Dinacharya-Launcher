@@ -15,7 +15,7 @@ public class DaySkyTest {
                 && DaySky.ORDER[1] == DaySky.SIMPLE && DaySky.ORDER[2] == DaySky.FLUID && DaySky.ORDER[3] == DaySky.FLUID_SUN
                 && DaySky.ORDER[4] == DaySky.DAY && DaySky.ORDER[5] == DaySky.SCENIC);
         ok("each choice has a name and a line about it", DaySky.NAMES.length == 6 && DaySky.BLURBS.length == 6 && DaySky.SUB.length == 6
-                && DaySky.NAMES[0].equals("Simple") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic")
+                && DaySky.NAMES[0].equals("Timeline") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic")
                 && DaySky.NAMES[3].equals("Fluid Horizon") && DaySky.NAMES[4].equals("Fluid Horizon \u00B7 Sun arc"));
         ok("both Fluid Horizon looks are one name under their picture, told apart by the line below it", DaySky.tileName(DaySky.FLUID).equals("Fluid Horizon")
                 && DaySky.tileName(DaySky.FLUID_SUN).equals("Fluid Horizon") && DaySky.SUB[DaySky.FLUID].equals("Timeline")
@@ -25,7 +25,7 @@ public class DaySkyTest {
         ok("the sun arc look is free", DaySky.item(DaySky.FLUID_SUN) == DayPass.NONE && DaySky.allowed(DaySky.FLUID_SUN, false, false));
         ok("a saved sun arc look is kept when no pass is held", DaySky.effective(DaySky.FLUID_SUN, false, false) == DaySky.FLUID_SUN);
         ok("Fluid Horizon is free", DaySky.item(DaySky.FLUID) == DayPass.NONE && DaySky.allowed(DaySky.FLUID, false, false));
-        ok("Simple is free", DaySky.item(DaySky.SIMPLE) == DayPass.NONE && DaySky.allowed(DaySky.SIMPLE, false, false));
+        ok("Timeline (once called Simple) is free", DaySky.item(DaySky.SIMPLE) == DayPass.NONE && DaySky.allowed(DaySky.SIMPLE, false, false));
         ok("Day sky is the Day sky item and Scenic the Scenic item", DaySky.item(DaySky.DAY) == DayPass.DAY_SKY
                 && DaySky.item(DaySky.SCENIC) == DayPass.DAY_SCENIC);
         ok("Day sky needs its own item", !DaySky.allowed(DaySky.DAY, false, true) && DaySky.allowed(DaySky.DAY, true, false));

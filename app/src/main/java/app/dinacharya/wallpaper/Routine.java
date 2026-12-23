@@ -404,6 +404,9 @@ public final class Routine {
     public int theme = THEME_DEFAULT;
     public boolean fmt24 = false;
     public int topPct = 8;
+    /** Where the day begins on the lock screen (a part of the height, in hundredths), under the clock of the phone; 0 draws the home screen there as it is. */
+    public int lockPct = LOCK_PCT;
+    public static final int LOCK_PCT = 34, LOCK_MIN = 20, LOCK_MAX = 60;
     public int bottomPct = 9;
     public boolean showClock = true;
     public boolean showScreen = true;
@@ -791,6 +794,7 @@ public final class Routine {
         theme = o.theme;
         fmt24 = o.fmt24;
         topPct = o.topPct;
+        lockPct = o.lockPct;
         bottomPct = o.bottomPct;
         showClock = o.showClock;
         showScreen = o.showScreen;
@@ -1093,6 +1097,7 @@ public final class Routine {
         sb.append("theme=").append(theme).append('\n');
         sb.append("fmt24=").append(fmt24 ? 1 : 0).append('\n');
         sb.append("top=").append(topPct).append('\n');
+        if (lockPct != LOCK_PCT) sb.append("lock=").append(lockPct).append('\n');
         sb.append("bottom=").append(bottomPct).append('\n');
         sb.append("clock=").append(showClock ? 1 : 0).append('\n');
         sb.append("screen=").append(showScreen ? 1 : 0).append('\n');
@@ -1321,6 +1326,7 @@ public final class Routine {
                 case "subs": r.subs.clear(); legacySubs = v < 2; break;   // the list that follows is the whole list
                 case "fmt24": r.fmt24 = v == 1; break;
                 case "top": r.topPct = clamp(v, 0, 35); break;
+                case "lock": r.lockPct = v <= 0 ? 0 : clamp(v, LOCK_MIN, LOCK_MAX); break;
                 case "bottom": r.bottomPct = clamp(v, 0, 35); break;
                 case "clock": r.showClock = v == 1; break;
                 case "screen": r.showScreen = v == 1; break;
@@ -1480,6 +1486,7 @@ public final class Routine {
         r.theme = theme;
         r.fmt24 = fmt24;
         r.topPct = topPct;
+        r.lockPct = lockPct;
         r.bottomPct = bottomPct;
         r.showClock = showClock;
         r.showScreen = showScreen;

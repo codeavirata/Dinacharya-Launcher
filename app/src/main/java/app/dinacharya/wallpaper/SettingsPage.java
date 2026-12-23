@@ -484,8 +484,10 @@ final class SettingsPage extends Page {
         LinearLayout space = Ui.modern ? quiet(displayBox, "Spacing", 28) : Ui.section(a, displayBox, "Spacing", null);
         addSlider(space, "Space at top", r.topPct, true);
         addSlider(space, "Space at bottom", r.bottomPct, false);
-        space.addView(Ui.label(a, "Add top space if your lock screen shows a big clock, and bottom space for the app dock.",
+        space.addView(Ui.label(a, "Top space moves the clock and your day down. Bottom space leaves room for the app dock.",
                 12, Ui.MUTED, false), Ui.wide(a, 4));
+
+        lockPart(Ui.modern ? quiet(displayBox, "On the lock screen", 28) : Ui.section(a, displayBox, "On the lock screen", null), r);
 
         // ---- Sleep screen
         new SleepPicker(a, Ui.modern ? quiet(sleepBox, null, 8) : Ui.section(a, sleepBox, "Sleep screen", null));
@@ -749,6 +751,70 @@ final class SettingsPage extends Page {
                 });
                 swatchBox.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             }
+    }
+
+    private PosterView lockView;
+
+    /** The lock screen: whether the poster makes room for the clock of the phone there, how much, and a small picture of it. */
+    private void lockPart(LinearLayout box, final Routine r) {
+        final LinearLayout more = new LinearLayout(a);
+        more.setOrientation(LinearLayout.VERTICAL);
+        box.addView(Ui.toggle(a, "Make room for the phone's clock", r.lockPct > 0, (b, on) -> {
+            r.lockPct = on ? Routine.LOCK_PCT : 0;
+            a.persist();
+            more.setVisibility(on ? View.VISIBLE : View.GONE);
+            if (on) fillLock(more, r);
+            a.previewChanged();
+        }), Ui.wide(a, 4));
+        box.addView(Ui.label(a, "While your phone is locked, its own clock stands over your day. The clock and date of Dinacharya are then left out, and your day begins lower.",
+                12, Ui.MUTED, false), Ui.wide(a, 2));
+        box.addView(more, Ui.wide(a, 0));
+        more.setVisibility(r.lockPct > 0 ? View.VISIBLE : View.GONE);
+        if (r.lockPct > 0) fillLock(more, r);
+    }
+
+    private void fillLock(LinearLayout more, final Routine r) {
+        more.removeAllViews();
+        final String name = "Where your day begins";
+        final TextView t = Ui.label(a, Lang.tr(name) + ": " + r.lockPct + "%", 14, Ui.INK, false);
+        more.addView(t, Ui.wrap(a, 12));
+        SeekBar sb = new SeekBar(a);
+        sb.setMax(Routine.LOCK_MAX - Routine.LOCK_MIN);
+        sb.setProgress(r.lockPct - Routine.LOCK_MIN);
+        sb.setContentDescription(Lang.tr(name));
+        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (!fromUser) return;
+                a.routine().lockPct = Routine.LOCK_MIN + progress;
+                t.setText(Lang.tr(name) + ": " + (Routine.LOCK_MIN + progress) + "%");
+                a.persistSoon();
+                a.previewChanged();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+        more.addView(sb, Ui.wide(a, 2));
+        if (lockView == null) {
+            lockView = new PosterView(a);
+            lockView.setLockPicture(true);
+            lockView.setContentDescription(Lang.tr("Your lock screen"));
+            a.registerPreview(lockView);
+        }
+        if (lockView.getParent() != null) ((ViewGroup) lockView.getParent()).removeView(lockView);
+        DisplayMetrics dm = a.getResources().getDisplayMetrics();
+        int w = Math.min((int) (dm.widthPixels * 0.42f), a.dp(200));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(w, Math.round(w * Math.min(2.25f, dm.heightPixels / (float) dm.widthPixels)));
+        lp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+        lp.topMargin = a.dp(14);
+        lp.bottomMargin = a.dp(6);
+        more.addView(lockView, lp);
     }
 
     private void addSlider(LinearLayout card, final String name, int value, final boolean top) {

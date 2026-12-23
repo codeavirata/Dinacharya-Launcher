@@ -35,6 +35,8 @@ public class PosterWallpaperService extends WallpaperService {
         private final PosterRenderer renderer = new PosterRenderer();
         private boolean visible;
         private boolean receiverOn;
+        /** The phone said it is being unlocked: the home screen is drawn at once, before Android calls the phone unlocked. */
+        private boolean unlocking;
         private int width;
         private int height;
         /** The screens this engine draws for when it is the real wallpaper (0 in a preview). */
@@ -78,6 +80,9 @@ public class PosterWallpaperService extends WallpaperService {
             @Override
             public void onReceive(Context context, Intent intent) {
                 safe("clock", () -> {
+                    String what = intent == null ? null : intent.getAction();
+                    if (Intent.ACTION_SCREEN_OFF.equals(what) || Intent.ACTION_USER_PRESENT.equals(what)) unlocking = false;
+                    if (Intent.ACTION_SCREEN_OFF.equals(what)) return;   // drawn when the screen comes back
                     drawFrame();
                     refreshScreen();
                     scheduleNext();
@@ -104,6 +109,9 @@ public class PosterWallpaperService extends WallpaperService {
                 f.addAction(Intent.ACTION_TIME_CHANGED);
                 f.addAction(Intent.ACTION_TIMEZONE_CHANGED);
                 f.addAction(Intent.ACTION_DATE_CHANGED);
+                f.addAction(Intent.ACTION_SCREEN_OFF);
+                f.addAction(Intent.ACTION_SCREEN_ON);
+                f.addAction(Intent.ACTION_USER_PRESENT);   // unlocked: the poster of the home screen, with its own clock
                 if (Build.VERSION.SDK_INT >= 33) {
                     registerReceiver(clockChanged, f, Context.RECEIVER_NOT_EXPORTED);
                 } else {
@@ -136,6 +144,38 @@ public class PosterWallpaperService extends WallpaperService {
             }
             f &= WallpaperSetup.HOME | WallpaperSetup.LOCK;
             return f == 0 ? WallpaperSetup.HOME : f;
+        }
+
+        /** Android tells a wallpaper that the lock screen is going away, or that the phone goes to sleep, a moment before it does. */
+        @Override
+        public android.os.Bundle onCommand(String action, int x, int y, int z, android.os.Bundle extras, boolean resultRequested) {
+            safe("command", () -> {
+                if ("android.wallpaper.keyguardgoingaway".equals(action)) {
+                    unlocking = true;
+                    drawFrame();
+                } else if ("android.wallpaper.goingtosleep".equals(action)) unlocking = false;
+            });
+            return super.onCommand(action, x, y, z, extras, resultRequested);
+        }
+
+        /** Where the day begins now (see {@link PosterRenderer#lockTop}): under the clock of the phone while it is locked, 0 on the home screen. */
+        private float lockTop(Routine r) {
+            if (r.lockPct <= 0 || isPreview()) return 0f;
+            int f = 0;
+            if (Build.VERSION.SDK_INT >= 34) {
+                try {
+                    f = getWallpaperFlags() & (WallpaperSetup.HOME | WallpaperSetup.LOCK);
+                } catch (RuntimeException ignored) {
+                    f = 0;
+                }
+            }
+            if (f == WallpaperSetup.HOME) return 0f;   // the lock screen has a wallpaper of its own
+            if (f != WallpaperSetup.LOCK) {
+                if (unlocking) return 0f;
+                android.app.KeyguardManager k = (android.app.KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+                if (k == null || !k.isKeyguardLocked()) return 0f;
+            }
+            return r.lockPct / 100f;
         }
 
         @Override
@@ -284,6 +324,8 @@ public class PosterWallpaperService extends WallpaperService {
             sleep = simple || clock < sleepOffUntil ? null : SleepScreen.now(PosterWallpaperService.this, clock);
             sleepAnimates = sleep != null && SleepScreen.animates(PosterWallpaperService.this);
             if (sleep == null) sleepArt.release();
+            final float lock = lockTop(Store.load(PosterWallpaperService.this));
+            sleepArt.lockTop = lock;
             SurfaceHolder holder = getSurfaceHolder();
             Canvas canvas = null;
             try {
@@ -292,11 +334,12 @@ public class PosterWallpaperService extends WallpaperService {
                 // another theme, another look) can ever show through, whatever a look draws on top.
                 if (canvas != null) canvas.drawColor(0xFF000000);
                 if (canvas != null && simple) {
-                    calm.draw(canvas, width, height, PosterWallpaperService.this, System.currentTimeMillis(), true);
+                    calm.draw(canvas, width, height, PosterWallpaperService.this, System.currentTimeMillis(), lock <= 0f);
                 } else if (canvas != null && !drawSleep(canvas, clock)) {
                     Routine r = Store.load(PosterWallpaperService.this);
                     long now = System.currentTimeMillis();
                     DayBackground.dress(PosterWallpaperService.this, renderer);
+                    renderer.lockTop = lock;
                     renderer.drawLive(canvas, width, height, r, Store.overrides(PosterWallpaperService.this, r), now,
                             Store.zone(), LookStore.dark(PosterWallpaperService.this), r.showScreen ? ScreenTime.last : null,
                             Store.posterExtras(PosterWallpaperService.this, r));
