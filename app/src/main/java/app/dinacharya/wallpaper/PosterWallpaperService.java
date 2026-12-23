@@ -176,6 +176,16 @@ public class PosterWallpaperService extends WallpaperService {
             }
         }
 
+        /**
+         * The screens the other wallpapers that are up draw for. When Android starts the wallpaper again, the new one can be up before the old
+         * one is told to stop; the old one must not take the note away that the new one is there.
+         */
+        private int othersScreens() {
+            int all = 0;
+            for (PosterEngine e : UP) if (e != this) all |= e.screens;
+            return all;
+        }
+
         /** The home screen, the lock screen or both (older phones cannot say, so the home screen is assumed). */
         private int currentScreens() {
             int f = 0;
@@ -225,7 +235,7 @@ public class PosterWallpaperService extends WallpaperService {
             safe("screens changed", () -> {
                 if (isPreview()) return;
                 int now = currentScreens();
-                WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, now);
+                WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, now | othersScreens());
                 screens = now;
             });
         }
@@ -235,7 +245,7 @@ public class PosterWallpaperService extends WallpaperService {
             UP.remove(this);
             safe("stop", () -> {
                 if (screens != 0) {
-                    WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, 0);
+                    WallpaperSetup.engineScreens(PosterWallpaperService.this, screens, othersScreens());
                     screens = 0;
                 }
                 handler.removeCallbacksAndMessages(null);
