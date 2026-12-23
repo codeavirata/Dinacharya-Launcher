@@ -448,9 +448,10 @@ public class LauncherActivity extends LangActivity {
         root.setBackgroundColor(ours ? 0x00000000 : th.bg);
         if (wallPill != null) {
             boolean setupDone = Store.prefs(this).getBoolean(SetupActivity.PREF_SETUP_DONE, false);
-            wallPill.setVisibility(setupDone && WallpaperWatch.needsAttention(st) ? View.VISIBLE : View.GONE);
+            wallWanted = setupDone && WallpaperWatch.needsAttention(st);
             if (Modes.simple(this)) wallPill.setText(st == WallpaperWatch.LOST ? "Bring back your wallpaper" : "Set your wallpaper");
             else wallPill.setText(st == WallpaperWatch.LOST ? "Bring back your day wallpaper" : "Set your day wallpaper");
+            onePill();
         }
         // Just started, or just confirmed: Android may still be putting it in place, so look once more a moment later.
         long again = WallpaperSetup.checkAgainMs(this);
@@ -498,14 +499,14 @@ public class LauncherActivity extends LangActivity {
         home.setOrientation(LinearLayout.VERTICAL);
         int side = dp(28);
         // Small and low, so the poster stays visible: the day fills the screen down to its last slot.
-        home.setPadding(side, dp(24), side, dp(6));
+        home.setPadding(side, dp(24), side, dp(14));
         quiet = Modes.quietHome(this);
         names = null;
         if (quiet) buildNames();
         else home.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
         wallPill = chip("Bring back your day wallpaper", 13, pillAccent());
-        wallPill.setPadding(dp(16), dp(9), dp(16), dp(9));
+        wallPill.setPadding(dp(18), dp(10), dp(18), dp(10));
         wallPill.setVisibility(View.GONE);
         wallPill.setOnClickListener(v -> {
             Store.prefs(this).edit().putLong(PREF_WALL_ASKED, System.currentTimeMillis()).apply();
@@ -517,7 +518,7 @@ public class LauncherActivity extends LangActivity {
         home.addView(wallPill, wp);
 
         lockPill = chip("Make your locks hold everywhere", 13, pillAccent());
-        lockPill.setPadding(dp(16), dp(9), dp(16), dp(9));
+        lockPill.setPadding(dp(18), dp(10), dp(18), dp(10));
         lockPill.setVisibility(View.GONE);
         lockPill.setOnClickListener(v -> StrongMode.ask(this));
         LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -526,7 +527,7 @@ public class LauncherActivity extends LangActivity {
         home.addView(lockPill, lp2);
 
         defaultPill = chip("Make this your home app", 13, pillAccent());
-        defaultPill.setPadding(dp(16), dp(9), dp(16), dp(9));
+        defaultPill.setPadding(dp(18), dp(10), dp(18), dp(10));
         defaultPill.setOnClickListener(v -> {
             if (!HomeRole.isDefault(this)) HomeRole.request(this);
         });
@@ -735,11 +736,26 @@ public class LauncherActivity extends LangActivity {
         syncWallpaper();
         if (lockPill != null) {
             boolean setupDone = Store.prefs(this).getBoolean(SetupActivity.PREF_SETUP_DONE, false);
-            lockPill.setVisibility(setupDone && StrongMode.needsAttention(this) ? View.VISIBLE : View.GONE);
+            lockWanted = setupDone && StrongMode.needsAttention(this);
         }
-        // Only "make this your home app" is ever shown here; the wallpaper is asked for in the first-start setup.
-        defaultPill.setVisibility(HomeRole.isDefault(this) ? View.GONE : View.VISIBLE);
+        homeWanted = !HomeRole.isDefault(this);
+        onePill();
     }
+
+    /** Which of the buttons on the home screen still have something to ask. */
+    private boolean homeWanted, lockWanted, wallWanted;
+
+    /** One button at a time (the home app, then the locks, then the wallpaper), and the day ends above it, so no slot is ever covered. */
+    private void onePill() {
+        if (defaultPill == null || lockPill == null || wallPill == null) return;
+        defaultPill.setVisibility(homeWanted ? View.VISIBLE : View.GONE);
+        lockPill.setVisibility(!homeWanted && lockWanted ? View.VISIBLE : View.GONE);
+        wallPill.setVisibility(!homeWanted && !lockWanted && wallWanted ? View.VISIBLE : View.GONE);
+        if (posterView != null) posterView.setFootRoom(homeWanted || lockWanted || wallWanted ? PILL_ROOM : 0f);
+    }
+
+    /** The room the button on the home screen takes under the day, in the poster's own units (about a dp). */
+    private static final float PILL_ROOM = 40f;
 
     /** Works out which slot is running, for the focus rules and the log of paused apps. */
     private void refreshNow() {
@@ -1292,9 +1308,9 @@ public class LauncherActivity extends LangActivity {
         // See-through: the poster or wallpaper shows faintly behind the list, blurred where the phone can do it.
         if (drawerFluid) {
             // the window itself is blurred where the phone can (see applyDrawer), so the tint is lighter then; without it, the design's own fallback
-            d.setBackgroundColor(th.dark ? (drawerBlur ? 0xB30B1418 : 0xD90B1418) : (drawerBlur ? 0xB3F5F6F8 : 0xE6F5F6F8));
+            d.setBackgroundColor(th.dark ? (drawerBlur ? 0xE00B1418 : 0xF50B1418) : (drawerBlur ? 0xE6F5F6F8 : 0xF7F5F6F8));
         } else {
-            d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
+            d.setBackgroundColor(th.scrim(drawerBlur ? 0xE0 : 0xF5));
         }
         d.setClickable(true);
 
@@ -1553,7 +1569,7 @@ public class LauncherActivity extends LangActivity {
             label.setSingleLine(true);
             label.setEllipsize(TextUtils.TruncateAt.END);
             addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            tag = text("", 11f, th.text, false);
+            tag = text("", 12f, th.text, false);
             tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             tag.setPadding(dp(10), dp(4), dp(10), dp(4));
             tag.setVisibility(View.GONE);
@@ -1653,9 +1669,9 @@ public class LauncherActivity extends LangActivity {
         }
         float scale = 1f - 0.06f * p;
         if (posterView != null) {
-            posterView.setScaleX(scale);
-            posterView.setScaleY(scale);
-            posterView.setAlpha(1f - 0.45f * p);
+            posterView.setScaleX(1f + 0.03f * p);   // a little nearer, so its edges never show beside the list
+            posterView.setScaleY(1f + 0.03f * p);
+            posterView.setAlpha(1f - 0.85f * p);
         }
         if (home != null) {
             home.setScaleX(scale);

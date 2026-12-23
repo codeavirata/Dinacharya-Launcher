@@ -1172,7 +1172,7 @@ final class RoutinePage extends Page {
         TextView start = label("", 14, Ui.TEAL_DARK, true);
         start.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         start.setSingleLine(true);
-        TextView end = label("", 11, Ui.MUTED, false);
+        TextView end = label("", 12, Ui.MUTED, false);
         end.setTypeface(Typeface.MONOSPACE);
         end.setSingleLine(true);
         times.addView(start);
@@ -1269,8 +1269,8 @@ final class RoutinePage extends Page {
             return true;
         });
         minus.setContentDescription("5 minutes shorter. Hold for 30.");
-        l3.addView(minus, new LinearLayout.LayoutParams(dp(40), dp(40)));
-        LinearLayout.LayoutParams lenP = new LinearLayout.LayoutParams(dp(72), dp(40));
+        l3.addView(minus, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        LinearLayout.LayoutParams lenP = new LinearLayout.LayoutParams(dp(72), dp(44));
         lenP.leftMargin = dp(6);
         l3.addView(len, lenP);
         Button plus = Ui.iconButton(a, "+", Ui.INK, v -> stepMinutes(b, 5));
@@ -1300,7 +1300,7 @@ final class RoutinePage extends Page {
         // Line 4: Disciple mode and Monk mode for this slot (or follow what its activity type says).
         final TextView focus = label(focusLine(b), 13, Ui.INK, true);
         focus.setGravity(Gravity.CENTER_VERTICAL);
-        focus.setMinHeight(dp(40));
+        focus.setMinHeight(dp(48));
         focus.setPadding(dp(14), dp(6), dp(14), dp(6));
         focus.setBackground(Ui.pressable(a, Ui.SOFT, 0, 12, Ui.RIPPLE));
         focus.setContentDescription("Disciple mode and Monk mode for this slot. Tap to change.");
@@ -1383,8 +1383,8 @@ final class RoutinePage extends Page {
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         title.setPadding(0, dp(4), dp(4), 0);
         words.addView(title, new LinearLayout.LayoutParams(MATCH, WRAP));
-        final TextView meta = label("", 12, Ui.MUTED, false);
-        meta.setSingleLine(true);
+        final TextView meta = label("", 13, Ui.MUTED, false);
+        meta.setMaxLines(2);   // with large text the length goes to a second line and is never cut
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         meta.setFontFeatureSettings("tnum");
         words.addView(meta, new LinearLayout.LayoutParams(MATCH, WRAP));
@@ -1407,15 +1407,15 @@ final class RoutinePage extends Page {
             rebuildSoon();
         });
         alarm.setContentDescription(Lang.tr("Alarm when this slot starts"));
-        alarm.setMinHeight(dp(44));
+        alarm.setMinHeight(dp(48));
         if (index == 0) a.mark("alarm", alarm);   // for the guided walkthrough
-        LinearLayout.LayoutParams swp = new LinearLayout.LayoutParams(WRAP, dp(44));
+        LinearLayout.LayoutParams swp = new LinearLayout.LayoutParams(WRAP, dp(48));
         swp.leftMargin = dp(6);
         line.addView(alarm, swp);
 
         final Glyph chev = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
-        chev.setPadding(dp(8), dp(8), dp(8), dp(8));
-        line.addView(chev, new LinearLayout.LayoutParams(dp(40), dp(44)));
+        chev.setPadding(dp(11), dp(13), dp(11), dp(13));
+        line.addView(chev, new LinearLayout.LayoutParams(dp(44), dp(48)));
         card.addView(line, new LinearLayout.LayoutParams(MATCH, WRAP));
 
         if (b.note != null && !b.note.trim().isEmpty()) {

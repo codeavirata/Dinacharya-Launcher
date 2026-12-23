@@ -28,9 +28,9 @@ final class DayOffDialog {
         t.setBackground(Ui.pressable(a, Ui.SURFACE, Ui.TEAL, 17, Ui.RIPPLE));
         if (Ui.modern) {   // Fluid Horizon: a hairline pill with a calendar before the words
             t.setTextColor(Ui.INK);
-            t.setMinHeight(Ui.dp(a, 40));
+            t.setMinHeight(Ui.dp(a, 44));
             t.setPadding(Ui.dp(a, 14), Ui.dp(a, 6), Ui.dp(a, 16), Ui.dp(a, 6));
-            t.setBackground(Ui.pressable(a, 0, Ui.EDGE, 20, Ui.RIPPLE));
+            t.setBackground(Ui.pressable(a, 0, Ui.EDGE, 22, Ui.RIPPLE));
             t.setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph.drawable(a, Glyph.CALENDAR, Ui.INK, Ui.dp(a, 18)), null, null, null);
             t.setCompoundDrawablePadding(Ui.dp(a, 8));
         }

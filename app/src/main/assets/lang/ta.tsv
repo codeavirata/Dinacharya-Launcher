@@ -2807,3 +2807,120 @@ On the home screen, hold a name to change or rename it.	முகப்புத
 Choose an app	ஒரு ஆப்பைத் தேர்வுசெய்யவும்
 Change app	ஆப்பை மாற்று
 Leave it empty to use the app’s own name.	ஆப்பின் சொந்தப் பெயரைப் பயன்படுத்த இதைக் காலியாக விடவும்.
+Phone use {1}	ஃபோன் பயன்பாடு {1}
+Phone so far: {1}	இதுவரை ஃபோன்: {1}
+in {1}	{1} இல்
+{1} total	மொத்தம் {1}
+{1} group active	{1} குழு செயலில்
+{1} groups active	{1} குழுக்கள் செயலில்
+Before opening {1}	{1} திறக்கும் முன்
+Before opening {1} during {2}	{2} நேரத்தில் {1} திறக்கும் முன்
+Focus and locks	ஃபோகஸும் லாக்குகளும்
+Alarms and phone	அலாரங்களும் ஃபோனும்
+General	பொது
+Not set	அமைக்கப்படவில்லை
+Earn Pro	Pro பெறுங்கள்
+See Pro ›	Pro பார்க்க ›
+Goals, unlimited locks, themes & no ads	இலக்குகள், வரம்பற்ற லாக்குகள், தீம்கள், விளம்பரம் இல்லை
+Shortcuts & app list	குறுக்குவழிகளும் ஆப் பட்டியலும்
+Permissions & features	அனுமதிகளும் அம்சங்களும்
+Guided walkthrough	படிப்படியான அறிமுகம்
+Background	பின்னணி
+Display	காட்சி
+Sleep screen	உறக்கத் திரை
+Live preview	நேரடி முன்னோட்டம்
+Day sky	பகல் வானம்
+Scenic	இயற்கைக் காட்சி
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	அமைதியான அந்தி, மங்கிய கண்ணாடியில் உங்கள் நாள், ஓரத்தில் நாளில் நீங்கள் எங்கே இருக்கிறீர்கள் என்று காட்டும் 24 மணி நேரக் கோடு.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	அமைதியான அந்தி, நாள் முழுவதும் வளைவில் நகரும் சூரியன், அதன் கீழே கோட்டில் உங்கள் ஸ்லாட்கள்.
+A calm sky and hills that follow the sun through your day.	நாள் முழுவதும் சூரியனுடன் மாறும் அமைதியான வானமும் குன்றுகளும்.
+Mountains, forest and a lake, with your slots on frosted cards.	மலைகள், காடு, ஓர் ஏரி, மங்கிய அட்டைகளில் உங்கள் ஸ்லாட்கள்.
+Your day on a clean, flat design.	எளிய, தெளிவான வடிவமைப்பில் உங்கள் நாள்.
+Daily Score	நாளின் மதிப்பெண்
+Silence notifications and lock distracting apps	அறிவிப்புகளை அமைதியாக்கி, கவனம் சிதறடிக்கும் ஆப்களை லாக் செய்யுங்கள்
+Silence alerts & lock distracting apps	அறிவிப்புகளை அமைதியாக்கி, கவனம் சிதறடிக்கும் ஆப்களை லாக் செய்யுங்கள்
+Change plan for today	இன்றைய திட்டத்தை மாற்று
++ Add task	+ பணி சேர்
+Swap with which slot?	எந்த ஸ்லாட்டுடன் மாற்றுவது?
+Dashboard	டாஷ்போர்டு
+Paused	இடைநிறுத்தம்
+Search apps...	ஆப்களைத் தேடு...
+Uninstall	நிறுவல் நீக்கு
+App pauses	ஆப் இடைநிறுத்தங்கள்
+App list	ஆப் பட்டியல்
+Shortcut	குறுக்குவழி
+Library & Quiet	நூலகமும் அமைதியும்
+Library on	நூலகம் ஆன்
+Active	செயலில்
+Strict	கண்டிப்பு
+None set	எதுவும் அமைக்கவில்லை
+None yet	இன்னும் இல்லை
+Today's summary	இன்றைய சுருக்கம்
+No pauses so far today	இன்று இதுவரை இடைநிறுத்தம் இல்லை
+Manage boundaries, app limits, and quiet hours	எல்லைகள், ஆப் வரம்புகள், அமைதி நேரங்களை நிர்வகிக்கவும்
+Went back	திரும்பிச் சென்றீர்கள்
+Opened anyway	இருந்தும் திறந்தீர்கள்
+What is this?	இது என்ன?
++ Lock apps	+ ஆப்களை லாக் செய்
+Lock	லாக்
+Strict lock	கண்டிப்பான லாக்
+Mindful pause	விழிப்பான இடைநிறுத்தம்
+Take a slow breath	மெதுவாக ஒரு மூச்சு விடுங்கள்
+Solve a quick sum	ஒரு சிறு கூட்டலைச் செய்யுங்கள்
+Type it to open	திறக்க இதைத் தட்டச்சு செய்யுங்கள்
+Say why you are opening it	ஏன் திறக்கிறீர்கள் என்று சொல்லுங்கள்
+Go back to your day	உங்கள் நாளுக்குத் திரும்புங்கள்
+Strict locks cannot be broken until the slot ends.	ஸ்லாட் முடியும் வரை கண்டிப்பான லாக்குகளை உடைக்க முடியாது.
+Google Drive Backup	Google Drive காப்புப்பிரதி
+Back up now	இப்போது காப்புப்பிரதி எடு
+Backup settings	காப்புப்பிரதி அமைப்புகள்
+Private app space	ஆப்பின் தனிப்பட்ட இடம்
+Connected	இணைக்கப்பட்டது
+Last backup	கடைசி காப்புப்பிரதி
+Recover your routine, goals, and history	உங்கள் வழக்கம், இலக்குகள், வரலாற்றை மீட்டெடுங்கள்
+Automatic backups run in the background when the phone is online and the battery is not low.	ஃபோன் ஆன்லைனில் இருந்து பேட்டரி குறைவாக இல்லாதபோது காப்புப்பிரதி தானாகவே பின்னணியில் நடக்கும்.
+Tap Back up now to make the first one.	முதல் காப்புப்பிரதிக்கு “இப்போது காப்புப்பிரதி எடு” என்பதைத் தட்டுங்கள்.
+Unlock your full routine	உங்கள் முழு வழக்கத்தைத் திறக்கவும்
+Zero ads, unlimited routines, strict locks, goals & themes.	விளம்பரம் இல்லை, வரம்பற்ற வழக்கங்கள், கண்டிப்பான லாக்குகள், இலக்குகள், தீம்கள்.
+Lifetime	வாழ்நாள்
+Best value	சிறந்த மதிப்பு
+Billed monthly · Cancel anytime	மாதக் கட்டணம் · எப்போதும் ரத்து செய்யலாம்
+One-time payment · Own forever	ஒருமுறை கட்டணம் · என்றும் உங்களுடையது
+once	ஒருமுறை
+Try Pro free for 24 hours	24 மணி நேரம் Pro இலவசமாகப் பயன்படுத்துங்கள்
+Compare Free & Pro	இலவசம், Pro ஒப்பீடு
+Feature	அம்சம்
+Some	சில
+See every feature ›	எல்லா அம்சங்களையும் பார்க்க ›
+Pro feature	Pro அம்சம்
+Weekly, monthly and custom trends	வார, மாத மற்றும் விருப்ப காலப் போக்குகள்
+No days in this period yet	இந்தக் காலத்தில் இன்னும் நாட்கள் இல்லை
+The saved days	சேமித்த நாட்கள்
+Kept slots, and slots without an alarm, count as done.	கடைப்பிடித்த ஸ்லாட்களும் அலாரம் இல்லாத ஸ்லாட்களும் முடிந்ததாகக் கணக்கிடப்படும்.
+Nothing is counted yet. Time counts as the slots of your plan pass.	இன்னும் எதுவும் கணக்கிடப்படவில்லை. திட்டத்தின் ஸ்லாட்கள் கடக்கும்போது நேரம் கணக்கிடப்படும்.
+No app was used in this slot.	இந்த ஸ்லாட்டில் எந்த ஆப்பும் பயன்படுத்தப்படவில்லை.
+Weekday, weekend and one-time routines	வேலை நாள், வார இறுதி, ஒருமுறை வழக்கங்கள்
+Based on	எதன் அடிப்படையில்
+Create routine	வழக்கத்தை உருவாக்கு
+Empty day	காலி நாள்
+First task	முதல் பணி
+Repeat on	மீண்டும் வரும் நாட்கள்
+Recurring	தொடர்ச்சியாக
+One-time	ஒருமுறை
+Schedule	கால அட்டவணை
+Start of day settings	நாள் தொடக்க அமைப்புகள்
+Wake-up	எழுவது
+No alert	அறிவிப்பு இல்லை
++ New routine	+ புதிய வழக்கம்
+Add slots in Routine to plan this day	இந்த நாளைத் திட்டமிட வழக்கத்தில் ஸ்லாட்களைச் சேருங்கள்
+Rest well, the day is done	ஓய்வெடுங்கள், நாள் முடிந்தது
+Your day has just begun	உங்கள் நாள் இப்போதுதான் தொடங்கியது
+Day score	நாளின் மதிப்பெண்
+All your apps stay safe — swipe up anytime	உங்கள் எல்லா ஆப்களும் பாதுகாப்பாக இருக்கும் — எப்போதும் மேலே ஸ்வைப் செய்யுங்கள்
+Your routine stays private on your phone.	உங்கள் வழக்கம் உங்கள் ஃபோனிலேயே தனிப்பட்டதாக இருக்கும்.
+Switch back to your old home screen anytime.	எப்போது வேண்டுமானாலும் பழைய முகப்புத் திரைக்குத் திரும்பலாம்.
+No app clutter. Just your day.	ஆப் நெரிசல் இல்லை. உங்கள் நாள் மட்டும்.
+Choose what you want	உங்களுக்கு வேண்டியதைத் தேர்ந்தெடுங்கள்
+Home screen & wallpaper	முகப்புத் திரையும் வால்பேப்பரும்
+Pause & lock apps	ஆப் இடைநிறுத்தமும் லாக்கும்
+Phone use & app limits	ஃபோன் பயன்பாடும் ஆப் வரம்புகளும்

@@ -784,7 +784,7 @@ public class MainActivity extends LangActivity {
             Glyph g = new Glyph(this, TAB_ICONS[i], Ui.MUTED);
             pill.addView(g, new FrameLayout.LayoutParams(dp(HAIRLINE_BAR ? 22 : 24), dp(HAIRLINE_BAR ? 22 : 24), Gravity.CENTER));
             item.addView(pill, new LinearLayout.LayoutParams(dp(56), dp(HAIRLINE_BAR ? 28 : 30)));
-            TextView label = Ui.label(this, TAB_NAMES[i], 11.5f, Ui.MUTED, false);
+            TextView label = Ui.label(this, TAB_NAMES[i], 12, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
             item.addView(label, Ui.wrap(this, HAIRLINE_BAR ? 1 : 3));
             if (HAIRLINE_BAR) {   // the dot under the tab that is on

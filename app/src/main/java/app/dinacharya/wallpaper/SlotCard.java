@@ -240,9 +240,7 @@ final class SlotCard {
         sw.setChecked(lib);
         sw.setClickable(false);
         sw.setFocusable(false);
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        sw.setThumbTintList(new ColorStateList(states, new int[]{0xFFFFFFFF, dark ? 0xFFD2D2D6 : 0xFFFFFFFF}));
-        sw.setTrackTintList(new ColorStateList(states, new int[]{acc, dark ? 0x55FFFFFF : 0x33000000}));
+        Ui.dressSwitch(sw, acc, dark ? 0xFF04201C : 0xFFFFFFFF, ink2);
         libRow.addView(sw);
         libRow.setOnClickListener(v -> {
             host.close();

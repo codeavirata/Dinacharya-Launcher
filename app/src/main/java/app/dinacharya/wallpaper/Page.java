@@ -128,9 +128,9 @@ abstract class Page {
             Glyph q = new Glyph(a, Glyph.HELP, Ui.MUTED);
             q.setContentDescription(Lang.tr("What is this?"));
             q.setBackground(Ui.pressable(a, 0x00000000, 0, 22, Ui.RIPPLE));
-            q.setPadding(a.dp(6), a.dp(6), a.dp(6), a.dp(6));
+            q.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
             q.setOnClickListener(v -> new DBuilder(a).setTitle(big).setMessage(help).setPositiveButton("Got it", null).show());
-            row.addView(q, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
+            row.addView(q, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
             body.addView(row);
             if (small != null && !small.isEmpty()) body.addView(Ui.label(a, small, 14, Ui.MUTED, false), Ui.wide(a, 2));
             return;

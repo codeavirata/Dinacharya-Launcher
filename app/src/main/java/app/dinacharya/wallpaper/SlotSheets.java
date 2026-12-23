@@ -64,7 +64,7 @@ final class SlotSheets {
         final long endMs = saved.slotEndMs(ch.index);
         final Glass.Sheet sheet = new Glass.Sheet(a, "Adjust time", "“" + cur + "” ends at " + clock(endMs, h24) + ". Today only.");
         final int[] mode = {ch.canGrow() ? 0 : 1};   // 0 more time, 1 less time
-        final TextView from = Glass.eyebrow(a, "Take the time from", Glass.FAINT);
+        final TextView from = Glass.eyebrow(a, "Take the time from", Glass.MUTE);
         final Glass.Choices[] list = new Glass.Choices[1];
         final Glass.Stepper[] st = new Glass.Stepper[1];
         final TextView preview = Glass.note(a, "");
@@ -99,7 +99,7 @@ final class SlotSheets {
                 int most = mode[0] == 0 ? ch.maxGrow(o) : ch.maxShrink(o);
                 list[0].side(i, most >= SlotAdjust.STEP ? "up to " + most + " min" : "none");
             }
-            from.setText(Lang.tr(mode[0] == 0 ? "Take the time from" : "Give the time to").toUpperCase(java.util.Locale.ROOT));
+            from.setText(Lang.tr(mode[0] == 0 ? "Take the time from" : "Give the time to"));
         };
         list[0] = new Glass.Choices(a, i -> redraw.run());
         for (SlotAdjust.Option o : ch.others) {
@@ -246,7 +246,7 @@ final class SlotSheets {
         final Glass.Stepper fromLeft = new Glass.Stepper(a, Math.min(30, leftMax), 0, Math.max(SlotAdjust.STEP, leftMax), SlotAdjust.STEP, "min from the time left", null);
         final Glass.Stepper fromNext = new Glass.Stepper(a, 0, 0, Math.max(SlotAdjust.STEP, FinishChoices.maxFromNext(o, fromLeft.value())), SlotAdjust.STEP, "min taken from “" + next + "”", null);
         final TextView summary = Glass.note(a, "");
-        final TextView warn = Glass.text(a, "", 13.5f, Glass.AMBER, true);
+        final TextView warn = Glass.text(a, "", 14, Glass.AMBER, true);
         final TextView go = Glass.main(a, "Start", null);
 
         final Runnable draw = () -> {
@@ -284,7 +284,7 @@ final class SlotSheets {
         LinearLayout box = column(a);
         box.addView(name);
         box.addView(type.view, Glass.wide(a, 18));
-        box.addView(Glass.eyebrow(a, "How long", Glass.FAINT), Glass.wide(a, 22));
+        box.addView(Glass.eyebrow(a, "How long", Glass.MUTE), Glass.wide(a, 22));
         box.addView(fromLeft.view, Glass.wide(a, 8));
         box.addView(fromNext.view, Glass.wide(a, 10));
         box.addView(summary, Glass.wide(a, 14));
@@ -656,7 +656,7 @@ final class SlotSheets {
             } else if (k == 1) {
                 p.addView(Glass.note(a, "“" + prev.title + "” goes on into this slot."));
             } else {
-                p.addView(Glass.eyebrow(a, "Swap with which slot?", Glass.FAINT));
+                p.addView(Glass.eyebrow(a, "Swap with which slot?", Glass.MUTE));
                 p.addView(target.view, Glass.wide(a, 8));
                 p.addView(swapMode.view, Glass.wide(a, 12));
                 if (late) {

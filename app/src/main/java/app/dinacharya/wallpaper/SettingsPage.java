@@ -395,8 +395,8 @@ final class SettingsPage extends Page {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(a.dp(compact ? 52 : 0));
-        row.setPadding(a.dp(compact ? 16 : 4), a.dp(compact ? 6 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 6 : 10));
+        row.setMinimumHeight(a.dp(compact ? 56 : 0));
+        row.setPadding(a.dp(compact ? 16 : 4), a.dp(compact ? 8 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 8 : 10));
         row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, compact ? 0 : 14, Ui.RIPPLE));
         Glyph g = new Glyph(a, icon, compact ? Ui.MUTED : Ui.TEAL_DARK);
         if (!compact) {
@@ -407,9 +407,10 @@ final class SettingsPage extends Page {
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
         words.setPadding(a.dp(compact ? 16 : 14), 0, a.dp(6), 0);
-        words.addView(Ui.label(a, title, compact ? 16.5f : 16, Ui.INK, !compact));
+        TextView name = Ui.label(a, title, 16, Ui.INK, !compact);
+        words.addView(name);
         if (sub != null && !sub.isEmpty() && !compact) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
-        else if (sub != null && !sub.isEmpty() && value == null) words.addView(Ui.label(a, sub, 12.5f, Ui.MUTED, false), Ui.wide(a, 1));
+        else if (sub != null && !sub.isEmpty() && value == null) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
         row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (value != null && !value.isEmpty()) {
             if (kind < 0) kind = value.indexOf('\u00B7') < 0 && value.length() < 18 ? V_TEAL : V_PLAIN;
@@ -432,7 +433,11 @@ final class SettingsPage extends Page {
             }
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             vl.rightMargin = a.dp(6);
-            row.addView(v, vl);
+            // the value stands at the end of the line while both fit on it; with large text or longer words it goes under the title
+            float have = a.getResources().getDisplayMetrics().widthPixels - a.dp(32 + 16 + 26 + 16 + 6 + 6 + 22 + 12);
+            float need = name.getPaint().measureText(Lang.tr(title)) + v.getPaint().measureText(Lang.tr(value)) + a.dp(pill ? 32 : 8);
+            if (compact && need > have) words.addView(v, Ui.wrap(a, 4));
+            else row.addView(v, vl);
         }
         row.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
         row.setOnClickListener(v -> run(action, title));
@@ -445,11 +450,7 @@ final class SettingsPage extends Page {
             LinearLayout bar = new LinearLayout(a);
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
-            TextView arrow = Ui.label(a, "\u2190", 26, Ui.INK, false);
-            arrow.setGravity(Gravity.CENTER);
-            arrow.setContentDescription(Lang.tr("Settings"));
-            arrow.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
-            arrow.setOnClickListener(v -> show(MENU));
+            TextView arrow = Ui.back(a, "Settings", v -> show(MENU));
             bar.addView(arrow, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
             TextView t = Ui.label(a, title, 26, Ui.INK, true);
             t.setPadding(a.dp(6), 0, 0, 0);

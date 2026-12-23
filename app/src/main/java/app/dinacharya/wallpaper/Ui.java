@@ -94,20 +94,20 @@ final class Ui {
     static void mode(boolean isNight) {
         night = isNight;
         if (isNight) {
-            INK = 0xF2FFFFFF; MUTED = 0xA8FFFFFF; TEAL = 0xFFFFB84D; TEAL_DARK = 0xFFFFC66B; ON_FILL = 0xFF1F1608;
+            INK = 0xF2FFFFFF; MUTED = 0xB8FFFFFF; TEAL = 0xFFFFB84D; TEAL_DARK = 0xFFFFC66B; ON_FILL = 0xFF1F1608;
             LINE = 0x24FFFFFF; SURFACE = 0x1AFFFFFF; SOFT = 0x1FFFFFFF; TONAL = 0x29FFFFFF; EDGE = 0x2BFFFFFF; BAR = 0xB3101014;
             BTN = 0xFFFFFFFF; BTN_INK = 0xFF17171B;
             AMBER = 0xFFFFC66B; AMBER_SOFT = 0x33FFC66B; RED = 0xFFFF8F78; RIPPLE = 0x30FFFFFF;
         } else {
-            INK = 0xFF111111; MUTED = 0xFF666666; TEAL = 0xFF111111; TEAL_DARK = 0xFF111111; ON_FILL = 0xFFFFFFFF;
+            INK = 0xFF111111; MUTED = 0xFF5C5C5C; TEAL = 0xFF111111; TEAL_DARK = 0xFF111111; ON_FILL = 0xFFFFFFFF;
             LINE = 0x1F000000; SURFACE = 0xD9FFFFFF; SOFT = 0x99FFFFFF; TONAL = 0x14000000; EDGE = 0x1A000000; BAR = 0xE6FFFFFF;
             BTN = 0xFF111111; BTN_INK = 0xFFFFFFFF;
-            AMBER = 0xFFA86F00; AMBER_SOFT = 0x38E0A020; RED = 0xFFC4402B; RIPPLE = 0x22000000;
+            AMBER = 0xFF805200; AMBER_SOFT = 0x38E0A020; RED = 0xFFB3361F; RIPPLE = 0x22000000;
             if (lemon) {
-                INK = 0xFF0E0E10; MUTED = 0xFF7B7B82; TEAL = 0xFF0E0E10; TEAL_DARK = 0xFF0E0E10; ON_FILL = 0xFFFFFFFF;
+                INK = 0xFF0E0E10; MUTED = 0xFF5F5F66; TEAL = 0xFF0E0E10; TEAL_DARK = 0xFF0E0E10; ON_FILL = 0xFFFFFFFF;
                 LINE = 0xFFECECEF; SURFACE = 0xFFF6F6F7; SOFT = 0xFFF1F1F3; TONAL = 0xFFF5F27E; EDGE = 0xFFECECEF; BAR = 0xFF0E0E10;
                 BTN = 0xFF0E0E10; BTN_INK = 0xFFFFFFFF;
-                AMBER = 0xFFA86F00; AMBER_SOFT = 0x66F5F27E; RED = 0xFFE0285F; RIPPLE = 0x1F000000;
+                AMBER = 0xFF8A5A00; AMBER_SOFT = 0x66F5F27E; RED = 0xFFC81E4F; RIPPLE = 0x1F000000;
             }
         }
         if (fluid) {
@@ -117,10 +117,10 @@ final class Ui {
                 BTN = 0xFFEAE7DF; BTN_INK = 0xFF111827;
                 AMBER = 0xFFF59E0B; AMBER_SOFT = 0x33F59E0B; RED = 0xFFFB7185; RIPPLE = 0x30FFFFFF;
             } else {
-                INK = 0xFF111827; MUTED = 0xFF6B7280; TEAL = 0xFF0F766E; TEAL_DARK = 0xFF0F766E; ON_FILL = 0xFFFFFFFF;
+                INK = 0xFF111827; MUTED = 0xFF5B6472; TEAL = 0xFF0F766E; TEAL_DARK = 0xFF0F766E; ON_FILL = 0xFFFFFFFF;
                 LINE = 0xFFE5E7EB; SURFACE = 0xFFFFFFFF; SOFT = 0xFFFFFFFF; TONAL = 0xFFF1F3F5; EDGE = 0xFFE5E7EB; BAR = 0xFFFFFFFF;
                 BTN = 0xFF111827; BTN_INK = 0xFFFFFFFF;
-                AMBER = 0xFFB45309; AMBER_SOFT = 0xFFFEF3C7; RED = 0xFFE11D48; RIPPLE = 0x22000000;
+                AMBER = 0xFFA84B07; AMBER_SOFT = 0xFFFEF3C7; RED = 0xFFC8173F; RIPPLE = 0x22000000;
             }
         }
         ACCENT_SOFT = fluid ? (isNight ? 0x262DD4BF : 0xFFE6F4F1) : lemon && !isNight ? 0xFFF5F27E : isNight ? 0x33FFC66B : 0x14000000;
@@ -132,13 +132,13 @@ final class Ui {
         return modern ? 20f : 24f;
     }
 
-    /** The teal pill of a main call to action (Back up now, Get started, Start my day): teal with white words, 50dp. */
+    /** The teal pill of a main call to action (Back up now, Get started, Start my day): teal with white words, 52dp. */
     static Button cta(Context c, String text, View.OnClickListener click) {
         Button b = button(c, text, false, click);
         b.setTextColor(fluid ? 0xFFFFFFFF : ON_FILL);   // Fluid Horizon: deep teal; the other themes: their own accent
-        b.setBackground(pressable(c, fluid ? 0xFF0F766E : TEAL, 0, 25, 0x40FFFFFF));
-        b.setMinHeight(dp(c, 50));
-        b.setMinimumHeight(dp(c, 50));
+        b.setBackground(pressable(c, fluid ? 0xFF0F766E : TEAL, 0, 26, 0x40FFFFFF));
+        b.setMinHeight(dp(c, 52));
+        b.setMinimumHeight(dp(c, 52));
         return b;
     }
 
@@ -232,6 +232,8 @@ final class Ui {
             w.setStatusBarColor(0);
             w.setNavigationBarColor(0);
             Insets.bars(a, !isNight);
+            // the theme sets the icons once more when the window is shown; a page dressed in the other colours says it again after that
+            w.getDecorView().post(() -> Insets.bars(a, !isNight));
         } catch (RuntimeException ignored) {
             // the screen keeps the theme's own background
         }
@@ -297,9 +299,14 @@ final class Ui {
         return g;
     }
 
-    /** A big, light title. */
+    /** The big title of a page. */
     static TextView display(Context c, String text, float sp, int color) {
-        TextView t = label(c, text, sp, color, false);
+        TextView t = label(c, text, modern ? Math.min(sp, 28) : sp, color, false);
+        if (modern) {   // one title style on every page: bold, never lighter than the headings under it
+            t.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            t.setLetterSpacing(-0.01f);
+            return t;
+        }
         t.setTypeface(!night && lemon ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.create("sans-serif-light", Typeface.NORMAL));
         return t;
     }
@@ -320,6 +327,36 @@ final class Ui {
         return t;
     }
 
+    /** A button answers a touch by going in a little and coming back (still, when the phone's animations are off). */
+    static void springy(View v) {
+        android.animation.StateListAnimator s = new android.animation.StateListAnimator();
+        s.addState(new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled}, scaleTo(0.97f, 90));
+        s.addState(new int[]{}, scaleTo(1f, 175));
+        v.setStateListAnimator(s);
+    }
+
+    private static android.animation.Animator scaleTo(float to, long ms) {
+        android.animation.ObjectAnimator a = android.animation.ObjectAnimator.ofPropertyValuesHolder((Object) null,
+                android.animation.PropertyValuesHolder.ofFloat("scaleX", to), android.animation.PropertyValuesHolder.ofFloat("scaleY", to));
+        a.setDuration(ms);
+        a.setInterpolator(new android.view.animation.PathInterpolator(0.24f, 1f, 0.4f, 1f));
+        return a;
+    }
+
+    /** The way back at the start of a page's title: a drawn arrow in a 48dp round place, in line with the title. */
+    static TextView back(Context c, String says, View.OnClickListener click) {
+        TextView t = new TextView(c);
+        int in = dp(c, 12);
+        t.setBackground(new RippleDrawable(ColorStateList.valueOf(RIPPLE),
+                new android.graphics.drawable.InsetDrawable(Glyph.drawable(c, Glyph.BACK, INK, dp(c, 24)), in), box(c, 0xFFFFFFFF, 0, 24)));
+        if (c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) t.setScaleX(-1f);
+        t.setContentDescription(Lang.tr(says));
+        t.setClickable(true);
+        t.setFocusable(true);
+        t.setOnClickListener(click);
+        return t;
+    }
+
     /** Primary buttons are the main pill (white on graphite, black on white); the others are glass. Both ripple when pressed. */
     static Button button(Context c, String text, boolean primary, View.OnClickListener click) {
         Button b = new Button(c);
@@ -328,10 +365,10 @@ final class Ui {
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setTextColor(primary ? BTN_INK : INK);
-        b.setBackground(primary ? pressable(c, BTN, 0, 25, 0x40808080) : pressable(c, TONAL, modern ? 0 : EDGE, modern ? 23 : 24, RIPPLE));
-        b.setStateListAnimator(null);
-        b.setMinHeight(dp(c, modern ? (primary ? 50 : 46) : 48));
-        b.setMinimumHeight(dp(c, modern ? (primary ? 50 : 46) : 48));
+        b.setBackground(primary ? pressable(c, BTN, 0, 26, 0x40808080) : pressable(c, TONAL, modern ? 0 : EDGE, 24, RIPPLE));
+        springy(b);
+        b.setMinHeight(dp(c, primary ? 52 : 48));
+        b.setMinimumHeight(dp(c, primary ? 52 : 48));
         b.setPadding(dp(c, 18), dp(c, 12), dp(c, 18), dp(c, 12));
         b.setOnClickListener(click);
         return b;
@@ -346,14 +383,14 @@ final class Ui {
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setTextColor(color);
         b.setGravity(Gravity.CENTER);
-        b.setBackground(pressable(c, SOFT, EDGE, 20, RIPPLE));
+        b.setBackground(pressable(c, SOFT, EDGE, 22, RIPPLE));
         b.setStateListAnimator(null);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
         b.setMinHeight(0);
         b.setMinimumHeight(0);
         b.setPadding(0, 0, 0, 0);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(c, 40), dp(c, 40));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(c, 44), dp(c, 44));
         p.leftMargin = dp(c, 6);
         b.setLayoutParams(p);
         b.setOnClickListener(click);
@@ -375,8 +412,8 @@ final class Ui {
     }
 
     static TextView eyebrow(Context c, String text) {
-        TextView t = label(c, text.toUpperCase(java.util.Locale.ROOT), 11, modern ? MUTED : TEAL_DARK, true);
-        t.setLetterSpacing(modern ? 0.1f : 0.14f);
+        TextView t = label(c, text, 13, modern ? MUTED : TEAL_DARK, false);   // a quiet heading in plain sentence case
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         return t;
     }
 
@@ -388,11 +425,11 @@ final class Ui {
         boolean outside = modern && (title == null || title.isEmpty());   // Fluid Horizon: the small label sits above the card
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 16), dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 18));
+        card.setPadding(dp(c, outside ? 12 : 20), dp(c, outside ? 8 : 16), dp(c, outside ? 12 : 20), dp(c, outside ? 8 : 20));
         if (outside) {
             TextView above = eyebrow(c, eyebrow);
             above.setPadding(dp(c, 4), 0, 0, 0);
-            page.addView(above, wide(c, 22));
+            page.addView(above, wide(c, 24));
             card.setBackground(box(c, SURFACE, 0, cardRadius()));
             animateChangesLater(card);
             page.addView(card, wide(c, 8));
@@ -402,7 +439,7 @@ final class Ui {
         animateChangesLater(card);
         card.addView(eyebrow(c, eyebrow));
         if (title != null && !title.isEmpty()) card.addView(label(c, title, modern ? 18 : 20, INK, true), wide(c, 4));
-        page.addView(card, wide(c, 16));
+        page.addView(card, wide(c, 12));
         return card;
     }
 
@@ -417,7 +454,7 @@ final class Ui {
 
     /** The small "PRO" mark that goes beside the name of something that needs Pro. */
     static TextView proPill(Context c) {
-        TextView t = label(c, "PRO", 10, AMBER, true);
+        TextView t = label(c, "PRO", 11, AMBER, true);
         t.setPadding(dp(c, 6), dp(c, 1), dp(c, 6), dp(c, 1));
         t.setBackground(box(c, AMBER_SOFT, 0, 8));
         return t;
@@ -457,11 +494,53 @@ final class Ui {
         return s;
     }
 
-    /** Draws a switch as glass: an accent track with a white thumb when it is on, a quiet track with a soft thumb when it is off. */
+    /** Draws a switch so that both its places can be told at a glance: a filled track when it is on, an outlined one when it is off. */
     static void glassSwitch(Switch s) {
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        s.setThumbTintList(new ColorStateList(states, new int[]{0xFFFFFFFF, night ? 0xFFD2D2D6 : 0xFFFFFFFF}));
-        s.setTrackTintList(new ColorStateList(states, new int[]{TEAL, night ? 0x55FFFFFF : 0x33000000}));
+        dressSwitch(s, TEAL, ON_FILL, MUTED);
+    }
+
+    /** The same in given colours: the track that is on, the thumb on it, and the outline and thumb of one that is off. */
+    static void dressSwitch(Switch s, int on, int onThumb, int off) {
+        Context c = s.getContext();
+        android.graphics.drawable.StateListDrawable track = new android.graphics.drawable.StateListDrawable();
+        track.addState(new int[]{android.R.attr.state_checked}, trackOf(c, on, 0));
+        track.addState(new int[]{}, trackOf(c, 0, off));
+        android.graphics.drawable.StateListDrawable thumb = new android.graphics.drawable.StateListDrawable();
+        thumb.addState(new int[]{android.R.attr.state_checked}, thumbOf(c, onThumb, 20, true));
+        thumb.addState(new int[]{}, thumbOf(c, off, 14, false));
+        s.setThumbTintList(null);
+        s.setTrackTintList(null);
+        s.setTrackDrawable(track);
+        s.setThumbDrawable(thumb);
+        s.setThumbTextPadding(0);
+        s.setSwitchMinWidth(dp(c, 52));
+        s.setSplitTrack(false);
+        s.setShowText(false);
+    }
+
+    private static Drawable trackOf(Context c, int fill, int line) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(fill);
+        g.setCornerRadius(dp(c, 15));
+        if (line != 0) g.setStroke(dp(c, 2), line);
+        g.setSize(dp(c, 52), dp(c, 30));
+        return g;
+    }
+
+    /**
+     * A round thumb of {@code sizeDp}, in the half of the track (26dp) the switch gives it. It stands {@code (30 - size) / 2} from the end it
+     * rests at, the same as from the top and the bottom, so it sits in the round end of the track.
+     */
+    private static Drawable thumbOf(Context c, int color, int sizeDp, boolean atEnd) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(color);
+        int size = dp(c, sizeDp), rest = dp(c, (30 - sizeDp) / 2f), other = Math.max(0, dp(c, 26) - size - rest);
+        g.setSize(size, size);
+        boolean right = atEnd != (c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL);
+        android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new Drawable[]{g});
+        l.setLayerInset(0, right ? other : rest, rest, right ? rest : other, rest);
+        return l;
     }
 
     /**

@@ -133,7 +133,7 @@ final class BackgroundPicker {
                     holder.addView(tick, tl);
                 }
                 if (DaySky.item(style) != DayPass.NONE) {
-                    TextView pro = Ui.label(a, "PRO", 10, Ui.TEAL_DARK, true);
+                    TextView pro = Ui.label(a, "PRO", 11, Ui.TEAL_DARK, true);
                     pro.setPadding(a.dp(8), a.dp(2), a.dp(8), a.dp(2));
                     pro.setBackground(Ui.box(a, Ui.night ? 0xE60B1014 : 0xF2FFFFFF, Ui.TEAL_DARK, 10));
                     android.widget.FrameLayout.LayoutParams pl = new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -149,7 +149,7 @@ final class BackgroundPicker {
 
             tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
             if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
-                tile.addView(Ui.label(a, DaySky.SUB[style], 11, Ui.MUTED, false), Ui.wrap(a, 1));
+                tile.addView(Ui.label(a, DaySky.SUB[style], 12, Ui.MUTED, false), Ui.wrap(a, 1));
             }
             tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));

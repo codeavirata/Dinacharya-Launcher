@@ -158,8 +158,7 @@ public class AlarmActivity extends LangActivity {
             wakePill.setPadding(dp(14), dp(8), dp(16), dp(8));
             wakePill.setBackground(Ui.box(this, 0x3D121E24, 0x26FFFFFF, 999));
             wakePill.addView(new Glyph(this, Glyph.BELL, Ui.INK), new LinearLayout.LayoutParams(dp(16), dp(16)));
-            wakePillText = Ui.label(this, "", 12, Ui.INK, true);
-            wakePillText.setLetterSpacing(0.08f);
+            wakePillText = Ui.label(this, "", 13, Ui.INK, true);
             wakePillText.setFontFeatureSettings("tnum");
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             tp.leftMargin = dp(8);
@@ -393,13 +392,13 @@ public class AlarmActivity extends LangActivity {
                 + (sub.isEmpty() ? "" : "  ·  " + sub), 15, Glass.SOFT, false), Ui.wide(this, 8));
         if (skip != null && (skip.nextIsSleep || !skip.nextTitle.isEmpty())) {
             hero.addView(Glass.text(this, skip.nextIsSleep ? Lang.tr("Then: sleep") : Lang.tr("Then") + ": " + skip.nextTitle,
-                    13.5f, Glass.MUTE, false), Ui.wide(this, 6));
+                    14, Glass.MUTE, false), Ui.wide(this, 6));
         }
         col.addView(hero, Ui.wide(this, 16));
         String note = slotNote();
         if (!note.isEmpty()) {
             LinearLayout nb = Glass.box(this);
-            TextView nt = Glass.text(this, "📝  " + note, 14.5f, Glass.SOFT, false);
+            TextView nt = Glass.text(this, "📝  " + note, 15, Glass.SOFT, false);
             nt.setLineSpacing(dp(2), 1f);
             nb.addView(nt);
             col.addView(nb, Ui.wide(this, 10));
@@ -413,7 +412,7 @@ public class AlarmActivity extends LangActivity {
             mb.addView(Glass.eyebrow(this, "Earlier, no answer", Glass.MUTE));
             mb.addView(Glass.text(this, missed.title, 20, Glass.WHITE, true), Ui.wide(this, 4));
             mb.addView(Glass.text(this, clock(missed.startMs) + " – " + clock(missed.endMs) + "  ·  " + Routine.formatDuration(missed.plannedMin),
-                    13.5f, Glass.SOFT, false), Ui.wide(this, 2));
+                    14, Glass.SOFT, false), Ui.wide(this, 2));
             mb.addView(Glass.chip(this, "Start it now", v -> {
                 silence();
                 SlotSheets.missedSheet(this, missed.title, ev.title, ev.slotEndMs, missed.plannedMin, missed.plannedMin, fit,
@@ -445,7 +444,7 @@ public class AlarmActivity extends LangActivity {
 
         Glass.Flow more = new Glass.Flow(this, 10);
         if (strictStart) {
-            col.addView(Glass.eyebrow(this, Strict.note(this, ev.slotEndMs), Glass.FAINT), Ui.wide(this, 4));
+            col.addView(Glass.eyebrow(this, Strict.note(this, ev.slotEndMs), Glass.MUTE), Ui.wide(this, 4));
         }
         if (!strictStart && fit >= SlotPlay.STEP) {
             more.addView(Glass.chip(this, "Break first", v -> {
@@ -801,7 +800,7 @@ public class AlarmActivity extends LangActivity {
     /** The wake-up page of Fluid Horizon: the pill, the clock, the slot, the quote, then Start my day with Delay and Take the day off beside each other. */
     private void showWakeUpFluid() {
         wakePill.setVisibility(View.VISIBLE);
-        wakePillText.setText(Tr.t("WAKE-UP ALARM") + " \u00B7 " + clock(ev.slotStartMs).toUpperCase(java.util.Locale.ROOT));
+        wakePillText.setText(Tr.t("Wake-up alarm") + " \u00B7 " + clock(ev.slotStartMs));
         titleView.setText(slotName());
         long mins = Math.max(0, (ev.slotEndMs - ev.slotStartMs) / 60000L);
         subView.setText(clock(ev.slotStartMs) + " \u2013 " + clock(ev.slotEndMs) + "  \u00B7  " + Routine.formatDuration((int) mins));

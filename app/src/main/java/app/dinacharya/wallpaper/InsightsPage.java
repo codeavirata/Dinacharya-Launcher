@@ -75,7 +75,7 @@ final class InsightsPage extends Page {
             tabs.pick(0, false);
             analyticsWrap.setVisibility(View.GONE);
             reportsWrap.setVisibility(View.GONE);
-            body.addView(live, Ui.wide(a, 0));
+            body.addView(live, Ui.wide(a, 12));
             body.addView(analyticsWrap, Ui.wide(a, 0));
             body.addView(reportsWrap, Ui.wide(a, 0));
         }
@@ -217,8 +217,7 @@ final class InsightsPage extends Page {
         a.mark("today", card);   // for the guided walkthrough
         card.addView(Ui.label(a, "Daily Score", 16, Ui.INK, true));
         String date = java.time.LocalDate.now(Store.zone()).format(java.time.format.DateTimeFormatter.ofPattern("EEE, d MMM", Lang.locale()));
-        card.addView(Ui.label(a, (today.score >= 0 ? Lang.tr(Analyzer.grade(today.score)).toUpperCase(Lang.locale()) + "  \u00B7  " : "") + date.toUpperCase(Lang.locale()),
-                11, Ui.MUTED, false), Ui.wide(a, 2));
+        card.addView(Ui.label(a, date, 13, Ui.MUTED, false), Ui.wide(a, 2));   // the grade stands under the ring
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -227,19 +226,19 @@ final class InsightsPage extends Page {
         left.setGravity(Gravity.CENTER_HORIZONTAL);
         left.addView(new ScoreGauge(a, today.score, scoreColor(today.score), 116), new LinearLayout.LayoutParams(a.dp(116), a.dp(116)));
         if (today.score >= 0) {
-            TextView pill = Ui.label(a, Lang.tr(Analyzer.grade(today.score)), 11, scoreColor(today.score), true);
-            pill.setPadding(a.dp(10), a.dp(3), a.dp(10), a.dp(3));
-            pill.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 999));
-            left.addView(pill, Ui.wide(a, 2));
+            TextView pill = Ui.label(a, Lang.tr(Analyzer.grade(today.score)), 13, scoreColor(today.score), true);
+            pill.setPadding(a.dp(12), a.dp(4), a.dp(12), a.dp(4));
+            pill.setBackground(Ui.box(a, today.score >= 70 ? Ui.ACCENT_SOFT : today.score >= 50 ? Ui.AMBER_SOFT : (Ui.RED & 0x00FFFFFF) | 0x1F000000, 0, 999));
+            left.addView(pill, new LinearLayout.LayoutParams(WRAP_C, WRAP_C));
         }
         row.addView(left, new LinearLayout.LayoutParams(WRAP_C, WRAP_C));
         LinearLayout bars = new LinearLayout(a);
         bars.setOrientation(LinearLayout.VERTICAL);
         bars.setPadding(a.dp(18), 0, 0, 0);
-        int indigo = Ui.night ? 0xFF818CF8 : 0xFF6366F1;
-        scoreBar(bars, "Plan kept", today.planKept, Ui.TEAL_DARK, 0);
-        scoreBar(bars, "Focus", today.focus, Ui.AMBER, 12);
-        scoreBar(bars, "Sleep", today.sleep, indigo, 12);
+        // the colour says how it went, the same way for all three: good, middling or poor
+        scoreBar(bars, "Plan kept", today.planKept, scoreColor(today.planKept), 0);
+        scoreBar(bars, "Focus", today.focus, scoreColor(today.focus), 12);
+        scoreBar(bars, "Sleep", today.sleep, scoreColor(today.sleep), 12);
         row.addView(bars, new LinearLayout.LayoutParams(0, WRAP_C, 1f));
         card.addView(row, Ui.wide(a, 10));
         if (today.phoneKnown) {
@@ -260,7 +259,7 @@ final class InsightsPage extends Page {
         line.addView(v);
         into.addView(line, Ui.wide(a, top));
         FrameLayout bar = new FrameLayout(a);
-        bar.setBackground(Ui.box(a, Ui.night ? 0xFF22282D : 0xFFE5E7EB, 0, 4));
+        bar.setBackground(Ui.box(a, DaySky.alpha(Ui.INK, 0.12f), 0, 4));
         final View fill = new View(a);
         fill.setBackground(Ui.box(a, color, 0, 4));
         bar.addView(fill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));

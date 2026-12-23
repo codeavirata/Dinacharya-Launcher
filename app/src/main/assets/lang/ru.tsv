@@ -2803,3 +2803,120 @@ On the home screen, hold a name to change or rename it.	На главном эк
 Choose an app	Выберите приложение
 Change app	Сменить приложение
 Leave it empty to use the app’s own name.	Оставьте пустым, чтобы вернуть исходное название приложения.
+Phone use {1}	Телефон {1}
+Phone so far: {1}	Телефон за сегодня: {1}
+in {1}	через {1}
+{1} total	всего {1}
+{1} group active	Активных групп: {1}
+{1} groups active	Активных групп: {1}
+Before opening {1}	Перед открытием {1}
+Before opening {1} during {2}	Перед открытием {1} во время «{2}»
+Focus and locks	Концентрация и блокировки
+Alarms and phone	Будильники и телефон
+General	Общие
+Not set	Не задано
+Earn Pro	Получить Pro
+See Pro ›	Pro ›
+Goals, unlimited locks, themes & no ads	Цели, блокировки без ограничений, темы и без рекламы
+Shortcuts & app list	Ярлыки и список приложений
+Permissions & features	Разрешения и функции
+Guided walkthrough	Пошаговое знакомство
+Background	Фон
+Display	Экран
+Sleep screen	Экран сна
+Live preview	Живой просмотр
+Day sky	Дневное небо
+Scenic	Пейзаж
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Тихие сумерки, ваш день на матовом стекле и линия 24 часов у края, которая показывает, где вы сейчас.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Тихие сумерки с солнцем, которое движется по дуге в течение дня, а под ним — ваши слоты на линии.
+A calm sky and hills that follow the sun through your day.	Спокойное небо и холмы, которые следуют за солнцем весь день.
+Mountains, forest and a lake, with your slots on frosted cards.	Горы, лес и озеро, а ваши слоты — на матовых карточках.
+Your day on a clean, flat design.	Ваш день в простом и чистом стиле.
+Daily Score	Оценка дня
+Silence notifications and lock distracting apps	Отключает уведомления и блокирует отвлекающие приложения
+Silence alerts & lock distracting apps	Отключает оповещения и блокирует отвлекающие приложения
+Change plan for today	Изменить план на сегодня
++ Add task	+ Добавить задачу
+Swap with which slot?	С каким слотом поменять?
+Dashboard	Панель
+Paused	Пауза
+Search apps...	Поиск приложений...
+Uninstall	Удалить
+App pauses	Паузы приложений
+App list	Список приложений
+Shortcut	Ярлык
+Library & Quiet	Библиотека и тишина
+Library on	Библиотека включена
+Active	Активно
+Strict	Строго
+None set	Не задано
+None yet	Пока нет
+Today's summary	Итоги дня
+No pauses so far today	Сегодня пауз пока не было
+Manage boundaries, app limits, and quiet hours	Границы, лимиты приложений и тихие часы
+Went back	Вернулись
+Opened anyway	Всё равно открыли
+What is this?	Что это?
++ Lock apps	+ Заблокировать приложения
+Lock	Блокировка
+Strict lock	Строгая блокировка
+Mindful pause	Осознанная пауза
+Take a slow breath	Сделайте медленный вдох
+Solve a quick sum	Решите простой пример
+Type it to open	Введите это, чтобы открыть
+Say why you are opening it	Скажите, зачем вы это открываете
+Go back to your day	Вернуться к своему дню
+Strict locks cannot be broken until the slot ends.	Строгую блокировку нельзя снять до конца слота.
+Google Drive Backup	Копия в Google Drive
+Back up now	Создать копию
+Backup settings	Настройки копирования
+Private app space	Личное место приложения
+Connected	Подключено
+Last backup	Последняя копия
+Recover your routine, goals, and history	Верните свой распорядок, цели и историю
+Automatic backups run in the background when the phone is online and the battery is not low.	Копии создаются в фоне, когда телефон в сети и батарея не разряжена.
+Tap Back up now to make the first one.	Нажмите «Создать копию», чтобы сделать первую.
+Unlock your full routine	Откройте весь свой распорядок
+Zero ads, unlimited routines, strict locks, goals & themes.	Без рекламы, распорядки без ограничений, строгие блокировки, цели и темы.
+Lifetime	Навсегда
+Best value	Выгоднее всего
+Billed monthly · Cancel anytime	Оплата раз в месяц · Отмена в любой момент
+One-time payment · Own forever	Один платёж · Ваше навсегда
+once	один раз
+Try Pro free for 24 hours	Попробуйте Pro бесплатно 24 часа
+Compare Free & Pro	Сравнить Бесплатно и Pro
+Feature	Функция
+Some	Частично
+See every feature ›	Все функции ›
+Pro feature	Функция Pro
+Weekly, monthly and custom trends	Динамика за неделю, месяц и свой период
+No days in this period yet	За этот период дней пока нет
+The saved days	Сохранённые дни
+Kept slots, and slots without an alarm, count as done.	Выполненные слоты и слоты без будильника считаются сделанными.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Пока ничего не посчитано. Время считается по мере прохождения слотов плана.
+No app was used in this slot.	В этом слоте приложения не использовались.
+Weekday, weekend and one-time routines	Распорядки для будней, выходных и разовые
+Based on	На основе
+Create routine	Создать распорядок
+Empty day	Пустой день
+First task	Первая задача
+Repeat on	Повторять по
+Recurring	Повторяется
+One-time	Разовый
+Schedule	Расписание
+Start of day settings	Настройки начала дня
+Wake-up	Подъём
+No alert	Без сигнала
++ New routine	+ Новый распорядок
+Add slots in Routine to plan this day	Добавьте слоты в «Распорядок», чтобы спланировать этот день
+Rest well, the day is done	Отдыхайте, день окончен
+Your day has just begun	Ваш день только начался
+Day score	Оценка дня
+All your apps stay safe — swipe up anytime	Все ваши приложения на месте — смахните вверх в любой момент
+Your routine stays private on your phone.	Ваш распорядок остаётся только на вашем телефоне.
+Switch back to your old home screen anytime.	Вернитесь к старому главному экрану когда угодно.
+No app clutter. Just your day.	Без лишних приложений. Только ваш день.
+Choose what you want	Выберите, что вам нужно
+Home screen & wallpaper	Главный экран и обои
+Pause & lock apps	Пауза и блокировка приложений
+Phone use & app limits	Время в телефоне и лимиты

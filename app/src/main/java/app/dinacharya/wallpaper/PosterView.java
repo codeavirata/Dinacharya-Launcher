@@ -47,6 +47,13 @@ final class PosterView extends View {
         invalidate();
     }
 
+    /** Leaves room under the day for a button that stands there (0 for none), in the poster's units: the screen is {@link DaySky#W} wide. */
+    void setFootRoom(float units) {
+        if (renderer.footRoom == units) return;
+        renderer.footRoom = units;
+        invalidate();
+    }
+
     /** Where the slot going on is drawn as a card, in pixels of this view, or null when there is none to point at. */
     RectF activeSlotRect() {
         return renderer.activeSlotRect();

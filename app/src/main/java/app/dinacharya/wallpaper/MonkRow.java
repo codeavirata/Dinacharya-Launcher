@@ -36,7 +36,7 @@ final class MonkRow {
             LinearLayout words = new LinearLayout(a);
             words.setOrientation(LinearLayout.VERTICAL);
             words.addView(Ui.label(a, "Start Monk mode", 15, ready || !pro ? Ui.INK : Ui.MUTED, true));
-            words.addView(Ui.label(a, sub, 12, Ui.MUTED, false), Ui.wide(a, 1));
+            words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
             LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             wl.leftMargin = a.dp(12);
             line.addView(words, wl);

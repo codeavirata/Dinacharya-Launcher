@@ -62,33 +62,33 @@ final class Glass {
     /** Sets the colours for the dark (Graphite & Amber) or the light (White & Black) look. {@link Ui#mode} calls it. */
     static void paint(boolean dark) {
         if (dark) {
-            NAVY = 0xFF17171B; DEEP = 0xFF222227; WHITE = 0xFFFFFFFF; SOFT = 0xE6FFFFFF; MUTE = 0xB3FFFFFF; FAINT = 0x73FFFFFF;
+            NAVY = 0xFF17171B; DEEP = 0xFF222227; WHITE = 0xFFFFFFFF; SOFT = 0xE6FFFFFF; MUTE = 0xB8FFFFFF; FAINT = 0xACFFFFFF;
             FILL = 0x1FFFFFFF; FILL_HI = 0x33FFFFFF; EDGE = 0x33FFFFFF; GREEN = 0xFFFFC66B; AMBER = 0xFFFFC66B;
             RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xCCFFFFFF; SCRIM = 0xB3050508;
             PANEL_TOP = 0xFA2A2A31; PANEL_BOT = 0xFA131317; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x55FFC66B; MAIN = 0xFFFFFFFF;
         } else {
-            NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F1EF; WHITE = 0xFF111111; SOFT = 0xE6111111; MUTE = 0xA6111111; FAINT = 0x66111111;
-            FILL = 0x0F000000; FILL_HI = 0x1F000000; EDGE = 0x1F000000; GREEN = 0xFF111111; AMBER = 0xFFA86F00;
+            NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F1EF; WHITE = 0xFF111111; SOFT = 0xE6111111; MUTE = 0xB3111111; FAINT = 0xA6111111;
+            FILL = 0x0F000000; FILL_HI = 0x1F000000; EDGE = 0x1F000000; GREEN = 0xFF111111; AMBER = 0xFF805200;
             RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xCC111111; SCRIM = 0x66000000;
             PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF1F1EF; GRIP = 0x33000000; HIGHLIGHT = 0x33000000;
             MAIN = 0xFF111111;
             if (Ui.lemon) {
                 MAIN = 0xFF0E0E10;
-                NAVY = 0xFFFFFFFF; DEEP = 0xFFF6F6F7; WHITE = 0xFF0E0E10; SOFT = 0xE60E0E10; MUTE = 0xFF7B7B82; FAINT = 0xFF9A9AA1;
-                FILL = 0xFFF3F3F5; FILL_HI = 0xFFF5F27E; EDGE = 0xFFECECEF; GREEN = 0xFF0E0E10; AMBER = 0xFFA86F00;
+                NAVY = 0xFFFFFFFF; DEEP = 0xFFF6F6F7; WHITE = 0xFF0E0E10; SOFT = 0xE60E0E10; MUTE = 0xFF5F5F66; FAINT = 0xFF66666D;
+                FILL = 0xFFF3F3F5; FILL_HI = 0xFFF5F27E; EDGE = 0xFFECECEF; GREEN = 0xFF0E0E10; AMBER = 0xFF8A5A00;
                 RIPPLE = 0x1F000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0E0E10; SCRIM = 0x59000000;
                 PANEL_TOP = 0xFFFFFFFF; PANEL_BOT = 0xFFFFFFFF; GRIP = 0x33000000; HIGHLIGHT = 0x80F5F27E;
             }
         }
         if (Ui.fluid) {   // Fluid Horizon: teal is the accent, the picked answer has a teal ring, the main pill is warm paper or charcoal
             if (dark) {
-                NAVY = 0xFF111827; DEEP = 0xFF1E2328; WHITE = 0xFFF1F5F9; SOFT = 0xE6F1F5F9; MUTE = 0xFF94A3B8; FAINT = 0xFF64748B;
+                NAVY = 0xFF111827; DEEP = 0xFF1E2328; WHITE = 0xFFF1F5F9; SOFT = 0xE6F1F5F9; MUTE = 0xFF94A3B8; FAINT = 0xFF8A98AC;
                 FILL = 0xFF1E2328; FILL_HI = 0xFF262D33; EDGE = 0x26FFFFFF; GREEN = 0xFF2DD4BF; AMBER = 0xFFF59E0B;
                 RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xFF2DD4BF; SCRIM = 0xB3050A0C;
                 PANEL_TOP = 0xFA181C20; PANEL_BOT = 0xFA0F1215; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x552DD4BF; MAIN = 0xFFEAE7DF;
             } else {
-                NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F3F5; WHITE = 0xFF111827; SOFT = 0xE6111827; MUTE = 0xFF6B7280; FAINT = 0xFF9CA3AF;
-                FILL = 0xFFF1F3F5; FILL_HI = 0xFFE6F4F1; EDGE = 0xFFE5E7EB; GREEN = 0xFF0F766E; AMBER = 0xFFB45309;
+                NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F3F5; WHITE = 0xFF111827; SOFT = 0xE6111827; MUTE = 0xFF5B6472; FAINT = 0xFF646D7A;
+                FILL = 0xFFF1F3F5; FILL_HI = 0xFFE6F4F1; EDGE = 0xFFE5E7EB; GREEN = 0xFF0F766E; AMBER = 0xFFA84B07;
                 RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0F766E; SCRIM = 0x66000000;
                 PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF7F8FA; GRIP = 0x33000000; HIGHLIGHT = 0x330F766E; MAIN = 0xFF111827;
             }
@@ -127,9 +127,7 @@ final class Glass {
     }
 
     static TextView eyebrow(Context c, String s, int color) {
-        TextView t = text(c, s.toUpperCase(java.util.Locale.ROOT), 11, color, true);
-        t.setLetterSpacing(0.16f);
-        return t;
+        return text(c, s, 13, color, true);   // a quiet heading in plain sentence case
     }
 
     // ------------------------------------------------------------------ shapes
@@ -189,31 +187,32 @@ final class Glass {
         t.setFocusable(true);
         t.setContentDescription(s);
         t.setOnClickListener(click);
+        Ui.springy(t);
         return t;
     }
 
     /** A main answer: filled white with dark words. */
     static TextView main(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, Ui.modern ? 50 : 54, Ui.modern ? 15 : 16, click);
+        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, Ui.modern ? 52 : 54, Ui.modern ? 15 : 16, click);
     }
 
     /** The other main answer, and the secondary ones that matter: glass with white words. */
     static TextView glass(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, Ui.modern ? 46 : 54, Ui.modern ? 15 : 16, click);
+        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, Ui.modern ? 48 : 54, Ui.modern ? 15 : 16, click);
     }
 
-    /** A secondary answer: a smaller glass pill. */
+    /** A secondary answer: a glass pill as wide as its words, and as easy to hit as the others. */
     static TextView chip(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, SOFT, FILL, EDGE, RIPPLE, 38, 13.5f, click);
+        return pill(c, s, SOFT, FILL, EDGE, RIPPLE, 48, 14, click);
     }
 
     /** The quietest answer: plain words (Cancel, Back). */
     static TextView quiet(Context c, String s, View.OnClickListener click) {
         TextView t = text(c, s, 15, MUTE, true);
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(dp(c, 44));
+        t.setMinHeight(dp(c, 48));
         t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
-        t.setBackground(press(c, 0, 0, 22, RIPPLE));
+        t.setBackground(press(c, 0, 0, 24, RIPPLE));
         t.setClickable(true);
         t.setFocusable(true);
         t.setContentDescription(s);
@@ -243,7 +242,7 @@ final class Glass {
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
         for (int i = 0; i < views.length; i++) {
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);   // all as tall as the tallest
             if (i > 0) p.leftMargin = dp(c, gapDp);
             r.addView(views[i], p);
         }
@@ -471,8 +470,8 @@ final class Glass {
         final int pad = dp(c, 3);
         track.addView(knob, new FrameLayout.LayoutParams(h - 2 * pad, h - 2 * pad, Gravity.CENTER_VERTICAL));
         final Runnable paint = () -> {
-            track.setBackground(shape(c, state[0] ? GREEN : FILL_HI, 0, 15));
-            knob.setBackground(shape(c, state[0] ? NAVY : 0xFFFFFFFF, 0, 15));
+            track.setBackground(shape(c, state[0] ? GREEN : 0, state[0] ? 0 : MUTE, 15));   // off is an outline, never a pale blank
+            knob.setBackground(shape(c, state[0] ? NAVY : MUTE, 0, 15));
             knob.animate().translationX(state[0] ? w - h + pad : pad).setDuration(140).start();
         };
         track.setClickable(true);
@@ -582,7 +581,7 @@ final class Glass {
                 final int k = i;
                 TextView t = text(c, names[i], 14.5f, SOFT, true);
                 t.setGravity(Gravity.CENTER);
-                t.setMinHeight(dp(c, 42));
+                t.setMinHeight(dp(c, 44));
                 t.setClickable(true);
                 t.setFocusable(true);
                 t.setContentDescription(names[i]);
@@ -644,7 +643,7 @@ final class Glass {
                 final int k = i;
                 TextView t = text(c, names.get(i), 14, SOFT, true);
                 t.setGravity(Gravity.CENTER);
-                t.setMinHeight(dp(c, 38));
+                t.setMinHeight(dp(c, 44));
                 t.setPadding(dp(c, 16), 0, dp(c, 16), 0);
                 t.setSingleLine(true);
                 t.setClickable(true);
@@ -666,7 +665,7 @@ final class Glass {
                 boolean on = k == i;
                 TextView t = chips.get(k);
                 t.setTextColor(on ? NAVY : SOFT);
-                t.setBackground(press(c, on ? WHITE : FILL, on ? 0 : EDGE, 19, RIPPLE));
+                t.setBackground(press(c, on ? WHITE : FILL, on ? 0 : EDGE, 22, RIPPLE));
             }
         }
 
@@ -693,9 +692,9 @@ final class Glass {
             List<String> names = new ArrayList<>();
             for (int k = 0; k < Routine.SLEEP; k++) names.add(Routine.KIND_NAMES[k]);
             kind = curKind >= 0 && curKind < Routine.SLEEP ? curKind : Routine.TASK;
-            view.addView(eyebrow(c, "Category", FAINT));
+            view.addView(eyebrow(c, "Category", MUTE));
             view.addView(kinds.view, wide(c, 8));
-            view.addView(eyebrow(c, "Activity type", FAINT), wide(c, 16));
+            view.addView(eyebrow(c, "Activity type", MUTE), wide(c, 16));
             view.addView(subs.view, wide(c, 8));
             kinds.set(names, kind, i -> {
                 kind = i;

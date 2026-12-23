@@ -37,11 +37,7 @@ public class ProActivity extends LangActivity {
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
             bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4));
-            TextView back = Ui.label(this, "\u2190", 26, Ui.INK, false);
-            back.setGravity(Gravity.CENTER);
-            back.setContentDescription(Lang.tr("Back"));
-            back.setBackground(Ui.pressable(this, 0x00000000, 0, 24, Ui.RIPPLE));
-            back.setOnClickListener(v -> finish());
+            TextView back = Ui.back(this, "Back", v -> finish());
             bar.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
             TextView name = Ui.label(this, "Dinacharya Pro", 18, Ui.INK, true);
             name.setGravity(Gravity.CENTER);
@@ -95,13 +91,11 @@ public class ProActivity extends LangActivity {
             if (Ui.modern) {   // Fluid Horizon: a hero card, then the plans side by side
                 FrameLayout heroFrame = new FrameLayout(this);
                 heroFrame.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
-                heroFrame.addView(new HeroArt(this), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 LinearLayout hero = new LinearLayout(this);
                 hero.setOrientation(LinearLayout.VERTICAL);
                 hero.setPadding(Ui.dp(this, 20), Ui.dp(this, 18), Ui.dp(this, 20), Ui.dp(this, 22));
                 heroFrame.addView(hero, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                TextView badge = Ui.label(this, "\u2726  DINACHARYA PRO", 12, Ui.TEAL_DARK, true);
-                badge.setLetterSpacing(0.06f);
+                TextView badge = Ui.label(this, "\u2726  Dinacharya Pro", 13, Ui.TEAL_DARK, true);
                 badge.setPadding(Ui.dp(this, 12), Ui.dp(this, 5), Ui.dp(this, 12), Ui.dp(this, 5));
                 badge.setBackground(Ui.box(this, Ui.ACCENT_SOFT, 0, 14));
                 hero.addView(badge, Ui.wrap(this, 0));
@@ -244,10 +238,9 @@ public class ProActivity extends LangActivity {
             fl.topMargin = Ui.dp(this, 12);
             frame.addView(c, fl);
             if (i == 1 && both) {
-                TextView best = Ui.label(this, "BEST VALUE", 11, Ui.ON_FILL, true);
+                TextView best = Ui.label(this, "Best value", 12, Ui.ON_FILL, true);
                 best.setPadding(Ui.dp(this, 12), Ui.dp(this, 4), Ui.dp(this, 12), Ui.dp(this, 4));
                 best.setBackground(Ui.box(this, Ui.TEAL, 0, 12));
-                best.setLetterSpacing(0.06f);
                 FrameLayout.LayoutParams bl = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 bl.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
                 frame.addView(best, bl);
@@ -287,39 +280,6 @@ public class ProActivity extends LangActivity {
         }
     }
 
-    /** Faint teal outlines in the top right corner of the hero card: a few turned squares and a circle, drawn thin. */
-    private static final class HeroArt extends View {
-        private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-
-        HeroArt(android.content.Context c) {
-            super(c);
-            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-        }
-
-        @Override
-        protected void onDraw(android.graphics.Canvas c) {
-            float w = getWidth(), h = getHeight();
-            float d = getResources().getDisplayMetrics().density;
-            paint.setStyle(android.graphics.Paint.Style.STROKE);
-            paint.setStrokeWidth(1.2f * d);
-            int teal = Ui.TEAL_DARK;
-            c.save();
-            c.clipRect(0, 0, w, h);
-            float cx = w - 56 * d, cy = 46 * d;
-            paint.setColor((teal & 0x00FFFFFF) | 0x1F000000);
-            c.drawCircle(cx, cy + 40 * d, 92 * d, paint);
-            for (int i = 0; i < 3; i++) {
-                c.save();
-                c.rotate(18f + i * 22f, cx, cy + 10 * d);
-                paint.setColor((teal & 0x00FFFFFF) | (0x44 - i * 0x10) << 24);
-                android.graphics.RectF rr = new android.graphics.RectF(cx - 58 * d, cy - 52 * d, cx + 58 * d, cy + 68 * d);
-                c.drawRoundRect(rr, 26 * d, 26 * d, paint);
-                c.restore();
-            }
-            c.restore();
-        }
-    }
-
     /** The free-day banner: a play circle, "Try Pro free for 24 hours", "Watch 3 short videos", a chevron. Tapping it starts the videos. */
     private void fluidTrial(Pro p, boolean owned) {
         try {
@@ -341,7 +301,7 @@ public class ProActivity extends LangActivity {
             words.addView(Ui.label(this, can ? (counted > 0 ? VideoProgress.buttonText(counted) : "Try Pro free for 24 hours") : running,
                     can ? 17 : 14, Ui.INK, can));
             if (can) {
-                words.addView(Ui.label(this, counted > 0 ? VideoProgress.progressText(counted) : "\u2014 Watch " + VideoProgress.NEED + " short videos",
+                words.addView(Ui.label(this, counted > 0 ? VideoProgress.progressText(counted) : "Watch " + VideoProgress.NEED + " short videos",
                         14, Ui.MUTED, false), Ui.wide(this, 3));
             }
             banner.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));

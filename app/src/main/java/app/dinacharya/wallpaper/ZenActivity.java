@@ -322,9 +322,7 @@ public class ZenActivity extends Activity {
     }
 
     private TextView pillTag(String text, int accent) {
-        TextView t = tv(text, 11f, accent, true);
-        t.setText(t.getText().toString().toUpperCase(java.util.Locale.ROOT));
-        t.setLetterSpacing(0.18f);
+        TextView t = tv(text, 13f, accent, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(14), dp(7), dp(14), dp(7));
         t.setBackground(shape((accent & 0x00FFFFFF) | 0x22000000, (accent & 0x00FFFFFF) | 0x55000000, 18));
@@ -687,9 +685,7 @@ public class ZenActivity extends Activity {
     }
 
     private TextView eyebrow(String text) {
-        TextView t = tv(text, 11.5f, 0x99FFFFFF, true);
-        t.setText(t.getText().toString().toUpperCase(java.util.Locale.ROOT));
-        t.setLetterSpacing(0.16f);
+        TextView t = tv(text, 13f, 0xB3FFFFFF, true);
         return t;
     }
 
@@ -707,8 +703,7 @@ public class ZenActivity extends Activity {
 
     private void tint(Switch s, int accent) {
         try {
-            s.setThumbTintList(ColorStateList.valueOf(0xFFFFFFFF));
-            s.setTrackTintList(new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{accent, 0x55FFFFFF}));
+            Ui.dressSwitch(s, accent, 0xFF0B1418, 0xB3FFFFFF);
         } catch (RuntimeException ignored) {
             // the default look
         }
@@ -1000,9 +995,7 @@ public class ZenActivity extends Activity {
         Insets.pad(col);
         col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
-        TextView tag = tv("Monk mode complete", 12f, accent, true);
-        tag.setText(tag.getText().toString().toUpperCase(java.util.Locale.ROOT));
-        tag.setLetterSpacing(0.2f);
+        TextView tag = tv("Monk mode complete", 13f, accent, true);
         col.addView(tag);
         TextView title = tv(slotName(s.title, s.kind), 30f, 0xFFFFFFFF, true);
         title.setGravity(Gravity.CENTER);

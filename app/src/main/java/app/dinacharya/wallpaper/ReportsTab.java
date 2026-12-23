@@ -79,7 +79,7 @@ final class ReportsTab {
         text.setOrientation(LinearLayout.VERTICAL);
         text.addView(Ui.label(a, "Today so far", 16, Ui.INK, true));
         String sub = today == null ? "Reading your day…" : today.phoneKnown ? "Phone use " + hm(today.phoneMs) : "Phone use not measured";
-        text.addView(Ui.label(a, sub, 12.5f, Ui.MUTED, false), Ui.wide(a, 2));
+        text.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 2));
         row.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView pdf = Ui.label(a, "PDF", 14, Ui.TEAL_DARK, true);
         pdf.setPadding(Ui.dp(a, 12), Ui.dp(a, 10), Ui.dp(a, 4), Ui.dp(a, 10));
@@ -117,7 +117,7 @@ final class ReportsTab {
             LinearLayout text = new LinearLayout(a);
             text.setOrientation(LinearLayout.VERTICAL);
             text.addView(Ui.label(a, dayName(r.day), 16, Ui.INK, true));
-            if (days) text.addView(Ui.label(a, r.phoneKnown ? "Phone use " + hm(r.phoneMs) : "Phone use not measured", 12.5f, Ui.MUTED, false), Ui.wide(a, 2));
+            if (days) text.addView(Ui.label(a, r.phoneKnown ? "Phone use " + hm(r.phoneMs) : "Phone use not measured", 13, Ui.MUTED, false), Ui.wide(a, 2));
             row.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(Ui.label(a, "›", 20, Ui.MUTED, false));
             row.setOnClickListener(v -> {

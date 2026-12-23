@@ -16,7 +16,10 @@ javac -encoding UTF-8 -nowarn -cp "$OUT" -d "$OUT" app/dinacharya/wallpaper/*.ja
 FAILED=0
 for t in TranslatorTest FluidRulesTest LangFilesTest LauncherTest PassLedgerTest PassResetTest GuardTest AdLayersTest AlarmPlanTest CloudTest GestureTest PlanTest ReportTest SlotOpsTest TypeStatsTest WeekTest TempRoutineTest AlertModeTest TodoGoalTest LockTypeTest TodoRepeatTest LiveDayTest WakeLockTest LockModeTest SlotUseTest SlotReportTest HabitsTest SlotGoalTest PlanScreenTest AlarmWatchTest AlarmChainTest EarlySkipTest AnySlotTest StrictCapTest WakeLineTest WaitChoicesTest QuietRulesTest NoResponseTest StaleTimerTest SlotCascadeTest ChangePlanTest SlotRedesignTest MissedSlotsTest AlarmSurfaceTest FeaturePlanTest ReplaceFromNowTest SwapFromNowTest BreakEndTest NoticeButtonsTest CardAtOnceTest ChangedSlotCardTest PartsTest RateTest InviteTest DeviceKeyTest ShareTest RoutineLockTest RoutineDiffTest FirstDayTest ReferrerCodeTest SleepReportTest DaySkyTest BareRoutineTest VocabularyTest WalkStepsTest NewTemplatesTest EmptyDayTest DayPathTest SettingsSafetyTest SleepRunTest RestoreLockTest BackupStyleTest DefaultLookTest ProCheckTest TelemetryRulesTest GestureMotionTest GuidePlaceTest FluidDefaultTest SunRulesTest PaintAlphaTest ReportsStatsTest WaveMathTest ZenTest MonkPlanTest TrustedClockTest MonkCapTest CandleWaxTest ZenPaintTest AlarmFutureTest UpdateRulesTest AppModeTest HomeNamesTest CalmCatalogTest; do
   echo "== $t"
-  if ! java -Dfile.encoding=UTF-8 -cp "$OUT" app.dinacharya.wallpaper.$t | grep -E "FAIL|ALL PASS|FAILS|Exception"; then FAILED=1; fi
+  R="$(java -Dfile.encoding=UTF-8 -cp "$OUT" app.dinacharya.wallpaper.$t 2>&1 || true)"
+  echo "$R" | grep -E "FAIL|ALL PASS|Exception in" || true
+  # a test counts only when it says that everything passed, and nothing in it failed
+  if ! echo "$R" | grep -q "ALL PASS" || echo "$R" | grep -qE "^FAIL|FAILS|Exception in"; then FAILED=1; fi
 done
 # Screen code with a test of its own: moving a view between pages (against small stand-ins for Android's views in tests/stubs)
 VOUT="$(mktemp -d)"

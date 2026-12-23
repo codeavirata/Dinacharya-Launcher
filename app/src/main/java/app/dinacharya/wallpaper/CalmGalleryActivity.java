@@ -70,11 +70,7 @@ public class CalmGalleryActivity extends LangActivity {
             LinearLayout bar = new LinearLayout(this);
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
-            TextView arrow = Ui.label(this, "\u2190", 26, Ui.INK, false);
-            arrow.setGravity(Gravity.CENTER);
-            arrow.setContentDescription(Lang.tr("Back"));
-            arrow.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
-            arrow.setOnClickListener(v -> finish());
+            TextView arrow = Ui.back(this, "Back", v -> finish());
             bar.addView(arrow, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
             TextView t = Ui.label(this, "Wallpaper", 26, Ui.INK, true);
             t.setPadding(Ui.dp(this, 6), 0, 0, 0);
