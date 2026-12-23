@@ -37,7 +37,7 @@ final class BackgroundPicker {
     BackgroundPicker(MainActivity host, LinearLayout body) {
         a = host;
         if (!Ui.modern) {
-            body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Simple is "
+            body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Timeline is "
                     + "the plain, flat look. Day sky and Scenic are live backgrounds: the sun crosses the sky through your day, and they use your colours.",
                     13, Ui.MUTED, false), Ui.wide(a, 8));
         }

@@ -46,6 +46,28 @@ final class PosterView extends View {
         invalidate();
     }
 
+    /** Draws the lock screen, with a stand-in for the clock of the phone (the small picture in the settings). */
+    private boolean lockPicture;
+
+    void setLockPicture(boolean on) {
+        lockPicture = on;
+        invalidate();
+    }
+
+    private void phoneClock(Canvas c, int w, int h, long now, Routine r) {
+        android.graphics.Paint t = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        t.setColor(0xFFFFFFFF);
+        t.setTextAlign(android.graphics.Paint.Align.CENTER);
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.setTimeInMillis(now);
+        String time = Routine.formatTime(cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE), r.fmt24);
+        int sp = time.indexOf(' ');
+        t.setTextSize(w * 0.2f);
+        c.drawText(sp > 0 ? time.substring(0, sp) : time, w / 2f, h * 0.185f, t);
+        t.setTextSize(w * 0.045f);
+        c.drawText(new java.text.SimpleDateFormat("EEE, d MMMM", Lang.locale()).format(cal.getTime()), w / 2f, h * 0.22f, t);
+    }
+
     /** Leaves room under the day for a button that stands there (0 for none), in the poster's units: the screen is {@link DaySky#W} wide. */
     void setFootRoom(float units) {
         if (renderer.footRoom == units) return;
@@ -216,7 +238,8 @@ final class PosterView extends View {
         try {
             long now = System.currentTimeMillis();
             if (quiet()) {   // Simple, or a day off: the calm picture with the time and date, as the live wallpaper draws it
-                calm.draw(canvas, w, h, getContext(), now, true);
+                calm.draw(canvas, w, h, getContext(), now, !lockPicture);
+                if (lockPicture) phoneClock(canvas, w, h, now, routine());
                 return;
             }
             if (drawSleep(canvas, w, h, now, shown)) return;   // from bedtime until the wake-up: how the day went, as the live wallpaper shows it
@@ -224,9 +247,11 @@ final class PosterView extends View {
             renderer.barShare = Insets.barShare(getContext());
             if (lookDesign >= 0) renderer.setLook(lookDesign, lookDark, LookStore.head(lookDesign));
             else DayBackground.dress(getContext(), renderer);
+            renderer.lockTop = lockPicture ? routine.lockPct / 100f : 0f;
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
                     LookStore.dark(getContext()), routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));
+            if (lockPicture) phoneClock(canvas, w, h, now, routine);
             // A to-do list longer than its room moves on to its next page every few seconds (only drawn while the view is showing).
             if (shown && renderer.scrolling()) {
                 removeCallbacks(pageTick);
