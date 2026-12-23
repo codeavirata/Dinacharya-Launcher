@@ -1221,8 +1221,8 @@ final class PosterRenderer {
     }
 
     /**
-     * The home screen in one of the three themes. Sunrise: the time over a sun and hills, the day written on the land below. Clean: large digits
-     * and the day as blocks on a white card. Twilight: a teal light with the day on one glass panel. All three show the slot going on with its
+     * The home screen in one of the three themes. Sunrise: the time over a sun and hills, the day written on the land below. Clean: a
+     * calendar, with the week and the page of the day. Twilight: a teal light with the day on one glass panel. All three show the slot going on with its
      * to-dos and phone use, what comes next, breaks, changes of today, a day off, Library mode and the phone use of the day.
      */
     private void drawTheme(Canvas c, int w, int h, Plan.DayPlan day, Plan.Transition change, long nowMs, ScreenTime.Result screen) {
@@ -1257,7 +1257,7 @@ final class PosterRenderer {
                 themeColours(t, true);
             } else {
                 lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, 1f, 0f);
-                from = lookDesign == Looks.CLEAN ? cleanHeader(c, hh, dy, r, cal, top.adjusted, screen) : twilightHeader(c, hh, dy, r, cal, top, screen);
+                from = lookDesign == Looks.CLEAN ? cleanHeader(c, hh, dy, r, cal, top.adjusted, screen, t) : twilightHeader(c, hh, dy, r, cal, top, screen);
             }
             if (change == null) {
                 themeDay(c, from, bottom, day, r, true);
@@ -1324,35 +1324,107 @@ final class PosterRenderer {
         headPills(c, mid, hh * 0.137f + dy - 70f, adjusted, true);
     }
 
-    /** Large digits, the hours over the minutes, in the accent; the date over them. Returns where the card may begin. */
-    private float cleanHeader(Canvas c, float hh, float dy, Routine r, Calendar cal, boolean adjusted, ScreenTime.Result screen) {
-        final float f = Math.max(0.6f, Math.min(1.1f, hh / 844f));
-        final float left = 24f;
-        float y = 73f * f + dy;
-        plain(c, date(cal), left, y, 16f, skyQ.ink, REG, 0f);
-        float end = y + 14f;
-        if (r.showClock) {
-            String[] now = clockParts(r, cal);
-            int colon = now[0].indexOf(':');
-            String hour = colon > 0 ? now[0].substring(0, colon) : now[0];
-            String minute = colon > 0 ? now[0].substring(colon + 1) : "";
-            float size = 142f * f;
-            float one = y + 40f * f + size * 0.72f;
-            float two = one + size * 0.86f;
-            plain(c, hour, left - 6f, one, size, skyQ.acc, LIGHT, -0.05f);
-            float mw = plain(c, minute, left - 6f, two, size, skyQ.acc, LIGHT, -0.05f);
-            if (now[1] != null) text(c, now[1], left + mw + 4f, two, 18f, skyQ.acc, MED, Paint.Align.LEFT, 0f);
-            end = two + 18f;
-        }
+    /**
+     * The home screen of Clean is a calendar: the date and the time on a clear sky, the week under them with today marked, and the page of the
+     * day, which reaches to the foot of the screen, with the edge of tomorrow's behind it. Returns where the page begins.
+     */
+    private float cleanHeader(Canvas c, float hh, float dy, Routine r, Calendar cal, boolean adjusted, ScreenTime.Result screen, Looks.Tok t) {
+        final float f = Math.max(0.6f, Math.min(1.08f, hh / 873f));
+        final float left = 24f, right = DaySky.W - 24f;
+        final int ink = lookDark ? 0xFFDCE7FB : 0xFF0A1F44, mut = lookDark ? 0xFFA3B2CC : 0xFF44536E;
+        float y = 78f * f + dy;
+        plain(c, date(cal), left, y, 15.5f, ink, MED, 0f);
         String use = phoneUse(r, screen);
         if (use != null) {
-            float right = DaySky.W - 24f;
-            text(c, use, right, y, 13f, skyQ.mut, REG, Paint.Align.RIGHT, 0f);
-            fluidStrip(c, right - 150f, y + 16f, screen, cal.get(Calendar.HOUR_OF_DAY));
-            end = Math.max(end, y + 34f);
+            text(c, use, right, y, 13f, mut, REG, Paint.Align.RIGHT, 0f);
+            fluidStrip(c, right - 150f, y + 15f, screen, cal.get(Calendar.HOUR_OF_DAY));
         }
-        headPills(c, left, y - 24f, adjusted, false);
-        return end;
+        headPills(c, left, y - 25f, adjusted, false);
+        y += use != null ? 20f : 12f;
+        if (r.showClock) {
+            String[] now = clockParts(r, cal);
+            final float size = 92f * f;
+            y += size * 0.76f;
+            float wide = plain(c, now[0], left - 5f, y, size, ink, REG, -0.045f);
+            if (now[1] != null) text(c, now[1], left + wide + 2f, y, 18f, ink, MED, Paint.Align.LEFT, 0f);
+        }
+        y += 26f * f;
+        cleanWeek(c, left - 5f, right + 5f, y, cal, ink, mut, t);
+        final float page = y + 58f + 28f;
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(lookDark ? 0xFF1A2230 : 0xFFF1F6FE);
+        rect.set(18f, page - 12f, DaySky.W - 18f, page + 40f);
+        c.drawRoundRect(rect, 26f, 26f, p);
+        p.setColor(lookDark ? 0xFF131519 : t.surface);
+        rect.set(0f, page, DaySky.W, hh + 40f);
+        c.drawRoundRect(rect, 32f, 32f, p);
+        return page;
+    }
+
+    /** The seven days of this week, from Monday as in the Routine tab, each with its letter and its date; today stands on the accent. */
+    private void cleanWeek(Canvas c, float x0, float x1, float y, Calendar cal, int ink, int mut, Looks.Tok t) {
+        final Calendar d = (Calendar) cal.clone();
+        final int today = (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7;   // 0 is Monday
+        d.add(Calendar.DAY_OF_MONTH, -today);
+        final SimpleDateFormat letter = new SimpleDateFormat("EEEEE", Lang.locale());
+        final float each = (x1 - x0 - 40f) / 6f;
+        for (int i = 0; i < 7; i++) {
+            final float mid = x0 + 20f + each * i;
+            final boolean on = i == today;
+            if (on) {
+                p.setShader(null);
+                p.setStyle(Paint.Style.FILL);
+                p.setColor(cleanFill(t));
+                rect.set(mid - 20f, y, mid + 20f, y + 58f);
+                c.drawRoundRect(rect, 20f, 20f, p);
+            }
+            text(c, letter.format(d.getTime()), mid, y + 21f, 11.5f, on ? 0xFFFFFFFF : mut, MED, Paint.Align.CENTER, 0f);
+            text(c, String.valueOf(d.get(Calendar.DAY_OF_MONTH)), mid, y + 43f, 16f, on ? 0xFFFFFFFF : ink, MED, Paint.Align.CENTER, 0f);
+            d.add(Calendar.DAY_OF_MONTH, 1);
+        }
+    }
+
+    /** What the slot going on and today stand on in Clean, with white words. */
+    private int cleanFill(Looks.Tok t) {
+        return lookDark ? 0xFF1F4E9E : t.fill;
+    }
+
+    /** The whole day on one line, each slot as long as it lasts in the colour of its type, what is over paler, and a mark for now. */
+    private void cleanDayLine(Canvas c, float x0, float x1, float y, Routine r, int tt, Looks.Tok t) {
+        final int sheet = lookDark ? 0xFF131519 : t.surface;
+        final int from = themeSc.start, to = Math.max(from + 1, themeSc.bedStart);
+        String wake = Lang.tr("Wake " + Routine.formatTime(from, r.fmt24));
+        String bed = Lang.tr((themeSc.hasSleep ? "Bed " : "End ") + Routine.formatTime(themeSc.bedStart, r.fmt24));
+        text(c, wake, x0, y - 10f, 12.5f, skyQ.mut, REG, Paint.Align.LEFT, 0f);
+        text(c, bed, x1, y - 10f, 12.5f, skyQ.mut, REG, Paint.Align.RIGHT, 0f);
+        final float k = (x1 - x0) / (to - from);
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        final int keep = c.save();
+        for (Routine.Slot sl : themeSc.slots) {
+            if (sl.block.kind == Routine.SLEEP || sl.start >= to) continue;
+            final float a = x0 + (sl.start - from) * k, b = Math.max(a + 2f, x0 + (Math.min(to, sl.end) - from) * k - 2f);
+            final int full = Looks.strong(lookDesign, lookDark, Looks.type(sl.block.kind, sl.block.sub)), pale = DaySky.mix(full, sheet, 0.66f);
+            rect.set(a, y, b, y + 10f);
+            p.setColor(sl.end <= tt || sl.block.skipped ? pale : full);
+            c.drawRoundRect(rect, 3f, 3f, p);
+            if (sl.start < tt && tt < sl.end && !sl.block.skipped) {   // the part of the slot going on that is over
+                c.save();
+                c.clipRect(a, y, x0 + (tt - from) * k, y + 10f);
+                p.setColor(pale);
+                c.drawRoundRect(rect, 3f, 3f, p);
+                c.restore();
+            }
+        }
+        c.restoreToCount(keep);
+        final float at = x0 + Math.max(0f, Math.min(x1 - x0, (tt - from) * k));
+        p.setColor(sheet);
+        rect.set(at - 3.5f, y - 7f, at + 3.5f, y + 17f);
+        c.drawRoundRect(rect, 3.5f, 3.5f, p);
+        p.setColor(skyQ.ink);
+        rect.set(at - 1.5f, y - 5f, at + 1.5f, y + 15f);
+        c.drawRoundRect(rect, 1.5f, 1.5f, p);
     }
 
     private float twilightHeader(Canvas c, float hh, float dy, Routine r, Calendar cal, Plan.DayPlan day, ScreenTime.Result screen) {
@@ -1416,14 +1488,19 @@ final class PosterRenderer {
 
     /** The room between two rows, in each theme. */
     private float themeGap() {
-        return lookDesign == Looks.CLEAN ? 5f : 0f;
+        return 0f;
     }
+
+    /** The room under the card of the slot going on in Clean (a part of its height). */
+    private static final float CLEAN_UNDER = 6f;
+    /** From the top of Clean's page to the card of the slot going on: the line of the day stands between. */
+    private static final float CLEAN_HEAD = 70f;
 
     /** The height of the slot going on, with its to-dos and phone use. */
     private float themeNowH() {
         float lines = (curUse + curLines) * FluidRules.LINE;
         if (lines > 0) lines += 8f;
-        return (lookDesign == Looks.SUNRISE ? 104f : lookDesign == Looks.CLEAN ? 88f : 70f) + lines;
+        return (lookDesign == Looks.SUNRISE ? 104f : lookDesign == Looks.CLEAN ? 96f + CLEAN_UNDER : 70f) + lines;
     }
 
     private float themeNeed(java.util.List<Integer> rows, int cur, float row) {
@@ -1463,8 +1540,8 @@ final class PosterRenderer {
                 }
             }
         }
-        // Sunrise and Clean show the slot going on and the three after it, as large as in their design; Twilight has the whole day
-        final int ahead = lookDesign == Looks.TWILIGHT ? n : cur >= 0 ? 4 : 5;
+        // Sunrise shows the slot going on and the three after it, as large as in its design; Clean six after it, as many as fit; Twilight the whole day
+        final int ahead = lookDesign == Looks.TWILIGHT ? n : (lookDesign == Looks.CLEAN ? 6 : 3) + (cur >= 0 ? 1 : 2);
         for (int i = focus; i < n && themeRows.size() < ahead; i++) themeRows.add(i);
         if (withLive && cur >= 0) {
             curUse = Math.min(useLines.size(), MAX_USE_LINES);
@@ -1491,11 +1568,10 @@ final class PosterRenderer {
     private void themeDay(Canvas c, float from, float bottom, Plan.DayPlan day, Routine r, boolean withLive) {
         final Looks.Tok t = Looks.tok(lookDesign, lookDark);
         final boolean clean = lookDesign == Looks.CLEAN, twilight = lookDesign == Looks.TWILIGHT;
-        final float most = clean ? 56f : twilight ? 38f : 46f;
-        final float least = clean ? 50f : twilight ? 29f : 42f;
-        final float inset = clean ? 16f : twilight ? 10f : 0f;   // the card or the panel round the day
-        final float title = clean ? 30f : 0f;
-        final float avail = bottom - from - 2 * inset - title;
+        final float most = clean ? 52f : twilight ? 38f : 46f;
+        final float least = clean ? 43f : twilight ? 29f : 42f;
+        final float inset = twilight ? 10f : 0f;   // the panel round the day
+        final float avail = bottom - from - 2 * inset - (clean ? CLEAN_HEAD : 0f);
         themePick(day, avail, least, twilight, withLive);
         final int n = themeRows.size();
         if (n == 0) return;
@@ -1503,18 +1579,11 @@ final class PosterRenderer {
         float row = plain == 0 ? most : (avail - themeNeed(themeRows, themeCur, 0f)) / plain;
         row = Math.max(least, Math.min(most, row));
         float need = themeNeed(themeRows, themeCur, row);
-        float y = Math.max(from + inset + title, bottom - inset - need);
-        final float x0 = clean ? 32f : twilight ? 28f : 20f;
+        float y = clean ? from + CLEAN_HEAD : Math.max(from + inset, bottom - inset - need);   // Clean reads from the top of its page down
+        final float x0 = clean ? 20f : twilight ? 28f : 20f;
         final float x1 = DaySky.W - x0;
         if (clean) {
-            rect.set(16f, y - title - inset, DaySky.W - 16f, bottom);
-            p.setShader(null);
-            p.setStyle(Paint.Style.FILL);
-            p.setColor(t.surface);
-            c.drawRoundRect(rect, 28f, 28f, p);
-            text(c, "Today", x0 + 4f, y - 13f, 16f, skyQ.ink, MED, Paint.Align.LEFT, 0f);
-            String bed = Lang.tr(themeSc.hasSleep ? "Bed" : "End") + " " + Routine.formatTime(themeSc.bedStart, r.fmt24);
-            plain(c, bed, x1 - 4f - plain(null, bed, 0, 0, 13f, 0, MED, 0f), y - 13f, 13f, skyQ.mut, MED, 0f);
+            cleanDayLine(c, 24f, DaySky.W - 24f, from + 40f, r, day.tt, t);
         } else if (twilight) {
             rect.set(16f, y - inset, DaySky.W - 16f, bottom);
             glass(c, rect.left, rect.top, rect.right, rect.bottom, 24f, lookDark ? 0xCC0A1110 : 0xD9FFFFFF, lookDark ? 0x1AFFFFFF : 0x14006A60);
@@ -1527,11 +1596,17 @@ final class PosterRenderer {
             if (now) {
                 themeNow(c, x0, x1, y, h, r, sl, day.tt, t);
                 if (withLive && !fluidMoving) {
-                    cardPx.set((x0 - 6f) * fluidK, y * fluidK, (x1 + 6f) * fluidK, (y + h) * fluidK);
+                    cardPx.set((x0 - 6f) * fluidK, y * fluidK, (x1 + 6f) * fluidK, (y + h - (clean ? CLEAN_UNDER : 0f)) * fluidK);
                     cardSet = true;
                 }
             } else {
                 themeRow(c, x0, x1, y, h, r, sl, done, t);
+                if (clean && i != themeRows.get(n - 1)) {   // a hairline between two rows
+                    p.setShader(null);
+                    p.setStyle(Paint.Style.FILL);
+                    p.setColor(lookDark ? 0xFF262A31 : 0xFFE6EAF2);
+                    c.drawRect(x0 + 4f, y + h - 1f, x1 - 4f, y + h, p);
+                }
             }
             y += h + themeGap();
         }
@@ -1551,15 +1626,14 @@ final class PosterRenderer {
         final float size = clean ? 16f : 15f, small = 12.5f;
         final float base = DaySky.baseline(cy - 10f, 20f, size), sbase = DaySky.baseline(cy - 10f, 20f, small);
         float nameX, right;
-        int ink = q.ink;
         if (clean) {
-            ink = Looks.words(lookDesign, lookDark, Looks.type(kind, sl.block.sub));   // a block in the soft colour of its kind, the time on the right
-            rect.set(x0, y, x1, y + h);
-            final int type = Looks.type(kind, sl.block.sub);
-            p.setColor(Looks.ground(lookDesign, lookDark, type));
-            c.drawRoundRect(rect, 16f, 16f, p);
-            nameX = x0 + 16f;
-            right = x1 - 16f - text(c, time, x1 - 16f, sbase, 14f, Looks.words(lookDesign, lookDark, type), REG, Paint.Align.RIGHT, 0f) - 10f;
+            // as an agenda has it: a stroke in the colour of the type, when it starts, its name, and how long it lasts
+            p.setColor(dim ? DaySky.mix(q.mut, q.sheet, 0.5f) : Looks.strong(lookDesign, lookDark, Looks.type(kind, sl.block.sub)));
+            rect.set(x0 + 4f, cy - 11f, x0 + 8f, cy + 11f);
+            c.drawRoundRect(rect, 2f, 2f, p);
+            text(c, digits(time), x0 + 18f, sbase, 14f, dim ? q.doneInk : q.mut, REG, Paint.Align.LEFT, 0f);
+            nameX = x0 + 66f;
+            right = x1 - 4f - text(c, length, x1 - 4f, sbase, 13f, dim ? q.doneInk : q.mut, REG, Paint.Align.RIGHT, 0f) - 10f;
         } else {
             float timeW = r.fmt24 || twilight ? 44f : 62f;
             if (twilight) {   // the time against a small ring
@@ -1581,8 +1655,8 @@ final class PosterRenderer {
         float tagW = tag == null ? 0f : measure(tag, tagSize, BOLD, 0.1f) + tagSize * 1.24f + 6f;
         String phone = skyPhoneTag(sl, done);
         float pw = phone == null ? 0f : measure(phone, 10f, MED, 0f) + 8f;
-        String name = fit(sl.block.title.isEmpty() ? "Untitled" : sl.block.title, size, clean ? MED : REG, right - nameX - tagW - pw);
-        float tw = text(c, name, nameX, base, size, dim ? q.doneInk : ink, clean ? MED : plainFace(), Paint.Align.LEFT, 0f);
+        String name = fit(sl.block.title.isEmpty() ? "Untitled" : sl.block.title, size, REG, right - nameX - tagW - pw);
+        float tw = text(c, name, nameX, base, size, dim ? q.doneInk : q.ink, plainFace(), Paint.Align.LEFT, 0f);
         if (sl.block.skipped) {   // struck through only when it was skipped; what is done is quieter
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(1f);
@@ -1615,19 +1689,19 @@ final class PosterRenderer {
         final boolean clean = lookDesign == Looks.CLEAN, twilight = lookDesign == Looks.TWILIGHT;
         final DaySky.Panel was = skyQ;
         final Palette wasPal = skyPal;
-        float pad = clean ? 16f : twilight ? 6f : 0f;
+        float pad = clean ? 18f : twilight ? 6f : 0f;
         int track, bar;
         if (clean) {
-            rect.set(x0, y, x1, y + h);
+            rect.set(x0, y, x1, y + h - CLEAN_UNDER);
             p.setShader(null);
             p.setStyle(Paint.Style.FILL);
-            p.setColor(lookDark ? t.hero : t.fill);
-            c.drawRoundRect(rect, 16f, 16f, p);
+            p.setColor(cleanFill(t));
+            c.drawRoundRect(rect, 24f, 24f, p);
             DaySky.Panel q = new DaySky.Panel();
             q.dark = true;
             q.k = t.kinds;
             q.ink = q.mut = q.acc = q.accText = q.doneInk = 0xFFFFFFFF;
-            q.sheet = t.fill;
+            q.sheet = cleanFill(t);
             skyQ = q;
             skyPal = new Palette(q.sheet, q.sheet, q.ink, q.mut, 0x40FFFFFF, q.acc, t.fill, q.k, new int[q.k.length]);
             track = 0x66FFFFFF;
@@ -1665,11 +1739,12 @@ final class PosterRenderer {
         }
         float barY, first;
         if (clean) {
-            float base = y + 31f;
-            float tagW = tag == null ? 0f : pill(c, tag, right, base - 2f, 7f, q.ink, skyPal, true) + 8f;
-            text(c, fit(title, 20f, MED, right - left - tagW), left, base, 20f, q.ink, MED, Paint.Align.LEFT, 0f);
-            text(c, fit(sub, 13.5f, REG, right - left), left, base + 21f, 13.5f, q.ink, REG, Paint.Align.LEFT, 0f);
-            barY = base + 36f;
+            float tagW = tag == null ? 0f : pill(c, tag, right, y + 25f, 7f, q.ink, skyPal, true) + 8f;
+            text(c, fit(sub, 13.5f, REG, right - left - tagW), left, y + 27f, 13.5f, q.ink, REG, Paint.Align.LEFT, 0f);
+            float size = 24f;
+            while (size > 18f && measure(title, size, MED, 0f) > right - left) size -= 1f;
+            text(c, fit(title, size, MED, right - left), left, y + 56f, size, q.ink, MED, Paint.Align.LEFT, 0f);
+            barY = y + 75f;
             first = barY + 30f;
         } else if (twilight) {
             float base = y + 25f;
