@@ -309,7 +309,7 @@ public class MainActivity extends LangActivity {
     protected void onResume() {
         super.onResume();
         LookStore.forgetEvening();
-        ui.post(() -> Insets.noteBar(this));
+        ui.postDelayed(() -> Insets.noteBar(this), 600);   // once the screen has been laid out
         revision++;   // the phone's settings, the clock and the other apps may have changed while this screen was away
         syncAlarmSwitch();   // a setup screen may have switched alarms on while this one was behind it
         if (AlarmService.showIfRinging(this)) return;

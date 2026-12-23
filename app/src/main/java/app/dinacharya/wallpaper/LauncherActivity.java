@@ -277,7 +277,9 @@ public class LauncherActivity extends LangActivity {
             cfg = LauncherStore.load(this);
             LookStore.forgetEvening();
             if (posterView != null) posterView.recheck();
-            root.post(() -> Insets.noteBar(this));
+            root.postDelayed(() -> {   // once the screen has been laid out
+                if (Insets.noteBar(this) && posterView != null) posterView.invalidate();
+            }, 400);
             if (overlayKind == NONE) {
                 buildScreen();
             } else if (overlayKind == DRAWER) {
@@ -438,8 +440,8 @@ public class LauncherActivity extends LangActivity {
             posterView.setFullScreen(true);
             root.addView(posterView, 0, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
-        updateBars();
         buildHome();
+        updateBars();
         syncWallpaper();
     }
 
@@ -470,6 +472,8 @@ public class LauncherActivity extends LangActivity {
     private void updateBars() {
         boolean darkIcons = overlayKind == NONE ? (posterView == null || !posterView.isNight()) : !th.dark;
         Insets.bars(this, darkIcons);
+        // the sleep screen has a line of its own where the button stands: the button then stands over it
+        if (home != null) home.setTranslationY(posterView != null && posterView.sleeping() ? -dp(44) : 0f);
     }
 
     private TextView text(String s, float sp, int color, boolean light) {
