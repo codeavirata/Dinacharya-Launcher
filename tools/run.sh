@@ -20,4 +20,6 @@ adb shell settings put secure lock_screen_show_notifications 0
 adb shell input keyevent 3; sleep 3
 adb shell settings put secure lock_screen_show_notifications 1
 frames() { adb shell input swipe 540 1900 540 400 150; for n in 1 2 3 4 5 6; do shot $1_$n 0; done; sleep 3; shot $1_end 0; }
-for look in "sun 1 1 4" "flat 1 1 0" "clean 1 1 5"; do set -- $look; nm=$1; kprefs "$base$(T $2 $3 "$(D $4)")"; adb shell input keyevent 3; sleep 2; shot ul_${nm}_home 0; lock; shot ul_${nm}_lock 1; frames ul_$nm; lock; shot ul_${nm}_lock2 1; frames ul_${nm}b; done
+say() { echo "@@NOTE == $1"; adb shell dumpsys wallpaper | grep -i "mWallpaperComponent\|mInfo\|mEngine" | head -4 | sed 's/^/@@NOTE /'; }
+for look in "sun 1 1 4" "flat 1 1 0" "clean 1 1 5" "sunr 0 1 5" "twi 2 1 5"; do set -- $look; nm=$1; kprefs "$base$(T $2 $3 "$(D $4)")"; adb shell input keyevent 3; sleep 2; lock; shot ul_${nm}_lock 1; frames ul_$nm; say $nm; lock; frames ul_${nm}b; done
+adb shell "run-as $P cat files/problems.log" | cut -c1-900 | head -40 | sed 's/^/@@NOTE /'
