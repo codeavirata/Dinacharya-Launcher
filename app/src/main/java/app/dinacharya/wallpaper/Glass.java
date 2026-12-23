@@ -185,6 +185,11 @@ final class Glass {
         return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, 56, 16, click);
     }
 
+    /** A main answer, or ({@code first} false) one of the others, with an icon before its words. */
+    static TextView answer(Context c, boolean first, int glyph, String s, View.OnClickListener click) {
+        return Kit.words(c, glyph, s, first ? MAIN : Ui.TONAL, first ? NAVY : Ui.INK, 0, click);
+    }
+
     /** The other main answer, and the secondary ones that matter: glass with white words. */
     static TextView glass(Context c, String s, View.OnClickListener click) {
         return pill(c, s, WHITE, FILL, EDGE, RIPPLE, 52, 15, click);

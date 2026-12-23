@@ -688,12 +688,12 @@ public class AlarmActivity extends LangActivity {
         LinearLayout v = Kit.line(this);
         v.setGravity(Gravity.CENTER);
         v.setMinimumHeight(dp(52));
-        v.setPadding(dp(6), dp(4), dp(6), dp(4));
+        v.setPadding(dp(2), dp(4), dp(2), dp(4));
         v.setBackground(Ui.pressable(this, 0x00FFFFFF, Ui.night ? 0xFF899390 : 0xFF6F7977, 26, Ui.RIPPLE));
         v.addView(new Glyph(this, glyph, Ui.TEAL_DARK), new LinearLayout.LayoutParams(dp(18), dp(18)));
-        TextView t = Ui.label(this, label, 14, Ui.TEAL_DARK, true);
+        TextView t = Ui.label(this, label, 13.5f, Ui.TEAL_DARK, true);
         t.setMaxLines(2);
-        v.addView(t, Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
+        v.addView(t, Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 4));
         v.setContentDescription(Lang.tr(label));
         v.setFocusable(true);
         v.setOnClickListener(click);

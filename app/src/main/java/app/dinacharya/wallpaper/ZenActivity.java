@@ -119,6 +119,17 @@ public class ZenActivity extends Activity {
     // ------------------------------------------------------------------ life
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Lang.wrap(base));   // the system words and the direction of the language chosen in the app
+    }
+
+    /** "1h", "1h 30m", in the language of the app. */
+    private static String length(long ms) {
+        String s = ZenRules.span(ms);
+        return Tr.t(s.endsWith("h 0m") ? s.substring(0, s.length() - 3) : s);
+    }
+
+    @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
@@ -373,7 +384,7 @@ public class ZenActivity extends Activity {
         LinearLayout says = Kit.column(this);
         TextView slotT = Ui.display(this, n != null ? slotName(n.title, n.kind) : "Focus session", 22, ink);
         says.addView(slotT, Ui.wide(this, 0));
-        TextView lasts = Ui.label(this, Tr.t("Holds your phone for") + " " + ZenRules.span(end - now) + " \u00B7 " + Tr.t("until") + " " + clock(end), 14, soft, false);
+        TextView lasts = Ui.label(this, Tr.t("Holds your phone for") + " " + length(end - now) + " \u00B7 " + Tr.t("until") + " " + clock(end), 14, soft, false);
         Lang.keep(lasts);
         says.addView(lasts, Ui.wide(this, 2));
         LinearLayout.LayoutParams sl = Kit.grow();
@@ -418,7 +429,7 @@ public class ZenActivity extends Activity {
                 final long len = isCustom ? 0L : choices[i];
                 boolean untilNext = !isCustom && next > 0 && Math.abs(len - (next - now)) < 60000L && len != 15 * 60000L && len != 30 * 60000L
                         && len != 3600000L && len != 7200000L && len != ZenRules.MAX_MS;
-                String label = isCustom ? Lang.tr("Custom") : untilNext ? cap(Tr.t("until")) + " " + clock(next) : ZenRules.span(len);
+                String label = isCustom ? Lang.tr("Custom") : untilNext ? cap(Tr.t("until")) + " " + clock(next) : length(len);
                 boolean on = isCustom ? customOn : !customOn && Math.abs(len - manualMs) < 1000L;
                 lengths.addView(Kit.choice(this, label, on, -1, v -> {
                     if (isCustom) {
@@ -493,7 +504,7 @@ public class ZenActivity extends Activity {
         if (manualLasts == null) return;
         long now = now();
         long end = MonkPlan.endOf(now, manualMs);
-        manualLasts.setText(Tr.t("Holds your phone for") + " " + ZenRules.span(end - now) + " \u00B7 " + Tr.t("until") + " " + clock(end));
+        manualLasts.setText(Tr.t("Holds your phone for") + " " + length(end - now) + " \u00B7 " + Tr.t("until") + " " + clock(end));
     }
 
     /** The custom length: minus, a number to type (1 to 180), plus, and a slider under them. */

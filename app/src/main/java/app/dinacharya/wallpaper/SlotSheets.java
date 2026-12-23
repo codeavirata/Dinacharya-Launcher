@@ -188,21 +188,21 @@ final class SlotSheets {
         first.addView(Glass.note(a, "“" + cur + "” was to end at " + clock(o.plannedEndMs, h24) + ". “" + next + "” still ends at "
                 + clock(o.nextEndMs, h24) + ", so it gets the time that is left."));
         if (fc.confirmOnly()) {
-            first.addView(Glass.main(a, "Yes, finish", v -> {
+            first.addView(Glass.answer(a, true, Glyph.CHECK, "Yes, finish", v -> {
                 sheet.dismiss();
                 EarlyDialog.run(a, o, SlotActions.EARLY_NOW, 0, changed);
             }), Glass.wide(a, 22));
             first.addView(Glass.quiet(a, "Not yet", v -> sheet.dismiss()), Glass.wide(a, 4));
         } else {
-            first.addView(Glass.main(a, "Start “" + next + "”", v -> {
+            first.addView(Glass.answer(a, true, Glyph.PLAY, "Start “" + next + "”", v -> {
                 sheet.dismiss();
                 EarlyDialog.run(a, o, SlotActions.EARLY_NOW, 0, changed);
             }), Glass.wide(a, 22));
             if (fc.rest) {
-                first.addView(Glass.glass(a, "Take a break", v -> restStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
+                first.addView(Glass.answer(a, false, Glyph.COFFEE, "Take a break", v -> restStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
             }
             if (fc.newActivity) {
-                first.addView(Glass.glass(a, "New activity", v -> activityStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
+                first.addView(Glass.answer(a, false, Glyph.PLUS, "New activity", v -> activityStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
             }
             first.addView(Glass.quiet(a, "Cancel", v -> sheet.dismiss()), Glass.wide(a, 4));
         }
@@ -382,7 +382,7 @@ final class SlotSheets {
         st.setActive(!untilEnd[0]);
         st.onChange(v -> draw.run());
         draw.run();
-        box.addView(Glass.main(a, "Start the break", v -> {
+        box.addView(Glass.answer(a, true, Glyph.COFFEE, "Start the break", v -> {
             // "until the slot ends" asks for a minute more than is left; the break is cut at the end of the slot
             long end = SlotActions.takeBreak(a, untilEnd[0] ? room + 1 : st.value());
             if (end < 0) {
