@@ -1588,7 +1588,6 @@ This evening, {1}	Malam ini, {1}
 Take the rest of today off?	Libur sepanjang sisa hari ini?
 Take it off	Ambil libur
 Could not take the rest of today off	Hari tidak dapat diliburkan
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Hari Anda libur, jadi tidak ada alarm yang akan berbunyi sampai Anda merencanakannya lagi. Rencanakan sekarang, nanti, atau biarkan?
 In 1 hour	Dalam 1 jam
 Ask me again	Tanya saya lagi
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” seharusnya berakhir pukul {2}. Selesaikan sekarang, dan “{3}” dimulai lebih awal. Slot itu tetap berakhir pukul {4}, jadi mendapat waktu yang tersisa.
@@ -2746,15 +2745,12 @@ Simple	Sederhana
 A calm wallpaper and a quiet home screen.	Wallpaper yang tenang dan layar utama yang sepi.
 Calm wallpapers, free	Wallpaper tenang, gratis
 No schedule, no alarms, no reports	Tanpa jadwal, tanpa alarm, tanpa laporan
-All your apps one swipe up	Semua aplikasi Anda satu gesek ke atas
 Your day in slots, with alarms that ask.	Hari Anda dalam slot, dengan alarm yang bertanya.
 Your whole day, live on the home screen	Seluruh hari Anda, langsung di layar utama
 Alarms that ask what you are doing	Alarm yang bertanya sedang apa Anda
 A report on how each day went	Laporan tentang bagaimana setiap hari berjalan
 Every alarm starts off. Nothing rings until you switch it on.	Setiap alarm mulai dalam keadaan mati. Tidak ada yang berbunyi sampai Anda menyalakannya.
 Choose a style	Pilih gaya
-Continue with Simple	Lanjutkan dengan Sederhana
-Continue with Routine	Lanjutkan dengan Rutinitas
 Choose a calm wallpaper	Pilih wallpaper yang tenang
 You can change it any time in Settings.	Anda bisa mengubahnya kapan saja di Pengaturan.
 Use this wallpaper	Pakai wallpaper ini
@@ -2776,17 +2772,34 @@ Change wallpaper	Ganti wallpaper
 Swipe up for all your apps.	Gesek ke atas untuk semua aplikasi.
 Swipe down for your notifications.	Gesek ke bawah untuk notifikasi Anda.
 Tap the time to come back here.	Ketuk jam untuk kembali ke sini.
-Hold anywhere for the launcher settings.	Tahan di mana saja untuk pengaturan launcher.
 The Home button opens another launcher now. One tap puts Dinacharya back.	Tombol Beranda sekarang membuka launcher lain. Satu ketukan mengembalikan Dinacharya.
 One more setting	Satu pengaturan lagi
 Style	Gaya
 Calm wallpapers for your home screen	Wallpaper tenang untuk layar utama Anda
-Switch to Simple?	Beralih ke Sederhana?
-Switch to Routine?	Beralih ke Rutinitas?
 A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Wallpaper yang tenang dan layar utama yang sepi. Alarm, slot, dan laporan harian disisihkan, tidak dihapus: jika Anda kembali, rutinitas Anda seperti saat Anda tinggalkan.
 Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Hari Anda dalam slot, dengan alarm yang bertanya dan laporan tentang bagaimana harinya berjalan. Rutinitas Anda seperti saat Anda tinggalkan. Alarm hanya berbunyi jika Anda sudah menyalakannya.
-Switch to Simple	Beralih ke Sederhana
-Switch to Routine	Beralih ke Rutinitas
-A strict slot or Monk mode is on. You can switch to Simple when it ends.	Slot ketat atau mode biksu sedang aktif. Anda bisa beralih ke Sederhana setelah selesai.
 Bring back your wallpaper	Kembalikan wallpaper Anda
 Set your wallpaper	Atur wallpaper Anda
+Minimalist only	Hanya minimalis
+Minimalist with routine	Minimalis dengan rutinitas
+Your apps as plain names, no icons	Aplikasi Anda berupa nama sederhana, tanpa ikon
+Switch to Minimalist only?	Beralih ke Hanya minimalis?
+Switch to Minimalist with routine?	Beralih ke Minimalis dengan rutinitas?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Slot ketat atau mode biksu sedang aktif. Anda bisa beralih ke “Hanya minimalis” setelah selesai.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Tidak ada alarm yang berbunyi dan layar utama tetap minimalis sampai Anda merencanakan hari ini lagi. Rencanakan sekarang, nanti, atau biarkan saja?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Nikmati hari libur Anda. Rutinitas dan alarm kembali besok.
+Tap a name to open the app. Hold it to change or rename it.	Ketuk nama untuk membuka aplikasi. Tahan untuk mengganti atau mengubah namanya.
+Hold an empty place for the launcher settings.	Tahan tempat kosong untuk membuka setelan peluncur.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Aplikasi Anda berupa nama sederhana di atas wallpaper yang tenang. Usap ke atas untuk semua aplikasi.
+Home screen apps	Aplikasi layar utama
+The names on your home screen	Nama-nama di layar utama Anda
+Shown on your home screen on a day off	Ditampilkan di layar utama pada hari libur
+Number of apps	Jumlah aplikasi
+Position	Posisi
+Left	Kiri
+Centre	Tengah
+Right	Kanan
+On the home screen, hold a name to change or rename it.	Di layar utama, tahan nama untuk mengganti atau mengubahnya.
+Choose an app	Pilih aplikasi
+Change app	Ganti aplikasi
+Leave it empty to use the app’s own name.	Kosongkan untuk memakai nama asli aplikasi.

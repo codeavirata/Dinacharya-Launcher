@@ -245,6 +245,7 @@ final class SettingsPage extends Page {
         row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya" : "Not set", def ? V_TEAL : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
         if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), V_PLAIN, this::openCalm);
         else row(home, Glyph.PALETTE, "Home screen look", null, lookValue(), V_PLAIN, () -> show(LOOK));
+        if (simple) row(home, Glyph.PERSON, "Home screen apps", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
         row(home, Glyph.GRID, "Shortcuts & app list", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
 
         LinearLayout focus = group("Focus and locks");
@@ -303,13 +304,13 @@ final class SettingsPage extends Page {
         final int target = toSimple ? AppMode.SIMPLE : AppMode.ROUTINE;
         try {
             new DBuilder(a)
-                    .setTitle(toSimple ? "Switch to Simple?" : "Switch to Routine?")
+                    .setTitle(toSimple ? "Switch to Minimalist only?" : "Switch to Minimalist with routine?")
                     .setMessage(toSimple
                             ? "A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine "
                             + "is as you left it."
                             : "Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. "
                             + "Alarms ring only if you have switched them on.")
-                    .setPositiveButton(toSimple ? "Switch to Simple" : "Switch to Routine", (d, w) -> a.switchMode(target))
+                    .setPositiveButton("Switch", (d, w) -> a.switchMode(target))
                     .setNegativeButton("Cancel", null)
                     .show();
         } catch (RuntimeException e) {

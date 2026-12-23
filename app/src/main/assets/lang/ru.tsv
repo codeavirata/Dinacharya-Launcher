@@ -1588,7 +1588,6 @@ This evening, {1}	Сегодня вечером, {1}
 Take the rest of today off?	Взять отгул на остаток сегодняшнего дня?
 Take it off	Взять отгул
 Could not take the rest of today off	Не удалось сделать день выходным
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	У вас выходной, поэтому будильник не прозвенит, пока вы снова не спланируете день. Спланировать сейчас, позже или оставить как есть?
 In 1 hour	Через 1 час
 Ask me again	Спросить ещё раз
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	«{1}» должен был закончиться в {2}. Закончите его сейчас, и «{3}» начнётся раньше. Он всё равно закончится в {4}, поэтому получит оставшееся время.
@@ -2746,15 +2745,12 @@ Simple	Простой
 A calm wallpaper and a quiet home screen.	Спокойные обои и тихий главный экран.
 Calm wallpapers, free	Спокойные обои, бесплатно
 No schedule, no alarms, no reports	Без расписания, без будильников, без отчётов
-All your apps one swipe up	Все ваши приложения одним свайпом вверх
 Your day in slots, with alarms that ask.	Ваш день по слотам, с будильниками, которые спрашивают.
 Your whole day, live on the home screen	Весь ваш день в реальном времени на главном экране
 Alarms that ask what you are doing	Будильники, которые спрашивают, чем вы заняты
 A report on how each day went	Отчёт о том, как прошёл каждый день
 Every alarm starts off. Nothing rings until you switch it on.	Все будильники сначала выключены. Ничего не зазвонит, пока вы не включите.
 Choose a style	Выберите стиль
-Continue with Simple	Продолжить с режимом «Простой»
-Continue with Routine	Продолжить с режимом «Распорядок»
 Choose a calm wallpaper	Выберите спокойные обои
 You can change it any time in Settings.	Их можно сменить в любой момент в Настройках.
 Use this wallpaper	Использовать эти обои
@@ -2776,17 +2772,34 @@ Change wallpaper	Сменить обои
 Swipe up for all your apps.	Смахните вверх, чтобы увидеть все приложения.
 Swipe down for your notifications.	Смахните вниз, чтобы увидеть уведомления.
 Tap the time to come back here.	Нажмите на время, чтобы вернуться сюда.
-Hold anywhere for the launcher settings.	Нажмите и удерживайте в любом месте, чтобы открыть настройки лаунчера.
 The Home button opens another launcher now. One tap puts Dinacharya back.	Кнопка «Домой» теперь открывает другой лаунчер. Одно касание возвращает Dinacharya.
 One more setting	Ещё одна настройка
 Style	Стиль
 Calm wallpapers for your home screen	Спокойные обои для вашего главного экрана
-Switch to Simple?	Перейти в режим «Простой»?
-Switch to Routine?	Перейти в режим «Распорядок»?
 A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Спокойные обои и тихий главный экран. Будильники, слоты и отчёты за день откладываются, а не удаляются: если вернётесь, ваш распорядок будет таким, каким вы его оставили.
 Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Ваш день по слотам, с будильниками, которые спрашивают, и отчётом о том, как он прошёл. Ваш распорядок такой, каким вы его оставили. Будильники звонят, только если вы их включили.
-Switch to Simple	Перейти в режим «Простой»
-Switch to Routine	Перейти в режим «Распорядок»
-A strict slot or Monk mode is on. You can switch to Simple when it ends.	Включён строгий слот или режим монаха. Перейти в режим «Простой» можно, когда он закончится.
 Bring back your wallpaper	Вернуть обои
 Set your wallpaper	Установить обои
+Minimalist only	Только минимализм
+Minimalist with routine	Минимализм с распорядком
+Your apps as plain names, no icons	Ваши приложения простыми названиями, без значков
+Switch to Minimalist only?	Перейти на «Только минимализм»?
+Switch to Minimalist with routine?	Перейти на «Минимализм с распорядком»?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Идёт строгий слот или режим монаха. Перейти на “Только минимализм” можно будет, когда он закончится.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Будильники не будут звонить, а главный экран останется минималистичным, пока вы снова не спланируете день. Спланировать сейчас, позже или оставить так?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Хорошего выходного. Распорядок и будильники вернутся завтра.
+Tap a name to open the app. Hold it to change or rename it.	Нажмите на название, чтобы открыть приложение. Удерживайте, чтобы сменить или переименовать его.
+Hold an empty place for the launcher settings.	Удерживайте пустое место, чтобы открыть настройки лаунчера.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Ваши приложения показаны простыми названиями на спокойных обоях. Проведите вверх, чтобы увидеть все приложения.
+Home screen apps	Приложения на главном экране
+The names on your home screen	Названия на вашем главном экране
+Shown on your home screen on a day off	Показываются на главном экране в выходной
+Number of apps	Число приложений
+Position	Положение
+Left	Слева
+Centre	По центру
+Right	Справа
+On the home screen, hold a name to change or rename it.	На главном экране удерживайте название, чтобы сменить или переименовать его.
+Choose an app	Выберите приложение
+Change app	Сменить приложение
+Leave it empty to use the app’s own name.	Оставьте пустым, чтобы вернуть исходное название приложения.

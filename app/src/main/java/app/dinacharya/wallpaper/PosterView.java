@@ -54,7 +54,7 @@ final class PosterView extends View {
 
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
     boolean isNight() {
-        if (Modes.simple(getContext())) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
+        if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {
             // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
             int look = DayBackground.effective(getContext());
@@ -69,6 +69,11 @@ final class PosterView extends View {
     void setSource(Routine r) {
         source = r;
         invalidate();
+    }
+
+    /** Whether the minimalist home is what the home screen shows now (a routine being edited is always drawn as itself). */
+    private boolean quiet() {
+        return source == null && Modes.quietHome(getContext());
     }
 
     private Routine routine() {
@@ -147,7 +152,7 @@ final class PosterView extends View {
         try {
             int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             long now = System.currentTimeMillis();
-            if (Modes.simple(getContext())) {   // Simple: the calm picture with the time and date, as the live wallpaper draws it
+            if (quiet()) {   // Simple, or a day off: the calm picture with the time and date, as the live wallpaper draws it
                 calm.draw(canvas, w, h, getContext(), now, true);
                 return;
             }
@@ -175,7 +180,7 @@ final class PosterView extends View {
      */
     RectF activeSlotRectFor(int w, int h) {
         if (w <= 0 || h <= 0) return null;
-        if (Modes.simple(getContext())) return null;   // Simple has no slot card
+        if (quiet()) return null;   // the minimalist home has no slot card
         try {
             android.graphics.Picture pic = new android.graphics.Picture();
             Canvas c = pic.beginRecording(w, h);

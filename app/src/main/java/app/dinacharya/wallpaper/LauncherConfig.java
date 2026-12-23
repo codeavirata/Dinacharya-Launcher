@@ -167,7 +167,73 @@ public final class LauncherConfig {
      */
     public final java.util.Map<String, List<String>> typeApps = new java.util.LinkedHashMap<>();
 
+    /** The names on the minimalist home screen: at most this many, this many to begin with. */
+    public static final int MAX_HOME = 8, HOME_START = 4;
+    public static final int ALIGN_LEFT = 0, ALIGN_CENTRE = 1, ALIGN_RIGHT = 2;
+    public static final String[] ALIGN_NAMES = {"Left", "Centre", "Right"};
+    private static final int MAX_NAME = 24;
+
+    /** One name on the minimalist home screen. An empty key is a place that has no app yet. */
+    public static final class HomeApp {
+        public String key = "";
+        /** The name the person gave it, or "" to show the app's own. */
+        public String name = "";
+        /** The app's own name when it was picked: shown until the list of apps has been read. */
+        public String label = "";
+    }
+
+    /** Always {@link #MAX_HOME} places; the first {@link #homeCount} are shown, and the rest are kept for when more are wanted. */
+    public final HomeApp[] homeApps = new HomeApp[MAX_HOME];
+    public int homeCount = HOME_START;
+    public int homeAlign = ALIGN_LEFT;
+    /** The first apps (phone, messages, camera, browser) have been put in place, or the person has picked one: never filled in again. */
+    public boolean homeReady = false;
+
     public LauncherConfig() {
+        for (int i = 0; i < MAX_HOME; i++) homeApps[i] = new HomeApp();
+    }
+
+    /** The most room one name gets, in dp. */
+    public static final int HOME_ROW_MAX_DP = 60;
+
+    /**
+     * The height of one name, in the unit of the numbers given: as roomy as {@code max} while the names, and the empty strip {@code below}
+     * them, fit in {@code room}; then the rows close up; then the strip is given up; then the rows get smaller than {@code min}, so that every name is on the screen.
+     */
+    public static int homeRow(int room, int below, int n, int min, int max) {
+        if (n <= 0) return max;
+        int row = (room - below) / n;
+        if (row >= max) return max;
+        if (row >= min) return row;
+        return Math.max(1, Math.min(min, room / n));
+    }
+
+    static String cleanName(String s) {
+        String t = s == null ? "" : s.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ').trim();
+        if (t.length() <= MAX_NAME) return t;
+        int end = MAX_NAME;
+        if (Character.isHighSurrogate(t.charAt(end - 1))) end--;   // never half of an emoji
+        return t.substring(0, end).trim();
+    }
+
+    /** Puts an app in a place on the minimalist home screen ("" empties it). A name given to the app that was there goes with it. */
+    public boolean setHomeApp(int place, String key, String label) {
+        if (place < 0 || place >= MAX_HOME) return false;
+        String k = key == null ? "" : key;
+        if (!k.isEmpty() && !AppKey.valid(k)) return false;
+        HomeApp h = homeApps[place];
+        h.key = k;
+        h.name = "";
+        h.label = k.isEmpty() ? "" : cleanName(label);
+        homeReady = true;
+        return true;
+    }
+
+    /** Gives the app in a place another name; an empty name brings its own name back. */
+    public boolean renameHomeApp(int place, String name) {
+        if (place < 0 || place >= MAX_HOME || homeApps[place].key.isEmpty()) return false;
+        homeApps[place].name = cleanName(name);
+        return true;
     }
 
     // ------------------------------------------------------------------ small helpers
@@ -309,6 +375,12 @@ public final class LauncherConfig {
             l.remove(key);
             if (l.isEmpty()) it.remove();
         }
+        for (HomeApp h : homeApps) {
+            if (!key.equals(h.key)) continue;
+            h.key = "";
+            h.name = "";
+            h.label = "";
+        }
         if (key.equals(swipeLeft)) swipeLeft = "";
         if (key.equals(swipeRight)) swipeRight = "";
     }
@@ -329,6 +401,14 @@ public final class LauncherConfig {
         sb.append("swipes=2\n");
         sb.append("swipeLeft=").append(swipeLeft).append('\n');
         sb.append("swipeRight=").append(swipeRight).append('\n');
+        // The minimalist home screen. An older version leaves these lines out.
+        if (homeCount != HOME_START) sb.append("homeCount=").append(homeCount).append('\n');
+        if (homeAlign != ALIGN_LEFT) sb.append("homeAlign=").append(homeAlign).append('\n');
+        if (homeReady) sb.append("homeReady=1\n");
+        for (int i = 0; i < MAX_HOME; i++) {
+            HomeApp h = homeApps[i];
+            if (!h.key.isEmpty()) sb.append("H\t").append(i).append('\t').append(h.key).append('\t').append(h.name).append('\t').append(h.label).append('\n');
+        }
         for (String k : hidden) sb.append("X\t").append(k).append('\n');
         for (Rule r : rules) {
             sb.append("R\t").append(r.key).append('\t').append(r.mode).append('\t').append(r.limitMin)
@@ -388,6 +468,14 @@ public final class LauncherConfig {
                 if (ln.startsWith("X\t")) {
                     String k = ln.substring(2);
                     if (AppKey.valid(k) && !AppKey.isAction(k)) c.hidden.add(k);
+                } else if (ln.startsWith("H\t")) {
+                    String[] p = ln.split("\t", -1);
+                    int place = p.length >= 3 ? num(p[1], -1, -1, MAX_HOME) : -1;
+                    if (place >= 0 && place < MAX_HOME && AppKey.valid(p[2])) {
+                        c.homeApps[place].key = p[2];
+                        c.homeApps[place].name = p.length > 3 ? cleanName(p[3]) : "";
+                        c.homeApps[place].label = p.length > 4 ? cleanName(p[4]) : "";
+                    }
                 } else if (ln.startsWith("R\t")) {
                     String[] p = ln.split("\t", 6);
                     c.setRule(p[1], num(p[2], 0, 0, 2), num(p[3], 0, 0, 1440), p.length > 4 && p[4].trim().equals("1"),
@@ -459,6 +547,9 @@ public final class LauncherConfig {
                         case "swipes": newSwipes = true; break;
                         case "swipeLeft": c.swipeLeft = AppKey.valid(v.trim()) ? v.trim() : ""; break;
                         case "swipeRight": c.swipeRight = AppKey.valid(v.trim()) ? v.trim() : ""; break;
+                        case "homeCount": c.homeCount = num(v, HOME_START, 0, MAX_HOME); break;
+                        case "homeAlign": c.homeAlign = num(v, ALIGN_LEFT, ALIGN_LEFT, ALIGN_RIGHT); break;
+                        case "homeReady": c.homeReady = v.trim().equals("1"); break;
                         default: break;
                     }
                 }

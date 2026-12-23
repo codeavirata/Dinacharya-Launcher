@@ -21,6 +21,14 @@ final class Modes {
         return get(c) == AppMode.SIMPLE;
     }
 
+    /**
+     * True when the home screen is the minimalist one (the time, the app names and the calm wallpaper): always in Minimalist only, and in
+     * Minimalist with routine for the rest of a day that was taken off, until the day is planned again or is over.
+     */
+    static boolean quietHome(Context c) {
+        return AppMode.quietHome(get(c), SlotActions.dayIsOff(c));
+    }
+
     /** False in Simple: no alarm is set, none rings, and no day report is made. */
     static boolean schedules(Context c) {
         return AppMode.schedules(get(c));

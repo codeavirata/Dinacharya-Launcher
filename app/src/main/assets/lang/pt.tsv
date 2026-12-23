@@ -1588,7 +1588,6 @@ This evening, {1}	Hoje à noite, {1}
 Take the rest of today off?	Tirar folga no resto de hoje?
 Take it off	Tirar folga
 Could not take the rest of today off	Não foi possível tirar o dia de folga
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Seu dia está de folga, então nenhum alarme tocará até você planejá-lo de novo. Planejar agora, depois, ou deixar assim?
 In 1 hour	Em 1 hora
 Ask me again	Perguntar de novo
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	«{1}» ia terminar às {2}. Termine agora, e «{3}» começa mais cedo. Ele ainda termina às {4}, então recebe o tempo que sobrou.
@@ -2746,15 +2745,12 @@ Simple	Simples
 A calm wallpaper and a quiet home screen.	Um papel de parede tranquilo e uma tela inicial serena.
 Calm wallpapers, free	Papéis de parede tranquilos, grátis
 No schedule, no alarms, no reports	Sem agenda, sem alarmes, sem relatórios
-All your apps one swipe up	Todos os seus apps a um deslize para cima
 Your day in slots, with alarms that ask.	Seu dia em blocos, com alarmes que perguntam.
 Your whole day, live on the home screen	Seu dia inteiro, ao vivo na tela inicial
 Alarms that ask what you are doing	Alarmes que perguntam o que você está fazendo
 A report on how each day went	Um relatório de como foi cada dia
 Every alarm starts off. Nothing rings until you switch it on.	Todo alarme começa desligado. Nada toca até você ligar.
 Choose a style	Escolha um estilo
-Continue with Simple	Continuar com Simples
-Continue with Routine	Continuar com Rotina
 Choose a calm wallpaper	Escolha um papel de parede tranquilo
 You can change it any time in Settings.	Você pode mudar quando quiser em Configurações.
 Use this wallpaper	Usar este papel de parede
@@ -2776,17 +2772,34 @@ Change wallpaper	Mudar papel de parede
 Swipe up for all your apps.	Deslize para cima para ver todos os apps.
 Swipe down for your notifications.	Deslize para baixo para ver as notificações.
 Tap the time to come back here.	Toque na hora para voltar aqui.
-Hold anywhere for the launcher settings.	Mantenha pressionado em qualquer lugar para as configurações do launcher.
 The Home button opens another launcher now. One tap puts Dinacharya back.	O botão Início agora abre outro launcher. Um toque traz o Dinacharya de volta.
 One more setting	Mais uma configuração
 Style	Estilo
 Calm wallpapers for your home screen	Papéis de parede tranquilos para sua tela inicial
-Switch to Simple?	Mudar para Simples?
-Switch to Routine?	Mudar para Rotina?
 A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Um papel de parede tranquilo e uma tela inicial serena. Alarmes, blocos e relatórios do dia ficam de lado, não são apagados: se você voltar, sua rotina estará como você deixou.
 Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Seu dia em blocos, com alarmes que perguntam e um relatório de como foi. Sua rotina está como você deixou. Os alarmes só tocam se você os ligou.
-Switch to Simple	Mudar para Simples
-Switch to Routine	Mudar para Rotina
-A strict slot or Monk mode is on. You can switch to Simple when it ends.	Um bloco rígido ou o modo monge está ativo. Você poderá mudar para Simples quando terminar.
 Bring back your wallpaper	Recuperar seu papel de parede
 Set your wallpaper	Definir seu papel de parede
+Minimalist only	Só minimalista
+Minimalist with routine	Minimalista com rotina
+Your apps as plain names, no icons	Seus apps como nomes simples, sem ícones
+Switch to Minimalist only?	Mudar para Só minimalista?
+Switch to Minimalist with routine?	Mudar para Minimalista com rotina?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Um bloco rígido ou o modo monge está ativo. Você pode mudar para “Só minimalista” quando ele terminar.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Nenhum alarme vai tocar e sua tela inicial continua minimalista até você planejar o dia de novo. Planejar agora, mais tarde ou deixar assim?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Aproveite sua folga. Sua rotina e seus alarmes voltam amanhã.
+Tap a name to open the app. Hold it to change or rename it.	Toque em um nome para abrir o app. Segure para trocar ou renomear.
+Hold an empty place for the launcher settings.	Segure um espaço vazio para abrir as configurações do launcher.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Seus apps são nomes simples sobre um papel de parede calmo. Deslize para cima para ver todos os apps.
+Home screen apps	Apps da tela inicial
+The names on your home screen	Os nomes na sua tela inicial
+Shown on your home screen on a day off	Aparecem na tela inicial nos dias de folga
+Number of apps	Número de apps
+Position	Posição
+Left	Esquerda
+Centre	Centro
+Right	Direita
+On the home screen, hold a name to change or rename it.	Na tela inicial, segure um nome para trocar ou renomear.
+Choose an app	Escolha um app
+Change app	Trocar app
+Leave it empty to use the app’s own name.	Deixe vazio para usar o nome original do app.

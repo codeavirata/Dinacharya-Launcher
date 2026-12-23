@@ -53,10 +53,11 @@ final class SimpleHomePage extends Page {
         card.addView(Ui.button(a, "Change wallpaper", true, v -> a.startActivity(new Intent(a, CalmGalleryActivity.class))), Ui.wide(a, 12));
 
         LinearLayout how = Ui.section(a, body, "Home screen", "How it works");
-        how.addView(Ui.label(a, "Swipe up for all your apps.", 14, Ui.INK, false), Ui.wide(a, 8));
+        how.addView(Ui.label(a, "Tap a name to open the app. Hold it to change or rename it.", 14, Ui.INK, false), Ui.wide(a, 8));
+        how.addView(Ui.label(a, "Swipe up for all your apps.", 14, Ui.INK, false), Ui.wide(a, 6));
         how.addView(Ui.label(a, "Swipe down for your notifications.", 14, Ui.INK, false), Ui.wide(a, 6));
         how.addView(Ui.label(a, "Tap the time to come back here.", 14, Ui.INK, false), Ui.wide(a, 6));
-        how.addView(Ui.label(a, "Hold anywhere for the launcher settings.", 14, Ui.INK, false), Ui.wide(a, 6));
+        how.addView(Ui.label(a, "Hold an empty place for the launcher settings.", 14, Ui.INK, false), Ui.wide(a, 6));
 
         adSlot = new AdSlot(a, R.string.admob_banner_id, a::openPro);
         body.addView(adSlot, Ui.wide(a, 16));

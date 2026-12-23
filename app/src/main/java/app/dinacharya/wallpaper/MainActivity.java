@@ -729,7 +729,7 @@ public class MainActivity extends LangActivity {
                 held = true;   // when in doubt, it waits
             }
             if (held) {
-                toastText("A strict slot or Monk mode is on. You can switch to Simple when it ends.");
+                toastText("A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.");
                 return false;
             }
         }

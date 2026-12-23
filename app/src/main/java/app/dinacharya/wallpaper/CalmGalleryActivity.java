@@ -63,7 +63,7 @@ public class CalmGalleryActivity extends LangActivity {
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         if (setup) {
-            col.addView(Ui.eyebrow(this, "Simple"));
+            col.addView(Ui.eyebrow(this, AppMode.title(AppMode.SIMPLE)));
             col.addView(Ui.display(this, "Choose a calm wallpaper", 28, Ui.INK), Ui.wide(this, 8));
             col.addView(Ui.label(this, "You can change it any time in Settings.", 15, Ui.MUTED, false), Ui.wide(this, 6));
         } else {

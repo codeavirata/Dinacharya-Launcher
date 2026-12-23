@@ -1588,7 +1588,6 @@ This evening, {1}	ఈ సాయంత్రం, {1}
 Take the rest of today off?	ఈ రోజు మిగిలిన సమయం సెలవు తీసుకోవాలా?
 Take it off	సెలవు తీసుకోండి
 Could not take the rest of today off	సెలవు తీసుకోలేకపోయాం
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	ఈ రోజు సెలవు కాబట్టి, మీరు మళ్లీ ప్లాన్ చేసే వరకు ఏ అలారం మోగదు. ఇప్పుడే ప్లాన్ చేయాలా, తర్వాతా, లేక వదిలేయాలా?
 In 1 hour	1 గంటలో
 Ask me again	మళ్లీ అడగండి
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” {2}కి ముగియాల్సి ఉంది. దాన్ని ఇప్పుడే ముగిస్తే “{3}” ముందుగానే మొదలవుతుంది. అది ఇప్పటికీ {4}కే ముగుస్తుంది, కాబట్టి మిగిలిన సమయం దానికి దక్కుతుంది.
@@ -2750,15 +2749,12 @@ Simple	సరళమైన
 A calm wallpaper and a quiet home screen.	ప్రశాంతమైన వాల్‌పేపర్, ప్రశాంతమైన హోమ్ స్క్రీన్.
 Calm wallpapers, free	ప్రశాంతమైన వాల్‌పేపర్లు, ఉచితం
 No schedule, no alarms, no reports	షెడ్యూల్ లేదు, అలారాలు లేవు, నివేదికలు లేవు
-All your apps one swipe up	మీ అన్ని యాప్‌లు ఒక్క స్వైప్ పైన
 Your day in slots, with alarms that ask.	మీ రోజు స్లాట్‌లలో, అడిగే అలారాలతో.
 Your whole day, live on the home screen	మీ రోజంతా, హోమ్ స్క్రీన్‌పై లైవ్‌గా
 Alarms that ask what you are doing	మీరు ఏం చేస్తున్నారో అడిగే అలారాలు
 A report on how each day went	ప్రతి రోజు ఎలా గడిచిందో నివేదిక
 Every alarm starts off. Nothing rings until you switch it on.	ప్రతి అలారం ఆఫ్‌లో మొదలవుతుంది. మీరు ఆన్ చేసే వరకు ఏదీ మోగదు.
 Choose a style	శైలిని ఎంచుకోండి
-Continue with Simple	సరళమైన దానితో కొనసాగండి
-Continue with Routine	దినచర్యతో కొనసాగండి
 Choose a calm wallpaper	ప్రశాంతమైన వాల్‌పేపర్‌ను ఎంచుకోండి
 You can change it any time in Settings.	మీరు దీన్ని ఎప్పుడైనా సెట్టింగ్‌లలో మార్చవచ్చు.
 Use this wallpaper	ఈ వాల్‌పేపర్‌ను ఉపయోగించండి
@@ -2780,17 +2776,34 @@ Change wallpaper	వాల్‌పేపర్ మార్చండి
 Swipe up for all your apps.	అన్ని యాప్‌ల కోసం పైకి స్వైప్ చేయండి.
 Swipe down for your notifications.	నోటిఫికేషన్‌ల కోసం కిందికి స్వైప్ చేయండి.
 Tap the time to come back here.	ఇక్కడికి తిరిగి రావడానికి సమయంపై ట్యాప్ చేయండి.
-Hold anywhere for the launcher settings.	లాంచర్ సెట్టింగ్‌ల కోసం ఎక్కడైనా నొక్కి పట్టుకోండి.
 The Home button opens another launcher now. One tap puts Dinacharya back.	హోమ్ బటన్ ఇప్పుడు మరో లాంచర్‌ను తెరుస్తోంది. ఒక్క ట్యాప్‌తో Dinacharya తిరిగి వస్తుంది.
 One more setting	మరో సెట్టింగ్
 Style	శైలి
 Calm wallpapers for your home screen	మీ హోమ్ స్క్రీన్ కోసం ప్రశాంతమైన వాల్‌పేపర్లు
-Switch to Simple?	సరళమైనదానికి మారాలా?
-Switch to Routine?	దినచర్యకు మారాలా?
 A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	ప్రశాంతమైన వాల్‌పేపర్, ప్రశాంతమైన హోమ్ స్క్రీన్. అలారాలు, స్లాట్‌లు, రోజు నివేదికలు పక్కన పెట్టబడతాయి, తొలగించబడవు: తిరిగి మారితే మీ దినచర్య మీరు వదిలినట్లే ఉంటుంది.
 Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	మీ రోజు స్లాట్‌లలో, అడిగే అలారాలతో, రోజు ఎలా గడిచిందో నివేదికతో. మీ దినచర్య మీరు వదిలినట్లే ఉంది. మీరు ఆన్ చేసి ఉంటేనే అలారాలు మోగుతాయి.
-Switch to Simple	సరళమైనదానికి మారండి
-Switch to Routine	దినచర్యకు మారండి
-A strict slot or Monk mode is on. You can switch to Simple when it ends.	కఠినమైన స్లాట్ లేదా మాంక్ మోడ్ ఆన్‌లో ఉంది. అది ముగిసినప్పుడు మీరు సరళమైనదానికి మారవచ్చు.
 Bring back your wallpaper	మీ వాల్‌పేపర్‌ను తిరిగి తీసుకురండి
 Set your wallpaper	మీ వాల్‌పేపర్‌ను సెట్ చేయండి
+Minimalist only	మినిమలిస్ట్ మాత్రమే
+Minimalist with routine	దినచర్యతో మినిమలిస్ట్
+Your apps as plain names, no icons	మీ యాప్‌లు సాదా పేర్లుగా, ఐకాన్‌లు లేకుండా
+Switch to Minimalist only?	మినిమలిస్ట్ మాత్రమేకు మారాలా?
+Switch to Minimalist with routine?	దినచర్యతో మినిమలిస్ట్‌కు మారాలా?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	కఠినమైన స్లాట్ లేదా మాంక్ మోడ్ ఆన్‌లో ఉంది. అది ముగిశాక మీరు “మినిమలిస్ట్ మాత్రమే”కు మారవచ్చు.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	మీరు రోజును మళ్లీ ప్లాన్ చేసే వరకు అలారం మోగదు, హోమ్ స్క్రీన్ మినిమలిస్ట్‌గానే ఉంటుంది. ఇప్పుడు ప్లాన్ చేయాలా, తర్వాతా, లేక వదిలేయాలా?
+Enjoy your day off. Your routine and alarms are back tomorrow.	సెలవును ఆస్వాదించండి. మీ దినచర్య, అలారాలు రేపు తిరిగి వస్తాయి.
+Tap a name to open the app. Hold it to change or rename it.	యాప్ తెరవడానికి పేరుపై ట్యాప్ చేయండి. యాప్‌ను లేదా పేరును మార్చడానికి దాన్ని నొక్కి పట్టుకోండి.
+Hold an empty place for the launcher settings.	లాంచర్ సెట్టింగ్‌ల కోసం ఖాళీ చోటును నొక్కి పట్టుకోండి.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	మీ యాప్‌లు ప్రశాంతమైన వాల్‌పేపర్‌పై సాదా పేర్లుగా ఉంటాయి. అన్ని యాప్‌ల కోసం పైకి స్వైప్ చేయండి.
+Home screen apps	హోమ్ స్క్రీన్ యాప్‌లు
+The names on your home screen	మీ హోమ్ స్క్రీన్‌పై ఉన్న పేర్లు
+Shown on your home screen on a day off	సెలవు రోజున మీ హోమ్ స్క్రీన్‌పై కనిపిస్తాయి
+Number of apps	యాప్‌ల సంఖ్య
+Position	స్థానం
+Left	ఎడమ
+Centre	మధ్య
+Right	కుడి
+On the home screen, hold a name to change or rename it.	హోమ్ స్క్రీన్‌పై, యాప్‌ను లేదా పేరును మార్చడానికి పేరును నొక్కి పట్టుకోండి.
+Choose an app	ఒక యాప్‌ను ఎంచుకోండి
+Change app	యాప్‌ను మార్చండి
+Leave it empty to use the app’s own name.	యాప్ సొంత పేరును ఉపయోగించడానికి దీన్ని ఖాళీగా వదిలేయండి.

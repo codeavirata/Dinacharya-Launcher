@@ -48,10 +48,10 @@ public class ChooseActivity extends LangActivity {
         col.addView(Ui.label(this, "Pick one. You can switch any time in Settings, and nothing is deleted when you do.", 15, Ui.MUTED, false),
                 Ui.wide(this, 8));
 
-        addCard(col, AppMode.SIMPLE, Glyph.SUNRISE, "Simple",
+        addCard(col, AppMode.SIMPLE, Glyph.SUNRISE, AppMode.title(AppMode.SIMPLE),
                 "A calm wallpaper and a quiet home screen.",
-                new String[]{"Calm wallpapers, free", "No schedule, no alarms, no reports", "All your apps one swipe up"});
-        addCard(col, AppMode.ROUTINE, Glyph.ROUTINE, "Routine",
+                new String[]{"Calm wallpapers, free", "No schedule, no alarms, no reports", "Your apps as plain names, no icons"});
+        addCard(col, AppMode.ROUTINE, Glyph.ROUTINE, AppMode.title(AppMode.ROUTINE),
                 "Your day in slots, with alarms that ask.",
                 new String[]{"Your whole day, live on the home screen", "Alarms that ask what you are doing", "A report on how each day went"});
 
@@ -142,7 +142,7 @@ public class ChooseActivity extends LangActivity {
         paint(1, mode == AppMode.ROUTINE);
         go.setEnabled(true);
         go.setAlpha(1f);
-        go.setText(Lang.tr(mode == AppMode.SIMPLE ? "Continue with Simple" : "Continue with Routine"));
+        go.setText(Lang.tr("Continue"));
     }
 
     private void next() {
