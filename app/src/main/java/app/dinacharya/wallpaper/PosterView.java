@@ -63,8 +63,10 @@ final class PosterView extends View {
     boolean isNight() {
         if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {
-            // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
+            if (lookDesign >= 0) return lookDark;
             int look = DayBackground.effective(getContext());
+            if (look == DaySky.THEME) return LookStore.dark(getContext());
+            // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
             if (look != DaySky.SIMPLE && !DaySky.isFluid(look)) return false;
             int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             return PosterRenderer.isNight(routine(), night == Configuration.UI_MODE_NIGHT_YES);
@@ -73,6 +75,16 @@ final class PosterView extends View {
         }
     }
 
+    /** Draws the day in this theme whatever is chosen (for the theme picker); a design of -1 goes back to the one in use. */
+    void setLook(int design, boolean dark) {
+        lookDesign = design;
+        lookDark = dark;
+        invalidate();
+    }
+
+    private int lookDesign = -1;
+    private boolean lookDark;
+
     void setSource(Routine r) {
         source = r;
         invalidate();
@@ -80,7 +92,7 @@ final class PosterView extends View {
 
     /** Whether the minimalist home is what the home screen shows now (a routine being edited is always drawn as itself). */
     private boolean quiet() {
-        return source == null && Modes.quietHome(getContext());
+        return source == null && lookDesign < 0 && Modes.quietHome(getContext());
     }
 
     private Routine routine() {
@@ -164,7 +176,8 @@ final class PosterView extends View {
                 return;
             }
             Routine routine = routine();
-            renderer.setStyle(DayBackground.effective(getContext()));   // Simple, unless a Pro background is chosen and open
+            if (lookDesign >= 0) renderer.setLook(lookDesign, lookDark, LookStore.head(lookDesign));
+            else DayBackground.dress(getContext(), renderer);
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
                     night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));

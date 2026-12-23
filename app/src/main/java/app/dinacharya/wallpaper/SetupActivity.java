@@ -82,8 +82,7 @@ public class SetupActivity extends LangActivity {
         live = new java.lang.ref.WeakReference<>(this);
         boolean resume = getIntent().getBooleanExtra(EXTRA_RESUME, false);
         if (!review && direct < 0) Store.prefs(this).edit().putBoolean(PREF_SETUP_BEGUN, true).apply();
-        boolean phoneDark = Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
-        Ui.screen(this, !Ui.fluid);   // Fluid Horizon: the setup is always on the light, white-card look
+        Ui.screen(this, Ui.nightNow(this));
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -123,8 +122,7 @@ public class SetupActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
-        Ui.mode(!Ui.fluid);
+        Ui.mode(Ui.nightNow(this));
         checkReturn();
     }
 
@@ -210,10 +208,7 @@ public class SetupActivity extends LangActivity {
     /** The big pill at the bottom, in the colour of what is being asked. */
     private Button cta(String text, int accent, View.OnClickListener click) {
         if (Ui.fluid) {   // Fluid Horizon: one teal pill for every step
-            Button t = Ui.cta(this, text, click);
-            t.setMinHeight(dp(52));
-            t.setMinimumHeight(dp(52));
-            return t;
+            return Ui.cta(this, text, click);
         }
         Button b = Ui.button(this, text, true, click);
         if (accent != 0) {
@@ -262,7 +257,7 @@ public class SetupActivity extends LangActivity {
         if (Ui.fluid) {   // Fluid Horizon: a "Step 1 of 2" pill, "Choose what you want", the five features in the order of the design
             TextView step = Ui.label(this, "Step 1 of 2", 12, Ui.TEAL_DARK, true);
             step.setPadding(dp(12), dp(5), dp(12), dp(5));
-            step.setBackground(Ui.box(this, 0xFFE6F4F1, 0, 999));
+            step.setBackground(Ui.box(this, Ui.ACCENT_SOFT, 0, 999));
             body.addView(step, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             body.addView(Ui.display(this, "Choose what you want", 30, Ui.INK), Ui.wide(this, 12));
             body.addView(words(review
@@ -296,7 +291,7 @@ public class SetupActivity extends LangActivity {
         card.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View v, Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(24));
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(Ui.cardRadius()));
             }
         });
 
@@ -362,7 +357,7 @@ public class SetupActivity extends LangActivity {
             g.setColor(Ui.fluid ? Ui.SURFACE : 0x14FFFFFF);
             g.setStroke(dp(1), Ui.fluid ? Ui.EDGE : 0x2BFFFFFF);
         }
-        if (Ui.fluid) g.setCornerRadius(dp(20));
+        g.setCornerRadius(dp(Ui.cardRadius()));
         card.setBackground(g);
         if (checks[f] != null) checks[f].set(picked[f], true);
     }
@@ -612,7 +607,7 @@ public class SetupActivity extends LangActivity {
                 p.setStrokeWidth(r * 0.22f);
                 p.setStrokeCap(Paint.Cap.ROUND);
                 p.setStrokeJoin(Paint.Join.ROUND);
-                p.setColor(Ui.fluid ? Ui.ON_FILL : 0xFF1B1405);
+                p.setColor(Ui.T.bg);
                 c.drawPath(path, p);
             } else {
                 p.setStyle(Paint.Style.STROKE);

@@ -123,8 +123,8 @@ final class BackgroundPicker {
                 holder.setClipChildren(false);
                 holder.addView(img, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, a.dp(PICTURE_DP)));
                 if (selected) {
-                    Glyph tick = new Glyph(a, Glyph.CHECK, Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL);
-                    tick.setBackground(Ui.box(a, Ui.TEAL_DARK, 0, 11));
+                    Glyph tick = new Glyph(a, Glyph.CHECK, Ui.ON_FILL);
+                    tick.setBackground(Ui.box(a, Ui.TEAL, 0, 11));
                     tick.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
                     android.widget.FrameLayout.LayoutParams tl = new android.widget.FrameLayout.LayoutParams(a.dp(22), a.dp(22));
                     tl.gravity = Gravity.TOP | Gravity.END;
@@ -147,7 +147,10 @@ final class BackgroundPicker {
                 tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
 
-            tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
+            if (style == DaySky.THEME) {   // the one of the theme says which theme it is
+                tile.addView(Ui.tileName(a, "Theme", selected, false, 12), Ui.wrap(a, 6));
+                tile.addView(Ui.label(a, Looks.NAMES[LookStore.design(a)], 12, Ui.MUTED, false), Ui.wrap(a, 1));
+            } else tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
             if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
                 tile.addView(Ui.label(a, DaySky.SUB[style], 12, Ui.MUTED, false), Ui.wrap(a, 1));
             }
@@ -181,9 +184,17 @@ final class BackgroundPicker {
         choose(style);
     }
 
+    private Runnable changed;
+
+    /** Called when another look was chosen (the page shows what belongs to it). */
+    void onChanged(Runnable r) {
+        changed = r;
+    }
+
     private void choose(int style) {
         DayBackground.save(a, style);
         fill();
+        if (changed != null) changed.run();
         a.previewChanged();   // the preview at the top of the page, and any other, show it now
     }
 
@@ -212,7 +223,7 @@ final class BackgroundPicker {
     private static Bitmap render(Context c, int style, Routine r, boolean systemNight) {
         Bitmap b = Bitmap.createBitmap(TW, TH, Bitmap.Config.ARGB_8888);
         PosterRenderer poster = new PosterRenderer();
-        poster.setStyle(style);
+        DayBackground.dress(c, poster, style);
         poster.drawLive(new Canvas(b), TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), Store.zone(), systemNight, null,
                 Store.posterExtras(c, r));
         return b;

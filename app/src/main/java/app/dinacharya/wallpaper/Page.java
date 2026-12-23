@@ -117,6 +117,13 @@ abstract class Page {
     void hidden() {
     }
 
+    /** The "?" at the end of a page's title, which says what the page is for; null when there is nothing to say. */
+    protected View helpAction(final String page) {
+        final String help = helpText();
+        if (help == null || help.isEmpty()) return null;
+        return Kit.action(a, Glyph.HELP, "What is this?", v -> new DBuilder(a).setTitle(page).setMessage(help).setPositiveButton("Got it", null).show());
+    }
+
     /** A big page title with a smaller line under it. */
     protected void title(String big, String small) {
         final String help = Ui.modern ? helpText() : null;

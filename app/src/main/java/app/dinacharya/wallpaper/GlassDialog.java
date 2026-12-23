@@ -110,7 +110,7 @@ final class GlassDialog extends AlertDialog {
 
         panel = new Panel(ctx);
         panel.setOrientation(LinearLayout.VERTICAL);
-        float r = Ui.dp(ctx, Ui.modern ? 24 : 30);   // Fluid Horizon: the modal cards are 24dp
+        float r = Ui.dp(ctx, 28);
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{panelTop, panelBottom});
         bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         bg.setStroke(Math.max(1, Ui.dp(ctx, 1)), edge);
@@ -382,7 +382,7 @@ final class GlassDialog extends AlertDialog {
         b.setPadding(Ui.dp(ctx, 12), 0, Ui.dp(ctx, 12), 0);
         if (which == BUTTON_POSITIVE) {
             b.setTextColor(navy);
-            b.setBackground(Glass.press(ctx, white, 0, 25, rippleMain));
+            b.setBackground(Glass.press(ctx, accent, 0, 25, rippleMain));
         } else if (which == BUTTON_NEGATIVE) {
             b.setTextColor(white);
             b.setBackground(Glass.press(ctx, fill, edge, 25, ripple));

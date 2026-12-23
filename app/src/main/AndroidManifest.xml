@@ -151,6 +151,12 @@
             android:exported="false"
             android:label="Choose your style" />
 
+        <!-- Choose your look: the three themes, as a step of the setup and from Settings, Theme. -->
+        <activity
+            android:name=".ThemeActivity"
+            android:exported="false"
+            android:label="Theme" />
+
         <!-- The calm wallpapers of Simple mode: the last step of the Simple start, and Settings, Wallpaper. -->
         <activity
             android:name=".CalmGalleryActivity"

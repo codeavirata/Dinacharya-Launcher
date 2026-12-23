@@ -60,24 +60,13 @@ final class ReportRenderer {
 
         /** White paper, as printed. */
         static final Skin PAPER = new Skin(INK, MUTED, LINE, 0xFFB8D6D4, ACCENT, SOFT, AMBER, RED, CHANGED_COL, ACCENT, 0xFFFFFFFF, 0xFFFFFFFF, KIND);
-        private static final Skin GRAPHITE = new Skin(0xF2FFFFFF, 0xA8FFFFFF, 0x33FFFFFF, 0x80FFC66B, 0xFFFFC66B, 0x1FFFFFFF, 0xFFFFC66B, 0xFFFF8F78,
-                0xFFB69CE8, 0xFF7FD6A0, 0xFF1F1608, 0xFF1B1B20,
-                new int[]{0xFFFFC66B, 0xFF7FD6A0, 0xFFFF8F78, 0xFF9DB4E0, 0xFF8E8AD6});
-        private static final Skin WHITE_BLACK = new Skin(0xFF111111, 0xFF666666, 0x26000000, 0x66000000, 0xFF111111, 0x0F000000, 0xFFA86F00, 0xFFC4402B,
-                0xFF8A63B8, 0xFF1E8E5A, 0xFFFFFFFF, 0xFFFFFFFF,
-                new int[]{0xFF0E7C7B, 0xFFC98A12, 0xFFC4553B, 0xFF4A6C94, 0xFF404685});
-
-        private static final Skin FLUID_DARK = new Skin(0xFFF1F5F9, 0xFF94A3B8, 0x33FFFFFF, 0x802DD4BF, 0xFF2DD4BF, 0x1FFFFFFF, 0xFFF59E0B, 0xFFFB7185,
-                0xFF818CF8, 0xFF2DD4BF, 0xFF04201C, 0xFF14171A,
-                new int[]{0xFF2DD4BF, 0xFFF59E0B, 0xFFFB7185, 0xFF818CF8, 0xFF94A3B8});
-        private static final Skin FLUID_LIGHT = new Skin(0xFF111827, 0xFF6B7280, 0x26000000, 0x660F766E, 0xFF0F766E, 0x0F000000, 0xFFB45309, 0xFFE11D48,
-                0xFF4F46E5, 0xFF0F766E, 0xFFFFFFFF, 0xFFFFFFFF,
-                new int[]{0xFF0F766E, 0xFFB45309, 0xFFE11D48, 0xFF4F46E5, 0xFF6B7280});
-
-        /** The colours for the screen in the app colours now in use. */
+        /** The colours for the screen in the theme now in use. */
         static Skin screen() {
-            if (Ui.fluid) return Ui.night ? FLUID_DARK : FLUID_LIGHT;
-            return Ui.night ? GRAPHITE : WHITE_BLACK;
+            Looks.Tok t = Ui.T;
+            int[] kind = new int[t.kinds.length];
+            for (int i = 0; i < kind.length; i++) kind[i] = t.dark ? t.kinds[i] : DaySky.mix(t.kinds[i], t.ink, 0.25f);   // a line on a light card needs to be darker than a block
+            return new Skin(t.ink, t.muted, DaySky.alpha(t.ink, 0.18f), DaySky.alpha(t.accent, 0.5f), t.accent, DaySky.alpha(t.ink, 0.07f), t.amber, t.red,
+                    t.dark ? 0xFFCDB4F6 : 0xFF6B4FA3, t.accent, t.onFill, t.surface, kind);
         }
     }
 

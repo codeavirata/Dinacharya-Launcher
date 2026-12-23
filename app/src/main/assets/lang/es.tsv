@@ -2803,7 +2803,42 @@ On the home screen, hold a name to change or rename it.	En la pantalla de inicio
 Choose an app	Elige una app
 Change app	Cambiar app
 Leave it empty to use the app’s own name.	Déjalo vacío para usar el nombre original de la app.
+Choose your look	Elige tu estilo
+Sunrise	Amanecer
+Clean	Limpio
+Twilight	Crepúsculo
+Your day as a sun crossing the sky	Tu día como un sol que cruza el cielo
+Plain and clear, like a calendar	Sencillo y claro, como un calendario
+Quiet teal light with a large clock	Luz verde azulada tranquila y un reloj grande
+The next theme	El tema siguiente
+The theme before	El tema anterior
+New themes	Temas nuevos
+See the themes	Ver los temas
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya tiene un nuevo diseño en tres temas: Amanecer, Limpio y Crepúsculo. Sustituyen a los colores y fondos anteriores. Estás en Crepúsculo, y para ti sigue siendo gratis.
+Text size and the keyboard in the list of all apps	Tamaño del texto y teclado en la lista de todas las apps
+Live preview	Vista previa en vivo
+Day score	Puntuación del día
+Wake {1}	Despertar {1}
+Bed {1}	Dormir {1}
+End {1}	Fin {1}
+Bed	Dormir
+End	Fin
+Use Sunrise	Usar Amanecer
+The Sunrise theme	El tema Amanecer
+Use Clean	Usar Limpio
+The Clean theme	El tema Limpio
+Get Pro to use Clean	Consigue Pro para usar Limpio
+Use Twilight	Usar Crepúsculo
+The Twilight theme	El tema Crepúsculo
+Get Pro to use Twilight	Consigue Pro para usar Crepúsculo
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	Gratis: la pantalla de inicio, las alarmas, los pendientes, el informe de hoy, una app en pausa y una app bloqueada. {1}Pro añade objetivos con sus propios pendientes, cada día guardado y el análisis más profundo, más pausas y bloqueos, más rutinas, todos los temas y sin anuncios.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Elige uno de los tres temas, cada uno claro, oscuro o automático: Amanecer es gratis, y Pro añade Limpio y Crepúsculo. También puedes cambiar el reloj, el tiempo de teléfono y el espaciado. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. Para configurarlo: Ajustes > Tema, y Ajustes > Idioma.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Gratis incluye la pantalla de inicio, las alarmas, los pendientes, el informe de hoy, una app en pausa y una app bloqueada, con un pequeño anuncio en algunas pantallas del panel. Pro quita los anuncios y abre los objetivos, cada día guardado, más pausas y bloqueos, rutinas adicionales y todos los temas. Cuando se ofrece, puedes probar Pro primero: mira unos vídeos cortos y todo Pro se abre durante un día. Configúralo: la tarjeta Pro en la parte de arriba de Ajustes.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Elige uno de los tres temas, cada uno claro, oscuro o automático: Amanecer es gratis, y Pro añade Limpio y Crepúsculo. La app habla inglés, hindi, maratí, guyaratí, bengalí, tamil, telugu, francés, italiano, ruso, alemán, español, indonesio, portugués y árabe. El modo biblioteca y las reglas de silencio mantienen tu teléfono en silencio en las franjas que elijas. Ajustes > Guía de funciones explica cada función y cómo configurarla.
 Phone use {1}	Uso del teléfono {1}
+Strict lock	Bloqueo estricto
+Lock	Bloqueo
+Mindful pause	Pausa consciente
 Phone so far: {1}	Teléfono hasta ahora: {1}
 in {1}	en {1}
 {1} total	{1} en total
@@ -2824,7 +2859,6 @@ Guided walkthrough	Visita guiada
 Background	Fondo
 Display	Pantalla
 Sleep screen	Pantalla de sueño
-Live preview	Vista previa en vivo
 Day sky	Cielo de día
 Scenic	Paisaje
 A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Un crepúsculo tranquilo, tu día sobre cristal esmerilado y, en el borde, una línea de 24 horas que muestra en qué punto estás.
@@ -2858,9 +2892,6 @@ Went back	Volviste atrás
 Opened anyway	Abierta igualmente
 What is this?	¿Qué es esto?
 + Lock apps	+ Bloquear apps
-Lock	Bloqueo
-Strict lock	Bloqueo estricto
-Mindful pause	Pausa consciente
 Take a slow breath	Respira despacio
 Solve a quick sum	Resuelve una suma rápida
 Type it to open	Escríbelo para abrir
@@ -2911,7 +2942,6 @@ No alert	Sin aviso
 Add slots in Routine to plan this day	Añade franjas en Rutina para planificar este día
 Rest well, the day is done	Descansa, el día ha terminado
 Your day has just begun	Tu día acaba de empezar
-Day score	Puntuación del día
 All your apps stay safe — swipe up anytime	Todas tus apps siguen ahí — desliza hacia arriba cuando quieras
 Your routine stays private on your phone.	Tu rutina se queda privada en tu teléfono.
 Switch back to your old home screen anytime.	Vuelve a tu pantalla de inicio anterior cuando quieras.

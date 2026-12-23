@@ -174,7 +174,7 @@ final class BackupPage extends Page {
         hero.addView(progress, Ui.wide(a, 8));
         backupBtn = Ui.cta(a, "Back up now", v -> backUpNow());
         backupBtn.setCompoundDrawablePadding(a.dp(8));
-        backupBtn.setCompoundDrawablesWithIntrinsicBounds(Glyph.drawable(a, Glyph.UPLOAD, Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL, a.dp(20)), null, null, null);
+        backupBtn.setCompoundDrawablesWithIntrinsicBounds(Glyph.drawable(a, Glyph.UPLOAD, Ui.ON_FILL, a.dp(20)), null, null, null);
         hero.addView(backupBtn, Ui.wide(a, 14));
         body.addView(hero, Ui.wide(a, 16));
 

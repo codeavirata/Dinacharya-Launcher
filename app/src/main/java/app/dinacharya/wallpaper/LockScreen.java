@@ -79,8 +79,8 @@ final class LockScreen {
         this.exit = exit;
 
         root = new FrameLayout(a);
-        fluidUi = DaySky.isFluid(DayBackground.effective(a));
-        if (fluidUi) root.setBackground(new FluidBackdrop(th.dark));
+        fluidUi = true;
+        if (fluidUi) root.setBackground(new LookBackdrop(th.design, th.dark));
         else root.setBackgroundColor(th.scrim(0xF2));
         root.setClickable(true);
 
@@ -106,8 +106,8 @@ final class LockScreen {
             card.setPadding(dp(24), dp(24), dp(24), dp(24));
             GradientDrawable glass = new GradientDrawable();
             glass.setCornerRadius(dp(24));
-            glass.setColor(th.dark ? 0xB8121E24 : 0xD9FFFFFF);
-            glass.setStroke(dp(1), th.dark ? 0x26FFFFFF : 0xFFE5E7EB);
+            glass.setColor(DaySky.alpha(th.tok.surface, 0.94f));
+            glass.setStroke(dp(1), th.tok.line);
             card.setBackground(glass);
             card.setClipToOutline(true);
             col.addView(card, wide(28));
@@ -115,7 +115,7 @@ final class LockScreen {
             lock.setPadding(dp(15), dp(15), dp(15), dp(15));
             GradientDrawable ring = new GradientDrawable();
             ring.setShape(GradientDrawable.OVAL);
-            ring.setColor(th.dark ? 0x262DD4BF : 0xFFE6F4F1);
+            ring.setColor(th.tok.soft);
             ring.setStroke(dp(1), (th.accent & 0x00FFFFFF) | 0x66000000);
             lock.setBackground(ring);
             card.addView(lock, new LinearLayout.LayoutParams(dp(56), dp(56)));
@@ -125,12 +125,12 @@ final class LockScreen {
             kindPill.setPadding(dp(12), dp(5), dp(12), dp(5));
             GradientDrawable kp = new GradientDrawable();
             kp.setCornerRadius(dp(14));
-            kp.setColor(th.dark ? 0x262DD4BF : 0xFFE6F4F1);
+            kp.setColor(th.tok.soft);
             card.addView(kindPill, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             kindPill.setBackground(kp);
             ((LinearLayout.LayoutParams) kindPill.getLayoutParams()).topMargin = dp(14);
-            TextView name0 = text(app.shown() + " is locked", 22, th.text, false);
-            name0.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            TextView name0 = text(app.shown() + " is locked", 24, th.text, false);
+            name0.setTypeface(LookStore.head(th.design));
             name0.setGravity(Gravity.CENTER);
             card.addView(name0, wide(14));
             if (!hit.during.isEmpty() || hit.library) {
@@ -139,11 +139,11 @@ final class LockScreen {
                 card.addView(w0, wide(8));
             }
             View rule = new View(a);
-            rule.setBackgroundColor(th.dark ? 0x26FFFFFF : 0xFFE5E7EB);
+            rule.setBackgroundColor(th.tok.line);
             card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(1))));
             ((LinearLayout.LayoutParams) rule.getLayoutParams()).topMargin = dp(18);
-            left = text("", 32, th.text, false);
-            left.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            left = text("", 40, th.text, false);
+            left.setTypeface(LookStore.head(th.design));
             left.setFontFeatureSettings("tnum");
             left.setGravity(Gravity.CENTER);
             card.addView(left, wide(18));
@@ -161,12 +161,12 @@ final class LockScreen {
             stage = new FrameLayout(a);
             goBack = pill("Go back to your day", true);
             goBack.setOnClickListener(x -> exit.goBack());
-            if (th.dark) {
+            {
                 GradientDrawable pb = new GradientDrawable();
                 pb.setCornerRadius(dp(30));
-                pb.setColor(0xFFEAE7DF);
+                pb.setColor(th.tok.fill);
                 goBack.setBackground(pb);
-                goBack.setTextColor(0xFF111827);
+                goBack.setTextColor(th.tok.onFill);
             }
             col.addView(goBack, wide(30));
             breakBtn = pill("Break the lock", false);
@@ -254,7 +254,7 @@ final class LockScreen {
         @Override
         protected void onDraw(android.graphics.Canvas c) {
             float r = getHeight() / 2f;
-            paint.setColor(th.dark ? 0x26FFFFFF : 0xFFE5E7EB);
+            paint.setColor(th.tok.line);
             box.set(0, 0, getWidth(), getHeight());
             c.drawRoundRect(box, r, r, paint);
             paint.setColor(th.accent);
@@ -416,17 +416,17 @@ final class LockScreen {
     }
 
     private TextView pill(String label, boolean filled) {
-        TextView b = text(label, 17, filled ? (th.dark ? 0xFF17171B : 0xFFFFFFFF) : th.text, false);
+        TextView b = text(label, 17, filled ? (th.tok.onFill) : th.text, false);
         b.setGravity(Gravity.CENTER);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setMinHeight(dp(54));
         b.setPadding(dp(24), dp(14), dp(24), dp(14));
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(30));
-        if (filled) bg.setColor(th.accent);
+        if (filled) bg.setColor(th.tok.fill);
         else {
-            bg.setColor(th.dark ? 0x1FFFFFFF : 0x14000000);
-            bg.setStroke(dp(1), th.dark ? 0x40FFFFFF : 0x33000000);
+            bg.setColor(DaySky.alpha(th.tok.surface, 0.8f));
+            bg.setStroke(dp(1), DaySky.alpha(th.text, 0.35f));
         }
         b.setBackground(bg);
         return b;
@@ -444,8 +444,8 @@ final class LockScreen {
         e.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(18));
-        bg.setColor(th.dark ? 0x1FFFFFFF : 0x14000000);
-        bg.setStroke(dp(1), th.dark ? 0x33FFFFFF : 0x26000000);
+        bg.setColor(DaySky.alpha(th.tok.surface, 0.8f));
+        bg.setStroke(dp(1), DaySky.alpha(th.text, 0.35f));
         e.setBackground(bg);
         e.setPadding(dp(16), dp(12), dp(16), dp(12));
         return e;

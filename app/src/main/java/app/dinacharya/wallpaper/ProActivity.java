@@ -139,7 +139,7 @@ public class ProActivity extends LangActivity {
             if (!Ui.modern && !owned && VideoPass.offered(this)) {
                 LinearLayout trial = Ui.section(this, body, "Try Pro free for a day", "Watch " + VideoProgress.NEED + " short videos");
                 trial.addView(small("Watch " + VideoProgress.NEED + " short videos and everything in Pro is open for 24 hours: every saved day and the week "
-                        + "in Insights, the deeper analysis, more pauses and locks, routines, goals and the colour looks. Nothing is charged. "
+                        + "in Insights, the deeper analysis, more pauses and locks, routines, goals and the themes. Nothing is charged. "
                         + "When the day is up, what you set up with it goes back to the free version (Pro keeps it for good).", Ui.MUTED), Ui.wide(this, 4));
                 ProPrompt.addOffer(this, trial, 10, this::render);
             }

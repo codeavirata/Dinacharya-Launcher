@@ -78,8 +78,8 @@ final class PauseScreen {
         this.challenge = dec.challenge != PauseChallenge.WAIT;
 
         root = new FrameLayout(a);
-        fluidUi = DaySky.isFluid(DayBackground.effective(a));
-        if (fluidUi) root.setBackground(new FluidBackdrop(th.dark));
+        fluidUi = true;
+        if (fluidUi) root.setBackground(new LookBackdrop(th.design, th.dark));
         else root.setBackgroundColor(th.scrim(0xF2));
         root.setClickable(true);
 
@@ -101,13 +101,13 @@ final class PauseScreen {
             tag.setPadding(dp(14), dp(6), dp(14), dp(6));
             GradientDrawable tg = new GradientDrawable();
             tg.setCornerRadius(dp(16));
-            tg.setColor(th.dark ? 0x262DD4BF : 0xFFE6F4F1);
+            tg.setColor(th.tok.soft);
             tg.setStroke(dp(1), (th.accent & 0x00FFFFFF) | 0x55000000);
             tag.setBackground(tg);
             col.addView(tag, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        TextView name = text(fluidUi ? Tr.t(fluidTitle(dec.challenge)) : app.shown(), fluidUi ? 26 : 30, th.text, true);
-        if (fluidUi) name.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        TextView name = text(fluidUi ? Tr.t(fluidTitle(dec.challenge)) : app.shown(), fluidUi ? 28 : 30, th.text, true);
+        if (fluidUi) name.setTypeface(LookStore.head(th.design));
         name.setGravity(Gravity.CENTER);
         col.addView(name, wide(fluidUi ? 18 : 0));
 
@@ -277,7 +277,7 @@ final class PauseScreen {
 
     private TextView pill(String label, boolean filled) {
         if (fluidUi) {   // the main pill is warm paper (or white words on teal by day); the way past is quiet words
-            TextView q = text(label, filled ? 17 : 15, filled ? (th.dark ? 0xFF111827 : 0xFFFFFFFF) : th.muted, false);
+            TextView q = text(label, filled ? 17 : 15, filled ? (th.tok.onFill) : th.muted, false);
             q.setGravity(Gravity.CENTER);
             q.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             q.setMinHeight(dp(filled ? 54 : 48));
@@ -285,22 +285,22 @@ final class PauseScreen {
             if (filled) {
                 GradientDrawable f = new GradientDrawable();
                 f.setCornerRadius(dp(30));
-                f.setColor(th.dark ? 0xFFEAE7DF : th.accent);
+                f.setColor(th.tok.fill);
                 q.setBackground(f);
             }
             return q;
         }
-        TextView b = text(label, 17, filled ? (th.dark ? 0xFF17171B : 0xFFFFFFFF) : th.text, false);
+        TextView b = text(label, 17, filled ? (th.tok.onFill) : th.text, false);
         b.setGravity(Gravity.CENTER);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setMinHeight(dp(54));
         b.setPadding(dp(24), dp(14), dp(24), dp(14));
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(30));
-        if (filled) bg.setColor(th.accent);
+        if (filled) bg.setColor(th.tok.fill);
         else {
-            bg.setColor(th.dark ? 0x1FFFFFFF : 0x14000000);
-            bg.setStroke(dp(1), th.dark ? 0x40FFFFFF : 0x33000000);
+            bg.setColor(DaySky.alpha(th.tok.surface, 0.8f));
+            bg.setStroke(dp(1), DaySky.alpha(th.text, 0.35f));
         }
         b.setBackground(bg);
         return b;
@@ -318,8 +318,8 @@ final class PauseScreen {
         e.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(18));
-        bg.setColor(th.dark ? 0x1FFFFFFF : 0x14000000);
-        bg.setStroke(dp(1), th.dark ? 0x33FFFFFF : 0x26000000);
+        bg.setColor(DaySky.alpha(th.tok.surface, 0.8f));
+        bg.setStroke(dp(1), DaySky.alpha(th.text, 0.35f));
         e.setBackground(bg);
         e.setPadding(dp(16), dp(12), dp(16), dp(12));
         return e;
@@ -475,7 +475,7 @@ final class PauseScreen {
                 c.drawCircle(cx, cy, max * 0.84f, ring);
                 ring.setAlpha(0x5A);
                 c.drawCircle(cx, cy, max * 0.72f, ring);
-                fill.setColor(th.dark ? 0x66145A63 : 0x33A7DCD4);
+                fill.setColor(DaySky.alpha(th.tok.tonal, 0.8f));
                 c.drawCircle(cx, cy, breathing, fill);
                 ring.setColor(th.accent);
                 ring.setAlpha(0xB0);
@@ -573,7 +573,7 @@ final class PauseScreen {
             if (dots[i] == null) continue;
             GradientDrawable g = new GradientDrawable();
             g.setShape(GradientDrawable.OVAL);
-            g.setColor(i == now ? th.accent : (th.dark ? 0xFF3B4650 : 0xFFC9D1D6));
+            g.setColor(i == now ? th.accent : (DaySky.alpha(th.text, 0.3f)));
             dots[i].setBackground(g);
             dots[i].setScaleX(i == now ? 1.3f : 1f);
             dots[i].setScaleY(i == now ? 1.3f : 1f);

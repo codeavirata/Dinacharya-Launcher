@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dialog or a drop-down list in the Twilight theme, light. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFF2F7F6" />
+    <corners android:radius="28dp" />
+</shape>

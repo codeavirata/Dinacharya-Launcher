@@ -2803,7 +2803,42 @@ On the home screen, hold a name to change or rename it.	Halte auf dem Startbilds
 Choose an app	App auswählen
 Change app	App ändern
 Leave it empty to use the app’s own name.	Leer lassen, um den eigenen Namen der App zu verwenden.
-Phone use {1}	Handyzeit {1}
+Choose your look	Wähle deinen Stil
+Sunrise	Sonnenaufgang
+Clean	Klar
+Twilight	Dämmerung
+Your day as a sun crossing the sky	Dein Tag als Sonne, die über den Himmel zieht
+Plain and clear, like a calendar	Schlicht und übersichtlich, wie ein Kalender
+Quiet teal light with a large clock	Ruhiges blaugrünes Licht mit großer Uhr
+The next theme	Das nächste Design
+The theme before	Das vorherige Design
+New themes	Neue Designs
+See the themes	Designs ansehen
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya hat ein neues Aussehen in drei Designs: Sonnenaufgang, Klar und Dämmerung. Sie ersetzen die bisherigen Farben und Hintergründe. Du nutzt Dämmerung, und es bleibt für dich kostenlos.
+Text size and the keyboard in the list of all apps	Textgröße und Tastatur in der Liste aller Apps
+Live preview	Live-Vorschau
+Day score	Tageswertung
+Wake {1}	Aufstehen {1}
+Bed {1}	Schlafen {1}
+End {1}	Ende {1}
+Bed	Schlafen
+End	Ende
+Use Sunrise	Sonnenaufgang verwenden
+The Sunrise theme	Das Design Sonnenaufgang
+Use Clean	Klar verwenden
+The Clean theme	Das Design Klar
+Get Pro to use Clean	Pro holen für Klar
+Use Twilight	Dämmerung verwenden
+The Twilight theme	Das Design Dämmerung
+Get Pro to use Twilight	Pro holen für Dämmerung
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	Kostenlos: der Startbildschirm, die Wecker, Aufgaben, der Bericht von heute, eine pausierte App und eine gesperrte App. {1}Pro fügt Ziele mit eigenen Aufgaben, jeden gespeicherten Tag und die tiefere Analyse, mehr Pausen und Sperren, mehr Routinen, jedes Design und keine Werbung hinzu.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Wähle eines von drei Designs, jedes hell, dunkel oder automatisch: Sonnenaufgang ist kostenlos, und Pro fügt Klar und Dämmerung hinzu. Du kannst auch die Uhr, die Telefonzeit und den Abstand ändern. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Einrichten: Einstellungen > Design und Einstellungen > Sprache.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Kostenlos bietet den Startbildschirm, Wecker, Aufgaben, den Bericht von heute, eine pausierte App und eine gesperrte App, mit kleiner Werbung auf einigen Bildschirmen des Dashboards. Pro entfernt die Werbung und öffnet Ziele, jeden gespeicherten Tag, mehr Pausen und Sperren, zusätzliche Routinen und alle Designs. Wenn es angeboten wird, kannst du Pro zuerst testen: Sieh dir ein paar kurze Videos an, und alles in Pro öffnet sich für einen Tag. Einrichten: die Pro-Karte oben in den Einstellungen.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Wähle eines von drei Designs, jedes hell, dunkel oder automatisch: Sonnenaufgang ist kostenlos, und Pro fügt Klar und Dämmerung hinzu. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Der Bibliotheksmodus und Ruheregeln halten dein Telefon in den gewählten Slots still. Einstellungen > Funktionsübersicht erklärt jede Funktion und wie du sie einrichtest.
+Phone use {1}	Telefonnutzung {1}
+Strict lock	Strenge Sperre
+Lock	Sperre
+Mindful pause	Achtsame Pause
 Phone so far: {1}	Handyzeit bisher: {1}
 in {1}	in {1}
 {1} total	{1} insgesamt
@@ -2824,7 +2859,6 @@ Guided walkthrough	Geführter Rundgang
 Background	Hintergrund
 Display	Anzeige
 Sleep screen	Schlafbildschirm
-Live preview	Live-Vorschau
 Day sky	Tageshimmel
 Scenic	Landschaft
 A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Eine ruhige Dämmerung, dein Tag auf mattem Glas und am Rand eine 24-Stunden-Linie, die zeigt, wo du gerade bist.
@@ -2858,9 +2892,6 @@ Went back	Zurückgegangen
 Opened anyway	Trotzdem geöffnet
 What is this?	Was ist das?
 + Lock apps	+ Apps sperren
-Lock	Sperre
-Strict lock	Strenge Sperre
-Mindful pause	Bewusste Pause
 Take a slow breath	Atme langsam ein
 Solve a quick sum	Löse eine kleine Aufgabe
 Type it to open	Tippe es ein, um zu öffnen
@@ -2911,7 +2942,6 @@ No alert	Kein Hinweis
 Add slots in Routine to plan this day	Füge unter Routine Slots hinzu, um diesen Tag zu planen
 Rest well, the day is done	Ruh dich aus, der Tag ist geschafft
 Your day has just begun	Dein Tag hat gerade begonnen
-Day score	Tageswert
 All your apps stay safe — swipe up anytime	Alle deine Apps bleiben da — wische jederzeit nach oben
 Your routine stays private on your phone.	Deine Routine bleibt privat auf deinem Telefon.
 Switch back to your old home screen anytime.	Wechsle jederzeit zu deinem alten Startbildschirm zurück.

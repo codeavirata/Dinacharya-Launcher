@@ -85,7 +85,7 @@ final class Charts {
             p.setStyle(Paint.Style.FILL);
             p.setTextAlign(Paint.Align.CENTER);
             p.setColor(Ui.INK);
-            p.setTypeface(Typeface.DEFAULT_BOLD);
+            p.setTypeface(Ui.words(true));
             p.setTextSize(w * 0.15f);
             String mid = Lang.tr(top);
             float room = w - 2 * stroke - w * 0.1f, wide = p.measureText(mid);   // the words stay clear of the ring
@@ -93,8 +93,8 @@ final class Charts {
             c.drawText(mid, w / 2, w / 2 + (bottom.isEmpty() ? w * 0.05f : w * 0.02f), p);
             p.setColor(Ui.MUTED);
             p.setTypeface(Typeface.DEFAULT);
-            p.setTextSize(w * 0.07f);
-            c.drawText(Lang.tr(bottom), w / 2, w / 2 + w * 0.12f, p);
+            p.setTextSize(w * 0.1f);
+            c.drawText(Lang.tr(bottom), w / 2, w / 2 + w * 0.13f, p);
         }
     }
 

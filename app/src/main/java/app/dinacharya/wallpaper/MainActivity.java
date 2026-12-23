@@ -62,9 +62,6 @@ public class MainActivity extends LangActivity {
     private final Glyph[] tabIcons = new Glyph[5];
     private final TextView[] tabLabels = new TextView[5];
     private final View[] tabPills = new View[5];
-    private final View[] tabDots = new View[5];
-    /** The bottom bar is one design in every app theme: the floating glass bar with a pill under the tab that is on. */
-    private static final boolean HAIRLINE_BAR = false;
     private FrameLayout content;
     private int tab = -1;
     private final List<PosterView> previews = new ArrayList<>();
@@ -324,7 +321,9 @@ public class MainActivity extends LangActivity {
         AppUpdate.onDashboard(this);   // looks for a new version on Google Play every few hours; never during Monk mode
         // The alarms and the wallpaper are looked at again every time the dashboard comes up (settlePass above saved first).
         Keeper.ensure(this, "dashboard");
-        if (HomeRole.lost(this) && !homeOffered) {
+        if (LookStore.news(this)) {   // said once, and only it this time: the other questions wait for the next visit
+            ui.postDelayed(this::tellThemes, 700);
+        } else if (HomeRole.lost(this) && !homeOffered) {
             homeOffered = true;   // once each time the dashboard is opened
             ui.postDelayed(() -> HomeRole.offerBack(this, 0), 600);
         } else {
@@ -637,6 +636,23 @@ public class MainActivity extends LangActivity {
         }
     }
 
+    /** Once after the update that brought the themes: what changed, what was kept, and the way to them. */
+    private void tellThemes() {
+        if (isFinishing() || isDestroyed() || !LookStore.news(this)) return;
+        try {
+            new DBuilder(this)
+                    .setTitle("New themes")
+                    .setMessage("Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. "
+                            + "Your home screen keeps the look you chose; it can also go with the theme.")
+                    .setPositiveButton("See the themes", (d, w) -> startActivity(new Intent(this, ThemeActivity.class)))
+                    .setNegativeButton("Not now", null)
+                    .show();
+            LookStore.told(this);
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "themes news", e);
+        }
+    }
+
     /** Tells every built page that alarms were switched or their permissions changed. */
     void refreshAlarmViews() {
         revision++;
@@ -743,18 +759,87 @@ public class MainActivity extends LangActivity {
 
     // ------------------------------------------------------------------ the frame: pages, bottom bar, undo bar
 
-    /** A one-pixel-high line along the top of a layer drawable (the hairline over the Fluid Horizon bottom bar). */
-    private android.graphics.drawable.Drawable hairlineTop() {
-        android.graphics.drawable.ColorDrawable line = new android.graphics.drawable.ColorDrawable(Ui.LINE);
-        android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{line});
-        l.setLayerGravity(0, Gravity.TOP | Gravity.FILL_HORIZONTAL);
-        l.setLayerHeight(0, Math.max(1, dp(1)));
-        return l;
+    /** The background of the bottom bar: rounded at the top in Sunrise and Twilight, a flat strip in Clean. */
+    private android.graphics.drawable.Drawable navGround() {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(Ui.BAR);
+        float r = Ui.look == Looks.SUNRISE ? dp(36) : Ui.look == Looks.TWILIGHT ? dp(28) : 0f;
+        g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        return g;
+    }
+
+    /** What stands behind the icon of the tab that is on: an arch in Sunrise, a pill in the others. */
+    private android.graphics.drawable.Drawable tabGround() {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(Ui.T.tab);
+        float r = Ui.look == Looks.SUNRISE ? dp(17) : dp(16), foot = Ui.look == Looks.SUNRISE ? dp(6) : r;
+        g.setCornerRadii(new float[]{r, r, r, r, foot, foot, foot, foot});
+        return g;
+    }
+
+    private SunSky sky;
+    private boolean skyOn;
+
+    /** The sun behind the score of Insights is shown from now on (Sunrise only). */
+    void sunSky(boolean on) {
+        skyOn = on;
+        placeSky();
+    }
+
+    /** Keeps the sun with the page it belongs to: it goes up as the page is scrolled and sideways when the tabs are swiped. */
+    private void placeSky() {
+        if (sky == null) return;
+        Page p = pages[TAB_INSIGHTS];
+        boolean show = skyOn && p != null && p.built() && p.view().getVisibility() == View.VISIBLE && p.view().getParent() != null;
+        if (sky.getVisibility() != (show ? View.VISIBLE : View.INVISIBLE)) sky.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+        if (!show) return;
+        View v = p.view();
+        sky.place(room[1]);
+        if (sky.getTranslationX() != v.getTranslationX()) sky.setTranslationX(v.getTranslationX());
+        if (sky.getTranslationY() != -v.getScrollY()) sky.setTranslationY(-v.getScrollY());
+        if (sky.getAlpha() != v.getAlpha()) sky.setAlpha(v.getAlpha());
+    }
+
+    /** A sun of 300dp with two rings of light, its middle a little above the score. */
+    private static final class SunSky extends View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private int top = -1;
+
+        SunSky(Context c) {
+            super(c);
+            setVisibility(INVISIBLE);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        void place(int inset) {
+            if (top == inset) return;
+            top = inset;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas c) {
+            float dp = getResources().getDisplayMetrics().density, x = getWidth() / 2f, y = Math.max(0, top) + 54 * dp;
+            p.setColor(DaySky.alpha(0xFFFFC76B, Ui.night ? 0.10f : 0.18f));
+            c.drawCircle(x, y, 240 * dp, p);
+            p.setColor(DaySky.alpha(0xFFFFC76B, Ui.night ? 0.16f : 0.35f));
+            c.drawCircle(x, y, 190 * dp, p);
+            p.setColor(0xFFFFC76B);
+            c.drawCircle(x, y, 150 * dp, p);
+        }
     }
 
     private void buildShell() {
         FrameLayout root = new FrameLayout(this);
         shellRoot = root;
+        sky = Kit.sunrise() ? new SunSky(this) : null;
+        if (sky != null) {   // the large sun behind the score of Insights: it stands behind the bars of the phone too, and moves with the page
+            root.addView(sky, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            root.getViewTreeObserver().addOnPreDrawListener(() -> {
+                placeSky();
+                return true;
+            });
+        }
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         content = new SwipeFrame(this);
@@ -762,15 +847,9 @@ public class MainActivity extends LangActivity {
 
         LinearLayout nav = new LinearLayout(this);
         nav.setOrientation(LinearLayout.HORIZONTAL);
-        if (HAIRLINE_BAR) {   // Fluid Horizon: a bar of its own across the width, a hairline on top, nothing floating
-            nav.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
-                    new android.graphics.drawable.ColorDrawable(Ui.BAR), hairlineTop()}));
-            nav.setPadding(dp(4), dp(6), dp(4), dp(4));
-            nav.setMinimumHeight(dp(64));
-        } else {
-            nav.setBackground(Ui.box(this, Ui.BAR, Ui.EDGE, 30));   // a floating bar of glass
-            nav.setPadding(dp(4), dp(6), dp(4), dp(6));
-        }
+        nav.setBackground(navGround());
+        nav.setPadding(dp(8), dp(12), dp(8), dp(8));
+        nav.setMinimumHeight(dp(80));
         for (int i = 0; i < 5; i++) {
             final int t = i;
             LinearLayout item = new LinearLayout(this);
@@ -780,21 +859,14 @@ public class MainActivity extends LangActivity {
             item.setPadding(0, dp(4), 0, dp(2));
             item.setContentDescription(TAB_NAMES[i]);
             FrameLayout pill = new FrameLayout(this);
-            pill.setBackground(Ui.box(this, Ui.TONAL, 0, 16));
             Glyph g = new Glyph(this, TAB_ICONS[i], Ui.MUTED);
-            pill.addView(g, new FrameLayout.LayoutParams(dp(HAIRLINE_BAR ? 22 : 24), dp(HAIRLINE_BAR ? 22 : 24), Gravity.CENTER));
-            item.addView(pill, new LinearLayout.LayoutParams(dp(56), dp(HAIRLINE_BAR ? 28 : 30)));
+            final boolean sun = Kit.sunrise();   // an arch in Sunrise, a wide pill in the others
+            pill.addView(g, new FrameLayout.LayoutParams(dp(sun ? 22 : 24), dp(sun ? 22 : 24), Gravity.CENTER));
+            item.addView(pill, new LinearLayout.LayoutParams(dp(sun ? 48 : Kit.clean() ? 60 : 64), dp(sun ? 34 : 32)));
             TextView label = Ui.label(this, TAB_NAMES[i], 12, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
-            item.addView(label, Ui.wrap(this, HAIRLINE_BAR ? 1 : 3));
-            if (HAIRLINE_BAR) {   // the dot under the tab that is on
-                View dot = new View(this);
-                dot.setBackground(Ui.box(this, Ui.TEAL, 0, 2));
-                LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(4), dp(4));
-                dl.topMargin = dp(2);
-                item.addView(dot, dl);
-                tabDots[i] = dot;
-            }
+            label.setSingleLine(true);
+            item.addView(label, Ui.wrap(this, Kit.sunrise() ? 2 : 4));
             item.setOnClickListener(v -> go(t));
             if (!AppMode.shows(appMode, i)) item.setVisibility(View.GONE);   // Simple: no Routine, no Insights (the others share the bar)
             tabIcons[i] = g;
@@ -811,17 +883,17 @@ public class MainActivity extends LangActivity {
         undoBar = new LinearLayout(this);
         undoBar.setOrientation(LinearLayout.HORIZONTAL);
         undoBar.setGravity(Gravity.CENTER_VERTICAL);
-        undoBar.setBackground(Ui.box(this, 0xF0232328, 0, 14));
+        undoBar.setBackground(Ui.box(this, Ui.INK, 0, 14));   // the ink of the theme with its page colour on it, so it stands out on both
         undoBar.setElevation(dp(10));
         undoBar.setPadding(dp(16), dp(6), dp(6), dp(6));
-        undoText = Ui.label(this, "", 14, 0xFFFFFFFF, false);
+        undoText = Ui.label(this, "", 14, Ui.T.bg, false);
         undoText.setMaxLines(3);
         undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView undoBtn = Ui.label(this, "UNDO", 14, Ui.fluid ? 0xFF2DD4BF : 0xFFFFC66B, true);
+        TextView undoBtn = Ui.label(this, "UNDO", 14, Looks.tok(Ui.look, !Ui.night).accent, true);
         undoBtn.setLetterSpacing(0.08f);
         undoBtn.setGravity(Gravity.CENTER);
         undoBtn.setPadding(dp(14), dp(12), dp(14), dp(12));
-        undoBtn.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 10, 0x40FFFFFF));
+        undoBtn.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 10, DaySky.alpha(Ui.T.bg, 0.25f)));
         undoBtn.setOnClickListener(v -> {
             Runnable r = barAction;
             if (r != null) r.run();
@@ -832,7 +904,7 @@ public class MainActivity extends LangActivity {
                 Gravity.BOTTOM);
         ulp.leftMargin = dp(12);
         ulp.rightMargin = dp(12);
-        ulp.bottomMargin = dp(84);
+        ulp.bottomMargin = dp(96);
         undoBar.setVisibility(View.GONE);
         root.addView(undoBar, ulp);
 
@@ -844,12 +916,8 @@ public class MainActivity extends LangActivity {
             room[3] = b;
             if (guide != null) guide.roomChanged();
             content.setPadding(l, t, r, 0);
-            if (HAIRLINE_BAR) {
-                navWrap.setPadding(l, 0, r, 0);
-                nav.setPadding(dp(4), dp(6), dp(4), dp(4) + b);
-            }
-            else navWrap.setPadding(dp(12) + l, dp(4), dp(12) + r, dp(6) + b);
-            undoLp.bottomMargin = dp(84) + b;
+            nav.setPadding(dp(8) + l, dp(12), dp(8) + r, dp(8) + b);
+            undoLp.bottomMargin = dp(96) + b;
             undoBar.setLayoutParams(undoLp);
         });
         setContentView(root);
@@ -1144,26 +1212,10 @@ public class MainActivity extends LangActivity {
     private void markTab(int t) {
         for (int i = 0; i < 5; i++) {
             boolean on = i == t;
-            if (HAIRLINE_BAR) {   // the tab that is on is teal, with a small dot under its name; the others are quiet
-                tabIcons[i].setColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-                tabLabels[i].setTextColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-                tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                tabPills[i].setBackground(null);
-                if (tabDots[i] != null) tabDots[i].setVisibility(on ? View.VISIBLE : View.INVISIBLE);
-                continue;
-            }
-            if (Ui.lemon && !Ui.night) {   // Lemon & Black: a black bar, the tab that is on is a white pill with black words
-                int off = 0xB3FFFFFF;
-                tabIcons[i].setColor(on ? 0xFF0E0E10 : off);
-                tabLabels[i].setTextColor(on ? 0xFFFFFFFF : off);
-                tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                tabPills[i].setBackground(on ? Ui.box(this, 0xFFFFFFFF, 0, 16) : null);
-                continue;
-            }
-            tabIcons[i].setColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-            tabLabels[i].setTextColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-            tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            tabPills[i].setBackground(on ? Ui.box(this, Ui.TONAL, Ui.EDGE, 16) : null);
+            tabIcons[i].setColor(on ? Ui.T.onTab : Ui.MUTED);
+            tabLabels[i].setTextColor(on ? Ui.INK : Ui.MUTED);
+            tabLabels[i].setTypeface(Kit.sunrise() ? on ? LookStore.strong(Ui.look) : Ui.words(false) : Ui.words(true));
+            tabPills[i].setBackground(on ? tabGround() : null);
         }
     }
 

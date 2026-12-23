@@ -337,7 +337,7 @@ public class LauncherTest {
         // ---------- the one-day video pass: ONE item per video, never a whole area and never the whole app
         long t0 = at(19, 10, 0), t1 = DayPass.endOf(t0);
         ok("a pass lasts exactly a day", t1 - t0 == 24L * 3600000L);
-        ok("there are 17 items, numbered 1 to 17", DayPass.FIRST == 1 && DayPass.LAST == 17 && Integer.bitCount(DayPass.ALL) == 17
+        ok("there are 19 items, numbered 1 to 19", DayPass.FIRST == 1 && DayPass.LAST == 19 && Integer.bitCount(DayPass.ALL) == 19
                 && DayPass.FREE == 0);
         boolean exactlyOne = true, nothingBefore = true, nothingAfter = true;
         for (int itm = DayPass.FIRST; itm <= DayPass.LAST; itm++) {
@@ -347,9 +347,9 @@ public class LauncherTest {
             if (DayPass.mask(itm, t0, t1, t0 - 1) != DayPass.FREE) nothingBefore = false;
             if (DayPass.mask(itm, t0, t1, t1) != DayPass.FREE) nothingAfter = false;
         }
-        ok("a video for any item opens exactly that item and no other (all 17 checked)", exactlyOne);
+        ok("a video for any item opens exactly that item and no other (all 19 checked)", exactlyOne);
         ok("a pass opens nothing before it starts (clock set back) and nothing at its end", nothingBefore && nothingAfter);
-        ok("Pro (the purchase) opens all 17 items", DayPass.has(DayPass.ALL, DayPass.REPORT_DAYS) && DayPass.has(DayPass.ALL, DayPass.LOOK_GRAPHITE)
+        ok("Pro (the purchase) opens all 19 items", DayPass.has(DayPass.ALL, DayPass.REPORT_DAYS) && DayPass.has(DayPass.ALL, DayPass.LOOK_GRAPHITE)
                 && DayPass.has(DayPass.ALL, DayPass.ANALYSIS) && DayPass.has(DayPass.ALL, DayPass.PAUSE_STRICT) && !DayPass.has(DayPass.ALL, DayPass.NONE)
                 && !DayPass.has(DayPass.ALL, 18));
         ok("the free version opens none", !DayPass.has(DayPass.FREE, DayPass.PAUSE_APPS) && !DayPass.has(DayPass.FREE, DayPass.GOALS));
@@ -362,14 +362,14 @@ public class LauncherTest {
                 && DayPass.running(DayPass.PAUSE_STRICT, t0, t0 + 24L * 3600000L, t0 + 1000));
         ok("an empty or reversed pass never opens anything", !DayPass.running(DayPass.PAUSE_STRICT, t0, t0, t0) && !DayPass.running(DayPass.PAUSE_STRICT, t1, t0, t0 + 1000)
                 && !DayPass.running(DayPass.NONE, t0, t1, t0 + 1000) && !DayPass.running(99, t0, t1, t0 + 1000));
-        ok("only the 17 items count", DayPass.valid(DayPass.REPORT_DAYS) && DayPass.valid(DayPass.ANALYSIS) && !DayPass.valid(0) && !DayPass.valid(18)
-                && !DayPass.covers(0, 0, t0, t1, t0 + 1000) && DayPass.bit(0) == 0 && DayPass.bit(18) == 0);
+        ok("only the 19 items count", DayPass.valid(DayPass.REPORT_DAYS) && DayPass.valid(DayPass.ANALYSIS) && !DayPass.valid(0) && !DayPass.valid(20)
+                && !DayPass.covers(0, 0, t0, t1, t0 + 1000) && DayPass.bit(0) == 0 && DayPass.bit(20) == 0);
         ok("one video at a time", !DayPass.canStart(DayPass.PAUSE_STRICT, t0, t1, t0 + 5000) && DayPass.canStart(DayPass.PAUSE_STRICT, t0, t1, t1)
                 && DayPass.canStart(DayPass.NONE, 0, 0, t0));
 
         // ---------- the offer: 3 videos = everything in Pro for a day
         ok("the offer: three videos, a day, everything", DayPass.VIDEOS == 3 && DayPass.LENGTH_MS == 24L * 3600000L && DayPass.MAX_MS == DayPass.LENGTH_MS
-                && DayPass.count(DayPass.ALL) == 17);
+                && DayPass.count(DayPass.ALL) == 19);
         int pauseGroup = DayPass.bit(DayPass.PAUSE_APPS) | DayPass.bit(DayPass.PAUSE_STRICT) | DayPass.bit(DayPass.PAUSE_LIMIT) | DayPass.bit(DayPass.PAUSE_PLAYFUL);
         ok("the groups: the pauses are four items, the reports three", DayPass.areaMask(DayPass.AREA_PAUSES) == pauseGroup
                 && !DayPass.has(pauseGroup, DayPass.LOCK_MORE) && !DayPass.has(pauseGroup, DayPass.REPORT_DAYS)
@@ -382,8 +382,8 @@ public class LauncherTest {
         ok("pass: a window over a day, an empty or reversed one, or no items opens nothing", DayPass.openMask(pauseGroup, t0, t0 + 25L * 3600000L, t0 + 1000) == DayPass.FREE
                 && DayPass.openMask(pauseGroup, t0, t0, t0) == DayPass.FREE && DayPass.openMask(pauseGroup, t1, t0, t0 + 1000) == DayPass.FREE
                 && DayPass.openMask(0, t0, t1, t0 + 1000) == DayPass.FREE && DayPass.openMask(1 << 20, t0, t1, t0 + 1000) == DayPass.FREE
-                && !DayPass.validMask(0) && !DayPass.validMask(1) && DayPass.validMask(DayPass.ALL) && !DayPass.validMask(DayPass.ALL | (1 << 18)));
-        ok("pass: Pro still opens everything whatever the record says", DayPass.count(DayPass.ALL) == 17);
+                && !DayPass.validMask(0) && !DayPass.validMask(1) && DayPass.validMask(DayPass.ALL) && !DayPass.validMask(DayPass.ALL | (1 << 20)));
+        ok("pass: Pro still opens everything whatever the record says", DayPass.count(DayPass.ALL) == 19);
         ok("words: one item, a whole group, a few", DayPass.maskName(DayPass.bit(DayPass.PAUSE_STRICT)).equals("strict pauses")
                 && DayPass.maskName(pauseGroup).equals("everything in Pauses")
                 && DayPass.maskName(DayPass.areaMask(DayPass.AREA_LOOKS)).equals("everything in Looks")
@@ -416,7 +416,7 @@ public class LauncherTest {
             boolean active = FocusRules.active(pc, k("c"), DayPass.bit(itm));
             if (active != (itm == DayPass.PAUSE_APPS)) appsOnlyForApps = false;
         }
-        ok("only 'pauses for more apps' makes a third app's pause work (all 17 items tried)", appsOnlyForApps
+        ok("only 'pauses for more apps' makes a third app's pause work (all 19 items tried)", appsOnlyForApps
                 && FocusRules.active(pc, k("a"), DayPass.FREE) && FocusRules.active(pc, k("c"), DayPass.ALL) && !FocusRules.active(pc, k("c"), DayPass.FREE));
         int slot = Routine.TASK;
         pc.setFocusKind(slot, true);
@@ -454,7 +454,7 @@ public class LauncherTest {
         for (int itm = DayPass.FIRST; itm <= DayPass.LAST; itm++) {
             if (LockRules.active(lc, l2, DayPass.bit(itm)) != (itm == DayPass.LOCK_MORE)) moreOnlyForMore = false;
         }
-        ok("only 'more than one lock' makes the second lock work (all 17 items tried)", moreOnlyForMore && LockRules.active(lc, l1, DayPass.FREE)
+        ok("only 'more than one lock' makes the second lock work (all 19 items tried)", moreOnlyForMore && LockRules.active(lc, l1, DayPass.FREE)
                 && LockRules.active(lc, l2, DayPass.ALL));
         ok("a video for 'more apps in a lock' holds all four apps, and still not a second lock",
                 LockRules.heldApps(lc, l1, DayPass.bit(DayPass.LOCK_APPS)).size() == 4 && LockRules.heldApps(lc, l2, DayPass.bit(DayPass.LOCK_APPS)).isEmpty());

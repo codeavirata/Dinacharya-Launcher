@@ -58,14 +58,8 @@ public class WelcomeActivity extends LangActivity {
             finish();
             return;
         }
-        boolean night = Ui.nightNow(this);
-        if (Ui.fluid) {   // Fluid Horizon: the welcome is always on the light, white-card look
-            Ui.screen(this, false);
-            buildFluid();
-            return;
-        }
-        Ui.screen(this, true);   // night glass
-        build();
+        Ui.screen(this, Ui.nightNow(this));
+        buildFluid();
     }
 
     private int dp(float v) {
@@ -124,7 +118,7 @@ public class WelcomeActivity extends LangActivity {
 
         col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
         Glyph emblem = new Glyph(this, Glyph.SUNRISE, Ui.TEAL_DARK);   // a sunrise, drawn: the same on every phone
-        emblem.setBackground(Ui.box(this, 0xFFE6F4F1, 0, 38));
+        emblem.setBackground(Ui.box(this, Ui.ACCENT_SOFT, 0, 38));
         emblem.setPadding(dp(18), dp(18), dp(18), dp(18));
         emblem.setContentDescription(Lang.tr("Dinacharya Launcher"));
         col.addView(emblem, new LinearLayout.LayoutParams(dp(76), dp(76)));
@@ -240,7 +234,7 @@ public class WelcomeActivity extends LangActivity {
         TextView langLink = text(LanguageDialog.summary(this), 14, TEAL, true);
         langLink.setGravity(Gravity.CENTER);
         langLink.setPadding(dp(8), dp(6), dp(8), dp(8));
-        langLink.setOnClickListener(v -> LanguageDialog.show(this, R.style.GlassDialogNight));
+        langLink.setOnClickListener(v -> LanguageDialog.show(this, Ui.dialogTheme()));
         foot.addView(langLink, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         BrandMark mark = new BrandMark(this);
         mark.setColors(TEAL, SOFT);
