@@ -174,7 +174,7 @@ final class BackupPage extends Page {
         hero.addView(progress, Ui.wide(a, 8));
         backupBtn = Ui.cta(a, "Back up now", v -> backUpNow());
         backupBtn.setCompoundDrawablePadding(a.dp(8));
-        backupBtn.setCompoundDrawablesWithIntrinsicBounds(Glyph.drawable(a, Glyph.UPLOAD, Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL, a.dp(20)), null, null, null);
+        backupBtn.setCompoundDrawablesWithIntrinsicBounds(Glyph.drawable(a, Glyph.UPLOAD, Ui.ON_FILL, a.dp(20)), null, null, null);
         hero.addView(backupBtn, Ui.wide(a, 14));
         body.addView(hero, Ui.wide(a, 16));
 
@@ -349,8 +349,8 @@ final class BackupPage extends Page {
             accountLine.setText(in ? (email.isEmpty() ? Lang.tr("Signed in") : email) : Lang.tr("Not signed in"));
             accountLine.setTextColor(in ? Ui.INK : Ui.MUTED);
             status.setText(in ? "Connected" : "Sign in");
-            status.setTextColor(in ? (Ui.night ? 0xFF4ADE80 : 0xFF15803D) : Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL);
-            status.setBackground(Ui.box(a, in ? (Ui.night ? 0xFF14301F : 0xFFDCFCE7) : (Ui.TEAL_DARK == 0xFF2DD4BF ? 0xFF0F766E : Ui.TEAL_DARK), 0, 999));
+            status.setTextColor(in ? (Ui.night ? 0xFF4ADE80 : 0xFF15803D) : Ui.ON_FILL);
+            status.setBackground(Ui.box(a, in ? (Ui.night ? 0xFF14301F : 0xFFDCFCE7) : Ui.TEAL, 0, 999));
             if (in && AccountStore.CODE.equals(s.method())) accountButtons.addView(a.note("Signed in with a code."), Ui.wide(a, 6));
             if (!in) accountButtons.addView(Ui.cta(a, "Sign in with Google", v -> pickerSignIn()), Ui.wide(a, 12));
         } else if (in) {

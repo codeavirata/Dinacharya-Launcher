@@ -48,8 +48,7 @@ public class CalmGalleryActivity extends LangActivity {
         super.onCreate(b);
         CrashLog.install(this);
         setup = getIntent().getBooleanExtra(EXTRA_SETUP, false);
-        Ui.nightNow(this);
-        Ui.screen(this, !Ui.fluid);
+        Ui.screen(this, Ui.nightNow(this));
         selected = CalmStore.chosen(this);
 
         LinearLayout root = new LinearLayout(this);
@@ -130,8 +129,7 @@ public class CalmGalleryActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Ui.nightNow(this);
-        Ui.mode(!Ui.fluid);
+        Ui.mode(Ui.nightNow(this));
     }
 
     /** One wallpaper in the row. */

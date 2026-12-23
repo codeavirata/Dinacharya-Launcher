@@ -475,9 +475,9 @@ public class LauncherActivity extends LangActivity {
     }
 
     /** A small label that stays readable on the poster, light or dark: white words on a soft dark pill. */
-    /** The edge of the little buttons on the home screen: teal in Fluid Horizon, amber in the other looks. */
+    /** The edge of the little buttons on the home screen: the accent of the theme. */
     private int pillAccent() {
-        return DaySky.isFluid(DayBackground.effective(this)) ? 0xFF2DD4BF : 0xFFFFC66B;
+        return Looks.tok(th.design, true).accent;
     }
 
     private TextView chip(String s, float sp, int stroke) {
@@ -1008,7 +1008,7 @@ public class LauncherActivity extends LangActivity {
      * asked of the poster even while the live wallpaper is the one that is shown, since both draw the same day.
      */
     private RectF activeSlotRect() {
-        if (posterView == null || root == null || overlayKind != NONE || !DaySky.isFluid(DayBackground.effective(this))) return null;
+        if (posterView == null || root == null || overlayKind != NONE) return null;
         return posterView.activeSlotRectFor(root.getWidth(), root.getHeight());
     }
 
@@ -1041,7 +1041,7 @@ public class LauncherActivity extends LangActivity {
     private void startGuide(int first) {
         if (root == null) return;
         if (guide != null) guide.stop();
-        guide = new GuideOverlay(this, new GuideStage(), GuideOverlay.Look.fluid(th.dark));
+        guide = new GuideOverlay(this, new GuideStage(), GuideOverlay.Look.of(th.design, th.dark));
         guide.start(root, first);
     }
 
@@ -1287,12 +1287,12 @@ public class LauncherActivity extends LangActivity {
         refreshNow();   // what runs now decides which apps a lock by activity type hides
         drawerBlur = canBlur();
         drawerClosing = false;
-        drawerFluid = DaySky.isFluid(DayBackground.effective(this));
+        drawerFluid = true;
         FrameLayout d = new FrameLayout(this);
         // See-through: the poster or wallpaper shows faintly behind the list, blurred where the phone can do it.
         if (drawerFluid) {
             // the window itself is blurred where the phone can (see applyDrawer), so the tint is lighter then; without it, the design's own fallback
-            d.setBackgroundColor(th.dark ? (drawerBlur ? 0xB30B1418 : 0xD90B1418) : (drawerBlur ? 0xB3F5F6F8 : 0xE6F5F6F8));
+            d.setBackgroundColor(th.scrim(drawerBlur ? 0xD0 : 0xF0));
         } else {
             d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
         }
@@ -1346,8 +1346,8 @@ public class LauncherActivity extends LangActivity {
             drawerList.setPadding(0, 0, dp(40), dp(8));
             stack.addView(drawerList, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             wave = new WaveRail(this);
-            wave.setColors(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK, th.dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2,
-                    th.dark ? FluidRules.KIND_DARK[0] : FluidRules.KIND_LIGHT[0], th.dark ? 0xFF06201F : 0xFFFFFFFF);
+            wave.setColors(th.text, th.muted,
+                    th.tok.fill, th.tok.onFill);
             wave.setListener(this::jumpTo);
             FrameLayout.LayoutParams wp = new FrameLayout.LayoutParams(dp(110), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.END);
             wp.topMargin = dp(8);
@@ -1426,11 +1426,11 @@ public class LauncherActivity extends LangActivity {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable glass = new GradientDrawable();
         glass.setCornerRadius(dp(999));
-        glass.setColor(th.dark ? 0x2E1E2328 : 0xCCFFFFFF);
-        glass.setStroke(Math.max(1, dp(1)), th.dark ? 0x26FFFFFF : 0x1F111827);
+        glass.setColor(DaySky.alpha(th.tok.surface, 0.94f));
+        glass.setStroke(Math.max(1, dp(1)), th.tok.line);
         bar.setBackground(glass);
         bar.setPadding(dp(18), 0, dp(18), 0);
-        final int ink2 = th.dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2;
+        final int ink2 = th.muted;
         View icon = new View(this) {
             private final android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
 
@@ -1448,7 +1448,7 @@ public class LauncherActivity extends LangActivity {
         bar.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
         search.setHint("Search apps...");
         search.setHintTextColor(ink2);
-        search.setTextColor(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK);
+        search.setTextColor(th.text);
         search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
         search.setBackground(null);
         search.setPadding(dp(12), 0, 0, 0);
@@ -1567,13 +1567,13 @@ public class LauncherActivity extends LangActivity {
             label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
             label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             label.setText(e.shown());
-            label.setTextColor(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK);
+            label.setTextColor(th.text);
             String word = own ? "Dashboard" : (locked ? "Locked" : (paused ? "Paused" : null));
             if (word == null) {
                 tag.setVisibility(View.GONE);
             } else {
-                int acc = th.dark ? FluidRules.KIND_DARK[0] : FluidRules.KIND_LIGHT[0];
-                int ink = own ? acc : (locked ? (th.dark ? 0xFFE0A0AA : 0xFF9B6B74) : (th.dark ? 0xFF94A3B8 : 0xFF64748B));
+                int acc = th.accent;
+                int ink = own ? acc : (locked ? th.tok.red : th.muted);
                 tag.setText(Lang.tr(word));
                 tag.setTextColor(ink);
                 GradientDrawable pill = new GradientDrawable();

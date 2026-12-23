@@ -156,7 +156,7 @@ final class DateSheet {
      * is the dialog theme of the screen, or 0.
      */
     static void show(Context c, int theme, String title, LocalDate initial, LocalDate min, final Picked done) {
-        boolean dark = theme == R.style.GlassDialogNight ? true : theme == R.style.GlassDialogDay ? false : Ui.night;
+        boolean dark = Ui.dialogDark(theme);
         boolean was = Ui.night;
         if (dark != was) Ui.mode(dark);   // the sheet takes its colours when it is made
         final DateSheet s;

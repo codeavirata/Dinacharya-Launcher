@@ -302,7 +302,8 @@ public class PosterWallpaperService extends WallpaperService {
                 } else if (canvas != null && !drawSleep(canvas, clock)) {
                     Routine r = Store.load(PosterWallpaperService.this);
                     long now = System.currentTimeMillis();
-                    renderer.setStyle(DayBackground.effective(PosterWallpaperService.this));   // Simple, unless a Pro background is chosen and open
+                    int design = LookStore.design(PosterWallpaperService.this);
+                    renderer.setLook(design, LookStore.dark(PosterWallpaperService.this), LookStore.head(design));
                     renderer.drawLive(canvas, width, height, r, Store.overrides(PosterWallpaperService.this, r), now,
                             Store.zone(), systemIsNight(), r.showScreen ? ScreenTime.last : null,
                             Store.posterExtras(PosterWallpaperService.this, r));

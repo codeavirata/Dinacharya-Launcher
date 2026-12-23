@@ -60,12 +60,10 @@ final class Segmented extends LinearLayout {
         Context c = getContext();
         for (int i = 0; i < items.length; i++) {
             boolean on = i == index;
-            if (Ui.modern) {   // the picked one is a raised pill (white by day, a lighter charcoal by night) with the main ink
-                items[i].setTextColor(on ? Ui.INK : Ui.MUTED);
-                items[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                items[i].setBackground(on ? Ui.box(c, Ui.night ? 0xFF262D33 : 0xFFFFFFFF, 0, 22) : Ui.pressable(c, 0x00FFFFFF, 0, 22, Ui.RIPPLE));
-                if (on) items[i].setElevation(Ui.dp(c, 1));
-                else items[i].setElevation(0f);
+            if (Ui.modern) {   // the picked one is a pill in the accent
+                items[i].setTextColor(on ? Ui.ON_FILL : Ui.INK);
+                items[i].setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                items[i].setBackground(on ? Ui.box(c, Ui.TEAL, 0, 22) : Ui.pressable(c, 0x00FFFFFF, 0, 22, Ui.RIPPLE));
                 continue;
             }
             items[i].setTextColor(on ? Ui.ON_FILL : Ui.MUTED);

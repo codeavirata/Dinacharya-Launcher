@@ -213,7 +213,7 @@ final class InsightsPage extends Page {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
-        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
         a.mark("today", card);   // for the guided walkthrough
         card.addView(Ui.label(a, "Daily Score", 16, Ui.INK, true));
         String date = java.time.LocalDate.now(Store.zone()).format(java.time.format.DateTimeFormatter.ofPattern("EEE, d MMM", Lang.locale()));
@@ -225,7 +225,22 @@ final class InsightsPage extends Page {
         LinearLayout left = new LinearLayout(a);
         left.setOrientation(LinearLayout.VERTICAL);
         left.setGravity(Gravity.CENTER_HORIZONTAL);
-        left.addView(new ScoreGauge(a, today.score, scoreColor(today.score), 116), new LinearLayout.LayoutParams(a.dp(116), a.dp(116)));
+        // the score itself: a sun in Sunrise, plain large digits in Clean, a ring in Twilight
+        if (Ui.look == Looks.TWILIGHT) {
+            left.addView(new ScoreGauge(a, today.score, scoreColor(today.score), 116), new LinearLayout.LayoutParams(a.dp(116), a.dp(116)));
+        } else {
+            TextView big = Ui.display(a, today.score < 0 ? "\u2013" : String.valueOf(today.score), Ui.look == Looks.SUNRISE ? 40 : 52, Ui.look == Looks.SUNRISE ? 0xFF3A1D33 : Ui.TEAL_DARK);
+            big.setGravity(Gravity.CENTER);
+            big.setContentDescription(Lang.tr("Day score") + " " + (today.score < 0 ? "-" : today.score));
+            if (Ui.look == Looks.SUNRISE) {
+                android.graphics.drawable.GradientDrawable disc = new android.graphics.drawable.GradientDrawable();
+                disc.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                disc.setColor(0xFFFFC76B);
+                disc.setStroke(a.dp(10), Ui.night ? 0xFF7A5230 : 0xFFFFE0AE);
+                big.setBackground(disc);
+            }
+            left.addView(big, new LinearLayout.LayoutParams(a.dp(120), a.dp(Ui.look == Looks.SUNRISE ? 120 : 84)));
+        }
         if (today.score >= 0) {
             TextView pill = Ui.label(a, Lang.tr(Analyzer.grade(today.score)), 11, scoreColor(today.score), true);
             pill.setPadding(a.dp(10), a.dp(3), a.dp(10), a.dp(3));
@@ -236,7 +251,7 @@ final class InsightsPage extends Page {
         LinearLayout bars = new LinearLayout(a);
         bars.setOrientation(LinearLayout.VERTICAL);
         bars.setPadding(a.dp(18), 0, 0, 0);
-        int indigo = Ui.night ? 0xFF818CF8 : 0xFF6366F1;
+        int indigo = Ui.night ? 0xFFB9BCFF : 0xFF5156C7;
         scoreBar(bars, "Plan kept", today.planKept, Ui.TEAL_DARK, 0);
         scoreBar(bars, "Focus", today.focus, Ui.AMBER, 12);
         scoreBar(bars, "Sleep", today.sleep, indigo, 12);
@@ -260,7 +275,7 @@ final class InsightsPage extends Page {
         line.addView(v);
         into.addView(line, Ui.wide(a, top));
         FrameLayout bar = new FrameLayout(a);
-        bar.setBackground(Ui.box(a, Ui.night ? 0xFF22282D : 0xFFE5E7EB, 0, 4));
+        bar.setBackground(Ui.box(a, DaySky.alpha(Ui.INK, 0.14f), 0, 4));
         final View fill = new View(a);
         fill.setBackground(Ui.box(a, color, 0, 4));
         bar.addView(fill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -285,7 +300,7 @@ final class InsightsPage extends Page {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
-        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
+        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
         card.addView(Ui.label(a, "Time by type", 16, Ui.INK, true));
         card.addView(Ui.label(a, slices.isEmpty() ? Lang.tr("counted so far") : Routine.formatDuration((int) total) + " " + Lang.tr("total"), 12, Ui.MUTED, false), Ui.wide(a, 2));
         if (slices.isEmpty()) {
@@ -592,7 +607,7 @@ final class InsightsPage extends Page {
                 flame.setOrientation(LinearLayout.HORIZONTAL);
                 flame.setGravity(Gravity.CENTER_VERTICAL);
                 flame.setPadding(a.dp(8), a.dp(3), a.dp(10), a.dp(3));
-                flame.setBackground(Ui.box(a, Ui.night ? 0x26F59E0B : 0xFFFEF3C7, 0, 999));
+                flame.setBackground(Ui.box(a, Ui.AMBER_SOFT, 0, 999));
                 flame.addView(new Glyph(a, Glyph.FLAME, Ui.AMBER), new LinearLayout.LayoutParams(a.dp(13), a.dp(13)));
                 TextView days = Ui.label(a, streak + "d", 12, Ui.AMBER, true);
                 days.setFontFeatureSettings("tnum");

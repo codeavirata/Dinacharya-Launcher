@@ -17,7 +17,7 @@ final class TourArt extends View {
             BACKUP = 10, LOOK = 11, PRO = 12, WALLPAPER = 13;
     static final int PAGES = 14;
 
-    // the colours of the art: the older green ones, or Fluid Horizon's own (see palette())
+    // the colours of the art: set from the theme in use (see palette())
     private static int WHITE = 0xFFF1F3F2;
     private static int MUTED = 0xFF8FA3A1;
     private static int TEAL = 0xFF63D2CC;
@@ -29,17 +29,12 @@ final class TourArt extends View {
     private static int CORAL = 0xFFE08A6C;
     private static int LILAC = 0xFFA89BE0;
 
-    /** Sets the colours the art is drawn in: with Fluid Horizon in use, its teal, surface, amber, coral and indigo. */
+    /** Sets the colours the art is drawn in: those of the theme in use. */
     private static void palette() {
-        if (Ui.fluid) {
-            WHITE = 0xFFF1F5F9; MUTED = 0xFF94A3B8; TEAL = 0xFF2DD4BF; TEAL_DEEP = 0xFF0F766E;
-            PANEL = 0xFF14171A; PANEL2 = 0xFF1E2328;
-            AMBER = 0xFFF59E0B; BLUE = 0xFF7DA9C4; CORAL = 0xFFFB7185; LILAC = 0xFF818CF8;
-        } else {
-            WHITE = 0xFFF1F3F2; MUTED = 0xFF8FA3A1; TEAL = 0xFF63D2CC; TEAL_DEEP = 0xFF0E7C7B;
-            PANEL = 0xFF1B3330; PANEL2 = 0xFF254743;
-            AMBER = 0xFFE6B04A; BLUE = 0xFF7FB3E6; CORAL = 0xFFE08A6C; LILAC = 0xFFA89BE0;
-        }
+        Looks.Tok t = Looks.tok(Ui.look, true);   // the tour is always in the dark form of the theme
+        WHITE = t.ink; MUTED = t.muted; TEAL = t.accent; TEAL_DEEP = Looks.tok(Ui.look, false).accent;
+        PANEL = t.surface; PANEL2 = t.tonal;
+        AMBER = 0xFFF2BC5B; BLUE = 0xFF7DA9C4; CORAL = 0xFFFB8D8D; LILAC = 0xFFB79BEA;
     }
     private static final int PHONE = 0xFF000000;
 

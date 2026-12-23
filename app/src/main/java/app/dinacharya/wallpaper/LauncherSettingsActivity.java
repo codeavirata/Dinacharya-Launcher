@@ -683,16 +683,8 @@ public class LauncherSettingsActivity extends LangActivity {
     }
 
     private void lookCard() {
-        LinearLayout c = card("list", "App list", "Colours, text size and the keyboard in the list of all apps").body;
-        addRow(c, Ui.label(this, "Colours of the list of all apps and the pause screen", 14, Ui.MUTED, true), 4);
-        Segmented theme = new Segmented(this, LauncherConfig.THEME_NAMES);
-        theme.pick(cfg.theme, false);
-        theme.setListener(i -> {
-            cfg.theme = i;
-            save();
-        });
-        addRow(c, theme, 4);
-        addRow(c, Ui.label(this, "Text size in the list of all apps", 14, Ui.MUTED, true), 12);
+        LinearLayout c = card("list", "App list", "Text size and the keyboard in the list of all apps").body;
+        addRow(c, Ui.label(this, "Text size in the list of all apps", 14, Ui.MUTED, true), 4);
         Segmented size = new Segmented(this, LauncherConfig.SIZE_NAMES);
         size.pick(cfg.size, false);
         size.setListener(i -> {

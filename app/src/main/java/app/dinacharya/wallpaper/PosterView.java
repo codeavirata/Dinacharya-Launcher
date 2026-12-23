@@ -56,15 +56,21 @@ final class PosterView extends View {
     boolean isNight() {
         if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {
-            // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
-            int look = DayBackground.effective(getContext());
-            if (look != DaySky.SIMPLE && !DaySky.isFluid(look)) return false;
-            int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-            return PosterRenderer.isNight(routine(), night == Configuration.UI_MODE_NIGHT_YES);
+            return lookDesign >= 0 ? lookDark : LookStore.dark(getContext());
         } catch (RuntimeException e) {
             return false;
         }
     }
+
+    /** Draws the day in this theme whatever is chosen (for the theme picker); a design of -1 goes back to the one in use. */
+    void setLook(int design, boolean dark) {
+        lookDesign = design;
+        lookDark = dark;
+        invalidate();
+    }
+
+    private int lookDesign = -1;
+    private boolean lookDark;
 
     void setSource(Routine r) {
         source = r;
@@ -73,7 +79,7 @@ final class PosterView extends View {
 
     /** Whether the minimalist home is what the home screen shows now (a routine being edited is always drawn as itself). */
     private boolean quiet() {
-        return source == null && Modes.quietHome(getContext());
+        return source == null && lookDesign < 0 && Modes.quietHome(getContext());
     }
 
     private Routine routine() {
@@ -157,7 +163,8 @@ final class PosterView extends View {
                 return;
             }
             Routine routine = routine();
-            renderer.setStyle(DayBackground.effective(getContext()));   // Simple, unless a Pro background is chosen and open
+            int design = lookDesign >= 0 ? lookDesign : LookStore.design(getContext());
+            renderer.setLook(design, lookDesign >= 0 ? lookDark : LookStore.dark(getContext()), LookStore.head(design));
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
                     night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));
