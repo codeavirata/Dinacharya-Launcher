@@ -22,15 +22,22 @@ final class SettingsPage extends Page {
     static final int MENU = -1, LOOK = 0, ALARMS = 1, PERMISSIONS = 2, HELP = 3, ABOUT = 4, GUIDE = 5;
     /** The page to come back to when the screen is rebuilt in the other colours (the person is still on it). */
     private static int reopen = MENU;
+    /** How far down that page the person was. */
+    private static int reopenDown;
     private int open = takeReopen();
 
     /** Says which page a new Settings opens on, once (the screen was rebuilt while the person was on it). */
-    static void reopenAt(int page) {
+    static void reopenAt(int page, int down) {
+        reopenDown = down;
         reopen = page >= LOOK && page <= GUIDE ? page : MENU;
     }
 
     int openPage() {
         return open;
+    }
+
+    int down() {
+        return scroll == null ? 0 : scroll.getScrollY();
     }
 
     private PosterView preview;
@@ -58,6 +65,18 @@ final class SettingsPage extends Page {
 
     @Override
     void build(LinearLayout body) {
+        final int down = open == MENU ? 0 : reopenDown;
+        reopenDown = 0;
+        if (down > 0) {   // back where the person was, once the page has its height
+            scroll.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
+                public void onGlobalLayout() {
+                    if (scroll.getHeight() == 0) return;
+                    scroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                    scroll.scrollTo(0, down);
+                }
+            });
+        }
         show(open);
     }
 

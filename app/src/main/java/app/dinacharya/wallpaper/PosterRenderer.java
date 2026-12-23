@@ -2046,6 +2046,12 @@ final class PosterRenderer {
         return bar > 32f ? bar - 18f : 0f;   // the thin bar of the gestures leaves the credit where the design has it; three buttons lift it over them
     }
 
+    /** The top of the credit in the looks that write it at the foot of the screen, in pixels of a picture {@code w} by {@code h}. */
+    static float creditTop(float barShare, Routine r, float w, float h) {
+        final float hh = h * DaySky.W / w, bar = barShare * DaySky.W;
+        return (hh - 27.4f - Math.max(bar > 32f ? bar - 18f : 0f, hh * (r.bottomPct - 9) / 100f) - 10f) * w / DaySky.W;
+    }
+
     /** What the last row keeps clear of at the foot of the screen when no credit stands under it. */
     private float barRoom() {
         return barShare * DaySky.W + 14f;
