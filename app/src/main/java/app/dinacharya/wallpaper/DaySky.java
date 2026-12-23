@@ -26,7 +26,7 @@ final class DaySky {
     static final String BACKUP_FILE = "prefs/day_style.txt";
     static final String[] NAMES = {"Timeline", "Day sky", "Scenic", "Fluid Horizon", "Fluid Horizon \u00B7 Sun arc", "Theme"};
     /** The second line under the picture of a look: the two Fluid Horizon looks share their name and say how they differ ("" for the others). */
-    static final String[] SUB = {"", "", "", "Timeline", "Sun arc", ""};
+    static final String[] SUB = {"", "", "", "Day line", "Sun arc", ""};
 
     /** The name under the picture of a look (the two Fluid Horizon looks are both "Fluid Horizon", with {@link #SUB} under it). */
     static String tileName(int style) {

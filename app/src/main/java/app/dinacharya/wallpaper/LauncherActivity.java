@@ -344,6 +344,12 @@ public class LauncherActivity extends LangActivity {
     }
 
     @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) PosterWallpaperService.homeSeen();   // no lock screen is over it: the wallpaper shows its clock again
+    }
+
+    @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         // Pressing Home again: back to the plain home screen. (The dashboard may instead be handing the walkthrough over.)
