@@ -1243,8 +1243,8 @@ final class PosterRenderer {
         final float dy = Math.max(-40f, (r.topPct - 8) / 100f * hh);   // "Space at the top" moves the header
         final float extra = hh * (r.bottomPct - 9) / 100f;   // "Space at the bottom"
         final float creditBase = hh - 27.4f - Math.max(0f, extra);
-        float bottom = Math.min(hh - (r.showMark ? 58f : 40f) - extra, hh - 24f);
-        if (r.showMark) bottom = Math.min(bottom, creditBase - 28f);
+        float bottom = Math.min(hh - (r.showMark ? 58f : 40f) - extra, hh - 24f) - footRoom;
+        if (r.showMark) bottom = Math.min(bottom, creditBase - 28f - footRoom);
         final Plan.DayPlan top = change != null && change.progress >= 0.5f ? change.to : day;
 
         int keep = c.save();
@@ -1255,8 +1255,8 @@ final class PosterRenderer {
             if (lookDesign == Looks.SUNRISE) {
                 float head = hh * 0.137f + dy + 33f + (r.showScreen && screen != null ? 28f : 0f);
                 from = Math.max(hh * 0.53f, head + 190f);
-                themePick(day, bottom - from, 33f, false, true);   // how high the day reaches says where the land begins
-                float y = bottom - Math.min(bottom - from, themeNeed(themeRows, themeCur, 42f));
+                themePick(day, bottom - from, 42f, false, true);   // how high the day reaches says where the land begins
+                float y = bottom - Math.min(bottom - from, themeNeed(themeRows, themeCur, 46f));
                 lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, y - 34f, head);
                 sunriseHeader(c, hh, dy, r, cal, top.adjusted, screen);
                 themeColours(t, true);
@@ -1468,7 +1468,9 @@ final class PosterRenderer {
                 }
             }
         }
-        for (int i = focus; i < n; i++) themeRows.add(i);
+        // Sunrise and Clean show the slot going on and the three after it, as large as in their design; Twilight has the whole day
+        final int ahead = lookDesign == Looks.TWILIGHT ? n : cur >= 0 ? 4 : 5;
+        for (int i = focus; i < n && themeRows.size() < ahead; i++) themeRows.add(i);
         if (withLive && cur >= 0) {
             curUse = Math.min(useLines.size(), MAX_USE_LINES);
             curLines = Math.min(live.items.size(), MAX_TODO_LINES);
@@ -1494,8 +1496,8 @@ final class PosterRenderer {
     private void themeDay(Canvas c, float from, float bottom, Plan.DayPlan day, Routine r, boolean withLive) {
         final Looks.Tok t = Looks.tok(lookDesign, lookDark);
         final boolean clean = lookDesign == Looks.CLEAN, twilight = lookDesign == Looks.TWILIGHT;
-        final float most = clean ? 52f : twilight ? 38f : 42f;
-        final float least = clean ? 36f : twilight ? 29f : 33f;
+        final float most = clean ? 56f : twilight ? 38f : 46f;
+        final float least = clean ? 50f : twilight ? 29f : 42f;
         final float inset = clean ? 16f : twilight ? 10f : 0f;   // the card or the panel round the day
         final float title = clean ? 30f : 0f;
         final float avail = bottom - from - 2 * inset - title;
@@ -1551,15 +1553,18 @@ final class PosterRenderer {
         p.setStyle(Paint.Style.FILL);
         String time = Routine.formatTime(sl.start, r.fmt24);
         String length = Routine.formatDuration(Math.max(0, sl.end - sl.start));
-        final float size = clean || twilight ? 15f : 15.5f, small = 12.5f;
+        final float size = clean ? 16f : 15f, small = 12.5f;
         final float base = DaySky.baseline(cy - 10f, 20f, size), sbase = DaySky.baseline(cy - 10f, 20f, small);
         float nameX, right;
-        if (clean) {   // a block in the soft colour of its kind, the time on the right
+        int ink = q.ink;
+        if (clean) {
+            ink = Looks.words(lookDesign, lookDark, Looks.type(kind, sl.block.sub));   // a block in the soft colour of its kind, the time on the right
             rect.set(x0, y, x1, y + h);
-            p.setColor(Looks.block(t, kind));
-            c.drawRoundRect(rect, Math.min(16f, h * 0.32f), Math.min(16f, h * 0.32f), p);
+            final int type = Looks.type(kind, sl.block.sub);
+            p.setColor(Looks.ground(lookDesign, lookDark, type));
+            c.drawRoundRect(rect, 16f, 16f, p);
             nameX = x0 + 16f;
-            right = x1 - 16f - text(c, time, x1 - 16f, sbase, small, q.ink, REG, Paint.Align.RIGHT, 0f) - 10f;
+            right = x1 - 16f - text(c, time, x1 - 16f, sbase, 14f, Looks.words(lookDesign, lookDark, type), REG, Paint.Align.RIGHT, 0f) - 10f;
         } else {
             float timeW = r.fmt24 ? 44f : 62f;
             if (twilight) {   // the time against a small ring
@@ -1571,10 +1576,11 @@ final class PosterRenderer {
                 p.setStyle(Paint.Style.FILL);
                 nameX = x0 + timeW + 32f;
             } else {
-                text(c, time, x0, sbase, small, q.mut, REG, Paint.Align.LEFT, 0f);
-                nameX = x0 + timeW + 8f;
+                if (!r.fmt24 && time.indexOf(' ') > 0) time = time.substring(0, time.indexOf(' '));   // "12:25": the design has the digits alone
+                text(c, time, x0, sbase, 13f, q.mut, plainFace(), Paint.Align.LEFT, 0f);
+                nameX = x0 + 58f;
             }
-            right = x1 - text(c, length, x1, sbase, small, dim ? q.doneInk : q.mut, REG, Paint.Align.RIGHT, 0f) - 10f;
+            right = x1 - text(c, length, x1, sbase, small, dim ? q.doneInk : q.mut, plainFace(), Paint.Align.RIGHT, 0f) - 10f;
         }
         String tag = skyTag(sl);
         final float tagSize = 6.8f;
@@ -1582,7 +1588,7 @@ final class PosterRenderer {
         String phone = skyPhoneTag(sl, done);
         float pw = phone == null ? 0f : measure(phone, 10f, MED, 0f) + 8f;
         String name = fit(sl.block.title.isEmpty() ? "Untitled" : sl.block.title, size, clean ? MED : REG, right - nameX - tagW - pw);
-        float tw = text(c, name, nameX, base, size, dim ? q.doneInk : q.ink, clean ? MED : REG, Paint.Align.LEFT, 0f);
+        float tw = text(c, name, nameX, base, size, dim ? q.doneInk : ink, clean ? MED : plainFace(), Paint.Align.LEFT, 0f);
         if (dim) {
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(1f);
@@ -1593,6 +1599,11 @@ final class PosterRenderer {
         }
         if (tag != null) pill(c, tag, nameX + tw + 6f, base - 1f, tagSize, q.accText, skyPal, false);
         if (phone != null) text(c, phone, right, base - 1f, 10f, warn(t), MED, Paint.Align.RIGHT, 0f);
+    }
+
+    /** The typeface of ordinary words in the theme being drawn. */
+    private Typeface plainFace() {
+        return lookDesign == Looks.SUNRISE ? LookStore.words(lookDesign, false) : REG;
     }
 
     private int warn(Looks.Tok t) {
@@ -1646,7 +1657,11 @@ final class PosterRenderer {
             String range = Routine.formatTime(sl.start, r.fmt24) + " – " + Routine.formatTime(sl.end, r.fmt24);
             if (live.use != null && live.use.known) {
                 sub = range + " · Focused " + fluidDur((int) Math.round(Math.max(0L, live.use.workedMs - live.use.offMs) / 60000.0));
-            } else sub = range + " · " + fluidDur(Math.max(0, sl.end - tt)) + " left";
+            } else {
+                String kept = fluidDur(Math.max(0, sl.end - tt)) + " left";
+                String type = sl.block.sub.isEmpty() || Routine.isOther(sl.block.sub) ? Routine.KIND_NAMES[sl.block.kind] : sl.block.sub;
+                sub = lookDesign == Looks.SUNRISE ? kept : Lang.tr(type) + " · " + Lang.tr(kept);
+            }
         }
         float barY, first;
         if (clean) {
@@ -1669,7 +1684,7 @@ final class PosterRenderer {
             first = barY + 26f;
         } else {
             float tagW = tag == null ? 0f : pill(c, tag, right, y + 15f, 7f, q.accText, skyPal, true) + 8f;
-            text(c, fit(sub, 13f, REG, right - left - tagW), left, y + 16f, 13f, q.mut, REG, Paint.Align.LEFT, 0f);
+            text(c, fit(sub, 13f, plainFace(), right - left - tagW), left, y + 16f, 13f, q.mut, plainFace(), Paint.Align.LEFT, 0f);
             float size = 33f;
             while (size > 22f && measure(title, size, head, -0.03f) > right - left) size -= 1f;
             text(c, fit(title, size, head, right - left), left, y + 56f, size, q.ink, head, Paint.Align.LEFT, -0.03f);

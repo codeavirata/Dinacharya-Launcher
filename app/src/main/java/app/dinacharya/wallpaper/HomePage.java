@@ -250,7 +250,7 @@ final class HomePage extends Page {
             return;
         }
         String day = p.day.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Lang.locale()));
-        dateLine.setText(m.hasWeek() || m.tempFor(p.day) != null ? day + "  ·  " + m.forDay(p.day).name : day);
+        dateLine.setText(m.tempFor(p.day) != null ? day + " \u00B7 " + m.forDay(p.day).name : day);   // a day with a routine of its own says so
 
         // Sunrise has no card: the arc and the answers stand on the page. Clean: a white card. Twilight: a tinted one.
         final boolean sunrise = Kit.sunrise();
@@ -279,7 +279,7 @@ final class HomePage extends Page {
             Routine.Block b = s.block;
             final int tt = saved.tt;
             Routine.Block owner = ownerBlock(saved, b, tt);
-            String sub = owner.sub.isEmpty() || Routine.isOther(owner.sub) ? "" : "  ·  " + owner.sub;
+            String sub = owner.sub.isEmpty() || Routine.isOther(owner.sub) ? "" : " \u00B7 " + owner.sub;
             String head = dayOff ? "Day off" : onBreak ? "On a break" : noResponse ? "No response" : waiting ? "Starting later" : "Now";
             int left = Math.max(0, s.end - p.tt);
             boolean plainNow = !dayOff && !onBreak && !noResponse && !waiting;
@@ -346,7 +346,7 @@ final class HomePage extends Page {
                 if (plainNow) {
                     Glass.Flow facts = new Glass.Flow(a, 8);
                     int fill = DaySky.mix(Ui.T.now, Ui.night ? 0xFF82D5C8 : 0xFF006A60, 0.16f);
-                    facts.addView(Kit.fact(a, Glyph.TIMER, range, fill, heroInk));
+                    facts.addView(Kit.fact(a, Glyph.CLOCK, range, fill, heroInk));
                     facts.addView(Kit.fact(a, Glyph.HOURGLASS, leftWords, fill, heroInk));
                     card.addView(facts, Ui.wide(a, 14));
                 }

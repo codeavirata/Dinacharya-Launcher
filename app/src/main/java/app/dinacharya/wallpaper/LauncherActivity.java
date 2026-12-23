@@ -1370,9 +1370,11 @@ public class LauncherActivity extends LangActivity {
             wp.topMargin = dp(8);
             wp.bottomMargin = dp(8);
             stack.addView(wave, wp);
-            col.addView(stack, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
             searchBarView = fluidSearchBar();
-            col.addView(searchBarView, searchBarParams());
+            drawerTiles = DayBackground.effective(this) == DaySky.THEME;
+            if (drawerTiles) col.addView(searchBarView, searchBarParams());   // the design of the themes has the search at the top
+            col.addView(stack, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            if (!drawerTiles) col.addView(searchBarView, searchBarParams());
         } else {
             body.addView(drawerList, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
@@ -1428,9 +1430,13 @@ public class LauncherActivity extends LangActivity {
         }
     }
 
+    /** True when the list of all apps is dressed as the design of the themes has it: the search on top, a small tile before each name. */
+    private boolean drawerTiles;
+
     private LinearLayout.LayoutParams searchBarParams() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
-        lp.rightMargin = dp(24);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(drawerTiles ? 56 : 52));
+        lp.rightMargin = dp(drawerTiles ? 16 : 24);
+        lp.leftMargin = drawerTiles ? -dp(8) : 0;
         lp.topMargin = dp(8);
         lp.bottomMargin = dp(10);
         return lp;
@@ -1463,7 +1469,7 @@ public class LauncherActivity extends LangActivity {
             }
         };
         bar.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
-        search.setHint("Search apps...");
+        search.setHint(drawerTiles ? "Search apps" : "Search apps...");
         search.setHintTextColor(ink2);
         search.setTextColor(th.text);
         search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
@@ -1555,6 +1561,8 @@ public class LauncherActivity extends LangActivity {
     /** One line of the list of all apps: just the name. */
     private final class Row extends LinearLayout {
         final TextView label;
+        /** The first letter of the app on a small tile, in the colours of the theme. */
+        final TextView letter;
         /** The small tag after the name in Fluid Horizon: Dashboard, Locked or Paused. */
         final TextView tag;
         int introGen;
@@ -1566,6 +1574,13 @@ public class LauncherActivity extends LangActivity {
             setMinimumHeight(dp(52));
             setPadding(dp(4), dp(6), dp(12), dp(6));
             setBackground(ripple());
+            letter = text("", 15f, th.tok.onTab, false);
+            letter.setGravity(Gravity.CENTER);
+            letter.setTypeface(LookStore.words(th.design, true));
+            letter.setVisibility(View.GONE);
+            LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(dp(36), dp(36));
+            ll.setMarginEnd(dp(16));
+            addView(letter, ll);
             label = text("", Math.max(18, LauncherConfig.textSp(cfg.size) - 4), th.text, false);
             label.setSingleLine(true);
             label.setEllipsize(TextUtils.TruncateAt.END);
@@ -1581,8 +1596,17 @@ public class LauncherActivity extends LangActivity {
 
         /** Fluid Horizon: the name at 19sp, and a tag after it when the app is the dashboard, locked or paused. */
         void fluid(AppEntry e, boolean locked, boolean paused, boolean own) {
-            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
-            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, drawerTiles ? Math.max(15, LauncherConfig.textSp(cfg.size) - 6) : 19);
+            label.setTypeface(drawerTiles ? LookStore.words(th.design, false) : Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            letter.setVisibility(drawerTiles ? View.VISIBLE : View.GONE);
+            if (drawerTiles) {
+                String n = e.shown().trim();
+                letter.setText(n.isEmpty() ? "" : n.substring(0, n.offsetByCodePoints(0, 1)).toUpperCase(Lang.locale()));
+                GradientDrawable tile = new GradientDrawable();
+                tile.setCornerRadius(dp(th.design == Looks.CLEAN ? 18 : 12));
+                tile.setColor(th.tok.tab);
+                letter.setBackground(tile);
+            }
             label.setText(e.shown());
             label.setTextColor(th.text);
             String word = own ? "Dashboard" : (locked ? "Locked" : (paused ? "Paused" : null));

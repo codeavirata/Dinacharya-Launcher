@@ -14,7 +14,7 @@ public class DaySkyTest {
         ok("they are shown as the theme's, Simple, Fluid Horizon, Fluid Horizon with the sun arc, Day sky, Scenic", DaySky.ORDER.length == 6 && DaySky.ORDER[0] == DaySky.THEME
                 && DaySky.ORDER[1] == DaySky.SIMPLE && DaySky.ORDER[2] == DaySky.FLUID && DaySky.ORDER[3] == DaySky.FLUID_SUN
                 && DaySky.ORDER[4] == DaySky.DAY && DaySky.ORDER[5] == DaySky.SCENIC);
-        ok("each choice has a name and a line about it", DaySky.NAMES.length == 5 && DaySky.BLURBS.length == 5 && DaySky.SUB.length == 5
+        ok("each choice has a name and a line about it", DaySky.NAMES.length == 6 && DaySky.BLURBS.length == 6 && DaySky.SUB.length == 6
                 && DaySky.NAMES[0].equals("Simple") && DaySky.NAMES[1].equals("Day sky") && DaySky.NAMES[2].equals("Scenic")
                 && DaySky.NAMES[3].equals("Fluid Horizon") && DaySky.NAMES[4].equals("Fluid Horizon \u00B7 Sun arc"));
         ok("both Fluid Horizon looks are one name under their picture, told apart by the line below it", DaySky.tileName(DaySky.FLUID).equals("Fluid Horizon")

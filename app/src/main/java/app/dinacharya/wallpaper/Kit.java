@@ -40,6 +40,8 @@ final class Kit {
     static LinearLayout column(Context c) {
         LinearLayout l = new LinearLayout(c);
         l.setOrientation(LinearLayout.VERTICAL);
+        l.setClipChildren(false);
+        l.setClipToPadding(false);
         return l;
     }
 
@@ -47,6 +49,8 @@ final class Kit {
         LinearLayout l = new LinearLayout(c);
         l.setOrientation(LinearLayout.HORIZONTAL);
         l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setClipChildren(false);
+        l.setClipToPadding(false);
         return l;
     }
 
@@ -166,6 +170,7 @@ final class Kit {
         Tabs(Context c, String[] names) {
             super(c);
             setOrientation(VERTICAL);
+            setClipChildren(false);
             LinearLayout row = line(c);
             items = new TextView[names.length];
             for (int i = 0; i < names.length; i++) {
@@ -255,7 +260,7 @@ final class Kit {
         switch (type) {
             case Looks.EXERCISE: return Glyph.FLAME;
             case Looks.MEAL: return Glyph.COFFEE;
-            case Looks.OWN: return Glyph.PERSON;
+            case Looks.OWN: return Glyph.SUN;
             case Looks.REST: return Glyph.HOURGLASS;
             case Looks.NIGHT: return Glyph.MOON;
             default: return Glyph.BOOK;
@@ -336,6 +341,72 @@ final class Kit {
         f.setLayoutParams(new LinearLayout.LayoutParams(whole, whole));
         f.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return f;
+    }
+
+    /** The large picture of a screen: Twilight's 88dp orb with its two rings of light, or a large ground in the shape of the theme. */
+    static View mark(Context c, int glyph, int type, int on) {
+        View m;
+        if (twilight()) {
+            m = orb(c, glyph, Looks.strong(Ui.look, Ui.night, type), on, 88);
+        } else {
+            Glyph g = new Glyph(c, glyph, Looks.words(Ui.look, Ui.night, type));
+            int in = Ui.dp(c, 26), size = Ui.dp(c, 92);
+            float foot = sunrise() ? 16 : 46;
+            g.setPadding(in, in, in, in);
+            g.setBackground(corners(c, Looks.ground(Ui.look, Ui.night, type), 46, 46, foot, foot));
+            g.setLayoutParams(new LinearLayout.LayoutParams(size, size));
+            g.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            m = g;
+        }
+        ((LinearLayout.LayoutParams) m.getLayoutParams()).gravity = Gravity.CENTER_HORIZONTAL;
+        return m;
+    }
+
+    /** Words with an icon before them, the two in the middle together. */
+    private static final class Led extends TextView {
+        Led(Context c) {
+            super(c);
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            android.text.Layout l = getLayout();
+            Drawable d = getCompoundDrawablesRelative()[0];
+            if (l == null || d == null) {
+                super.onDraw(c);
+                return;
+            }
+            float words = 0;
+            for (int i = 0; i < l.getLineCount(); i++) words = Math.max(words, l.getLineWidth(i));
+            float free = getWidth() - getPaddingLeft() - getPaddingRight() - words - d.getIntrinsicWidth() - getCompoundDrawablePadding();
+            c.save();
+            c.translate(Math.max(0, free / 2f) * (getLayoutDirection() == LAYOUT_DIRECTION_RTL ? -1 : 1), 0);
+            super.onDraw(c);
+            c.restore();
+        }
+    }
+
+    /** A 56dp pill whose words can change later, with an icon at the start of them ({@code edge} is its outline, 0 for none). */
+    static TextView words(Context c, int glyph, String label, int fill, int ink, int edge, View.OnClickListener click) {
+        TextView t = glyph < 0 ? new TextView(c) : new Led(c);
+        t.setText(label);
+        t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16);
+        t.setTextColor(ink);
+        t.setTypeface(Ui.words(true));
+        t.setFontFeatureSettings("tnum");
+        t.setGravity(glyph < 0 ? Gravity.CENTER : Gravity.START | Gravity.CENTER_VERTICAL);
+        if (glyph >= 0) {
+            t.setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph.drawable(c, glyph, ink, Ui.dp(c, 20)), null, null, null);
+            t.setCompoundDrawablePadding(Ui.dp(c, 8));
+        }
+        t.setMinHeight(Ui.dp(c, 56));
+        t.setPadding(Ui.dp(c, 24), Ui.dp(c, 6), Ui.dp(c, 24), Ui.dp(c, 6));
+        t.setBackground(Ui.pressable(c, fill == 0 ? 0x00FFFFFF : fill, edge, 28, DaySky.alpha(ink, 0.2f)));
+        t.setClickable(true);
+        t.setFocusable(true);
+        t.setOnClickListener(click);
+        Ui.springy(t);
+        return t;
     }
 
     /** Three faint circles round a point near the top of the screen (Twilight): 230, 350 and 480dp across. */
@@ -465,6 +536,7 @@ final class Kit {
         pill.setOnClickListener(click);
         Ui.springy(pill);
         int ink = primary ? Ui.BTN_INK : Ui.INK;
+        if (clean() && (glyph == Glyph.CHECK || glyph == Glyph.COFFEE)) glyph = -1;   // Finish and Break are words alone in Clean
         if (glyph >= 0) pill.addView(new Glyph(c, glyph, ink), new LinearLayout.LayoutParams(Ui.dp(c, 20), Ui.dp(c, 20)));
         TextView t = Ui.label(c, label, 16, ink, true);
         t.setMaxLines(2);

@@ -195,8 +195,8 @@ final class SettingsPage extends Page {
         turn = 0;
         LinearLayout style = group(plain ? null : "Style");
         style.setTag(0);
-        row(style, Glyph.SUNRISE, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(AppMode.about(mode)), null, this::chooseStyle);
-        row(style, Glyph.PALETTE, "Theme", null, themeValue(), this::openThemes);
+        row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A calm wallpaper and a quiet home screen" : "Your day in slots, with alarms that ask"), null, this::chooseStyle);
+        row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);
         LinearLayout home = group(plain ? null : "Home screen");
         a.mark("homeapp", home);   // for the guided walkthrough
         boolean def = false;
@@ -207,10 +207,10 @@ final class SettingsPage extends Page {
         }
         row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya Minimalist Launcher" : "Not set", def ? V_PLAIN : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
         if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), this::openCalm);
-        else row(home, Glyph.PALETTE, "Home screen look", "Background, colours, clock, phone use, spacing", null, () -> show(LOOK));
+        else row(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone use, spacing", null, () -> show(LOOK));
         if (simple) row(home, Glyph.PERSON, "Home screen apps", "The apps you name on your home screen", null, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
         row(home, Glyph.SWAP, "Shortcut", "What swiping left and right opens", null, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
-        row(home, Glyph.GRID, "App list", "Colours, text size and the keyboard in the list of all apps", null, openHome(LauncherSettingsActivity.SEC_HOME, "list"));
+        row(home, Glyph.ROWS, "App list", "Colours, text size and the keyboard in the list of all apps", null, openHome(LauncherSettingsActivity.SEC_HOME, "list"));
 
         LinearLayout focus = group("Focus and locks");
         String held = groupsValue();
