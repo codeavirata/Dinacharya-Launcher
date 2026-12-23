@@ -332,6 +332,7 @@ public class SetupActivity extends LangActivity {
             TextView ask = Ui.label(this, Lang.tr("Asks for") + ": " + asks, 13, accent, false);
             text.addView(ask, Ui.wide(this, 7));
         }
+        text.setPaddingRelative(0, 0, dp(12), 0);   // the words end before the tick box
         info.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (!ready) {
             CheckView check = new CheckView(this, accent);
