@@ -183,7 +183,11 @@ public class LauncherActivity extends LangActivity {
             try {
                 settlePass();
                 refreshNow();
-                if (overlayKind == NONE && quiet != Modes.quietHome(LauncherActivity.this)) buildScreen();   // the day off is over, or has begun
+                if (overlayKind == NONE && (quiet != Modes.quietHome(LauncherActivity.this) || th.dark != LauncherTheme.of(LauncherActivity.this, cfg).dark)) {
+                    buildScreen();   // the day off is over, or has begun; or the evening has, and Auto turns dark
+                } else if (overlayKind == NONE) {
+                    updateBars();   // the sleep screen may have come or gone
+                }
             } catch (RuntimeException e) {
                 CrashLog.note(LauncherActivity.this, "home screen tick", e);
             }
@@ -271,6 +275,14 @@ public class LauncherActivity extends LangActivity {
             Pro.get(this).recheck();   // a refund or the end of a plan is noticed when the person comes back (asks Play at most every five minutes)
             passEpoch = PassSettle.epoch();
             cfg = LauncherStore.load(this);
+            LookStore.forgetEvening();
+            if (posterView != null) posterView.recheck();
+            root.postDelayed(() -> {   // once the screen has been laid out
+                if (Insets.noteBar(this) && posterView != null) {
+                    posterView.invalidate();
+                    liftPill();
+                }
+            }, 400);
             if (overlayKind == NONE) {
                 buildScreen();
             } else if (overlayKind == DRAWER) {
@@ -431,8 +443,8 @@ public class LauncherActivity extends LangActivity {
             posterView.setFullScreen(true);
             root.addView(posterView, 0, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
-        updateBars();
         buildHome();
+        updateBars();
         syncWallpaper();
     }
 
@@ -463,6 +475,26 @@ public class LauncherActivity extends LangActivity {
     private void updateBars() {
         boolean darkIcons = overlayKind == NONE ? (posterView == null || !posterView.isNight()) : !th.dark;
         Insets.bars(this, darkIcons);
+        // the sleep screen has a line of its own where the button stands: the button then stands over it
+        if (home == null) return;
+        if (posterView != null && posterView.sleeping()) home.setTranslationY(-dp(44));
+        else if (home.getHeight() == 0) home.post(this::liftPill);
+        else liftPill();
+    }
+
+    /** Stands the button at the foot of the home screen over the credit, wherever "Space at the bottom" and the phone's own buttons put it. */
+    private void liftPill() {
+        if (home == null || home.getHeight() == 0 || posterView != null && posterView.sleeping()) return;
+        float up = 0f;
+        final int look = DayBackground.effective(this);
+        if ((look == DaySky.THEME || DaySky.isFluid(look)) && !Modes.simple(this)) {
+            Routine r = Store.load(this);
+            if (r.showMark) {
+                float foot = home.getHeight() - home.getPaddingBottom() - dp(6);
+                up = Math.min(0f, PosterRenderer.creditTop(Insets.barShare(this), r, home.getWidth(), home.getHeight()) - dp(6) - foot);
+            }
+        }
+        home.setTranslationY(up);
     }
 
     private TextView text(String s, float sp, int color, boolean light) {
@@ -1201,7 +1233,7 @@ public class LauncherActivity extends LangActivity {
                 return true;
             }
             // while the sleep screen is on the wallpaper, a tap opens the day's report, as its hint says
-            if (SleepScreen.reportOnTap(LauncherActivity.this)) {
+            if (SleepScreen.reportOnTap(LauncherActivity.this) || !ours && posterView != null && posterView.sleeping()) {
                 openDayReport();
                 return true;
             }

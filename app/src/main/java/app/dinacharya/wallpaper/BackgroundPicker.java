@@ -1,7 +1,6 @@
 package app.dinacharya.wallpaper;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Outline;
@@ -38,7 +37,7 @@ final class BackgroundPicker {
     BackgroundPicker(MainActivity host, LinearLayout body) {
         a = host;
         if (!Ui.modern) {
-            body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Simple is "
+            body.addView(Ui.label(a, "Choose what sits behind your schedule. Fluid Horizon is the default: a twilight with a 24-hour line down the edge. Timeline is "
                     + "the plain, flat look. Day sky and Scenic are live backgrounds: the sun crosses the sky through your day, and they use your colours.",
                     13, Ui.MUTED, false), Ui.wide(a, 8));
         }
@@ -89,6 +88,19 @@ final class BackgroundPicker {
     static final int PAGE_EDGE_DP = 16;
     /** Fluid Horizon: the height of the picture of a look in its tile, in dp (its width follows). */
     private static final int PICTURE_DP = 126;
+
+    /** One line under a picture, in the middle; words too long for the tile (in some languages) are written smaller, never broken in two. */
+    private void line(LinearLayout tile, String words, int color, boolean bold, int above) {
+        TextView t = Ui.label(a, words, 12, color, bold);
+        t.setGravity(Gravity.CENTER);
+        t.setMaxLines(1);
+        t.setIncludeFontPadding(false);
+        t.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.round(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 19f, a.getResources().getDisplayMetrics())));
+        lp.topMargin = a.dp(above);
+        tile.addView(t, lp);
+    }
 
     private void fill() {
         final int keep = scroller.getScrollX();
@@ -147,12 +159,13 @@ final class BackgroundPicker {
                 tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
 
-            if (style == DaySky.THEME) {   // the one of the theme says which theme it is
-                tile.addView(Ui.tileName(a, "Theme", selected, false, 12), Ui.wrap(a, 6));
-                tile.addView(Ui.label(a, Looks.NAMES[LookStore.design(a)], 12, Ui.MUTED, false), Ui.wrap(a, 1));
-            } else tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
+            if (style == DaySky.THEME) {   // the first one, and the one that is advised: the home screen and the app then look alike
+                line(tile, "Match my theme", selected ? Ui.TEAL_DARK : Ui.INK, selected, 6);
+                line(tile, "Recommended", Ui.MUTED, false, 0);
+            } else if (Ui.modern) line(tile, DaySky.tileName(style), selected ? Ui.TEAL_DARK : Ui.INK, selected, 6);
+            else tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
             if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
-                tile.addView(Ui.label(a, DaySky.SUB[style], 12, Ui.MUTED, false), Ui.wrap(a, 1));
+                line(tile, DaySky.SUB[style], Ui.MUTED, false, 0);
             }
             tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));
@@ -205,9 +218,9 @@ final class BackgroundPicker {
         new Thread(() -> {
             try {
                 Routine r = Store.load(app);
-                boolean systemNight = (app.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+                boolean night = LookStore.dark(app);
                 Bitmap[] out = new Bitmap[DaySky.COUNT];
-                for (int i = 0; i < out.length; i++) out[i] = render(app, i, r, systemNight);
+                for (int i = 0; i < out.length; i++) out[i] = render(app, i, r, night);
                 a.runOnUiThread(() -> {
                     if (a.isFinishing() || a.isDestroyed() || mine != generation) return;
                     System.arraycopy(out, 0, thumbs, 0, out.length);
@@ -220,11 +233,11 @@ final class BackgroundPicker {
     }
 
     /** One preview: the poster on that background, as it looks right now with the person's own day. */
-    private static Bitmap render(Context c, int style, Routine r, boolean systemNight) {
+    private static Bitmap render(Context c, int style, Routine r, boolean night) {
         Bitmap b = Bitmap.createBitmap(TW, TH, Bitmap.Config.ARGB_8888);
         PosterRenderer poster = new PosterRenderer();
         DayBackground.dress(c, poster, style);
-        poster.drawLive(new Canvas(b), TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), Store.zone(), systemNight, null,
+        poster.drawLive(new Canvas(b), TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), Store.zone(), night, null,
                 Store.posterExtras(c, r));
         return b;
     }

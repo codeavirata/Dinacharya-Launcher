@@ -6,65 +6,56 @@ public class SunRulesTest {
     static void ok(String n, boolean v) { System.out.println((v ? "PASS " : "FAIL ") + n); if (!v) fails++; }
     static boolean near(double a, double b, double eps) { return Math.abs(a - b) <= eps; }
 
-    static boolean ordered() {
-        for (int n = 0; n <= 14; n++) for (int focus = -1; focus < n; focus++) for (int max = 1; max <= 12; max++) for (int k = 0; k < 2; k++) {
-            int[] v = SunRules.visible(n, focus, k == 1, max);
-            if (v.length > Math.max(1, max) || (n > 0 && v.length == 0)) return false;
-            for (int i = 1; i < v.length; i++) if (v[i] <= v[i - 1]) return false;
-            if (focus >= 0 && n > 0 && max >= 2) {
-                boolean has = false;
-                for (int x : v) if (x == focus) has = true;
-                if (!has) return false;
-            }
+    static boolean fits() {
+        for (int a = 0; a <= 700; a += 7) for (int lines = 0; lines <= 11; lines++) for (int rows = 0; rows <= 14; rows++) for (int k = 0; k < 2; k++) {
+            boolean card = k == 1;
+            int[] f = SunRules.fit(a, card, lines, rows);
+            if (f[0] < 0 || f[1] < 0 || f[0] > rows || f[1] > lines) return false;
+            float row = SunRules.row(a, card, f[1], f[0]);
+            if (row < SunRules.MIN_ROW - 0.01f || row > SunRules.ROW + 0.01f) return false;
+            boolean least = card ? f[0] == 0 && f[1] == 0 : f[0] <= 1;
+            if (!least && SunRules.need(card, f[1], f[0], row) > a + 0.05f) return false;
         }
         return true;
     }
 
     public static void main(String[] args) {
-        // the arc: its ends 171 either side of the middle, rising 51 over them
-        float endY = 200f;
-        ok("the arc starts and ends 171 from the middle line", near(SunRules.arcX(0f), 195 - 171, 0.01) && near(SunRules.arcX(1f), 195 + 171, 0.01));
-        ok("the ends are at the height given", near(SunRules.arcY(0f, endY), endY, 0.01) && near(SunRules.arcY(1f, endY), endY, 0.01));
-        ok("the middle of the arc is in the middle and 51 higher", near(SunRules.arcX(0.5f), 195, 0.01) && near(SunRules.arcY(0.5f, endY), endY - 51, 0.01));
+        // the arc: its ends 165 either side of the middle
+        float endY = 320f, rise = SunRules.rise(867f);
+        ok("the arc starts and ends 165 from the middle line", near(SunRules.arcX(0f), 30, 0.01) && near(SunRules.arcX(1f), 360, 0.01));
+        ok("the ends are at the height given", near(SunRules.arcY(0f, endY, rise), endY, 0.01) && near(SunRules.arcY(1f, endY, rise), endY, 0.01));
+        ok("the middle of the arc is in the middle and as high as it rises", near(SunRules.arcX(0.5f), 195, 0.01) && near(SunRules.arcY(0.5f, endY, rise), endY - rise, 0.01));
+        ok("it rises about 205 on a usual screen, less on a short one, never more than 210", near(rise, 205, 0.2) && SunRules.rise(690f) < 165f && SunRules.rise(1200f) == 210f);
+        ok("the top of the arc and the sun on it stay clear of the status bar", 690f * SunRules.ARC_END - SunRules.rise(690f) - SunRules.SUN_R > 60f
+                && 867f * SunRules.ARC_END - rise - SunRules.SUN_R > 60f);
         boolean up = true;
         for (int i = 0; i < 100; i++) if (SunRules.arcX((i + 1) / 100f) <= SunRules.arcX(i / 100f)) up = false;
         ok("the arc only ever goes to the right", up);
-        ok("the arc is the same on both sides of the middle", near(SunRules.arcY(0.25f, endY), SunRules.arcY(0.75f, endY), 0.01));
+        ok("the arc is the same on both sides of the middle", near(SunRules.arcY(0.25f, endY, rise), SunRules.arcY(0.75f, endY, rise), 0.01));
 
-        // the sun
-        ok("the sun is at the left end at 06:00 and the right end at 18:00", SunRules.dayFraction(360) == 0f && SunRules.dayFraction(1080) == 1f);
-        ok("it is half way at noon", near(SunRules.dayFraction(720), 0.5, 0.0001));
-        ok("at 09:24 (the design's picture) it is a little over a quarter of the way", near(SunRules.dayFraction(9 * 60 + 24), 0.2833, 0.001));
-        ok("it waits at an end before sunrise and after sunset", SunRules.dayFraction(0) == 0f && SunRules.dayFraction(1439) == 1f);
-        ok("it is up from 06:00 to 18:00 and down outside", SunRules.sunUp(360) && SunRules.sunUp(900) && SunRules.sunUp(1080)
-                && !SunRules.sunUp(359) && !SunRules.sunUp(1081) && !SunRules.sunUp(0));
+        // the sun: from waking up to bedtime, whenever that is
+        ok("the sun is at the left end on waking up and at the right end at bedtime", SunRules.dayFraction(300, 300, 1245) == 0f && SunRules.dayFraction(1245, 300, 1245) == 1f);
+        ok("it is half way in the middle of the day", near(SunRules.dayFraction(770, 300, 1240), 0.5, 0.0001));
+        ok("it waits at an end before and after", SunRules.dayFraction(100, 300, 1245) == 0f && SunRules.dayFraction(1400, 300, 1245) == 1f);
+        ok("a day that goes past midnight works the same", near(SunRules.dayFraction(1440, 600, 1560), 0.875, 0.0001));
+        ok("a day with no length does not break it", SunRules.dayFraction(500, 400, 400) == 0f);
+        ok("it is up from waking up to bedtime and down outside", SunRules.sunUp(300, 300, 1245) && SunRules.sunUp(1245, 300, 1245)
+                && !SunRules.sunUp(299, 300, 1245) && !SunRules.sunUp(1246, 300, 1245));
 
-        // the rail
-        ok("six entries have the design's distance of 58.3 when there is room", near(SunRules.pitch(6, 400f), 58.3, 0.001));
-        ok("a long day is packed closer, never closer than 36", near(SunRules.pitch(10, 270f), 36, 0.001) && near(SunRules.pitch(10, 100f), 36, 0.001));
-        ok("an in-between day shares the room", near(SunRules.pitch(8, 322f), 46, 0.001));
-        ok("one entry has the usual distance", near(SunRules.pitch(1, 50f), 58.3, 0.001) && near(SunRules.pitch(0, 50f), 58.3, 0.001));
-        ok("the number of entries that fit is what the least distance allows", SunRules.maxRows(0f) == 1 && SunRules.maxRows(35f) == 1
-                && SunRules.maxRows(36f) == 2 && SunRules.maxRows(360f) == 11);
-        ok("a day that fits shows all of it", java.util.Arrays.equals(SunRules.visible(6, 3, true, 8), new int[]{0, 1, 2, 3, 4, 5})
-                && java.util.Arrays.equals(SunRules.visible(8, 7, false, 8), new int[]{0, 1, 2, 3, 4, 5, 6, 7}));
-        ok("a day too long for the room loses the finished ones from long ago first",
-                java.util.Arrays.equals(SunRules.visible(10, 6, true, 8), new int[]{2, 3, 4, 5, 6, 7, 8, 9}));
-        ok("then the slots late in the day go, and the night (the last slot) stays",
-                java.util.Arrays.equals(SunRules.visible(10, 1, true, 6), new int[]{0, 1, 2, 3, 4, 9}));
-        ok("with no night at the end the last slot goes instead", java.util.Arrays.equals(SunRules.visible(10, 1, false, 6), new int[]{0, 1, 2, 3, 4, 5}));
-        ok("the slot going on and the one before it stay", java.util.Arrays.equals(SunRules.visible(10, 5, true, 3), new int[]{4, 5, 9}));
-        ok("the slot going on stays even when only one fits", java.util.Arrays.equals(SunRules.visible(10, 5, true, 1), new int[]{5}));
-        ok("what is shown is always in the order of the day and never more than fits", ordered());
-        ok("no slots, no rows", SunRules.visible(0, -1, false, 5).length == 0);
-        ok("every entry that is shown fits: the last is no further than the room", near(SunRules.pitch(11, 360f) * 10, 360f, 0.01));
+        // the day under the arc
+        ok("a usual screen shows the card and six rows", java.util.Arrays.equals(SunRules.fit(400f, true, 0, 12), new int[]{6, 0}));
+        ok("with no slot going on there is one row more", java.util.Arrays.equals(SunRules.fit(400f, false, 0, 12), new int[]{7, 0}));
+        ok("to-dos take the room of the rows, and two rows stay", java.util.Arrays.equals(SunRules.fit(400f, true, 8, 12), new int[]{3, 8})
+                && SunRules.fit(260f, true, 8, 12)[0] == 2);
+        ok("whatever the room, what is shown fits in it", fits());
 
-        // the picture's numbers
-        ok("the rail is at 27.2 and the words at 43.6", SunRules.RAIL_X == 27.2f && SunRules.TEXT_X == 43.6f);
-        ok("the type: the clock 62 (the written spec), the date 14, a time 13, a name 15", SunRules.CLOCK_SIZE == 62f && SunRules.DATE_SIZE == 14f
-                && SunRules.TIME_SIZE == 13f && SunRules.TITLE_SIZE == 15f);
-        ok("the pill is 44 high and 24 from the right edge", SunRules.PILL_H == 44f && SunRules.PILL_RIGHT_GAP == 24f);
-        ok("the pill's 24 bars fit in its track", near(23 * SunRules.BAR_STEP + SunRules.BAR_W, 47.2, 0.001));
+        // the lock screen: kept with the routine, and an older routine has the usual room
+        Routine r = Routine.parse(Routine.sample().serialize());
+        ok("a routine with nothing said makes the usual room for the phone's clock", r.lockPct == Routine.LOCK_PCT);
+        r.lockPct = 45;
+        ok("another room is kept", Routine.parse(r.serialize()).lockPct == 45);
+        r.lockPct = 0;
+        ok("and so is none", Routine.parse(r.serialize()).lockPct == 0 && r.copyLook().lockPct == 0);
 
         // the layout is the look: "Fluid Horizon" is the timeline, "Fluid Horizon, Sun arc" is the sun arc, and nothing else is a layout
         ok("the timeline look draws the timeline", SunRules.layoutOf(DaySky.FLUID) == SunRules.TIMELINE);

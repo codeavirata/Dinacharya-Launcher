@@ -108,19 +108,13 @@ final class Ui {
         return b;
     }
 
-    /** Sets the colours the routine's look asks for (its theme: day, night, or by the hour). */
-    static void mode(Routine r) {
-        mode(Glass.night(r));
-    }
-
     /**
-     * Whether the screens are in their dark colours: what the person chose with the theme (Light or Dark), or the phone's own mode for Auto.
+     * Whether the screens are in their dark colours: what the person chose with the theme (Light or Dark), or, for Auto, the phone's own mode and the evening of the day.
      * It also says which theme is in use, so it is asked before {@link #mode(boolean)}.
      */
     static boolean nightNow(Context c) {
-        systemNight = phoneNight(c);
         look = LookStore.design(c);
-        return Looks.dark(LookStore.mode(c), systemNight);
+        return LookStore.dark(c);
     }
 
     /** Which theme a screen was dressed in, as one number: a change of theme needs a rebuild, not only a change of light and dark. */
@@ -136,13 +130,6 @@ final class Ui {
         } catch (RuntimeException e) {
             return true;
         }
-    }
-
-    private static boolean systemNight = true;
-
-    /** Whether the phone itself is in its dark mode (what the routine's Auto look follows, as the wallpaper does). */
-    static boolean systemNight() {
-        return systemNight;
     }
 
     /**
@@ -174,10 +161,6 @@ final class Ui {
         } catch (RuntimeException ignored) {
             // the screen keeps the theme's own background
         }
-    }
-
-    static void screen(android.app.Activity a, Routine r) {
-        screen(a, Glass.night(r));
     }
 
     /** The ground of a whole screen: the colour of the theme; Twilight has a teal light at the top with three faint rings in it. */

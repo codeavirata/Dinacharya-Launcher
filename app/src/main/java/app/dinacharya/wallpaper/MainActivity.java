@@ -143,6 +143,8 @@ public class MainActivity extends LangActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SettingsPage.reopenAt(savedInstanceState != null ? savedInstanceState.getInt("settings_page", SettingsPage.MENU) : SettingsPage.MENU,
+                savedInstanceState != null ? savedInstanceState.getInt("settings_down", 0) : 0);
         CrashLog.install(this);
         PassSettle.run(this);   // a video pass that ended while the app was closed gives its changes back first
         passEpoch = PassSettle.epoch();
@@ -301,11 +303,17 @@ public class MainActivity extends LangActivity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("tab", tab);
+        if (pages[TAB_SETTINGS] instanceof SettingsPage) {
+            out.putInt("settings_page", ((SettingsPage) pages[TAB_SETTINGS]).openPage());
+            out.putInt("settings_down", ((SettingsPage) pages[TAB_SETTINGS]).down());
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        LookStore.forgetEvening();
+        ui.postDelayed(() -> Insets.noteBar(this), 600);   // once the screen has been laid out
         revision++;   // the phone's settings, the clock and the other apps may have changed while this screen was away
         syncAlarmSwitch();   // a setup screen may have switched alarms on while this one was behind it
         if (AlarmService.showIfRinging(this)) return;
