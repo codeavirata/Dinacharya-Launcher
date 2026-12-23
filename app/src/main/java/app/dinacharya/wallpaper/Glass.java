@@ -298,7 +298,8 @@ final class Glass {
                     y += rowH + lineGap;
                     rowH = 0;
                 }
-                v.layout(getPaddingLeft() + x, getPaddingTop() + y, getPaddingLeft() + x + w, getPaddingTop() + y + v.getMeasuredHeight());
+                int from = getLayoutDirection() == LAYOUT_DIRECTION_RTL ? getPaddingLeft() + maxW - x - w : getPaddingLeft() + x;   // from the right in Arabic
+                v.layout(from, getPaddingTop() + y, from + w, getPaddingTop() + y + v.getMeasuredHeight());
                 x += w + gapPx;
                 rowH = Math.max(rowH, v.getMeasuredHeight());
             }
