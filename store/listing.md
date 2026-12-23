@@ -97,9 +97,9 @@ Character limits are Google's.
 ## Contact details (Play Console asks for these)
 
 - Email: `codeavirata.support@gmail.com` (shown publicly on the store page)
-- Website (optional): `https://codeavirata.github.io/Dinacharya/`
-- Privacy policy URL (required): `https://codeavirata.github.io/Dinacharya/privacy.html`
-  (the file is `docs/privacy.html` in this project; see the README for how to turn on GitHub Pages)
+- Website: `https://dinacharya.codeavirata.in/` (AdMob looks for `app-ads.txt` at this address, so it must be filled in)
+- Privacy policy URL (required): `https://dinacharya.codeavirata.in/privacy.html`
+  (the website is in the repository `codeavirata/Dinacharya`; `docs/privacy.html` here is a copy of the policy)
 
 ## Graphics in `store/graphics/`
 

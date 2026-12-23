@@ -35,7 +35,7 @@ ok('every file the pages, the styles and the script name exists (' + names.lengt
 
 // ---- nothing from another host is loaded
 // www.w3.org only as the name of the SVG namespace: it names a kind of element, nothing is fetched from it
-const allowedLinks = ['www.w3.org', 'play.google.com', 'myaccount.google.com', 'policies.google.com', 'codeavirata.github.io', 'dinacharya-invites.codeavirata.workers.dev'];
+const allowedLinks = ['www.w3.org', 'play.google.com', 'myaccount.google.com', 'policies.google.com', 'dinacharya.codeavirata.in'];
 const text = [...pages.map(read), read('assets/site.js'), read('assets/site.css'), read('assets/doc.css'), read('assets/data.js')];
 const hosts = new Set();
 for (const t of text) for (const m of t.matchAll(/https?:\/\/([A-Za-z0-9.-]+)/g)) hosts.add(m[1]);
