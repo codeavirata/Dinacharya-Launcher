@@ -1588,7 +1588,6 @@ This evening, {1}	هذا المساء، {1}
 Take the rest of today off?	أخذ بقية اليوم إجازة؟
 Take it off	خذ إجازة
 Could not take the rest of today off	تعذّر جعل اليوم إجازة
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	يومك إجازة، فلن يرنّ أي منبّه حتى تخطّط له مرة أخرى. هل تخطّط له الآن أم لاحقًا أم تتركه؟
 In 1 hour	بعد ساعة واحدة
 Ask me again	اسألني مرة أخرى
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	كان «{1}» سينتهي عند {2}. أنهِه الآن، فيبدأ «{3}» مبكرًا. وما زال ينتهي عند {4}، فيحصل على الوقت المتبقي.
@@ -2739,3 +2738,68 @@ Check now	تحقق الآن
 Updates come from Google Play on this phone	التحديثات تأتي من Google Play على هذا الهاتف
 You have the latest version	لديك أحدث إصدار
 Update ready. The app restarts to finish it.	التحديث جاهز. سيُعاد تشغيل التطبيق لإكماله.
+Your style	أسلوبك
+How do you want to use Dinacharya?	كيف تريد استخدام Dinacharya؟
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	اختر واحدًا. يمكنك التبديل في أي وقت من الإعدادات، ولا يُحذف شيء عند ذلك.
+Simple	بسيط
+A calm wallpaper and a quiet home screen.	خلفية هادئة وشاشة رئيسية هادئة.
+Calm wallpapers, free	خلفيات هادئة، مجانًا
+No schedule, no alarms, no reports	بلا جدول، بلا منبّهات، بلا تقارير
+Your day in slots, with alarms that ask.	يومك في فترات، مع منبّهات تسأل.
+Your whole day, live on the home screen	يومك كله، مباشرة على الشاشة الرئيسية
+Alarms that ask what you are doing	منبّهات تسأل عمّا تفعله
+A report on how each day went	تقرير عن كيف مرّ كل يوم
+Every alarm starts off. Nothing rings until you switch it on.	كل منبّه يبدأ مطفأً. لن يرنّ شيء حتى تشغّله.
+Choose a style	اختر أسلوبًا
+Choose a calm wallpaper	اختر خلفية هادئة
+You can change it any time in Settings.	يمكنك تغييرها في أي وقت من الإعدادات.
+Use this wallpaper	استخدم هذه الخلفية
+Wallpaper changed	تم تغيير الخلفية
+Downloading…	جارٍ التنزيل…
+Could not download it. Check your connection and try again.	تعذّر التنزيل. تحقق من اتصالك وحاول مرة أخرى.
+Looking for more wallpapers…	جارٍ البحث عن مزيد من الخلفيات…
+More wallpapers need a connection. These work without one.	المزيد من الخلفيات يحتاج إلى اتصال. هذه تعمل من دونه.
+Soft dawn	فجر ناعم
+Still lake	بحيرة ساكنة
+Warm dunes	كثبان دافئة
+Misty hills	تلال ضبابية
+Quiet sage	مريمية هادئة
+Still night	ليل ساكن
+Your calm home	بيتك الهادئ
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	مشغّل هادئ بخلفية هادئة. بلا جدول، بلا منبّهات.
+Your day in slots, with alarms that ask and a report on how it went.	يومك في فترات، مع منبّهات تسأل وتقرير عن كيف مرّ.
+Change wallpaper	تغيير الخلفية
+Swipe up for all your apps.	اسحب للأعلى لرؤية كل تطبيقاتك.
+Swipe down for your notifications.	اسحب للأسفل لرؤية إشعاراتك.
+Tap the time to come back here.	اضغط على الوقت للعودة إلى هنا.
+The Home button opens another launcher now. One tap puts Dinacharya back.	زر الشاشة الرئيسية يفتح الآن مشغّلًا آخر. لمسة واحدة تعيد Dinacharya.
+One more setting	إعداد آخر
+Style	الأسلوب
+Calm wallpapers for your home screen	خلفيات هادئة لشاشتك الرئيسية
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	خلفية هادئة وشاشة رئيسية هادئة. تُوضع المنبّهات والفترات وتقارير اليوم جانبًا ولا تُحذف: إذا عدت، سيكون روتينك كما تركته.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	يومك في فترات، مع منبّهات تسأل وتقرير عن كيف مرّ. روتينك كما تركته. لا ترنّ المنبّهات إلا إذا شغّلتها.
+Bring back your wallpaper	استعادة خلفيتك
+Set your wallpaper	تعيين خلفيتك
+Minimalist only	بسيط فقط
+Minimalist with routine	بسيط مع الروتين
+Your apps as plain names, no icons	تطبيقاتك كأسماء بسيطة، بلا أيقونات
+Switch to Minimalist only?	هل تريد التبديل إلى بسيط فقط؟
+Switch to Minimalist with routine?	هل تريد التبديل إلى بسيط مع الروتين؟
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	فترة صارمة أو وضع الراهب قيد التشغيل. يمكنك التبديل إلى “بسيط فقط” عند انتهائه.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	لن يرن أي منبه وستبقى شاشتك الرئيسية بسيطة حتى تخطط لليوم من جديد. هل تخطط له الآن أم لاحقًا أم تتركه؟
+Enjoy your day off. Your routine and alarms are back tomorrow.	استمتع بيوم إجازتك. سيعود روتينك ومنبهاتك غدًا.
+Tap a name to open the app. Hold it to change or rename it.	انقر على الاسم لفتح التطبيق. اضغط عليه مطولًا لتغييره أو إعادة تسميته.
+Hold an empty place for the launcher settings.	اضغط مطولًا على مكان فارغ لفتح إعدادات المشغّل.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	تطبيقاتك أسماء بسيطة على خلفية هادئة. اسحب للأعلى لرؤية كل التطبيقات.
+Home screen apps	تطبيقات الشاشة الرئيسية
+The names on your home screen	الأسماء على شاشتك الرئيسية
+Shown on your home screen on a day off	تظهر على شاشتك الرئيسية في يوم الإجازة
+Number of apps	عدد التطبيقات
+Position	الموضع
+Left	يسار
+Centre	وسط
+Right	يمين
+On the home screen, hold a name to change or rename it.	على الشاشة الرئيسية، اضغط مطولًا على الاسم لتغييره أو إعادة تسميته.
+Choose an app	اختر تطبيقًا
+Change app	تغيير التطبيق
+Leave it empty to use the app’s own name.	اتركه فارغًا لاستخدام اسم التطبيق الأصلي.

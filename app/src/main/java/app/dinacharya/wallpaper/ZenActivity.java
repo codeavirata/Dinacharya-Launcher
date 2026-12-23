@@ -116,7 +116,7 @@ public class ZenActivity extends Activity {
         root = new FrameLayout(this);
         setContentView(root);
         try {
-            h24 = Store.load(this).fmt24;
+            h24 = Modes.h24(this);
         } catch (RuntimeException e) {
             h24 = false;
         }

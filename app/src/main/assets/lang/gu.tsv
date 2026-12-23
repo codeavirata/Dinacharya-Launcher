@@ -1588,7 +1588,6 @@ This evening, {1}	આજે સાંજે, {1}
 Take the rest of today off?	આજનો બાકીનો દિવસ રજા લેવી છે?
 Take it off	રજા લો
 Could not take the rest of today off	રજા લઈ શકાઈ નહીં
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	આજે રજા છે, તેથી તમે દિવસનું ફરીથી આયોજન ન કરો ત્યાં સુધી કોઈ એલાર્મ વાગશે નહીં. હમણાં આયોજન કરવું, પછી કરવું કે રહેવા દેવું?
 In 1 hour	1 કલાકમાં
 Ask me again	મને ફરી પૂછો
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” {2} એ પૂરું થવાનું હતું. તેને હમણાં પૂરું કરો તો “{3}” વહેલું શરૂ થશે. તે છતાં {4} એ જ પૂરું થશે, એટલે બચેલો સમય તેને મળશે.
@@ -2743,3 +2742,68 @@ Check now	હમણાં તપાસો
 Updates come from Google Play on this phone	આ ફોન પર અપડેટ Google Play પરથી આવે છે
 You have the latest version	તમારી પાસે નવીનતમ સંસ્કરણ છે
 Update ready. The app restarts to finish it.	અપડેટ તૈયાર છે. પૂર્ણ કરવા એપ ફરી શરૂ થશે.
+Your style	તમારી શૈલી
+How do you want to use Dinacharya?	તમે Dinacharya નો ઉપયોગ કેવી રીતે કરવા માંગો છો?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	એક પસંદ કરો. તમે ગમે ત્યારે સેટિંગ્સમાં બદલી શકો છો, અને બદલવાથી કંઈ ભૂંસાતું નથી.
+Simple	સરળ
+A calm wallpaper and a quiet home screen.	શાંત વૉલપેપર અને શાંત હોમ સ્ક્રીન.
+Calm wallpapers, free	શાંત વૉલપેપર, મફત
+No schedule, no alarms, no reports	કોઈ સમયપત્રક નહીં, કોઈ એલાર્મ નહીં, કોઈ રિપોર્ટ નહીં
+Your day in slots, with alarms that ask.	તમારો દિવસ સ્લૉટમાં, પૂછતા એલાર્મ સાથે.
+Your whole day, live on the home screen	તમારો આખો દિવસ, હોમ સ્ક્રીન પર લાઇવ
+Alarms that ask what you are doing	એલાર્મ જે પૂછે છે કે તમે શું કરી રહ્યા છો
+A report on how each day went	દરેક દિવસ કેવો ગયો તેનો રિપોર્ટ
+Every alarm starts off. Nothing rings until you switch it on.	દરેક એલાર્મ બંધ રહીને શરૂ થાય છે. તમે ચાલુ ન કરો ત્યાં સુધી કંઈ વાગતું નથી.
+Choose a style	શૈલી પસંદ કરો
+Choose a calm wallpaper	શાંત વૉલપેપર પસંદ કરો
+You can change it any time in Settings.	તમે તેને ગમે ત્યારે સેટિંગ્સમાં બદલી શકો છો.
+Use this wallpaper	આ વૉલપેપર વાપરો
+Wallpaper changed	વૉલપેપર બદલાયું
+Downloading…	ડાઉનલોડ થઈ રહ્યું છે…
+Could not download it. Check your connection and try again.	ડાઉનલોડ થઈ શક્યું નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.
+Looking for more wallpapers…	વધુ વૉલપેપર શોધી રહ્યા છીએ…
+More wallpapers need a connection. These work without one.	વધુ વૉલપેપર માટે કનેક્શન જોઈએ. આ કનેક્શન વગર પણ ચાલે છે.
+Soft dawn	હળવી સવાર
+Still lake	શાંત સરોવર
+Warm dunes	ગરમ રેતીના ઢૂવા
+Misty hills	ધુમ્મસભરી ટેકરીઓ
+Quiet sage	શાંત લીલો
+Still night	શાંત રાત
+Your calm home	તમારું શાંત ઘર
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	શાંત વૉલપેપર સાથેનું શાંત લૉન્ચર. કોઈ સમયપત્રક નહીં, કોઈ એલાર્મ નહીં.
+Your day in slots, with alarms that ask and a report on how it went.	તમારો દિવસ સ્લૉટમાં, પૂછતા એલાર્મ અને દિવસ કેવો ગયો તેના રિપોર્ટ સાથે.
+Change wallpaper	વૉલપેપર બદલો
+Swipe up for all your apps.	બધી એપ માટે ઉપર સ્વાઇપ કરો.
+Swipe down for your notifications.	સૂચનાઓ માટે નીચે સ્વાઇપ કરો.
+Tap the time to come back here.	અહીં પાછા આવવા સમય પર ટૅપ કરો.
+The Home button opens another launcher now. One tap puts Dinacharya back.	હોમ બટન હવે બીજું લૉન્ચર ખોલે છે. એક ટૅપથી Dinacharya પાછું આવે છે.
+One more setting	વધુ એક સેટિંગ
+Style	શૈલી
+Calm wallpapers for your home screen	તમારી હોમ સ્ક્રીન માટે શાંત વૉલપેપર
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	શાંત વૉલપેપર અને શાંત હોમ સ્ક્રીન. એલાર્મ, સ્લૉટ અને દિવસના રિપોર્ટ બાજુએ મુકાય છે, ભૂંસાતા નથી: પાછા જશો ત્યારે તમારી દિનચર્યા તમે છોડી હતી તેવી જ હશે.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	તમારો દિવસ સ્લૉટમાં, પૂછતા એલાર્મ અને દિવસ કેવો ગયો તેના રિપોર્ટ સાથે. તમારી દિનચર્યા તમે છોડી હતી તેવી જ છે. એલાર્મ ત્યારે જ વાગે છે જ્યારે તમે તેને ચાલુ કર્યા હોય.
+Bring back your wallpaper	તમારું વૉલપેપર પાછું લાવો
+Set your wallpaper	તમારું વૉલપેપર સેટ કરો
+Minimalist only	ફક્ત મિનિમલિસ્ટ
+Minimalist with routine	દિનચર્યા સાથે મિનિમલિસ્ટ
+Your apps as plain names, no icons	તમારી ઍપ સાદા નામોમાં, આઇકન વિના
+Switch to Minimalist only?	ફક્ત મિનિમલિસ્ટ પર જવું છે?
+Switch to Minimalist with routine?	દિનચર્યા સાથે મિનિમલિસ્ટ પર જવું છે?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	કડક સ્લૉટ અથવા મૉન્ક મોડ ચાલુ છે. તે પૂરો થાય પછી તમે “ફક્ત મિનિમલિસ્ટ” પર જઈ શકો છો.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	તમે દિવસનું આયોજન ફરી ન કરો ત્યાં સુધી કોઈ અલાર્મ વાગશે નહીં અને હોમ સ્ક્રીન મિનિમલિસ્ટ રહેશે. આયોજન હમણાં કરવું, પછી, કે રહેવા દેવું?
+Enjoy your day off. Your routine and alarms are back tomorrow.	રજાનો આનંદ માણો. તમારી દિનચર્યા અને અલાર્મ કાલે પાછા આવશે.
+Tap a name to open the app. Hold it to change or rename it.	ઍપ ખોલવા નામ પર ટૅપ કરો. ઍપ કે નામ બદલવા તેને દબાવી રાખો.
+Hold an empty place for the launcher settings.	લૉન્ચર સેટિંગ્સ માટે ખાલી જગ્યા દબાવી રાખો.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	તમારી ઍપ શાંત વૉલપેપર પર સાદા નામોમાં છે. બધી ઍપ માટે ઉપર સ્વાઇપ કરો.
+Home screen apps	હોમ સ્ક્રીનની ઍપ
+The names on your home screen	તમારી હોમ સ્ક્રીન પરનાં નામ
+Shown on your home screen on a day off	રજાના દિવસે તમારી હોમ સ્ક્રીન પર દેખાય છે
+Number of apps	ઍપની સંખ્યા
+Position	સ્થાન
+Left	ડાબે
+Centre	વચ્ચે
+Right	જમણે
+On the home screen, hold a name to change or rename it.	હોમ સ્ક્રીન પર, ઍપ કે નામ બદલવા નામ દબાવી રાખો.
+Choose an app	ઍપ પસંદ કરો
+Change app	ઍપ બદલો
+Leave it empty to use the app’s own name.	ઍપનું પોતાનું નામ રાખવા આ ખાલી છોડો.

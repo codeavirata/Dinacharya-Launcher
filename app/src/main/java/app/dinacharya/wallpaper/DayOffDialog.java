@@ -78,7 +78,7 @@ final class DayOffDialog {
     /** "Plan your day?" with the three answers. {@code done} runs after the person has answered (and the planner, if wanted, was opened). */
     static void askPlan(final Activity a, final Runnable done) {
         final Glass.Sheet sheet = new Glass.Sheet(a, "Plan your day?",
-                "Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?").cancelable(false);
+                "No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?").cancelable(false);
         android.widget.LinearLayout box = new android.widget.LinearLayout(a);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         box.addView(Glass.main(a, "Plan now", v -> {
@@ -92,7 +92,7 @@ final class DayOffDialog {
         }), Glass.wide(a, 10));
         box.addView(Glass.quiet(a, "Leave it", v -> {
             sheet.dismiss();
-            Lang.toast(a, "Enjoy your day off. Your alarms are back tomorrow.", android.widget.Toast.LENGTH_LONG).show();
+            Lang.toast(a, "Enjoy your day off. Your routine and alarms are back tomorrow.", android.widget.Toast.LENGTH_LONG).show();
             if (done != null) done.run();
         }), Glass.wide(a, 6));
         sheet.body.addView(box);

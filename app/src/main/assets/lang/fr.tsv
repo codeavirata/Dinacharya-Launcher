@@ -1588,7 +1588,6 @@ This evening, {1}	Ce soir, {1}
 Take the rest of today off?	Prendre le reste d'aujourd'hui en congé ?
 Take it off	Prendre congé
 Could not take the rest of today off	La journée n'a pas pu être libérée
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Votre journée est libre, aucune alarme ne sonnera donc tant que vous ne la planifiez pas de nouveau. La planifier maintenant, plus tard, ou laisser ainsi ?
 In 1 hour	Dans 1 heure
 Ask me again	Me le redemander
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	« {1} » devait se terminer à {2}. Terminez-la maintenant, et « {3} » commence plus tôt. Elle se termine toujours à {4}, elle reçoit donc le temps qui restait.
@@ -2739,3 +2738,68 @@ Check now	Vérifier maintenant
 Updates come from Google Play on this phone	Sur ce téléphone, les mises à jour viennent de Google Play
 You have the latest version	Vous avez la dernière version
 Update ready. The app restarts to finish it.	Mise à jour prête. L'app redémarre pour la terminer.
+Your style	Votre style
+How do you want to use Dinacharya?	Comment voulez-vous utiliser Dinacharya ?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Choisissez-en un. Vous pouvez en changer à tout moment dans les Paramètres, sans rien perdre.
+Simple	Simple
+A calm wallpaper and a quiet home screen.	Un fond d’écran calme et un écran d’accueil apaisé.
+Calm wallpapers, free	Fonds d’écran calmes, gratuits
+No schedule, no alarms, no reports	Pas d’emploi du temps, pas d’alarmes, pas de rapports
+Your day in slots, with alarms that ask.	Votre journée en créneaux, avec des alarmes qui demandent.
+Your whole day, live on the home screen	Toute votre journée, en direct sur l’écran d’accueil
+Alarms that ask what you are doing	Des alarmes qui demandent ce que vous faites
+A report on how each day went	Un rapport sur le déroulement de chaque journée
+Every alarm starts off. Nothing rings until you switch it on.	Chaque alarme est désactivée au départ. Rien ne sonne tant que vous ne l’activez pas.
+Choose a style	Choisir un style
+Choose a calm wallpaper	Choisir un fond d’écran calme
+You can change it any time in Settings.	Vous pouvez le changer à tout moment dans les Paramètres.
+Use this wallpaper	Utiliser ce fond d’écran
+Wallpaper changed	Fond d’écran modifié
+Downloading…	Téléchargement…
+Could not download it. Check your connection and try again.	Téléchargement impossible. Vérifiez votre connexion et réessayez.
+Looking for more wallpapers…	Recherche d’autres fonds d’écran…
+More wallpapers need a connection. These work without one.	D’autres fonds d’écran demandent une connexion. Ceux-ci fonctionnent sans.
+Soft dawn	Aube douce
+Still lake	Lac paisible
+Warm dunes	Dunes chaudes
+Misty hills	Collines brumeuses
+Quiet sage	Sauge tranquille
+Still night	Nuit paisible
+Your calm home	Votre chez-vous apaisé
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Un lanceur calme avec un fond d’écran apaisant. Pas d’emploi du temps, pas d’alarmes.
+Your day in slots, with alarms that ask and a report on how it went.	Votre journée en créneaux, avec des alarmes qui demandent et un rapport sur son déroulement.
+Change wallpaper	Changer de fond d’écran
+Swipe up for all your apps.	Glissez vers le haut pour toutes vos applis.
+Swipe down for your notifications.	Glissez vers le bas pour vos notifications.
+Tap the time to come back here.	Touchez l’heure pour revenir ici.
+The Home button opens another launcher now. One tap puts Dinacharya back.	Le bouton Accueil ouvre maintenant un autre lanceur. Un toucher ramène Dinacharya.
+One more setting	Encore un réglage
+Style	Style
+Calm wallpapers for your home screen	Des fonds d’écran calmes pour votre écran d’accueil
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Un fond d’écran calme et un écran d’accueil apaisé. Les alarmes, les créneaux et les rapports du jour sont mis de côté, pas supprimés : si vous revenez, votre routine est comme vous l’avez laissée.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Votre journée en créneaux, avec des alarmes qui demandent et un rapport sur son déroulement. Votre routine est comme vous l’avez laissée. Les alarmes ne sonnent que si vous les avez activées.
+Bring back your wallpaper	Rétablir votre fond d’écran
+Set your wallpaper	Définir votre fond d’écran
+Minimalist only	Minimaliste uniquement
+Minimalist with routine	Minimaliste avec routine
+Your apps as plain names, no icons	Vos applis en simples noms, sans icônes
+Switch to Minimalist only?	Passer à Minimaliste uniquement ?
+Switch to Minimalist with routine?	Passer à Minimaliste avec routine ?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Un créneau strict ou le mode moine est actif. Vous pourrez passer à “Minimaliste uniquement” quand il se terminera.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Aucune alarme ne sonnera et votre écran d’accueil restera minimaliste jusqu’à ce que vous replanifiiez la journée. La planifier maintenant, plus tard, ou laisser ainsi ?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Profitez de votre jour de repos. Votre routine et vos alarmes reviennent demain.
+Tap a name to open the app. Hold it to change or rename it.	Touchez un nom pour ouvrir l’appli. Maintenez-le pour la changer ou la renommer.
+Hold an empty place for the launcher settings.	Maintenez un espace vide pour les réglages du lanceur.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Vos applis sont de simples noms sur un fond d’écran calme. Balayez vers le haut pour toutes les applis.
+Home screen apps	Applis de l’écran d’accueil
+The names on your home screen	Les noms sur votre écran d’accueil
+Shown on your home screen on a day off	Affichées sur votre écran d’accueil les jours de repos
+Number of apps	Nombre d’applis
+Position	Emplacement
+Left	Gauche
+Centre	Milieu
+Right	Droite
+On the home screen, hold a name to change or rename it.	Sur l’écran d’accueil, maintenez un nom pour le changer ou le renommer.
+Choose an app	Choisir une appli
+Change app	Changer d’appli
+Leave it empty to use the app’s own name.	Laissez vide pour utiliser le nom d’origine de l’appli.
