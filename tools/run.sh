@@ -6,7 +6,7 @@ find_tap() { adb shell uiautomator dump /sdcard/u.xml >/dev/null; b=$(adb shell 
 home() { prefs "$base$(T $1 $2 "$(D $3)$4")"; go MainActivity; sleep 5; adb shell input keyevent 4; go LauncherActivity; sleep 3; }
 look() { prefs "$base$(T $1 $2 "$(D $3)")"; go MainActivity; sleep 5; adb shell input keyevent 4; sleep 1; go MainActivity --es open look; sleep 2; }
 lang() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"lang\">$1</string></map>" > l.xml; adb push l.xml /data/local/tmp/l.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/language.xml' < /data/local/tmp/l.xml"; }
-todo="<string name=\"todos\">2026-11-27&#9;S6&#9;0&#9;Read chapter 4&#10;2026-11-27&#9;S6&#9;1&#9;Note the articles&#10;</string><string name=\"library\">DINALIB1&#10;until=-1&#10;auto=0&#10;days=0&#10;start=540&#10;end=600&#10;</string>"
+todo="<string name=\"todos\">2026-11-27&#9;S6&#9;0&#9;Read chapter 4&#10;2026-11-27&#9;S6&#9;1&#9;Note the articles&#10;</string><string name=\"library\">DINALIB1&#10;until=9223372036854775807&#10;auto=0&#10;days=0&#10;start=540&#10;end=600&#10;</string>"
 home 1 1 5 "$todo"; shot cl_todo 2
 home 1 2 5 "$todo"; shot cl_todo_d 2
 keep=$base; base=$(echo "$keep" | sed 's/top=8/top=14/; s/bottom=9/bottom=16/'); home 1 1 5; shot cl_space 2; base=$keep
