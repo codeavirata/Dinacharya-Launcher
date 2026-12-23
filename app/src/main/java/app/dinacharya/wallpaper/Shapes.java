@@ -150,7 +150,8 @@ final class Shapes {
     }
 
     private static void path(Reader r, Path out) {
-        float x = 0, y = 0, sx = 0, sy = 0;
+        float x = 0, y = 0, sx = 0, sy = 0, px = 0, py = 0;   // where it is, where the piece began, and the last control point of a curve
+        boolean curved = false;
         char cmd = 'M';
         while (true) {
             r.skip();
@@ -158,6 +159,8 @@ final class Shapes {
             if (!r.number()) cmd = r.s.charAt(r.at++);
             boolean rel = Character.isLowerCase(cmd);
             float ox = rel ? x : 0, oy = rel ? y : 0;
+            boolean was = curved;
+            curved = false;
             switch (Character.toUpperCase(cmd)) {
                 case 'M':
                     x = ox + r.next();
@@ -185,6 +188,19 @@ final class Shapes {
                     x = ox + r.next();
                     y = oy + r.next();
                     out.cubicTo(a, b, c, d, x, y);
+                    px = c;
+                    py = d;
+                    curved = true;
+                    break;
+                }
+                case 'S': {   // a curve that goes on smoothly from the one before
+                    float a = was ? 2 * x - px : x, b = was ? 2 * y - py : y, c = ox + r.next(), d = oy + r.next();
+                    x = ox + r.next();
+                    y = oy + r.next();
+                    out.cubicTo(a, b, c, d, x, y);
+                    px = c;
+                    py = d;
+                    curved = true;
                     break;
                 }
                 case 'A': {

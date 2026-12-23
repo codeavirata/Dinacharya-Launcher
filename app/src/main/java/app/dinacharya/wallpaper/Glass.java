@@ -240,11 +240,17 @@ final class Glass {
 
     /** Chips that wrap onto another line when they do not fit. */
     static final class Flow extends ViewGroup {
-        private final int gapPx;
+        private final int gapPx, lineGap;
 
         Flow(Context c, float gapDp) {
+            this(c, gapDp, gapDp);
+        }
+
+        /** {@code lineDp}: the room between two lines, where it is not that between two chips. */
+        Flow(Context c, float gapDp, float lineDp) {
             super(c);
             gapPx = dp(c, gapDp);
+            lineGap = dp(c, lineDp);
         }
 
         @Override
@@ -261,7 +267,7 @@ final class Glass {
                 int w = v.getMeasuredWidth();
                 if (x > 0 && x + w > maxW) {
                     x = 0;
-                    y += rowH + gapPx;
+                    y += rowH + lineGap;
                     rowH = 0;
                 }
                 x += w + gapPx;
@@ -284,7 +290,7 @@ final class Glass {
                 int w = v.getMeasuredWidth();
                 if (x > 0 && x + w > maxW) {
                     x = 0;
-                    y += rowH + gapPx;
+                    y += rowH + lineGap;
                     rowH = 0;
                 }
                 v.layout(getPaddingLeft() + x, getPaddingTop() + y, getPaddingLeft() + x + w, getPaddingTop() + y + v.getMeasuredHeight());

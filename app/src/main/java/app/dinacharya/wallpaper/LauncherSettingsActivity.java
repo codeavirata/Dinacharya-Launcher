@@ -582,9 +582,10 @@ public class LauncherSettingsActivity extends LangActivity {
         LinearLayout c = card("list", "App list", "Colours, text size and the keyboard in the list of all apps").body;
         addRow(c, Ui.label(this, "Colours of the list of all apps and the pause screen", 14, Ui.MUTED, true), 4);
         Segmented theme = new Segmented(this, LauncherConfig.THEME_NAMES);
-        theme.pick(cfg.theme, false);
+        theme.pick(LauncherTheme.pick(this, cfg), false);
         theme.setListener(i -> {
             cfg.theme = i;
+            Store.prefs(this).edit().putBoolean(LauncherTheme.PREF_PICKED, true).apply();
             save();
         });
         addRow(c, theme, 4);

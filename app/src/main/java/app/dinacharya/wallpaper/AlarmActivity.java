@@ -637,9 +637,9 @@ public class AlarmActivity extends LangActivity {
             }
             col.addView(mains, Ui.wide(this, 20));
             java.util.List<View> small = new java.util.ArrayList<>();
-            if (canRest) small.add(outlined("Break first", rest));
-            if (!strictStart) small.add(outlined("Change plan", change));
-            if (skip != null) small.add(outlined("Skip", leave));
+            if (canRest) small.add(outlined(Glyph.COFFEE, "Break first", rest));
+            if (!strictStart) small.add(outlined(Glyph.SWAP, "Change plan", change));
+            if (skip != null) small.add(outlined(Glyph.SEND, "Skip", leave));
             if (!small.isEmpty()) col.addView(Glass.row(this, 8, small.toArray(new View[0])), Ui.wide(this, 8));
         }
 
@@ -684,10 +684,20 @@ public class AlarmActivity extends LangActivity {
         return t;
     }
 
-    private TextView outlined(String s, View.OnClickListener click) {
-        TextView t = answer(s, 0, Ui.TEAL_DARK, 48, 14, click);
-        t.setBackground(Ui.pressable(this, 0x00FFFFFF, Ui.night ? 0xFF899390 : 0xFF6F7977, 24, Ui.RIPPLE));
-        return t;
+    private View outlined(int glyph, String label, View.OnClickListener click) {
+        LinearLayout v = Kit.line(this);
+        v.setGravity(Gravity.CENTER);
+        v.setMinimumHeight(dp(52));
+        v.setPadding(dp(6), dp(4), dp(6), dp(4));
+        v.setBackground(Ui.pressable(this, 0x00FFFFFF, Ui.night ? 0xFF899390 : 0xFF6F7977, 26, Ui.RIPPLE));
+        v.addView(new Glyph(this, glyph, Ui.TEAL_DARK), new LinearLayout.LayoutParams(dp(18), dp(18)));
+        TextView t = Ui.label(this, label, 14, Ui.TEAL_DARK, true);
+        t.setMaxLines(2);
+        v.addView(t, Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
+        v.setContentDescription(Lang.tr(label));
+        v.setFocusable(true);
+        v.setOnClickListener(click);
+        return v;
     }
 
     /** The day as one thin line of pieces, this slot's in its colour, between waking and bed (Twilight). */
