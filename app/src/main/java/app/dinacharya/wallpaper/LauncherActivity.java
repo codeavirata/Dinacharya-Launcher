@@ -1370,8 +1370,8 @@ public class LauncherActivity extends LangActivity {
             wp.topMargin = dp(8);
             wp.bottomMargin = dp(8);
             stack.addView(wave, wp);
-            searchBarView = fluidSearchBar();
             drawerTiles = DayBackground.effective(this) == DaySky.THEME;
+            searchBarView = fluidSearchBar();
             if (drawerTiles) col.addView(searchBarView, searchBarParams());   // the design of the themes has the search at the top
             col.addView(stack, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
             if (!drawerTiles) col.addView(searchBarView, searchBarParams());

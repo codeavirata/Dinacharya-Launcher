@@ -412,7 +412,7 @@ public class ZenActivity extends Activity {
             col.addView(eyebrow("How long?"), Ui.wide(this, 20));
             long next = ZenClock.slotNow(this).nextStartMs;
             long[] choices = MonkPlan.choices(now, next);
-            Glass.Flow lengths = new Glass.Flow(this, 8);
+            Glass.Flow lengths = new Glass.Flow(this, 8, Kit.sunrise() ? 8 : 0);
             for (int i = 0; i <= choices.length; i++) {   // the last one is "Custom"
                 final boolean isCustom = i == choices.length;
                 final long len = isCustom ? 0L : choices[i];
@@ -643,7 +643,7 @@ public class ZenActivity extends Activity {
     /** The four sounds as chips, and a volume slider under them. Choosing one plays it at once, so it can be heard before entering. */
     private LinearLayout soundControls() {
         final LinearLayout box = Kit.column(this);
-        final Glass.Flow chips = new Glass.Flow(this, 8);
+        final Glass.Flow chips = new Glass.Flow(this, 8, Kit.sunrise() ? 8 : 0);
         final boolean scene = phase == LIVE && visual != ZenRules.VIS_TIMER;
         final Runnable[] paint = new Runnable[1];
         paint[0] = () -> {

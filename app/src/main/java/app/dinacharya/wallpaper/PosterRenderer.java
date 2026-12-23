@@ -1375,9 +1375,9 @@ final class PosterRenderer {
         base += 25f;
         // the three times of the day, as the older looks write them; smaller when they do not fit
         String first = day.sc.firstTaskStart >= 0 ? Routine.formatTime(day.sc.firstTaskStart, r.fmt24) : "none";
-        String strip = "WAKE " + Routine.formatTime(day.sc.start, r.fmt24) + "   FIRST TASK " + first + "   "
-                + (day.sc.hasSleep ? "BED " : "END ") + Routine.formatTime(day.sc.bedStart, r.fmt24);
-        float size = 11.5f;
+        String strip = Lang.tr("Wake " + Routine.formatTime(day.sc.start, r.fmt24)) + "   " + Lang.tr("First task " + first) + "   "
+                + Lang.tr((day.sc.hasSleep ? "Bed " : "End ") + Routine.formatTime(day.sc.bedStart, r.fmt24));
+        float size = 12.5f;
         while (measure(strip, size, MED, 0.02f) > DaySky.W - 48f && size > 7f) size *= 0.95f;
         text(c, strip, left, base, size, skyQ.mut, MED, Paint.Align.LEFT, 0.02f);
         if (use != null) {
@@ -1566,9 +1566,9 @@ final class PosterRenderer {
             nameX = x0 + 16f;
             right = x1 - 16f - text(c, time, x1 - 16f, sbase, 14f, Looks.words(lookDesign, lookDark, type), REG, Paint.Align.RIGHT, 0f) - 10f;
         } else {
-            float timeW = r.fmt24 ? 44f : 62f;
+            float timeW = r.fmt24 || twilight ? 44f : 62f;
             if (twilight) {   // the time against a small ring
-                text(c, time, x0 + timeW, sbase, small, dim ? q.doneInk : q.mut, REG, Paint.Align.RIGHT, 0f);
+                text(c, digits(time), x0 + timeW, sbase, small, dim ? q.doneInk : q.mut, REG, Paint.Align.RIGHT, 0f);
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(1.8f);
                 p.setColor(dim ? q.doneInk : DaySky.mix(t.kinds[kind], q.mut, 0.25f));
@@ -1576,8 +1576,7 @@ final class PosterRenderer {
                 p.setStyle(Paint.Style.FILL);
                 nameX = x0 + timeW + 32f;
             } else {
-                if (!r.fmt24 && time.indexOf(' ') > 0) time = time.substring(0, time.indexOf(' '));   // "12:25": the design has the digits alone
-                text(c, time, x0, sbase, 13f, q.mut, plainFace(), Paint.Align.LEFT, 0f);
+                text(c, digits(time), x0, sbase, 13f, q.mut, plainFace(), Paint.Align.LEFT, 0f);
                 nameX = x0 + 58f;
             }
             right = x1 - text(c, length, x1, sbase, small, dim ? q.doneInk : q.mut, plainFace(), Paint.Align.RIGHT, 0f) - 10f;
@@ -1589,7 +1588,7 @@ final class PosterRenderer {
         float pw = phone == null ? 0f : measure(phone, 10f, MED, 0f) + 8f;
         String name = fit(sl.block.title.isEmpty() ? "Untitled" : sl.block.title, size, clean ? MED : REG, right - nameX - tagW - pw);
         float tw = text(c, name, nameX, base, size, dim ? q.doneInk : ink, clean ? MED : plainFace(), Paint.Align.LEFT, 0f);
-        if (dim) {
+        if (sl.block.skipped) {   // struck through only when it was skipped; what is done is quieter
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(1f);
             p.setStrokeCap(Paint.Cap.ROUND);
@@ -1599,6 +1598,12 @@ final class PosterRenderer {
         }
         if (tag != null) pill(c, tag, nameX + tw + 6f, base - 1f, tagSize, q.accText, skyPal, false);
         if (phone != null) text(c, phone, right, base - 1f, 10f, warn(t), MED, Paint.Align.RIGHT, 0f);
+    }
+
+    /** "12:25" of "12:25 PM": the rows of the design have the digits alone. */
+    private static String digits(String time) {
+        int sp = time.indexOf(' ');
+        return sp > 0 ? time.substring(0, sp) : time;
     }
 
     /** The typeface of ordinary words in the theme being drawn. */
@@ -1645,7 +1650,7 @@ final class PosterRenderer {
             bar = 0xFFFFC48A;
         }
         final DaySky.Panel q = skyQ;
-        final float timeW = r.fmt24 ? 44f : 62f;
+        final float timeW = 44f;
         final float left = twilight ? x0 + timeW + 32f : x0 + pad;
         final float right = x1 - pad;
         String tag = skyTag(sl);
@@ -1673,7 +1678,7 @@ final class PosterRenderer {
             first = barY + 30f;
         } else if (twilight) {
             float base = y + 25f;
-            text(c, Routine.formatTime(sl.start, r.fmt24), x0 + timeW, base, 12.5f, q.mut, REG, Paint.Align.RIGHT, 0f);
+            text(c, digits(Routine.formatTime(sl.start, r.fmt24)), x0 + timeW, base, 12.5f, q.mut, REG, Paint.Align.RIGHT, 0f);
             p.setStyle(Paint.Style.FILL);
             p.setColor(t.accent);
             c.drawCircle(x0 + timeW + 16f, base - 4.5f, 5f, p);

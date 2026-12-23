@@ -49,7 +49,7 @@ final class ZenViews {
 
     /** What every picture knows: the time it shows, and when to draw again. */
     abstract static class Base extends View {
-        long startMs, endMs;
+        long startMs, endMs, ahead;
         /** 0 to 1 to show one moment only; below 0 to follow the clock. */
         float fixed = -1f;
         boolean animate = true;
@@ -64,6 +64,7 @@ final class ZenViews {
         void setSpan(long start, long end) {
             startMs = start;
             endMs = end;
+            ahead = ZenClock.now(getContext()) - System.currentTimeMillis();   // the clock the run ends by, should the phone's be set wrong
             invalidate();
         }
 
@@ -75,7 +76,7 @@ final class ZenViews {
         }
 
         float progress() {
-            return fixed >= 0f ? fixed : ZenRules.progress(startMs, endMs, System.currentTimeMillis());
+            return fixed >= 0f ? fixed : ZenRules.progress(startMs, endMs, System.currentTimeMillis() + ahead);
         }
 
         /**
@@ -99,7 +100,7 @@ final class ZenViews {
 
         @Override
         protected void onDraw(Canvas canvas) {
-            draw2(canvas, getWidth(), getHeight(), System.currentTimeMillis());
+            draw2(canvas, getWidth(), getHeight(), System.currentTimeMillis() + ahead);
             if (animate && isShown()) postInvalidateOnAnimation();
         }
 

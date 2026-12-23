@@ -85,7 +85,7 @@ public class WelcomeActivity extends LangActivity {
         col.addView(lang, lp);
 
         // a small picture of what the home screen will be
-        LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(224), ViewGroup.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(212), ViewGroup.LayoutParams.WRAP_CONTENT);
         dl.gravity = Gravity.CENTER_HORIZONTAL;
         dl.topMargin = dp(8);
         col.addView(dayPicture(), dl);
@@ -113,7 +113,7 @@ public class WelcomeActivity extends LangActivity {
         f.foot.addView(note, Ui.wide(this, 10));
         BrandMark mark = new BrandMark(this);
         mark.setColors(Ui.MUTED, Ui.MUTED);
-        f.foot.addView(mark, Ui.wide(this, 0));
+        col.addView(mark, Ui.wide(this, 14));
         Insets.pad(root);
         setContentView(root);
     }
@@ -121,13 +121,13 @@ public class WelcomeActivity extends LangActivity {
     /** A day as the home screen shows it, small: the time, the date, and four slots with the one going on lit. */
     private android.view.View dayPicture() {
         LinearLayout p = Kit.column(this);
-        p.setPadding(dp(18), dp(18), dp(18), dp(18));
+        p.setPadding(dp(16), dp(14), dp(16), dp(16));
         android.graphics.drawable.GradientDrawable g = Kit.corners(this, Ui.SURFACE, 28, 28, 28, 28);
         g.setStroke(dp(1), Ui.LINE);
         p.setBackground(g);
         LinearLayout time = Kit.line(this);
         time.setGravity(Gravity.BOTTOM);
-        time.addView(Ui.display(this, "7:42", 40, Ui.INK));
+        time.addView(Ui.display(this, "7:42", 34, Ui.INK));
         time.addView(Ui.label(this, "AM", 14, Ui.INK, false), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 4));
         p.addView(time, Ui.wide(this, 0));
         p.addView(Ui.label(this, java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, d MMMM", Lang.locale())), 13, Ui.INK, false), Ui.wide(this, 2));
@@ -135,7 +135,7 @@ public class WelcomeActivity extends LangActivity {
         int[] types = {Looks.OWN, Looks.EXERCISE, Looks.STUDY, Looks.MEAL};
         for (int i = 0; i < 4; i++) {
             LinearLayout r = Kit.line(this);
-            r.setMinimumHeight(dp(30));
+            r.setMinimumHeight(dp(27));
             r.setPadding(dp(10), dp(4), dp(10), dp(4));
             r.setBackground(Ui.box(this, i == 2 ? (Kit.twilight() ? Ui.T.now : Ui.TONAL) : DaySky.alpha(Ui.LINE, 0.4f), 0, 9));
             android.view.View dot = new android.view.View(this);
@@ -147,7 +147,7 @@ public class WelcomeActivity extends LangActivity {
             nl.setMarginStart(dp(8));
             r.addView(t, nl);
             r.addView(Ui.label(this, times[i], 12.5f, Ui.INK, false));
-            p.addView(r, Ui.wide(this, i == 0 ? 12 : 5));
+            p.addView(r, Ui.wide(this, i == 0 ? 10 : 4));
         }
         p.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         return p;

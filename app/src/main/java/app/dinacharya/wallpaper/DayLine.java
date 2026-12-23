@@ -67,8 +67,8 @@ final class DayLine extends LinearLayout {
             before = y;
             p.setColor(Ui.night ? 0xFF343842 : 0xFFDDDFE8);
             float x0 = SIDE * dp, w = getWidth();
-            if (rtl) c.drawRect(-16 * dp, y, w - x0, y + Math.max(1, dp), p);
-            else c.drawRect(x0, y, w + 16 * dp, y + Math.max(1, dp), p);
+            if (rtl) c.drawRect(0, y, w - x0, y + Math.max(1, dp), p);
+            else c.drawRect(x0, y, w, y + Math.max(1, dp), p);
             p.setColor(Ui.MUTED);
             p.setTypeface(Ui.words(false));
             String s = hour(h % 24);

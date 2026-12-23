@@ -564,7 +564,7 @@ final class Kit {
      */
     static View smalls(Context c, java.util.List<Small> list, java.util.function.BiConsumer<Integer, View> made) {
         if (twilight()) {
-            Glass.Flow flow = new Glass.Flow(c, 8);
+            Glass.Flow flow = new Glass.Flow(c, 8, 0);
             for (int i = 0; i < list.size(); i++) {
                 Small s = list.get(i);
                 View v = assist(c, s.glyph, s.label, s.click);
@@ -714,7 +714,8 @@ final class Kit {
             f.bar.setMinimumHeight(Ui.dp(a, 64));
             f.bar.setPaddingRelative(Ui.dp(a, back == null ? 20 : 8), Ui.dp(a, 8), Ui.dp(a, 8), Ui.dp(a, 4));
             if (back != null) f.bar.addView(Ui.back(a, "Back", v -> back.run()), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
-            f.title = Ui.display(a, title, 24, Ui.INK);
+            f.title = Ui.display(a, title, twilight() ? 22 : 24, Ui.INK);
+            if (twilight()) f.title.setTypeface(Ui.words(false));
             LinearLayout.LayoutParams tl = grow();
             tl.setMarginStart(Ui.dp(a, back == null ? 0 : 6));
             f.bar.addView(f.title, tl);
@@ -765,10 +766,10 @@ final class Kit {
 
     /** An answer in plain words: 48dp to touch, in the accent. */
     static TextView link(Context c, String text, View.OnClickListener click) {
-        TextView t = Ui.label(c, text, 15, Ui.TEAL_DARK, true);
+        TextView t = Ui.label(c, text, 14, Ui.TEAL_DARK, true);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(c, 48));
-        t.setPadding(Ui.dp(c, 14), 0, Ui.dp(c, 14), 0);
+        t.setPadding(Ui.dp(c, 8), 0, Ui.dp(c, 8), 0);
         t.setBackground(Ui.pressable(c, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
         t.setOnClickListener(click);
         return t;

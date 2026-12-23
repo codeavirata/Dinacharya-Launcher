@@ -362,14 +362,14 @@ final class HomePage extends Page {
                     card.addView(Glass.text(a, "I will ask again at " + Routine.formatTime(minuteOf(state.planAt), m.fmt24), 14, heroInk, true), Ui.wide(a, 8));
                 }
             } else if (onBreak) {
-                card.addView(Glass.text(a, "Break until " + Routine.formatTime(s.end, m.fmt24) + "  ·  " + Routine.formatDuration(left) + " left", 15, heroInk, false), Ui.wide(a, 8));
+                card.addView(Glass.text(a, "Break until " + Routine.formatTime(s.end, m.fmt24) + " · " + Routine.formatDuration(left) + " left", 15, heroInk, false), Ui.wide(a, 8));
                 card.addView(Glass.text(a, "Then back to " + titleOf(owner) + ", which ends at " + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24), 14, heroQuiet, false), Ui.wide(a, 4));
             } else if (noResponse) {
                 card.addView(Glass.text(a, "No answer yet. The slot starts when you answer.", 15, heroInk, false), Ui.wide(a, 8));
                 card.addView(Glass.text(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
                         + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24), 14, heroQuiet, false), Ui.wide(a, 4));
             } else if (waiting) {
-                card.addView(Glass.text(a, "Starts at " + Routine.formatTime(s.end, m.fmt24) + "  ·  in " + Routine.formatDuration(left), 15, heroInk, false), Ui.wide(a, 8));
+                card.addView(Glass.text(a, "Starts at " + Routine.formatTime(s.end, m.fmt24) + " · in " + Routine.formatDuration(left), 15, heroInk, false), Ui.wide(a, 8));
                 card.addView(Glass.text(a, "It was to start at " + Routine.formatTime(slotStart(saved, owner, tt), m.fmt24) + ", and ends at "
                         + Routine.formatTime(slotEnd(saved, owner, tt), m.fmt24), 14, heroQuiet, false), Ui.wide(a, 4));
             } else {
@@ -421,7 +421,7 @@ final class HomePage extends Page {
             LinearLayout words = Kit.column(a);
             words.addView(Ui.label(a, "Next up", 12, Ui.MUTED, true), Ui.wide(a, 0));
             words.addView(Ui.label(a, name, 16, Ui.INK, true), Ui.wide(a, 0));
-            words.addView(Ui.label(a, time + "  \u00B7  in " + in, 14, Ui.MUTED, false), Ui.wide(a, 0));
+            words.addView(Ui.label(a, time + " \u00B7 in " + in, 14, Ui.MUTED, false), Ui.wide(a, 0));
             LinearLayout.LayoutParams wl = Kit.grow();
             wl.setMarginStart(a.dp(16));
             top.addView(words, wl);
