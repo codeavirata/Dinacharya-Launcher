@@ -92,11 +92,11 @@ final class AnalyticsTab {
             boolean on = i == mode;
             TextView t = Ui.label(a, PILLS[i], 14, on ? Ui.ON_FILL : Ui.INK, on);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(Ui.dp(a, 44));
             t.setMinimumHeight(Ui.dp(a, 44));
             t.setPadding(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
             t.setBackground(on ? Ui.box(a, Ui.TEAL, 0, 22) : Ui.pressable(a, Ui.TONAL, 0, 22, Ui.RIPPLE));
             t.setSingleLine(true);
+            t.setMinHeight(Ui.dp(a, 44));
             if (locked) {
                 Drawable crown = Glyph.drawable(a, Glyph.CROWN, Ui.AMBER, Ui.dp(a, 14));
                 t.setCompoundDrawablesRelativeWithIntrinsicBounds(crown, null, null, null);
