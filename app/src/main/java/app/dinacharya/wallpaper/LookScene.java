@@ -8,8 +8,8 @@ import android.graphics.RadialGradient;
 import android.graphics.Shader;
 
 /**
- * What stands behind a full screen in each theme: a sun over hills (Sunrise), a plain page (Clean), or a teal light at the top with soft rings
- * (Twilight). It is drawn in the units of the design (390 wide) and never moves.
+ * What stands behind a full screen in each theme: a sun over hills (Sunrise), a plain page, or on the home screen a clear sky over one (Clean),
+ * or a teal light at the top with soft rings (Twilight). It is drawn in the units of the design (390 wide) and never moves.
  */
 final class LookScene {
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -38,8 +38,13 @@ final class LookScene {
         p.setColor(0xFF000000);   // opaque: a paint keeps the alpha of the last colour, and a gradient is multiplied by it
         p.setShader(null);
         if (design == Looks.CLEAN) {
-            p.setColor(land > 0 && !dark ? 0xFFE6ECFA : t.bg);
+            if (land > 0) {   // the home screen: a clear sky over the page of the day
+                p.setShader(new LinearGradient(0, 0, 0, h * 0.38f, dark ? 0xFF16243D : 0xFFC9DCFB, dark ? 0xFF0F1828 : 0xFFE4EDFD, Shader.TileMode.CLAMP));
+            } else {
+                p.setColor(t.bg);
+            }
             c.drawRect(0, 0, w, h, p);
+            p.setShader(null);
             return;
         }
         if (design == Looks.TWILIGHT) {
