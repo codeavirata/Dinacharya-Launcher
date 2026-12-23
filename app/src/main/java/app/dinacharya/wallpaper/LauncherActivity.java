@@ -1292,7 +1292,7 @@ public class LauncherActivity extends LangActivity {
         // See-through: the poster or wallpaper shows faintly behind the list, blurred where the phone can do it.
         if (drawerFluid) {
             // the window itself is blurred where the phone can (see applyDrawer), so the tint is lighter then; without it, the design's own fallback
-            d.setBackgroundColor(th.scrim(drawerBlur ? 0xD0 : 0xF0));
+            d.setBackgroundColor(th.scrim(drawerBlur ? 0xD8 : 0xF8));
         } else {
             d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
         }
