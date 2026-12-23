@@ -126,6 +126,13 @@ final class Glass {
         return t;
     }
 
+    /** The title of a sheet or a dialog: bold, like the titles of the pages it opens over. */
+    static TextView heading(Context c, String s) {
+        TextView t = text(c, s, 22, WHITE, false);
+        t.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        return t;
+    }
+
     static TextView eyebrow(Context c, String s, int color) {
         return text(c, s, 13, color, true);   // a quiet heading in plain sentence case
     }
@@ -643,9 +650,9 @@ final class Glass {
                 final int k = i;
                 TextView t = text(c, names.get(i), 14, SOFT, true);
                 t.setGravity(Gravity.CENTER);
+                t.setSingleLine(true);   // before the height: it takes a height set earlier away
                 t.setMinHeight(dp(c, 44));
                 t.setPadding(dp(c, 16), 0, dp(c, 16), 0);
-                t.setSingleLine(true);
                 t.setClickable(true);
                 t.setFocusable(true);
                 t.setContentDescription(names.get(i));
@@ -846,7 +853,7 @@ final class Glass {
             content = new LinearLayout(act);
             content.setOrientation(LinearLayout.VERTICAL);
             content.setPadding(dp(act, 22), dp(act, 14), dp(act, 22), dp(act, 22));
-            title = display(act, titleText, 27, WHITE);
+            title = heading(act, titleText);
             sub = text(act, subText == null ? "" : subText, 14, MUTE, false);
             sub.setLineSpacing(dp(act, 2), 1f);
             content.addView(title);
