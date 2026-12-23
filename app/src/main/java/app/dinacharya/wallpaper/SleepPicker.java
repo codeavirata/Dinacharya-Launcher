@@ -130,7 +130,8 @@ final class SleepPicker {
         ZoneId zone = Store.zone();
         if (choice == SleepReport.OFF) {
             PosterRenderer poster = new PosterRenderer();
-            poster.setStyle(DayBackground.effective(c));   // Off keeps the day poster, in the background that is chosen for it
+            int design = LookStore.design(c);   // Off keeps the day on the home screen, in the theme in use
+            poster.setLook(design, LookStore.dark(c), LookStore.head(design));
             poster.drawLive(cv, TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), zone, true, null, Store.posterExtras(c, r));
             return b;
         }

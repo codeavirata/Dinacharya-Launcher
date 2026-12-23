@@ -61,7 +61,12 @@ public final class AppModeTest {
         // only Routine runs the schedule
         check(AppMode.schedules(R) && !AppMode.schedules(S), "alarms, slot notices and reports run only in Routine");
 
-        check(AppMode.title(S).equals("Simple") && AppMode.title(R).equals("Routine"), "titles");
+        check(AppMode.title(S).equals("Minimalist only") && AppMode.title(R).equals("Minimalist with routine"), "titles");
+        check(AppMode.name(S).equals("simple") && AppMode.name(R).equals("routine"), "the new names change nothing that is saved");
+
+        // the minimalist home screen: always in Simple, in Routine only while the day is off
+        check(AppMode.quietHome(S, false) && AppMode.quietHome(S, true), "Minimalist only always has the minimalist home");
+        check(AppMode.quietHome(R, true) && !AppMode.quietHome(R, false), "Minimalist with routine has it only on a day off");
         check(!AppMode.about(S).isEmpty() && !AppMode.about(R).isEmpty() && !AppMode.about(S).equals(AppMode.about(R)), "two different lines");
 
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");

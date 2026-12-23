@@ -48,8 +48,7 @@ public class CalmGalleryActivity extends LangActivity {
         super.onCreate(b);
         CrashLog.install(this);
         setup = getIntent().getBooleanExtra(EXTRA_SETUP, false);
-        Ui.nightNow(this);
-        Ui.screen(this, !Ui.fluid);
+        Ui.screen(this, Ui.nightNow(this));
         selected = CalmStore.chosen(this);
 
         LinearLayout root = new LinearLayout(this);
@@ -63,7 +62,7 @@ public class CalmGalleryActivity extends LangActivity {
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         if (setup) {
-            col.addView(Ui.eyebrow(this, "Simple"));
+            col.addView(Ui.eyebrow(this, AppMode.title(AppMode.SIMPLE)));
             col.addView(Ui.display(this, "Choose a calm wallpaper", 28, Ui.INK), Ui.wide(this, 8));
             col.addView(Ui.label(this, "You can change it any time in Settings.", 15, Ui.MUTED, false), Ui.wide(this, 6));
         } else {
@@ -130,8 +129,7 @@ public class CalmGalleryActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Ui.nightNow(this);
-        Ui.mode(!Ui.fluid);
+        Ui.mode(Ui.nightNow(this));
     }
 
     /** One wallpaper in the row. */

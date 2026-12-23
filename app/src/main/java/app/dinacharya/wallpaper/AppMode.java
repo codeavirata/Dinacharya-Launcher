@@ -1,8 +1,8 @@
 package app.dinacharya.wallpaper;
 
 /**
- * The two ways to use the app. <b>Routine</b> is the app as it has always been: a day made of slots, alarms that ask, reports.
- * <b>Simple</b> is a quiet launcher with a calm wallpaper and nothing scheduled: no alarms, no slots, no reports, and no Routine or
+ * The two ways to use the app. <b>Routine</b> (shown as "Minimalist with routine") is the app as it has always been: a day made of slots, alarms that ask, reports.
+ * <b>Simple</b> (shown as "Minimalist only") is a quiet launcher: the time, a few app names and a calm wallpaper, and nothing scheduled: no alarms, no slots, no reports, and no Routine or
  * Insights tab. Nothing is deleted when the mode is switched; Simple only sets the routine aside, and Routine brings it back.
  * Uses no Android classes.
  */
@@ -68,9 +68,14 @@ public final class AppMode {
         return mode != SIMPLE;
     }
 
+    /** Whether the home screen is the minimalist one: in Simple always, in Routine only while the day is taken off and not planned again. */
+    public static boolean quietHome(int mode, boolean dayOff) {
+        return mode == SIMPLE || dayOff;
+    }
+
     /** What a mode is called to the person. */
     public static String title(int mode) {
-        return mode == SIMPLE ? "Simple" : "Routine";
+        return mode == SIMPLE ? "Minimalist only" : "Minimalist with routine";
     }
 
     /** One line that says what the mode is. */

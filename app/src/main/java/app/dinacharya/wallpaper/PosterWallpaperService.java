@@ -215,7 +215,7 @@ public class PosterWallpaperService extends WallpaperService {
         /** Reads today's screen time in the background, then redraws. Does nothing if the user turned it off. */
         private void refreshScreen() {
             if (!visible) return;
-            if (Modes.simple(PosterWallpaperService.this)) return;   // Simple has no screen time, slot use or sleep report to read
+            if (Modes.quietHome(PosterWallpaperService.this)) return;   // the minimalist home has no screen time, slot use or sleep report to read
             if (Store.load(PosterWallpaperService.this).showScreen) {
                 ScreenTime.refresh(PosterWallpaperService.this, () -> safe("screen time", this::drawFrame));
             }
@@ -232,7 +232,7 @@ public class PosterWallpaperService extends WallpaperService {
             long now = System.currentTimeMillis();
             long delay = 60000L - (now % 60000L) + 150L;
             // A to-do list longer than its room moves on to its next page every few seconds, but only while the screen is showing.
-            if (renderer.scrolling() && sleep == null && !Modes.simple(PosterWallpaperService.this)) delay = Math.min(delay, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
+            if (renderer.scrolling() && sleep == null && !Modes.quietHome(PosterWallpaperService.this)) delay = Math.min(delay, Todos.PAGE_MS - (now % Todos.PAGE_MS) + 40L);
             handler.postDelayed(tick, delay);
             // the sleep screen's stars twinkle between the minutes
             if (sleep != null && sleepAnimates) handler.postDelayed(anim, SLEEP_FRAME_MS);
@@ -286,7 +286,7 @@ public class PosterWallpaperService extends WallpaperService {
             if (width <= 0 || height <= 0) return;
             long clock = System.currentTimeMillis();
             // Which screen: the day report while the Sleep slot runs (when it is chosen), the poster otherwise.
-            final boolean simple = Modes.simple(PosterWallpaperService.this);   // Simple: a calm picture, never the poster or the sleep screen
+            final boolean simple = Modes.quietHome(PosterWallpaperService.this);   // Simple, or a day off: a calm picture, never the poster or the sleep screen
             sleep = simple || clock < sleepOffUntil ? null : SleepScreen.now(PosterWallpaperService.this, clock);
             sleepAnimates = sleep != null && SleepScreen.animates(PosterWallpaperService.this);
             if (sleep == null) sleepArt.release();
@@ -302,7 +302,8 @@ public class PosterWallpaperService extends WallpaperService {
                 } else if (canvas != null && !drawSleep(canvas, clock)) {
                     Routine r = Store.load(PosterWallpaperService.this);
                     long now = System.currentTimeMillis();
-                    renderer.setStyle(DayBackground.effective(PosterWallpaperService.this));   // Simple, unless a Pro background is chosen and open
+                    int design = LookStore.design(PosterWallpaperService.this);
+                    renderer.setLook(design, LookStore.dark(PosterWallpaperService.this), LookStore.head(design));
                     renderer.drawLive(canvas, width, height, r, Store.overrides(PosterWallpaperService.this, r), now,
                             Store.zone(), systemIsNight(), r.showScreen ? ScreenTime.last : null,
                             Store.posterExtras(PosterWallpaperService.this, r));

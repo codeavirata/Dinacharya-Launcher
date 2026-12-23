@@ -34,8 +34,8 @@ final class BackupData {
         if (!out.containsKey("prefs/routine.txt")) {
             out.put("prefs/routine.txt", Store.load(c).serialize().getBytes(StandardCharsets.UTF_8));
         }
-        // The background chosen for the schedule (Simple, Day sky, Scenic) is a number of its own, not a text like the ones above.
-        if (p.contains(DaySky.K_STYLE)) out.put(DaySky.BACKUP_FILE, DaySky.backupText(DayBackground.saved(c)));
+        // The theme is a few numbers of its own, not a text like the ones above.
+        out.put(LookStore.BACKUP_FILE, Looks.backup(LookStore.saved(c), LookStore.mode(c), LookStore.kept(c)).getBytes(StandardCharsets.UTF_8));
         String lang = c.getSharedPreferences("language", Context.MODE_PRIVATE).getString("lang", null);
         if (lang != null) out.put("prefs/lang.txt", lang.getBytes(StandardCharsets.UTF_8));
         out.put("prefs/since.txt", String.valueOf(Store.since(c)).getBytes(StandardCharsets.UTF_8));
@@ -122,9 +122,13 @@ final class BackupData {
             if (v != null) ed.putString(k, new String(v, StandardCharsets.UTF_8));
             else ed.remove(k);
         }
-        // A backup made before the background was kept has none: the choice made on this phone stays.
-        int style = DaySky.fromBackup(b.files.get(DaySky.BACKUP_FILE));
-        if (style >= 0) ed.putInt(DaySky.K_STYLE, style);
+        // A backup made before the themes has none: the choice made on this phone stays.
+        byte[] theme = b.files.get(LookStore.BACKUP_FILE);
+        int[] look = theme == null ? null : Looks.fromBackup(new String(theme, StandardCharsets.UTF_8));
+        if (look != null) {
+            ed.putInt(LookStore.K_DESIGN, look[0]).putInt(LookStore.K_MODE, look[1]);
+            if (look[2] == 1) ed.putBoolean(LookStore.K_KEPT, true);   // someone who keeps Twilight keeps it on a new phone too
+        }
         byte[] lang = b.files.get("prefs/lang.txt");
         if (lang != null) {
             c.getSharedPreferences("language", Context.MODE_PRIVATE).edit()

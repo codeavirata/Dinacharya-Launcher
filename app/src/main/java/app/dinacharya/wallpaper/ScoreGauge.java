@@ -41,7 +41,7 @@ final class ScoreGauge extends View {
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeWidth(stroke);
-        p.setColor(Ui.night ? 0xFF22282D : 0xFFE5E7EB);
+        p.setColor(DaySky.alpha(Ui.INK, 0.14f));
         c.drawArc(box, start, sweep, false, p);
         if (score > 0) {
             p.setColor(color);
@@ -55,13 +55,13 @@ final class ScoreGauge extends View {
         for (int i = 0; i <= 24; i++) {
             double a = Math.toRadians(start + sweep * i / 24f);
             boolean on = score >= 0 && i / 24f <= score / 100f;
-            p.setColor(on ? (color & 0x00FFFFFF) | 0x99000000 : (Ui.night ? 0xFF2B3238 : 0xFFD1D5DB));
+            p.setColor(on ? (color & 0x00FFFFFF) | 0x99000000 : DaySky.alpha(Ui.INK, 0.2f));
             c.drawLine(cx + (float) Math.cos(a) * r1, cy + (float) Math.sin(a) * r1, cx + (float) Math.cos(a) * r2, cy + (float) Math.sin(a) * r2, p);
         }
         p.setStyle(Paint.Style.FILL);
         p.setTextAlign(Paint.Align.CENTER);
         p.setColor(Ui.INK);
-        p.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        p.setTypeface(LookStore.head(Ui.look == Looks.TWILIGHT ? Looks.CLEAN : Ui.look));
         p.setTextSize(s * 0.30f);
         c.drawText(score < 0 ? "–" : String.valueOf(score), cx, cy + s * 0.07f, p);
         p.setColor(Ui.MUTED);

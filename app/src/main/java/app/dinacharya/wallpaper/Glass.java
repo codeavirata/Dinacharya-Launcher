@@ -59,45 +59,33 @@ final class Glass {
     /** The fill of a main pill (white on graphite, black on white; warm paper or charcoal in Fluid Horizon). */
     static int MAIN = 0xFFFFFFFF;
 
-    /** Sets the colours for the dark (Graphite & Amber) or the light (White & Black) look. {@link Ui#mode} calls it. */
+    /** Sets the colours from the theme in use. {@link Ui#mode} calls it. */
     static void paint(boolean dark) {
-        if (dark) {
-            NAVY = 0xFF17171B; DEEP = 0xFF222227; WHITE = 0xFFFFFFFF; SOFT = 0xE6FFFFFF; MUTE = 0xB3FFFFFF; FAINT = 0x73FFFFFF;
-            FILL = 0x1FFFFFFF; FILL_HI = 0x33FFFFFF; EDGE = 0x33FFFFFF; GREEN = 0xFFFFC66B; AMBER = 0xFFFFC66B;
-            RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xCCFFFFFF; SCRIM = 0xB3050508;
-            PANEL_TOP = 0xFA2A2A31; PANEL_BOT = 0xFA131317; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x55FFC66B; MAIN = 0xFFFFFFFF;
-        } else {
-            NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F1EF; WHITE = 0xFF111111; SOFT = 0xE6111111; MUTE = 0xA6111111; FAINT = 0x66111111;
-            FILL = 0x0F000000; FILL_HI = 0x1F000000; EDGE = 0x1F000000; GREEN = 0xFF111111; AMBER = 0xFFA86F00;
-            RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xCC111111; SCRIM = 0x66000000;
-            PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF1F1EF; GRIP = 0x33000000; HIGHLIGHT = 0x33000000;
-            MAIN = 0xFF111111;
-            if (Ui.lemon) {
-                MAIN = 0xFF0E0E10;
-                NAVY = 0xFFFFFFFF; DEEP = 0xFFF6F6F7; WHITE = 0xFF0E0E10; SOFT = 0xE60E0E10; MUTE = 0xFF7B7B82; FAINT = 0xFF9A9AA1;
-                FILL = 0xFFF3F3F5; FILL_HI = 0xFFF5F27E; EDGE = 0xFFECECEF; GREEN = 0xFF0E0E10; AMBER = 0xFFA86F00;
-                RIPPLE = 0x1F000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0E0E10; SCRIM = 0x59000000;
-                PANEL_TOP = 0xFFFFFFFF; PANEL_BOT = 0xFFFFFFFF; GRIP = 0x33000000; HIGHLIGHT = 0x80F5F27E;
-            }
-        }
-        if (Ui.fluid) {   // Fluid Horizon: teal is the accent, the picked answer has a teal ring, the main pill is warm paper or charcoal
-            if (dark) {
-                NAVY = 0xFF111827; DEEP = 0xFF1E2328; WHITE = 0xFFF1F5F9; SOFT = 0xE6F1F5F9; MUTE = 0xFF94A3B8; FAINT = 0xFF64748B;
-                FILL = 0xFF1E2328; FILL_HI = 0xFF262D33; EDGE = 0x26FFFFFF; GREEN = 0xFF2DD4BF; AMBER = 0xFFF59E0B;
-                RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xFF2DD4BF; SCRIM = 0xB3050A0C;
-                PANEL_TOP = 0xFA181C20; PANEL_BOT = 0xFA0F1215; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x552DD4BF; MAIN = 0xFFEAE7DF;
-            } else {
-                NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F3F5; WHITE = 0xFF111827; SOFT = 0xE6111827; MUTE = 0xFF6B7280; FAINT = 0xFF9CA3AF;
-                FILL = 0xFFF1F3F5; FILL_HI = 0xFFE6F4F1; EDGE = 0xFFE5E7EB; GREEN = 0xFF0F766E; AMBER = 0xFFB45309;
-                RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0F766E; SCRIM = 0x66000000;
-                PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF7F8FA; GRIP = 0x33000000; HIGHLIGHT = 0x330F766E; MAIN = 0xFF111827;
-            }
-        }
+        Looks.Tok k = Ui.T;
+        int panel = Ui.look == Looks.TWILIGHT ? DaySky.mix(k.bg, k.surface, 0.3f) : k.surface;
+        NAVY = k.onFill;
+        MAIN = k.fill;
+        DEEP = k.tonal;
+        WHITE = k.ink;
+        SOFT = k.ink;
+        MUTE = k.muted;
+        FAINT = DaySky.mix(k.muted, panel, 0.25f);
+        FILL = DaySky.mix(panel, k.tonal, 0.42f);
+        FILL_HI = k.tonal;
+        EDGE = k.edge;
+        GREEN = k.accent;
+        AMBER = k.amber;
+        RIPPLE = DaySky.alpha(k.ink, 0.14f);
+        RIPPLE_MAIN = DaySky.alpha(k.onFill, 0.24f);
+        PICKED_EDGE = k.accent;
+        SCRIM = dark ? 0xB3000000 : 0x7A000000;
+        PANEL_TOP = panel;
+        PANEL_BOT = panel;
+        GRIP = DaySky.alpha(k.ink, 0.3f);
+        HIGHLIGHT = DaySky.alpha(k.accent, 0.3f);
     }
 
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-    private static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
-    private static final Typeface BOLD = Typeface.create("sans-serif-medium", Typeface.BOLD);
 
     private Glass() {
     }
@@ -122,14 +110,12 @@ final class Glass {
     /** Big light numbers and titles. */
     static TextView display(Context c, String s, float sp, int color) {
         TextView t = text(c, s, sp, color, false);
-        t.setTypeface(!Ui.night && Ui.lemon ? BOLD : LIGHT);
+        t.setTypeface(Ui.head());
         return t;
     }
 
     static TextView eyebrow(Context c, String s, int color) {
-        TextView t = text(c, s.toUpperCase(java.util.Locale.ROOT), 11, color, true);
-        t.setLetterSpacing(0.16f);
-        return t;
+        return text(c, s, 14, color, true);
     }
 
     // ------------------------------------------------------------------ shapes
@@ -160,13 +146,7 @@ final class Glass {
      * White words sit on both (the card is built with the dark colours, see {@link #paint}).
      */
     static GradientDrawable hero(Context c, boolean night, float radiusDp) {
-        if (Ui.modern) return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // Fluid Horizon: a quiet card with a hairline
-        if (!night && Ui.lemon) return shape(c, 0xFFF5F27E, 0, radiusDp);   // Lemon & Black: the card of the running slot is lemon
-        if (!night) return ground(c, false, radiusDp);
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0x38FFFFFF, 0x14FFFFFF});
-        g.setCornerRadius(dp(c, radiusDp));
-        g.setStroke(Math.max(1, dp(c, 1)), 0x40FFFFFF);
-        return g;
+        return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // a quiet card with a hairline
     }
 
     /** True when the screens should look like night: the routine's theme says so, or it is automatic and the phone is in dark mode. */
@@ -179,7 +159,7 @@ final class Glass {
 
     // ------------------------------------------------------------------ buttons
 
-    private static TextView pill(Context c, String s, int textColor, int fill, int stroke, int ripple, float heightDp, float sp, View.OnClickListener click) {
+    static TextView pill(Context c, String s, int textColor, int fill, int stroke, int ripple, float heightDp, float sp, View.OnClickListener click) {
         TextView t = text(c, s, sp, textColor, true);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(dp(c, heightDp));
@@ -194,12 +174,12 @@ final class Glass {
 
     /** A main answer: filled white with dark words. */
     static TextView main(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, Ui.modern ? 50 : 54, Ui.modern ? 15 : 16, click);
+        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, 56, 16, click);
     }
 
     /** The other main answer, and the secondary ones that matter: glass with white words. */
     static TextView glass(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, Ui.modern ? 46 : 54, Ui.modern ? 15 : 16, click);
+        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, 52, 15, click);
     }
 
     /** A secondary answer: a smaller glass pill. */
@@ -472,7 +452,7 @@ final class Glass {
         track.addView(knob, new FrameLayout.LayoutParams(h - 2 * pad, h - 2 * pad, Gravity.CENTER_VERTICAL));
         final Runnable paint = () -> {
             track.setBackground(shape(c, state[0] ? GREEN : FILL_HI, 0, 15));
-            knob.setBackground(shape(c, state[0] ? NAVY : 0xFFFFFFFF, 0, 15));
+            knob.setBackground(shape(c, state[0] ? NAVY : MUTE, 0, 15));
             knob.animate().translationX(state[0] ? w - h + pad : pad).setDuration(140).start();
         };
         track.setClickable(true);
@@ -602,7 +582,7 @@ final class Glass {
             for (int i = 0; i < items.size(); i++) {
                 TextView t = items.get(i);
                 boolean on = i == index;
-                t.setBackground(press(c, on ? WHITE : 0, 0, 22, RIPPLE));
+                t.setBackground(press(c, on ? MAIN : 0, 0, 22, RIPPLE));
                 t.setTextColor(on ? NAVY : SOFT);
             }
             if (notify && pick != null) pick.picked(index);
@@ -666,7 +646,7 @@ final class Glass {
                 boolean on = k == i;
                 TextView t = chips.get(k);
                 t.setTextColor(on ? NAVY : SOFT);
-                t.setBackground(press(c, on ? WHITE : FILL, on ? 0 : EDGE, 19, RIPPLE));
+                t.setBackground(press(c, on ? MAIN : FILL, on ? 0 : EDGE, 19, RIPPLE));
             }
         }
 

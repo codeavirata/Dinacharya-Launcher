@@ -1588,7 +1588,6 @@ This evening, {1}	هذا المساء، {1}
 Take the rest of today off?	أخذ بقية اليوم إجازة؟
 Take it off	خذ إجازة
 Could not take the rest of today off	تعذّر جعل اليوم إجازة
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	يومك إجازة، فلن يرنّ أي منبّه حتى تخطّط له مرة أخرى. هل تخطّط له الآن أم لاحقًا أم تتركه؟
 In 1 hour	بعد ساعة واحدة
 Ask me again	اسألني مرة أخرى
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	كان «{1}» سينتهي عند {2}. أنهِه الآن، فيبدأ «{3}» مبكرًا. وما زال ينتهي عند {4}، فيحصل على الوقت المتبقي.
@@ -2746,15 +2745,12 @@ Simple	بسيط
 A calm wallpaper and a quiet home screen.	خلفية هادئة وشاشة رئيسية هادئة.
 Calm wallpapers, free	خلفيات هادئة، مجانًا
 No schedule, no alarms, no reports	بلا جدول، بلا منبّهات، بلا تقارير
-All your apps one swipe up	كل تطبيقاتك بسحبة واحدة للأعلى
 Your day in slots, with alarms that ask.	يومك في فترات، مع منبّهات تسأل.
 Your whole day, live on the home screen	يومك كله، مباشرة على الشاشة الرئيسية
 Alarms that ask what you are doing	منبّهات تسأل عمّا تفعله
 A report on how each day went	تقرير عن كيف مرّ كل يوم
 Every alarm starts off. Nothing rings until you switch it on.	كل منبّه يبدأ مطفأً. لن يرنّ شيء حتى تشغّله.
 Choose a style	اختر أسلوبًا
-Continue with Simple	المتابعة بالوضع البسيط
-Continue with Routine	المتابعة بالروتين
 Choose a calm wallpaper	اختر خلفية هادئة
 You can change it any time in Settings.	يمكنك تغييرها في أي وقت من الإعدادات.
 Use this wallpaper	استخدم هذه الخلفية
@@ -2776,17 +2772,70 @@ Change wallpaper	تغيير الخلفية
 Swipe up for all your apps.	اسحب للأعلى لرؤية كل تطبيقاتك.
 Swipe down for your notifications.	اسحب للأسفل لرؤية إشعاراتك.
 Tap the time to come back here.	اضغط على الوقت للعودة إلى هنا.
-Hold anywhere for the launcher settings.	اضغط مطولًا في أي مكان لفتح إعدادات المشغّل.
 The Home button opens another launcher now. One tap puts Dinacharya back.	زر الشاشة الرئيسية يفتح الآن مشغّلًا آخر. لمسة واحدة تعيد Dinacharya.
 One more setting	إعداد آخر
 Style	الأسلوب
 Calm wallpapers for your home screen	خلفيات هادئة لشاشتك الرئيسية
-Switch to Simple?	التبديل إلى الوضع البسيط؟
-Switch to Routine?	التبديل إلى الروتين؟
 A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	خلفية هادئة وشاشة رئيسية هادئة. تُوضع المنبّهات والفترات وتقارير اليوم جانبًا ولا تُحذف: إذا عدت، سيكون روتينك كما تركته.
 Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	يومك في فترات، مع منبّهات تسأل وتقرير عن كيف مرّ. روتينك كما تركته. لا ترنّ المنبّهات إلا إذا شغّلتها.
-Switch to Simple	التبديل إلى الوضع البسيط
-Switch to Routine	التبديل إلى الروتين
-A strict slot or Monk mode is on. You can switch to Simple when it ends.	فترة صارمة أو وضع الراهب قيد التشغيل. يمكنك التبديل إلى الوضع البسيط عند انتهائه.
 Bring back your wallpaper	استعادة خلفيتك
 Set your wallpaper	تعيين خلفيتك
+Minimalist only	بسيط فقط
+Minimalist with routine	بسيط مع الروتين
+Your apps as plain names, no icons	تطبيقاتك كأسماء بسيطة، بلا أيقونات
+Switch to Minimalist only?	هل تريد التبديل إلى بسيط فقط؟
+Switch to Minimalist with routine?	هل تريد التبديل إلى بسيط مع الروتين؟
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	فترة صارمة أو وضع الراهب قيد التشغيل. يمكنك التبديل إلى “بسيط فقط” عند انتهائه.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	لن يرن أي منبه وستبقى شاشتك الرئيسية بسيطة حتى تخطط لليوم من جديد. هل تخطط له الآن أم لاحقًا أم تتركه؟
+Enjoy your day off. Your routine and alarms are back tomorrow.	استمتع بيوم إجازتك. سيعود روتينك ومنبهاتك غدًا.
+Tap a name to open the app. Hold it to change or rename it.	انقر على الاسم لفتح التطبيق. اضغط عليه مطولًا لتغييره أو إعادة تسميته.
+Hold an empty place for the launcher settings.	اضغط مطولًا على مكان فارغ لفتح إعدادات المشغّل.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	تطبيقاتك أسماء بسيطة على خلفية هادئة. اسحب للأعلى لرؤية كل التطبيقات.
+Home screen apps	تطبيقات الشاشة الرئيسية
+The names on your home screen	الأسماء على شاشتك الرئيسية
+Shown on your home screen on a day off	تظهر على شاشتك الرئيسية في يوم الإجازة
+Number of apps	عدد التطبيقات
+Position	الموضع
+Left	يسار
+Centre	وسط
+Right	يمين
+On the home screen, hold a name to change or rename it.	على الشاشة الرئيسية، اضغط مطولًا على الاسم لتغييره أو إعادة تسميته.
+Choose an app	اختر تطبيقًا
+Change app	تغيير التطبيق
+Leave it empty to use the app’s own name.	اتركه فارغًا لاستخدام اسم التطبيق الأصلي.
+Choose your look	اختر مظهرك
+Sunrise	شروق
+Clean	بسيط
+Twilight	شفق
+Your day as a sun crossing the sky	يومك كشمس تعبر السماء
+Plain and clear, like a calendar	بسيط وواضح، مثل التقويم
+Quiet teal light with a large clock	ضوء أزرق مخضر هادئ مع ساعة كبيرة
+The next theme	السمة التالية
+The theme before	السمة السابقة
+New themes	سمات جديدة
+See the themes	عرض السمات
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	لدى Dinacharya تصميم جديد بثلاث سمات: شروق وبسيط وشفق. تحل محل الألوان والخلفيات القديمة. أنت تستخدم شفق، وتبقى مجانية لك.
+Text size and the keyboard in the list of all apps	حجم النص ولوحة المفاتيح في قائمة كل التطبيقات
+Live preview	معاينة حية
+Day score	نتيجة اليوم
+Wake {1}	الاستيقاظ {1}
+Bed {1}	النوم {1}
+End {1}	النهاية {1}
+Bed	النوم
+End	النهاية
+Use Sunrise	استخدام شروق
+The Sunrise theme	سمة شروق
+Use Clean	استخدام بسيط
+The Clean theme	سمة بسيط
+Get Pro to use Clean	احصل على Pro لاستخدام بسيط
+Use Twilight	استخدام شفق
+The Twilight theme	سمة شفق
+Get Pro to use Twilight	احصل على Pro لاستخدام شفق
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	مجانًا: الشاشة الرئيسية والمنبّهات والمهام وتقرير اليوم وتطبيق واحد في الإيقاف المؤقت وتطبيق واحد مقفل. {1}يضيف Pro أهدافًا بمهامها الخاصة، وكل يوم محفوظ والتحليل الأعمق، ومزيدًا من الإيقافات المؤقتة والأقفال، ومزيدًا من الروتين، وكل السمات، وبلا إعلانات.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	اختر واحدة من ثلاث سمات، كل منها فاتحة أو داكنة أو تلقائية: شروق مجانية، ويضيف Pro بسيط وشفق. ويمكنك أيضًا تغيير الساعة ووقت الهاتف والتباعد. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. الإعداد: الإعدادات > السمة، والإعدادات > اللغة.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	تتضمن النسخة المجانية الشاشة الرئيسية والمنبّهات والمهام وتقرير اليوم وتطبيقًا واحدًا في الإيقاف المؤقت وتطبيقًا واحدًا مقفلًا، مع إعلان صغير في بعض شاشات لوحة التحكم. يزيل Pro الإعلانات ويفتح الأهداف وكل يوم محفوظ ومزيدًا من الإيقافات المؤقتة والأقفال والروتين الإضافي وكل السمات. عند عرضه، يمكنك تجربة Pro أولًا: شاهد بضعة مقاطع فيديو قصيرة فيُفتح كل ما في Pro ليوم. الإعداد: بطاقة Pro في أعلى الإعدادات.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	اختر واحدة من ثلاث سمات، كل منها فاتحة أو داكنة أو تلقائية: شروق مجانية، ويضيف Pro بسيط وشفق. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. يُبقي وضع المكتبة وقواعد الهدوء هاتفك صامتًا في الفترات التي تختارها. وتشرح الإعدادات > دليل الميزات كل ميزة وكيف تُضبط.
+Phone use {1}	استخدام الهاتف {1}
+Strict lock	قفل صارم
+Lock	قفل
+Mindful pause	وقفة واعية

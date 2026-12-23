@@ -28,6 +28,8 @@ public final class DayPass {
             LOOK_SUNSET = 12, LOOK_OCEAN = 13, LOOK_GRAPHITE = 14,
             ANALYSIS = 15,
             DAY_SKY = 16, DAY_SCENIC = 17;
+    /** The two Pro themes. They took the places of the two backgrounds, so a pass that is running on the day of the update opens them. */
+    public static final int THEME_CLEAN = DAY_SKY, THEME_TWILIGHT = DAY_SCENIC;
     public static final int FIRST = REPORT_DAYS, LAST = DAY_SCENIC;
     /** How many videos earn a pass. */
     public static final int VIDEOS = 3;
@@ -64,12 +66,12 @@ public final class DayPass {
             "strict locks",
             "weekday and weekend routines",
             "goals",
-            "the Sunset colour look",
-            "the Ocean colour look",
-            "the Graphite colour look",
+            "the Sunset sleep screen",
+            "the Ocean sleep screen",
+            "the colour looks",
             "the deeper analysis in Insights",
-            "the Day sky background",
-            "the Scenic background",
+            "the Clean theme",
+            "the Twilight theme",
     };
     private static final String[] TITLE = {
             "",
@@ -84,17 +86,17 @@ public final class DayPass {
             "Locks: strict",
             "Routines: weekday, weekend, exam day",
             "Goals: a goal for a slot, with its own to-dos",
-            "Looks: Sunset",
-            "Looks: Ocean",
-            "Looks: Graphite",
+            "Looks: Sunset sleep screen",
+            "Looks: Ocean sleep screen",
+            "Looks: colours",
             "Insights: slot analysis, habits, phone use in slots",
-            "Looks: Day sky background",
-            "Looks: Scenic background",
+            "Looks: Clean theme",
+            "Looks: Twilight theme",
     };
     private static final String[] SHORT = {
             "", "Saved days", "Week view", "More paused apps", "Strict pauses", "Daily limits", "Playful pauses",
-            "More locks", "More locked apps", "Strict locks", "Routines", "Goals", "Sunset look", "Ocean look", "Graphite look",
-            "Deeper analysis", "Day sky background", "Scenic background",
+            "More locks", "More locked apps", "Strict locks", "Routines", "Goals", "Sunset sleep screen", "Ocean sleep screen", "Colour looks",
+            "Deeper analysis", "Clean theme", "Twilight theme",
     };
     private static final String[] AREA_NAME = {"Insights", "Pauses", "Locks", "Routines", "Goals", "Looks"};
 

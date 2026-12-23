@@ -6,4 +6,10 @@
     <color name="icon_bg">#0B1F1D</color>
     <color name="ink">#10201E</color>
     <color name="muted">#587270</color>
+    <color name="ground_sunriselight">#FFFFE9DC</color>
+    <color name="ground_sunrisedark">#FF2A1526</color>
+    <color name="ground_cleanlight">#FFF8F9FE</color>
+    <color name="ground_cleandark">#FF111318</color>
+    <color name="ground_twilightlight">#FFF6FAF9</color>
+    <color name="ground_twilightdark">#FF0B1514</color>
 </resources>

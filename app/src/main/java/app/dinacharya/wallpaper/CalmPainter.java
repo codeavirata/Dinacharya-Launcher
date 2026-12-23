@@ -25,6 +25,20 @@ final class CalmPainter {
     private final Rect src = new Rect();
     private final Rect dst = new Rect();
 
+    /** Where the time stands: its base line as a part of the height, and the edge it keeps from the side as a part of the width. */
+    private static final float CLOCK_Y = 0.27f;
+    static final float SIDE = 0.078f;
+
+    /** The first pixel under the time and the date on a screen of this size: the app names begin below it. */
+    static float clockBottom(int w, int h) {
+        return h * CLOCK_Y + w * 0.11f;
+    }
+
+    /** Whether a touch at {@code y} is on the time or the date. */
+    static boolean onClock(float y, int w, int h) {
+        return y >= h * CLOCK_Y - w * 0.27f && y <= clockBottom(w, h) + w * 0.02f;
+    }
+
     private Bitmap bitmap;
     private String bitmapKey = "";
 
@@ -149,23 +163,26 @@ final class CalmPainter {
         String date = CalmClock.date(now, Store.zone(), Lang.locale());
         int ink = light ? 0xFFF6F3EC : 0xFF22303A;
         text.setColor(ink);
-        text.setTextAlign(Paint.Align.CENTER);
+        int align = LauncherStore.load(ctx).homeAlign;   // the clock stands in line with the app names under it
+        text.setTextAlign(align == LauncherConfig.ALIGN_LEFT ? Paint.Align.LEFT : align == LauncherConfig.ALIGN_RIGHT ? Paint.Align.RIGHT : Paint.Align.CENTER);
+        float side = w * SIDE;
+        float x = align == LauncherConfig.ALIGN_LEFT ? side : align == LauncherConfig.ALIGN_RIGHT ? w - side : w / 2f;
         if (light) text.setShadowLayer(w * 0.012f, 0, w * 0.004f, 0x40000000);
         else text.clearShadowLayer();
         text.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         float size = w * 0.27f;
         text.setTextSize(size);
         float width = text.measureText(time);
-        if (width > w * 0.86f) {   // a wide time on a narrow screen
-            size = size * (w * 0.86f) / width;
+        if (width > w * 0.84f) {   // a wide time on a narrow screen
+            size = size * (w * 0.84f) / width;
             text.setTextSize(size);
         }
-        float y = h * 0.27f;
-        c.drawText(time, w / 2f, y, text);
+        float y = h * CLOCK_Y;
+        c.drawText(time, x, y, text);
         text.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         text.setTextSize(w * 0.046f);
         text.setAlpha(light ? 220 : 200);
-        c.drawText(date, w / 2f, y + w * 0.085f, text);
+        c.drawText(date, x, y + w * 0.085f, text);
         text.clearShadowLayer();
         text.setAlpha(255);
     }

@@ -9,6 +9,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Build;
 import android.os.SystemClock;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
@@ -45,7 +46,7 @@ public class AlarmActivity extends LangActivity {
 
     @Override
     protected int look() {
-        return LOOK_NIGHT;
+        return LookStore.design(this) == Looks.CLEAN ? LOOK_NIGHT : LOOK_ROUTINE;   // Clean asks on a dark screen at any hour; the others follow the theme
     }
 
     private AlarmPlanner.Event ev;
@@ -149,17 +150,16 @@ public class AlarmActivity extends LangActivity {
         sv.addView(root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         Insets.pad(sv);
         setContentView(sv);
-        if (Ui.fluid) getWindow().setBackgroundDrawable(new FluidBackdrop(true));   // twilight and hills behind the question
+        getWindow().setBackgroundDrawable(new LookBackdrop(Ui.look, Ui.night));   // the quiet sky of the theme behind the question
 
         if (Ui.fluid) {   // "WAKE-UP ALARM · 05:30 AM": a frosted pill above the clock, only on the wake-up page
             wakePill = new LinearLayout(this);
             wakePill.setOrientation(LinearLayout.HORIZONTAL);
             wakePill.setGravity(Gravity.CENTER_VERTICAL);
             wakePill.setPadding(dp(14), dp(8), dp(16), dp(8));
-            wakePill.setBackground(Ui.box(this, 0x3D121E24, 0x26FFFFFF, 999));
+            wakePill.setBackground(Ui.box(this, Ui.SURFACE, 0, 999));
             wakePill.addView(new Glyph(this, Glyph.BELL, Ui.INK), new LinearLayout.LayoutParams(dp(16), dp(16)));
             wakePillText = Ui.label(this, "", 12, Ui.INK, true);
-            wakePillText.setLetterSpacing(0.08f);
             wakePillText.setFontFeatureSettings("tnum");
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             tp.leftMargin = dp(8);
@@ -172,7 +172,7 @@ public class AlarmActivity extends LangActivity {
         }
         bigClock = Ui.label(this, "", Ui.fluid ? 64 : 40, Ui.INK, true);
         if (Ui.fluid) {
-            bigClock.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
+            bigClock.setTypeface(Ui.head());
             bigClock.setFontFeatureSettings("tnum");
         }
         bigClock.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -330,6 +330,7 @@ public class AlarmActivity extends LangActivity {
 
     private void removePage() {
         if (slotPage == null) return;
+        getWindow().setBackgroundDrawable(new LookBackdrop(Ui.look, Ui.night));
         try {
             ViewGroup parent = (ViewGroup) slotPage.getParent();
             if (parent != null) parent.removeView(slotPage);
@@ -350,26 +351,29 @@ public class AlarmActivity extends LangActivity {
         body.removeAllViews();
         panels.clear();
         removePage();
-        final boolean night = true;
+        final boolean sunrise = Ui.look == Looks.SUNRISE, clean = Ui.look == Looks.CLEAN;
         slotPage = new FrameLayout(this);
-        slotPage.setBackground(Ui.fluid ? new FluidBackdrop(true) : Glass.ground(this, night, 0));
+        slotPage.setBackground(new LookBackdrop(Ui.look, Ui.night).bright().within(slotPage));
+        getWindow().setBackgroundDrawable(new LookBackdrop(Ui.look, Ui.night).bright());   // the same sky behind the bars of the phone
         slotPage.setClickable(true);
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
         sv.setVerticalScrollBarEnabled(false);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(26), dp(34), dp(26), dp(26));
+        col.setPadding(dp(24), dp(34), dp(24), dp(24));
         sv.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         slotPage.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(sv);
 
         int mins = Math.max(1, (int) ((ev.slotEndMs - ev.slotStartMs) / 60000L));
         String sub = "";
+        int kind = Routine.TASK;
         try {
             Routine day = base.forDay(LocalDate.parse(ev.day));
             if (ev.src >= 0 && ev.src < day.blocks.size()) {
                 Routine.Block sb = day.blocks.get(ev.src);
+                kind = sb.kind;
                 if (!sb.sub.isEmpty() && !Routine.isOther(sb.sub)) sub = sb.sub;
             }
         } catch (RuntimeException ignored) {
@@ -382,20 +386,51 @@ public class AlarmActivity extends LangActivity {
         final SlotActions.Skipped skip = slotKind && !strictStart ? SlotActions.whatSkipping(this, ev) : null;
 
         // The top: the time now and what this is, small; the slot itself in one card; what comes after it.
-        col.addView(Glass.display(this, clock(System.currentTimeMillis()), 46, Glass.WHITE));
-        col.addView(Glass.eyebrow(this, ev.kind == AlarmPlanner.START_AGAIN ? "You asked to start later"
-                : ev.firstOfDay ? "Your day starts" : "Starting now", Glass.MUTE), Ui.wide(this, 4));
-        LinearLayout hero = Glass.box(this);
-        TextView title = Glass.display(this, slotName(), 34, Glass.WHITE);
-        title.setLineSpacing(dp(2), 1f);
-        hero.addView(title);
-        hero.addView(Glass.text(this, clock(ev.slotStartMs) + " – " + clock(ev.slotEndMs) + "  ·  " + Routine.formatDuration(mins)
-                + (sub.isEmpty() ? "" : "  ·  " + sub), 15, Glass.SOFT, false), Ui.wide(this, 8));
-        if (skip != null && (skip.nextIsSleep || !skip.nextTitle.isEmpty())) {
-            hero.addView(Glass.text(this, skip.nextIsSleep ? Lang.tr("Then: sleep") : Lang.tr("Then") + ": " + skip.nextTitle,
-                    13.5f, Glass.MUTE, false), Ui.wide(this, 6));
+        TextView why = Glass.text(this, ev.kind == AlarmPlanner.START_AGAIN ? "You asked to start later"
+                : ev.firstOfDay ? "Your day starts" : "Starting now", 15, Glass.WHITE, true);
+        why.setGravity(Gravity.CENTER);
+        if (!sunrise && !clean) {   // Twilight: a small pill over the clock
+            why.setPadding(dp(16), dp(8), dp(16), dp(8));
+            why.setBackground(Ui.box(this, Ui.SURFACE, 0, 999));
         }
-        col.addView(hero, Ui.wide(this, 16));
+        LinearLayout.LayoutParams wl = Ui.wrap(this, 0);
+        wl.gravity = Gravity.CENTER_HORIZONTAL;
+        col.addView(why, wl);
+        TextView time = Glass.display(this, "", clean ? 76 : 66, Glass.WHITE);
+        time.setText(bigTime());
+        time.setGravity(Gravity.CENTER);
+        time.setSingleLine(true);
+        col.addView(time, Ui.wide(this, 10));
+        // Clean: the slot on a block in the colour of its kind, as in the calendar; Twilight: on a card; Sunrise: plain words on the sky
+        LinearLayout hero = Glass.box(this);
+        int ink = Glass.WHITE, soft = Glass.MUTE;
+        if (sunrise) {
+            hero.setBackground(null);
+            hero.setPadding(0, 0, 0, 0);
+            soft = Glass.WHITE;
+        } else if (clean) {
+            Looks.Tok day = Looks.tok(Looks.CLEAN, false);
+            hero.setBackground(Ui.box(this, Looks.block(day, kind), 0, 28));
+            hero.setPadding(dp(20), dp(18), dp(20), dp(18));
+            ink = soft = day.ink;
+        } else {
+            hero.setBackground(Ui.box(this, Ui.SURFACE, 0, 28));
+            hero.setPadding(dp(20), dp(18), dp(20), dp(18));
+        }
+        TextView title = Glass.display(this, slotName(), 32, ink);
+        title.setLineSpacing(dp(2), 1f);
+        if (sunrise || clean) title.setGravity(Gravity.CENTER);
+        hero.addView(title, Ui.wide(this, 0));
+        TextView when = Glass.text(this, clock(ev.slotStartMs) + " \u2013 " + clock(ev.slotEndMs) + "  \u00B7  " + Routine.formatDuration(mins)
+                + (sub.isEmpty() ? "" : "  \u00B7  " + sub), 15, soft, false);
+        if (sunrise || clean) when.setGravity(Gravity.CENTER);
+        hero.addView(when, Ui.wide(this, 8));
+        if (skip != null && (skip.nextIsSleep || !skip.nextTitle.isEmpty())) {
+            TextView then = Glass.text(this, skip.nextIsSleep ? Lang.tr("Then: sleep") : Lang.tr("Then") + ": " + skip.nextTitle, 14, soft, false);
+            if (sunrise || clean) then.setGravity(Gravity.CENTER);
+            hero.addView(then, Ui.wide(this, 6));
+        }
+        col.addView(hero, Ui.wide(this, 18));
         String note = slotNote();
         if (!note.isEmpty()) {
             LinearLayout nb = Glass.box(this);
@@ -421,34 +456,25 @@ public class AlarmActivity extends LangActivity {
             }), Ui.wide(this, 12));
             col.addView(mb, Ui.wide(this, 10));
         }
-        View spacer = new View(this);
-        col.addView(spacer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
         final SlotActions.Prev prev = ev.kind == AlarmPlanner.SLOT && fit >= SlotPlay.STEP && !strictStart ? SlotActions.previous(this, ev) : null;
-        java.util.List<View> mains = new java.util.ArrayList<>();
-        mains.add(Glass.main(this, "Start", v -> {
+        View.OnClickListener start = v -> {
             silence();
             SlotActions.startNow(this, ev);
             done(null);
             ZenGate.check(this);   // a slot held by Zen Space: the question comes next
-        }));
-        if (prev != null) {
-            mains.add(Glass.glass(this, "Continue", v -> {
-                silence();
-                SlotSheets.continueSheet(this, prev.title, ev.title, SlotPlay.DEFAULT_CONTINUE, fit, m -> {
-                    long until = SlotActions.continuePrevious(this, ev, prev, m);
-                    done("I will ask again at " + clock(until));
-                });
-            }));
-        }
-        col.addView(Glass.row(this, 12, mains.toArray(new View[0])), Ui.wide(this, 22));
-
-        Glass.Flow more = new Glass.Flow(this, 10);
-        if (strictStart) {
-            col.addView(Glass.eyebrow(this, Strict.note(this, ev.slotEndMs), Glass.FAINT), Ui.wide(this, 4));
-        }
+        };
+        View.OnClickListener carryOn = v -> {
+            silence();
+            SlotSheets.continueSheet(this, prev.title, ev.title, SlotPlay.DEFAULT_CONTINUE, fit, m -> {
+                long until = SlotActions.continuePrevious(this, ev, prev, m);
+                done("I will ask again at " + clock(until));
+            });
+        };
+        // the smaller answers, which matter as much
+        java.util.List<View> more = new java.util.ArrayList<>();
+        if (sunrise && prev != null) more.add(answer("Continue", carryOn));
         if (!strictStart && fit >= SlotPlay.STEP) {
-            more.addView(Glass.chip(this, "Break first", v -> {
+            more.add(answer("Break first", v -> {
                 silence();
                 SlotSheets.restFirstSheet(this, ev.title, SlotPlay.DEFAULT_START_DELAY, fit, m -> {
                     long until = SlotActions.startAfter(this, ev, m);
@@ -456,20 +482,102 @@ public class AlarmActivity extends LangActivity {
                 });
             }));
         }
-        if (!strictStart) more.addView(Glass.chip(this, "Change plan", v -> {
+        if (!strictStart) more.add(answer("Change plan", v -> {
             silence();
             askChange();
         }));
-        if (skip != null) more.addView(Glass.chip(this, "Skip", v -> {
+        if (skip != null) more.add(answer("Skip", v -> {
             silence();
             askSkip(skip);
         }));
-        col.addView(more, Ui.wide(this, 16));
+
+        if (sunrise) {   // Start is the sun itself, in the middle of the sky
+            addGrow(col);
+            LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(dp(236), dp(236));
+            sl.gravity = Gravity.CENTER_HORIZONTAL;
+            sl.topMargin = dp(12);
+            sl.bottomMargin = dp(12);
+            col.addView(sun(start), sl);
+            addGrow(col);
+        } else {
+            addGrow(col);
+            TextView go = Glass.pill(this, "Start", Glass.NAVY, Glass.MAIN, 0, Glass.RIPPLE_MAIN, clean ? 88 : 60, clean ? 22 : 17, start);
+            TextView on = prev == null ? null : Glass.pill(this, "Continue", Ui.INK, Ui.TONAL, 0, Glass.RIPPLE, clean ? 68 : 60, clean ? 18 : 17, carryOn);
+            if (clean) {
+                col.addView(go, Ui.wide(this, 22));
+                if (on != null) col.addView(on, Ui.wide(this, 8));
+            } else {
+                col.addView(on == null ? Glass.row(this, 10, go) : Glass.row(this, 10, go, on), Ui.wide(this, 22));
+            }
+        }
+        if (strictStart) {
+            TextView held = Glass.text(this, Strict.note(this, ev.slotEndMs), 14, Glass.WHITE, true);
+            held.setGravity(Gravity.CENTER);
+            col.addView(held, Ui.wide(this, 14));
+        }
+        int across = sunrise ? 2 : 3;   // two wide pills in a line under the sun, three smaller ones in the others
+        for (int i = 0; i < more.size(); i += across) {
+            java.util.List<View> line = more.subList(i, Math.min(more.size(), i + across));
+            col.addView(Glass.row(this, 8, line.toArray(new View[0])), Ui.wide(this, i == 0 ? 12 : 8));
+        }
 
         ViewGroup root = findViewById(android.R.id.content);
         root.addView(slotPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        Insets.bars(this, false);
+        Insets.bars(this, !Ui.night);
         Lang.watch(slotPage);
+    }
+
+    /** The time in large digits, with AM or PM small beside them. */
+    private CharSequence bigTime() {
+        String s = clock(System.currentTimeMillis());
+        int sp = s.indexOf(' ');
+        if (sp < 0) return s;
+        android.text.SpannableString t = new android.text.SpannableString(s);
+        t.setSpan(new android.text.style.RelativeSizeSpan(0.34f), sp, s.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return t;
+    }
+
+    /** Room that takes what is left over, so the answers stay within reach of the thumb. */
+    private void addGrow(LinearLayout col) {
+        col.addView(new View(this), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+    }
+
+    /** One of the smaller answers on the slot page. */
+    private TextView answer(String s, View.OnClickListener click) {
+        boolean lined = Ui.look == Looks.TWILIGHT;
+        TextView t = Glass.pill(this, s, Ui.INK, lined ? 0 : Ui.SURFACE, lined ? DaySky.alpha(Ui.INK, 0.4f) : 0, Glass.RIPPLE, 56, 15, click);
+        t.setPadding(dp(10), 0, dp(10), 0);
+        t.setMaxLines(2);
+        return t;
+    }
+
+    /** The Start button of Sunrise: a sun with two soft rings of light. */
+    private View sun(View.OnClickListener click) {
+        FrameLayout sky = new FrameLayout(this);
+        int core = Ui.night ? 0xFFFFC27A : 0xFFFFE38A;
+        int[] size = {236, 204, 168};
+        float[] strength = {0.25f, 0.4f, 1f};
+        View last = null;
+        for (int i = 0; i < size.length; i++) {
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            g.setColor(DaySky.alpha(core, strength[i]));
+            last = i < 2 ? new View(this) : new LinearLayout(this);
+            last.setBackground(i < 2 ? g : new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x333A1D33), g, null));
+            sky.addView(last, new FrameLayout.LayoutParams(dp(size[i]), dp(size[i]), Gravity.CENTER));
+        }
+        LinearLayout disc = (LinearLayout) last;
+        disc.setOrientation(LinearLayout.VERTICAL);
+        disc.setGravity(Gravity.CENTER);
+        disc.addView(new Glyph(this, Glyph.SUNRISE, 0xFF3A1D33), new LinearLayout.LayoutParams(dp(34), dp(34)));
+        TextView word = Glass.display(this, "Start", 26, 0xFF3A1D33);
+        word.setGravity(Gravity.CENTER);
+        disc.addView(word, Ui.wide(this, 6));
+        disc.setClickable(true);
+        disc.setFocusable(true);
+        disc.setContentDescription(Lang.tr("Start"));
+        disc.setOnClickListener(click);
+        return sky;
     }
 
     /** An earlier slot of today whose alarm rang and was not answered. */
@@ -720,7 +828,7 @@ public class AlarmActivity extends LangActivity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(16), dp(16), dp(16), dp(10));
-        card.setBackground(Ui.fluid ? Ui.box(this, 0xB8121E24, 0x26FFFFFF, 20) : Ui.box(this, Ui.AMBER_SOFT, Ui.LINE, 16));
+        card.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
         final TextView q = Ui.label(this, "", 18, Ui.INK, true);
         q.setGravity(Gravity.CENTER);
         q.setLineSpacing(0, 1.15f);
@@ -753,7 +861,7 @@ public class AlarmActivity extends LangActivity {
         if (base.quoteLine().isEmpty()) {
             if (Ui.fluid) {   // a hairline, then "↻ Another quote"
                 View rule = new View(this);
-                rule.setBackgroundColor(0x26FFFFFF);
+                rule.setBackgroundColor(Ui.LINE);
                 card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
                 ((LinearLayout.LayoutParams) rule.getLayoutParams()).topMargin = dp(12);
                 more.setText("\u21BB  " + Tr.t("Another quote"));
@@ -801,7 +909,7 @@ public class AlarmActivity extends LangActivity {
     /** The wake-up page of Fluid Horizon: the pill, the clock, the slot, the quote, then Start my day with Delay and Take the day off beside each other. */
     private void showWakeUpFluid() {
         wakePill.setVisibility(View.VISIBLE);
-        wakePillText.setText(Tr.t("WAKE-UP ALARM") + " \u00B7 " + clock(ev.slotStartMs).toUpperCase(java.util.Locale.ROOT));
+        wakePillText.setText(Tr.t("Wake-up alarm") + " \u00B7 " + clock(ev.slotStartMs));
         titleView.setText(slotName());
         long mins = Math.max(0, (ev.slotEndMs - ev.slotStartMs) / 60000L);
         subView.setText(clock(ev.slotStartMs) + " \u2013 " + clock(ev.slotEndMs) + "  \u00B7  " + Routine.formatDuration((int) mins));
@@ -822,7 +930,7 @@ public class AlarmActivity extends LangActivity {
         final LinearLayout stepBox = new LinearLayout(this);
         stepBox.setOrientation(LinearLayout.VERTICAL);
         stepBox.setPadding(dp(14), dp(12), dp(14), dp(14));
-        stepBox.setBackground(Ui.box(this, 0xB8121E24, 0x26FFFFFF, 16));
+        stepBox.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, 20));
         stepBox.setVisibility(View.GONE);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -850,7 +958,7 @@ public class AlarmActivity extends LangActivity {
         LinearLayout p = new LinearLayout(this);
         p.setOrientation(LinearLayout.HORIZONTAL);
         p.setGravity(Gravity.CENTER);
-        p.setBackground(Ui.box(this, 0x3D121E24, 0x26FFFFFF, 999));
+        p.setBackground(Ui.box(this, Ui.SURFACE, 0, 999));
         p.setClickable(true);
         p.setOnClickListener(click);
         p.addView(new Glyph(this, glyph, Ui.INK), new LinearLayout.LayoutParams(dp(18), dp(18)));

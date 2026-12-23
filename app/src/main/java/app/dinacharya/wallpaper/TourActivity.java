@@ -65,7 +65,7 @@ public class TourActivity extends LangActivity {
             "Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.",
             "A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.",
             "Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.",
-            "Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.",
+            "Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.",
             "",
             "The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.",
             "A feature you chose that still needs a setting is listed here. You can finish it now or come back from Settings.",
@@ -92,8 +92,8 @@ public class TourActivity extends LangActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
-        Ui.nightNow(this);   // tells whether Fluid Horizon is in use
-        TEAL = Ui.fluid ? 0xFF2DD4BF : 0xFFFFC66B;
+        Ui.nightNow(this);   // tells which theme is in use
+        TEAL = Looks.tok(Ui.look, true).accent;
         Ui.screen(this, true);   // night glass
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -291,7 +291,7 @@ public class TourActivity extends LangActivity {
         return "Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. "
                 + pay
                 + "It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, "
-                + "every colour look, and no ads."
+                + "every theme, and no ads."
                 + (VideoPass.offered(this) ? " Or watch " + VideoProgress.NEED + " short videos and everything in Pro is open for a day. "
                 + "What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side." : "");
     }

@@ -13,7 +13,7 @@ import android.widget.TextView;
 /**
  * "Choose your style": the first thing after the welcome. Simple (a calm wallpaper and a quiet home screen) and Routine (the day in slots,
  * with alarms that ask) are shown side by side, with nothing chosen for the person, and both start with every alarm off.
- * Simple goes on to pick a wallpaper; Routine goes on to the setup as it has always been.
+ * Both go on to pick a theme; then Simple picks a wallpaper and Routine goes on to the setup as it has always been.
  */
 public class ChooseActivity extends LangActivity {
     private int picked = -1;
@@ -30,8 +30,7 @@ public class ChooseActivity extends LangActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
-        Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
-        Ui.screen(this, !Ui.fluid);
+        Ui.screen(this, Ui.nightNow(this));
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -48,10 +47,10 @@ public class ChooseActivity extends LangActivity {
         col.addView(Ui.label(this, "Pick one. You can switch any time in Settings, and nothing is deleted when you do.", 15, Ui.MUTED, false),
                 Ui.wide(this, 8));
 
-        addCard(col, AppMode.SIMPLE, Glyph.SUNRISE, "Simple",
+        addCard(col, AppMode.SIMPLE, Glyph.SUNRISE, AppMode.title(AppMode.SIMPLE),
                 "A calm wallpaper and a quiet home screen.",
-                new String[]{"Calm wallpapers, free", "No schedule, no alarms, no reports", "All your apps one swipe up"});
-        addCard(col, AppMode.ROUTINE, Glyph.ROUTINE, "Routine",
+                new String[]{"Calm wallpapers, free", "No schedule, no alarms, no reports", "Your apps as plain names, no icons"});
+        addCard(col, AppMode.ROUTINE, Glyph.ROUTINE, AppMode.title(AppMode.ROUTINE),
                 "Your day in slots, with alarms that ask.",
                 new String[]{"Your whole day, live on the home screen", "Alarms that ask what you are doing", "A report on how each day went"});
 
@@ -83,8 +82,7 @@ public class ChooseActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Ui.nightNow(this);
-        Ui.mode(!Ui.fluid);
+        Ui.mode(Ui.nightNow(this));
     }
 
     private void addCard(LinearLayout col, final int mode, int icon, String name, String line, String[] points) {
@@ -142,18 +140,14 @@ public class ChooseActivity extends LangActivity {
         paint(1, mode == AppMode.ROUTINE);
         go.setEnabled(true);
         go.setAlpha(1f);
-        go.setText(Lang.tr(mode == AppMode.SIMPLE ? "Continue with Simple" : "Continue with Routine"));
+        go.setText(Lang.tr("Continue"));
     }
 
     private void next() {
         if (picked < 0) return;
         try {
             Modes.set(this, picked);
-            if (picked == AppMode.SIMPLE) {
-                startActivity(new Intent(this, CalmGalleryActivity.class).putExtra(CalmGalleryActivity.EXTRA_SETUP, true));
-            } else {
-                startActivity(new Intent(this, SetupActivity.class));
-            }
+            startActivity(new Intent(this, ThemeActivity.class).putExtra(ThemeActivity.EXTRA_SETUP, true));   // then the wallpaper, or the setup
             finish();
         } catch (RuntimeException e) {
             CrashLog.note(this, "choose style", e);

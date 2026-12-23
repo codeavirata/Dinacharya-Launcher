@@ -157,10 +157,9 @@ final class RoutineSheets {
         }
     }
 
-    /** The five kind colours of the look the routine is set to (task, rest, meal, personal, sleep). */
+    /** The five kind colours of the theme (task, rest, meal, personal, sleep). */
     static int[] kindColors(Routine r) {
-        int[] s = PosterRenderer.swatch(r.palette, Ui.night);
-        return new int[]{s[3], s[4], s[5], s[6], s[7]};
+        return Ui.T.kinds;
     }
 
     // ------------------------------------------------------------------ the top of the tab

@@ -166,8 +166,7 @@ final class RoutinePage extends Page {
     }
 
     private int kindColor(int kind) {
-        int[] c = PosterRenderer.swatch(main().palette, false);
-        return c[3 + Math.max(0, Math.min(Routine.SLEEP, kind))];
+        return Ui.T.kinds[Math.max(0, Math.min(Routine.SLEEP, kind))];
     }
 
     private static String nameOf(Routine.Block b) {
@@ -188,7 +187,7 @@ final class RoutinePage extends Page {
         t.setSingleLine(true);
         t.setPadding(dp(14), dp(9), dp(14), dp(9));
         if (Ui.modern) {   // Fluid Horizon: the routine that is on is the solid main pill, the others a hairline pill
-            t.setBackground(on ? Ui.pressable(a, Ui.BTN, 0, 22, 0x40808080) : Ui.pressable(a, 0x00FFFFFF, Ui.LINE, 22, Ui.RIPPLE));
+            t.setBackground(on ? Ui.pressable(a, Ui.BTN, 0, 22, DaySky.alpha(Ui.BTN_INK, 0.24f)) : Ui.pressable(a, 0x00FFFFFF, Ui.LINE, 22, Ui.RIPPLE));
             t.setOnClickListener(click);
             return t;
         }
@@ -867,7 +866,7 @@ final class RoutinePage extends Page {
             fluidTotal.setText((tot / 60) + "h " + String.format(java.util.Locale.ROOT, "%02d", tot % 60) + "m");
             boolean full = tot == 1440;
             fluidTotal.setTextColor(full ? Ui.TEAL_DARK : Ui.AMBER);
-            fluidTotal.setBackground(Ui.box(a, full ? Ui.ACCENT_SOFT : (Ui.night ? 0x26F59E0B : 0xFFFEF3C7), 0, 999));
+            fluidTotal.setBackground(Ui.box(a, full ? Ui.ACCENT_SOFT : Ui.AMBER_SOFT, 0, 999));
         }
         refreshAllot(r);
         updateTimes(sc);
@@ -979,7 +978,7 @@ final class RoutinePage extends Page {
         Routine m = main();
         for (int k = 0; k < Routine.KIND_NAMES.length; k++) {
             final int kind = k;
-            typesBox.addView(label(Routine.KIND_NAMES[k], 13, kindColor(k), true), wrap(k == 0 ? 6 : 14));
+            typesBox.addView(label(Routine.KIND_NAMES[k], 13, Looks.kindInk(Ui.T, k), true), wrap(k == 0 ? 6 : 14));
             HorizontalScrollView hs = new HorizontalScrollView(a);
             hs.setHorizontalScrollBarEnabled(false);
             LinearLayout chips = row();
@@ -1354,14 +1353,17 @@ final class RoutinePage extends Page {
     private View buildRowFluid(final Routine r, final int index) {
         final Routine.Block b = r.blocks.get(index);
         LinearLayout card = column();
-        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 16));
+        // Sunrise and Clean: the whole row in the colour of its kind. Twilight: a plain card, with a dot in that colour.
+        final boolean coloured = Ui.look != Looks.TWILIGHT;
+        final int quiet = coloured ? Ui.INK : Ui.MUTED;
+        card.setBackground(Ui.box(a, Looks.row(Ui.look, Ui.T, b.kind), 0, Ui.look == Looks.SUNRISE ? 24 : 16));
         if (index == 0) a.mark("firstslot", card);   // for the guided walkthrough
 
         LinearLayout line = row();
         line.setGravity(Gravity.CENTER_VERTICAL);
         line.setPadding(dp(2), dp(6), dp(6), dp(6));
         line.setMinimumHeight(dp(64));
-        Grip grip = new Grip(a, Ui.MUTED);
+        Grip grip = new Grip(a, quiet);
         grip.setContentDescription("Drag to move this slot");
         grip.setOnTouchListener((v, e) -> {
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN && v.getParent() != null) {
@@ -1375,15 +1377,15 @@ final class RoutinePage extends Page {
         dot.setBackground(Ui.box(a, kindColor(b.kind), 0, 6));
         LinearLayout.LayoutParams dotP = new LinearLayout.LayoutParams(dp(10), dp(10));
         dotP.rightMargin = dp(8);
-        line.addView(dot, dotP);
+        if (!coloured) line.addView(dot, dotP);
 
         LinearLayout words = column();
         EditText title = titleField(b);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         title.setPadding(0, dp(4), dp(4), 0);
         words.addView(title, new LinearLayout.LayoutParams(MATCH, WRAP));
-        final TextView meta = label("", 12, Ui.MUTED, false);
+        final TextView meta = label("", 13, quiet, false);
         meta.setSingleLine(true);
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         meta.setFontFeatureSettings("tnum");
@@ -1413,13 +1415,13 @@ final class RoutinePage extends Page {
         swp.leftMargin = dp(6);
         line.addView(alarm, swp);
 
-        final Glyph chev = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
+        final Glyph chev = new Glyph(a, Glyph.CHEVRON_DOWN, quiet);
         chev.setPadding(dp(8), dp(8), dp(8), dp(8));
         line.addView(chev, new LinearLayout.LayoutParams(dp(40), dp(44)));
         card.addView(line, new LinearLayout.LayoutParams(MATCH, WRAP));
 
         if (b.note != null && !b.note.trim().isEmpty()) {
-            TextView note = label("📝  " + b.note.trim(), 13, Ui.MUTED, false);
+            TextView note = label("📝  " + b.note.trim(), 13, quiet, false);
             note.setMaxLines(3);
             note.setPadding(dp(44), dp(0), dp(14), dp(8));
             note.setOnClickListener(v -> askNote(b));

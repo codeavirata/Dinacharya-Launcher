@@ -111,6 +111,10 @@ public class LauncherActivity extends LangActivity {
     private FrameLayout root;
     private LinearLayout home;
     private TextView defaultPill;
+    /** The app names of the minimalist home screen, or null while the home screen shows the day. */
+    private LinearLayout names;
+    /** Whether the home screen was built as the minimalist one (it is built again when a day off begins or ends). */
+    private boolean quiet;
     private Now now = new Now();
     /**
      * The day poster the launcher draws itself. It shows only while the Dinacharya Minimalist Launcher live wallpaper is not the phone's
@@ -179,6 +183,7 @@ public class LauncherActivity extends LangActivity {
             try {
                 settlePass();
                 refreshNow();
+                if (overlayKind == NONE && quiet != Modes.quietHome(LauncherActivity.this)) buildScreen();   // the day off is over, or has begun
             } catch (RuntimeException e) {
                 CrashLog.note(LauncherActivity.this, "home screen tick", e);
             }
@@ -470,9 +475,9 @@ public class LauncherActivity extends LangActivity {
     }
 
     /** A small label that stays readable on the poster, light or dark: white words on a soft dark pill. */
-    /** The edge of the little buttons on the home screen: teal in Fluid Horizon, amber in the other looks. */
+    /** The edge of the little buttons on the home screen: the accent of the theme. */
     private int pillAccent() {
-        return DaySky.isFluid(DayBackground.effective(this)) ? 0xFF2DD4BF : 0xFFFFC66B;
+        return Looks.tok(th.design, true).accent;
     }
 
     private TextView chip(String s, float sp, int stroke) {
@@ -494,7 +499,10 @@ public class LauncherActivity extends LangActivity {
         int side = dp(28);
         // Small and low, so the poster stays visible: the day fills the screen down to its last slot.
         home.setPadding(side, dp(24), side, dp(6));
-        home.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
+        quiet = Modes.quietHome(this);
+        names = null;
+        if (quiet) buildNames();
+        else home.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
         wallPill = chip("Bring back your day wallpaper", 13, pillAccent());
         wallPill.setPadding(dp(16), dp(9), dp(16), dp(9));
@@ -529,6 +537,196 @@ public class LauncherActivity extends LangActivity {
 
         root.addView(home, 1, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(home);
+    }
+
+    // ------------------------------------------------------------------ the names on the minimalist home screen
+
+    /** The app names under the time: plain words, no icons. They stand low, within reach of the thumb, and never over the time. */
+    private void buildNames() {
+        names = new LinearLayout(this);
+        names.setOrientation(LinearLayout.VERTICAL);
+        int side = cfg.homeAlign == LauncherConfig.ALIGN_RIGHT ? Gravity.RIGHT
+                : cfg.homeAlign == LauncherConfig.ALIGN_CENTRE ? Gravity.CENTER_HORIZONTAL : Gravity.LEFT;
+        names.setGravity(Gravity.BOTTOM | side);
+        final LinearLayout col = names;
+        col.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (b - t != ob - ot || r - l != or - ol) col.post(() -> fitNames(col));
+        });
+        home.addView(names, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        fillFirstNames();
+        fillNames();
+    }
+
+    private void fillNames() {
+        if (names == null) return;
+        names.removeAllViews();
+        boolean light = CalmStore.light(this);
+        int ink = light ? 0xFFF6F3EC : 0xFF22303A;
+        for (int i = 0; i < cfg.homeCount; i++) {
+            final int place = i;
+            final LauncherConfig.HomeApp h = cfg.homeApps[i];
+            TextView t = text(nameOn(h), LauncherConfig.textSp(cfg.size), ink, true);
+            Lang.keep(t);   // an app's name stays as the phone, or the person, gives it
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            t.setGravity(Gravity.CENTER_VERTICAL);
+            t.setMinWidth(dp(96));
+            if (cfg.homeAlign == LauncherConfig.ALIGN_RIGHT) t.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
+            else if (cfg.homeAlign == LauncherConfig.ALIGN_CENTRE) t.setGravity(Gravity.CENTER);
+            if (h.key.isEmpty()) t.setAlpha(0.75f);
+            t.setShadowLayer(dp(light ? 4 : 8), 0, 0, light ? 0x66000000 : 0xB3FFFFFF);   // reads on hills and pictures too
+            t.setOnClickListener(v -> {
+                if (h.key.isEmpty()) pickName(place);
+                else openName(h);
+            });
+            t.setOnLongClickListener(v -> {
+                nameMenu(place);
+                return true;
+            });
+            names.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(LauncherConfig.HOME_ROW_MAX_DP)));
+        }
+        fitNames(names);
+    }
+
+    /** Gives the names the height there is under the time: roomy rows for a few, closer ones for many or on a small screen. */
+    private void fitNames(LinearLayout col) {
+        if (col != names || root == null || col.getHeight() <= 0 || root.getHeight() <= 0) return;
+        int n = col.getChildCount();
+        if (n == 0) return;
+        int[] at = new int[2];
+        int[] base = new int[2];
+        col.getLocationInWindow(at);
+        root.getLocationInWindow(base);
+        float top = CalmPainter.clockBottom(root.getWidth(), root.getHeight()) + dp(16) - (at[1] - base[1]);
+        int room = col.getHeight() - Math.max(0, Math.round(top));
+        int below = Math.round(root.getHeight() * 0.12f);
+        int row = LauncherConfig.homeRow(room, below, n, dp(48), dp(LauncherConfig.HOME_ROW_MAX_DP));
+        int pad = Math.max(0, Math.min(below, room - row * n));
+        int edge = Math.max(0, Math.round(root.getWidth() * CalmPainter.SIDE) - dp(28));   // in line with the time, which keeps a part of the width
+        if (col.getPaddingBottom() != pad || col.getPaddingLeft() != edge) col.setPadding(edge, 0, edge, pad);
+        float px = Math.min(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LauncherConfig.textSp(cfg.size), getResources().getDisplayMetrics()), row * 0.62f);
+        for (int i = 0; i < n; i++) {
+            TextView t = (TextView) col.getChildAt(i);
+            t.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
+            ViewGroup.LayoutParams lp = t.getLayoutParams();
+            if (lp.height != row) {
+                lp.height = row;
+                t.setLayoutParams(lp);
+            }
+        }
+    }
+
+    /** What stands in a place: the name the person gave, or the app's own. */
+    private String nameOn(LauncherConfig.HomeApp h) {
+        if (h.key.isEmpty()) return Lang.tr("Choose an app");
+        if (!h.name.isEmpty()) return h.name;
+        if (AppKey.isAction(h.key)) return Lang.tr(AppKey.actionName(h.key));
+        AppEntry e = byKey.get(h.key);
+        return e != null ? e.shown() : h.label.isEmpty() ? AppKey.pkg(h.key) : h.label;
+    }
+
+    private void openName(LauncherConfig.HomeApp h) {
+        if (!AppKey.isAction(h.key) && !byKey.containsKey(h.key)) {
+            Lang.toast(this, "That app could not be opened.", Toast.LENGTH_SHORT).show();
+            loadApps();
+            return;
+        }
+        runAction(h.key);   // the same way as from the list: its pause or its lock still comes first
+    }
+
+    /** The first time: the phone, the messages, the camera and the browser, as far as the phone names them. Never done twice. */
+    private void fillFirstNames() {
+        if (cfg.homeReady || byKey.isEmpty()) return;
+        String sms = null;
+        String web = null;
+        try {
+            sms = android.provider.Telephony.Sms.getDefaultSmsPackage(this);
+            android.content.pm.ResolveInfo ri = getPackageManager().resolveActivity(
+                    new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://example.com")), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+            if (ri != null && ri.activityInfo != null) web = ri.activityInfo.packageName;
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "first home names", e);
+        }
+        cfg.setHomeApp(0, AppKey.PHONE, "Phone");
+        AppEntry m = mainApp(sms);
+        if (m != null) cfg.setHomeApp(1, m.key, m.label);
+        cfg.setHomeApp(2, AppKey.CAMERA, "Camera");
+        AppEntry b = mainApp(web);
+        if (b != null) cfg.setHomeApp(3, b.key, b.label);
+        LauncherStore.save(this, cfg);
+    }
+
+    private AppEntry mainApp(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return null;
+        for (AppEntry e : apps) if (pkg.equals(e.pkg) && !e.work && !cfg.hidden.contains(e.key)) return e;
+        return null;
+    }
+
+    /** What holding a name offers. */
+    private void nameMenu(final int place) {
+        final LauncherConfig.HomeApp h = cfg.homeApps[place];
+        if (h.key.isEmpty()) {
+            pickName(place);
+            return;
+        }
+        menu = new DBuilder(this, th.dialog())
+                .setTitle(nameOn(h))
+                .setItems(new String[]{"Change app", "Rename"}, (d, which) -> {
+                    if (which == 0) pickName(place);
+                    else renameName(place);
+                })
+                .show();
+    }
+
+    private void pickName(final int place) {
+        List<AppEntry> list = new ArrayList<>();
+        for (AppEntry e : apps) if (!cfg.hidden.contains(e.key)) list.add(e);
+        AppPicker.show(this, th.dialog(), "Choose an app", list, new String[]{"Nothing", "Camera", "Phone"},
+                new String[]{"", AppKey.CAMERA, AppKey.PHONE}, key -> {
+                    AppEntry e = byKey.get(key);
+                    cfg.setHomeApp(place, key, e != null ? e.shown() : AppKey.actionName(key));
+                    LauncherStore.save(this, cfg);
+                    fillNames();
+                });
+    }
+
+    private void renameName(final int place) {
+        final LauncherConfig.HomeApp h = cfg.homeApps[place];
+        android.app.AlertDialog.Builder b = new DBuilder(this, th.dialog());
+        final EditText field = new EditText(b.getContext());
+        field.setSingleLine(true);
+        field.setText(nameOn(h));
+        field.setSelection(field.getText().length());
+        Lang.keep(field);
+        FrameLayout box = new FrameLayout(this);
+        box.setPadding(dp(20), dp(8), dp(20), 0);
+        box.addView(field, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        menu = b.setTitle("Rename")
+                .setMessage("Leave it empty to use the app’s own name.")
+                .setView(box)
+                .setPositiveButton("Save", (d, w) -> {
+                    String typed = field.getText().toString();
+                    if (typed.trim().equals(nameOn(h))) return;   // nothing was changed
+                    cfg.renameHomeApp(place, typed);
+                    LauncherStore.save(this, cfg);
+                    fillNames();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    /** Whether a touch is on one of the names: the name answers it itself. */
+    private boolean onName(MotionEvent e) {
+        if (names == null) return false;
+        android.graphics.Rect r = new android.graphics.Rect();
+        int[] at = new int[2];
+        for (int i = 0; i < names.getChildCount(); i++) {
+            View v = names.getChildAt(i);
+            v.getLocationOnScreen(at);
+            r.set(at[0], at[1], at[0] + v.getWidth(), at[1] + v.getHeight());
+            if (r.contains((int) e.getRawX(), (int) e.getRawY())) return true;
+        }
+        return false;
     }
 
     /** The one button that is left to press: the home app first, then the wallpaper. Gone when both are done. */
@@ -589,6 +787,10 @@ public class LauncherActivity extends LangActivity {
                 index();
                 prune();
                 try {
+                    if (names != null) {
+                        fillFirstNames();
+                        fillNames();
+                    }
                     if (overlayKind == DRAWER) refreshDrawer();
                 } catch (RuntimeException e) {
                     CrashLog.note(this, "home screen apps shown", e);
@@ -603,6 +805,7 @@ public class LauncherActivity extends LangActivity {
         for (LauncherConfig.Rule r : cfg.rules) refs.add(r.key);
         refs.add(cfg.swipeLeft);
         refs.add(cfg.swipeRight);
+        for (LauncherConfig.HomeApp h : cfg.homeApps) refs.add(h.key);
         boolean changed = false;
         for (String k : refs) {
             if (k == null || k.isEmpty() || AppKey.isAction(k) || byKey.containsKey(k)) continue;
@@ -805,7 +1008,7 @@ public class LauncherActivity extends LangActivity {
      * asked of the poster even while the live wallpaper is the one that is shown, since both draw the same day.
      */
     private RectF activeSlotRect() {
-        if (posterView == null || root == null || overlayKind != NONE || !DaySky.isFluid(DayBackground.effective(this))) return null;
+        if (posterView == null || root == null || overlayKind != NONE) return null;
         return posterView.activeSlotRectFor(root.getWidth(), root.getHeight());
     }
 
@@ -838,7 +1041,7 @@ public class LauncherActivity extends LangActivity {
     private void startGuide(int first) {
         if (root == null) return;
         if (guide != null) guide.stop();
-        guide = new GuideOverlay(this, new GuideStage(), GuideOverlay.Look.fluid(th.dark));
+        guide = new GuideOverlay(this, new GuideStage(), GuideOverlay.Look.of(th.design, th.dark));
         guide.start(root, first);
     }
 
@@ -973,8 +1176,15 @@ public class LauncherActivity extends LangActivity {
                     return false;
                 }
             }
+            if (quiet) {   // the minimalist home: a name answers for itself, the time opens the dashboard, and an empty place does nothing
+                if (onName(e)) return false;
+                int[] at = new int[2];
+                root.getLocationOnScreen(at);
+                if (CalmPainter.onClock(e.getRawY() - at[1], root.getWidth(), root.getHeight())) openDashboard();
+                return true;
+            }
             // while the sleep screen is on the wallpaper, a tap opens the day's report, as its hint says
-            if (!Modes.simple(LauncherActivity.this) && SleepScreen.reportOnTap(LauncherActivity.this)) {
+            if (SleepScreen.reportOnTap(LauncherActivity.this)) {
                 openDayReport();
                 return true;
             }
@@ -985,6 +1195,7 @@ public class LauncherActivity extends LangActivity {
         /** A hold on the slot that is going on opens its quick card; a hold anywhere else opens the settings. */
         @Override
         public void onLongPress(MotionEvent e) {
+            if (onName(e)) return;   // its own menu opens
             swallow = true;
             if (onActiveSlot(e.getRawY()) && openCard()) return;
             openSettings();
@@ -1076,12 +1287,12 @@ public class LauncherActivity extends LangActivity {
         refreshNow();   // what runs now decides which apps a lock by activity type hides
         drawerBlur = canBlur();
         drawerClosing = false;
-        drawerFluid = DaySky.isFluid(DayBackground.effective(this));
+        drawerFluid = true;
         FrameLayout d = new FrameLayout(this);
         // See-through: the poster or wallpaper shows faintly behind the list, blurred where the phone can do it.
         if (drawerFluid) {
             // the window itself is blurred where the phone can (see applyDrawer), so the tint is lighter then; without it, the design's own fallback
-            d.setBackgroundColor(th.dark ? (drawerBlur ? 0xB30B1418 : 0xD90B1418) : (drawerBlur ? 0xB3F5F6F8 : 0xE6F5F6F8));
+            d.setBackgroundColor(th.scrim(drawerBlur ? 0xD8 : 0xF8));
         } else {
             d.setBackgroundColor(th.scrim(drawerBlur ? 0xB8 : 0xDC));
         }
@@ -1135,8 +1346,8 @@ public class LauncherActivity extends LangActivity {
             drawerList.setPadding(0, 0, dp(40), dp(8));
             stack.addView(drawerList, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             wave = new WaveRail(this);
-            wave.setColors(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK, th.dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2,
-                    th.dark ? FluidRules.KIND_DARK[0] : FluidRules.KIND_LIGHT[0], th.dark ? 0xFF06201F : 0xFFFFFFFF);
+            wave.setColors(th.text, th.muted,
+                    th.tok.fill, th.tok.onFill);
             wave.setListener(this::jumpTo);
             FrameLayout.LayoutParams wp = new FrameLayout.LayoutParams(dp(110), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.END);
             wp.topMargin = dp(8);
@@ -1215,11 +1426,11 @@ public class LauncherActivity extends LangActivity {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable glass = new GradientDrawable();
         glass.setCornerRadius(dp(999));
-        glass.setColor(th.dark ? 0x2E1E2328 : 0xCCFFFFFF);
-        glass.setStroke(Math.max(1, dp(1)), th.dark ? 0x26FFFFFF : 0x1F111827);
+        glass.setColor(DaySky.alpha(th.tok.surface, 0.94f));
+        glass.setStroke(Math.max(1, dp(1)), th.tok.line);
         bar.setBackground(glass);
         bar.setPadding(dp(18), 0, dp(18), 0);
-        final int ink2 = th.dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2;
+        final int ink2 = th.muted;
         View icon = new View(this) {
             private final android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
 
@@ -1237,7 +1448,7 @@ public class LauncherActivity extends LangActivity {
         bar.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
         search.setHint("Search apps...");
         search.setHintTextColor(ink2);
-        search.setTextColor(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK);
+        search.setTextColor(th.text);
         search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
         search.setBackground(null);
         search.setPadding(dp(12), 0, 0, 0);
@@ -1356,13 +1567,13 @@ public class LauncherActivity extends LangActivity {
             label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
             label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             label.setText(e.shown());
-            label.setTextColor(th.dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK);
+            label.setTextColor(th.text);
             String word = own ? "Dashboard" : (locked ? "Locked" : (paused ? "Paused" : null));
             if (word == null) {
                 tag.setVisibility(View.GONE);
             } else {
-                int acc = th.dark ? FluidRules.KIND_DARK[0] : FluidRules.KIND_LIGHT[0];
-                int ink = own ? acc : (locked ? (th.dark ? 0xFFE0A0AA : 0xFF9B6B74) : (th.dark ? 0xFF94A3B8 : 0xFF64748B));
+                int acc = th.accent;
+                int ink = own ? acc : (locked ? th.tok.red : th.muted);
                 tag.setText(Lang.tr(word));
                 tag.setTextColor(ink);
                 GradientDrawable pill = new GradientDrawable();

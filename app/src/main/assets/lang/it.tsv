@@ -1588,7 +1588,6 @@ This evening, {1}	Stasera, {1}
 Take the rest of today off?	Prendere libero il resto di oggi?
 Take it off	Prendi libero
 Could not take the rest of today off	Non è stato possibile liberare la giornata
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	La tua giornata è libera, quindi nessuna sveglia suonerà finché non la pianifichi di nuovo. Pianificarla adesso, più tardi, o lasciarla così?
 In 1 hour	Tra 1 ora
 Ask me again	Chiedimelo di nuovo
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	«{1}» doveva finire alle {2}. Finiscila adesso, e «{3}» inizia prima. Finisce comunque alle {4}, quindi riceve il tempo rimasto.
@@ -2746,15 +2745,12 @@ Simple	Semplice
 A calm wallpaper and a quiet home screen.	Uno sfondo tranquillo e una schermata Home serena.
 Calm wallpapers, free	Sfondi tranquilli, gratis
 No schedule, no alarms, no reports	Nessun programma, nessuna sveglia, nessun rapporto
-All your apps one swipe up	Tutte le tue app a uno scorrimento verso l’alto
 Your day in slots, with alarms that ask.	La tua giornata a slot, con sveglie che chiedono.
 Your whole day, live on the home screen	Tutta la tua giornata, dal vivo nella schermata Home
 Alarms that ask what you are doing	Sveglie che chiedono cosa stai facendo
 A report on how each day went	Un rapporto su com’è andata ogni giornata
 Every alarm starts off. Nothing rings until you switch it on.	Ogni sveglia parte spenta. Non suona nulla finché non la attivi.
 Choose a style	Scegli uno stile
-Continue with Simple	Continua con Semplice
-Continue with Routine	Continua con Routine
 Choose a calm wallpaper	Scegli uno sfondo tranquillo
 You can change it any time in Settings.	Puoi cambiarlo quando vuoi in Impostazioni.
 Use this wallpaper	Usa questo sfondo
@@ -2776,17 +2772,70 @@ Change wallpaper	Cambia sfondo
 Swipe up for all your apps.	Scorri verso l’alto per tutte le app.
 Swipe down for your notifications.	Scorri verso il basso per le notifiche.
 Tap the time to come back here.	Tocca l’ora per tornare qui.
-Hold anywhere for the launcher settings.	Tieni premuto ovunque per le impostazioni del launcher.
 The Home button opens another launcher now. One tap puts Dinacharya back.	Il tasto Home ora apre un altro launcher. Un tocco riporta Dinacharya.
 One more setting	Ancora un’impostazione
 Style	Stile
 Calm wallpapers for your home screen	Sfondi tranquilli per la tua schermata Home
-Switch to Simple?	Passare a Semplice?
-Switch to Routine?	Passare a Routine?
 A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Uno sfondo tranquillo e una schermata Home serena. Sveglie, slot e rapporti del giorno vengono messi da parte, non cancellati: se torni indietro, la tua routine è come l’hai lasciata.
 Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	La tua giornata a slot, con sveglie che chiedono e un rapporto su com’è andata. La tua routine è come l’hai lasciata. Le sveglie suonano solo se le hai attivate.
-Switch to Simple	Passa a Semplice
-Switch to Routine	Passa a Routine
-A strict slot or Monk mode is on. You can switch to Simple when it ends.	È attivo uno slot rigoroso o la modalità monaco. Potrai passare a Semplice quando finisce.
 Bring back your wallpaper	Ripristina il tuo sfondo
 Set your wallpaper	Imposta il tuo sfondo
+Minimalist only	Solo minimalista
+Minimalist with routine	Minimalista con routine
+Your apps as plain names, no icons	Le tue app come semplici nomi, senza icone
+Switch to Minimalist only?	Passare a Solo minimalista?
+Switch to Minimalist with routine?	Passare a Minimalista con routine?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	È attivo uno slot rigoroso o la modalità monaco. Potrai passare a “Solo minimalista” quando finisce.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Nessuna sveglia suonerà e la schermata Home resterà minimalista finché non pianifichi di nuovo la giornata. Pianificarla ora, più tardi, o lasciare così?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Goditi il giorno libero. La tua routine e le sveglie tornano domani.
+Tap a name to open the app. Hold it to change or rename it.	Tocca un nome per aprire l’app. Tienilo premuto per cambiarla o rinominarla.
+Hold an empty place for the launcher settings.	Tieni premuto uno spazio vuoto per le impostazioni del launcher.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Le tue app sono semplici nomi su uno sfondo calmo. Scorri verso l’alto per tutte le app.
+Home screen apps	App della schermata Home
+The names on your home screen	I nomi sulla tua schermata Home
+Shown on your home screen on a day off	Mostrate sulla schermata Home nei giorni liberi
+Number of apps	Numero di app
+Position	Posizione
+Left	Sinistra
+Centre	Centro
+Right	Destra
+On the home screen, hold a name to change or rename it.	Nella schermata Home, tieni premuto un nome per cambiarlo o rinominarlo.
+Choose an app	Scegli un’app
+Change app	Cambia app
+Leave it empty to use the app’s own name.	Lascia vuoto per usare il nome originale dell’app.
+Choose your look	Scegli il tuo stile
+Sunrise	Alba
+Clean	Essenziale
+Twilight	Crepuscolo
+Your day as a sun crossing the sky	La tua giornata, come un sole che attraversa il cielo
+Plain and clear, like a calendar	Semplice e chiaro, come un calendario
+Quiet teal light with a large clock	Una quieta luce verde acqua e un grande orologio
+The next theme	Il tema successivo
+The theme before	Il tema precedente
+New themes	Nuovi temi
+See the themes	Vedi i temi
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya ha un nuovo design in tre temi: Alba, Essenziale e Crepuscolo. Prendono il posto dei vecchi colori e sfondi. Stai usando Crepuscolo, e per te resta gratuito.
+Text size and the keyboard in the list of all apps	Dimensione del testo e tastiera nell'elenco di tutte le app
+Live preview	Anteprima dal vivo
+Day score	Punteggio del giorno
+Wake {1}	Sveglia {1}
+Bed {1}	A letto {1}
+End {1}	Fine {1}
+Bed	A letto
+End	Fine
+Use Sunrise	Usa Alba
+The Sunrise theme	Il tema Alba
+Use Clean	Usa Essenziale
+The Clean theme	Il tema Essenziale
+Get Pro to use Clean	Passa a Pro per usare Essenziale
+Use Twilight	Usa Crepuscolo
+The Twilight theme	Il tema Crepuscolo
+Get Pro to use Twilight	Passa a Pro per usare Crepuscolo
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	Gratis: la schermata iniziale, le sveglie, le cose da fare, il resoconto di oggi, un'app in pausa e un'app bloccata. {1}Pro aggiunge obiettivi con le loro cose da fare, ogni giorno salvato e l'analisi approfondita, più pause e blocchi, più routine, ogni tema e nessuna pubblicità.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Scegli uno dei tre temi, ognuno chiaro, scuro o automatico: Alba è gratuito, e Pro aggiunge Essenziale e Crepuscolo. Puoi anche cambiare l'orologio, il tempo del telefono e la spaziatura. L'app parla inglese, hindi, marathi, gujarati, bengali, tamil, telugu, francese, italiano, russo, tedesco, spagnolo, indonesiano, portoghese e arabo. Per impostarlo: Impostazioni > Tema, e Impostazioni > Lingua.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Gratis include la schermata iniziale, le sveglie, le cose da fare, il resoconto di oggi, un'app in pausa e un'app bloccata, con una piccola pubblicità in alcune schermate del pannello. Pro toglie la pubblicità e apre obiettivi, ogni giorno salvato, più pause e blocchi, routine extra e tutti i temi. Quando è offerto, puoi provare prima Pro: guarda qualche breve video e tutto Pro si apre per un giorno. Imposta: la scheda Pro in cima alle Impostazioni.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Scegli uno dei tre temi, ognuno chiaro, scuro o automatico: Alba è gratuito, e Pro aggiunge Essenziale e Crepuscolo. L'app parla inglese, hindi, marathi, gujarati, bengali, tamil, telugu, francese, italiano, russo, tedesco, spagnolo, indonesiano, portoghese e arabo. La modalità biblioteca e le regole di silenzio mantengono il telefono silenzioso negli slot che scegli. Impostazioni > Guida alle funzioni spiega ogni funzione e come impostarla.
+Phone use {1}	Uso del telefono {1}
+Strict lock	Blocco rigido
+Lock	Blocco
+Mindful pause	Pausa consapevole

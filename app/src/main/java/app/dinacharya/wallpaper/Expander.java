@@ -63,9 +63,7 @@ final class Expander {
             LinearLayout words = new LinearLayout(c);
             words.setOrientation(LinearLayout.VERTICAL);
             if (eyebrow != null && eyebrow.length() > 0) {
-                TextView e = Ui.label(c, String.valueOf(eyebrow).toUpperCase(java.util.Locale.ROOT), 11, eyebrowColor, true);
-                e.setLetterSpacing(0.14f);
-                words.addView(e);
+                words.addView(Ui.label(c, String.valueOf(eyebrow), title == null || title.length() == 0 ? 16 : 13, title == null || title.length() == 0 ? titleColor : eyebrowColor, true));
             }
             if (title != null && title.length() > 0) {
                 words.addView(Ui.label(c, title.toString(), titleSp, titleColor, true), Ui.wide(c, 3));

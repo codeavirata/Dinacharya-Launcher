@@ -1588,7 +1588,6 @@ This evening, {1}	આજે સાંજે, {1}
 Take the rest of today off?	આજનો બાકીનો દિવસ રજા લેવી છે?
 Take it off	રજા લો
 Could not take the rest of today off	રજા લઈ શકાઈ નહીં
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	આજે રજા છે, તેથી તમે દિવસનું ફરીથી આયોજન ન કરો ત્યાં સુધી કોઈ એલાર્મ વાગશે નહીં. હમણાં આયોજન કરવું, પછી કરવું કે રહેવા દેવું?
 In 1 hour	1 કલાકમાં
 Ask me again	મને ફરી પૂછો
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” {2} એ પૂરું થવાનું હતું. તેને હમણાં પૂરું કરો તો “{3}” વહેલું શરૂ થશે. તે છતાં {4} એ જ પૂરું થશે, એટલે બચેલો સમય તેને મળશે.
@@ -2750,15 +2749,12 @@ Simple	સરળ
 A calm wallpaper and a quiet home screen.	શાંત વૉલપેપર અને શાંત હોમ સ્ક્રીન.
 Calm wallpapers, free	શાંત વૉલપેપર, મફત
 No schedule, no alarms, no reports	કોઈ સમયપત્રક નહીં, કોઈ એલાર્મ નહીં, કોઈ રિપોર્ટ નહીં
-All your apps one swipe up	તમારી બધી એપ બસ એક સ્વાઇપ ઉપર
 Your day in slots, with alarms that ask.	તમારો દિવસ સ્લૉટમાં, પૂછતા એલાર્મ સાથે.
 Your whole day, live on the home screen	તમારો આખો દિવસ, હોમ સ્ક્રીન પર લાઇવ
 Alarms that ask what you are doing	એલાર્મ જે પૂછે છે કે તમે શું કરી રહ્યા છો
 A report on how each day went	દરેક દિવસ કેવો ગયો તેનો રિપોર્ટ
 Every alarm starts off. Nothing rings until you switch it on.	દરેક એલાર્મ બંધ રહીને શરૂ થાય છે. તમે ચાલુ ન કરો ત્યાં સુધી કંઈ વાગતું નથી.
 Choose a style	શૈલી પસંદ કરો
-Continue with Simple	સરળ સાથે આગળ વધો
-Continue with Routine	દિનચર્યા સાથે આગળ વધો
 Choose a calm wallpaper	શાંત વૉલપેપર પસંદ કરો
 You can change it any time in Settings.	તમે તેને ગમે ત્યારે સેટિંગ્સમાં બદલી શકો છો.
 Use this wallpaper	આ વૉલપેપર વાપરો
@@ -2780,17 +2776,70 @@ Change wallpaper	વૉલપેપર બદલો
 Swipe up for all your apps.	બધી એપ માટે ઉપર સ્વાઇપ કરો.
 Swipe down for your notifications.	સૂચનાઓ માટે નીચે સ્વાઇપ કરો.
 Tap the time to come back here.	અહીં પાછા આવવા સમય પર ટૅપ કરો.
-Hold anywhere for the launcher settings.	લૉન્ચર સેટિંગ્સ માટે ગમે ત્યાં દબાવી રાખો.
 The Home button opens another launcher now. One tap puts Dinacharya back.	હોમ બટન હવે બીજું લૉન્ચર ખોલે છે. એક ટૅપથી Dinacharya પાછું આવે છે.
 One more setting	વધુ એક સેટિંગ
 Style	શૈલી
 Calm wallpapers for your home screen	તમારી હોમ સ્ક્રીન માટે શાંત વૉલપેપર
-Switch to Simple?	સરળ પર જવું છે?
-Switch to Routine?	દિનચર્યા પર જવું છે?
 A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	શાંત વૉલપેપર અને શાંત હોમ સ્ક્રીન. એલાર્મ, સ્લૉટ અને દિવસના રિપોર્ટ બાજુએ મુકાય છે, ભૂંસાતા નથી: પાછા જશો ત્યારે તમારી દિનચર્યા તમે છોડી હતી તેવી જ હશે.
 Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	તમારો દિવસ સ્લૉટમાં, પૂછતા એલાર્મ અને દિવસ કેવો ગયો તેના રિપોર્ટ સાથે. તમારી દિનચર્યા તમે છોડી હતી તેવી જ છે. એલાર્મ ત્યારે જ વાગે છે જ્યારે તમે તેને ચાલુ કર્યા હોય.
-Switch to Simple	સરળ પર જાઓ
-Switch to Routine	દિનચર્યા પર જાઓ
-A strict slot or Monk mode is on. You can switch to Simple when it ends.	કડક સ્લૉટ અથવા મૉન્ક મોડ ચાલુ છે. તે પૂરો થાય ત્યારે તમે સરળ પર જઈ શકો છો.
 Bring back your wallpaper	તમારું વૉલપેપર પાછું લાવો
 Set your wallpaper	તમારું વૉલપેપર સેટ કરો
+Minimalist only	ફક્ત મિનિમલિસ્ટ
+Minimalist with routine	દિનચર્યા સાથે મિનિમલિસ્ટ
+Your apps as plain names, no icons	તમારી ઍપ સાદા નામોમાં, આઇકન વિના
+Switch to Minimalist only?	ફક્ત મિનિમલિસ્ટ પર જવું છે?
+Switch to Minimalist with routine?	દિનચર્યા સાથે મિનિમલિસ્ટ પર જવું છે?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	કડક સ્લૉટ અથવા મૉન્ક મોડ ચાલુ છે. તે પૂરો થાય પછી તમે “ફક્ત મિનિમલિસ્ટ” પર જઈ શકો છો.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	તમે દિવસનું આયોજન ફરી ન કરો ત્યાં સુધી કોઈ અલાર્મ વાગશે નહીં અને હોમ સ્ક્રીન મિનિમલિસ્ટ રહેશે. આયોજન હમણાં કરવું, પછી, કે રહેવા દેવું?
+Enjoy your day off. Your routine and alarms are back tomorrow.	રજાનો આનંદ માણો. તમારી દિનચર્યા અને અલાર્મ કાલે પાછા આવશે.
+Tap a name to open the app. Hold it to change or rename it.	ઍપ ખોલવા નામ પર ટૅપ કરો. ઍપ કે નામ બદલવા તેને દબાવી રાખો.
+Hold an empty place for the launcher settings.	લૉન્ચર સેટિંગ્સ માટે ખાલી જગ્યા દબાવી રાખો.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	તમારી ઍપ શાંત વૉલપેપર પર સાદા નામોમાં છે. બધી ઍપ માટે ઉપર સ્વાઇપ કરો.
+Home screen apps	હોમ સ્ક્રીનની ઍપ
+The names on your home screen	તમારી હોમ સ્ક્રીન પરનાં નામ
+Shown on your home screen on a day off	રજાના દિવસે તમારી હોમ સ્ક્રીન પર દેખાય છે
+Number of apps	ઍપની સંખ્યા
+Position	સ્થાન
+Left	ડાબે
+Centre	વચ્ચે
+Right	જમણે
+On the home screen, hold a name to change or rename it.	હોમ સ્ક્રીન પર, ઍપ કે નામ બદલવા નામ દબાવી રાખો.
+Choose an app	ઍપ પસંદ કરો
+Change app	ઍપ બદલો
+Leave it empty to use the app’s own name.	ઍપનું પોતાનું નામ રાખવા આ ખાલી છોડો.
+Choose your look	તમારો દેખાવ પસંદ કરો
+Sunrise	સૂર્યોદય
+Clean	સાદું
+Twilight	સંધ્યા
+Your day as a sun crossing the sky	તમારો દિવસ, આકાશ પાર કરતા સૂરજ જેવો
+Plain and clear, like a calendar	સાદું અને સ્પષ્ટ, કૅલેન્ડર જેવું
+Quiet teal light with a large clock	શાંત લીલો-વાદળી પ્રકાશ અને મોટી ઘડિયાળ
+The next theme	આગળની થીમ
+The theme before	પાછલી થીમ
+New themes	નવી થીમ
+See the themes	થીમ જુઓ
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya ની નવી ડિઝાઇન ત્રણ થીમમાં આવી છે: સૂર્યોદય, સાદું અને સંધ્યા. તે જૂના રંગો અને પૃષ્ઠભૂમિની જગ્યા લે છે. તમે સંધ્યા પર છો, અને તે તમારા માટે મફત રહેશે.
+Text size and the keyboard in the list of all apps	બધી ઍપની યાદીમાં અક્ષરોનું કદ અને કીબોર્ડ
+Live preview	લાઇવ ઝલક
+Day score	દિવસનો સ્કોર
+Wake {1}	જાગવું {1}
+Bed {1}	સૂવું {1}
+End {1}	અંત {1}
+Bed	સૂવું
+End	અંત
+Use Sunrise	સૂર્યોદય વાપરો
+The Sunrise theme	સૂર્યોદય થીમ
+Use Clean	સાદું વાપરો
+The Clean theme	સાદું થીમ
+Get Pro to use Clean	સાદું માટે Pro લો
+Use Twilight	સંધ્યા વાપરો
+The Twilight theme	સંધ્યા થીમ
+Get Pro to use Twilight	સંધ્યા માટે Pro લો
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	મફત: હોમ સ્ક્રીન, અલાર્મ, કરવાની યાદીઓ, આજનો રિપોર્ટ, વિરામવાળી એક એપ અને લૉક કરેલી એક એપ. {1}તેમાં પોતાની કરવાની યાદી સાથેનાં લક્ષ્યો, દરેક સાચવેલો દિવસ અને ઊંડું વિશ્લેષણ, વધુ વિરામ અને લૉક, વધુ દિનચર્યાઓ, દરેક થીમ અને કોઈ જાહેરાત નહીં એટલું ઉમેરાય છે.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	ત્રણ થીમમાંથી એક પસંદ કરો, દરેક લાઇટ, ડાર્ક કે ઑટો: સૂર્યોદય મફત છે, અને Pro માં સાદું અને સંધ્યા પણ મળે છે. તમે ઘડિયાળ, ફોનનો સમય અને અંતર પણ બદલી શકો છો. એપ અંગ્રેજી, હિન્દી, મરાઠી, ગુજરાતી, બંગાળી, તમિલ, તેલુગુ, ફ્રેન્ચ, ઇટાલિયન, રશિયન, જર્મન, સ્પેનિશ, ઇન્ડોનેશિયન, પોર્ટુગીઝ અને અરબીમાં ચાલે છે. સેટ કરો: સેટિંગ્સ > થીમ, અને સેટિંગ્સ > ભાષા.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	મફતમાં હોમ સ્ક્રીન, એલાર્મ, કરવાની યાદીઓ, આજનો રિપોર્ટ, એક રોકેલી એપ અને એક લૉક કરેલી એપ મળે છે, અને ડેશબોર્ડની કેટલીક સ્ક્રીન પર એક નાની જાહેરાત હોય છે. Pro જાહેરાતો હટાવે છે અને લક્ષ્યો, દરેક સાચવેલો દિવસ, વધુ વિરામ અને લૉક, વધારાની દિનચર્યાઓ અને બધી થીમ ખોલી આપે છે. જ્યારે ઉપલબ્ધ હોય ત્યારે પહેલાં Pro અજમાવી શકો છો: થોડા ટૂંકા વીડિયો જુઓ અને એક દિવસ માટે Pro નું બધું ખૂલી જાય છે. સેટ કરવા માટે: સેટિંગ્સની ઉપરનું Pro કાર્ડ.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	ત્રણ થીમમાંથી એક પસંદ કરો, દરેક લાઇટ, ડાર્ક કે ઑટો: સૂર્યોદય મફત છે, અને Pro માં સાદું અને સંધ્યા પણ મળે છે. એપ અંગ્રેજી, હિન્દી, મરાઠી, ગુજરાતી, બંગાળી, તમિલ, તેલુગુ, ફ્રેન્ચ, ઇટાલિયન, રશિયન, જર્મન, સ્પેનિશ, ઇન્ડોનેશિયન, પોર્ટુગીઝ અને અરબીમાં ચાલે છે. લાઇબ્રેરી મોડ અને શાંત નિયમો તમે પસંદ કરેલા સ્લૉટમાં ફોનને શાંત રાખે છે. સેટિંગ્સ > ફીચર માર્ગદર્શિકા દરેક ફીચર અને તેને કેવી રીતે સેટ કરવું તે સમજાવે છે.
+Phone use {1}	ફોનનો ઉપયોગ {1}
+Strict lock	કડક લૉક
+Lock	લૉક
+Mindful pause	સજાગ વિરામ

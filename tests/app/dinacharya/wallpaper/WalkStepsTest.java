@@ -111,8 +111,8 @@ public class WalkStepsTest {
                 count(routine, "a.mark(\"grip\"") == 2 && count(routine, "a.mark(\"alarm\"") == 2);
 
         // the way in, and the old ways gone
-        ok("Settings has one row that starts it, beside the tour", settings.contains("\"Guided walkthrough\"") && settings.contains("a::startWalkthrough")
-                && settings.indexOf("\"Take the tour\"") < settings.indexOf("\"Guided walkthrough\""));
+        ok("Settings has one row that starts it", settings.contains("\"Guided walkthrough\"") && settings.contains("a::startWalkthrough")
+                && settings.indexOf("a::startWalkthrough") == settings.lastIndexOf("a::startWalkthrough"));
         ok("the first run's ready message can start it too", main.contains("\"Show me around\"") && main.contains("startGuide(0)"));
         ok("Back closes it before anything else, on the dashboard and on the home screen",
                 main.indexOf("guide.stop()") > 0 && main.indexOf("guide.stop()") < main.indexOf("Glass.back(this)")

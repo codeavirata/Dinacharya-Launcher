@@ -342,6 +342,7 @@ public class LauncherSettingsActivity extends LangActivity {
             }
         } else {
             build("home", "Home app", this::homeAppCard);
+            build("names", "Home screen apps", this::namesCard);
             build("swipes", "Shortcut", this::gesturesCard);
             build("list", "App list", this::lookCard);
             build("hidden", "Hidden apps", this::hiddenCard);
@@ -600,7 +601,8 @@ public class LauncherSettingsActivity extends LangActivity {
         boolean def = HomeRole.isDefault(this);
         LinearLayout c = card("home", "Home app",
                 def ? "Dinacharya Minimalist Launcher is your home app" : "Not your home app yet").body;
-        addRow(c, note("No apps on the home screen: your day is the wallpaper. Swipe up for every app."), 6);
+        addRow(c, note(Modes.simple(this) ? "Your apps are plain names on a calm wallpaper. Swipe up for every app."
+                : "No apps on the home screen: your day is the wallpaper. Swipe up for every app."), 6);
         addRow(c, Ui.statusRow(this, def ? "Dinacharya Minimalist Launcher is your home app" : "Not your home app yet",
                 def ? "Pressing Home shows this screen." : "Press Try it to look first.", def, "Set", () -> HomeRole.request(this)), 8);
         boolean wall = WallpaperSetup.settled(this);
@@ -626,6 +628,40 @@ public class LauncherSettingsActivity extends LangActivity {
                 + "Open Dinacharya from its icon and tap Set to bring it back."), 8);
     }
 
+    /** The names on the minimalist home screen: which apps, how many, and where they stand. */
+    private void namesCard() {
+        LinearLayout c = card("names", "Home screen apps", Modes.simple(this) ? "The names on your home screen" : "Shown on your home screen on a day off").body;
+        addRow(c, stepper("Number of apps", cfg.homeCount, "", 0, LauncherConfig.MAX_HOME, 1, v -> {
+            cfg.homeCount = v;
+            save();
+            ui.post(this::render);   // the list below has one more or one less
+        }), 6);
+        addRow(c, Ui.label(this, "Position", 14, Ui.MUTED, true), 10);
+        Segmented align = new Segmented(this, LauncherConfig.ALIGN_NAMES);
+        align.pick(cfg.homeAlign, false);
+        align.setListener(i -> {
+            cfg.homeAlign = i;
+            save();
+        });
+        addRow(c, align, 4);
+        for (int i = 0; i < cfg.homeCount; i++) {
+            final int place = i;
+            final LauncherConfig.HomeApp h = cfg.homeApps[i];
+            String own = h.key.isEmpty() ? "Choose an app" : nameOf(h.key);
+            addRow(c, row(h.name.isEmpty() ? own : h.name, h.name.isEmpty() ? null : own, "Change", () -> pickName(place)), i == 0 ? 10 : 2);
+        }
+        addRow(c, note("On the home screen, hold a name to change or rename it."), 8);
+    }
+
+    private void pickName(final int place) {
+        AppPicker.show(this, Ui.dialogTheme(), "Choose an app", visibleApps(), new String[]{"Nothing", "Camera", "Phone"},
+                new String[]{"", AppKey.CAMERA, AppKey.PHONE}, key -> {
+                    cfg.setHomeApp(place, key, key.isEmpty() ? "" : nameOf(key));
+                    save();
+                    render();
+                });
+    }
+
     private void gesturesCard() {
         LinearLayout c = card("swipes", "Shortcut", nameOf(cfg.swipeLeft) + "  ·  " + nameOf(cfg.swipeRight)).body;
         addRow(c, row("Swipe left", nameOf(cfg.swipeLeft), "Change", () -> pickSwipe(true)), 6);
@@ -647,16 +683,8 @@ public class LauncherSettingsActivity extends LangActivity {
     }
 
     private void lookCard() {
-        LinearLayout c = card("list", "App list", "Colours, text size and the keyboard in the list of all apps").body;
-        addRow(c, Ui.label(this, "Colours of the list of all apps and the pause screen", 14, Ui.MUTED, true), 4);
-        Segmented theme = new Segmented(this, LauncherConfig.THEME_NAMES);
-        theme.pick(cfg.theme, false);
-        theme.setListener(i -> {
-            cfg.theme = i;
-            save();
-        });
-        addRow(c, theme, 4);
-        addRow(c, Ui.label(this, "Text size in the list of all apps", 14, Ui.MUTED, true), 12);
+        LinearLayout c = card("list", "App list", "Text size and the keyboard in the list of all apps").body;
+        addRow(c, Ui.label(this, "Text size in the list of all apps", 14, Ui.MUTED, true), 4);
         Segmented size = new Segmented(this, LauncherConfig.SIZE_NAMES);
         size.pick(cfg.size, false);
         size.setListener(i -> {
