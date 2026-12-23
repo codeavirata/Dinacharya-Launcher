@@ -67,20 +67,23 @@ final class Insets {
 
     /**
      * Notes how high the navigation bar of the phone is (three buttons, or the thin line of the gestures), as a part of the width of the
-     * screen. The wallpaper is drawn behind the bar and is not told, so it reads what the app saw last.
+     * screen. The wallpaper is drawn behind the bar and is not told, so it reads what the app saw last. True when it has changed.
      */
     @SuppressWarnings("deprecation")
-    static void noteBar(Activity a) {
+    static boolean noteBar(Activity a) {
         try {
             View d = a.getWindow().getDecorView();
             WindowInsets w = d.getRootWindowInsets();
             int width = d.getWidth();
-            if (w == null || width <= 0 || d.getHeight() <= width) return;   // upright only: on its side the bar stands elsewhere
+            if (w == null || width <= 0 || d.getHeight() <= width) return false;   // upright only: on its side the bar stands elsewhere
             int bar = Build.VERSION.SDK_INT >= 30 ? w.getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars()).bottom : w.getStableInsetBottom();
             float share = Math.min(0.25f, bar / (float) width);
-            if (Math.abs(share - barShare(a)) > 0.002f) Store.prefs(a).edit().putFloat(K_BAR, share).apply();
+            if (Math.abs(share - barShare(a)) <= 0.002f) return false;
+            Store.prefs(a).edit().putFloat(K_BAR, share).apply();
+            return true;
         } catch (RuntimeException e) {
             CrashLog.note(a, "navigation bar", e);
+            return false;
         }
     }
 
