@@ -56,6 +56,7 @@ final class Expander {
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(Ui.dp(c, 48));
+            row.setPadding(0, Ui.dp(c, 8), 0, Ui.dp(c, 8));   // even room above and below, however many lines there are
             row.setClickable(true);
             row.setFocusable(true);
             row.setBackground(Ui.pressable(c, 0x00000000, 0, 12, Ui.RIPPLE));
@@ -63,8 +64,10 @@ final class Expander {
             LinearLayout words = new LinearLayout(c);
             words.setOrientation(LinearLayout.VERTICAL);
             if (eyebrow != null && eyebrow.length() > 0) {
-                TextView e = Ui.label(c, String.valueOf(eyebrow).toUpperCase(java.util.Locale.ROOT), 11, eyebrowColor, true);
-                e.setLetterSpacing(0.14f);
+                // with a title under it this is a quiet line; with none it is the card's name
+                boolean named = title != null && title.length() > 0;
+                TextView e = Ui.label(c, String.valueOf(eyebrow), named ? 13 : 16, named ? mutedColor : titleColor, !named);
+                if (named) e.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
                 words.addView(e);
             }
             if (title != null && title.length() > 0) {
@@ -135,7 +138,7 @@ final class Expander {
             body.setVisibility(open ? View.VISIBLE : View.GONE);
             summaryView.setVisibility(!open && !summary.isEmpty() ? View.VISIBLE : View.GONE);
             float rot = open ? 180f : 0f;
-            if (animate) arrow.animate().rotation(rot).setDuration(160).start();
+            if (animate) arrow.animate().rotation(rot).setDuration(230).setInterpolator(new android.view.animation.PathInterpolator(0.24f, 1f, 0.4f, 1f)).start();
             else arrow.setRotation(rot);
             View row = root.getChildAt(0);
             if (row != null) row.setContentDescription(Lang.tr(title) + ", " + Lang.tr(open ? "expanded" : "collapsed"));
@@ -147,10 +150,10 @@ final class Expander {
         Part p = new Part(c, eyebrow, title, summary, key, openByDefault, Ui.TEAL_DARK, Ui.INK, Ui.MUTED, Ui.modern ? 18 : 20);
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(Ui.dp(c, 18), Ui.dp(c, 6), Ui.dp(c, 12), Ui.dp(c, 12));
+        card.setPadding(Ui.dp(c, 20), Ui.dp(c, 8), Ui.dp(c, 12), Ui.dp(c, 8));
         card.setBackground(Ui.box(c, Ui.SURFACE, 0, Ui.cardRadius()));
         card.addView(p.root, Ui.wide(c, 0));
-        page.addView(card, Ui.wide(c, 16));
+        page.addView(card, Ui.wide(c, 12));
         return p;
     }
 

@@ -1588,7 +1588,6 @@ This evening, {1}	هذا المساء، {1}
 Take the rest of today off?	أخذ بقية اليوم إجازة؟
 Take it off	خذ إجازة
 Could not take the rest of today off	تعذّر جعل اليوم إجازة
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	يومك إجازة، فلن يرنّ أي منبّه حتى تخطّط له مرة أخرى. هل تخطّط له الآن أم لاحقًا أم تتركه؟
 In 1 hour	بعد ساعة واحدة
 Ask me again	اسألني مرة أخرى
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	كان «{1}» سينتهي عند {2}. أنهِه الآن، فيبدأ «{3}» مبكرًا. وما زال ينتهي عند {4}، فيحصل على الوقت المتبقي.
@@ -2739,3 +2738,185 @@ Check now	تحقق الآن
 Updates come from Google Play on this phone	التحديثات تأتي من Google Play على هذا الهاتف
 You have the latest version	لديك أحدث إصدار
 Update ready. The app restarts to finish it.	التحديث جاهز. سيُعاد تشغيل التطبيق لإكماله.
+Your style	أسلوبك
+How do you want to use Dinacharya?	كيف تريد استخدام Dinacharya؟
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	اختر واحدًا. يمكنك التبديل في أي وقت من الإعدادات، ولا يُحذف شيء عند ذلك.
+Simple	بسيط
+A calm wallpaper and a quiet home screen.	خلفية هادئة وشاشة رئيسية هادئة.
+Calm wallpapers, free	خلفيات هادئة، مجانًا
+No schedule, no alarms, no reports	بلا جدول، بلا منبّهات، بلا تقارير
+Your day in slots, with alarms that ask.	يومك في فترات، مع منبّهات تسأل.
+Your whole day, live on the home screen	يومك كله، مباشرة على الشاشة الرئيسية
+Alarms that ask what you are doing	منبّهات تسأل عمّا تفعله
+A report on how each day went	تقرير عن كيف مرّ كل يوم
+Every alarm starts off. Nothing rings until you switch it on.	كل منبّه يبدأ مطفأً. لن يرنّ شيء حتى تشغّله.
+Choose a style	اختر أسلوبًا
+Choose a calm wallpaper	اختر خلفية هادئة
+You can change it any time in Settings.	يمكنك تغييرها في أي وقت من الإعدادات.
+Use this wallpaper	استخدم هذه الخلفية
+Wallpaper changed	تم تغيير الخلفية
+Downloading…	جارٍ التنزيل…
+Could not download it. Check your connection and try again.	تعذّر التنزيل. تحقق من اتصالك وحاول مرة أخرى.
+Looking for more wallpapers…	جارٍ البحث عن مزيد من الخلفيات…
+More wallpapers need a connection. These work without one.	المزيد من الخلفيات يحتاج إلى اتصال. هذه تعمل من دونه.
+Soft dawn	فجر ناعم
+Still lake	بحيرة ساكنة
+Warm dunes	كثبان دافئة
+Misty hills	تلال ضبابية
+Quiet sage	مريمية هادئة
+Still night	ليل ساكن
+Your calm home	بيتك الهادئ
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	مشغّل هادئ بخلفية هادئة. بلا جدول، بلا منبّهات.
+Your day in slots, with alarms that ask and a report on how it went.	يومك في فترات، مع منبّهات تسأل وتقرير عن كيف مرّ.
+Change wallpaper	تغيير الخلفية
+Swipe up for all your apps.	اسحب للأعلى لرؤية كل تطبيقاتك.
+Swipe down for your notifications.	اسحب للأسفل لرؤية إشعاراتك.
+Tap the time to come back here.	اضغط على الوقت للعودة إلى هنا.
+The Home button opens another launcher now. One tap puts Dinacharya back.	زر الشاشة الرئيسية يفتح الآن مشغّلًا آخر. لمسة واحدة تعيد Dinacharya.
+One more setting	إعداد آخر
+Style	الأسلوب
+Calm wallpapers for your home screen	خلفيات هادئة لشاشتك الرئيسية
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	خلفية هادئة وشاشة رئيسية هادئة. تُوضع المنبّهات والفترات وتقارير اليوم جانبًا ولا تُحذف: إذا عدت، سيكون روتينك كما تركته.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	يومك في فترات، مع منبّهات تسأل وتقرير عن كيف مرّ. روتينك كما تركته. لا ترنّ المنبّهات إلا إذا شغّلتها.
+Bring back your wallpaper	استعادة خلفيتك
+Set your wallpaper	تعيين خلفيتك
+Minimalist only	بسيط فقط
+Minimalist with routine	بسيط مع الروتين
+Your apps as plain names, no icons	تطبيقاتك كأسماء بسيطة، بلا أيقونات
+Switch to Minimalist only?	هل تريد التبديل إلى بسيط فقط؟
+Switch to Minimalist with routine?	هل تريد التبديل إلى بسيط مع الروتين؟
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	فترة صارمة أو وضع الراهب قيد التشغيل. يمكنك التبديل إلى “بسيط فقط” عند انتهائه.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	لن يرن أي منبه وستبقى شاشتك الرئيسية بسيطة حتى تخطط لليوم من جديد. هل تخطط له الآن أم لاحقًا أم تتركه؟
+Enjoy your day off. Your routine and alarms are back tomorrow.	استمتع بيوم إجازتك. سيعود روتينك ومنبهاتك غدًا.
+Tap a name to open the app. Hold it to change or rename it.	انقر على الاسم لفتح التطبيق. اضغط عليه مطولًا لتغييره أو إعادة تسميته.
+Hold an empty place for the launcher settings.	اضغط مطولًا على مكان فارغ لفتح إعدادات المشغّل.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	تطبيقاتك أسماء بسيطة على خلفية هادئة. اسحب للأعلى لرؤية كل التطبيقات.
+Home screen apps	تطبيقات الشاشة الرئيسية
+The names on your home screen	الأسماء على شاشتك الرئيسية
+Shown on your home screen on a day off	تظهر على شاشتك الرئيسية في يوم الإجازة
+Number of apps	عدد التطبيقات
+Position	الموضع
+Left	يسار
+Centre	وسط
+Right	يمين
+On the home screen, hold a name to change or rename it.	على الشاشة الرئيسية، اضغط مطولًا على الاسم لتغييره أو إعادة تسميته.
+Choose an app	اختر تطبيقًا
+Change app	تغيير التطبيق
+Leave it empty to use the app’s own name.	اتركه فارغًا لاستخدام اسم التطبيق الأصلي.
+Phone use {1}	استخدام الهاتف {1}
+Phone so far: {1}	الهاتف حتى الآن: {1}
+in {1}	بعد {1}
+{1} total	المجموع {1}
+{1} group active	المجموعات النشطة: {1}
+{1} groups active	المجموعات النشطة: {1}
+Before opening {1}	قبل فتح {1}
+Before opening {1} during {2}	قبل فتح {1} أثناء {2}
+Focus and locks	التركيز والأقفال
+Alarms and phone	المنبّهات والهاتف
+General	عام
+Not set	غير محدد
+Earn Pro	احصل على Pro
+See Pro ›	عرض Pro ›
+Goals, unlimited locks, themes & no ads	أهداف وأقفال بلا حدود وسمات وبلا إعلانات
+Shortcuts & app list	الاختصارات وقائمة التطبيقات
+Permissions & features	الأذونات والميزات
+Guided walkthrough	جولة إرشادية
+Background	الخلفية
+Display	العرض
+Sleep screen	شاشة النوم
+Live preview	معاينة مباشرة
+Day sky	سماء النهار
+Scenic	منظر طبيعي
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	شفق هادئ ويومك على زجاج ضبابي، وعلى الحافة خط من 24 ساعة يبيّن أين أنت من يومك.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	شفق هادئ مع شمس تتحرك على قوس طوال اليوم، وتحتها فتراتك على خط.
+A calm sky and hills that follow the sun through your day.	سماء هادئة وتلال تتبع الشمس طوال يومك.
+Mountains, forest and a lake, with your slots on frosted cards.	جبال وغابة وبحيرة، وفتراتك على بطاقات ضبابية.
+Your day on a clean, flat design.	يومك بتصميم بسيط ونظيف.
+Daily Score	نتيجة اليوم
+Silence notifications and lock distracting apps	كتم الإشعارات وقفل التطبيقات المشتتة
+Silence alerts & lock distracting apps	كتم التنبيهات وقفل التطبيقات المشتتة
+Change plan for today	تغيير خطة اليوم
++ Add task	+ إضافة مهمة
+Swap with which slot?	التبديل مع أي فترة؟
+Dashboard	لوحة التحكم
+Paused	متوقف مؤقتًا
+Search apps...	البحث عن التطبيقات...
+Uninstall	إلغاء التثبيت
+App pauses	الإيقاف المؤقت للتطبيقات
+App list	قائمة التطبيقات
+Shortcut	اختصار
+Library & Quiet	المكتبة والهدوء
+Library on	المكتبة مفعّلة
+Active	نشط
+Strict	صارم
+None set	لم يُحدد شيء
+None yet	لا شيء بعد
+Today's summary	ملخص اليوم
+No pauses so far today	لا توقفات اليوم حتى الآن
+Manage boundaries, app limits, and quiet hours	إدارة الحدود وحدود التطبيقات وساعات الهدوء
+Went back	عدت
+Opened anyway	فُتح رغم ذلك
+What is this?	ما هذا؟
++ Lock apps	+ قفل التطبيقات
+Lock	قفل
+Strict lock	قفل صارم
+Mindful pause	توقف واعٍ
+Take a slow breath	خذ نفسًا بطيئًا
+Solve a quick sum	حل عملية جمع سريعة
+Type it to open	اكتبها للفتح
+Say why you are opening it	قل لماذا تفتحه
+Go back to your day	العودة إلى يومك
+Strict locks cannot be broken until the slot ends.	لا يمكن كسر الأقفال الصارمة حتى تنتهي الفترة.
+Google Drive Backup	نسخة احتياطية على Google Drive
+Back up now	النسخ الاحتياطي الآن
+Backup settings	إعدادات النسخ الاحتياطي
+Private app space	مساحة خاصة بالتطبيق
+Connected	متصل
+Last backup	آخر نسخة احتياطية
+Recover your routine, goals, and history	استعد روتينك وأهدافك وسجلك
+Automatic backups run in the background when the phone is online and the battery is not low.	يعمل النسخ الاحتياطي التلقائي في الخلفية عندما يكون الهاتف متصلًا والبطارية غير منخفضة.
+Tap Back up now to make the first one.	اضغط على «النسخ الاحتياطي الآن» لإنشاء أول نسخة.
+Unlock your full routine	افتح روتينك بالكامل
+Zero ads, unlimited routines, strict locks, goals & themes.	بلا إعلانات، روتينات بلا حدود، أقفال صارمة، أهداف وسمات.
+Lifetime	مدى الحياة
+Best value	أفضل قيمة
+Billed monthly · Cancel anytime	دفع شهري · ألغِ في أي وقت
+One-time payment · Own forever	دفعة واحدة · لك إلى الأبد
+once	مرة واحدة
+Try Pro free for 24 hours	جرّب Pro مجانًا لمدة 24 ساعة
+Compare Free & Pro	مقارنة المجاني وPro
+Feature	الميزة
+Some	بعضها
+See every feature ›	عرض كل الميزات ›
+Pro feature	ميزة Pro
+Weekly, monthly and custom trends	اتجاهات أسبوعية وشهرية ومخصصة
+No days in this period yet	لا أيام في هذه المدة بعد
+The saved days	الأيام المحفوظة
+Kept slots, and slots without an alarm, count as done.	الفترات الملتزم بها والفترات بلا منبّه تُحسب منجزة.
+Nothing is counted yet. Time counts as the slots of your plan pass.	لم يُحسب شيء بعد. يُحسب الوقت مع مرور فترات خطتك.
+No app was used in this slot.	لم يُستخدم أي تطبيق في هذه الفترة.
+Weekday, weekend and one-time routines	روتينات أيام العمل ونهاية الأسبوع ولمرة واحدة
+Based on	بناءً على
+Create routine	إنشاء روتين
+Empty day	يوم فارغ
+First task	المهمة الأولى
+Repeat on	التكرار في
+Recurring	متكرر
+One-time	لمرة واحدة
+Schedule	الجدول
+Start of day settings	إعدادات بداية اليوم
+Wake-up	الاستيقاظ
+No alert	بلا تنبيه
++ New routine	+ روتين جديد
+Add slots in Routine to plan this day	أضف فترات في الروتين لتخطيط هذا اليوم
+Rest well, the day is done	استرح جيدًا، انتهى اليوم
+Your day has just begun	بدأ يومك للتو
+Day score	نتيجة اليوم
+All your apps stay safe — swipe up anytime	كل تطبيقاتك تبقى آمنة — اسحب للأعلى في أي وقت
+Your routine stays private on your phone.	يبقى روتينك خاصًا على هاتفك.
+Switch back to your old home screen anytime.	عُد إلى شاشتك الرئيسية القديمة في أي وقت.
+No app clutter. Just your day.	بلا ازدحام تطبيقات. يومك فقط.
+Choose what you want	اختر ما تريد
+Home screen & wallpaper	الشاشة الرئيسية والخلفية
+Pause & lock apps	إيقاف التطبيقات وقفلها
+Phone use & app limits	استخدام الهاتف وحدود التطبيقات

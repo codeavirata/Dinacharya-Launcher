@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -67,8 +68,7 @@ final class HomePage extends Page {
         head.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
-        hello = Ui.display(a, "", Ui.modern ? 26 : 30, Ui.INK);
-        if (Ui.modern) hello.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        hello = Ui.display(a, "", 28, Ui.INK);
         dateLine = Ui.label(a, "", 14, Ui.MUTED, false);
         words.addView(hello);
         words.addView(dateLine, Ui.wide(a, 2));
@@ -296,7 +296,7 @@ final class HomePage extends Page {
 
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(a.dp(22), a.dp(20), a.dp(22), a.dp(22));
+        card.setPadding(a.dp(20), a.dp(20), a.dp(20), a.dp(20));
         card.setBackground(Glass.hero(a, Ui.night, Ui.modern ? 20 : 30));
         card.setOnClickListener(v -> a.go(MainActivity.TAB_ROUTINE));
 
@@ -328,18 +328,24 @@ final class HomePage extends Page {
             headRow.setGravity(Gravity.CENTER_VERTICAL);
             if (Ui.modern) {   // a teal pill ("NOW · 09:00 – 11:00") and the time left in plain words
                 boolean plainNow = !dayOff && !onBreak && !noResponse && !waiting;
-                TextView pillT = Glass.text(a, (head + (plainNow ? " \u00B7 " + Routine.formatTime(s.start, m.fmt24) + " \u2013 "
-                        + Routine.formatTime(s.end, m.fmt24) : dayOff ? "" : sub)).toUpperCase(Lang.locale()), 12, Ui.TEAL_DARK, true);
-                pillT.setLetterSpacing(0.04f);
+                TextView pillT = Glass.text(a, head + (plainNow ? " \u00B7 " + Routine.formatTime(s.start, m.fmt24) + " \u2013 "
+                        + Routine.formatTime(s.end, m.fmt24) : dayOff ? "" : sub), 13, Ui.TEAL_DARK, true);
                 pillT.setPadding(a.dp(12), a.dp(5), a.dp(12), a.dp(5));
                 pillT.setBackground(Glass.shape(a, Ui.ACCENT_SOFT, 0, 14));
-                headRow.addView(pillT, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                if (!dayOff && !waiting) headRow.addView(Glass.text(a, Routine.formatDuration(left) + " left", 13, Glass.MUTE, false));
+                // the pill is as wide as its words, and the time left stands clear of it at the other end
+                FrameLayout hold = new FrameLayout(a);
+                hold.addView(pillT, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                headRow.addView(hold, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                if (!dayOff && !waiting) {
+                    LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    ll.leftMargin = a.dp(12);
+                    headRow.addView(Glass.text(a, Routine.formatDuration(left) + " left", 13, Glass.MUTE, true), ll);
+                }
             } else {
             headRow.addView(Glass.eyebrow(a, head + (dayOff ? "" : sub), Glass.MUTE), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             }
             if (!Ui.modern && !dayOff && !waiting) {
-                TextView leftChip = Glass.text(a, Routine.formatDuration(left) + " left", 12.5f, Glass.WHITE, true);
+                TextView leftChip = Glass.text(a, Routine.formatDuration(left) + " left", 13, Glass.WHITE, true);
                 leftChip.setPadding(a.dp(12), a.dp(6), a.dp(12), a.dp(6));
                 leftChip.setBackground(Glass.shape(a, Glass.FILL_HI, 0, 16));
                 headRow.addView(leftChip);
@@ -378,7 +384,7 @@ final class HomePage extends Page {
                 else card.addView(Glass.bar(a, frac, 0x33FFFFFF, 0xFFFFFFFF), Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(5), 18));
             }
             if (!dayOff && owner.note != null && !owner.note.trim().isEmpty()) {
-                TextView note = Glass.text(a, "📝  " + owner.note.trim(), 13.5f, Glass.SOFT, false);
+                TextView note = Glass.text(a, "📝  " + owner.note.trim(), 14, Glass.SOFT, false);
                 note.setMaxLines(3);
                 card.addView(note, Ui.wide(a, 14));
             }
@@ -391,16 +397,16 @@ final class HomePage extends Page {
         if (next >= 0 && !dayOff) {
             Routine.Slot s = p.sc.slots.get(next);
             View rule = new View(a);
-            rule.setBackgroundColor(0x26FFFFFF);
-            card.addView(rule, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(1), 20));
+            rule.setBackgroundColor(Ui.modern ? Ui.LINE : 0x26FFFFFF);
+            card.addView(rule, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(1), 16));
             int in = Math.max(0, s.start - p.tt);
-            card.addView(Glass.eyebrow(a, "Next up", Glass.FAINT), Ui.wide(a, 14));
+            card.addView(Glass.eyebrow(a, "Next up", Glass.MUTE), Ui.wide(a, 12));
             TextView nx = Glass.text(a, titleOf(s.block) + "  ·  " + Routine.formatTime(s.start, m.fmt24) + "  ·  in " + Routine.formatDuration(in), 15, Glass.SOFT, true);
             card.addView(nx, Ui.wide(a, 6));
             final int nextIndex = SlotPlay.indexOfPart(saved, s.block.slotSrc(), s.start);
             final Plan.DayPlan plan = saved;
             nx.setOnClickListener(v -> openTodos(plan, nextIndex));
-            card.addView(Glass.text(a, "Tap it to add a to-do list for it.", 12, Glass.FAINT, false), Ui.wide(a, 3));
+            card.addView(Glass.text(a, "Tap it to add a to-do list for it.", 13, Glass.MUTE, false), Ui.wide(a, 4));
         }
         nowBox.addView(card);
     }
@@ -572,7 +578,7 @@ final class HomePage extends Page {
             }
         } else if (chips.getChildCount() > 0) card.addView(chips, Ui.wide(a, 14));
         if (strict) {
-            TextView note = Glass.eyebrow(a, Strict.note(a, strictNow.endMs), Glass.FAINT);
+            TextView note = Glass.eyebrow(a, Strict.note(a, strictNow.endMs), Glass.MUTE);
             card.addView(note, Ui.wide(a, 12));
         }
         addInlineTodos(card, saved, sIdx);
@@ -583,19 +589,19 @@ final class HomePage extends Page {
         LinearLayout pill = new LinearLayout(a);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER);
-        pill.setMinimumHeight(a.dp(46));
-        pill.setPadding(a.dp(10), 0, a.dp(10), 0);
-        pill.setBackground(primary ? Glass.press(a, Glass.MAIN, 0, 23, Glass.RIPPLE_MAIN) : Glass.press(a, 0, Ui.EDGE, 23, Glass.RIPPLE));
+        pill.setMinimumHeight(a.dp(48));
+        pill.setPadding(a.dp(12), a.dp(4), a.dp(12), a.dp(4));
+        pill.setBackground(primary ? Glass.press(a, Glass.MAIN, 0, 24, Glass.RIPPLE_MAIN) : Glass.press(a, 0, Ui.EDGE, 24, Glass.RIPPLE));
         pill.setClickable(true);
         pill.setFocusable(true);
         pill.setContentDescription(Lang.tr(label));
         pill.setOnClickListener(click);
+        Ui.springy(pill);
         int ink = primary ? Glass.NAVY : Ui.INK;
         pill.addView(new Glyph(a, glyph, ink), new LinearLayout.LayoutParams(a.dp(18), a.dp(18)));
         TextView t = Ui.label(a, label, 14, ink, true);
-        t.setSingleLine(true);
+        t.setMaxLines(2);   // a longer word in another language, or large text, takes a second line and is never cut
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        t.setFontFeatureSettings("tnum");
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.leftMargin = a.dp(8);
         pill.addView(t, lp);
@@ -1136,7 +1142,7 @@ final class HomePage extends Page {
                 LinearLayout words = new LinearLayout(a);
                 words.setOrientation(LinearLayout.VERTICAL);
                 words.addView(Ui.label(a, "Library mode", 15, Ui.INK, true));
-                TextView sub = Ui.label(a, on ? lib.status(now, Store.zone(), a.routine().fmt24) : "Silence notifications and lock distracting apps", 12, Ui.MUTED, false);
+                TextView sub = Ui.label(a, on ? lib.status(now, Store.zone(), a.routine().fmt24) : "Silence notifications and lock distracting apps", 13, Ui.MUTED, false);
                 words.addView(sub, Ui.wide(a, 1));
                 LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
                 wl.leftMargin = a.dp(12);
@@ -1156,7 +1162,7 @@ final class HomePage extends Page {
                 more.setOrientation(LinearLayout.HORIZONTAL);
                 more.setGravity(Gravity.CENTER_VERTICAL);
                 more.setPadding(a.dp(8), a.dp(6), 0, 0);
-                TextView moreText = Ui.label(a, "Settings", 12, Ui.MUTED, false);
+                TextView moreText = Ui.label(a, "Settings", 13, Ui.MUTED, false);
                 moreText.setFontFeatureSettings(null);
                 moreText.setSingleLine(true);
                 moreText.setEllipsize(null);
@@ -1203,60 +1209,9 @@ final class HomePage extends Page {
 
     // ------------------------------------------------------------------ Monk mode
 
-    /**
-     * The one place on Home that starts Monk mode by hand: it holds the whole phone for a time the person chooses, 3 hours at most. A slot that is
-     * held by Monk mode asks by itself ({@link ZenGate}); this is for the rest of the day. While one runs, or in the rest after one, it says when it can
-     * start again (a new run begins only {@value MonkPlan#GAP_MIN} minutes after the last one ends).
-     */
+    /** The one place on Home that starts Monk mode by hand (see {@link MonkRow}); a slot that is held by Monk mode asks by itself ({@link ZenGate}). */
     private void refreshMonk() {
-        if (monkBox == null) return;
-        monkBox.removeAllViews();
-        try {
-            long now = ZenClock.now(a);
-            final boolean pro = ZenGate.pro(a);
-            final long lastEnd = ZenStore.lastEnd(a);
-            final boolean ready = MonkPlan.mayStart(now, ZenStore.running(a), lastEnd);
-            String sub = !pro ? Lang.tr("Holds the whole phone, 3 hours at most") + "  \u2022  Pro"
-                    : ready ? "Holds the whole phone, 3 hours at most"
-                    : Lang.tr("Available again at") + " " + Routine.formatTime(minuteOfDay(MonkPlan.availableAt(lastEnd)), a.routine().fmt24);
-            LinearLayout line = new LinearLayout(a);
-            line.setOrientation(LinearLayout.HORIZONTAL);
-            line.setGravity(Gravity.CENTER_VERTICAL);
-            line.setPadding(a.dp(16), a.dp(12), a.dp(16), a.dp(12));
-            line.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, 20));
-            Glyph lock = new Glyph(a, Glyph.HOURGLASS, Ui.MUTED);
-            lock.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
-            lock.setBackground(Ui.box(a, Ui.TONAL, 0, 999));
-            line.addView(lock, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
-            LinearLayout words = new LinearLayout(a);
-            words.setOrientation(LinearLayout.VERTICAL);
-            words.addView(Ui.label(a, "Start Monk mode", 15, ready || !pro ? Ui.INK : Ui.MUTED, true));
-            words.addView(Ui.label(a, sub, 12, Ui.MUTED, false), Ui.wide(a, 1));
-            LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            wl.leftMargin = a.dp(12);
-            line.addView(words, wl);
-            line.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(14), a.dp(14)));
-            line.setClickable(true);
-            line.setContentDescription(Lang.tr("Start Monk mode"));
-            line.setOnClickListener(v -> startMonk());
-            monkBox.addView(line, Ui.wide(a, 12));
-        } catch (RuntimeException e) {
-            CrashLog.note(a, "monk row", e);
-        }
-    }
-
-    private int minuteOfDay(long ms) {
-        java.time.ZonedDateTime z = java.time.Instant.ofEpochMilli(ms).atZone(Store.zone());
-        return z.getHour() * 60 + z.getMinute();
-    }
-
-    private void startMonk() {
-        if (!ZenGate.pro(a)) {
-            ProPrompt.show(a, DayPass.LOCK_STRICT, "Monk mode", Ui.dialogTheme(), this::startMonk);
-            return;
-        }
-        // Monk mode itself decides: a slot's question comes first, then the person's own, and the rest after a run is told in a note
-        a.startActivity(ZenActivity.intentManual(a));
+        MonkRow.fill(a, monkBox);
     }
 
     // ------------------------------------------------------------------ rate on Google Play

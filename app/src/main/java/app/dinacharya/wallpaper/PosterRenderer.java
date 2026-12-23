@@ -19,6 +19,9 @@ import java.util.Locale;
  * All sizes are in "design units": 1 unit = screen width / 1080.
  */
 final class PosterRenderer {
+    /** Room kept free under the day for a button of the home screen, in units of a screen {@link DaySky#W} wide. */
+    float footRoom;
+
 
     private static final class Palette {
         final int bg, card, ink, muted, line, accent, accentInk;
@@ -229,7 +232,7 @@ final class PosterRenderer {
         // Past the halfway point of the scroll the wake, first task and bed times in the header are the new day's.
         Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
         float listTop = header(c, w, u, h * r.topPct / 100f, pal, head.sc, r, cal, screen, head.adjusted);
-        float bottom = h - h * r.bottomPct / 100f;
+        float bottom = h - h * r.bottomPct / 100f - footRoom * w / DaySky.W;
         float markY = bottom - 22 * u;
         if (r.showMark) bottom -= 58 * u;
         if (change == null) {
@@ -1093,7 +1096,7 @@ final class PosterRenderer {
                 listTop = (scenic ? 204f : 224f) + dy;
             }
             final float page = hh - hh * r.bottomPct / 100f;
-            float bottom = page - (r.showMark ? 26f : 0f);
+            float bottom = page - (r.showMark ? 26f : 0f) - footRoom;
             boolean pathDrawn = false;
             float[] place = null;
             if (change == null) {
@@ -1170,6 +1173,7 @@ final class PosterRenderer {
             final float creditBase = hh - 27.4f - Math.max(0f, extra);
             float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f);
             if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f);
+            bottom -= footRoom;
             float listTop = stripEnd + 18f;
             if (change == null) {
                 fluidList(c, listTop, bottom, day.sc, r, day.cur, day.tt, true);
@@ -1211,8 +1215,8 @@ final class PosterRenderer {
 
         final float extra = hh * (r.bottomPct - 9) / 100f;
         final float creditBase = hh - 27.4f - Math.max(0f, extra);
-        float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f);
-        if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f);
+        float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f) - footRoom;
+        if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f - footRoom);
         final float top = endY + SunRules.FIRST_GAP;
         final float last = bottom - SunRules.TITLE_DROP - 4f;   // the lowest a node may be: its name hangs under it
         if (change == null) {

@@ -13,7 +13,7 @@ final class Glyph extends View {
     static final int HOME = 0, ROUTINE = 1, CHART = 2, CLOUD = 3, GEAR = 4, PALETTE = 5, BELL = 6, SHIELD = 7,
             HELP = 8, INFO = 9, PERSON = 10, TARGET = 11, CHEVRON = 12, GLOBE = 13, STAR = 14, MAIL = 15,
             LOCK = 16, CROWN = 17, SUNRISE = 18, CALENDAR = 19, HOURGLASS = 20, BOOK = 21, CHECKLIST = 22, TIMER = 23, CHECK = 24,
-            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39;
+            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39, BACK = 40;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
@@ -510,6 +510,16 @@ final class Glyph extends View {
                 a.cubicTo(9.4f, 4f, 12, 5.8f, 12, 9f);
                 a.cubicTo(12, 5.8f, 14.6f, 4f, 15.6f, 5.6f);
                 a.cubicTo(16.4f, 7.2f, 14.8f, 9f, 12, 9f);
+                c.drawPath(a, p);
+                break;
+            case BACK:
+                stroke(2f);
+                a.reset();
+                a.moveTo(19.5f, 12);
+                a.lineTo(4.5f, 12);
+                a.moveTo(11f, 5.5f);
+                a.lineTo(4.5f, 12);
+                a.lineTo(11f, 18.5f);
                 c.drawPath(a, p);
                 break;
             case CHEVRON:

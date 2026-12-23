@@ -1588,7 +1588,6 @@ This evening, {1}	Ce soir, {1}
 Take the rest of today off?	Prendre le reste d'aujourd'hui en congé ?
 Take it off	Prendre congé
 Could not take the rest of today off	La journée n'a pas pu être libérée
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Votre journée est libre, aucune alarme ne sonnera donc tant que vous ne la planifiez pas de nouveau. La planifier maintenant, plus tard, ou laisser ainsi ?
 In 1 hour	Dans 1 heure
 Ask me again	Me le redemander
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	« {1} » devait se terminer à {2}. Terminez-la maintenant, et « {3} » commence plus tôt. Elle se termine toujours à {4}, elle reçoit donc le temps qui restait.
@@ -2739,3 +2738,185 @@ Check now	Vérifier maintenant
 Updates come from Google Play on this phone	Sur ce téléphone, les mises à jour viennent de Google Play
 You have the latest version	Vous avez la dernière version
 Update ready. The app restarts to finish it.	Mise à jour prête. L'app redémarre pour la terminer.
+Your style	Votre style
+How do you want to use Dinacharya?	Comment voulez-vous utiliser Dinacharya ?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Choisissez-en un. Vous pouvez en changer à tout moment dans les Paramètres, sans rien perdre.
+Simple	Simple
+A calm wallpaper and a quiet home screen.	Un fond d’écran calme et un écran d’accueil apaisé.
+Calm wallpapers, free	Fonds d’écran calmes, gratuits
+No schedule, no alarms, no reports	Pas d’emploi du temps, pas d’alarmes, pas de rapports
+Your day in slots, with alarms that ask.	Votre journée en créneaux, avec des alarmes qui demandent.
+Your whole day, live on the home screen	Toute votre journée, en direct sur l’écran d’accueil
+Alarms that ask what you are doing	Des alarmes qui demandent ce que vous faites
+A report on how each day went	Un rapport sur le déroulement de chaque journée
+Every alarm starts off. Nothing rings until you switch it on.	Chaque alarme est désactivée au départ. Rien ne sonne tant que vous ne l’activez pas.
+Choose a style	Choisir un style
+Choose a calm wallpaper	Choisir un fond d’écran calme
+You can change it any time in Settings.	Vous pouvez le changer à tout moment dans les Paramètres.
+Use this wallpaper	Utiliser ce fond d’écran
+Wallpaper changed	Fond d’écran modifié
+Downloading…	Téléchargement…
+Could not download it. Check your connection and try again.	Téléchargement impossible. Vérifiez votre connexion et réessayez.
+Looking for more wallpapers…	Recherche d’autres fonds d’écran…
+More wallpapers need a connection. These work without one.	D’autres fonds d’écran demandent une connexion. Ceux-ci fonctionnent sans.
+Soft dawn	Aube douce
+Still lake	Lac paisible
+Warm dunes	Dunes chaudes
+Misty hills	Collines brumeuses
+Quiet sage	Sauge tranquille
+Still night	Nuit paisible
+Your calm home	Votre chez-vous apaisé
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Un lanceur calme avec un fond d’écran apaisant. Pas d’emploi du temps, pas d’alarmes.
+Your day in slots, with alarms that ask and a report on how it went.	Votre journée en créneaux, avec des alarmes qui demandent et un rapport sur son déroulement.
+Change wallpaper	Changer de fond d’écran
+Swipe up for all your apps.	Glissez vers le haut pour toutes vos applis.
+Swipe down for your notifications.	Glissez vers le bas pour vos notifications.
+Tap the time to come back here.	Touchez l’heure pour revenir ici.
+The Home button opens another launcher now. One tap puts Dinacharya back.	Le bouton Accueil ouvre maintenant un autre lanceur. Un toucher ramène Dinacharya.
+One more setting	Encore un réglage
+Style	Style
+Calm wallpapers for your home screen	Des fonds d’écran calmes pour votre écran d’accueil
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Un fond d’écran calme et un écran d’accueil apaisé. Les alarmes, les créneaux et les rapports du jour sont mis de côté, pas supprimés : si vous revenez, votre routine est comme vous l’avez laissée.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Votre journée en créneaux, avec des alarmes qui demandent et un rapport sur son déroulement. Votre routine est comme vous l’avez laissée. Les alarmes ne sonnent que si vous les avez activées.
+Bring back your wallpaper	Rétablir votre fond d’écran
+Set your wallpaper	Définir votre fond d’écran
+Minimalist only	Minimaliste uniquement
+Minimalist with routine	Minimaliste avec routine
+Your apps as plain names, no icons	Vos applis en simples noms, sans icônes
+Switch to Minimalist only?	Passer à Minimaliste uniquement ?
+Switch to Minimalist with routine?	Passer à Minimaliste avec routine ?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Un créneau strict ou le mode moine est actif. Vous pourrez passer à “Minimaliste uniquement” quand il se terminera.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Aucune alarme ne sonnera et votre écran d’accueil restera minimaliste jusqu’à ce que vous replanifiiez la journée. La planifier maintenant, plus tard, ou laisser ainsi ?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Profitez de votre jour de repos. Votre routine et vos alarmes reviennent demain.
+Tap a name to open the app. Hold it to change or rename it.	Touchez un nom pour ouvrir l’appli. Maintenez-le pour la changer ou la renommer.
+Hold an empty place for the launcher settings.	Maintenez un espace vide pour les réglages du lanceur.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Vos applis sont de simples noms sur un fond d’écran calme. Balayez vers le haut pour toutes les applis.
+Home screen apps	Applis de l’écran d’accueil
+The names on your home screen	Les noms sur votre écran d’accueil
+Shown on your home screen on a day off	Affichées sur votre écran d’accueil les jours de repos
+Number of apps	Nombre d’applis
+Position	Emplacement
+Left	Gauche
+Centre	Milieu
+Right	Droite
+On the home screen, hold a name to change or rename it.	Sur l’écran d’accueil, maintenez un nom pour le changer ou le renommer.
+Choose an app	Choisir une appli
+Change app	Changer d’appli
+Leave it empty to use the app’s own name.	Laissez vide pour utiliser le nom d’origine de l’appli.
+Phone use {1}	Téléphone {1}
+Phone so far: {1}	Téléphone jusqu’ici : {1}
+in {1}	dans {1}
+{1} total	{1} au total
+{1} group active	{1} groupe actif
+{1} groups active	{1} groupes actifs
+Before opening {1}	Avant d’ouvrir {1}
+Before opening {1} during {2}	Avant d’ouvrir {1} pendant {2}
+Focus and locks	Concentration et verrous
+Alarms and phone	Alarmes et téléphone
+General	Général
+Not set	Non défini
+Earn Pro	Gagner Pro
+See Pro ›	Voir Pro ›
+Goals, unlimited locks, themes & no ads	Objectifs, verrous illimités, thèmes et sans pub
+Shortcuts & app list	Raccourcis et liste des applis
+Permissions & features	Autorisations et fonctionnalités
+Guided walkthrough	Visite guidée
+Background	Arrière-plan
+Display	Affichage
+Sleep screen	Écran de sommeil
+Live preview	Aperçu en direct
+Day sky	Ciel du jour
+Scenic	Paysage
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Un crépuscule calme, votre journée sur du verre dépoli et, au bord, une ligne de 24 heures qui montre où vous en êtes.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Un crépuscule calme avec un soleil qui suit un arc au fil du jour, et vos créneaux sur une ligne en dessous.
+A calm sky and hills that follow the sun through your day.	Un ciel calme et des collines qui suivent le soleil au fil de votre journée.
+Mountains, forest and a lake, with your slots on frosted cards.	Montagnes, forêt et lac, avec vos créneaux sur des cartes dépolies.
+Your day on a clean, flat design.	Votre journée dans un style simple et net.
+Daily Score	Score du jour
+Silence notifications and lock distracting apps	Coupe les notifications et verrouille les applis distrayantes
+Silence alerts & lock distracting apps	Coupe les alertes et verrouille les applis distrayantes
+Change plan for today	Changer le plan du jour
++ Add task	+ Ajouter une tâche
+Swap with which slot?	Échanger avec quel créneau ?
+Dashboard	Tableau de bord
+Paused	En pause
+Search apps...	Rechercher des applis...
+Uninstall	Désinstaller
+App pauses	Pauses d’applis
+App list	Liste des applis
+Shortcut	Raccourci
+Library & Quiet	Bibliothèque et calme
+Library on	Bibliothèque activée
+Active	Actif
+Strict	Strict
+None set	Aucun réglage
+None yet	Rien pour l’instant
+Today's summary	Résumé du jour
+No pauses so far today	Aucune pause aujourd’hui
+Manage boundaries, app limits, and quiet hours	Gérez les limites, le temps par appli et les heures calmes
+Went back	Retours en arrière
+Opened anyway	Ouvertures malgré tout
+What is this?	Qu’est-ce que c’est ?
++ Lock apps	+ Verrouiller des applis
+Lock	Verrou
+Strict lock	Verrou strict
+Mindful pause	Pause consciente
+Take a slow breath	Respirez lentement
+Solve a quick sum	Résolvez une petite addition
+Type it to open	Tapez-le pour ouvrir
+Say why you are opening it	Dites pourquoi vous l’ouvrez
+Go back to your day	Revenir à votre journée
+Strict locks cannot be broken until the slot ends.	Un verrou strict ne peut pas être levé avant la fin du créneau.
+Google Drive Backup	Sauvegarde Google Drive
+Back up now	Sauvegarder maintenant
+Backup settings	Paramètres de sauvegarde
+Private app space	Espace privé de l’appli
+Connected	Connecté
+Last backup	Dernière sauvegarde
+Recover your routine, goals, and history	Récupérez votre routine, vos objectifs et votre historique
+Automatic backups run in the background when the phone is online and the battery is not low.	Les sauvegardes automatiques se font en arrière-plan quand le téléphone est en ligne et que la batterie n’est pas faible.
+Tap Back up now to make the first one.	Touchez Sauvegarder maintenant pour faire la première.
+Unlock your full routine	Débloquez toute votre routine
+Zero ads, unlimited routines, strict locks, goals & themes.	Zéro pub, routines illimitées, verrous stricts, objectifs et thèmes.
+Lifetime	À vie
+Best value	Meilleur prix
+Billed monthly · Cancel anytime	Paiement mensuel · Résiliable à tout moment
+One-time payment · Own forever	Paiement unique · À vous pour toujours
+once	une fois
+Try Pro free for 24 hours	Essayer Pro gratuitement 24 heures
+Compare Free & Pro	Comparer Gratuit et Pro
+Feature	Fonctionnalité
+Some	En partie
+See every feature ›	Voir toutes les fonctionnalités ›
+Pro feature	Fonctionnalité Pro
+Weekly, monthly and custom trends	Tendances par semaine, par mois ou au choix
+No days in this period yet	Aucun jour dans cette période
+The saved days	Les jours enregistrés
+Kept slots, and slots without an alarm, count as done.	Les créneaux tenus, et ceux sans alarme, comptent comme faits.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Rien n’est encore compté. Le temps compte à mesure que passent les créneaux de votre plan.
+No app was used in this slot.	Aucune appli utilisée dans ce créneau.
+Weekday, weekend and one-time routines	Routines de semaine, de week-end et ponctuelles
+Based on	Basé sur
+Create routine	Créer la routine
+Empty day	Journée vide
+First task	Première tâche
+Repeat on	Répéter le
+Recurring	Récurrente
+One-time	Ponctuelle
+Schedule	Planning
+Start of day settings	Paramètres du début de journée
+Wake-up	Réveil
+No alert	Aucune alerte
++ New routine	+ Nouvelle routine
+Add slots in Routine to plan this day	Ajoutez des créneaux dans Routine pour planifier ce jour
+Rest well, the day is done	Reposez-vous, la journée est finie
+Your day has just begun	Votre journée vient de commencer
+Day score	Score du jour
+All your apps stay safe — swipe up anytime	Toutes vos applis restent là — balayez vers le haut à tout moment
+Your routine stays private on your phone.	Votre routine reste privée, sur votre téléphone.
+Switch back to your old home screen anytime.	Revenez à votre ancien écran d’accueil quand vous voulez.
+No app clutter. Just your day.	Pas de fouillis. Juste votre journée.
+Choose what you want	Choisissez ce que vous voulez
+Home screen & wallpaper	Écran d’accueil et fond d’écran
+Pause & lock apps	Pause et verrou d’applis
+Phone use & app limits	Temps de téléphone et limites

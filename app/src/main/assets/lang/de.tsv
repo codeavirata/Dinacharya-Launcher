@@ -1588,7 +1588,6 @@ This evening, {1}	Heute Abend, {1}
 Take the rest of today off?	Den Rest von heute freinehmen?
 Take it off	Freinehmen
 Could not take the rest of today off	Der Tag konnte nicht freigenommen werden
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Dein Tag ist frei, also klingelt kein Wecker, bis du ihn wieder planst. Jetzt planen, später, oder so lassen?
 In 1 hour	In 1 Stunde
 Ask me again	Frag mich nochmal
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	„{1}“ sollte um {2} enden. Beende es jetzt, und „{3}“ beginnt früher. Es endet trotzdem um {4}, bekommt also die übrige Zeit.
@@ -2739,3 +2738,185 @@ Check now	Jetzt prüfen
 Updates come from Google Play on this phone	Updates kommen auf diesem Telefon von Google Play
 You have the latest version	Du hast die neueste Version
 Update ready. The app restarts to finish it.	Update bereit. Die App startet neu, um es abzuschließen.
+Your style	Dein Stil
+How do you want to use Dinacharya?	Wie möchtest du Dinacharya nutzen?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Wähle einen. Du kannst jederzeit in den Einstellungen wechseln, und dabei wird nichts gelöscht.
+Simple	Einfach
+A calm wallpaper and a quiet home screen.	Ein ruhiger Hintergrund und ein aufgeräumter Startbildschirm.
+Calm wallpapers, free	Ruhige Hintergründe, kostenlos
+No schedule, no alarms, no reports	Kein Zeitplan, keine Alarme, keine Berichte
+Your day in slots, with alarms that ask.	Dein Tag in Slots, mit Alarmen, die nachfragen.
+Your whole day, live on the home screen	Dein ganzer Tag, live auf dem Startbildschirm
+Alarms that ask what you are doing	Alarme, die fragen, was du gerade machst
+A report on how each day went	Ein Bericht, wie jeder Tag gelaufen ist
+Every alarm starts off. Nothing rings until you switch it on.	Jeder Alarm ist zu Beginn aus. Nichts klingelt, bis du ihn einschaltest.
+Choose a style	Stil wählen
+Choose a calm wallpaper	Einen ruhigen Hintergrund wählen
+You can change it any time in Settings.	Du kannst ihn jederzeit in den Einstellungen ändern.
+Use this wallpaper	Diesen Hintergrund verwenden
+Wallpaper changed	Hintergrund geändert
+Downloading…	Wird heruntergeladen…
+Could not download it. Check your connection and try again.	Download nicht möglich. Prüfe deine Verbindung und versuche es erneut.
+Looking for more wallpapers…	Suche nach weiteren Hintergründen…
+More wallpapers need a connection. These work without one.	Weitere Hintergründe brauchen eine Verbindung. Diese hier funktionieren auch ohne.
+Soft dawn	Sanfte Morgenröte
+Still lake	Stiller See
+Warm dunes	Warme Dünen
+Misty hills	Dunstige Hügel
+Quiet sage	Ruhiger Salbei
+Still night	Stille Nacht
+Your calm home	Dein ruhiges Zuhause
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Ein ruhiger Launcher mit ruhigem Hintergrund. Kein Zeitplan, keine Alarme.
+Your day in slots, with alarms that ask and a report on how it went.	Dein Tag in Slots, mit Alarmen, die nachfragen, und einem Bericht, wie er gelaufen ist.
+Change wallpaper	Hintergrund ändern
+Swipe up for all your apps.	Für alle Apps nach oben wischen.
+Swipe down for your notifications.	Für deine Benachrichtigungen nach unten wischen.
+Tap the time to come back here.	Tippe auf die Uhrzeit, um hierher zurückzukehren.
+The Home button opens another launcher now. One tap puts Dinacharya back.	Die Home-Taste öffnet jetzt einen anderen Launcher. Ein Tipp bringt Dinacharya zurück.
+One more setting	Noch eine Einstellung
+Style	Stil
+Calm wallpapers for your home screen	Ruhige Hintergründe für deinen Startbildschirm
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Ein ruhiger Hintergrund und ein aufgeräumter Startbildschirm. Alarme, Slots und Tagesberichte werden beiseitegelegt, nicht gelöscht: Wechselst du zurück, ist deine Routine so, wie du sie verlassen hast.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Dein Tag in Slots, mit Alarmen, die nachfragen, und einem Bericht, wie er gelaufen ist. Deine Routine ist so, wie du sie verlassen hast. Alarme klingeln nur, wenn du sie eingeschaltet hast.
+Bring back your wallpaper	Hintergrund zurückholen
+Set your wallpaper	Hintergrund einrichten
+Minimalist only	Nur minimalistisch
+Minimalist with routine	Minimalistisch mit Tagesplan
+Your apps as plain names, no icons	Deine Apps als schlichte Namen, ohne Symbole
+Switch to Minimalist only?	Zu „Nur minimalistisch“ wechseln?
+Switch to Minimalist with routine?	Zu „Minimalistisch mit Tagesplan“ wechseln?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Ein strenger Slot oder der Mönchsmodus läuft. Danach kannst du zu “Nur minimalistisch” wechseln.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Kein Wecker klingelt und dein Startbildschirm bleibt minimalistisch, bis du den Tag neu planst. Jetzt planen, später oder so lassen?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Genieße deinen freien Tag. Dein Tagesplan und deine Wecker sind morgen wieder da.
+Tap a name to open the app. Hold it to change or rename it.	Tippe auf einen Namen, um die App zu öffnen. Halte ihn gedrückt, um sie zu ändern oder umzubenennen.
+Hold an empty place for the launcher settings.	Halte eine leere Stelle gedrückt, um die Launcher-Einstellungen zu öffnen.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Deine Apps sind schlichte Namen auf einem ruhigen Hintergrund. Wische nach oben für alle Apps.
+Home screen apps	Apps auf dem Startbildschirm
+The names on your home screen	Die Namen auf deinem Startbildschirm
+Shown on your home screen on a day off	An freien Tagen auf deinem Startbildschirm
+Number of apps	Anzahl der Apps
+Position	Ausrichtung
+Left	Links
+Centre	Mitte
+Right	Rechts
+On the home screen, hold a name to change or rename it.	Halte auf dem Startbildschirm einen Namen gedrückt, um ihn zu ändern oder umzubenennen.
+Choose an app	App auswählen
+Change app	App ändern
+Leave it empty to use the app’s own name.	Leer lassen, um den eigenen Namen der App zu verwenden.
+Phone use {1}	Handyzeit {1}
+Phone so far: {1}	Handyzeit bisher: {1}
+in {1}	in {1}
+{1} total	{1} insgesamt
+{1} group active	{1} Gruppe aktiv
+{1} groups active	{1} Gruppen aktiv
+Before opening {1}	Bevor du {1} öffnest
+Before opening {1} during {2}	Bevor du {1} während {2} öffnest
+Focus and locks	Fokus und Sperren
+Alarms and phone	Wecker und Telefon
+General	Allgemein
+Not set	Nicht festgelegt
+Earn Pro	Pro verdienen
+See Pro ›	Pro ansehen ›
+Goals, unlimited locks, themes & no ads	Ziele, unbegrenzte Sperren, Designs und keine Werbung
+Shortcuts & app list	Verknüpfungen und App-Liste
+Permissions & features	Berechtigungen und Funktionen
+Guided walkthrough	Geführter Rundgang
+Background	Hintergrund
+Display	Anzeige
+Sleep screen	Schlafbildschirm
+Live preview	Live-Vorschau
+Day sky	Tageshimmel
+Scenic	Landschaft
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Eine ruhige Dämmerung, dein Tag auf mattem Glas und am Rand eine 24-Stunden-Linie, die zeigt, wo du gerade bist.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Eine ruhige Dämmerung mit einer Sonne, die im Bogen durch den Tag zieht, darunter deine Slots auf einer Linie.
+A calm sky and hills that follow the sun through your day.	Ein ruhiger Himmel und Hügel, die der Sonne durch deinen Tag folgen.
+Mountains, forest and a lake, with your slots on frosted cards.	Berge, Wald und ein See, deine Slots auf matten Karten.
+Your day on a clean, flat design.	Dein Tag in klarem, schlichtem Design.
+Daily Score	Tageswert
+Silence notifications and lock distracting apps	Stellt Benachrichtigungen stumm und sperrt ablenkende Apps
+Silence alerts & lock distracting apps	Stellt Hinweise stumm und sperrt ablenkende Apps
+Change plan for today	Plan für heute ändern
++ Add task	+ Aufgabe hinzufügen
+Swap with which slot?	Mit welchem Slot tauschen?
+Dashboard	Übersicht
+Paused	Pausiert
+Search apps...	Apps suchen...
+Uninstall	Deinstallieren
+App pauses	App-Pausen
+App list	App-Liste
+Shortcut	Verknüpfung
+Library & Quiet	Bibliothek und Ruhe
+Library on	Bibliothek an
+Active	Aktiv
+Strict	Streng
+None set	Keine festgelegt
+None yet	Noch keine
+Today's summary	Heute im Überblick
+No pauses so far today	Heute noch keine Pausen
+Manage boundaries, app limits, and quiet hours	Grenzen, App-Limits und Ruhezeiten verwalten
+Went back	Zurückgegangen
+Opened anyway	Trotzdem geöffnet
+What is this?	Was ist das?
++ Lock apps	+ Apps sperren
+Lock	Sperre
+Strict lock	Strenge Sperre
+Mindful pause	Bewusste Pause
+Take a slow breath	Atme langsam ein
+Solve a quick sum	Löse eine kleine Aufgabe
+Type it to open	Tippe es ein, um zu öffnen
+Say why you are opening it	Sag, warum du sie öffnest
+Go back to your day	Zurück zu deinem Tag
+Strict locks cannot be broken until the slot ends.	Strenge Sperren lassen sich bis zum Ende des Slots nicht aufheben.
+Google Drive Backup	Google-Drive-Sicherung
+Back up now	Jetzt sichern
+Backup settings	Sicherungseinstellungen
+Private app space	Privater App-Bereich
+Connected	Verbunden
+Last backup	Letzte Sicherung
+Recover your routine, goals, and history	Hol dir Routine, Ziele und Verlauf zurück
+Automatic backups run in the background when the phone is online and the battery is not low.	Automatische Sicherungen laufen im Hintergrund, wenn das Telefon online ist und der Akku nicht schwach ist.
+Tap Back up now to make the first one.	Tippe auf Jetzt sichern, um die erste zu erstellen.
+Unlock your full routine	Schalte deine ganze Routine frei
+Zero ads, unlimited routines, strict locks, goals & themes.	Keine Werbung, unbegrenzte Routinen, strenge Sperren, Ziele und Designs.
+Lifetime	Dauerhaft
+Best value	Bester Preis
+Billed monthly · Cancel anytime	Monatliche Zahlung · Jederzeit kündbar
+One-time payment · Own forever	Einmalige Zahlung · Für immer deins
+once	einmalig
+Try Pro free for 24 hours	Pro 24 Stunden kostenlos testen
+Compare Free & Pro	Kostenlos und Pro vergleichen
+Feature	Funktion
+Some	Teilweise
+See every feature ›	Alle Funktionen ansehen ›
+Pro feature	Pro-Funktion
+Weekly, monthly and custom trends	Trends pro Woche, Monat und nach Wahl
+No days in this period yet	In diesem Zeitraum noch keine Tage
+The saved days	Die gespeicherten Tage
+Kept slots, and slots without an alarm, count as done.	Eingehaltene Slots und solche ohne Wecker zählen als erledigt.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Noch nichts gezählt. Die Zeit zählt, während die Slots deines Plans vergehen.
+No app was used in this slot.	In diesem Slot wurde keine App benutzt.
+Weekday, weekend and one-time routines	Routinen für Werktage, Wochenende und einmalig
+Based on	Basiert auf
+Create routine	Routine erstellen
+Empty day	Leerer Tag
+First task	Erste Aufgabe
+Repeat on	Wiederholen am
+Recurring	Wiederkehrend
+One-time	Einmalig
+Schedule	Zeitplan
+Start of day settings	Einstellungen für den Tagesbeginn
+Wake-up	Aufstehen
+No alert	Kein Hinweis
++ New routine	+ Neue Routine
+Add slots in Routine to plan this day	Füge unter Routine Slots hinzu, um diesen Tag zu planen
+Rest well, the day is done	Ruh dich aus, der Tag ist geschafft
+Your day has just begun	Dein Tag hat gerade begonnen
+Day score	Tageswert
+All your apps stay safe — swipe up anytime	Alle deine Apps bleiben da — wische jederzeit nach oben
+Your routine stays private on your phone.	Deine Routine bleibt privat auf deinem Telefon.
+Switch back to your old home screen anytime.	Wechsle jederzeit zu deinem alten Startbildschirm zurück.
+No app clutter. Just your day.	Kein App-Chaos. Nur dein Tag.
+Choose what you want	Wähle, was du möchtest
+Home screen & wallpaper	Startbildschirm und Hintergrundbild
+Pause & lock apps	Apps pausieren und sperren
+Phone use & app limits	Handyzeit und App-Limits

@@ -1588,7 +1588,6 @@ This evening, {1}	Malam ini, {1}
 Take the rest of today off?	Libur sepanjang sisa hari ini?
 Take it off	Ambil libur
 Could not take the rest of today off	Hari tidak dapat diliburkan
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Hari Anda libur, jadi tidak ada alarm yang akan berbunyi sampai Anda merencanakannya lagi. Rencanakan sekarang, nanti, atau biarkan?
 In 1 hour	Dalam 1 jam
 Ask me again	Tanya saya lagi
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” seharusnya berakhir pukul {2}. Selesaikan sekarang, dan “{3}” dimulai lebih awal. Slot itu tetap berakhir pukul {4}, jadi mendapat waktu yang tersisa.
@@ -2739,3 +2738,185 @@ Check now	Periksa sekarang
 Updates come from Google Play on this phone	Di ponsel ini pembaruan datang dari Google Play
 You have the latest version	Anda memiliki versi terbaru
 Update ready. The app restarts to finish it.	Pembaruan siap. Aplikasi dimulai ulang untuk menyelesaikannya.
+Your style	Gaya Anda
+How do you want to use Dinacharya?	Bagaimana Anda ingin memakai Dinacharya?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Pilih satu. Anda bisa menggantinya kapan saja di Pengaturan, dan tidak ada yang terhapus saat Anda melakukannya.
+Simple	Sederhana
+A calm wallpaper and a quiet home screen.	Wallpaper yang tenang dan layar utama yang sepi.
+Calm wallpapers, free	Wallpaper tenang, gratis
+No schedule, no alarms, no reports	Tanpa jadwal, tanpa alarm, tanpa laporan
+Your day in slots, with alarms that ask.	Hari Anda dalam slot, dengan alarm yang bertanya.
+Your whole day, live on the home screen	Seluruh hari Anda, langsung di layar utama
+Alarms that ask what you are doing	Alarm yang bertanya sedang apa Anda
+A report on how each day went	Laporan tentang bagaimana setiap hari berjalan
+Every alarm starts off. Nothing rings until you switch it on.	Setiap alarm mulai dalam keadaan mati. Tidak ada yang berbunyi sampai Anda menyalakannya.
+Choose a style	Pilih gaya
+Choose a calm wallpaper	Pilih wallpaper yang tenang
+You can change it any time in Settings.	Anda bisa mengubahnya kapan saja di Pengaturan.
+Use this wallpaper	Pakai wallpaper ini
+Wallpaper changed	Wallpaper diubah
+Downloading…	Mengunduh…
+Could not download it. Check your connection and try again.	Tidak bisa mengunduh. Periksa koneksi Anda dan coba lagi.
+Looking for more wallpapers…	Mencari wallpaper lainnya…
+More wallpapers need a connection. These work without one.	Wallpaper lainnya butuh koneksi. Yang ini bisa dipakai tanpa koneksi.
+Soft dawn	Fajar lembut
+Still lake	Danau tenang
+Warm dunes	Bukit pasir hangat
+Misty hills	Bukit berkabut
+Quiet sage	Sage tenang
+Still night	Malam tenang
+Your calm home	Rumah tenang Anda
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Launcher yang sepi dengan wallpaper yang tenang. Tanpa jadwal, tanpa alarm.
+Your day in slots, with alarms that ask and a report on how it went.	Hari Anda dalam slot, dengan alarm yang bertanya dan laporan tentang bagaimana harinya berjalan.
+Change wallpaper	Ganti wallpaper
+Swipe up for all your apps.	Gesek ke atas untuk semua aplikasi.
+Swipe down for your notifications.	Gesek ke bawah untuk notifikasi Anda.
+Tap the time to come back here.	Ketuk jam untuk kembali ke sini.
+The Home button opens another launcher now. One tap puts Dinacharya back.	Tombol Beranda sekarang membuka launcher lain. Satu ketukan mengembalikan Dinacharya.
+One more setting	Satu pengaturan lagi
+Style	Gaya
+Calm wallpapers for your home screen	Wallpaper tenang untuk layar utama Anda
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Wallpaper yang tenang dan layar utama yang sepi. Alarm, slot, dan laporan harian disisihkan, tidak dihapus: jika Anda kembali, rutinitas Anda seperti saat Anda tinggalkan.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Hari Anda dalam slot, dengan alarm yang bertanya dan laporan tentang bagaimana harinya berjalan. Rutinitas Anda seperti saat Anda tinggalkan. Alarm hanya berbunyi jika Anda sudah menyalakannya.
+Bring back your wallpaper	Kembalikan wallpaper Anda
+Set your wallpaper	Atur wallpaper Anda
+Minimalist only	Hanya minimalis
+Minimalist with routine	Minimalis dengan rutinitas
+Your apps as plain names, no icons	Aplikasi Anda berupa nama sederhana, tanpa ikon
+Switch to Minimalist only?	Beralih ke Hanya minimalis?
+Switch to Minimalist with routine?	Beralih ke Minimalis dengan rutinitas?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Slot ketat atau mode biksu sedang aktif. Anda bisa beralih ke “Hanya minimalis” setelah selesai.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Tidak ada alarm yang berbunyi dan layar utama tetap minimalis sampai Anda merencanakan hari ini lagi. Rencanakan sekarang, nanti, atau biarkan saja?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Nikmati hari libur Anda. Rutinitas dan alarm kembali besok.
+Tap a name to open the app. Hold it to change or rename it.	Ketuk nama untuk membuka aplikasi. Tahan untuk mengganti atau mengubah namanya.
+Hold an empty place for the launcher settings.	Tahan tempat kosong untuk membuka setelan peluncur.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Aplikasi Anda berupa nama sederhana di atas wallpaper yang tenang. Usap ke atas untuk semua aplikasi.
+Home screen apps	Aplikasi layar utama
+The names on your home screen	Nama-nama di layar utama Anda
+Shown on your home screen on a day off	Ditampilkan di layar utama pada hari libur
+Number of apps	Jumlah aplikasi
+Position	Posisi
+Left	Kiri
+Centre	Tengah
+Right	Kanan
+On the home screen, hold a name to change or rename it.	Di layar utama, tahan nama untuk mengganti atau mengubahnya.
+Choose an app	Pilih aplikasi
+Change app	Ganti aplikasi
+Leave it empty to use the app’s own name.	Kosongkan untuk memakai nama asli aplikasi.
+Phone use {1}	Pemakaian ponsel {1}
+Phone so far: {1}	Ponsel sejauh ini: {1}
+in {1}	dalam {1}
+{1} total	total {1}
+{1} group active	{1} grup aktif
+{1} groups active	{1} grup aktif
+Before opening {1}	Sebelum membuka {1}
+Before opening {1} during {2}	Sebelum membuka {1} saat {2}
+Focus and locks	Fokus dan kunci
+Alarms and phone	Alarm dan ponsel
+General	Umum
+Not set	Belum diatur
+Earn Pro	Dapatkan Pro
+See Pro ›	Lihat Pro ›
+Goals, unlimited locks, themes & no ads	Target, kunci tanpa batas, tema, dan tanpa iklan
+Shortcuts & app list	Pintasan dan daftar aplikasi
+Permissions & features	Izin dan fitur
+Guided walkthrough	Panduan langkah demi langkah
+Background	Latar
+Display	Tampilan
+Sleep screen	Layar tidur
+Live preview	Pratinjau langsung
+Day sky	Langit siang
+Scenic	Pemandangan
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Senja yang tenang, hari Anda di atas kaca buram, dan garis 24 jam di tepi yang menunjukkan posisi Anda.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Senja yang tenang dengan matahari yang bergerak melengkung sepanjang hari, dan slot Anda pada garis di bawahnya.
+A calm sky and hills that follow the sun through your day.	Langit dan bukit tenang yang mengikuti matahari sepanjang hari Anda.
+Mountains, forest and a lake, with your slots on frosted cards.	Gunung, hutan, dan danau, dengan slot Anda di kartu buram.
+Your day on a clean, flat design.	Hari Anda dalam desain yang bersih dan sederhana.
+Daily Score	Skor harian
+Silence notifications and lock distracting apps	Senyapkan notifikasi dan kunci aplikasi pengganggu
+Silence alerts & lock distracting apps	Senyapkan peringatan dan kunci aplikasi pengganggu
+Change plan for today	Ubah rencana hari ini
++ Add task	+ Tambah tugas
+Swap with which slot?	Tukar dengan slot mana?
+Dashboard	Dasbor
+Paused	Dijeda
+Search apps...	Cari aplikasi...
+Uninstall	Copot pemasangan
+App pauses	Jeda aplikasi
+App list	Daftar aplikasi
+Shortcut	Pintasan
+Library & Quiet	Perpustakaan dan hening
+Library on	Perpustakaan aktif
+Active	Aktif
+Strict	Ketat
+None set	Belum ada yang diatur
+None yet	Belum ada
+Today's summary	Ringkasan hari ini
+No pauses so far today	Belum ada jeda hari ini
+Manage boundaries, app limits, and quiet hours	Atur batas, batas aplikasi, dan jam hening
+Went back	Kembali
+Opened anyway	Tetap dibuka
+What is this?	Apa ini?
++ Lock apps	+ Kunci aplikasi
+Lock	Kunci
+Strict lock	Kunci ketat
+Mindful pause	Jeda sadar
+Take a slow breath	Tarik napas perlahan
+Solve a quick sum	Selesaikan penjumlahan singkat
+Type it to open	Ketik ini untuk membuka
+Say why you are opening it	Katakan mengapa Anda membukanya
+Go back to your day	Kembali ke hari Anda
+Strict locks cannot be broken until the slot ends.	Kunci ketat tidak bisa dibuka sampai slot berakhir.
+Google Drive Backup	Cadangan Google Drive
+Back up now	Cadangkan sekarang
+Backup settings	Pengaturan cadangan
+Private app space	Ruang pribadi aplikasi
+Connected	Terhubung
+Last backup	Cadangan terakhir
+Recover your routine, goals, and history	Pulihkan rutinitas, target, dan riwayat Anda
+Automatic backups run in the background when the phone is online and the battery is not low.	Pencadangan otomatis berjalan di latar belakang saat ponsel online dan baterai tidak lemah.
+Tap Back up now to make the first one.	Ketuk Cadangkan sekarang untuk membuat yang pertama.
+Unlock your full routine	Buka seluruh rutinitas Anda
+Zero ads, unlimited routines, strict locks, goals & themes.	Tanpa iklan, rutinitas tanpa batas, kunci ketat, target, dan tema.
+Lifetime	Seumur hidup
+Best value	Paling hemat
+Billed monthly · Cancel anytime	Bayar bulanan · Batalkan kapan saja
+One-time payment · Own forever	Sekali bayar · Milik Anda selamanya
+once	sekali
+Try Pro free for 24 hours	Coba Pro gratis 24 jam
+Compare Free & Pro	Bandingkan Gratis dan Pro
+Feature	Fitur
+Some	Sebagian
+See every feature ›	Lihat semua fitur ›
+Pro feature	Fitur Pro
+Weekly, monthly and custom trends	Tren mingguan, bulanan, dan khusus
+No days in this period yet	Belum ada hari dalam periode ini
+The saved days	Hari yang tersimpan
+Kept slots, and slots without an alarm, count as done.	Slot yang dijalani, dan slot tanpa alarm, dihitung selesai.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Belum ada yang dihitung. Waktu dihitung saat slot rencana Anda berlalu.
+No app was used in this slot.	Tidak ada aplikasi yang dipakai di slot ini.
+Weekday, weekend and one-time routines	Rutinitas hari kerja, akhir pekan, dan sekali saja
+Based on	Berdasarkan
+Create routine	Buat rutinitas
+Empty day	Hari kosong
+First task	Tugas pertama
+Repeat on	Ulangi pada
+Recurring	Berulang
+One-time	Sekali saja
+Schedule	Jadwal
+Start of day settings	Pengaturan awal hari
+Wake-up	Bangun
+No alert	Tanpa peringatan
++ New routine	+ Rutinitas baru
+Add slots in Routine to plan this day	Tambahkan slot di Rutinitas untuk merencanakan hari ini
+Rest well, the day is done	Selamat beristirahat, hari ini selesai
+Your day has just begun	Hari Anda baru saja dimulai
+Day score	Skor harian
+All your apps stay safe — swipe up anytime	Semua aplikasi Anda tetap aman — geser ke atas kapan saja
+Your routine stays private on your phone.	Rutinitas Anda tetap pribadi di ponsel Anda.
+Switch back to your old home screen anytime.	Kembali ke layar utama lama Anda kapan saja.
+No app clutter. Just your day.	Tanpa tumpukan aplikasi. Hanya hari Anda.
+Choose what you want	Pilih yang Anda inginkan
+Home screen & wallpaper	Layar utama dan wallpaper
+Pause & lock apps	Jeda dan kunci aplikasi
+Phone use & app limits	Pemakaian ponsel dan batas aplikasi

@@ -127,30 +127,39 @@ final class SettingsPage extends Page {
             menuFluid();
             return;
         }
+        final boolean simple = a.simpleMode();
+        LinearLayout style = Ui.section(a, body, "Style", null);
+        itemValue(style, Glyph.SUNRISE, "Style", AppMode.about(a.simpleMode() ? AppMode.SIMPLE : AppMode.ROUTINE),
+                AppMode.title(a.simpleMode() ? AppMode.SIMPLE : AppMode.ROUTINE), this::chooseStyle);
         LinearLayout home = Ui.section(a, body, "Home screen", null);
         a.mark("homeapp", home);   // for the guided walkthrough
         homeValue(home, Glyph.HOME, "Home app", "Make it your home app, and the wallpaper. You can switch back to your old one any time",
                 homeAppValue(), LauncherSettingsActivity.SEC_HOME, "home");
-        itemValue(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone use, spacing", lookValue(), () -> show(LOOK));
+        if (simple) itemValue(home, Glyph.PALETTE, "Wallpaper", "Calm wallpapers for your home screen", calmName(), this::openCalm);
+        else itemValue(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone use, spacing", lookValue(), () -> show(LOOK));
         homeItem(home, Glyph.GEAR, "Shortcut", "What swiping left and right opens", LauncherSettingsActivity.SEC_HOME, "swipes");
         homeItem(home, Glyph.CHART, "App list", "Colours, text size and the keyboard in the list of all apps", LauncherSettingsActivity.SEC_HOME, "list");
         homeItem(home, Glyph.PERSON, "Hidden apps", "Apps kept out of the list of all apps", LauncherSettingsActivity.SEC_HOME, "hidden");
         LinearLayout focus = Ui.section(a, body, "Focus and locks", null);
         homeItem(focus, Glyph.TARGET, "App pauses", "A short wait before apps open", LauncherSettingsActivity.SEC_FOCUS, "pauses");
         homeItem(focus, Glyph.SHIELD, "Locked apps", "Lock apps for a time", LauncherSettingsActivity.SEC_FOCUS, "locks");
-        homeItem(focus, Glyph.BELL, "Library and Quiet mode", "Library mode, and quiet rules for the ringer", LauncherSettingsActivity.SEC_FOCUS, "quiet");
-        homeItem(focus, Glyph.ROUTINE, "Phone use in slots", "See when you pick up the phone during a slot", LauncherSettingsActivity.SEC_FOCUS, "use");
+        if (!simple) {   // these two belong to the day's slots
+            homeItem(focus, Glyph.BELL, "Library and Quiet mode", "Library mode, and quiet rules for the ringer", LauncherSettingsActivity.SEC_FOCUS, "quiet");
+            homeItem(focus, Glyph.ROUTINE, "Phone use in slots", "See when you pick up the phone during a slot", LauncherSettingsActivity.SEC_FOCUS, "use");
+        }
         LinearLayout card2 = Ui.section(a, body, "Alarms and phone", null);
-        item(card2, Glyph.BELL, "Alarms", "On or off, test alarm, phone checklist", ALARMS);
+        if (!simple) item(card2, Glyph.BELL, "Alarms", "On or off, test alarm, phone checklist", ALARMS);
         item(card2, Glyph.SHIELD, "Permissions", "What the app may do, and why", PERMISSIONS);
         LinearLayout general = Ui.section(a, body, "General", null);
         itemAction(general, Glyph.GLOBE, "Language", languageSummary(),
                 () -> LanguageDialog.show(a, Ui.dialogTheme()));
         item(general, Glyph.PALETTE, "App theme", coloursName(Ui.chosenColours(a)), COLOURS);
-        itemAction(general, Glyph.HELP, "Take the tour", "A short walk through what the app does",
-                () -> a.startActivity(new Intent(a, TourActivity.class)));
-        itemAction(general, Glyph.TARGET, "Guided walkthrough", "Step by step, on your own screens", a::startWalkthrough);
-        a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
+        if (!simple) {   // the tour and the walkthrough show the day, the slots and the alarms
+            itemAction(general, Glyph.HELP, "Take the tour", "A short walk through what the app does",
+                    () -> a.startActivity(new Intent(a, TourActivity.class)));
+            itemAction(general, Glyph.TARGET, "Guided walkthrough", "Step by step, on your own screens", a::startWalkthrough);
+            a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
+        }
         itemAction(general, Glyph.SHIELD, "Features", "Choose what Dinacharya does. It asks your phone only for what each feature needs",
                 () -> a.startActivity(new Intent(a, SetupActivity.class).putExtra(SetupActivity.EXTRA_REVIEW, true)));
         itemAction(general, Glyph.PERSON, "Invite friends", "Share your code. You and your friend get free Pro days", () -> a.startActivity(new Intent(a, InviteActivity.class)));
@@ -221,6 +230,10 @@ final class SettingsPage extends Page {
      * page they belong to (App colours in the look picker, Hidden apps in the shortcuts, Features in Permissions, the tour in the guide).
      */
     private void menuFluid() {
+        final boolean simple = a.simpleMode();
+        LinearLayout style = group("Style");
+        int mode = simple ? AppMode.SIMPLE : AppMode.ROUTINE;
+        row(style, Glyph.SUNRISE, "Style", AppMode.about(mode), AppMode.title(mode), V_TEAL, this::chooseStyle);
         LinearLayout home = group("Home screen");
         a.mark("homeapp", home);   // for the guided walkthrough
         boolean def = false;
@@ -230,7 +243,9 @@ final class SettingsPage extends Page {
             // not known: shown as not set
         }
         row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya" : "Not set", def ? V_TEAL : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
-        row(home, Glyph.PALETTE, "Home screen look", null, lookValue(), V_PLAIN, () -> show(LOOK));
+        if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), V_PLAIN, this::openCalm);
+        else row(home, Glyph.PALETTE, "Home screen look", null, lookValue(), V_PLAIN, () -> show(LOOK));
+        if (simple) row(home, Glyph.PERSON, "Home screen apps", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
         row(home, Glyph.GRID, "Shortcuts & app list", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
 
         LinearLayout focus = group("Focus and locks");
@@ -240,13 +255,15 @@ final class SettingsPage extends Page {
 
         LinearLayout phone = group("Alarms and phone");
         String[] al = alarmsValue();
-        row(phone, Glyph.ALARM, "Alarms", null, al[0], Integer.parseInt(al[1]), () -> show(ALARMS));
+        if (!simple) row(phone, Glyph.ALARM, "Alarms", null, al[0], Integer.parseInt(al[1]), () -> show(ALARMS));
         row(phone, Glyph.SHIELD, "Permissions & features", null, null, V_NONE, () -> show(PERMISSIONS));
 
         LinearLayout general = group("General");
         row(general, Glyph.GLOBE, "Language", null, languageSummary(), V_PLAIN, () -> LanguageDialog.show(a, Ui.dialogTheme()));
-        row(general, Glyph.WAND, "Guided walkthrough", null, null, V_NONE, a::startWalkthrough);
-        a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
+        if (!simple) {
+            row(general, Glyph.WAND, "Guided walkthrough", null, null, V_NONE, a::startWalkthrough);
+            a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
+        }
         row(general, Glyph.GIFT, "Invite friends", null, "Earn Pro", V_AMBER, () -> a.startActivity(new Intent(a, InviteActivity.class)));
         row(general, Glyph.INFO, "Feature guide", null, null, V_NONE, () -> show(GUIDE));
         row(general, Glyph.HELP, "Help and problem report", null, null, V_NONE, () -> show(HELP));
@@ -262,6 +279,43 @@ final class SettingsPage extends Page {
         row(general, Glyph.UPLOAD, "App updates", null, AppUpdate.label(a), V_PLAIN, () -> AppUpdate.checkNow(a));
         row(general, Glyph.INFO, "About", null, null, V_NONE, () -> show(ABOUT));
         a.addFooter(body);
+    }
+
+    /** The name of the wallpaper in use (Simple). */
+    private String calmName() {
+        try {
+            String id = CalmStore.chosen(a);
+            CalmCatalog.Scene sc = CalmCatalog.builtIn(id);
+            if (sc != null) return sc.name;
+            CalmCatalog.Entry en = CalmStore.entry(a, id);
+            return en != null ? en.name : "";
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
+    private void openCalm() {
+        a.startActivity(new Intent(a, CalmGalleryActivity.class));
+    }
+
+    /** Asks before switching between Simple and Routine, and says what changes (and that nothing is deleted). */
+    private void chooseStyle() {
+        final boolean toSimple = !a.simpleMode();
+        final int target = toSimple ? AppMode.SIMPLE : AppMode.ROUTINE;
+        try {
+            new DBuilder(a)
+                    .setTitle(toSimple ? "Switch to Minimalist only?" : "Switch to Minimalist with routine?")
+                    .setMessage(toSimple
+                            ? "A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine "
+                            + "is as you left it."
+                            : "Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. "
+                            + "Alarms ring only if you have switched them on.")
+                    .setPositiveButton("Switch", (d, w) -> a.switchMode(target))
+                    .setNegativeButton("Cancel", null)
+                    .show();
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "settings style", e);
+        }
     }
 
     /** "Dinacharya" when it is the home app, "Not set" when it is not. */
@@ -341,8 +395,8 @@ final class SettingsPage extends Page {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(a.dp(compact ? 52 : 0));
-        row.setPadding(a.dp(compact ? 16 : 4), a.dp(compact ? 6 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 6 : 10));
+        row.setMinimumHeight(a.dp(compact ? 56 : 0));
+        row.setPadding(a.dp(compact ? 16 : 4), a.dp(compact ? 8 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 8 : 10));
         row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, compact ? 0 : 14, Ui.RIPPLE));
         Glyph g = new Glyph(a, icon, compact ? Ui.MUTED : Ui.TEAL_DARK);
         if (!compact) {
@@ -353,9 +407,10 @@ final class SettingsPage extends Page {
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
         words.setPadding(a.dp(compact ? 16 : 14), 0, a.dp(6), 0);
-        words.addView(Ui.label(a, title, compact ? 16.5f : 16, Ui.INK, !compact));
+        TextView name = Ui.label(a, title, 16, Ui.INK, !compact);
+        words.addView(name);
         if (sub != null && !sub.isEmpty() && !compact) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
-        else if (sub != null && !sub.isEmpty() && value == null) words.addView(Ui.label(a, sub, 12.5f, Ui.MUTED, false), Ui.wide(a, 1));
+        else if (sub != null && !sub.isEmpty() && value == null) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
         row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (value != null && !value.isEmpty()) {
             if (kind < 0) kind = value.indexOf('\u00B7') < 0 && value.length() < 18 ? V_TEAL : V_PLAIN;
@@ -378,7 +433,11 @@ final class SettingsPage extends Page {
             }
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             vl.rightMargin = a.dp(6);
-            row.addView(v, vl);
+            // the value stands at the end of the line while both fit on it; with large text or longer words it goes under the title
+            float have = a.getResources().getDisplayMetrics().widthPixels - a.dp(32 + 16 + 26 + 16 + 6 + 6 + 22 + 12);
+            float need = name.getPaint().measureText(Lang.tr(title)) + v.getPaint().measureText(Lang.tr(value)) + a.dp(pill ? 32 : 8);
+            if (compact && need > have) words.addView(v, Ui.wrap(a, 4));
+            else row.addView(v, vl);
         }
         row.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
         row.setOnClickListener(v -> run(action, title));
@@ -391,11 +450,7 @@ final class SettingsPage extends Page {
             LinearLayout bar = new LinearLayout(a);
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
-            TextView arrow = Ui.label(a, "\u2190", 26, Ui.INK, false);
-            arrow.setGravity(Gravity.CENTER);
-            arrow.setContentDescription(Lang.tr("Settings"));
-            arrow.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
-            arrow.setOnClickListener(v -> show(MENU));
+            TextView arrow = Ui.back(a, "Settings", v -> show(MENU));
             bar.addView(arrow, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
             TextView t = Ui.label(a, title, 26, Ui.INK, true);
             t.setPadding(a.dp(6), 0, 0, 0);

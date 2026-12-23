@@ -1588,7 +1588,6 @@ This evening, {1}	Esta noche, {1}
 Take the rest of today off?	¿Tomarte libre el resto de hoy?
 Take it off	Tomar libre
 Could not take the rest of today off	No se pudo dejar el día libre
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Tu día está libre, así que no sonará ninguna alarma hasta que lo vuelvas a planificar. ¿Planificarlo ahora, más tarde, o dejarlo así?
 In 1 hour	En 1 hora
 Ask me again	Pregúntamelo otra vez
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	«{1}» iba a terminar a las {2}. Termínala ahora, y «{3}» empieza antes. Sigue terminando a las {4}, así que recibe el tiempo que quedaba.
@@ -2739,3 +2738,185 @@ Check now	Comprobar ahora
 Updates come from Google Play on this phone	En este teléfono las actualizaciones vienen de Google Play
 You have the latest version	Tienes la última versión
 Update ready. The app restarts to finish it.	Actualización lista. La app se reiniciará para terminarla.
+Your style	Tu estilo
+How do you want to use Dinacharya?	¿Cómo quieres usar Dinacharya?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Elige uno. Puedes cambiar cuando quieras en Ajustes, y no se borra nada al hacerlo.
+Simple	Simple
+A calm wallpaper and a quiet home screen.	Un fondo tranquilo y una pantalla de inicio serena.
+Calm wallpapers, free	Fondos tranquilos, gratis
+No schedule, no alarms, no reports	Sin horario, sin alarmas, sin informes
+Your day in slots, with alarms that ask.	Tu día en franjas, con alarmas que preguntan.
+Your whole day, live on the home screen	Todo tu día, en directo en la pantalla de inicio
+Alarms that ask what you are doing	Alarmas que preguntan qué estás haciendo
+A report on how each day went	Un informe de cómo fue cada día
+Every alarm starts off. Nothing rings until you switch it on.	Cada alarma empieza apagada. Nada suena hasta que la actives.
+Choose a style	Elige un estilo
+Choose a calm wallpaper	Elige un fondo tranquilo
+You can change it any time in Settings.	Puedes cambiarlo cuando quieras en Ajustes.
+Use this wallpaper	Usar este fondo
+Wallpaper changed	Fondo cambiado
+Downloading…	Descargando…
+Could not download it. Check your connection and try again.	No se pudo descargar. Revisa tu conexión e inténtalo de nuevo.
+Looking for more wallpapers…	Buscando más fondos…
+More wallpapers need a connection. These work without one.	Más fondos necesitan conexión. Estos funcionan sin ella.
+Soft dawn	Amanecer suave
+Still lake	Lago en calma
+Warm dunes	Dunas cálidas
+Misty hills	Colinas con neblina
+Quiet sage	Salvia tranquila
+Still night	Noche en calma
+Your calm home	Tu hogar en calma
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Un launcher sereno con un fondo tranquilo. Sin horario, sin alarmas.
+Your day in slots, with alarms that ask and a report on how it went.	Tu día en franjas, con alarmas que preguntan y un informe de cómo fue.
+Change wallpaper	Cambiar fondo
+Swipe up for all your apps.	Desliza hacia arriba para ver todas tus apps.
+Swipe down for your notifications.	Desliza hacia abajo para ver tus notificaciones.
+Tap the time to come back here.	Toca la hora para volver aquí.
+The Home button opens another launcher now. One tap puts Dinacharya back.	El botón de inicio abre ahora otro launcher. Un toque devuelve Dinacharya.
+One more setting	Un ajuste más
+Style	Estilo
+Calm wallpapers for your home screen	Fondos tranquilos para tu pantalla de inicio
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Un fondo tranquilo y una pantalla de inicio serena. Las alarmas, las franjas y los informes del día se dejan a un lado, no se borran: si vuelves, tu rutina estará como la dejaste.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Tu día en franjas, con alarmas que preguntan y un informe de cómo fue. Tu rutina está como la dejaste. Las alarmas suenan solo si las has activado.
+Bring back your wallpaper	Recuperar tu fondo
+Set your wallpaper	Configurar tu fondo
+Minimalist only	Solo minimalista
+Minimalist with routine	Minimalista con rutina
+Your apps as plain names, no icons	Tus apps como nombres sencillos, sin iconos
+Switch to Minimalist only?	¿Cambiar a Solo minimalista?
+Switch to Minimalist with routine?	¿Cambiar a Minimalista con rutina?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Hay una franja estricta o el modo monje activo. Podrás cambiar a “Solo minimalista” cuando termine.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	No sonará ninguna alarma y tu pantalla de inicio seguirá minimalista hasta que vuelvas a planificar el día. ¿Planificarlo ahora, más tarde o dejarlo así?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Disfruta de tu día libre. Tu rutina y tus alarmas vuelven mañana.
+Tap a name to open the app. Hold it to change or rename it.	Toca un nombre para abrir la app. Mantenlo pulsado para cambiarla o renombrarla.
+Hold an empty place for the launcher settings.	Mantén pulsado un espacio vacío para los ajustes del launcher.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Tus apps son nombres sencillos sobre un fondo tranquilo. Desliza hacia arriba para ver todas las apps.
+Home screen apps	Apps de la pantalla de inicio
+The names on your home screen	Los nombres de tu pantalla de inicio
+Shown on your home screen on a day off	Se muestran en tu pantalla de inicio los días libres
+Number of apps	Número de apps
+Position	Posición
+Left	Izquierda
+Centre	Centro
+Right	Derecha
+On the home screen, hold a name to change or rename it.	En la pantalla de inicio, mantén pulsado un nombre para cambiarlo o renombrarlo.
+Choose an app	Elige una app
+Change app	Cambiar app
+Leave it empty to use the app’s own name.	Déjalo vacío para usar el nombre original de la app.
+Phone use {1}	Uso del teléfono {1}
+Phone so far: {1}	Teléfono hasta ahora: {1}
+in {1}	en {1}
+{1} total	{1} en total
+{1} group active	{1} grupo activo
+{1} groups active	{1} grupos activos
+Before opening {1}	Antes de abrir {1}
+Before opening {1} during {2}	Antes de abrir {1} durante {2}
+Focus and locks	Concentración y bloqueos
+Alarms and phone	Alarmas y teléfono
+General	General
+Not set	Sin definir
+Earn Pro	Consigue Pro
+See Pro ›	Ver Pro ›
+Goals, unlimited locks, themes & no ads	Objetivos, bloqueos ilimitados, temas y sin anuncios
+Shortcuts & app list	Atajos y lista de apps
+Permissions & features	Permisos y funciones
+Guided walkthrough	Visita guiada
+Background	Fondo
+Display	Pantalla
+Sleep screen	Pantalla de sueño
+Live preview	Vista previa en vivo
+Day sky	Cielo de día
+Scenic	Paisaje
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Un crepúsculo tranquilo, tu día sobre cristal esmerilado y, en el borde, una línea de 24 horas que muestra en qué punto estás.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Un crepúsculo tranquilo con un sol que recorre un arco durante el día y, debajo, tus franjas en una línea.
+A calm sky and hills that follow the sun through your day.	Un cielo tranquilo y colinas que siguen al sol durante tu día.
+Mountains, forest and a lake, with your slots on frosted cards.	Montañas, bosque y un lago, con tus franjas en tarjetas esmeriladas.
+Your day on a clean, flat design.	Tu día en un diseño limpio y sencillo.
+Daily Score	Puntuación del día
+Silence notifications and lock distracting apps	Silencia las notificaciones y bloquea las apps que distraen
+Silence alerts & lock distracting apps	Silencia los avisos y bloquea las apps que distraen
+Change plan for today	Cambiar el plan de hoy
++ Add task	+ Añadir tarea
+Swap with which slot?	¿Con qué franja intercambiar?
+Dashboard	Panel
+Paused	En pausa
+Search apps...	Buscar apps...
+Uninstall	Desinstalar
+App pauses	Pausas de apps
+App list	Lista de apps
+Shortcut	Atajo
+Library & Quiet	Biblioteca y silencio
+Library on	Biblioteca activada
+Active	Activo
+Strict	Estricto
+None set	Ninguna definida
+None yet	Aún nada
+Today's summary	Resumen de hoy
+No pauses so far today	Hoy aún no hay pausas
+Manage boundaries, app limits, and quiet hours	Gestiona límites, tiempo de apps y horas de silencio
+Went back	Volviste atrás
+Opened anyway	Abierta igualmente
+What is this?	¿Qué es esto?
++ Lock apps	+ Bloquear apps
+Lock	Bloqueo
+Strict lock	Bloqueo estricto
+Mindful pause	Pausa consciente
+Take a slow breath	Respira despacio
+Solve a quick sum	Resuelve una suma rápida
+Type it to open	Escríbelo para abrir
+Say why you are opening it	Di por qué la abres
+Go back to your day	Volver a tu día
+Strict locks cannot be broken until the slot ends.	Los bloqueos estrictos no se pueden quitar hasta que acabe la franja.
+Google Drive Backup	Copia en Google Drive
+Back up now	Hacer copia ahora
+Backup settings	Ajustes de la copia
+Private app space	Espacio privado de la app
+Connected	Conectado
+Last backup	Última copia
+Recover your routine, goals, and history	Recupera tu rutina, tus objetivos y tu historial
+Automatic backups run in the background when the phone is online and the battery is not low.	Las copias automáticas se hacen en segundo plano cuando el teléfono está en línea y la batería no está baja.
+Tap Back up now to make the first one.	Toca Hacer copia ahora para crear la primera.
+Unlock your full routine	Desbloquea toda tu rutina
+Zero ads, unlimited routines, strict locks, goals & themes.	Sin anuncios, rutinas ilimitadas, bloqueos estrictos, objetivos y temas.
+Lifetime	De por vida
+Best value	Mejor precio
+Billed monthly · Cancel anytime	Pago mensual · Cancela cuando quieras
+One-time payment · Own forever	Pago único · Tuyo para siempre
+once	una vez
+Try Pro free for 24 hours	Prueba Pro gratis 24 horas
+Compare Free & Pro	Comparar Gratis y Pro
+Feature	Función
+Some	En parte
+See every feature ›	Ver todas las funciones ›
+Pro feature	Función Pro
+Weekly, monthly and custom trends	Tendencias semanales, mensuales y a medida
+No days in this period yet	Aún no hay días en este periodo
+The saved days	Los días guardados
+Kept slots, and slots without an alarm, count as done.	Las franjas cumplidas, y las que no tienen alarma, cuentan como hechas.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Aún no se ha contado nada. El tiempo cuenta a medida que pasan las franjas de tu plan.
+No app was used in this slot.	No se usó ninguna app en esta franja.
+Weekday, weekend and one-time routines	Rutinas de semana, de fin de semana y de un solo día
+Based on	Basada en
+Create routine	Crear rutina
+Empty day	Día vacío
+First task	Primera tarea
+Repeat on	Repetir los
+Recurring	Periódica
+One-time	Una sola vez
+Schedule	Horario
+Start of day settings	Ajustes del inicio del día
+Wake-up	Despertar
+No alert	Sin aviso
++ New routine	+ Nueva rutina
+Add slots in Routine to plan this day	Añade franjas en Rutina para planificar este día
+Rest well, the day is done	Descansa, el día ha terminado
+Your day has just begun	Tu día acaba de empezar
+Day score	Puntuación del día
+All your apps stay safe — swipe up anytime	Todas tus apps siguen ahí — desliza hacia arriba cuando quieras
+Your routine stays private on your phone.	Tu rutina se queda privada en tu teléfono.
+Switch back to your old home screen anytime.	Vuelve a tu pantalla de inicio anterior cuando quieras.
+No app clutter. Just your day.	Sin apps de más. Solo tu día.
+Choose what you want	Elige lo que quieres
+Home screen & wallpaper	Pantalla de inicio y fondo
+Pause & lock apps	Pausar y bloquear apps
+Phone use & app limits	Uso del teléfono y límites

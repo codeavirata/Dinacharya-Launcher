@@ -325,7 +325,7 @@ final class GroupDialog {
             open[0] = Pro.open(a);
             name.setVisibility(DayPass.has(open[0], DayPass.LOCK_MORE) ? View.VISIBLE : View.GONE);
             nameLabel.setVisibility(name.getVisibility());
-            appsLabel.setText(Lang.tr(appsLabelText(open[0])).toUpperCase(java.util.Locale.ROOT));
+            appsLabel.setText(Lang.tr(appsLabelText(open[0])));
             strict.setText(strictText(open[0]));
             dlg.setTitle(titleText(open[0], existing != null));
         };

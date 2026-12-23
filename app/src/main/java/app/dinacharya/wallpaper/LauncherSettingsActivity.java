@@ -68,20 +68,13 @@ public class LauncherSettingsActivity extends LangActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
 
-        TextView back = Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
+        TextView back = Ui.modern ? Ui.back(this, "Back", v -> goBack()) : Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
         TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", Ui.modern ? 26 : 22, Ui.INK, true);
         if (Ui.modern) {   // Fluid Horizon: a back arrow, the title, and a "?" in one row
             LinearLayout bar = new LinearLayout(this);
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
             bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 6));
-            back.setText("\u2190");
-            back.setTextSize(26);
-            back.setTextColor(Ui.INK);
-            back.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
-            back.setGravity(Gravity.CENTER);
-            back.setBackground(Ui.pressable(this, 0x00000000, 0, 22, Ui.RIPPLE));
-            back.setOnClickListener(v -> goBack());
             bar.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
             title.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
             bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -89,13 +82,13 @@ public class LauncherSettingsActivity extends LangActivity {
                 Glyph q = new Glyph(this, Glyph.HELP, Ui.MUTED);
                 q.setContentDescription(Lang.tr("What is this?"));
                 q.setBackground(Ui.pressable(this, 0x00000000, 0, 22, Ui.RIPPLE));
-                q.setPadding(Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6));
+                q.setPadding(Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
                 q.setOnClickListener(v -> new DBuilder(this, Ui.dialogTheme()).setTitle("Focus and locks")
                         .setMessage("Decide which apps can interrupt your day. An app pause makes you wait a moment before an app opens. "
                                 + "A locked group closes a set of apps for the hours you choose. Library and Quiet mode keep the phone calm, "
                                 + "and phone use in slots shows when you pick the phone up during a slot.")
                         .setPositiveButton("Got it", null).show());
-                bar.addView(q, new LinearLayout.LayoutParams(Ui.dp(this, 42), Ui.dp(this, 42)));
+                bar.addView(q, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
             }
             root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } else {
@@ -342,6 +335,7 @@ public class LauncherSettingsActivity extends LangActivity {
             }
         } else {
             build("home", "Home app", this::homeAppCard);
+            build("names", "Home screen apps", this::namesCard);
             build("swipes", "Shortcut", this::gesturesCard);
             build("list", "App list", this::lookCard);
             build("hidden", "Hidden apps", this::hiddenCard);
@@ -445,7 +439,7 @@ public class LauncherSettingsActivity extends LangActivity {
         t.addView(Ui.label(this, title, 15, Ui.INK, true), Ui.wrap(this, 10));
         TextView words = Ui.label(this, about, 12, Ui.MUTED, false);
         t.addView(words, Ui.wide(this, 2));
-        TextView state = Ui.label(this, chip, 11, "Pro".equals(chip) ? Ui.AMBER : Ui.TEAL_DARK, true);
+        TextView state = Ui.label(this, chip, 12, "Pro".equals(chip) ? Ui.AMBER : Ui.TEAL_DARK, true);
         state.setPadding(Ui.dp(this, 8), Ui.dp(this, 3), Ui.dp(this, 8), Ui.dp(this, 3));
         state.setBackground(Ui.box(this, "Pro".equals(chip) ? Ui.AMBER_SOFT : Ui.TONAL, 0, 10));
         t.addView(state, Ui.wrap(this, 10));
@@ -600,7 +594,8 @@ public class LauncherSettingsActivity extends LangActivity {
         boolean def = HomeRole.isDefault(this);
         LinearLayout c = card("home", "Home app",
                 def ? "Dinacharya Minimalist Launcher is your home app" : "Not your home app yet").body;
-        addRow(c, note("No apps on the home screen: your day is the wallpaper. Swipe up for every app."), 6);
+        addRow(c, note(Modes.simple(this) ? "Your apps are plain names on a calm wallpaper. Swipe up for every app."
+                : "No apps on the home screen: your day is the wallpaper. Swipe up for every app."), 6);
         addRow(c, Ui.statusRow(this, def ? "Dinacharya Minimalist Launcher is your home app" : "Not your home app yet",
                 def ? "Pressing Home shows this screen." : "Press Try it to look first.", def, "Set", () -> HomeRole.request(this)), 8);
         boolean wall = WallpaperSetup.settled(this);
@@ -624,6 +619,40 @@ public class LauncherSettingsActivity extends LangActivity {
                 + "Nothing is removed from your phone."), 10);
         addRow(c, note("On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. "
                 + "Open Dinacharya from its icon and tap Set to bring it back."), 8);
+    }
+
+    /** The names on the minimalist home screen: which apps, how many, and where they stand. */
+    private void namesCard() {
+        LinearLayout c = card("names", "Home screen apps", Modes.simple(this) ? "The names on your home screen" : "Shown on your home screen on a day off").body;
+        addRow(c, stepper("Number of apps", cfg.homeCount, "", 0, LauncherConfig.MAX_HOME, 1, v -> {
+            cfg.homeCount = v;
+            save();
+            ui.post(this::render);   // the list below has one more or one less
+        }), 6);
+        addRow(c, Ui.label(this, "Position", 14, Ui.MUTED, true), 10);
+        Segmented align = new Segmented(this, LauncherConfig.ALIGN_NAMES);
+        align.pick(cfg.homeAlign, false);
+        align.setListener(i -> {
+            cfg.homeAlign = i;
+            save();
+        });
+        addRow(c, align, 4);
+        for (int i = 0; i < cfg.homeCount; i++) {
+            final int place = i;
+            final LauncherConfig.HomeApp h = cfg.homeApps[i];
+            String own = h.key.isEmpty() ? "Choose an app" : nameOf(h.key);
+            addRow(c, row(h.name.isEmpty() ? own : h.name, h.name.isEmpty() ? null : own, "Change", () -> pickName(place)), i == 0 ? 10 : 2);
+        }
+        addRow(c, note("On the home screen, hold a name to change or rename it."), 8);
+    }
+
+    private void pickName(final int place) {
+        AppPicker.show(this, Ui.dialogTheme(), "Choose an app", visibleApps(), new String[]{"Nothing", "Camera", "Phone"},
+                new String[]{"", AppKey.CAMERA, AppKey.PHONE}, key -> {
+                    cfg.setHomeApp(place, key, key.isEmpty() ? "" : nameOf(key));
+                    save();
+                    render();
+                });
     }
 
     private void gesturesCard() {

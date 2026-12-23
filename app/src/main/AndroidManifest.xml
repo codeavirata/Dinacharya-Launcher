@@ -145,6 +145,18 @@
             android:label="Home screen"
             android:windowSoftInputMode="stateHidden|adjustResize" />
 
+        <!-- "Choose your style": Simple or Routine, right after the welcome. -->
+        <activity
+            android:name=".ChooseActivity"
+            android:exported="false"
+            android:label="Choose your style" />
+
+        <!-- The calm wallpapers of Simple mode: the last step of the Simple start, and Settings, Wallpaper. -->
+        <activity
+            android:name=".CalmGalleryActivity"
+            android:exported="false"
+            android:label="Wallpaper" />
+
         <!-- The first-start setup: every permission and setting, one list. -->
         <activity
             android:name=".SetupActivity"

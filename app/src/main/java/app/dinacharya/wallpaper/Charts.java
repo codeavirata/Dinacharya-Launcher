@@ -86,8 +86,11 @@ final class Charts {
             p.setTextAlign(Paint.Align.CENTER);
             p.setColor(Ui.INK);
             p.setTypeface(Typeface.DEFAULT_BOLD);
-            p.setTextSize(w * 0.16f);
-            c.drawText(Lang.tr(top), w / 2, w / 2 + w * 0.02f, p);
+            p.setTextSize(w * 0.15f);
+            String mid = Lang.tr(top);
+            float room = w - 2 * stroke - w * 0.1f, wide = p.measureText(mid);   // the words stay clear of the ring
+            if (wide > room) p.setTextSize(w * 0.15f * room / wide);
+            c.drawText(mid, w / 2, w / 2 + (bottom.isEmpty() ? w * 0.05f : w * 0.02f), p);
             p.setColor(Ui.MUTED);
             p.setTypeface(Typeface.DEFAULT);
             p.setTextSize(w * 0.07f);
@@ -132,7 +135,7 @@ final class Charts {
                 c.drawRoundRect(x, chartH - bh, x + bw, chartH, bw / 3, bw / 3, p);
             }
             p.setColor(Ui.MUTED);
-            p.setTextSize(Ui.dp(getContext(), 10));
+            p.setTextSize(Ui.dp(getContext(), 11));
             p.setTextAlign(Paint.Align.CENTER);
             for (int i = 0; i < 24; i++) {
                 if (marks[i] == null || marks[i].isEmpty()) continue;

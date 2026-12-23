@@ -185,12 +185,12 @@ final class RoutineSheets {
         row.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.addView(Ui.label(a, title, Ui.modern ? 26 : 28, Ui.INK, true));
-        words.addView(Ui.label(a, line, 14, Ui.MUTED, false), Ui.wide(a, 2));
+        words.addView(Ui.label(a, title, 28, Ui.INK, true));
+        if (!line.isEmpty()) words.addView(Ui.label(a, line, 14, Ui.MUTED, false), Ui.wide(a, 2));
         row.addView(words, new LinearLayout.LayoutParams(0, WRAP, 1f));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(a, 44), Ui.dp(a, 44));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48));
         row.addView(first, lp);
-        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(Ui.dp(a, 44), Ui.dp(a, 44));
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48));
         lp2.leftMargin = Ui.dp(a, 10);
         row.addView(second, lp2);
         return row;
@@ -233,7 +233,7 @@ final class RoutineSheets {
             tile.setFocusable(true);
             tile.setOnClickListener(v -> pick.accept(which));
             TextView name = Ui.label(a, RoutineTemplates.name(i), 16, Ui.INK, true);
-            name.setSingleLine(true);
+            name.setMaxLines(2);
             name.setEllipsize(TextUtils.TruncateAt.END);
             tile.addView(name, new LinearLayout.LayoutParams(MATCH, WRAP));
             tile.addView(Ui.label(a, "Wakes at " + RoutineDiff.clock(RoutineTemplates.wake(i), h24), 13, Ui.MUTED, false), Ui.wide(a, 2));

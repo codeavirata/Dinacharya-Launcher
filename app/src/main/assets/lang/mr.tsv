@@ -1588,7 +1588,6 @@ This evening, {1}	आज संध्याकाळी, {1}
 Take the rest of today off?	आजचा उरलेला दिवस सुट्टी घ्यायची?
 Take it off	सुट्टी घ्या
 Could not take the rest of today off	सुट्टी घेता आली नाही
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	आज सुट्टी आहे, म्हणून तुम्ही दिवसाचे पुन्हा नियोजन करेपर्यंत कोणताही अलार्म वाजणार नाही. आत्ता नियोजन करायचे, नंतर करायचे की राहू द्यायचे?
 In 1 hour	1 तासात
 Ask me again	मला पुन्हा विचारा
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” {2} ला संपणार होते. आत्ता ते पूर्ण केल्यास “{3}” लवकर सुरू होईल. ते तरीही {4} ला संपेल, म्हणून उरलेला वेळ त्याला मिळेल.
@@ -2743,3 +2742,185 @@ Check now	आता तपासा
 Updates come from Google Play on this phone	या फोनवर अपडेट Google Play वरून येतात
 You have the latest version	तुमच्याकडे नवीनतम आवृत्ती आहे
 Update ready. The app restarts to finish it.	अपडेट तयार आहे. पूर्ण करण्यासाठी अ‍ॅप पुन्हा सुरू होईल.
+Your style	तुमची शैली
+How do you want to use Dinacharya?	तुम्हाला Dinacharya कसे वापरायचे आहे?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	एक निवडा. तुम्ही केव्हाही सेटिंग्जमध्ये बदलू शकता, आणि बदलल्यावर काहीही पुसले जात नाही.
+Simple	सोपे
+A calm wallpaper and a quiet home screen.	शांत वॉलपेपर आणि शांत होम स्क्रीन.
+Calm wallpapers, free	शांत वॉलपेपर, मोफत
+No schedule, no alarms, no reports	वेळापत्रक नाही, अलार्म नाहीत, अहवाल नाहीत
+Your day in slots, with alarms that ask.	तुमचा दिवस स्लॉटमध्ये, विचारणाऱ्या अलार्मसह.
+Your whole day, live on the home screen	तुमचा संपूर्ण दिवस, होम स्क्रीनवर लाइव्ह
+Alarms that ask what you are doing	तुम्ही काय करत आहात ते विचारणारे अलार्म
+A report on how each day went	प्रत्येक दिवस कसा गेला याचा अहवाल
+Every alarm starts off. Nothing rings until you switch it on.	प्रत्येक अलार्म बंद असतो. तुम्ही चालू करेपर्यंत काहीही वाजत नाही.
+Choose a style	शैली निवडा
+Choose a calm wallpaper	शांत वॉलपेपर निवडा
+You can change it any time in Settings.	तुम्ही हे केव्हाही सेटिंग्जमध्ये बदलू शकता.
+Use this wallpaper	हा वॉलपेपर वापरा
+Wallpaper changed	वॉलपेपर बदलला
+Downloading…	डाउनलोड होत आहे…
+Could not download it. Check your connection and try again.	डाउनलोड करता आले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.
+Looking for more wallpapers…	आणखी वॉलपेपर शोधत आहे…
+More wallpapers need a connection. These work without one.	आणखी वॉलपेपरसाठी कनेक्शन हवे. हे कनेक्शनशिवाय चालतात.
+Soft dawn	मऊ पहाट
+Still lake	शांत तलाव
+Warm dunes	उबदार वाळूचे ढिगारे
+Misty hills	धुक्याच्या टेकड्या
+Quiet sage	शांत हिरवा
+Still night	शांत रात्र
+Your calm home	तुमचे शांत घर
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	शांत वॉलपेपरसह एक शांत लाँचर. वेळापत्रक नाही, अलार्म नाहीत.
+Your day in slots, with alarms that ask and a report on how it went.	तुमचा दिवस स्लॉटमध्ये, विचारणाऱ्या अलार्मसह आणि दिवस कसा गेला याच्या अहवालासह.
+Change wallpaper	वॉलपेपर बदला
+Swipe up for all your apps.	सर्व अॅप्ससाठी वर स्वाइप करा.
+Swipe down for your notifications.	सूचनांसाठी खाली स्वाइप करा.
+Tap the time to come back here.	इथे परत येण्यासाठी वेळेवर टॅप करा.
+The Home button opens another launcher now. One tap puts Dinacharya back.	होम बटण आता दुसरा लाँचर उघडते. एका टॅपने Dinacharya परत येते.
+One more setting	आणखी एक सेटिंग
+Style	शैली
+Calm wallpapers for your home screen	तुमच्या होम स्क्रीनसाठी शांत वॉलपेपर
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	शांत वॉलपेपर आणि शांत होम स्क्रीन. अलार्म, स्लॉट आणि दिवसाचे अहवाल बाजूला ठेवले जातात, पुसले जात नाहीत: परत गेल्यावर तुमची दिनचर्या तुम्ही सोडली तशीच असेल.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	तुमचा दिवस स्लॉटमध्ये, विचारणाऱ्या अलार्मसह आणि दिवस कसा गेला याच्या अहवालासह. तुमची दिनचर्या तुम्ही सोडली तशीच आहे. अलार्म फक्त तुम्ही चालू केले असतील तरच वाजतात.
+Bring back your wallpaper	तुमचा वॉलपेपर परत आणा
+Set your wallpaper	तुमचा वॉलपेपर सेट करा
+Minimalist only	फक्त मिनिमलिस्ट
+Minimalist with routine	दिनचर्येसह मिनिमलिस्ट
+Your apps as plain names, no icons	तुमची ॲप्स साध्या नावांत, आयकॉनशिवाय
+Switch to Minimalist only?	फक्त मिनिमलिस्टवर जायचे?
+Switch to Minimalist with routine?	दिनचर्येसह मिनिमलिस्टवर जायचे?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	कडक स्लॉट किंवा मॉन्क मोड चालू आहे. तो संपल्यावर तुम्ही “फक्त मिनिमलिस्ट”वर जाऊ शकता.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	तुम्ही दिवसाचे नियोजन पुन्हा करेपर्यंत अलार्म वाजणार नाही आणि होम स्क्रीन मिनिमलिस्ट राहील. नियोजन आता करायचे, नंतर, की राहू द्यायचे?
+Enjoy your day off. Your routine and alarms are back tomorrow.	सुट्टीचा आनंद घ्या. तुमची दिनचर्या आणि अलार्म उद्या परत येतील.
+Tap a name to open the app. Hold it to change or rename it.	ॲप उघडण्यासाठी नावावर टॅप करा. ॲप किंवा नाव बदलण्यासाठी ते दाबून ठेवा.
+Hold an empty place for the launcher settings.	लाँचर सेटिंग्जसाठी रिकामी जागा दाबून ठेवा.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	तुमची ॲप्स शांत वॉलपेपरवर साध्या नावांत आहेत. सर्व ॲप्ससाठी वर स्वाइप करा.
+Home screen apps	होम स्क्रीनवरील ॲप्स
+The names on your home screen	तुमच्या होम स्क्रीनवरील नावे
+Shown on your home screen on a day off	सुट्टीच्या दिवशी तुमच्या होम स्क्रीनवर दिसतात
+Number of apps	ॲप्सची संख्या
+Position	स्थान
+Left	डावीकडे
+Centre	मध्यभागी
+Right	उजवीकडे
+On the home screen, hold a name to change or rename it.	होम स्क्रीनवर, ॲप किंवा नाव बदलण्यासाठी नाव दाबून ठेवा.
+Choose an app	ॲप निवडा
+Change app	ॲप बदला
+Leave it empty to use the app’s own name.	ॲपचे मूळ नाव वापरण्यासाठी हे रिकामे ठेवा.
+Phone use {1}	फोनचा वापर {1}
+Phone so far: {1}	आतापर्यंत फोन: {1}
+in {1}	{1} मध्ये
+{1} total	एकूण {1}
+{1} group active	{1} गट सक्रिय
+{1} groups active	{1} गट सक्रिय
+Before opening {1}	{1} उघडण्यापूर्वी
+Before opening {1} during {2}	{2} दरम्यान {1} उघडण्यापूर्वी
+Focus and locks	फोकस आणि लॉक
+Alarms and phone	अलार्म आणि फोन
+General	सामान्य
+Not set	सेट नाही
+Earn Pro	Pro मिळवा
+See Pro ›	Pro पहा ›
+Goals, unlimited locks, themes & no ads	ध्येये, अमर्याद लॉक, थीम आणि जाहिराती नाहीत
+Shortcuts & app list	शॉर्टकट आणि अॅप यादी
+Permissions & features	परवानग्या आणि सुविधा
+Guided walkthrough	टप्प्याटप्प्याने ओळख
+Background	पार्श्वभूमी
+Display	डिस्प्ले
+Sleep screen	झोप स्क्रीन
+Live preview	थेट झलक
+Day sky	दिवसाचे आकाश
+Scenic	निसर्गदृश्य
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	शांत संधिप्रकाश, धूसर काचेवर तुमचा दिवस, आणि कडेला 24 तासांची रेषा जी तुम्ही दिवसात कुठे आहात ते दाखवते.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	शांत संधिप्रकाश, ज्यात सूर्य दिवसभर कमानीवरून जातो, आणि त्याखाली रेषेवर तुमचे स्लॉट.
+A calm sky and hills that follow the sun through your day.	शांत आकाश आणि टेकड्या, ज्या दिवसभर सूर्यासोबत बदलतात.
+Mountains, forest and a lake, with your slots on frosted cards.	डोंगर, जंगल आणि तलाव, आणि धूसर कार्डांवर तुमचे स्लॉट.
+Your day on a clean, flat design.	स्वच्छ, साध्या डिझाइनमध्ये तुमचा दिवस.
+Daily Score	दिवसाचा स्कोअर
+Silence notifications and lock distracting apps	सूचना शांत करा आणि लक्ष विचलित करणारी अॅप लॉक करा
+Silence alerts & lock distracting apps	सूचना शांत करा आणि लक्ष विचलित करणारी अॅप लॉक करा
+Change plan for today	आजसाठी योजना बदला
++ Add task	+ काम जोडा
+Swap with which slot?	कोणत्या स्लॉटशी अदलाबदल?
+Dashboard	डॅशबोर्ड
+Paused	विरामावर
+Search apps...	अॅप शोधा...
+Uninstall	अनइंस्टॉल करा
+App pauses	अॅप विराम
+App list	अॅप यादी
+Shortcut	शॉर्टकट
+Library & Quiet	लायब्ररी आणि शांत
+Library on	लायब्ररी चालू
+Active	सक्रिय
+Strict	कडक
+None set	काहीही सेट नाही
+None yet	अजून काही नाही
+Today's summary	आजचा सारांश
+No pauses so far today	आज आतापर्यंत विराम नाही
+Manage boundaries, app limits, and quiet hours	मर्यादा, अॅपची वेळमर्यादा आणि शांत तास ठरवा
+Went back	परत गेलात
+Opened anyway	तरीही उघडले
+What is this?	हे काय आहे?
++ Lock apps	+ अॅप लॉक करा
+Lock	लॉक
+Strict lock	कडक लॉक
+Mindful pause	सजग विराम
+Take a slow breath	एक संथ श्वास घ्या
+Solve a quick sum	एक छोटी बेरीज सोडवा
+Type it to open	उघडण्यासाठी हे टाइप करा
+Say why you are opening it	हे का उघडत आहात ते सांगा
+Go back to your day	तुमच्या दिवसाकडे परत जा
+Strict locks cannot be broken until the slot ends.	स्लॉट संपेपर्यंत कडक लॉक तोडता येत नाहीत.
+Google Drive Backup	Google Drive बॅकअप
+Back up now	आता बॅकअप घ्या
+Backup settings	बॅकअप सेटिंग्ज
+Private app space	अॅपची खाजगी जागा
+Connected	जोडलेले आहे
+Last backup	मागील बॅकअप
+Recover your routine, goals, and history	तुमची दिनचर्या, ध्येये आणि इतिहास परत मिळवा
+Automatic backups run in the background when the phone is online and the battery is not low.	फोन ऑनलाइन असताना आणि बॅटरी कमी नसताना बॅकअप आपोआप पार्श्वभूमीत होतो.
+Tap Back up now to make the first one.	पहिला बॅकअप घेण्यासाठी “आता बॅकअप घ्या” वर टॅप करा.
+Unlock your full routine	तुमची पूर्ण दिनचर्या खुली करा
+Zero ads, unlimited routines, strict locks, goals & themes.	जाहिराती नाहीत, अमर्याद दिनचर्या, कडक लॉक, ध्येये आणि थीम.
+Lifetime	आजीवन
+Best value	सर्वोत्तम मूल्य
+Billed monthly · Cancel anytime	दरमहा पैसे · कधीही रद्द करा
+One-time payment · Own forever	एकदाच पैसे · कायमचे तुमचे
+once	एकदा
+Try Pro free for 24 hours	24 तास Pro मोफत वापरून पहा
+Compare Free & Pro	मोफत आणि Pro ची तुलना
+Feature	सुविधा
+Some	काही
+See every feature ›	प्रत्येक सुविधा पहा ›
+Pro feature	Pro सुविधा
+Weekly, monthly and custom trends	साप्ताहिक, मासिक आणि हव्या त्या कालावधीचे कल
+No days in this period yet	या कालावधीत अजून दिवस नाहीत
+The saved days	जतन केलेले दिवस
+Kept slots, and slots without an alarm, count as done.	पाळलेले स्लॉट आणि अलार्म नसलेले स्लॉट पूर्ण मानले जातात.
+Nothing is counted yet. Time counts as the slots of your plan pass.	अजून काही मोजलेले नाही. योजनेतील स्लॉट सरतात तसा वेळ मोजला जातो.
+No app was used in this slot.	या स्लॉटमध्ये कोणतेही अॅप वापरले नाही.
+Weekday, weekend and one-time routines	कामाचे दिवस, शनिवार-रविवार आणि एकदाच्या दिनचर्या
+Based on	कशावर आधारित
+Create routine	दिनचर्या तयार करा
+Empty day	रिकामा दिवस
+First task	पहिले काम
+Repeat on	पुनरावृत्तीचे दिवस
+Recurring	पुन्हा पुन्हा
+One-time	एकदाच
+Schedule	वेळापत्रक
+Start of day settings	दिवसाच्या सुरुवातीची सेटिंग्ज
+Wake-up	जाग
+No alert	सूचना नाही
++ New routine	+ नवीन दिनचर्या
+Add slots in Routine to plan this day	या दिवसाच्या योजनेसाठी दिनचर्येत स्लॉट जोडा
+Rest well, the day is done	आराम करा, दिवस पूर्ण झाला
+Your day has just begun	तुमचा दिवस आत्ताच सुरू झाला
+Day score	दिवसाचा स्कोअर
+All your apps stay safe — swipe up anytime	तुमची सर्व अॅप सुरक्षित राहतात — कधीही वर स्वाइप करा
+Your routine stays private on your phone.	तुमची दिनचर्या तुमच्या फोनवर खाजगी राहते.
+Switch back to your old home screen anytime.	कधीही जुन्या होम स्क्रीनवर परत जा.
+No app clutter. Just your day.	अॅपची गर्दी नाही. फक्त तुमचा दिवस.
+Choose what you want	तुम्हाला हवे ते निवडा
+Home screen & wallpaper	होम स्क्रीन आणि वॉलपेपर
+Pause & lock apps	अॅपवर विराम आणि लॉक
+Phone use & app limits	फोनचा वापर आणि अॅप मर्यादा
