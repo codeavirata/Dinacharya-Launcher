@@ -806,7 +806,7 @@ public class AlarmActivity extends LangActivity {
         String what = skip.nextIsSleep ? "It is left out for today and you go to sleep. Your saved routine does not change."
                 : skip.nextTitle.isEmpty() ? "It is left out for today and the next slot starts now. Your saved routine does not change."
                 : "It is left out for today and “" + skip.nextTitle + "” starts now. Your saved routine does not change.";
-        final Glass.Sheet sheet = new Glass.Sheet(this, "Skip “" + slotName() + "”?", what);
+        final Glass.Sheet sheet = new Glass.Sheet(this, "Skip “" + slotName() + "”?", what).icon(Glyph.SEND);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.addView(Glass.main(this, "Skip", v -> {

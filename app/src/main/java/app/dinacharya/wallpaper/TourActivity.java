@@ -12,6 +12,7 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 
@@ -30,9 +31,6 @@ public class TourActivity extends LangActivity {
 
     /** Set when the tour is the last step of the first-run welcome, so that it ends in the dashboard. */
     static final String EXTRA_FIRST_RUN = "first_run";
-    private static final int WHITE = 0xFFF1F3F2;
-    private static final int SOFT = 0xFFB8C7C5;
-    private static int TEAL = 0xFFFFC66B;
     private static final int SETUP = TourArt.PAGES;
     private static final int TOTAL = TourArt.PAGES + 1;
 
@@ -82,8 +80,9 @@ public class TourActivity extends LangActivity {
     private boolean busy;
     private TourArt art;
     private TextView stepView, titleView, bodyView, skip, back;
-    private android.widget.Button next;
-    private LinearLayout dots, setupCard, setupRows;
+    private LinearLayout setupCard, setupRows;
+    private FrameLayout bar;
+    private View barFill;
     private LinearLayout content;
     private GestureDetector swipes;
 
@@ -92,9 +91,7 @@ public class TourActivity extends LangActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
-        Ui.nightNow(this);   // tells which theme is in use
-        TEAL = Looks.tok(Ui.look, true).accent;
-        Ui.screen(this, true);   // night glass
+        Ui.screen(this, Ui.nightNow(this));   // in the theme of the app, light or dark as it is
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
@@ -163,28 +160,20 @@ public class TourActivity extends LangActivity {
         return Ui.dp(this, v);
     }
 
-    private TextView text(String s, float sp, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
-        t.setTextColor(color);
-        t.setTypeface(bold ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.create("sans-serif", Typeface.NORMAL));
-        return t;
-    }
-
     private void build() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(24), dp(12), dp(24), dp(16));
 
-        LinearLayout top = new LinearLayout(this);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        stepView = text("", 13, SOFT, false);
-        top.addView(stepView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        skip = text("Skip", 15, TEAL, true);
-        skip.setPadding(dp(14), dp(12), dp(4), dp(12));
-        skip.setOnClickListener(v -> finishTour());
+        LinearLayout top = Kit.line(this);
+        LinearLayout where = Kit.pill(this, Glyph.SPARK, "");
+        where.removeViewAt(0);
+        where.setPadding(dp(14), dp(4), dp(14), dp(4));
+        stepView = (TextView) where.getTag();
+        ((LinearLayout.LayoutParams) stepView.getLayoutParams()).setMarginStart(0);
+        top.addView(where);
+        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        skip = Kit.link(this, "Skip", v -> finishTour());
         top.addView(skip);
         root.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -198,7 +187,7 @@ public class TourActivity extends LangActivity {
         setupCard = new LinearLayout(this);
         setupCard.setOrientation(LinearLayout.VERTICAL);
         setupCard.setPadding(dp(16), dp(10), dp(16), dp(10));
-        setupCard.setBackground(Ui.box(this, Ui.SURFACE, 0, 22));
+        setupCard.setBackground(Ui.box(this, Ui.SURFACE, 0, Kit.cardR()));
         setupRows = new LinearLayout(this);
         setupRows.setOrientation(LinearLayout.VERTICAL);
         setupCard.addView(setupRows);
@@ -209,44 +198,42 @@ public class TourActivity extends LangActivity {
         sp.topMargin = dp(8);
         content.addView(stage, sp);
 
-        titleView = text("", 26, WHITE, true);
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.topMargin = dp(22);
-        content.addView(titleView, tp);
-        bodyView = text("", 16, SOFT, false);
-        bodyView.setLineSpacing(dp(3), 1f);
-        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        bp.topMargin = dp(10);
-        content.addView(bodyView, bp);
+        ScrollView words = new ScrollView(this);   // a long page of words can be scrolled under the picture
+        words.setVerticalScrollBarEnabled(false);
+        LinearLayout col = Kit.column(this);
+        titleView = Ui.display(this, "", Kit.twilight() ? 32 : 28, Ui.INK);
+        titleView.setGravity(Gravity.CENTER);
+        col.addView(titleView, Ui.wide(this, 0));
+        bodyView = Ui.label(this, "", 16, Ui.INK, false);
+        bodyView.setGravity(Gravity.CENTER);
+        bodyView.setLineSpacing(dp(4), 1f);
+        col.addView(bodyView, Ui.wide(this, 12));
+        words.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        wp.topMargin = dp(22);
+        content.addView(words, wp);
         root.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        dots = new LinearLayout(this);
-        dots.setOrientation(LinearLayout.HORIZONTAL);
-        dots.setGravity(Gravity.CENTER);
-        for (int i = 0; i < seq.length; i++) {
-            View dot = new View(this);
-            LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(dp(7), dp(7));
-            dp.leftMargin = dp(3);
-            dp.rightMargin = dp(3);
-            dots.addView(dot, dp);
-        }
-        root.addView(dots, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        bar = new android.widget.FrameLayout(this);   // how far through: one 4dp bar
+        bar.setBackground(Ui.box(this, Ui.LINE, 0, 2));
+        barFill = new View(this);
+        barFill.setBackground(Ui.box(this, Ui.TEAL_DARK, 0, 2));
+        bar.addView(barFill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
+        bar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (r - l != or - ol) bar.post(this::drawBar);
+        });
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(4));
+        bl.topMargin = dp(10);
+        root.addView(bar, bl);
 
-        LinearLayout nav = new LinearLayout(this);
-        nav.setOrientation(LinearLayout.HORIZONTAL);
-        nav.setGravity(Gravity.CENTER_VERTICAL);
-        back = text("Back", 16, WHITE, true);
-        back.setPadding(dp(8), dp(14), dp(20), dp(14));
-        back.setOnClickListener(v -> step(-1));
+        LinearLayout nav = Kit.line(this);
+        back = Kit.link(this, "Back", v -> step(-1));
         nav.addView(back);
-        View gap = new View(this);
-        nav.addView(gap, new LinearLayout.LayoutParams(0, 1, 1f));
-        next = Ui.button(this, "Next", true, v -> {
+        nav.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        nav.addView(Kit.answer(this, true, Glyph.SEND, "Next", v -> {
             if (id() == SETUP) openFinal();
             else step(1);
-        });
-        next.setMinWidth(dp(120));
-        nav.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }), new LinearLayout.LayoutParams(dp(132), ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         np.topMargin = dp(10);
         root.addView(nav, np);
@@ -267,14 +254,14 @@ public class TourActivity extends LangActivity {
         else fillSetup();
         skip.setVisibility(setup ? View.INVISIBLE : View.VISIBLE);
         back.setVisibility(page == 0 ? View.INVISIBLE : View.VISIBLE);
-        next.setText("Next");
-        for (int i = 0; i < dots.getChildCount(); i++) {
-            View dot = dots.getChildAt(i);
-            dot.setBackground(Ui.box(this, i == page ? TEAL : 0x44FFFFFF, 0, 4));
-            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) dot.getLayoutParams();
-            lp.width = dp(i == page ? 18 : 7);
-            dot.setLayoutParams(lp);
-        }
+        drawBar();
+    }
+
+    private void drawBar() {
+        if (bar == null || bar.getWidth() <= 0) return;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) barFill.getLayoutParams();
+        lp.width = Math.round(bar.getWidth() * (page + 1f) / seq.length);
+        barFill.setLayoutParams(lp);
     }
 
     /** The number of the page shown now, into {@link #TITLES}, {@link #BODIES} and the pictures. */

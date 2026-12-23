@@ -66,183 +66,91 @@ public class WelcomeActivity extends LangActivity {
         return Ui.dp(this, v);
     }
 
-    private TextView text(String s, float sp, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
-        t.setTextColor(color);
-        t.setTypeface(bold ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.create("sans-serif", Typeface.NORMAL));
-        return t;
-    }
-
-    /** One line with a small dot in front of it. */
-    private View promise(String s) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        View dot = new View(this);
-        dot.setBackground(Ui.box(this, TEAL, 0, 4));
-        LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(8), dp(8));
-        dl.topMargin = dp(8);
-        dl.rightMargin = dp(12);
-        row.addView(dot, dl);
-        TextView t = text(s, 15, WHITE, false);
-        t.setLineSpacing(dp(2), 1f);
-        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rl.topMargin = dp(8);
-        row.setLayoutParams(rl);
-        return row;
-    }
-
     /** The welcome in Fluid Horizon: a sunrise, the name and one line, three plain promises on a card, and one button. */
     private void buildFluid() {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        ScrollView sv = new ScrollView(this);
-        sv.setFillViewport(true);
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.setPadding(dp(24), dp(20), dp(24), dp(8));
-        sv.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        Kit.Frame f = Kit.frame(this, null, null);
+        LinearLayout root = f.root, col = f.body;
 
         // the language, top right, before anything else, so the welcome and the setup read in it
-        TextView lang = Ui.label(this, "\uD83C\uDF10  " + LanguageDialog.summary(this) + "  \u25BE", 14, Ui.INK, false);
-        lang.setPadding(dp(14), dp(8), dp(14), dp(8));
-        lang.setBackground(Ui.pressable(this, Ui.SURFACE, Ui.EDGE, 20, Ui.RIPPLE));
+        LinearLayout lang = Kit.line(this);
+        lang.setMinimumHeight(dp(48));
+        lang.setPadding(dp(14), 0, dp(12), 0);
+        lang.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(this, 0x00FFFFFF, Ui.MUTED, 12, Ui.RIPPLE), 0, dp(4), 0, dp(4)));
+        lang.addView(new Glyph(this, Glyph.GLOBE, Ui.INK), new LinearLayout.LayoutParams(dp(18), dp(18)));
+        lang.addView(Ui.label(this, LanguageDialog.summary(this), 14, Ui.INK, true), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
+        lang.addView(new Glyph(this, Glyph.CHEVRON_DOWN, Ui.INK), Kit.start(this, dp(16), dp(16), 8));
         lang.setOnClickListener(v -> LanguageDialog.show(this, Ui.dialogTheme()));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.gravity = Gravity.END;
         col.addView(lang, lp);
 
-        col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
-        Glyph emblem = new Glyph(this, Glyph.SUNRISE, Ui.TEAL_DARK);   // a sunrise, drawn: the same on every phone
-        emblem.setBackground(Ui.box(this, Ui.ACCENT_SOFT, 0, 38));
-        emblem.setPadding(dp(18), dp(18), dp(18), dp(18));
-        emblem.setContentDescription(Lang.tr("Dinacharya Launcher"));
-        col.addView(emblem, new LinearLayout.LayoutParams(dp(76), dp(76)));
-        TextView name = Ui.label(this, "Dinacharya Launcher", 28, Ui.INK, true);
+        // a small picture of what the home screen will be
+        LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(224), ViewGroup.LayoutParams.WRAP_CONTENT);
+        dl.gravity = Gravity.CENTER_HORIZONTAL;
+        dl.topMargin = dp(8);
+        col.addView(dayPicture(), dl);
+
+        LinearLayout tag = Kit.pill(this, Glyph.SUN, "No app clutter. Just your day.");
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tl.gravity = Gravity.CENTER_HORIZONTAL;
+        tl.topMargin = dp(16);
+        col.addView(tag, tl);
+        TextView name = Ui.display(this, "Dinacharya Launcher", 30, Ui.INK);
         name.setGravity(Gravity.CENTER);
-        col.addView(name, Ui.wide(this, 20));
-        TextView tag = Ui.label(this, "No app clutter. Just your day.", 16, Ui.MUTED, false);
-        tag.setGravity(Gravity.CENTER);
-        col.addView(tag, Ui.wide(this, 6));
+        col.addView(name, Ui.wide(this, 10));
 
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(18), dp(10), dp(18), dp(16));
-        card.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
-        for (String s : new String[]{"All your apps stay safe \u2014 swipe up anytime", "Your routine stays private on your phone.",
-                "Switch back to your old home screen anytime."}) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            TextView tick = Ui.label(this, "\u2713", 13, Ui.ON_FILL, true);
-            tick.setGravity(Gravity.CENTER);
-            tick.setBackground(Ui.box(this, Ui.TEAL, 0, 12));
-            row.addView(tick, new LinearLayout.LayoutParams(dp(24), dp(24)));
-            TextView t = Ui.label(this, s, 15, Ui.INK, false);
-            t.setPadding(dp(12), 0, 0, 0);
-            row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            card.addView(row, Ui.wide(this, 12));
-        }
-        col.addView(card, Ui.wide(this, 28));
-        col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
+        LinearLayout list = Kit.column(this);
+        String[] promises = {"All your apps stay safe. Swipe up anytime.", "Your routine stays private on your phone.", "Switch back to your old home screen anytime."};
+        int[] icons = {Glyph.SWIPE_UP, Glyph.SHIELD, Glyph.HOME};
+        for (int i = 0; i < 3; i++) list.addView(Kit.row(this, Kit.badge(this, icons[i], i), promises[i], null, null), Ui.wide(this, 0));
+        Kit.dressRows(list);
+        col.addView(list, Ui.wide(this, 18));
 
-        LinearLayout foot = new LinearLayout(this);
-        foot.setOrientation(LinearLayout.VERTICAL);
-        foot.setPadding(dp(24), dp(8), dp(24), dp(4));
-        foot.addView(Ui.cta(this, "Get started", v -> start()),
-                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView note = Ui.label(this, "It takes about a minute. Every step can be skipped.", 13, Ui.MUTED, false);
+        f.foot.setVisibility(android.view.View.VISIBLE);
+        f.foot.addView(Kit.answer(this, true, Glyph.SEND, "Get started", v -> start()), Ui.wide(this, 0));
+        TextView note = Ui.label(this, "It takes about a minute. Every step can be skipped.", 13, Ui.INK, false);
         note.setGravity(Gravity.CENTER);
-        foot.addView(note, Ui.wide(this, 10));
+        f.foot.addView(note, Ui.wide(this, 10));
         BrandMark mark = new BrandMark(this);
         mark.setColors(Ui.MUTED, Ui.MUTED);
-        foot.addView(mark, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(foot, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        f.foot.addView(mark, Ui.wide(this, 0));
         Insets.pad(root);
         setContentView(root);
     }
 
-    private void build() {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-
-        ScrollView sv = new ScrollView(this);
-        sv.setFillViewport(true);
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(24), dp(28), dp(24), dp(8));
-        sv.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        TextView eyebrow = text("DINACHARYA", 13, TEAL, true);
-        eyebrow.setLetterSpacing(0.14f);
-        col.addView(eyebrow);
-
-        FrameLayout stage = new FrameLayout(this);
-        int stageH = Math.min(dp(300), (int) (getResources().getDisplayMetrics().heightPixels * 0.38f));
-        TourArt art = new TourArt(this);
-        art.setPage(TourArt.HOME);
-        stage.addView(art, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, stageH);
-        sp.topMargin = dp(12);
-        col.addView(stage, sp);
-
-        TextView title = text("Welcome to Dinacharya Minimalist Launcher", 28, WHITE, true);
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.topMargin = dp(20);
-        col.addView(title, tp);
-
-        TextView body = text("A calm home screen made from your daily routine: your whole day, live, with nothing else on it. "
-                + "Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.", 16, SOFT, false);
-        body.setLineSpacing(dp(3), 1f);
-        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        bp.topMargin = dp(10);
-        col.addView(body, bp);
-
-        // Three plain promises, so nothing here feels like a leap: the apps are still there, the data stays, and it can be undone.
-        LinearLayout promises = new LinearLayout(this);
-        promises.setOrientation(LinearLayout.VERTICAL);
-        promises.addView(promise("All your apps are still there. Swipe up on the home screen for the list."));
-        promises.addView(promise("Your routine and reports stay on your phone. No sign-up is needed."));
-        promises.addView(promise("You can switch back to your old home screen any time."));
-        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        pp.topMargin = dp(18);
-        col.addView(promises, pp);
-
-        col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
-
-        LinearLayout foot = new LinearLayout(this);
-        foot.setOrientation(LinearLayout.VERTICAL);
-        foot.setPadding(dp(24), dp(8), dp(24), dp(4));
-        foot.addView(Ui.button(this, "Get started", true, v -> start()),
-                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView note = text("It takes about a minute. Every step can be skipped.", 13, SOFT, false);
-        note.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        np.topMargin = dp(10);
-        foot.addView(note, np);
-        // the language can be chosen before anything else, so the welcome and the setup read in it
-        TextView langLabel = text("Language", 12, SOFT, false);
-        langLabel.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        ll.topMargin = dp(8);
-        foot.addView(langLabel, ll);
-        TextView langLink = text(LanguageDialog.summary(this), 14, TEAL, true);
-        langLink.setGravity(Gravity.CENTER);
-        langLink.setPadding(dp(8), dp(6), dp(8), dp(8));
-        langLink.setOnClickListener(v -> LanguageDialog.show(this, Ui.dialogTheme()));
-        foot.addView(langLink, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        BrandMark mark = new BrandMark(this);
-        mark.setColors(TEAL, SOFT);
-        foot.addView(mark, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(foot, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        Insets.pad(root);
-        setContentView(root);
+    /** A day as the home screen shows it, small: the time, the date, and four slots with the one going on lit. */
+    private android.view.View dayPicture() {
+        LinearLayout p = Kit.column(this);
+        p.setPadding(dp(18), dp(18), dp(18), dp(18));
+        android.graphics.drawable.GradientDrawable g = Kit.corners(this, Ui.SURFACE, 28, 28, 28, 28);
+        g.setStroke(dp(1), Ui.LINE);
+        p.setBackground(g);
+        LinearLayout time = Kit.line(this);
+        time.setGravity(Gravity.BOTTOM);
+        time.addView(Ui.display(this, "7:42", 40, Ui.INK));
+        time.addView(Ui.label(this, "AM", 14, Ui.INK, false), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 4));
+        p.addView(time, Ui.wide(this, 0));
+        p.addView(Ui.label(this, java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, d MMMM", Lang.locale())), 13, Ui.INK, false), Ui.wide(this, 2));
+        String[] names = {"Wake up", "Yoga & pranayama", "GS study", "Lunch"}, times = {"6:00", "6:45", "7:40", "12:25"};
+        int[] types = {Looks.OWN, Looks.EXERCISE, Looks.STUDY, Looks.MEAL};
+        for (int i = 0; i < 4; i++) {
+            LinearLayout r = Kit.line(this);
+            r.setMinimumHeight(dp(30));
+            r.setPadding(dp(10), dp(4), dp(10), dp(4));
+            r.setBackground(Ui.box(this, i == 2 ? (Kit.twilight() ? Ui.T.now : Ui.TONAL) : DaySky.alpha(Ui.LINE, 0.4f), 0, 9));
+            android.view.View dot = new android.view.View(this);
+            dot.setBackground(Ui.box(this, Looks.strong(Ui.look, Ui.night, types[i]), 0, 4));
+            r.addView(dot, new LinearLayout.LayoutParams(dp(7), dp(7)));
+            TextView t = Ui.label(this, names[i], 12.5f, Ui.INK, i == 2);
+            t.setSingleLine(true);
+            LinearLayout.LayoutParams nl = Kit.grow();
+            nl.setMarginStart(dp(8));
+            r.addView(t, nl);
+            r.addView(Ui.label(this, times[i], 12.5f, Ui.INK, false));
+            p.addView(r, Ui.wide(this, i == 0 ? 12 : 5));
+        }
+        p.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        return p;
     }
 
     /** On to the setup. This screen is finished with, so Back from the setup does not return to it. */

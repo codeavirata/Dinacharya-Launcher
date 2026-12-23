@@ -32,6 +32,8 @@ public class ThemeActivity extends LangActivity {
     private PanelSlider slider;
     private final View[] panels = new View[Looks.COUNT];
     private Drawable ground;
+    /** Whether the home screen takes the theme as well; null until the person says. */
+    private Boolean homeToo;
 
     @Override
     protected int look() {
@@ -224,6 +226,13 @@ public class ThemeActivity extends LangActivity {
         });
         foot.addView(light, Ui.wide(this, 14));
 
+        // someone with another home screen look (Fluid Horizon, Day sky...) keeps it, unless they want the one in the picture
+        if (!setup && Modes.get(this) != AppMode.SIMPLE && DayBackground.effective(this) != DaySky.THEME) {
+            boolean on = homeToo == null ? design != LookStore.design(this) : homeToo;
+            android.widget.Switch too = Ui.toggle(this, "Use its home screen too", on, (b, now2) -> homeToo = now2);
+            foot.addView(too, Ui.wide(this, 6));
+        }
+
         Button use = Ui.cta(this, own ? USE[design] : BUY[design], v -> use());
         foot.addView(use, Ui.wide(this, 14));
 
@@ -278,7 +287,10 @@ public class ThemeActivity extends LangActivity {
     }
 
     private void apply() {
+        boolean other = !setup && Modes.get(this) != AppMode.SIMPLE && DayBackground.effective(this) != DaySky.THEME;
+        boolean home = homeToo == null ? design != LookStore.design(this) : homeToo;
         LookStore.choose(this, design, mode);
+        if (other && home) DayBackground.save(this, DaySky.THEME);
         if (setup) {
             boolean simple = Modes.get(this) == AppMode.SIMPLE;
             startActivity(simple ? new Intent(this, CalmGalleryActivity.class).putExtra(CalmGalleryActivity.EXTRA_SETUP, true)

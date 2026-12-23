@@ -694,4 +694,142 @@ final class Kit {
         bar.setLayoutParams(new LinearLayout.LayoutParams(MATCH, Ui.dp(c, heightDp)));
         return bar;
     }
+
+    // ------------------------------------------------------------------ pages that open over another
+
+    /** A page of its own: the way back and the title in one line, the content that scrolls, and a foot that stays in place. */
+    static final class Frame {
+        LinearLayout root, bar, body, foot;
+        TextView title;
+        android.widget.ScrollView scroll;
+    }
+
+    /** {@code back} may be null (a first-run page has no way back); {@code title} may be null too, and then there is no bar. */
+    static Frame frame(android.app.Activity a, String title, Runnable back, View... ends) {
+        Frame f = new Frame();
+        f.root = new LinearLayout(a);
+        f.root.setOrientation(LinearLayout.VERTICAL);
+        if (title != null) {
+            f.bar = line(a);
+            f.bar.setMinimumHeight(Ui.dp(a, 64));
+            f.bar.setPaddingRelative(Ui.dp(a, back == null ? 20 : 8), Ui.dp(a, 8), Ui.dp(a, 8), Ui.dp(a, 4));
+            if (back != null) f.bar.addView(Ui.back(a, "Back", v -> back.run()), new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
+            f.title = Ui.display(a, title, 24, Ui.INK);
+            LinearLayout.LayoutParams tl = grow();
+            tl.setMarginStart(Ui.dp(a, back == null ? 0 : 6));
+            f.bar.addView(f.title, tl);
+            for (View e : ends) if (e != null) f.bar.addView(e);
+            f.root.addView(f.bar, new LinearLayout.LayoutParams(MATCH, WRAP));
+        }
+        f.scroll = new android.widget.ScrollView(a);
+        f.scroll.setFillViewport(true);
+        f.scroll.setVerticalScrollBarEnabled(false);
+        f.body = column(a);
+        f.body.setPadding(Ui.dp(a, 16), Ui.dp(a, title == null ? 20 : 4), Ui.dp(a, 16), Ui.dp(a, 24));
+        f.scroll.addView(f.body, new ViewGroup.LayoutParams(MATCH, WRAP));
+        f.root.addView(f.scroll, new LinearLayout.LayoutParams(MATCH, 0, 1f));
+        f.foot = column(a);
+        f.foot.setPadding(Ui.dp(a, 16), Ui.dp(a, 8), Ui.dp(a, 16), Ui.dp(a, 12));
+        f.foot.setVisibility(View.GONE);
+        f.root.addView(f.foot, new LinearLayout.LayoutParams(MATCH, WRAP));
+        return f;
+    }
+
+    /** The card that says the most important thing of a page: a large icon, then a small line (may be null), a title and a line (may be null). */
+    static LinearLayout heroCard(Context c, int glyph, String small, String title, String sub) {
+        LinearLayout h = twilight() ? hero(c, Ui.T.now) : card(c);
+        if (sunrise()) h.setBackground(corners(c, Ui.TONAL, 28, 28, 28, 28));
+        return heroRow(c, h, glyph, small, title, sub, twilight() ? Ui.T.now : Ui.SURFACE);
+    }
+
+    static LinearLayout heroRow(Context c, LinearLayout into, int glyph, String small, String title, String sub, int on) {
+        LinearLayout r = line(c);
+        r.addView(twilight() ? orb(c, glyph, Ui.TEAL_DARK, on, 48) : badge(c, glyph, 1));
+        LinearLayout w = column(c);
+        if (small != null) w.addView(Ui.label(c, small, 13, Ui.INK, true), Ui.wide(c, 0));
+        w.addView(Ui.label(c, title, 17, Ui.INK, true), Ui.wide(c, small == null ? 0 : 1));
+        if (sub != null) w.addView(Ui.label(c, sub, 14, DaySky.alpha(Ui.INK, 0.82f), false), Ui.wide(c, 2));
+        LinearLayout.LayoutParams wl = grow();
+        wl.setMarginStart(Ui.dp(c, 14));
+        r.addView(w, wl);
+        into.addView(r, Ui.wide(c, 0));
+        return into;
+    }
+
+    /** The small heading over a group. */
+    static TextView over(Context c, String text) {
+        TextView t = Ui.eyebrow(c, text);
+        t.setPaddingRelative(Ui.dp(c, sunrise() ? 4 : clean() ? 8 : 16), 0, 0, 0);
+        return t;
+    }
+
+    /** An answer in plain words: 48dp to touch, in the accent. */
+    static TextView link(Context c, String text, View.OnClickListener click) {
+        TextView t = Ui.label(c, text, 15, Ui.TEAL_DARK, true);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(Ui.dp(c, 48));
+        t.setPadding(Ui.dp(c, 14), 0, Ui.dp(c, 14), 0);
+        t.setBackground(Ui.pressable(c, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
+        t.setOnClickListener(click);
+        return t;
+    }
+
+    /** An outlined 56dp pill, for a way out that is not the main answer. */
+    static View outlined(Context c, String text, View.OnClickListener click) {
+        TextView t = Ui.label(c, text, 16, Ui.TEAL_DARK, true);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(Ui.dp(c, 56));
+        t.setPadding(Ui.dp(c, 18), 0, Ui.dp(c, 18), 0);
+        t.setBackground(Ui.pressable(c, 0x00FFFFFF, Ui.MUTED, 28, Ui.RIPPLE));
+        t.setOnClickListener(click);
+        Ui.springy(t);
+        return t;
+    }
+
+    /** The round mark of a choice: a ring, or a filled circle with a tick. */
+    static final class Dot extends View {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float dp;
+        private boolean on;
+
+        Dot(Context c) {
+            super(c);
+            dp = c.getResources().getDisplayMetrics().density;
+            setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(c, 26), Ui.dp(c, 26)));
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        void set(boolean on) {
+            this.on = on;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            float x = getWidth() / 2f, y = getHeight() / 2f, r = Math.min(x, y) - dp;
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeWidth(2 * dp);
+            if (on) {
+                p.setStyle(Paint.Style.FILL);
+                p.setColor(Ui.BTN);
+                c.drawCircle(x, y, r, p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setColor(Ui.BTN_INK);
+                c.drawLine(x - r * 0.4f, y + r * 0.04f, x - r * 0.1f, y + r * 0.34f, p);
+                c.drawLine(x - r * 0.1f, y + r * 0.34f, x + r * 0.42f, y - r * 0.28f, p);
+            } else {
+                p.setStyle(Paint.Style.STROKE);
+                p.setColor(Ui.MUTED);
+                c.drawCircle(x, y, r - dp, p);
+            }
+        }
+    }
+
+    /** The ground of a card that can be picked. */
+    static Drawable pickable(Context c, boolean on) {
+        int fill = on ? (twilight() ? Ui.T.now : Ui.TONAL) : Ui.SURFACE;
+        GradientDrawable g = corners(c, fill, cardR(), cardR(), cardR(), cardR());
+        if (on) g.setStroke(Ui.dp(c, 2), Ui.TEAL_DARK);
+        return touch(c, g, cardR(), cardR(), cardR(), cardR(), Ui.RIPPLE);
+    }
 }
