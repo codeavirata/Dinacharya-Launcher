@@ -19,10 +19,11 @@ prefs ""; go WelcomeActivity; shot welcome 4; go SetupActivity; shot setup 3
 tabs() { # name
   shot home_$1; up 500; shot home2_$1 1; up 300; shot home3_$1 1
   tap 324 2230; sleep 2; shot routine_$1; up 300; up 900; shot routine2_$1 1
-  tap 540 2230; sleep 2; shot insights_$1; up 300; shot insights2_$1 1; tap 540 2230; adb shell input swipe 540 600 540 1900 300; adb shell input swipe 540 600 540 1900 300; sleep 1; tap 540 335; shot analytics_$1 2; tap 885 335; shot reports_$1 2
+  tap 540 2230; sleep 2; shot insights_$1; up 300; shot insights2_$1 1; tap 540 2230; adb shell input swipe 540 600 540 1900 300; adb shell input swipe 540 600 540 1900 300; sleep 1; tap 540 430; shot analytics_$1 2; tap 885 430; shot reports_$1 2
   tap 756 2230; sleep 1; shot backup_$1
   tap 972 2230; sleep 1; shot settings_$1; up 300; shot settings2_$1 1; }
 prefs "$base$(L n)"; dash; tabs l
+tap 108 2230; sleep 1; adb shell input swipe 540 700 540 2000 200; adb shell input swipe 540 700 540 2000 200; tap 310 964; shot sheet_adjust 2; adb shell input keyevent 4; sleep 1; tap 770 805; shot sheet_break 2; adb shell input keyevent 4; sleep 1; tap 770 964; shot sheet_change 2; adb shell input keyevent 4; sleep 1; tap 540 1124; shot sheet_todo 2; adb shell input keyevent 4; sleep 1; tap 900 266; shot sheet_dayoff 2; adb shell input keyevent 4
 go MainActivity --es open look; shot look_l 3; up 400; shot look2_l 1
 go LauncherActivity; shot launcher_l 4; adb shell input swipe 540 1700 540 500 200; shot drawer_l 3; adb shell input keyevent 4; adb shell input keyevent 4
 go LauncherSettingsActivity; shot lset_l 3; go LauncherSettingsActivity --ei section 1; shot focus_l 3
