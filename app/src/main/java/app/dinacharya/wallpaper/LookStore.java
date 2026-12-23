@@ -72,8 +72,55 @@ final class LookStore {
         }
     }
 
+    /** Whether the app and the home screen, whatever its look, are in their dark form now. */
     static boolean dark(Context c) {
-        return Looks.dark(mode(c), Ui.phoneNight(c));
+        return dark(c, mode(c));
+    }
+
+    static boolean dark(Context c, int mode) {
+        return Looks.dark(mode, mode == Looks.AUTO && (Ui.phoneNight(c) || evening(c)));
+    }
+
+    private static final class Evening {
+        final long minute;
+        final boolean on;
+
+        Evening(long minute, boolean on) {
+            this.minute = minute;
+            this.on = on;
+        }
+    }
+
+    /** The last answer, which holds for the minute it was given in: it is asked for with every frame of the home screen. */
+    private static volatile Evening evening;
+
+    /** The day was changed: look again. */
+    static void forgetEvening() {
+        evening = null;
+    }
+
+    /** Whether the person's day is in its last hour before Sleep, or in Sleep. Minimalist only has no day, so there it is never. */
+    private static boolean evening(Context c) {
+        long now = System.currentTimeMillis();
+        Evening e = evening;
+        if (e != null && e.minute == now / 60000L) return e.on;
+        boolean on = false;
+        try {
+            if (Store.prefs(c).getBoolean(SetupActivity.PREF_SETUP_DONE, false) && Modes.get(c) != AppMode.SIMPLE) {
+                Plan.DayPlan p = Store.livePlanNow(c, Store.load(c), now);
+                on = Looks.evening(p.sc.hasSleep, p.tt, p.sc.bedStart);
+            }
+        } catch (RuntimeException x) {
+            CrashLog.note(c, "evening", x);
+        }
+        evening = new Evening(now / 60000L, on);
+        return on;
+    }
+
+    /** Light, dark or automatic, for the app and the home screen together; the theme stays. */
+    static void setMode(Context c, int mode) {
+        Store.prefs(c).edit().putInt(K_MODE, Looks.mode(mode)).apply();
+        DriveJob.changedSoon(c);
     }
 
     static Looks.Tok tok(Context c) {

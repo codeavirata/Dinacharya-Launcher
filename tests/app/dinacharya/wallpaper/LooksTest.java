@@ -73,6 +73,11 @@ public class LooksTest {
         ok("text that is not a choice is ignored", Looks.fromBackup(null) == null && Looks.fromBackup("") == null && Looks.fromBackup("1,2") == null
                 && Looks.fromBackup("5,0,0") == null && Looks.fromBackup("1,9,0") == null && Looks.fromBackup("a,b,c") == null && Looks.fromBackup("1,1,7") == null);
         ok("the archive accepts the file", BackupArchive.allowed("prefs/look.txt"));
+        // Auto and the person's own evening: from an hour before Sleep (here 21:30) until the day ends at the wake-up, in the minutes of the plan
+        ok("Auto stays light until an hour before bedtime", !Looks.evening(true, 12 * 60, 1290) && !Looks.evening(true, 1229, 1290));
+        ok("Auto is dark from an hour before bedtime, through Sleep and past midnight", Looks.evening(true, 1230, 1290) && Looks.evening(true, 22 * 60 + 33, 1290) && Looks.evening(true, 1440 + 180, 1290));
+        ok("a day without Sleep has no evening", !Looks.evening(false, 1439, 1290));
+        ok("Light and Dark do not follow the phone or the evening", !Looks.dark(Looks.LIGHT, true) && Looks.dark(Looks.DARK, false) && Looks.dark(Looks.AUTO, true) && !Looks.dark(Looks.AUTO, false));
         ok("the Pro items of the themes have names", DayPass.name(DayPass.THEME_CLEAN).equals("the Clean theme") && DayPass.name(DayPass.THEME_TWILIGHT).equals("the Twilight theme")
                 && DayPass.area(DayPass.THEME_CLEAN) == DayPass.AREA_LOOKS && !PassReset.needsReset(DayPass.THEME_CLEAN) && !PassReset.needsReset(DayPass.THEME_TWILIGHT));
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");

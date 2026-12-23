@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.os.Build;
 import android.os.Handler;
@@ -238,11 +237,6 @@ public class PosterWallpaperService extends WallpaperService {
             if (sleep != null && sleepAnimates) handler.postDelayed(anim, SLEEP_FRAME_MS);
         }
 
-        private boolean systemIsNight() {
-            int mode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-            return mode == Configuration.UI_MODE_NIGHT_YES;
-        }
-
         /** Draws the sleep screen on a canvas. False when it cannot (no memory for it): the poster is drawn instead for a while. */
         private boolean drawSleep(Canvas canvas, long now) {
             SleepScreen.Window w = sleep;
@@ -304,7 +298,7 @@ public class PosterWallpaperService extends WallpaperService {
                     long now = System.currentTimeMillis();
                     DayBackground.dress(PosterWallpaperService.this, renderer);
                     renderer.drawLive(canvas, width, height, r, Store.overrides(PosterWallpaperService.this, r), now,
-                            Store.zone(), systemIsNight(), r.showScreen ? ScreenTime.last : null,
+                            Store.zone(), LookStore.dark(PosterWallpaperService.this), r.showScreen ? ScreenTime.last : null,
                             Store.posterExtras(PosterWallpaperService.this, r));
                 }
             } catch (RuntimeException | OutOfMemoryError e) {

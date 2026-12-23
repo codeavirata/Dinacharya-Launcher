@@ -90,6 +90,18 @@ public final class Looks {
         return m == LIGHT || m == DARK ? m : AUTO;
     }
 
+    /** How long before bedtime Auto turns dark, in minutes. */
+    public static final int EVENING = 60;
+
+    /**
+     * Whether it is evening or night in the person's own day: from an hour before Sleep begins until the day ends, which is the wake-up. Both
+     * times are in the minutes of the day's plan. A day without Sleep has no evening of its own.
+     */
+    public static boolean evening(boolean hasSleep, int now, int bedStart) {
+        return hasSleep && now >= bedStart - EVENING;
+    }
+
+    /** Light or dark: as chosen, or, for Auto, dark while the phone is dark and through the evening and night of the person's day. */
     public static boolean dark(int mode, boolean phoneDark) {
         return mode == DARK || (mode == AUTO && phoneDark);
     }

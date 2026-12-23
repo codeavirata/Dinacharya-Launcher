@@ -1,7 +1,6 @@
 package app.dinacharya.wallpaper;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Outline;
@@ -147,9 +146,9 @@ final class BackgroundPicker {
                 tile.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
 
-            if (style == DaySky.THEME) {   // the one of the theme says which theme it is
-                tile.addView(Ui.tileName(a, "Theme", selected, false, 12), Ui.wrap(a, 6));
-                tile.addView(Ui.label(a, Looks.NAMES[LookStore.design(a)], 12, Ui.MUTED, false), Ui.wrap(a, 1));
+            if (style == DaySky.THEME) {   // the first one, and the one that is advised: the home screen and the app then look alike
+                tile.addView(Ui.tileName(a, "Match my theme", selected, false, 12), Ui.wrap(a, 6));
+                tile.addView(Ui.label(a, "Recommended", 12, Ui.MUTED, false), Ui.wrap(a, 1));
             } else tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
             if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
                 tile.addView(Ui.label(a, DaySky.SUB[style], 12, Ui.MUTED, false), Ui.wrap(a, 1));
@@ -205,9 +204,9 @@ final class BackgroundPicker {
         new Thread(() -> {
             try {
                 Routine r = Store.load(app);
-                boolean systemNight = (app.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+                boolean night = LookStore.dark(app);
                 Bitmap[] out = new Bitmap[DaySky.COUNT];
-                for (int i = 0; i < out.length; i++) out[i] = render(app, i, r, systemNight);
+                for (int i = 0; i < out.length; i++) out[i] = render(app, i, r, night);
                 a.runOnUiThread(() -> {
                     if (a.isFinishing() || a.isDestroyed() || mine != generation) return;
                     System.arraycopy(out, 0, thumbs, 0, out.length);
@@ -220,11 +219,11 @@ final class BackgroundPicker {
     }
 
     /** One preview: the poster on that background, as it looks right now with the person's own day. */
-    private static Bitmap render(Context c, int style, Routine r, boolean systemNight) {
+    private static Bitmap render(Context c, int style, Routine r, boolean night) {
         Bitmap b = Bitmap.createBitmap(TW, TH, Bitmap.Config.ARGB_8888);
         PosterRenderer poster = new PosterRenderer();
         DayBackground.dress(c, poster, style);
-        poster.drawLive(new Canvas(b), TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), Store.zone(), systemNight, null,
+        poster.drawLive(new Canvas(b), TW, TH, r, Store.overrides(c, r), System.currentTimeMillis(), Store.zone(), night, null,
                 Store.posterExtras(c, r));
         return b;
     }

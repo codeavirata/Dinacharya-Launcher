@@ -95,7 +95,7 @@ public class ThemeActivity extends LangActivity {
     }
 
     private boolean dark() {
-        return Looks.dark(mode, Ui.phoneNight(this));
+        return LookStore.dark(this, mode);
     }
 
     private float ratio() {

@@ -23,11 +23,21 @@ final class SettingsPage extends Page {
     /** The page to come back to when the screen is rebuilt in the other colours (the person is still on it). */
     private static int reopen = MENU;
     private int open = takeReopen();
+
+    /** Says which page a new Settings opens on, once (the screen was rebuilt while the person was on it). */
+    static void reopenAt(int page) {
+        reopen = page >= LOOK && page <= GUIDE ? page : MENU;
+    }
+
+    int openPage() {
+        return open;
+    }
+
     private PosterView preview;
     private BackgroundPicker bgPicker;
     private LinearLayout swatchBox;
-    /** The parts of the look page that belong to the older looks (their colours) and to the one of the theme. */
-    private LinearLayout colourBox, themeBox;
+    /** The part of the look page that belongs to the looks of their own: their colours. */
+    private LinearLayout colourBox;
     private Button accessBtn;
     private TextView accessNote;
 
@@ -196,7 +206,8 @@ final class SettingsPage extends Page {
         LinearLayout style = group(plain ? null : "Style");
         style.setTag(0);
         row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A calm wallpaper and a quiet home screen" : "Your day in slots, with alarms that ask"), null, this::chooseStyle);
-        row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);
+        if (simple) row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);   // Minimalist only has a wallpaper, and no look of the day to choose
+        else row(style, Glyph.PALETTE, "Appearance", "Theme, light or dark, and your home screen", themeValue(), () -> show(LOOK));
         LinearLayout home = group(plain ? null : "Home screen");
         a.mark("homeapp", home);   // for the guided walkthrough
         boolean def = false;
@@ -207,7 +218,6 @@ final class SettingsPage extends Page {
         }
         row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya Minimalist Launcher" : "Not set", def ? V_PLAIN : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
         if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), this::openCalm);
-        else row(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone use, spacing", null, () -> show(LOOK));
         if (simple) row(home, Glyph.PERSON, "Home screen apps", "The apps you name on your home screen", null, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
         row(home, Glyph.SWAP, "Shortcut", "What swiping left and right opens", null, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
         row(home, Glyph.ROWS, "App list", "Colours, text size and the keyboard in the list of all apps", null, openHome(LauncherSettingsActivity.SEC_HOME, "list"));
@@ -392,11 +402,11 @@ final class SettingsPage extends Page {
     private static int lookTab;
 
     /**
-     * Home screen look, in three parts picked with the switch at the top, none of them folded away: Look (the live preview and
+     * Appearance, in three parts picked with the switch at the top, none of them folded away: Look (the live preview and
      * the theme), Display (what the home screen shows, and its spacing) and Sleep screen.
      */
     private void look() {
-        header("Home screen look");
+        header("Appearance");
         final Routine r = a.routine();
 
         Segmented tabs = new Segmented(a, new String[]{Lang.tr("Look"), Lang.tr("Display"), Lang.tr("Sleep screen")}, Ui.modern ? 32 : 40);
@@ -553,29 +563,40 @@ final class SettingsPage extends Page {
         pillLp.gravity = Gravity.CENTER_HORIZONTAL;
         inner.addView(pill, pillLp);
 
-        // ---- Background: the home screen of the theme, or one of the looks of its own
-        lookBox.addView(Ui.eyebrow(a, "Background"), Ui.wide(a, 19));
-        bgPicker = new BackgroundPicker(a, lookBox);
-        bgPicker.onChanged(this::lookChanged);
-
-        // ---- the look of the theme: which theme it is
-        themeBox = Kit.column(a);
-        lookBox.addView(themeBox, Ui.wide(a, 24));
-        LinearLayout themeRow = Kit.row(a, Kit.badge(a, Glyph.PALETTE, 0), "Theme", themeValue(), Kit.chevron(a));
+        // ---- the theme of the app, which comes first
+        lookBox.addView(Ui.eyebrow(a, "Theme"), Ui.wide(a, 19));
+        LinearLayout themeBox = Kit.column(a);
+        lookBox.addView(themeBox, Ui.wide(a, 12));
+        String name = Looks.NAMES[LookStore.design(a)];
+        LinearLayout themeRow = Kit.row(a, Kit.badge(a, Glyph.LAYERS, 0), name, Looks.ABOUT[LookStore.design(a)], Kit.chevron(a));
+        themeRow.setContentDescription(Lang.tr("Theme") + ": " + Lang.tr(name));
         themeRow.setClickable(true);
         themeRow.setOnClickListener(v -> run(this::openThemes, "Theme"));
         themeBox.addView(themeRow, Ui.wide(a, 0));
         Kit.dressRows(themeBox);
 
-        // ---- the looks of their own: light or night, and four sets of colours
+        // ---- light or dark: one choice, for the app and for the home screen whatever its look
+        lookBox.addView(Ui.eyebrow(a, "Light or dark"), Ui.wide(a, 24));
+        Segmented modeSeg = new Segmented(a, Looks.MODES, 40);
+        modeSeg.pick(LookStore.mode(a), false);
+        final TextView modeNote = Ui.label(a, modeWords(), 13, Ui.MUTED, false);
+        modeSeg.setListener(i -> {
+            LookStore.setMode(a, i);
+            modeNote.setText(Lang.tr(modeWords()));
+            modeChosen();
+        });
+        lookBox.addView(modeSeg, Ui.wide(a, 12));
+        lookBox.addView(modeNote, Ui.wide(a, 8));
+
+        // ---- the home screen: as the theme has it, or one of the looks of its own
+        lookBox.addView(Ui.eyebrow(a, "Home screen look"), Ui.wide(a, 24));
+        bgPicker = new BackgroundPicker(a, lookBox);
+        bgPicker.onChanged(this::lookChanged);
+
+        // ---- the looks of their own have four sets of colours
         colourBox = Kit.column(a);
         colourBox.setClipChildren(false);
         lookBox.addView(colourBox, Ui.wide(a, 0));
-        colourBox.addView(Ui.eyebrow(a, "Light or night"), Ui.wide(a, 24));
-        Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"}, 40);
-        themeSeg.pick(r.theme, false);
-        themeSeg.setListener(i -> themeChosen(r, i));
-        colourBox.addView(themeSeg, Ui.wide(a, 12));
         colourBox.addView(Ui.eyebrow(a, "Colours"), Ui.wide(a, 24));
         swatchBox = new LinearLayout(a);
         swatchBox.setOrientation(LinearLayout.HORIZONTAL);
@@ -589,26 +610,25 @@ final class SettingsPage extends Page {
 
     /** Shows the parts of the page that belong to the look in use. */
     private void lookChanged() {
-        if (colourBox == null || themeBox == null) return;
-        boolean theme = DayBackground.effective(a) == DaySky.THEME;
-        themeBox.setVisibility(theme ? View.VISIBLE : View.GONE);
-        colourBox.setVisibility(theme ? View.GONE : View.VISIBLE);
+        if (colourBox == null) return;
+        colourBox.setVisibility(DayBackground.effective(a) == DaySky.THEME ? View.GONE : View.VISIBLE);   // the theme has its own colours
         if (liveCaption != null) liveCaption.setText(lookCaption());
     }
 
-    private void themeChosen(Routine r, int i) {
-        r.theme = i;
-        a.persist();
-        rebuildSwatches();
-        a.previewChanged();
+    /** What the choice of light or dark means, in a line under it. */
+    private String modeWords() {
+        switch (LookStore.mode(a)) {
+            case Looks.LIGHT: return "The app and the home screen stay light, day and night.";
+            case Looks.DARK: return "The app and the home screen stay dark, day and night.";
+            default: return "Dark when your phone is dark, and from one hour before bedtime until you wake up. Light the rest of the day.";
+        }
     }
 
-    /** Whether the older looks are in their night form now (the look page's own Light, Night and Auto). */
-    private boolean nightNow() {
-        Routine r = a.routine();
-        if (r.theme == Routine.THEME_NIGHT) return true;
-        if (r.theme == Routine.THEME_LIGHT) return false;
-        return Ui.phoneNight(a);
+    /** Light or dark was picked: the screen is built again in the other colours, on this page, or only its pictures are drawn again. */
+    private void modeChosen() {
+        if (a.restyle()) return;
+        rebuildSwatches();
+        a.previewChanged();
     }
 
     /** The frame of the preview: a bezel around the top of the home screen, open at the foot (where the caption is). */
@@ -643,13 +663,12 @@ final class SettingsPage extends Page {
 
     private TextView liveCaption;
 
-    /** "Fluid Horizon · Teal · Auto": the background, the colours and the theme the preview shows. */
+    /** "Fluid Horizon \u00B7 Teal \u00B7 Auto": the look, its colours, and light, dark or automatic, as the preview shows it. */
     private String lookCaption() {
         try {
             if (DayBackground.effective(a) == DaySky.THEME) return themeValue();
-            Routine r = a.routine();
-            String mode = r.theme == Routine.THEME_NIGHT ? "Night" : r.theme == Routine.THEME_LIGHT ? "Light" : "Auto";
-            return Lang.tr(DaySky.NAMES[DayBackground.effective(a)]) + " \u00B7 " + Lang.tr(Routine.PALETTE_NAMES[r.palette]) + " \u00B7 " + Lang.tr(mode);
+            return Lang.tr(DaySky.NAMES[DayBackground.effective(a)]) + " \u00B7 " + Lang.tr(Routine.PALETTE_NAMES[a.routine().palette]) + " \u00B7 "
+                    + Lang.tr(Looks.MODES[LookStore.mode(a)]);
         } catch (RuntimeException e) {
             return "";
         }
@@ -676,7 +695,7 @@ final class SettingsPage extends Page {
         if (bgPicker != null) bgPicker.reload();   // Day sky and Scenic take the colours and the Light or Night setting
         swatchBox.removeAllViews();
         final Routine r = a.routine();
-        boolean night = nightNow();
+        boolean night = LookStore.dark(a);
         if (liveCaption != null) liveCaption.setText(lookCaption());
         // round swatches of 44dp: the picked one ringed in teal, "PRO" under the ones that need it
             for (int i = 0; i < Routine.PALETTE_NAMES.length; i++) {
@@ -1095,8 +1114,8 @@ final class SettingsPage extends Page {
                 "Open", () -> a.go(MainActivity.TAB_BACKUP));
         no = topic(card, parts, no, "Look, theme and language",
                 "Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "
-                        + "Set it up: Settings > Theme, and Settings > Language.",
-                "Theme", this::openThemes,
+                        + "Set it up: Settings > Appearance, and Settings > Language.",
+                "Appearance", () -> show(LOOK),
                 "Language", () -> LanguageDialog.show(a, Ui.dialogTheme()));
         no = topic(card, parts, no, "Free and Pro",
                 "Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. "

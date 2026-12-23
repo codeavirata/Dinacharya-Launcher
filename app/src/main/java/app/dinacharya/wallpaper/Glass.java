@@ -156,14 +156,6 @@ final class Glass {
         return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // a quiet card with a hairline
     }
 
-    /** True when the screens should look like night: the routine's theme says so, or it is automatic and the phone is in dark mode. */
-    static boolean night(Routine r) {
-        if (r == null) return true;
-        if (r.theme == Routine.THEME_NIGHT) return true;
-        if (r.theme == Routine.THEME_LIGHT) return false;
-        return Ui.systemNight();
-    }
-
     // ------------------------------------------------------------------ buttons
 
     static TextView pill(Context c, String s, int textColor, int fill, int stroke, int ripple, float heightDp, float sp, View.OnClickListener click) {

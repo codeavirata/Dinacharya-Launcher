@@ -49,6 +49,7 @@ final class Store {
 
     static void save(Context c, Routine r) {
         prefs(c).edit().putString(KEY, r.serialize()).apply();
+        LookStore.forgetEvening();   // bedtime may have moved
     }
 
     static ZoneId zone() {
