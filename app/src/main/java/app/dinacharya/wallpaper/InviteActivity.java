@@ -38,14 +38,10 @@ public class InviteActivity extends LangActivity {
         super.onCreate(b);
         CrashLog.install(this);
         Pro.get(this).setInviteAsked();
-        ScrollView sv = new ScrollView(this);
-        sv.setFillViewport(true);
-        body = new LinearLayout(this);
-        body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 24));
-        sv.addView(body, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        Insets.pad(sv);
-        setContentView(sv);
+        Kit.Frame f = Kit.frame(this, "Invite friends", this::finish);
+        body = f.body;
+        Insets.pad(f.root);
+        setContentView(f.root);
         String pre = linkedCode(getIntent());
         String stored = InstallReferrerReader.pendingCode(this);
         if (pre.isEmpty()) pre = stored;
@@ -82,29 +78,39 @@ public class InviteActivity extends LangActivity {
 
     private void build(String prefill) {
         final Pro pro = Pro.get(this);
-        body.addView(Ui.eyebrow(this, "Dinacharya"));
-        body.addView(Ui.label(this, "Invite friends", 28, Ui.INK, true), Ui.wide(this, 4));
-        body.addView(small("Share Dinacharya with friends. When a friend uses your code and starts using the app, you both get free Pro days.", Ui.MUTED), Ui.wide(this, 6));
+        TextView lead = Ui.label(this, "Share Dinacharya with friends. When a friend uses your code and starts using the app, you both get free Pro days.", 15, Ui.INK, false);
+        lead.setPaddingRelative(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
+        body.addView(lead, Ui.wide(this, 0));
 
-        LinearLayout mine = Ui.section(this, body, "Your code", null);
-        codeView = Ui.label(this, "…", 34, Ui.INK, true);
-        codeView.setLetterSpacing(0.15f);
+        LinearLayout mine = Kit.twilight() ? Kit.hero(this, Ui.SURFACE) : Kit.card(this);
+        LinearLayout tag = Kit.line(this);
+        tag.setGravity(android.view.Gravity.CENTER);
+        tag.addView(new Glyph(this, Glyph.GIFT, Ui.MUTED), new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
+        tag.addView(Ui.label(this, "Your code", 14, Ui.MUTED, true), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
+        mine.addView(tag, Ui.wide(this, 0));
+        codeView = Ui.display(this, "…", 34, Ui.INK);
+        codeView.setLetterSpacing(0.12f);
         codeView.setGravity(android.view.Gravity.CENTER);
-        codeView.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 10));
-        mine.addView(codeView, Ui.wide(this, 6));
-        mine.addView(Ui.button(this, "Share", true, v -> share()), Ui.wide(this, 8));
+        mine.addView(codeView, Ui.wide(this, 8));
+        mine.addView(Kit.answer(this, true, Glyph.SHARE, "Share", v -> share()), Ui.wide(this, 14));
         statusView = small("", Ui.MUTED);
-        mine.addView(statusView, Ui.wide(this, 10));
+        statusView.setGravity(android.view.Gravity.CENTER);
+        mine.addView(statusView, Ui.wide(this, 12));
+        body.addView(mine, Ui.wide(this, 16));
 
-        LinearLayout how = Ui.section(this, body, "What you earn", null);
-        tiersView = small("", Ui.INK);
-        how.addView(tiersView, Ui.wide(this, 4));
-        how.addView(small("A friend counts once they have used the app on two different days. Each friend can use one code, on one phone.", Ui.MUTED), Ui.wide(this, 6));
+        LinearLayout how = Kit.card(this);
+        how.addView(Ui.label(this, "What you earn", 17, Ui.INK, true), Ui.wide(this, 0));
+        tiersView = Ui.label(this, "", 15, Ui.INK, false);
+        tiersView.setLineSpacing(Ui.dp(this, 4), 1f);
+        how.addView(tiersView, Ui.wide(this, 8));
+        how.addView(small("A friend counts once they have used the app on two different days. Each friend can use one code, on one phone.", Ui.MUTED), Ui.wide(this, 8));
+        body.addView(how, Ui.wide(this, 12));
         showTiers();
 
         if (pro.inviteUsed().isEmpty()) {
-            LinearLayout have = Ui.section(this, body, "Have a friend's code?", null);
-            have.addView(small("Enter it to get 7 days of free Pro.", Ui.MUTED), Ui.wide(this, 4));
+            LinearLayout have = Kit.card(this);
+            have.addView(Ui.label(this, "Have a friend's code?", 17, Ui.INK, true), Ui.wide(this, 0));
+            have.addView(Ui.label(this, "Enter it to get 7 days of free Pro.", 15, Ui.MUTED, false), Ui.wide(this, 4));
             friendCode = new EditText(this);
             friendCode.setSingleLine(true);
             friendCode.setHint("Code");
@@ -112,11 +118,14 @@ public class InviteActivity extends LangActivity {
             friendCode.setTextColor(Ui.INK);
             friendCode.setHintTextColor(Ui.MUTED);
             friendCode.setTextSize(18);
+            friendCode.setTypeface(LookStore.words(Ui.look, false));
+            friendCode.setMinHeight(Ui.dp(this, 56));
             friendCode.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-            friendCode.setBackground(Ui.box(this, Ui.SURFACE, 0, 14));
-            friendCode.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
-            have.addView(friendCode, Ui.wide(this, 8));
-            have.addView(Ui.button(this, "Use this code", false, v -> redeem()), Ui.wide(this, 8));
+            friendCode.setBackground(Ui.box(this, 0x00FFFFFF, Ui.MUTED, Kit.sunrise() ? 16 : 6));   // an outlined field
+            friendCode.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 8));
+            have.addView(friendCode, Ui.wide(this, 14));
+            have.addView(Kit.answer(this, false, -1, "Use this code", v -> redeem()), Ui.wide(this, 12));
+            body.addView(have, Ui.wide(this, 12));
         }
         noteView = small("", Ui.MUTED);
         body.addView(noteView, Ui.wide(this, 12));

@@ -55,7 +55,7 @@ public class LauncherSettingsActivity extends LangActivity {
     /** True when the section was opened from the overview, so that Back returns there; false when Settings opened it directly. */
     private boolean fromOverview;
     private boolean scrollTop;
-    private TextView backView;
+    private View backView;
     private TextView titleView;
 
     @Override
@@ -64,51 +64,19 @@ public class LauncherSettingsActivity extends LangActivity {
         CrashLog.install(this);
         section = getIntent().getIntExtra(EXTRA_SECTION, SEC_HOME) == SEC_FOCUS ? SEC_FOCUS : SEC_HOME;
         openId = getIntent().getStringExtra(EXTRA_CARD);
-        if (section == SEC_FOCUS) detailId = openId;   // opened from Settings on one section: Back leaves the page
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-
-        TextView back = Ui.modern ? Ui.back(this, "Back", v -> goBack()) : Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
-        TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", Ui.modern ? 26 : 22, Ui.INK, true);
-        if (Ui.modern) {   // Fluid Horizon: a back arrow, the title, and a "?" in one row
-            LinearLayout bar = new LinearLayout(this);
-            bar.setOrientation(LinearLayout.HORIZONTAL);
-            bar.setGravity(Gravity.CENTER_VERTICAL);
-            bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 6));
-            bar.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
-            title.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
-            bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if (section == SEC_FOCUS) {
-                Glyph q = new Glyph(this, Glyph.HELP, Ui.MUTED);
-                q.setContentDescription(Lang.tr("What is this?"));
-                q.setBackground(Ui.pressable(this, 0x00000000, 0, 22, Ui.RIPPLE));
-                q.setPadding(Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
-                q.setOnClickListener(v -> new DBuilder(this, Ui.dialogTheme()).setTitle("Focus and locks")
-                        .setMessage("Decide which apps can interrupt your day. An app pause makes you wait a moment before an app opens. "
-                                + "A locked group closes a set of apps for the hours you choose. Library and Quiet mode keep the phone calm, "
-                                + "and phone use in slots shows when you pick the phone up during a slot.")
-                        .setPositiveButton("Got it", null).show());
-                bar.addView(q, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
-            }
-            root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        } else {
-            back.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 4));
-            back.setOnClickListener(v -> goBack());
-            root.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            title.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 8));
-            root.addView(title);
-        }
-        backView = back;
-        titleView = title;
-
-        sv = new ScrollView(this);
-        body = new LinearLayout(this);
-        body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 24));
-        sv.addView(body, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        Insets.pad(root);
-        setContentView(root);
+        detailId = openId;   // opened from Settings on one section: Back leaves the page
+        View help = section != SEC_FOCUS ? null : Kit.action(this, Glyph.INFO, "What is this?", v -> new DBuilder(this, Ui.dialogTheme()).setTitle("Focus and locks")
+                .setMessage("Decide which apps can interrupt your day. An app pause makes you wait a moment before an app opens. "
+                        + "A locked group closes a set of apps for the hours you choose. Library and Quiet mode keep the phone calm, "
+                        + "and phone use in slots shows when you pick the phone up during a slot.")
+                .setPositiveButton("Got it", null).show());
+        Kit.Frame f = Kit.frame(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", this::goBack, help);
+        titleView = f.title;
+        backView = f.bar.getChildAt(0);
+        sv = f.scroll;
+        body = f.body;
+        Insets.pad(f.root);
+        setContentView(f.root);
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
         }
@@ -141,7 +109,7 @@ public class LauncherSettingsActivity extends LangActivity {
 
     /** Back: from a section of the focus page to its overview; from anywhere else, out of the page. */
     private void goBack() {
-        if (section == SEC_FOCUS && detailId != null && fromOverview) {
+        if (detailId != null && fromOverview) {
             detailId = null;
             fromOverview = false;
             scrollTop = true;
@@ -334,20 +302,29 @@ public class LauncherSettingsActivity extends LangActivity {
                 showSection(idx, open);
             }
         } else {
+            host = new LinearLayout(this);   // as on the focus page: the parts are built here, and the page shows the overview or one of them
+            host.setOrientation(LinearLayout.VERTICAL);
             build("home", "Home app", this::homeAppCard);
             build("names", "Home screen apps", this::namesCard);
             build("swipes", "Shortcut", this::gesturesCard);
             build("list", "App list", this::lookCard);
             build("hidden", "Hidden apps", this::hiddenCard);
-            try {
-                resetCard();
-            } catch (RuntimeException e) {
-                CrashLog.note(this, "settings reset card", e);
+            host = body;
+            int idx = cardIds.indexOf(detailId);
+            if (idx < 0) {
+                detailId = null;
+                fromOverview = false;
+                showHome();
+            } else {
+                showSection(idx, 0);
             }
-            int idx = cardIds.indexOf(openId);
-            if (idx < 0 && cardIds.size() == 1) idx = 0;
-            cards.onChanged(() -> openId = cards.open() >= 0 && cards.open() < cardIds.size() ? cardIds.get(cards.open()) : null);
-            cards.show(idx);
+            if (idx <= 0) {
+                try {
+                    resetCard();
+                } catch (RuntimeException e) {
+                    CrashLog.note(this, "settings reset card", e);
+                }
+            }
         }
         body.addView(Ui.rule(this), Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 1), 28));
         body.addView(new BrandMark(this), Ui.wide(this, 8));
@@ -357,20 +334,9 @@ public class LauncherSettingsActivity extends LangActivity {
 
     // ------------------------------------------------------------------ the focus page: overview and sections
 
-    /** What the way back says: its words, or in Fluid Horizon an arrow that says them to a screen reader. */
+    /** What the way back says to a screen reader. */
     private void setBackLabel(String words) {
-        if (Ui.modern) backView.setContentDescription(Lang.tr(words.replace("\u2039", "").trim()));
-        else backView.setText(Lang.tr(words));
-    }
-
-    /** The names of the four sections in Fluid Horizon (a locked group is always called so). */
-    private static String fluidTitle(String id) {
-        switch (id) {
-            case "pauses": return "App pauses";
-            case "locks": return "Locked groups";
-            case "quiet": return "Library & Quiet";
-            default: return "Phone use in slots";
-        }
+        backView.setContentDescription(Lang.tr(words));
     }
 
     /** The name of a section of the focus page, as on its tile and as the heading of its page. */
@@ -379,6 +345,11 @@ public class LauncherSettingsActivity extends LangActivity {
             case "pauses": return "App pauses";
             case "locks": return DayPass.has(open, DayPass.LOCK_MORE) ? "Locked groups" : "Locked apps";
             case "quiet": return "Library and Quiet mode";
+            case "home": return "Home app";
+            case "names": return "Home screen apps";
+            case "swipes": return "Shortcut";
+            case "list": return "App list";
+            case "hidden": return "Hidden apps";
             default: return "Phone use in slots";
         }
     }
@@ -401,66 +372,39 @@ public class LauncherSettingsActivity extends LangActivity {
         }
     }
 
-    private View tile(final String id, int glyph, String title, String about, String chip) {
-        LinearLayout t = new LinearLayout(this);
-        t.setOrientation(LinearLayout.VERTICAL);
-        t.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
-        if (Ui.modern) {   // Fluid Horizon: a 20dp card with a hairline, a round tinted icon, a chevron, the name and its state in plain words
-            t.setBackground(Ui.pressable(this, Ui.SURFACE, Ui.EDGE, 20, Ui.RIPPLE));
-            LinearLayout top = new LinearLayout(this);
-            top.setOrientation(LinearLayout.HORIZONTAL);
-            top.setGravity(Gravity.CENTER_VERTICAL);
-            Glyph fg = new Glyph(this, glyph, Ui.TEAL_DARK);
-            fg.setBackground(Ui.box(this, Ui.ACCENT_SOFT, 0, 22));
-            fg.setPadding(Ui.dp(this, 11), Ui.dp(this, 11), Ui.dp(this, 11), Ui.dp(this, 11));
-            top.addView(fg, new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44)));
-            View gap = new View(this);
-            top.addView(gap, new LinearLayout.LayoutParams(0, 1, 1f));
-            top.addView(new Glyph(this, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
-            t.addView(top);
-            t.addView(Ui.label(this, fluidTitle(id), 17, Ui.INK, true), Ui.wrap(this, 14));
-            LinearLayout state = fluidState(id, chip);
-            t.addView(state, Ui.wide(this, 4));
-            t.setMinimumHeight(Ui.dp(this, 126));
-            t.setContentDescription(Lang.tr(fluidTitle(id)) + ", " + Lang.tr(fluidStateWords(id, chip)));
-            t.setOnClickListener(v -> {
-                detailId = id;
-                fromOverview = true;
-                scrollTop = true;
-                render();
-            });
-            return t;
+    /** The state of a section of the focus page in words, for the line under its name. */
+    private String stateWords(String id) {
+        String chip = sectionChip(id);
+        switch (id) {
+            case "pauses":
+                return cfg.rules.isEmpty() ? "A pause before apps open: none yet" : Lang.tr(chip) + (anyStrictPause() ? " \u00B7 " + Lang.tr("Strict") : "");
+            case "locks":
+                return cfg.groups.isEmpty() ? "Lock a group of apps for a time" : Lang.tr(chip) + (anyLockHolds() ? " \u00B7 " + Lang.tr("Active") : "");
+            case "quiet": {
+                int rules = Store.quiet(this).rules.size();
+                boolean on = Store.library(this).on(System.currentTimeMillis(), Store.zone());
+                return Lang.tr(on ? "Library mode is on" : "Library mode is off") + " \u00B7 " + Lang.tr(rules == 0 ? "no quiet rules" : rules == 1 ? "1 quiet rule" : rules + " quiet rules");
+            }
+            default:
+                int n = useActivities();
+                return "On".equals(chip) ? Lang.tr("On") + (n == 0 ? "" : " \u00B7 " + Lang.tr(n == 1 ? "1 activity" : n + " activities"))
+                        : "Mark the phone use that is not part of a slot's activity";
         }
-        t.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 22, Ui.RIPPLE));
-        Glyph g = new Glyph(this, glyph, Ui.TEAL_DARK);
-        g.setBackground(Ui.box(this, Ui.TONAL, 0, 12));
-        g.setPadding(Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
-        t.addView(g, new LinearLayout.LayoutParams(Ui.dp(this, 38), Ui.dp(this, 38)));
-        t.addView(Ui.label(this, title, 15, Ui.INK, true), Ui.wrap(this, 10));
-        TextView words = Ui.label(this, about, 12, Ui.MUTED, false);
-        t.addView(words, Ui.wide(this, 2));
-        TextView state = Ui.label(this, chip, 12, "Pro".equals(chip) ? Ui.AMBER : Ui.TEAL_DARK, true);
-        state.setPadding(Ui.dp(this, 8), Ui.dp(this, 3), Ui.dp(this, 8), Ui.dp(this, 3));
-        state.setBackground(Ui.box(this, "Pro".equals(chip) ? Ui.AMBER_SOFT : Ui.TONAL, 0, 10));
-        t.addView(state, Ui.wrap(this, 10));
-        t.setContentDescription(Lang.tr(title) + ", " + Lang.tr(chip));
-        t.setOnClickListener(v -> {
+    }
+
+    /** One line of an overview: it opens the section on a page of its own. */
+    private void part(LinearLayout list, final String id, int glyph, String title, String sub, boolean pro) {
+        TextView tag = pro ? Ui.label(this, "Pro", 13, Ui.AMBER, true) : null;
+        LinearLayout r = Kit.row(this, Kit.badge(this, glyph, list.getChildCount()), title, sub, Kit.sunrise() ? tag : Kit.chevron(this));
+        if (tag != null && !Kit.sunrise()) r.addView(tag, r.getChildCount() - 1);
+        r.setContentDescription(Lang.tr(title) + ", " + Lang.tr(sub));
+        r.setOnClickListener(v -> {
             detailId = id;
             fromOverview = true;
             scrollTop = true;
             render();
         });
-        return t;
-    }
-
-    /** The state of a tile in plain words, for a screen reader. */
-    private String fluidStateWords(String id, String chip) {
-        switch (id) {
-            case "pauses": return chip + (anyStrictPause() ? ", Strict" : "");
-            case "locks": return chip + (anyLockHolds() ? ", Active" : "");
-            case "quiet": return "Library on".equals(chip) ? "Library mode on" : chip;
-            default: return "On".equals(chip) ? "On, " + useActivities() + (useActivities() == 1 ? " activity" : " activities") : chip;
-        }
+        list.addView(r, Ui.wide(this, 0));
     }
 
     private boolean anyStrictPause() {
@@ -480,106 +424,65 @@ public class LauncherSettingsActivity extends LangActivity {
         return n;
     }
 
-    /** The line under a tile's name: the count, then a "Strict" chip, a dot and "Active", or "On · 4 activities". */
-    private LinearLayout fluidState(String id, String chip) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        String first = chip;
-        boolean dotFirst = false;
-        String second = null;
-        boolean strictChip = false;
-        switch (id) {
-            case "pauses":
-                strictChip = anyStrictPause();
-                break;
-            case "locks":
-                if (anyLockHolds()) second = "Active";
-                break;
-            case "quiet":
-                if ("Library on".equals(chip)) {
-                    first = "Library mode on";
-                    dotFirst = true;
-                }
-                break;
-            default:
-                if ("On".equals(chip)) {
-                    int n = useActivities();
-                    if (n > 0) second = n == 1 ? "1 activity" : n + " activities";
-                }
-                break;
-        }
-        if (dotFirst) row.addView(dot(), dotParams(0, 8));
-        TextView a1 = Ui.label(this, first, 14, "Pro".equals(chip) ? Ui.AMBER : Ui.MUTED, false);
-        a1.setFontFeatureSettings("tnum");
-        row.addView(a1);
-        if (strictChip || second != null) {
-            TextView sep = Ui.label(this, "\u00B7", 14, Ui.MUTED, false);
-            sep.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), 0);
-            if (!strictChip) row.addView(sep);
-            else {
-                TextView pill = Ui.label(this, "Strict", 13, Ui.MUTED, false);
-                pill.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
-                pill.setBackground(Ui.box(this, Ui.TONAL, 0, 9));
-                LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                pl.leftMargin = Ui.dp(this, 6);
-                row.addView(pill, pl);
-            }
-        }
-        if (second != null) {
-            if ("Active".equals(second)) row.addView(dot(), dotParams(0, 6));
-            TextView a2 = Ui.label(this, second, 14, Ui.MUTED, false);
-            a2.setFontFeatureSettings("tnum");
-            row.addView(a2);
-        }
-        return row;
-    }
-
-    private View dot() {
-        View d = new View(this);
-        d.setBackground(Ui.box(this, Ui.TEAL_DARK, 0, 5));
-        return d;
-    }
-
-    private LinearLayout.LayoutParams dotParams(int leftDp, int rightDp) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(this, 9), Ui.dp(this, 9));
-        p.leftMargin = Ui.dp(this, leftDp);
-        p.rightMargin = Ui.dp(this, rightDp);
-        return p;
-    }
-
-    /** Four tiles with their state, today's count, and a way to add a locked group. */
-    private void showOverview(int open) {
-        setBackLabel("‹  Back");
+    /** What today was like, then the four sections with their state, and a way to add a locked group. */
+    private void showOverview(final int open) {
+        setBackLabel("Back");
         titleView.setText(Lang.tr("Focus and locks"));
-        body.addView(note(Ui.modern ? "Manage boundaries, app limits, and quiet hours" : "Decide which apps can interrupt your day."), Ui.wide(this, 2));
-        String[] ids = {"pauses", "locks", "quiet", "use"};
-        int[] glyphs = Ui.modern ? new int[]{Glyph.HOURGLASS, Glyph.LOCK, Glyph.BOOK, Glyph.CHECKLIST}
-                : new int[]{Glyph.TARGET, Glyph.SHIELD, Glyph.BELL, Glyph.ROUTINE};
-        String[] about = {"A short wait before apps open", "Lock apps for a time", "Library mode, and quiet rules for the ringer",
-                "See when you pick up the phone during a slot"};
-        LinearLayout grid = new LinearLayout(this);
-        grid.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout row = null;
-        for (int i = 0; i < ids.length; i++) {
-            if (i % 2 == 0) {
-                row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                grid.addView(row, Ui.wide(this, i == 0 ? 0 : 10));
-            }
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            if (i % 2 == 1) lp.leftMargin = Ui.dp(this, 10);
-            row.addView(tile(ids[i], glyphs[i], sectionTitle(ids[i], open), about[i], sectionChip(ids[i])), lp);
-        }
-        body.addView(grid, Ui.wide(this, 14));
-        todaySection(open);
+        TextView sub = Ui.label(this, "Manage boundaries, app limits, and quiet hours", 14, Ui.MUTED, false);
+        sub.setPaddingRelative(Ui.dp(this, 4), 0, 0, 0);
+        body.addView(sub, Ui.wide(this, 0));
+        body.addView(todayCard(), Ui.wide(this, 14));
+        body.addView(Kit.over(this, "Decide which apps can interrupt your day"), Ui.wide(this, 24));
+        LinearLayout list = Kit.column(this);
+        part(list, "pauses", Glyph.HOURGLASS, "App pauses", stateWords("pauses"), false);
+        part(list, "locks", Glyph.LOCK, sectionTitle("locks", open), stateWords("locks"), false);
+        part(list, "quiet", Glyph.BOOK, "Library and Quiet mode", stateWords("quiet"), false);
+        part(list, "use", Glyph.PHONE, "Phone use in slots", stateWords("use"), "Pro".equals(sectionChip("use")));
+        Kit.dressRows(list);
+        body.addView(list, Ui.wide(this, 10));
+        boolean more = DayPass.has(open, DayPass.LOCK_MORE);
+        body.addView(Kit.answer(this, false, Glyph.PLUS, more ? "Add a locked group" : "Lock apps", v -> addLockedGroup()), Ui.wide(this, 20));
+    }
+
+    /** The home screen's own settings: whether it is the home app, the wallpaper, and the parts that can be set. */
+    private void showHome() {
+        setBackLabel("Back");
+        titleView.setText(Lang.tr("Home screen"));
+        boolean def = HomeRole.isDefault(this), wall = WallpaperSetup.settled(this);
+        LinearLayout hero = Kit.heroCard(this, def ? Glyph.CHECK_ROUND : Glyph.HOME, null,
+                def ? "Dinacharya Minimalist Launcher is your home app" : "Not your home app yet",
+                def ? "Pressing Home shows this screen." : "One tap makes it the screen the Home button opens.");
+        if (!def) hero.addView(Kit.answer(this, true, Glyph.HOME, "Make it my home app", v -> HomeRole.request(this)), Ui.wide(this, 16));
+        body.addView(hero, Ui.wide(this, 4));
+        LinearLayout paper = Kit.column(this);
+        View end = wall ? null : Kit.chevron(this);
+        LinearLayout pr = Kit.row(this, Kit.badge(this, Glyph.WALL, 3), wall ? "The wallpaper is on" : WallpaperSetup.lockOnly(this) ? "Only the lock screen has it" : "Wallpaper not in place yet",
+                wall ? "Your day shows on the home screen, lock screen and recent apps." : "Android asks you to confirm once.", end);
+        if (!wall) pr.setOnClickListener(v -> WallpaperSetup.open(this));
+        paper.addView(pr, Ui.wide(this, 0));
+        Kit.dressRows(paper);
+        body.addView(paper, Ui.wide(this, 12));
+        body.addView(Kit.over(this, "Home screen"), Ui.wide(this, 24));
+        LinearLayout list = Kit.column(this);
+        part(list, "home", Glyph.HOME, "Home app", "Try it, change it, or go back to your old one", false);
+        part(list, "names", Glyph.LIST, "Home screen apps", Modes.simple(this) ? "The names on your home screen" : "Shown on your home screen on a day off", false);
+        part(list, "swipes", Glyph.SWAP, "Shortcut", "What swiping left and right opens", false);
+        part(list, "list", Glyph.ROWS, "App list", "Colours, text size and the keyboard in the list of all apps", false);
+        part(list, "hidden", Glyph.EYE_OFF, "Hidden apps", "Apps kept out of the list of all apps", false);
+        Kit.dressRows(list);
+        body.addView(list, Ui.wide(this, 10));
+        TextView back = note("You can go back to your old home screen at any time: tap Change home app and pick it. "
+                + "Nothing is removed from your phone.");
+        back.setPaddingRelative(Ui.dp(this, 4), 0, 0, 0);
+        body.addView(back, Ui.wide(this, 14));
+        body.addView(Kit.outlined(this, "Change home app", v -> HomeRole.openChooser(this)), Ui.wide(this, 18));
     }
 
     /** One section on a page of its own: the card built for it, opened, with its heading as the page title. */
     private void showSection(int idx, int open) {
         String id = cardIds.get(idx);
-        setBackLabel(fromOverview ? "‹  Focus and locks" : "‹  Back");
-        titleView.setText(Lang.tr(Ui.modern ? fluidTitle(id) : sectionTitle(id, open)));
+        setBackLabel(fromOverview ? (section == SEC_FOCUS ? "Focus and locks" : "Home screen") : "Back");
+        titleView.setText(Lang.tr(sectionTitle(id, open)));
         // The card's own frame, found from the card itself: it does not depend on how many views the page holds before it. It is taken
         // out of the page it stands in (the one the four sections were built in; `host` is the page body again by now, so it is not the
         // place to take it from) and put on the body.
@@ -1087,7 +990,8 @@ public class LauncherSettingsActivity extends LangActivity {
     }
 
     /** Today's pauses, and the way to add a locked group, under the tiles of the overview. */
-    private void todaySection(final int open) {
+    /** Today's pauses: how many, and how often the person went back or opened the app all the same. */
+    private View todayCard() {
         int pauses = 0, back = 0, opened = 0;
         try {
             long start = LocalDate.now(Store.zone()).atStartOfDay(Store.zone()).toInstant().toEpochMilli();
@@ -1100,64 +1004,8 @@ public class LauncherSettingsActivity extends LangActivity {
         } catch (RuntimeException e) {
             CrashLog.note(this, "home screen today", e);
         }
-        if (Ui.modern) {   // Fluid Horizon: a summary card with a shield, then the teal button
-            LinearLayout sum = new LinearLayout(this);
-            sum.setOrientation(LinearLayout.VERTICAL);
-            sum.setPadding(Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16));
-            sum.setBackground(Ui.box(this, Ui.SURFACE, Ui.EDGE, 20));
-            sum.addView(Ui.eyebrow(this, "Today's summary"));
-            body.addView(sum, Ui.wide(this, 16));
-            LinearLayout line = new LinearLayout(this);
-            line.setOrientation(LinearLayout.HORIZONTAL);
-            line.setGravity(Gravity.CENTER_VERTICAL);
-            line.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 2));
-            line.addView(new Glyph(this, Glyph.SHIELD, Ui.TEAL_DARK), new LinearLayout.LayoutParams(Ui.dp(this, 28), Ui.dp(this, 28)));
-            // "Went back **6 times** · Opened anyway **1 time**": the counts stand out, the words are a little softer
-            int soft = Ui.night ? 0xFFCBD5E1 : 0xFF374151;
-            String w1 = Lang.tr("Went back") + " ", c1 = times(back), w2 = "  \u00B7  " + Lang.tr("Opened anyway") + " ", c2 = times(opened);
-            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder();
-            if (pauses == 0) {
-                sb.append(Lang.tr("No pauses so far today"));
-            } else {
-                sb.append(w1);
-                int a0 = sb.length();
-                sb.append(Lang.tr(c1));
-                sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), a0, sb.length(), 0);
-                sb.setSpan(new android.text.style.ForegroundColorSpan(Ui.INK), a0, sb.length(), 0);
-                sb.append(w2);
-                int b0 = sb.length();
-                sb.append(Lang.tr(c2));
-                sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), b0, sb.length(), 0);
-                sb.setSpan(new android.text.style.ForegroundColorSpan(Ui.INK), b0, sb.length(), 0);
-            }
-            TextView tv = Ui.label(this, "", 16, soft, false);
-            tv.setText(sb);
-            tv.setPadding(Ui.dp(this, 12), 0, 0, 0);
-            line.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            sum.addView(line);
-            boolean more0 = DayPass.has(open, DayPass.LOCK_MORE);
-            android.widget.Button cta = Ui.cta(this, "+  " + Lang.tr(more0 ? "Add a locked group" : "Lock apps"), v -> addLockedGroup());
-            body.addView(cta, Ui.wide(this, 18));
-            return;
-        }
-        LinearLayout c = Ui.section(this, body, "Today", null);
-        if (pauses == 0) {
-            addRow(c, note("No pauses so far today."), 4);
-        } else {
-            addRow(c, Ui.label(this, pauses == 1 ? "1 pause today" : pauses + " pauses today", 16, Ui.INK, true), 4);
-            addRow(c, note("You went back " + times(back) + " and opened the app anyway " + times(opened)
-                    + ". The day report keeps this count."), 4);
-        }
-        c.addView(Ui.rule(this), Ui.lp(this, ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 1), 12));
-        boolean more = DayPass.has(open, DayPass.LOCK_MORE);
-        LinearLayout add = new LinearLayout(this);
-        add.setOrientation(LinearLayout.VERTICAL);
-        add.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 4));
-        add.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 14, Ui.RIPPLE));
-        add.addView(Ui.label(this, more ? "Add a locked group" : "Lock apps", 15, Ui.INK, true));
-        add.addView(Ui.label(this, "Choose apps, hours and days", 12, Ui.MUTED, false));
-        add.setOnClickListener(v -> addLockedGroup());
-        c.addView(add, Ui.wide(this, 0));
+        return Kit.heroCard(this, Glyph.CHECK_ROUND, "Today", pauses == 0 ? "No pauses so far today." : pauses == 1 ? "1 pause today" : pauses + " pauses today",
+                pauses == 0 ? null : Lang.tr("Went back") + " " + Lang.tr(times(back)) + " \u00B7 " + Lang.tr("Opened anyway") + " " + Lang.tr(times(opened)));
     }
 
     /** Makes a new locked group (asks for Pro first when the free lock is already in use). */

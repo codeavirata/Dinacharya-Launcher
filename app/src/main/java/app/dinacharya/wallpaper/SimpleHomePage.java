@@ -30,38 +30,59 @@ final class SimpleHomePage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        TextView title = Ui.display(a, "Your calm home", 28, Ui.INK);
-        body.addView(title);
-        body.addView(Ui.label(a, AppMode.about(AppMode.SIMPLE), 14, Ui.MUTED, false), Ui.wide(a, 2));
+        if (Kit.twilight()) body.addView(Kit.pill(a, Glyph.SUN, "Simple"), Ui.wrap(a, 0));
+        TextView title = Ui.display(a, "Your calm home", Kit.twilight() ? 32 : Kit.clean() ? 24 : 28, Ui.INK);
+        title.setPaddingRelative(a.dp(4), 0, 0, 0);
+        body.addView(title, Ui.wide(a, Kit.twilight() ? 10 : 4));
+        TextView about = Ui.label(a, AppMode.about(AppMode.SIMPLE), 15, Ui.INK, false);
+        about.setPaddingRelative(a.dp(4), 0, a.dp(4), 0);
+        body.addView(about, Ui.wide(a, 4));
 
         setupBox = new LinearLayout(a);
         setupBox.setOrientation(LinearLayout.VERTICAL);
         body.addView(setupBox, Ui.wide(a, 8));
 
-        LinearLayout card = Ui.section(a, body, "Wallpaper", null);
+        // the wallpaper as the home screen shows it: the top of the screen, with the time, across the page
         DisplayMetrics dm = a.getResources().getDisplayMetrics();
-        int pw = Math.min((int) (dm.widthPixels * 0.56f), a.dp(250));
-        int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
+        final int pw = dm.widthPixels - a.dp(32), whole = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(a);
+        frame.setBackground(Ui.box(a, Ui.SURFACE, 0, 28));
+        frame.setClipToOutline(true);
         preview = new PosterView(a);
-        preview.setElevation(a.dp(3));
-        LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 12);
-        plp.gravity = Gravity.CENTER_HORIZONTAL;
-        card.addView(preview, plp);
-        nameLine = Ui.label(a, "", 15, Ui.INK, true);
-        nameLine.setGravity(Gravity.CENTER);
-        card.addView(nameLine, Ui.wide(a, 12));
-        card.addView(Ui.button(a, "Change wallpaper", true, v -> a.startActivity(new Intent(a, CalmGalleryActivity.class))), Ui.wide(a, 12));
+        frame.addView(preview, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, whole));
+        frame.setOnClickListener(v -> a.startActivity(new Intent(a, CalmGalleryActivity.class)));
+        frame.setContentDescription(Lang.tr("Change wallpaper"));
+        body.addView(frame, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(300), 14));
+        LinearLayout under = Kit.line(a);
+        LinearLayout words = Kit.column(a);
+        nameLine = Ui.label(a, "", 17, Ui.INK, true);
+        words.addView(nameLine, Ui.wide(a, 0));
+        words.addView(Ui.label(a, "Calm wallpapers for your home screen", 14, Ui.MUTED, false), Ui.wide(a, 0));
+        LinearLayout.LayoutParams wl = Kit.grow();
+        wl.setMarginStart(a.dp(4));
+        wl.setMarginEnd(a.dp(12));
+        under.addView(words, wl);
+        TextView change = Ui.label(a, "Change wallpaper", 15, Ui.INK, true);
+        change.setGravity(Gravity.CENTER);
+        change.setMinHeight(a.dp(48));
+        change.setPadding(a.dp(20), 0, a.dp(20), 0);
+        change.setBackground(Ui.pressable(a, Ui.TONAL, 0, 24, Ui.RIPPLE));
+        change.setOnClickListener(v -> a.startActivity(new Intent(a, CalmGalleryActivity.class)));
+        under.addView(change);
+        body.addView(under, Ui.wide(a, 14));
 
         monkBox = new LinearLayout(a);
         monkBox.setOrientation(LinearLayout.VERTICAL);
         body.addView(monkBox, Ui.wide(a, 4));
 
-        LinearLayout how = Ui.section(a, body, "Home screen", "How it works");
-        how.addView(Ui.label(a, "Tap a name to open the app. Hold it to change or rename it.", 14, Ui.INK, false), Ui.wide(a, 8));
-        how.addView(Ui.label(a, "Swipe up for all your apps.", 14, Ui.INK, false), Ui.wide(a, 6));
-        how.addView(Ui.label(a, "Swipe down for your notifications.", 14, Ui.INK, false), Ui.wide(a, 6));
-        how.addView(Ui.label(a, "Tap the time to come back here.", 14, Ui.INK, false), Ui.wide(a, 6));
-        how.addView(Ui.label(a, "Hold an empty place for the launcher settings.", 14, Ui.INK, false), Ui.wide(a, 6));
+        body.addView(Kit.over(a, "How it works"), Ui.wide(a, 24));
+        LinearLayout how = Kit.column(a);
+        String[] lines = {"Swipe up for all your apps.", "Swipe down for your notifications.", "Tap a name to open the app. Hold it to change or rename it.",
+                "Tap the time to come back here.", "Hold an empty place for the launcher settings."};
+        int[] icons = {Glyph.SWIPE_UP, Glyph.DOWNLOAD, Glyph.LIST, Glyph.CLOCK, Glyph.GEAR};
+        for (int i = 0; i < lines.length; i++) how.addView(Kit.row(a, Kit.badge(a, icons[i], i), lines[i], null, null), Ui.wide(a, 0));
+        Kit.dressRows(how);
+        body.addView(how, Ui.wide(a, 10));
 
         adSlot = new AdSlot(a, R.string.admob_banner_id, a::openPro);
         body.addView(adSlot, Ui.wide(a, 16));

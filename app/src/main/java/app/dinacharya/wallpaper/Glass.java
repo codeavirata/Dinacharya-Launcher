@@ -794,6 +794,7 @@ final class Glass {
         private final View scrim;
         private final LinearLayout panel;
         private final LinearLayout content;
+        private final LinearLayout head;
         private final TextView title;
         private final TextView sub;
         private boolean shown;
@@ -815,16 +816,15 @@ final class Glass {
 
             panel = new LinearLayout(act);
             panel.setOrientation(LinearLayout.VERTICAL);
-            float r = dp(act, 30);
+            float r = dp(act, 32);
             GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{PANEL_TOP, PANEL_BOT});
             bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-            bg.setStroke(Math.max(1, dp(act, 1)), EDGE);
             panel.setBackground(bg);
             panel.setClickable(true);
 
             View grab = new View(act);
             grab.setBackground(shape(act, GRIP, 0, 2));
-            LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(act, 38), dp(act, 4));
+            LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(act, 34), dp(act, 4));
             gp.gravity = Gravity.CENTER_HORIZONTAL;
             gp.topMargin = dp(act, 10);
             panel.addView(grab, gp);
@@ -838,8 +838,10 @@ final class Glass {
             title = heading(act, titleText);
             sub = text(act, subText == null ? "" : subText, 14, MUTE, false);
             sub.setLineSpacing(dp(act, 2), 1f);
-            content.addView(title);
-            content.addView(sub, wide(act, 8));
+            head = Kit.line(act);   // the icon of what is asked, and the title beside it
+            head.addView(title, Kit.grow());
+            content.addView(head, wide(act, 0));
+            content.addView(sub, wide(act, 10));
             sub.setVisibility(subText == null || subText.isEmpty() ? View.GONE : View.VISIBLE);
             body = new LinearLayout(act);
             body.setOrientation(LinearLayout.VERTICAL);
@@ -849,6 +851,14 @@ final class Glass {
             FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
             overlay.addView(panel, pp);
             Insets.watch(overlay, (l, t, rr, b) -> panel.setPadding(l, 0, rr, b));
+        }
+
+        /** The icon that stands before the title. */
+        Sheet icon(int glyph) {
+            View b = Kit.badge(act, glyph, 1);
+            ((LinearLayout.LayoutParams) b.getLayoutParams()).setMarginEnd(dp(act, 14));
+            head.addView(b, 0);
+            return this;
         }
 
         Sheet cancelable(boolean yes) {
