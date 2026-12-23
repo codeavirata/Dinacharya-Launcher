@@ -233,20 +233,16 @@ final class RoutinePage extends Page {
                     else openShare();
                 });
             });
-            body.addView(Kit.head(a, Glyph.TIMER, "Routine", null, at[0]).view, wide(0));
+            body.addView(Kit.head(a, Glyph.CLOCK, "Routine", null, at[0]).view, wide(0));
         } else {
-            body.addView(Kit.head(a, Glyph.TIMER, "Routine", Kit.twilight() ? "Your day, slot by slot" : null,
+            body.addView(Kit.head(a, Glyph.CLOCK, "Routine", Kit.twilight() ? "Your day, slot by slot" : null,
                     Kit.action(a, Glyph.GRID, "Templates", v -> openTemplates()),
-                    Kit.action(a, icon(RoutineSheets.Icon.SHARE), "Share", v -> openShare())).view, wide(0));
+                    Kit.action(a, Glyph.SHARE, "Share", v -> openShare())).view, wide(0));
         }
 
         // For a person with no schedule of their own yet: the days for an exam come first.
         makeExam();
         body.addView(examBox, wide(16));
-
-        alarmBanner = new LinearLayout(a);
-        alarmBanner.setOrientation(LinearLayout.VERTICAL);
-        body.addView(alarmBanner, wide(12));
 
         // Which routine, and on which days: the chips stand on the page and run to its edge.
         LinearLayout pick = column();
@@ -263,9 +259,11 @@ final class RoutinePage extends Page {
         hl.rightMargin = -dp(16);
         pick.addView(hs, hl);
         daysBox = row();
-        pick.addView(daysBox, wide(8));
         routineActions = row();
-        pick.addView(routineActions, wide(8));
+        if (Kit.twilight()) {
+            pick.addView(daysBox, wide(8));
+            pick.addView(routineActions, wide(8));
+        }
 
         // Twilight: the start of the day comes first, on a card of its own. Sunrise and Clean: the day itself, and its start under it.
         if (Kit.twilight()) {
@@ -287,7 +285,16 @@ final class RoutinePage extends Page {
         restLp.setMarginStart(dp(Kit.sunrise() ? 10 : 8));
         add.addView(Kit.answer(a, false, Glyph.COFFEE, "Add rests", v -> addRests()), restLp);
         body.addView(add, wide(18));
-        if (!Kit.twilight()) addStart(body);
+        alarmBanner = column();
+        body.addView(alarmBanner, wide(12));
+        if (!Kit.twilight()) {   // Sunrise and Clean go straight from the names to the day; its days and its start stand under it
+            LinearLayout days = Kit.card(a);
+            days.addView(label("Days of this routine", 16, Ui.INK, true), wide(0));
+            days.addView(daysBox, wide(12));
+            days.addView(routineActions, wide(12));
+            body.addView(days, wide(12));
+            addStart(body);
+        }
         Expander.Part help = Expander.more(a, body, "How to edit slots", "routine_help", false);
         help.body.addView(label("Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. "
                 + "The day keeps its length: minutes only move from one slot to another.", 13, Ui.MUTED, false), wide(2));
@@ -306,13 +313,6 @@ final class RoutinePage extends Page {
     /** The room between two slots, in dp. */
     private static float rowGap() {
         return Kit.sunrise() ? 4 : Kit.clean() ? 3 : 1;
-    }
-
-    private View icon(int kind) {
-        View v = new RoutineSheets.Icon(a, kind, Ui.MUTED);
-        android.widget.FrameLayout f = new android.widget.FrameLayout(a);
-        f.addView(v, new android.widget.FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
-        return f;
     }
 
     /** The start of the day: which time is set (wake-up or first task), the time in large light digits, and what follows from it. */
@@ -406,13 +406,16 @@ final class RoutinePage extends Page {
         if (alarmBanner == null) return;
         alarmBanner.removeAllViews();
         if (a.routine().alarmOn) return;
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(14), dp(16), dp(14));
-        card.setBackground(Ui.box(a, Ui.AMBER_SOFT, Ui.AMBER, 20));
-        card.addView(label("Alarms are off", 16, Ui.INK, true));
-        card.addView(label("The alarms on the slots below will not ring until you turn alarms on.", 13, Ui.MUTED, false), wide(4));
-        card.addView(button("Turn on alarms", true, v -> a.extras.enableAlarms()), wide(10));
+        LinearLayout card = Kit.row(a, null, "Alarms are off", "The alarms on the slots do not ring until you turn them on.", null);
+        card.setPadding(dp(18), dp(8), dp(8), dp(8));
+        card.setBackground(Ui.box(a, Ui.AMBER_SOFT, 0, Kit.cardR()));
+        TextView on = label("Turn on", 14, Ui.INK, true);
+        on.setGravity(Gravity.CENTER);
+        on.setMinHeight(dp(48));
+        on.setPadding(dp(14), 0, dp(14), 0);
+        on.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
+        on.setOnClickListener(v -> a.extras.enableAlarms());
+        card.addView(on);
         alarmBanner.addView(card, wide(0));
     }
 
@@ -481,7 +484,6 @@ final class RoutinePage extends Page {
         }
         if (!m.hasWeek()) {
             daysBox.setVisibility(View.GONE);
-            routineActions.setVisibility(Kit.twilight() ? View.VISIBLE : View.GONE);   // the pictures of the other two go straight to the day
             routineActions.addView(label("Want a different day on weekends or exam days? Add another routine and pick its days.",
                     12, Ui.MUTED, false), new LinearLayout.LayoutParams(0, WRAP, 1f));
             return;
@@ -869,9 +871,9 @@ final class RoutinePage extends Page {
         if (sc.total > 1440) note = "Over by " + Routine.formatDuration(sc.total - 1440) + ". Your sleep runs past the next wake-up.";
         else if (sc.total < 1440) note = "Unplanned time: " + Routine.formatDuration(1440 - sc.total) + " of the 24 hours.";
         else note = "Your slots add up to exactly 24 hours.";
-        facts.setText("Wake-up " + Routine.formatTime(sc.start, h24) + "   ·   First task " + first + "   ·   "
+        facts.setText("Wake-up " + Routine.formatTime(sc.start, h24) + " · First task " + first + " · "
                 + (sc.hasSleep ? "Bedtime " + Routine.formatTime(sc.bedStart, h24) : "Day ends " + Routine.formatTime(sc.bedStart, h24))
-                + "\n" + note);
+                + ". " + note);
         refreshAllot(r);
         updateTimes(sc);
     }

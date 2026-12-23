@@ -351,7 +351,7 @@ public class LauncherTest {
         ok("a pass opens nothing before it starts (clock set back) and nothing at its end", nothingBefore && nothingAfter);
         ok("Pro (the purchase) opens all 19 items", DayPass.has(DayPass.ALL, DayPass.REPORT_DAYS) && DayPass.has(DayPass.ALL, DayPass.LOOK_GRAPHITE)
                 && DayPass.has(DayPass.ALL, DayPass.ANALYSIS) && DayPass.has(DayPass.ALL, DayPass.PAUSE_STRICT) && !DayPass.has(DayPass.ALL, DayPass.NONE)
-                && !DayPass.has(DayPass.ALL, 18));
+                && !DayPass.has(DayPass.ALL, 20));
         ok("the free version opens none", !DayPass.has(DayPass.FREE, DayPass.PAUSE_APPS) && !DayPass.has(DayPass.FREE, DayPass.GOALS));
         ok("a pass is open from its first moment to the last before its end", DayPass.covers(DayPass.LOCK_STRICT, DayPass.LOCK_STRICT, t0, t1, t0)
                 && DayPass.covers(DayPass.LOCK_STRICT, DayPass.LOCK_STRICT, t0, t1, t1 - 1) && !DayPass.covers(DayPass.LOCK_STRICT, DayPass.LOCK_STRICT, t0, t1, t1));

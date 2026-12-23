@@ -26,6 +26,8 @@ abstract class Page {
             body = new LinearLayout(a);
             body.setOrientation(LinearLayout.VERTICAL);
             body.setPadding(a.dp(16), a.dp(18), a.dp(16), a.dp(24));
+            body.setClipToPadding(false);
+            body.setClipChildren(false);
             scroll.addView(body, new android.view.ViewGroup.LayoutParams(-1, -2));
             build(body);
             view = scroll;

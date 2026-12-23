@@ -520,7 +520,7 @@ public class AlarmActivity extends LangActivity {
             hero.addView(Ui.display(this, slotName(), 30, Ui.INK), Ui.wide(this, 14));
             Glass.Flow facts = new Glass.Flow(this, 8);
             int fill = Ui.night ? 0xFF303635 : 0xFFDEE4E3;
-            facts.addView(Kit.fact(this, Glyph.TIMER, span, fill, Ui.MUTED));
+            facts.addView(Kit.fact(this, Glyph.CLOCK, span, fill, Ui.MUTED));
             facts.addView(Kit.fact(this, Glyph.HOURGLASS, length, fill, Ui.MUTED));
             hero.addView(facts, Ui.wide(this, 12));
             if (!next.isEmpty()) hero.addView(Ui.label(this, next, 14, Ui.MUTED, false), Ui.wide(this, 12));
@@ -586,10 +586,10 @@ public class AlarmActivity extends LangActivity {
         if (sunrise) {   // Start is the sun itself, in the middle of the sky; the others are on the hills under it
             LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(dp(304), dp(304));
             sl.gravity = Gravity.CENTER_HORIZONTAL;
-            sl.topMargin = dp(8);
-            sl.bottomMargin = dp(8);
+            sl.topMargin = dp(-14);
+            sl.bottomMargin = dp(-10);
             col.addView(sun(start), sl);
-            addGrow(col);
+            col.addView(new View(this), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3f));   // the sun stands high, clear of the hills
             if (strictStart) col.addView(middle(Strict.note(this, ev.slotEndMs), 14, 0xFFFFF3EA, true), Ui.wide(this, 0));
             java.util.List<View> pills = new java.util.ArrayList<>(), words = new java.util.ArrayList<>();
             if (prev != null) pills.add(answer("Continue", 0xFFFFF3EA, 0xFF3A1D33, 56, 16, carryOn));
@@ -735,7 +735,7 @@ public class AlarmActivity extends LangActivity {
         LinearLayout disc = (LinearLayout) last;
         disc.setOrientation(LinearLayout.VERTICAL);
         disc.setGravity(Gravity.CENTER);
-        disc.addView(new Glyph(this, Glyph.SUNRISE, 0xFF3A1D33), new LinearLayout.LayoutParams(dp(36), dp(36)));
+        disc.addView(new Glyph(this, Glyph.SUN, 0xFF3A1D33), new LinearLayout.LayoutParams(dp(36), dp(36)));
         TextView word = Ui.label(this, "Start", 26, 0xFF3A1D33, true);
         word.setTypeface(LookStore.strong(Ui.look));
         word.setGravity(Gravity.CENTER);
@@ -1040,7 +1040,7 @@ public class AlarmActivity extends LangActivity {
         body.addView(ready, Ui.wide(this, 0));
         String hint = offHint();
         if (!hint.isEmpty()) body.addView(quiet(hint), Ui.wide(this, 4));
-        addButton(Glyph.SUNRISE, "Start my day", true, v -> tryStartDay());
+        addButton(Glyph.SUN, "Start my day", true, v -> tryStartDay());
         final int fit = Math.min(120, fitMinutes());
         if (fit >= SlotPlay.STEP) {
             final LinearLayout stepBox = Kit.card(this);

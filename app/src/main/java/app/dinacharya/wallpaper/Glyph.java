@@ -14,7 +14,8 @@ final class Glyph extends View {
             HELP = 8, INFO = 9, PERSON = 10, TARGET = 11, CHEVRON = 12, GLOBE = 13, STAR = 14, MAIL = 15,
             LOCK = 16, CROWN = 17, SUNRISE = 18, CALENDAR = 19, HOURGLASS = 20, BOOK = 21, CHECKLIST = 22, TIMER = 23, CHECK = 24,
             PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39, BACK = 40,
-            COFFEE = 41, SWAP = 42, MORE = 43, EDIT = 44, PLUS = 45, SEND = 46;
+            COFFEE = 41, SWAP = 42, MORE = 43, EDIT = 44, PLUS = 45, SEND = 46,
+            SUN = 47, ROWS = 48, SHARE = 49, CLOCK = 50, DOWNLOAD = 51, QR = 52, WALL = 53, PHONE = 54, EYE_OFF = 55, CHECK_ROUND = 56, SWIPE_UP = 57, LAYERS = 58, CALL = 59, CLIP = 60;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
@@ -107,6 +108,8 @@ final class Glyph extends View {
 
     /** Draws the icon on a 24 x 24 grid. Also used by the image tests. */
     void draw24(Canvas c) {
+        p.setColor(color);
+        if (Shapes.draw(c, type, p)) return;   // the icons of the pictures; the few others are drawn below
         stroke(1.9f);
         switch (type) {
             case HOME:

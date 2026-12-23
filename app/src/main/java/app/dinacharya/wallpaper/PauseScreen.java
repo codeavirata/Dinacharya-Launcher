@@ -50,7 +50,6 @@ final class PauseScreen {
     private final boolean fluidUi;
     private final LinearLayout col;
     private final FrameLayout stage;
-    private TextView countdown;
     private TextView escape;
     private EditText input;
     private Runnable breathFrame;
@@ -88,69 +87,55 @@ final class PauseScreen {
         sv.setVerticalScrollBarEnabled(false);
         col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setGravity(Gravity.CENTER);
-        col.setPadding(dp(32), dp(24), dp(32), dp(24));
+        col.setPadding(dp(16), dp(36), dp(16), dp(16));
         sv.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(sv);
 
-        if (fluidUi) {   // a small pill first: "MINDFUL PAUSE · YOUTUBE"
-            TextView tag = text(Tr.t("Mindful pause") + " \u00B7 " + app.shown(), 13, th.accent, false);
-            tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            tag.setGravity(Gravity.CENTER);
-            tag.setPadding(dp(14), dp(6), dp(14), dp(6));
-            GradientDrawable tg = new GradientDrawable();
-            tg.setCornerRadius(dp(16));
-            tg.setColor(th.tok.soft);
-            tg.setStroke(dp(1), (th.accent & 0x00FFFFFF) | 0x55000000);
-            tag.setBackground(tg);
-            col.addView(tag, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        }
-        TextView name = text(fluidUi ? Tr.t(fluidTitle(dec.challenge)) : app.shown(), fluidUi ? 28 : 30, th.text, true);
-        if (fluidUi) name.setTypeface(LookStore.head(th.design));
-        name.setGravity(Gravity.CENTER);
-        col.addView(name, wide(fluidUi ? 18 : 0));
-
-        if (fluidUi) {   // "Before opening YouTube during Morning Study"
-            col.addView(beforeLine(app.shown(), slotTitle), wide(8));
-            if (dec.type == FocusRules.LIMIT || dec.type == FocusRules.STRICT) {   // what the limit or the focus time says stays, a little quieter
-                TextView more = text(message, 14, th.muted, false);
-                more.setGravity(Gravity.CENTER);
-                more.setLineSpacing(0, 1.15f);
-                col.addView(more, wide(8));
+        final boolean was = Ui.night;
+        final int wasLook = Ui.look;
+        Ui.look = th.design;
+        Ui.mode(th.dark);
+        try {
+            boolean has = slotTitle != null && !slotTitle.isEmpty();
+            LinearLayout pill = Kit.pill(a, Glyph.HOURGLASS, has ? Tr.t("Right now") + ": " + Tr.t(slotTitle) : Tr.t("Mindful pause"));
+            LinearLayout.LayoutParams pl = Ui.wrap(a, 0);
+            pl.gravity = Gravity.CENTER_HORIZONTAL;
+            col.addView(pill, pl);
+            TextView name = Ui.display(a, app.shown(), 32, Ui.INK);
+            name.setGravity(Gravity.CENTER);
+            col.addView(name, wide(12));
+            if (challenge) {   // what is asked, over the challenge itself
+                TextView ask = Ui.label(a, Tr.t(fluidTitle(dec.challenge)), 16, Ui.INK, true);
+                ask.setGravity(Gravity.CENTER);
+                col.addView(ask, wide(6));
             }
-        } else {
-            TextView msg = text(message, 17, th.muted, false);
-            msg.setGravity(Gravity.CENTER);
-            msg.setLineSpacing(0, 1.15f);
-            col.addView(msg, wide(14));
-        }
-
-        stage = new FrameLayout(a);
-        col.addView(stage, wide(22));
-
-        TextView back = pill(fluidUi ? "Go back to your day" : "Go back", true);
-        back.setOnClickListener(x -> exit.goBack());
-        LinearLayout.LayoutParams bp = wide(24);
-        col.addView(back, bp);
-
-        escape = pill("Open anyway", false);
-        escape.setOnClickListener(x -> {
-            if (left > 0) return;
-            exit.open();
-        });
-        col.addView(escape, wide(12));
-        SlotNow strictNow = SlotNow.read(a);
-        if (strictNow.strict) {   // a strict slot: no way past the pause, only back to the day
-            escape.setVisibility(View.GONE);
-            TextView note = text(Strict.note(a, strictNow.endMs), 14, th.muted, false);
+            stage = new FrameLayout(a);
+            col.addView(stage, wide(22));
+            boolean told = dec.type == FocusRules.LIMIT || dec.type == FocusRules.STRICT;   // what the limit or the focus time says
+            TextView note = Ui.label(a, told ? message : "Is this the best use of the next few minutes?", 14, Ui.MUTED, false);
             note.setGravity(Gravity.CENTER);
-            col.addView(note, wide(12));
-        }
-        if (fluidUi) {   // the quiet credit at the foot of the card
+            col.addView(note, wide(18));
+            col.addView(new View(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(16), 1f));
+            col.addView(Kit.words(a, Glyph.BACK, "Go back", Ui.BTN, Ui.BTN_INK, 0, x -> exit.goBack()), wide(0));
+            escape = Kit.words(a, -1, "Open anyway", DaySky.alpha(Ui.INK, 0.12f), Ui.INK, 0, x -> {
+                if (left > 0) return;
+                exit.open();
+            });
+            col.addView(escape, wide(8));
+            SlotNow strictNow = SlotNow.read(a);
+            if (strictNow.strict) {   // a strict slot: no way past the pause, only back to the day
+                escape.setVisibility(View.GONE);
+                TextView held = Ui.label(a, Strict.note(a, strictNow.endMs), 14, Ui.MUTED, false);
+                held.setGravity(Gravity.CENTER);
+                col.addView(held, wide(12));
+            }
             BrandMark mark = new BrandMark(a);
             mark.setColors(th.accent, th.muted);
             col.addView(mark, wide(8));
+        } finally {
+            Ui.look = wasLook;
+            Ui.mode(was);
         }
 
         switch (dec.challenge) {
@@ -240,25 +225,6 @@ final class PauseScreen {
         }
     }
 
-    /** "Before opening YouTube during Morning Study": one sentence that wraps as one, with the slot's name a little stronger. */
-    private View beforeLine(String appName, String slotTitle) {
-        boolean has = slotTitle != null && !slotTitle.isEmpty();
-        // put together whole and then translated, so the words come in the order of the language
-        android.text.SpannableString s = new android.text.SpannableString(Tr.t("Before opening " + appName + (has ? " during " + slotTitle : "")));
-        int from = has ? s.toString().lastIndexOf(Tr.t(slotTitle)) : -1;
-        if (from >= 0) {
-            int to = from + Tr.t(slotTitle).length();
-            s.setSpan(new android.text.style.ForegroundColorSpan(th.text), from, to, 0);
-            s.setSpan(new android.text.style.TypefaceSpan("sans-serif-medium"), from, to, 0);
-        }
-        TextView t = text("", 16, th.muted, false);
-        t.setText(s);
-        t.setGravity(Gravity.CENTER);
-        t.setLineSpacing(0, 1.2f);
-        t.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
-        return t;
-    }
-
     private LinearLayout.LayoutParams wide(float topDp) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         p.topMargin = dp(topDp);
@@ -335,7 +301,7 @@ final class PauseScreen {
     private void refresh() {
         if (escape == null) return;
         if (!challenge) {
-            if (countdown != null) countdown.setText(left > 0 ? String.valueOf(left) : "✓");
+            if (ring != null) ring.set(left);
             escape.setText(left > 0 ? "Open anyway in " + left : "Open anyway");
         } else {
             escape.setText(left > 0 ? "Skip the challenge in " + left : "Skip the challenge");
@@ -346,10 +312,49 @@ final class PauseScreen {
     // ------------------------------------------------------------------ the plain wait
 
     private View waitStage() {
-        countdown = text(String.valueOf(left), 72, th.accent, true);
-        countdown.setGravity(Gravity.CENTER);
-        countdown.setPadding(0, dp(4), 0, dp(4));
-        return countdown;
+        FrameLayout f = new FrameLayout(a);
+        ring = new CountRing(a, left);
+        f.addView(ring, new FrameLayout.LayoutParams(dp(220), dp(220), Gravity.CENTER));
+        return f;
+    }
+
+    private CountRing ring;
+
+    /** The wait as a ring that empties, with the seconds left in the middle. */
+    private final class CountRing extends View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final int all;
+        private int now;
+
+        CountRing(Context c, int all) {
+            super(c);
+            this.all = Math.max(1, all);
+            now = all;
+        }
+
+        void set(int left) {
+            now = left;
+            setContentDescription(String.valueOf(left));
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas c) {
+            float s = getWidth(), w = s * 12f / 220f, r = s * 96f / 220f, m = s / 2f;
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeWidth(w);
+            p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            p.setColor(DaySky.alpha(th.text, 0.14f));
+            c.drawCircle(m, m, r, p);
+            p.setColor(th.accent);
+            if (now > 0) c.drawArc(m - r, m - r, m + r, m + r, -90, 360f * now / all, false, p);
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            p.setColor(th.text);
+            p.setTypeface(LookStore.head(th.design));
+            p.setTextAlign(android.graphics.Paint.Align.CENTER);
+            p.setTextSize(s * 72f / 220f);
+            c.drawText(now > 0 ? String.valueOf(now) : "\u2713", m, m + s * 0.117f, p);
+        }
     }
 
     // ------------------------------------------------------------------ a quick sum

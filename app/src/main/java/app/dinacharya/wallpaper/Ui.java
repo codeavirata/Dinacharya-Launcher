@@ -165,6 +165,7 @@ final class Ui {
         try {
             android.view.Window w = a.getWindow();
             w.setBackgroundDrawable(ground(a, isNight));
+            if (android.os.Build.VERSION.SDK_INT >= 30) w.setDecorFitsSystemWindows(false);   // the page runs under the bars of the phone, as Android 15 has it by itself
             w.setStatusBarColor(0);
             w.setNavigationBarColor(0);
             Insets.bars(a, !isNight);
