@@ -160,7 +160,6 @@ public class AlarmActivity extends LangActivity {
             wakePill.setBackground(Ui.box(this, Ui.SURFACE, 0, 999));
             wakePill.addView(new Glyph(this, Glyph.BELL, Ui.INK), new LinearLayout.LayoutParams(dp(16), dp(16)));
             wakePillText = Ui.label(this, "", 12, Ui.INK, true);
-            wakePillText.setLetterSpacing(0.08f);
             wakePillText.setFontFeatureSettings("tnum");
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             tp.leftMargin = dp(8);
@@ -331,6 +330,7 @@ public class AlarmActivity extends LangActivity {
 
     private void removePage() {
         if (slotPage == null) return;
+        getWindow().setBackgroundDrawable(new LookBackdrop(Ui.look, Ui.night));
         try {
             ViewGroup parent = (ViewGroup) slotPage.getParent();
             if (parent != null) parent.removeView(slotPage);
@@ -353,7 +353,8 @@ public class AlarmActivity extends LangActivity {
         removePage();
         final boolean sunrise = Ui.look == Looks.SUNRISE, clean = Ui.look == Looks.CLEAN;
         slotPage = new FrameLayout(this);
-        slotPage.setBackground(new LookBackdrop(Ui.look, Ui.night).bright());
+        slotPage.setBackground(new LookBackdrop(Ui.look, Ui.night).bright().within(slotPage));
+        getWindow().setBackgroundDrawable(new LookBackdrop(Ui.look, Ui.night).bright());   // the same sky behind the bars of the phone
         slotPage.setClickable(true);
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
@@ -908,7 +909,7 @@ public class AlarmActivity extends LangActivity {
     /** The wake-up page of Fluid Horizon: the pill, the clock, the slot, the quote, then Start my day with Delay and Take the day off beside each other. */
     private void showWakeUpFluid() {
         wakePill.setVisibility(View.VISIBLE);
-        wakePillText.setText(Tr.t("WAKE-UP ALARM") + " \u00B7 " + clock(ev.slotStartMs).toUpperCase(java.util.Locale.ROOT));
+        wakePillText.setText(Tr.t("Wake-up alarm") + " \u00B7 " + clock(ev.slotStartMs));
         titleView.setText(slotName());
         long mins = Math.max(0, (ev.slotEndMs - ev.slotStartMs) / 60000L);
         subView.setText(clock(ev.slotStartMs) + " \u2013 " + clock(ev.slotEndMs) + "  \u00B7  " + Routine.formatDuration((int) mins));

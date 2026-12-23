@@ -121,9 +121,8 @@ final class LockScreen {
             lock.setBackground(ring);
             card.addView(lock, new LinearLayout.LayoutParams(dp(56), dp(56)));
             String group0 = hit.group.name.isEmpty() ? "locked group" : hit.group.name;
-            TextView kindPill = text((hit.strict ? "STRICT LOCK \u00B7 " : "LOCK \u00B7 ") + group0.toUpperCase(java.util.Locale.ROOT), 12, th.accent, false);
+            TextView kindPill = text(Tr.t(hit.strict ? "Strict lock" : "Lock") + " \u00B7 " + group0, 12, th.accent, false);
             kindPill.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            kindPill.setLetterSpacing(0.06f);
             kindPill.setPadding(dp(12), dp(5), dp(12), dp(5));
             GradientDrawable kp = new GradientDrawable();
             kp.setCornerRadius(dp(14));

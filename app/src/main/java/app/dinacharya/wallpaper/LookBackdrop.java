@@ -20,6 +20,13 @@ final class LookBackdrop extends Drawable {
     }
 
     private boolean bright;
+    private android.view.View part;
+
+    /** For a view that covers a part of the window: its piece of the picture, so that it runs on under the bars of the phone. */
+    LookBackdrop within(android.view.View v) {
+        part = v;
+        return this;
+    }
 
     /** The stronger sky of the slot alarm: Sunrise by day goes from yellow to coral. */
     LookBackdrop bright() {
@@ -32,9 +39,19 @@ final class LookBackdrop extends Drawable {
         int w = getBounds().width();
         int h = getBounds().height();
         if (w <= 0 || h <= 0) return;
+        int dx = 0, dy = 0;
+        if (part != null && part.isAttachedToWindow() && part.getRootView() != part) {
+            int[] at = new int[2];
+            part.getLocationInWindow(at);
+            dx = at[0];
+            dy = at[1];
+            w = part.getRootView().getWidth();
+            h = part.getRootView().getHeight();
+        }
         float k = w / DaySky.W;
         int save = c.save();
-        c.translate(getBounds().left, getBounds().top);
+        c.clipRect(getBounds());
+        c.translate(getBounds().left - dx, getBounds().top - dy);
         c.scale(k, k);
         if (bright && design == Looks.SUNRISE && !dark) scene.morning(c, DaySky.W, h / k);
         else scene.draw(c, DaySky.W, h / k, design, dark, 0f, 0f);

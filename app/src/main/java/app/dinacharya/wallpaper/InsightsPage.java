@@ -75,7 +75,7 @@ final class InsightsPage extends Page {
             tabs.pick(0, false);
             analyticsWrap.setVisibility(View.GONE);
             reportsWrap.setVisibility(View.GONE);
-            body.addView(live, Ui.wide(a, 0));
+            body.addView(live, Ui.wide(a, 12));
             body.addView(analyticsWrap, Ui.wide(a, 0));
             body.addView(reportsWrap, Ui.wide(a, 0));
         }
@@ -217,8 +217,8 @@ final class InsightsPage extends Page {
         a.mark("today", card);   // for the guided walkthrough
         card.addView(Ui.label(a, "Daily Score", 16, Ui.INK, true));
         String date = java.time.LocalDate.now(Store.zone()).format(java.time.format.DateTimeFormatter.ofPattern("EEE, d MMM", Lang.locale()));
-        card.addView(Ui.label(a, (today.score >= 0 ? Lang.tr(Analyzer.grade(today.score)).toUpperCase(Lang.locale()) + "  \u00B7  " : "") + date.toUpperCase(Lang.locale()),
-                11, Ui.MUTED, false), Ui.wide(a, 2));
+        card.addView(Ui.label(a, (today.score >= 0 ? Lang.tr(Analyzer.grade(today.score)) + "  \u00B7  " : "") + date,
+                13, Ui.MUTED, false), Ui.wide(a, 2));
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -243,9 +243,10 @@ final class InsightsPage extends Page {
         }
         if (today.score >= 0) {
             TextView pill = Ui.label(a, Lang.tr(Analyzer.grade(today.score)), 11, scoreColor(today.score), true);
+            pill.setGravity(Gravity.CENTER);
             pill.setPadding(a.dp(10), a.dp(3), a.dp(10), a.dp(3));
             pill.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 999));
-            left.addView(pill, Ui.wide(a, 2));
+            left.addView(pill, Ui.wide(a, 8));
         }
         row.addView(left, new LinearLayout.LayoutParams(WRAP_C, WRAP_C));
         LinearLayout bars = new LinearLayout(a);

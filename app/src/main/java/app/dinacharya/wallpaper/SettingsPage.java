@@ -344,7 +344,7 @@ final class SettingsPage extends Page {
         words.setOrientation(LinearLayout.VERTICAL);
         words.setPadding(a.dp(14), 0, a.dp(6), 0);
         words.addView(Ui.label(a, title, 16, Ui.INK, Ui.look == Looks.SUNRISE));
-        if (sub != null && !sub.isEmpty()) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 2));
+        if (sub != null && !sub.isEmpty() && (value == null || value.isEmpty())) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 2));   // one or the other: both do not fit
         row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (value != null && !value.isEmpty()) {
             if (kind < 0) kind = value.indexOf('\u00B7') < 0 && value.length() < 18 ? V_TEAL : V_PLAIN;

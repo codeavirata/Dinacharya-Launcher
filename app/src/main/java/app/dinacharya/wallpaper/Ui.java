@@ -163,6 +163,8 @@ final class Ui {
             w.setStatusBarColor(0);
             w.setNavigationBarColor(0);
             Insets.bars(a, !isNight);
+            // once more when the screen is up: the system theme of a screen may set its own icons after this
+            w.getDecorView().post(() -> Insets.bars(a, !night));
         } catch (RuntimeException ignored) {
             // the screen keeps the theme's own background
         }

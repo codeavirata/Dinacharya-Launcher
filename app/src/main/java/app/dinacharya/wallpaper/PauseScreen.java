@@ -95,9 +95,8 @@ final class PauseScreen {
         Insets.pad(sv);
 
         if (fluidUi) {   // a small pill first: "MINDFUL PAUSE · YOUTUBE"
-            TextView tag = text("MINDFUL PAUSE \u00B7 " + app.shown().toUpperCase(java.util.Locale.ROOT), 12, th.accent, false);
+            TextView tag = text(Tr.t("Mindful pause") + " \u00B7 " + app.shown(), 12, th.accent, false);
             tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            tag.setLetterSpacing(0.06f);
             tag.setGravity(Gravity.CENTER);
             tag.setPadding(dp(14), dp(6), dp(14), dp(6));
             GradientDrawable tg = new GradientDrawable();

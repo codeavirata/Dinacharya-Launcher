@@ -142,10 +142,10 @@ public class ThemeActivity extends LangActivity {
         Ui.mode(dark);
         Drawable now = Ui.ground(this, dark);
         if (ground == null || !ValueAnimator.areAnimatorsEnabled()) {
-            root.setBackground(now);
+            getWindow().setBackgroundDrawable(now);   // the window's own, so it is behind the bars of the phone as well
         } else {
             TransitionDrawable t = new TransitionDrawable(new Drawable[]{ground, now});
-            root.setBackground(t);
+            getWindow().setBackgroundDrawable(t);
             t.startTransition(200);
         }
         ground = now;
