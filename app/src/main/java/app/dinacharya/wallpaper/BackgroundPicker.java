@@ -89,6 +89,19 @@ final class BackgroundPicker {
     /** Fluid Horizon: the height of the picture of a look in its tile, in dp (its width follows). */
     private static final int PICTURE_DP = 126;
 
+    /** One line under a picture, in the middle; words too long for the tile (in some languages) are written smaller, never broken in two. */
+    private void line(LinearLayout tile, String words, int color, boolean bold, int above) {
+        TextView t = Ui.label(a, words, 12, color, bold);
+        t.setGravity(Gravity.CENTER);
+        t.setMaxLines(1);
+        t.setIncludeFontPadding(false);
+        t.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.round(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 19f, a.getResources().getDisplayMetrics())));
+        lp.topMargin = a.dp(above);
+        tile.addView(t, lp);
+    }
+
     private void fill() {
         final int keep = scroller.getScrollX();
         row.removeAllViews();
@@ -147,11 +160,12 @@ final class BackgroundPicker {
             }
 
             if (style == DaySky.THEME) {   // the first one, and the one that is advised: the home screen and the app then look alike
-                tile.addView(Ui.tileName(a, "Match my theme", selected, false, 12), Ui.wrap(a, 6));
-                tile.addView(Ui.label(a, "Recommended", 12, Ui.MUTED, false), Ui.wrap(a, 1));
-            } else tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
+                line(tile, "Match my theme", selected ? Ui.TEAL_DARK : Ui.INK, selected, 6);
+                line(tile, "Recommended", Ui.MUTED, false, 0);
+            } else if (Ui.modern) line(tile, DaySky.tileName(style), selected ? Ui.TEAL_DARK : Ui.INK, selected, 6);
+            else tile.addView(Ui.tileName(a, DaySky.tileName(style), selected, locked && !Ui.modern, 12), Ui.wrap(a, 6));
             if (!DaySky.SUB[style].isEmpty()) {   // both Fluid Horizon looks are called that; the second line tells them apart
-                tile.addView(Ui.label(a, DaySky.SUB[style], 12, Ui.MUTED, false), Ui.wrap(a, 1));
+                line(tile, DaySky.SUB[style], Ui.MUTED, false, 0);
             }
             tile.setContentDescription(DaySky.NAMES[style] + " background" + (selected ? ", selected" : locked ? ", needs Pro" : ""));
             tile.setOnClickListener(v -> pick(style));

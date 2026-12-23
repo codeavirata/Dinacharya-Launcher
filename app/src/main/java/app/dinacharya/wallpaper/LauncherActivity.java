@@ -278,7 +278,10 @@ public class LauncherActivity extends LangActivity {
             LookStore.forgetEvening();
             if (posterView != null) posterView.recheck();
             root.postDelayed(() -> {   // once the screen has been laid out
-                if (Insets.noteBar(this) && posterView != null) posterView.invalidate();
+                if (Insets.noteBar(this) && posterView != null) {
+                    posterView.invalidate();
+                    liftPill();
+                }
             }, 400);
             if (overlayKind == NONE) {
                 buildScreen();
@@ -473,7 +476,25 @@ public class LauncherActivity extends LangActivity {
         boolean darkIcons = overlayKind == NONE ? (posterView == null || !posterView.isNight()) : !th.dark;
         Insets.bars(this, darkIcons);
         // the sleep screen has a line of its own where the button stands: the button then stands over it
-        if (home != null) home.setTranslationY(posterView != null && posterView.sleeping() ? -dp(44) : 0f);
+        if (home == null) return;
+        if (posterView != null && posterView.sleeping()) home.setTranslationY(-dp(44));
+        else if (home.getHeight() == 0) home.post(this::liftPill);
+        else liftPill();
+    }
+
+    /** Stands the button at the foot of the home screen over the credit, wherever "Space at the bottom" and the phone's own buttons put it. */
+    private void liftPill() {
+        if (home == null || home.getHeight() == 0 || posterView != null && posterView.sleeping()) return;
+        float up = 0f;
+        final int look = DayBackground.effective(this);
+        if ((look == DaySky.THEME || DaySky.isFluid(look)) && !Modes.simple(this)) {
+            Routine r = Store.load(this);
+            if (r.showMark) {
+                float foot = home.getHeight() - home.getPaddingBottom() - dp(6);
+                up = Math.min(0f, PosterRenderer.creditTop(Insets.barShare(this), r, home.getWidth(), home.getHeight()) - dp(6) - foot);
+            }
+        }
+        home.setTranslationY(up);
     }
 
     private TextView text(String s, float sp, int color, boolean light) {
