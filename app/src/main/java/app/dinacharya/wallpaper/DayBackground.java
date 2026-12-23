@@ -34,6 +34,7 @@ final class DayBackground {
     }
 
     static void dress(Context c, PosterRenderer poster, int style) {
+        poster.barShare = Insets.barShare(c);
         if (style == DaySky.THEME) {
             int design = LookStore.design(c);
             poster.setLook(design, LookStore.dark(c), LookStore.head(design));

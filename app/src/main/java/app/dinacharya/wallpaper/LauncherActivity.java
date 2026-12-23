@@ -183,7 +183,11 @@ public class LauncherActivity extends LangActivity {
             try {
                 settlePass();
                 refreshNow();
-                if (overlayKind == NONE && quiet != Modes.quietHome(LauncherActivity.this)) buildScreen();   // the day off is over, or has begun
+                if (overlayKind == NONE && (quiet != Modes.quietHome(LauncherActivity.this) || th.dark != LauncherTheme.of(LauncherActivity.this, cfg).dark)) {
+                    buildScreen();   // the day off is over, or has begun; or the evening has, and Auto turns dark
+                } else if (overlayKind == NONE) {
+                    updateBars();   // the sleep screen may have come or gone
+                }
             } catch (RuntimeException e) {
                 CrashLog.note(LauncherActivity.this, "home screen tick", e);
             }
@@ -271,6 +275,9 @@ public class LauncherActivity extends LangActivity {
             Pro.get(this).recheck();   // a refund or the end of a plan is noticed when the person comes back (asks Play at most every five minutes)
             passEpoch = PassSettle.epoch();
             cfg = LauncherStore.load(this);
+            LookStore.forgetEvening();
+            if (posterView != null) posterView.recheck();
+            root.post(() -> Insets.noteBar(this));
             if (overlayKind == NONE) {
                 buildScreen();
             } else if (overlayKind == DRAWER) {
@@ -1201,7 +1208,7 @@ public class LauncherActivity extends LangActivity {
                 return true;
             }
             // while the sleep screen is on the wallpaper, a tap opens the day's report, as its hint says
-            if (SleepScreen.reportOnTap(LauncherActivity.this)) {
+            if (SleepScreen.reportOnTap(LauncherActivity.this) || !ours && posterView != null && posterView.sleeping()) {
                 openDayReport();
                 return true;
             }

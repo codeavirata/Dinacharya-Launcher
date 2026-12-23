@@ -21,6 +21,8 @@ import java.util.Locale;
 final class PosterRenderer {
     /** Room kept free under the day for a button of the home screen, in units of a screen {@link DaySky#W} wide. */
     float footRoom;
+    /** The height of the navigation bar of the phone, as a part of the width of the screen (see {@link Insets#noteBar}). */
+    float barShare;
 
 
     private static final class Palette {
@@ -98,11 +100,6 @@ final class PosterRenderer {
      * Colours for the theme picker: background, ink, accent, then the five kind colours.
      * Used by the setup screen so its swatches match the wallpaper exactly.
      */
-    /** Whether the poster is drawn in its night colours: the routine's own choice, or the phone's when it says Auto. */
-    static boolean isNight(Routine r, boolean systemNight) {
-        return r.theme == Routine.THEME_NIGHT || (r.theme == Routine.THEME_AUTO && systemNight);
-    }
-
     static int[] swatch(int paletteId, boolean night) {
         Palette p = palette(paletteId, night);
         return new int[]{p.bg, p.ink, p.accent, p.k[0], p.k[1], p.k[2], p.k[3], p.k[4]};
@@ -172,21 +169,21 @@ final class PosterRenderer {
      * @param day the day as it stands now: the saved routine with any temporary changes already applied
      *          (see {@link Plan#resolve}). The clock and date come from nowMs.
      */
-    void draw(Canvas c, int w, int h, Plan.DayPlan day, long nowMs, boolean systemNight, ScreenTime.Result screen) {
-        draw(c, w, h, day, null, nowMs, systemNight, screen);
+    void draw(Canvas c, int w, int h, Plan.DayPlan day, long nowMs, boolean night, ScreenTime.Result screen) {
+        draw(c, w, h, day, null, nowMs, night, screen);
     }
 
     /**
      * Draws the poster for {@code nowMs} from the saved routine: finds the running day and, between midnight and the
      * next wake-up time, the scroll from the old day to the new one.
      */
-    void drawLive(Canvas c, int w, int h, Routine base, Overrides ov, long nowMs, ZoneId zone, boolean systemNight,
+    void drawLive(Canvas c, int w, int h, Routine base, Overrides ov, long nowMs, ZoneId zone, boolean night,
                   ScreenTime.Result screen) {
-        drawLive(c, w, h, base, ov, nowMs, zone, systemNight, screen, PosterExtras.NONE);
+        drawLive(c, w, h, base, ov, nowMs, zone, night, screen, PosterExtras.NONE);
     }
 
     /** Same, with the to-do list of the slot that is going on and a note while a break is on. */
-    void drawLive(Canvas c, int w, int h, Routine base, Overrides ov, long nowMs, ZoneId zone, boolean systemNight,
+    void drawLive(Canvas c, int w, int h, Routine base, Overrides ov, long nowMs, ZoneId zone, boolean night,
                   ScreenTime.Result screen, PosterExtras extras) {
         Plan.DayPlan saved = Plan.resolve(base, ov, nowMs, zone);
         // the day as it is going: a start put off, breaks, the slot before carried on, a slot finished early, the day off
@@ -196,7 +193,7 @@ final class PosterRenderer {
         scrolling = false;
         cardSet = false;
         try {
-            draw(c, w, h, day, Plan.transition(base, ov, saved, nowMs, zone), nowMs, systemNight, screen);
+            draw(c, w, h, day, Plan.transition(base, ov, saved, nowMs, zone), nowMs, night, screen);
         } finally {
             live = PosterExtras.NOTHING;
         }
@@ -205,10 +202,9 @@ final class PosterRenderer {
     /**
      * @param change when not null, the old day (day) scrolls up and out of the list area while the next one rises into it
      */
-    void draw(Canvas c, int w, int h, Plan.DayPlan day, Plan.Transition change, long nowMs, boolean systemNight,
+    void draw(Canvas c, int w, int h, Plan.DayPlan day, Plan.Transition change, long nowMs, boolean night,
               ScreenTime.Result screen) {
         Routine r = day.routine;
-        boolean night = isNight(r, systemNight);
         Palette pal = palette(r.palette, night);
         float u = w / 1080f;
         drawNowMs = nowMs;
@@ -1179,10 +1175,9 @@ final class PosterRenderer {
             // The design's list ends 73 above the bottom of the screen with the usual "space at the bottom" (9%); more or less of it moves the
             // list up or down by the difference, and the credit (which stays near the bottom) is never run into.
             final float extra = hh * (r.bottomPct - 9) / 100f;
-            final float creditBase = hh - 27.4f - Math.max(0f, extra);
+            final float creditBase = hh - 27.4f - Math.max(barLift(), extra);
             float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f);
-            if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f);
-            bottom -= footRoom;
+            bottom = Math.min(bottom, r.showMark ? creditBase - 47.6f : hh - barRoom()) - footRoom;
             float listTop = stripEnd + 18f;
             if (change == null) {
                 fluidList(c, listTop, bottom, day.sc, r, day.cur, day.tt, true);
@@ -1242,9 +1237,9 @@ final class PosterRenderer {
         final Looks.Tok t = Looks.tok(lookDesign, lookDark);
         final float dy = Math.max(-40f, (r.topPct - 8) / 100f * hh);   // "Space at the top" moves the header
         final float extra = hh * (r.bottomPct - 9) / 100f;   // "Space at the bottom"
-        final float creditBase = hh - 27.4f - Math.max(0f, extra);
+        final float creditBase = hh - 27.4f - Math.max(barLift(), extra);
         float bottom = Math.min(hh - (r.showMark ? 58f : 40f) - extra, hh - 24f) - footRoom;
-        if (r.showMark) bottom = Math.min(bottom, creditBase - 28f - footRoom);
+        bottom = Math.min(bottom, (r.showMark ? creditBase - 28f : hh - barRoom()) - footRoom);
         final Plan.DayPlan top = change != null && change.progress >= 0.5f ? change.to : day;
 
         int keep = c.save();
@@ -1728,9 +1723,9 @@ final class PosterRenderer {
         sunArc(c, endY, nowMin);
 
         final float extra = hh * (r.bottomPct - 9) / 100f;
-        final float creditBase = hh - 27.4f - Math.max(0f, extra);
+        final float creditBase = hh - 27.4f - Math.max(barLift(), extra);
         float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f) - footRoom;
-        if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f - footRoom);
+        bottom = Math.min(bottom, (r.showMark ? creditBase - 47.6f : hh - barRoom()) - footRoom);
         final float top = endY + SunRules.FIRST_GAP;
         final float last = bottom - SunRules.TITLE_DROP - 4f;   // the lowest a node may be: its name hangs under it
         if (change == null) {
@@ -1971,6 +1966,16 @@ final class PosterRenderer {
     }
 
     /** "© 2026 | Developed by Code Avirata" in one quiet line in the middle, near the bottom. */
+    private float barLift() {
+        final float bar = barShare * DaySky.W;
+        return bar > 32f ? bar - 18f : 0f;   // the thin bar of the gestures leaves the credit where the design has it; three buttons lift it over them
+    }
+
+    /** What the last row keeps clear of at the foot of the screen when no credit stands under it. */
+    private float barRoom() {
+        return barShare * DaySky.W + 14f;
+    }
+
     private void fluidCredit(Canvas c, float base) {
         final String line = "\u00a9 2026 | Developed by Code Avirata";
         float w = plain(null, line, 0, 0, 11f, 0, REG, 0.02f);

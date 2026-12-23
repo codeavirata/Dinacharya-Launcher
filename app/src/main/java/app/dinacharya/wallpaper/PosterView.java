@@ -1,7 +1,6 @@
 package app.dinacharya.wallpaper;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
@@ -56,7 +55,7 @@ final class PosterView extends View {
 
     /** Where the slot going on is drawn as a card, in pixels of this view, or null when there is none to point at. */
     RectF activeSlotRect() {
-        return renderer.activeSlotRect();
+        return sleeping() ? null : renderer.activeSlotRect();
     }
 
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
@@ -64,12 +63,12 @@ final class PosterView extends View {
         if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {
             if (lookDesign >= 0) return lookDark;
+            if (sleeping()) return true;
             int look = DayBackground.effective(getContext());
             if (look == DaySky.THEME) return LookStore.dark(getContext());
             // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
             if (look != DaySky.SIMPLE && !DaySky.isFluid(look)) return false;
-            int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-            return PosterRenderer.isNight(routine(), night == Configuration.UI_MODE_NIGHT_YES);
+            return LookStore.dark(getContext());
         } catch (RuntimeException e) {
             return false;
         }
@@ -84,6 +83,51 @@ final class PosterView extends View {
 
     private int lookDesign = -1;
     private boolean lookDark;
+
+    // ------------------------------------------------------------------ the sleep screen
+
+    private final SleepArt sleepArt = new SleepArt();
+    private SleepScreen.Window sleep;
+    private long sleepMinute = -1, sleepOffUntil;
+
+    /** Whether the home screen shows the sleep screen now: only as the background of the home screen itself, never in a preview. */
+    boolean sleeping() {
+        if (!full || source != null || lookDesign >= 0 || quiet()) return false;
+        long now = System.currentTimeMillis();
+        if (now < sleepOffUntil) return false;
+        if (sleepMinute != now / 60000L) {
+            sleepMinute = now / 60000L;
+            try {
+                sleep = SleepScreen.now(getContext(), now);
+            } catch (RuntimeException e) {
+                CrashLog.note(getContext(), "sleep screen", e);
+                sleep = null;
+            }
+            if (sleep == null) sleepArt.release();
+        }
+        return sleep != null;
+    }
+
+    /** Asks again which screen it is: a setting, the bedtime or an answer may have changed since the last minute. */
+    void recheck() {
+        sleepMinute = -1;
+        invalidate();
+    }
+
+    private boolean drawSleep(Canvas canvas, int w, int h, long now, boolean shown) {
+        if (!sleeping()) return false;
+        if (!shown) return true;   // only asked where the card of the slot is: there is none
+        try {
+            sleepArt.draw(canvas, w, h, sleep, SleepScreen.data(sleep.day), Store.zone(), now, false);
+            SleepScreen.refresh(getContext(), sleep.day, this::invalidate);
+            return true;
+        } catch (OutOfMemoryError e) {
+            sleepArt.release();
+            sleepOffUntil = now + 10 * 60000L;
+            CrashLog.note(getContext(), "sleep screen", e);
+            return false;
+        }
+    }
 
     void setSource(Routine r) {
         source = r;
@@ -146,6 +190,7 @@ final class PosterView extends View {
     protected void onDetachedFromWindow() {
         removeCallbacks(minuteTick);
         removeCallbacks(pageTick);
+        sleepArt.release();
         super.onDetachedFromWindow();
     }
 
@@ -169,17 +214,18 @@ final class PosterView extends View {
     /** Draws the poster at the size given (a drawing problem is noted once and shows a plain card instead); {@code shown} is false for a drawing that nobody sees. */
     private void paint(Canvas canvas, int w, int h, boolean shown) {
         try {
-            int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             long now = System.currentTimeMillis();
             if (quiet()) {   // Simple, or a day off: the calm picture with the time and date, as the live wallpaper draws it
                 calm.draw(canvas, w, h, getContext(), now, true);
                 return;
             }
+            if (drawSleep(canvas, w, h, now, shown)) return;   // from bedtime until the wake-up: how the day went, as the live wallpaper shows it
             Routine routine = routine();
+            renderer.barShare = Insets.barShare(getContext());
             if (lookDesign >= 0) renderer.setLook(lookDesign, lookDark, LookStore.head(lookDesign));
             else DayBackground.dress(getContext(), renderer);
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
-                    night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
+                    LookStore.dark(getContext()), routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));
             // A to-do list longer than its room moves on to its next page every few seconds (only drawn while the view is showing).
             if (shown && renderer.scrolling()) {
@@ -209,7 +255,7 @@ final class PosterView extends View {
             } finally {
                 pic.endRecording();
             }
-            return renderer.activeSlotRect();
+            return activeSlotRect();
         } catch (RuntimeException e) {
             return null;
         }
