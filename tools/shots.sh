@@ -19,7 +19,7 @@ prefs ""; go WelcomeActivity; shot welcome 4; go SetupActivity; shot setup 3
 tabs() { # name
   shot home_$1; up 500; shot home2_$1 1; up 300; shot home3_$1 1
   tap 324 2230; sleep 2; shot routine_$1; up 300; up 900; shot routine2_$1 1
-  tap 540 2230; sleep 2; shot insights_$1; up 300; shot insights2_$1 1
+  tap 540 2230; sleep 2; shot insights_$1; up 300; shot insights2_$1 1; tap 540 2230; adb shell input swipe 540 600 540 1900 300; adb shell input swipe 540 600 540 1900 300; sleep 1; tap 540 335; shot analytics_$1 2; tap 885 335; shot reports_$1 2
   tap 756 2230; sleep 1; shot backup_$1
   tap 972 2230; sleep 1; shot settings_$1; up 300; shot settings2_$1 1; }
 prefs "$base$(L n)"; dash; tabs l
@@ -42,6 +42,12 @@ adb shell cmd uimode night no; adb shell settings put system font_scale 1.3; sle
 prefs "$base$(L n)"; dash; tabs big
 adb shell settings put system font_scale 1.0; adb shell am force-stop $P
 printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"lang\">hi</string></map>" > h.xml; adb push h.xml /data/local/tmp/h.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/language.xml' < /data/local/tmp/h.xml"
-dash; tabs hi; go LauncherActivity; shot launcher_hi 4
+dash; tabs hi; go GuardActivity --es pkg com.google.android.deskclock; shot pause_hi 3; adb shell am force-stop $P; go LauncherActivity; shot launcher_hi 4
+printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"lang\">ar</string></map>" > h.xml; adb push h.xml /data/local/tmp/h.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/language.xml' < /data/local/tmp/h.xml"
+prefs "$base$(L n)"; dash; shot home_ar; tap 108 2230; sleep 1; shot settings_ar
+adb shell "run-as $P rm shared_prefs/language.xml"
+for c in 1 3; do prefs "$base$(L n)<int name=\"app_colours\" value=\"$c\" />"; dash; shot home_c$c; tap 540 2230; shot insights_c$c 2; tap 972 2230; shot settings_c$c 2; done
+prefs "$base$(L n)<string name=\"app_mode\">simple</string>"; dash; shot shome; up 400; shot shome2 1; tap 900 2230; shot sset 2; go LauncherActivity; shot slaunch 4; adb shell input swipe 540 1700 540 500 200; shot sdrawer 3; adb shell input keyevent 4; adb shell input keyevent 4
+go CalmGalleryActivity; shot sgallery 3; prefs "$base$(L n)"; go ChooseActivity; shot choose 3
 adb logcat -d -b crash | tail -40 | sed 's/^/@@CRASH /'
 exit 0
