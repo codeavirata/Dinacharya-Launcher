@@ -338,7 +338,7 @@ final class HomePage extends Page {
                 headRow.addView(hold, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (!dayOff && !waiting) {
                     LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    ll.leftMargin = a.dp(12);
+                    ll.setMarginStart(a.dp(12));
                     headRow.addView(Glass.text(a, Routine.formatDuration(left) + " left", 13, Glass.MUTE, true), ll);
                 }
             } else {
@@ -603,7 +603,7 @@ final class HomePage extends Page {
         t.setMaxLines(2);   // a longer word in another language, or large text, takes a second line and is never cut
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = a.dp(8);
+        lp.setMarginStart(a.dp(8));
         pill.addView(t, lp);
         return pill;
     }
@@ -778,7 +778,7 @@ final class HomePage extends Page {
                 refreshNow();
             });
             LinearLayout.LayoutParams lp = Ui.wide(a, 0);
-            if (row.type == SlotTodo.STEP) lp.leftMargin = a.dp(22);
+            if (row.type == SlotTodo.STEP) lp.setMarginStart(a.dp(22));
             part.body.addView(cb, lp);
         }
     }
@@ -807,7 +807,7 @@ final class HomePage extends Page {
         done.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 999));
         done.setFontFeatureSettings("tnum");
         LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        dl.leftMargin = a.dp(10);
+        dl.setMarginStart(a.dp(10));
         head.addView(done, dl);
         head.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
         final Glyph chev = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
@@ -848,7 +848,7 @@ final class HomePage extends Page {
                 refreshNow();
             });
             LinearLayout.LayoutParams lp = Ui.wide(a, 0);
-            if (row.type == SlotTodo.STEP) lp.leftMargin = a.dp(22);
+            if (row.type == SlotTodo.STEP) lp.setMarginStart(a.dp(22));
             list.addView(cb, lp);
         }
         TextView add = Ui.label(a, "+ Add task", 15, Ui.TEAL_DARK, true);
@@ -1050,13 +1050,13 @@ final class HomePage extends Page {
     private void calmCard(String title, String text, String button, View.OnClickListener go) {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14));
-        card.setBackground(Ui.box(a, Ui.TONAL, 0, 22));
+        card.setPadding(a.dp(20), a.dp(16), a.dp(20), a.dp(20));
+        card.setBackground(Ui.box(a, Ui.TONAL, 0, Ui.cardRadius()));
         card.addView(Ui.eyebrow(a, "Next step"));
         card.addView(Ui.label(a, title, 18, Ui.INK, true), Ui.wide(a, 4));
         card.addView(Ui.label(a, text, 13, Ui.MUTED, false), Ui.wide(a, 4));
-        card.addView(Ui.button(a, button, true, go), Ui.wide(a, 12));
-        alarmBox.addView(card, Ui.wide(a, 16));
+        card.addView(Ui.button(a, button, true, go), Ui.wide(a, 16));
+        alarmBox.addView(card, Ui.wide(a, 12));
     }
 
     /**
@@ -1145,8 +1145,8 @@ final class HomePage extends Page {
                 TextView sub = Ui.label(a, on ? lib.status(now, Store.zone(), a.routine().fmt24) : "Silence notifications and lock distracting apps", 13, Ui.MUTED, false);
                 words.addView(sub, Ui.wide(a, 1));
                 LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                wl.leftMargin = a.dp(12);
-                wl.rightMargin = a.dp(4);
+                wl.setMarginStart(a.dp(12));
+                wl.setMarginEnd(a.dp(4));
                 line.addView(words, wl);
                 LinearLayout right = new LinearLayout(a);
                 right.setOrientation(LinearLayout.VERTICAL);
@@ -1160,8 +1160,8 @@ final class HomePage extends Page {
                 // "Settings" and a small arrow, in a row of their own: the word is never shared with the arrow's glyph and never broken
                 LinearLayout more = new LinearLayout(a);
                 more.setOrientation(LinearLayout.HORIZONTAL);
-                more.setGravity(Gravity.CENTER_VERTICAL);
-                more.setPadding(a.dp(8), a.dp(6), 0, 0);
+                more.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);   // its arrow ends where the switch above it ends
+                more.setPaddingRelative(a.dp(8), a.dp(6), 0, 0);
                 TextView moreText = Ui.label(a, "Settings", 13, Ui.MUTED, false);
                 moreText.setFontFeatureSettings(null);
                 moreText.setSingleLine(true);
@@ -1196,7 +1196,7 @@ final class HomePage extends Page {
             });
             row.addView(sw, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = a.dp(8);
+            lp.setMarginStart(a.dp(8));
             row.addView(Ui.button(a, "Settings", false, v -> a.startActivity(new Intent(a, LauncherSettingsActivity.class)
                     .putExtra(LauncherSettingsActivity.EXTRA_SECTION, LauncherSettingsActivity.SEC_FOCUS)
                     .putExtra(LauncherSettingsActivity.EXTRA_CARD, "quiet"))), lp);
@@ -1239,7 +1239,7 @@ final class HomePage extends Page {
                 rateBox.removeAllViews();
             }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = a.dp(8);
+            lp.setMarginStart(a.dp(8));
             row.addView(Ui.button(a, "Not now", false, v -> {
                 RateApp.later(a);
                 rateBox.removeAllViews();
@@ -1294,10 +1294,10 @@ final class HomePage extends Page {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        l.rightMargin = a.dp(5);
+        l.setMarginEnd(a.dp(5));
         row.addView(Ui.button(a, "Copy details", false, v -> copy(crash + "\n\n" + CrashLog.notes(a))), l);
         LinearLayout.LayoutParams r = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        r.leftMargin = a.dp(5);
+        r.setMarginStart(a.dp(5));
         row.addView(Ui.button(a, "Dismiss", false, v -> {
             CrashLog.clearCrash(a);
             crashBox.removeAllViews();

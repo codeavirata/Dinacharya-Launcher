@@ -96,6 +96,7 @@ final class Expander {
 
             body = new LinearLayout(c);
             body.setOrientation(LinearLayout.VERTICAL);
+            body.setPadding(0, 0, 0, Ui.dp(c, 8));
             root.addView(body, Ui.wide(c, 0));
 
             row.setOnClickListener(v -> {

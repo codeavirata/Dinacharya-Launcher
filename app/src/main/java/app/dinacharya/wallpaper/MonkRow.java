@@ -38,7 +38,8 @@ final class MonkRow {
             words.addView(Ui.label(a, "Start Monk mode", 15, ready || !pro ? Ui.INK : Ui.MUTED, true));
             words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
             LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            wl.leftMargin = a.dp(12);
+            wl.setMarginStart(a.dp(12));
+            wl.setMarginEnd(a.dp(8));
             line.addView(words, wl);
             line.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(14), a.dp(14)));
             line.setClickable(true);

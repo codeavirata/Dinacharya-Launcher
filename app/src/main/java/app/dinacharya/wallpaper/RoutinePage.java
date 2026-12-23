@@ -2044,7 +2044,9 @@ final class RoutinePage extends Page {
             t[1].setText("to " + Routine.formatTime(s.end, h24));
             t[2].setText(Routine.formatDuration(s.block.mins));
             if (t.length > 3 && t[3] != null) {   // the line under the name in Fluid Horizon: "06:30 – 09:00 · 2h 30m · Ring"
-                t[3].setText(Routine.formatTime(s.start, h24) + " \u2013 " + Routine.formatTime(s.end, h24) + "  \u00B7  " + Routine.formatDuration(s.block.mins)
+                t[3].setText(Routine.formatTime(s.start, h24) + " \u2013 " + Routine.formatTime(s.end, h24)
+                        // with large text the length has a line of its own, so "30 min" is never broken in two
+                        + (a.getResources().getConfiguration().fontScale > 1.12f ? "\n" : "  \u00B7  ") + Routine.formatDuration(s.block.mins)
                         + (a.routine().alarmOn ? "  \u00B7  " + Lang.tr(alertWord(s.block)) : ""));
             }
         }

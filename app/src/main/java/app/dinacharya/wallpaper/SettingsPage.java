@@ -231,10 +231,9 @@ final class SettingsPage extends Page {
      */
     private void menuFluid() {
         final boolean simple = a.simpleMode();
-        LinearLayout style = group("Style");
         int mode = simple ? AppMode.SIMPLE : AppMode.ROUTINE;
-        row(style, Glyph.SUNRISE, "Style", AppMode.about(mode), AppMode.title(mode), V_TEAL, this::chooseStyle);
         LinearLayout home = group("Home screen");
+        row(home, Glyph.SUNRISE, "Style", AppMode.about(mode), AppMode.title(mode), V_TEAL, this::chooseStyle);
         a.mark("homeapp", home);   // for the guided walkthrough
         boolean def = false;
         try {
@@ -248,7 +247,7 @@ final class SettingsPage extends Page {
         if (simple) row(home, Glyph.PERSON, "Home screen apps", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
         row(home, Glyph.GRID, "Shortcuts & app list", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
 
-        LinearLayout focus = group("Focus and locks");
+        LinearLayout focus = group("Focus");
         String held = groupsValue();
         row(focus, Glyph.LOCK, "Focus and locks", null, held, held.isEmpty() ? V_NONE : V_TEAL,
                 openHome(LauncherSettingsActivity.SEC_FOCUS, null));
@@ -396,7 +395,7 @@ final class SettingsPage extends Page {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(a.dp(compact ? 56 : 0));
-        row.setPadding(a.dp(compact ? 16 : 4), a.dp(compact ? 8 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 8 : 10));
+        row.setPaddingRelative(a.dp(compact ? 16 : 4), a.dp(compact ? 8 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 8 : 10));
         row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, compact ? 0 : 14, Ui.RIPPLE));
         Glyph g = new Glyph(a, icon, compact ? Ui.MUTED : Ui.TEAL_DARK);
         if (!compact) {
@@ -406,7 +405,7 @@ final class SettingsPage extends Page {
         row.addView(g, new LinearLayout.LayoutParams(a.dp(compact ? 26 : 42), a.dp(compact ? 26 : 42)));
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.setPadding(a.dp(compact ? 16 : 14), 0, a.dp(6), 0);
+        words.setPaddingRelative(a.dp(compact ? 16 : 14), 0, a.dp(6), 0);
         TextView name = Ui.label(a, title, 16, Ui.INK, !compact);
         words.addView(name);
         if (sub != null && !sub.isEmpty() && !compact) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
@@ -432,7 +431,7 @@ final class SettingsPage extends Page {
                 v.setBackground(Ui.box(a, fill, 0, 999));
             }
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            vl.rightMargin = a.dp(6);
+            vl.setMarginEnd(a.dp(6));
             // the value stands at the end of the line while both fit on it; with large text or longer words it goes under the title
             float have = a.getResources().getDisplayMetrics().widthPixels - a.dp(32 + 16 + 26 + 16 + 6 + 6 + 22 + 12);
             float need = name.getPaint().measureText(Lang.tr(title)) + v.getPaint().measureText(Lang.tr(value)) + a.dp(pill ? 32 : 8);

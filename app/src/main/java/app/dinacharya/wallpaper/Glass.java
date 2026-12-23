@@ -243,7 +243,7 @@ final class Glass {
         r.setGravity(Gravity.CENTER_VERTICAL);
         for (int i = 0; i < views.length; i++) {
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);   // all as tall as the tallest
-            if (i > 0) p.leftMargin = dp(c, gapDp);
+            if (i > 0) p.setMarginStart(dp(c, gapDp));
             r.addView(views[i], p);
         }
         return r;
