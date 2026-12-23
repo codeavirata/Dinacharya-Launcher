@@ -16,6 +16,7 @@ final class SimpleHomePage extends Page {
     private LinearLayout setupBox;
     private TextView nameLine;
     private PosterView preview;
+    private LinearLayout monkBox;
     private AdSlot adSlot;
 
     SimpleHomePage(MainActivity host) {
@@ -52,6 +53,10 @@ final class SimpleHomePage extends Page {
         card.addView(nameLine, Ui.wide(a, 12));
         card.addView(Ui.button(a, "Change wallpaper", true, v -> a.startActivity(new Intent(a, CalmGalleryActivity.class))), Ui.wide(a, 12));
 
+        monkBox = new LinearLayout(a);
+        monkBox.setOrientation(LinearLayout.VERTICAL);
+        body.addView(monkBox, Ui.wide(a, 4));
+
         LinearLayout how = Ui.section(a, body, "Home screen", "How it works");
         how.addView(Ui.label(a, "Tap a name to open the app. Hold it to change or rename it.", 14, Ui.INK, false), Ui.wide(a, 8));
         how.addView(Ui.label(a, "Swipe up for all your apps.", 14, Ui.INK, false), Ui.wide(a, 6));
@@ -72,6 +77,7 @@ final class SimpleHomePage extends Page {
         CalmCatalog.Entry e = s == null ? CalmStore.entry(a, id) : null;
         nameLine.setText(Lang.tr(s != null ? s.name : e != null ? e.name : CalmCatalog.builtIn(CalmCatalog.DEFAULT_ID).name));
         preview.invalidate();
+        MonkRow.fill(a, monkBox);
         refreshSetup();
     }
 

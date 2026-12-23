@@ -29,6 +29,11 @@ final class Modes {
         return AppMode.quietHome(get(c), SlotActions.dayIsOff(c));
     }
 
+    /** Whether times are written on a 24-hour clock: the routine's own setting, or, in Minimalist only (which has no such setting), the phone's. */
+    static boolean h24(Context c) {
+        return simple(c) ? android.text.format.DateFormat.is24HourFormat(c) : Store.load(c).fmt24;
+    }
+
     /** False in Simple: no alarm is set, none rings, and no day report is made. */
     static boolean schedules(Context c) {
         return AppMode.schedules(get(c));
