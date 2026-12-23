@@ -19,6 +19,9 @@ import java.util.Locale;
  * All sizes are in "design units": 1 unit = screen width / 1080.
  */
 final class PosterRenderer {
+    /** Room kept free under the day for a button of the home screen, in units of a screen {@link DaySky#W} wide. */
+    float footRoom;
+
 
     private static final class Palette {
         final int bg, card, ink, muted, line, accent, accentInk;
@@ -211,9 +214,14 @@ final class PosterRenderer {
         drawNowMs = nowMs;
         buildUse(r.fmt24);
 
-        // One of the three themes (see Looks), which is what every home screen shows now.
-        if (style == DaySky.FLUID) {
+        // The home screen of one of the three themes (see Looks).
+        if (themed) {
             drawTheme(c, w, h, day, change, nowMs, screen);
+            return;
+        }
+        // Fluid Horizon (free): twilight, a frosted card for the slot going on and the 24-hour line down the edge, or the sun arc.
+        if (style == DaySky.FLUID) {
+            drawFluid(c, w, h, day, change, nowMs, night, screen);
             return;
         }
         // Day sky and Scenic (Pro): the same day on a live background. Simple, below, is the flat poster as it always was.
@@ -229,7 +237,7 @@ final class PosterRenderer {
         // Past the halfway point of the scroll the wake, first task and bed times in the header are the new day's.
         Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
         float listTop = header(c, w, u, h * r.topPct / 100f, pal, head.sc, r, cal, screen, head.adjusted);
-        float bottom = h - h * r.bottomPct / 100f;
+        float bottom = h - h * r.bottomPct / 100f - footRoom * w / DaySky.W;
         float markY = bottom - 22 * u;
         if (r.showMark) bottom -= 58 * u;
         if (change == null) {
@@ -1043,11 +1051,15 @@ final class PosterRenderer {
     private float skyTod;
 
     void setStyle(int s) {
+        themed = false;
         int v = DaySky.valid(s) ? s : DaySky.SIMPLE;
         layout = SunRules.layoutOf(v);
         // the sun arc is Fluid Horizon with another layout of the home screen: everything but the layout is the same look
         style = v == DaySky.FLUID_SUN ? DaySky.FLUID : v;
     }
+
+    /** True when the poster is dressed in a theme (see {@link #setLook}), false for the older looks. */
+    private boolean themed;
 
     /** The layout of the Fluid Horizon look being drawn: the timeline, or (the look "Fluid Horizon, Sun arc") the sun arc. */
     private int layout = SunRules.TIMELINE;
@@ -1093,7 +1105,7 @@ final class PosterRenderer {
                 listTop = (scenic ? 204f : 224f) + dy;
             }
             final float page = hh - hh * r.bottomPct / 100f;
-            float bottom = page - (r.showMark ? 26f : 0f);
+            float bottom = page - (r.showMark ? 26f : 0f) - footRoom;
             boolean pathDrawn = false;
             float[] place = null;
             if (change == null) {
@@ -1170,6 +1182,7 @@ final class PosterRenderer {
             final float creditBase = hh - 27.4f - Math.max(0f, extra);
             float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f);
             if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f);
+            bottom -= footRoom;
             float listTop = stripEnd + 18f;
             if (change == null) {
                 fluidList(c, listTop, bottom, day.sc, r, day.cur, day.tt, true);
@@ -1206,6 +1219,7 @@ final class PosterRenderer {
     /** Dresses the poster in a theme; the day on it is the same in all of them. */
     void setLook(int design, boolean dark, Typeface headings) {
         style = DaySky.FLUID;
+        themed = true;
         lookDesign = Looks.valid(design) ? design : Looks.SUNRISE;
         lookDark = dark;
         if (headings != null) head = headings;
@@ -1695,8 +1709,8 @@ final class PosterRenderer {
 
         final float extra = hh * (r.bottomPct - 9) / 100f;
         final float creditBase = hh - 27.4f - Math.max(0f, extra);
-        float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f);
-        if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f);
+        float bottom = Math.min(hh - (r.showMark ? 75f : 49f) - extra, hh - 24f) - footRoom;
+        if (r.showMark) bottom = Math.min(bottom, creditBase - 47.6f - footRoom);
         final float top = endY + SunRules.FIRST_GAP;
         final float last = bottom - SunRules.TITLE_DROP - 4f;   // the lowest a node may be: its name hangs under it
         if (change == null) {

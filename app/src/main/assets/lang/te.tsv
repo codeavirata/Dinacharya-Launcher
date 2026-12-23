@@ -2843,3 +2843,115 @@ Phone use {1}	ఫోన్ వినియోగం {1}
 Strict lock	కఠినమైన లాక్
 Lock	లాక్
 Mindful pause	ఆలోచనతో విరామం
+Phone so far: {1}	ఇప్పటివరకు ఫోన్: {1}
+in {1}	{1}లో
+{1} total	మొత్తం {1}
+{1} group active	{1} గ్రూప్ యాక్టివ్
+{1} groups active	{1} గ్రూపులు యాక్టివ్
+Before opening {1}	{1} తెరవడానికి ముందు
+Before opening {1} during {2}	{2} సమయంలో {1} తెరవడానికి ముందు
+Focus and locks	ఫోకస్ మరియు లాక్‌లు
+Alarms and phone	అలారాలు మరియు ఫోన్
+General	సాధారణం
+Not set	సెట్ చేయలేదు
+Earn Pro	Pro పొందండి
+See Pro ›	Pro చూడండి ›
+Goals, unlimited locks, themes & no ads	లక్ష్యాలు, అపరిమిత లాక్‌లు, థీమ్‌లు, ప్రకటనలు లేవు
+Shortcuts & app list	షార్ట్‌కట్‌లు మరియు యాప్ జాబితా
+Permissions & features	అనుమతులు మరియు ఫీచర్లు
+Guided walkthrough	దశలవారీ పరిచయం
+Background	నేపథ్యం
+Display	డిస్‌ప్లే
+Sleep screen	నిద్ర స్క్రీన్
+Day sky	పగటి ఆకాశం
+Scenic	ప్రకృతి దృశ్యం
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	ప్రశాంతమైన సంధ్య, మసక గాజుపై మీ రోజు, అంచున మీరు రోజులో ఎక్కడ ఉన్నారో చూపే 24 గంటల గీత.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	ప్రశాంతమైన సంధ్య, రోజంతా వంపుపై కదిలే సూర్యుడు, దాని కింద గీతపై మీ స్లాట్లు.
+A calm sky and hills that follow the sun through your day.	రోజంతా సూర్యుడితో మారే ప్రశాంతమైన ఆకాశం, కొండలు.
+Mountains, forest and a lake, with your slots on frosted cards.	పర్వతాలు, అడవి, ఒక సరస్సు, మసక కార్డులపై మీ స్లాట్లు.
+Your day on a clean, flat design.	శుభ్రమైన, సాదా డిజైన్‌లో మీ రోజు.
+Daily Score	రోజు స్కోరు
+Silence notifications and lock distracting apps	నోటిఫికేషన్లను నిశ్శబ్దం చేసి, దృష్టి మళ్లించే యాప్‌లను లాక్ చేయండి
+Silence alerts & lock distracting apps	నోటిఫికేషన్లను నిశ్శబ్దం చేసి, దృష్టి మళ్లించే యాప్‌లను లాక్ చేయండి
+Change plan for today	ఈ రోజు ప్లాన్ మార్చండి
++ Add task	+ పని జోడించండి
+Swap with which slot?	ఏ స్లాట్‌తో మార్చుకోవాలి?
+Dashboard	డాష్‌బోర్డ్
+Paused	విరామంలో
+Search apps...	యాప్‌లు వెతకండి...
+Uninstall	అన్‌ఇన్‌స్టాల్ చేయండి
+App pauses	యాప్ విరామాలు
+App list	యాప్ జాబితా
+Shortcut	షార్ట్‌కట్
+Library & Quiet	లైబ్రరీ మరియు నిశ్శబ్దం
+Library on	లైబ్రరీ ఆన్
+Active	యాక్టివ్
+Strict	కఠినం
+None set	ఏదీ సెట్ చేయలేదు
+None yet	ఇంకా ఏదీ లేదు
+Today's summary	ఈ రోజు సారాంశం
+No pauses so far today	ఈ రోజు ఇప్పటివరకు విరామాలు లేవు
+Manage boundaries, app limits, and quiet hours	హద్దులు, యాప్ పరిమితులు, నిశ్శబ్ద గంటలు నిర్వహించండి
+Went back	వెనక్కి వెళ్లారు
+Opened anyway	అయినా తెరిచారు
+What is this?	ఇది ఏమిటి?
++ Lock apps	+ యాప్‌లు లాక్ చేయండి
+Take a slow breath	నెమ్మదిగా ఒక శ్వాస తీసుకోండి
+Solve a quick sum	చిన్న కూడిక చేయండి
+Type it to open	తెరవడానికి ఇది టైప్ చేయండి
+Say why you are opening it	ఎందుకు తెరుస్తున్నారో చెప్పండి
+Go back to your day	మీ రోజుకు తిరిగి వెళ్లండి
+Strict locks cannot be broken until the slot ends.	స్లాట్ ముగిసే వరకు కఠినమైన లాక్‌లను తీయలేరు.
+Google Drive Backup	Google Drive బ్యాకప్
+Back up now	ఇప్పుడే బ్యాకప్ చేయండి
+Backup settings	బ్యాకప్ సెట్టింగ్‌లు
+Private app space	యాప్ ప్రైవేట్ స్థలం
+Connected	కనెక్ట్ అయింది
+Last backup	చివరి బ్యాకప్
+Recover your routine, goals, and history	మీ దినచర్య, లక్ష్యాలు, చరిత్రను తిరిగి పొందండి
+Automatic backups run in the background when the phone is online and the battery is not low.	ఫోన్ ఆన్‌లైన్‌లో ఉండి బ్యాటరీ తక్కువగా లేనప్పుడు బ్యాకప్ దానంతటదే నేపథ్యంలో జరుగుతుంది.
+Tap Back up now to make the first one.	మొదటి బ్యాకప్ కోసం “ఇప్పుడే బ్యాకప్ చేయండి” నొక్కండి.
+Unlock your full routine	మీ పూర్తి దినచర్యను తెరవండి
+Zero ads, unlimited routines, strict locks, goals & themes.	ప్రకటనలు లేవు, అపరిమిత దినచర్యలు, కఠినమైన లాక్‌లు, లక్ష్యాలు, థీమ్‌లు.
+Lifetime	జీవితకాలం
+Best value	ఉత్తమ విలువ
+Billed monthly · Cancel anytime	నెలవారీ చెల్లింపు · ఎప్పుడైనా రద్దు చేయండి
+One-time payment · Own forever	ఒకేసారి చెల్లింపు · ఎప్పటికీ మీదే
+once	ఒకేసారి
+Try Pro free for 24 hours	24 గంటలు Pro ఉచితంగా ప్రయత్నించండి
+Compare Free & Pro	ఉచితం మరియు Pro పోలిక
+Feature	ఫీచర్
+Some	కొన్ని
+See every feature ›	అన్ని ఫీచర్లు చూడండి ›
+Pro feature	Pro ఫీచర్
+Weekly, monthly and custom trends	వారపు, నెలవారీ, మీకు నచ్చిన కాలపు ధోరణులు
+No days in this period yet	ఈ కాలంలో ఇంకా రోజులు లేవు
+The saved days	సేవ్ చేసిన రోజులు
+Kept slots, and slots without an alarm, count as done.	పాటించిన స్లాట్లు, అలారం లేని స్లాట్లు పూర్తయినట్లు లెక్కిస్తారు.
+Nothing is counted yet. Time counts as the slots of your plan pass.	ఇంకా ఏదీ లెక్కించలేదు. మీ ప్లాన్‌లోని స్లాట్లు గడిచేకొద్దీ సమయం లెక్కిస్తారు.
+No app was used in this slot.	ఈ స్లాట్‌లో ఏ యాప్ వాడలేదు.
+Weekday, weekend and one-time routines	పని రోజు, వారాంతం, ఒకసారి దినచర్యలు
+Based on	దేని ఆధారంగా
+Create routine	దినచర్య సృష్టించండి
+Empty day	ఖాళీ రోజు
+First task	మొదటి పని
+Repeat on	పునరావృత రోజులు
+Recurring	పునరావృతం
+One-time	ఒకసారి
+Schedule	షెడ్యూల్
+Start of day settings	రోజు ప్రారంభ సెట్టింగ్‌లు
+Wake-up	మేల్కొలుపు
+No alert	హెచ్చరిక లేదు
++ New routine	+ కొత్త దినచర్య
+Add slots in Routine to plan this day	ఈ రోజును ప్లాన్ చేయడానికి దినచర్యలో స్లాట్లు జోడించండి
+Rest well, the day is done	విశ్రాంతి తీసుకోండి, రోజు పూర్తయింది
+Your day has just begun	మీ రోజు ఇప్పుడే మొదలైంది
+All your apps stay safe — swipe up anytime	మీ యాప్‌లన్నీ సురక్షితంగా ఉంటాయి — ఎప్పుడైనా పైకి స్వైప్ చేయండి
+Your routine stays private on your phone.	మీ దినచర్య మీ ఫోన్‌లోనే ప్రైవేట్‌గా ఉంటుంది.
+Switch back to your old home screen anytime.	ఎప్పుడైనా మీ పాత హోమ్ స్క్రీన్‌కు తిరిగి వెళ్లండి.
+No app clutter. Just your day.	యాప్‌ల గందరగోళం లేదు. కేవలం మీ రోజు.
+Choose what you want	మీకు కావలసినవి ఎంచుకోండి
+Home screen & wallpaper	హోమ్ స్క్రీన్ మరియు వాల్‌పేపర్
+Pause & lock apps	యాప్‌ల విరామం మరియు లాక్
+Phone use & app limits	ఫోన్ వాడకం మరియు యాప్ పరిమితులు
+in {1} min	{1} నిమిషాల్లో

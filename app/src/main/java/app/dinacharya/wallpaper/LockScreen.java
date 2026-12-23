@@ -97,8 +97,7 @@ final class LockScreen {
 
         if (fluidUi) {
             // "DINACHARYA LAUNCHER", then one glass card: a lock, what holds it, how long is left; the way back under it.
-            TextView brand = text("DINACHARYA LAUNCHER", 12, th.muted, false);
-            brand.setLetterSpacing(0.2f);
+            TextView brand = text("Dinacharya Launcher", 13, th.muted, false);
             brand.setGravity(Gravity.CENTER);
             col.addView(brand, wide(0));
             LinearLayout card = new LinearLayout(a);
@@ -121,7 +120,7 @@ final class LockScreen {
             lock.setBackground(ring);
             card.addView(lock, new LinearLayout.LayoutParams(dp(56), dp(56)));
             String group0 = hit.group.name.isEmpty() ? "locked group" : hit.group.name;
-            TextView kindPill = text(Tr.t(hit.strict ? "Strict lock" : "Lock") + " \u00B7 " + group0, 12, th.accent, false);
+            TextView kindPill = text(Tr.t(hit.strict ? "Strict lock" : "Lock") + " \u00B7 " + Tr.t(group0), 13, th.accent, false);
             kindPill.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             kindPill.setPadding(dp(12), dp(5), dp(12), dp(5));
             GradientDrawable kp = new GradientDrawable();
@@ -150,7 +149,7 @@ final class LockScreen {
             card.addView(left, wide(18));
             long now0 = System.currentTimeMillis();
             String untilWords = hit.untilOpen ? "Until library mode is switched off" : LockRules.untilText(hit.untilMs, now0, Store.zone(), h24);
-            if (untilWords.startsWith("Until ")) untilWords = "Ends at " + untilWords.substring(6);
+            if (!hit.untilOpen) untilWords = "Until " + untilWords;
             TextView ends = text(untilWords, 15, th.muted, false);
             ends.setGravity(Gravity.CENTER);
             card.addView(ends, wide(4));

@@ -10,8 +10,8 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
 /**
- * The day as a sun crossing the sky, from waking to bed (the top of Home in Sunrise): the part that has passed is the bright part of the arc, and
- * the sun stands where the day is now. The words about the slot going on sit under the arc, in {@link #words}.
+ * The day as a sun crossing the sky, from waking to bed (the top of Home in Sunrise): the part that has passed is the strong part of the arc, and
+ * the sun stands where the day is now. The words about the slot going on stand inside the arc, in {@link #words}.
  */
 final class DayArc extends FrameLayout {
     final LinearLayout words;
@@ -29,7 +29,7 @@ final class DayArc extends FrameLayout {
         words = new LinearLayout(c);
         words.setOrientation(LinearLayout.VERTICAL);
         words.setGravity(Gravity.CENTER_HORIZONTAL);
-        addView(words, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
+        addView(words, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP));
     }
 
     @Override
@@ -37,37 +37,37 @@ final class DayArc extends FrameLayout {
         int w = MeasureSpec.getSize(wSpec);
         float r = radius(w);
         int side = (int) (w / 2f - r * 0.8f);
-        words.setPadding(side, 0, side, (int) (6 * dp));
+        int top = (int) (22 * dp + r * 0.333f);
+        words.setPadding(side, top, side, 0);
         words.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-        // long words push the arc up, so they never run into it
-        int need = Math.max((int) (r + 26 * dp), words.getMeasuredHeight() + (int) (r * 0.42f + 26 * dp));
+        int need = Math.max((int) (r + 40 * dp), words.getMeasuredHeight() + (int) (4 * dp));
         super.onMeasure(wSpec, MeasureSpec.makeMeasureSpec(need, MeasureSpec.EXACTLY));
     }
 
     private float radius(int w) {
-        return Math.min(w / 2f - 20 * dp, 170 * dp);
+        return Math.min(w / 2f - 25 * dp, 172 * dp);
     }
 
     @Override
     protected void onDraw(Canvas c) {
         float r = radius(getWidth());
-        float cx = getWidth() / 2f, cy = r + 20 * dp;
+        float cx = getWidth() / 2f, cy = r + 22 * dp;
         box.set(cx - r, cy - r, cx + r, cy + r);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeWidth(10 * dp);
-        p.setColor(DaySky.mix(Ui.T.bg, Ui.T.kinds[0], 0.45f));
+        p.setColor(Ui.night ? 0xFF65405A : 0xFFF3BE9F);
         c.drawArc(box, 180f, 180f, false, p);
         if (at > 0.005f) {
-            p.setColor(DaySky.mix(Ui.T.kinds[0], Ui.T.accent, Ui.night ? 0f : 0.45f));
+            p.setColor(Ui.night ? 0xFFF2A65A : 0xFFE2703F);
             c.drawArc(box, 180f, 180f * at, false, p);
         }
         double a = Math.PI * (1 - at);
         float x = cx + (float) Math.cos(a) * r, y = cy - (float) Math.sin(a) * r;
         p.setStyle(Paint.Style.FILL);
         p.setColor(Ui.T.bg);
-        c.drawCircle(x, y, 20 * dp, p);
-        p.setColor(0xFFFFC247);
-        c.drawCircle(x, y, 16 * dp, p);
+        c.drawCircle(x, y, 25 * dp, p);
+        p.setColor(0xFFFFC23D);
+        c.drawCircle(x, y, 19 * dp, p);
     }
 }

@@ -152,7 +152,7 @@ final class GlassDialog extends AlertDialog {
             return;
         }
         if (titleView == null) {
-            titleView = Glass.display(ctx, "", 25, white);
+            titleView = Glass.heading(ctx, "");
             head.addView(titleView, Glass.gap(ctx, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
         }
         titleView.setText(title);

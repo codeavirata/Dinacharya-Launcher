@@ -312,7 +312,7 @@ public class SetupActivity extends LangActivity {
         String badge = ready ? "On" : (f == FeaturePlan.F_ALARMS ? "Start here" : null);
         if (badge != null) {
             // a small tag beside the name, so it never sits on the picture
-            TextView chip = Ui.label(this, ready ? "✓  " + Lang.tr(badge) : badge, 11, accent, true);
+            TextView chip = Ui.label(this, ready ? "✓  " + Lang.tr(badge) : badge, 12, accent, true);
             chip.setPadding(dp(9), dp(3), dp(9), dp(3));
             chip.setBackground(Ui.box(this, (accent & 0x00FFFFFF) | 0x2E000000, 0, 11));
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -320,14 +320,14 @@ public class SetupActivity extends LangActivity {
             titleRow.addView(chip, clp);
         }
         text.addView(titleRow);
-        TextView tag = words(Features.tagline(f), 13.5f, Ui.MUTED);
+        TextView tag = words(Features.tagline(f), 14, Ui.MUTED);
         text.addView(tag, Ui.wide(this, 3));
         String asks = Features.asks(f);
         if (!asks.isEmpty() && !ready) {
-            TextView ask = Ui.label(this, Lang.tr("Asks for") + ": " + asks, 11.5f, accent, false);
-            ask.setAlpha(0.9f);
+            TextView ask = Ui.label(this, Lang.tr("Asks for") + ": " + asks, 13, accent, false);
             text.addView(ask, Ui.wide(this, 7));
         }
+        text.setPaddingRelative(0, 0, dp(12), 0);   // the words end before the tick box
         info.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (!ready) {
             CheckView check = new CheckView(this, accent);
@@ -381,7 +381,7 @@ public class SetupActivity extends LangActivity {
             if (pickedCount() == 0) finishSetup();
             else begin();
         });
-        TextView note = Ui.label(this, "You can add or change any feature later in Settings.", 12.5f, Ui.MUTED, false);
+        TextView note = Ui.label(this, "You can add or change any feature later in Settings.", 13, Ui.MUTED, false);
         note.setGravity(Gravity.CENTER);
         note.setPadding(0, dp(10), 0, 0);
         setFoot(main, note);
@@ -477,7 +477,7 @@ public class SetupActivity extends LangActivity {
         next.addView(words(Features.stepNext(step), 14f, Ui.INK), Ui.wide(this, 3));
         mid.addView(next, Ui.wide(this, 14));
         if (tried) {
-            TextView hint = words("Not allowed yet. You can try again, or skip this for now.", 13.5f, Ui.AMBER);
+            TextView hint = words("Not allowed yet. You can try again, or skip this for now.", 14, Ui.AMBER);
             hint.setPadding(dp(12), dp(9), dp(12), dp(9));
             hint.setBackground(Ui.box(this, Ui.AMBER_SOFT, 0, 14));
             mid.addView(hint, Ui.wide(this, 14));

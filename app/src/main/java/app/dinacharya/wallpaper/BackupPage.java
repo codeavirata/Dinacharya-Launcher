@@ -348,9 +348,8 @@ final class BackupPage extends Page {
             avatar.setText(in && !email.isEmpty() ? email.substring(0, 1).toUpperCase(Lang.locale()) : "?");
             accountLine.setText(in ? (email.isEmpty() ? Lang.tr("Signed in") : email) : Lang.tr("Not signed in"));
             accountLine.setTextColor(in ? Ui.INK : Ui.MUTED);
-            status.setText(in ? "Connected" : "Sign in");
-            status.setTextColor(in ? (Ui.night ? 0xFF4ADE80 : 0xFF15803D) : Ui.ON_FILL);
-            status.setBackground(Ui.box(a, in ? (Ui.night ? 0xFF14301F : 0xFFDCFCE7) : Ui.TEAL, 0, 999));
+            status.setVisibility(in ? View.VISIBLE : View.GONE);   // signed out, the one way in is the button under this line
+            status.setBackground(Ui.box(a, Ui.night ? 0xFF14301F : 0xFFDCFCE7, 0, 999));
             if (in && AccountStore.CODE.equals(s.method())) accountButtons.addView(a.note("Signed in with a code."), Ui.wide(a, 6));
             if (!in) accountButtons.addView(Ui.cta(a, "Sign in with Google", v -> pickerSignIn()), Ui.wide(a, 12));
         } else if (in) {

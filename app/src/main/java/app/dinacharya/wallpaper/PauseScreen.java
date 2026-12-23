@@ -95,7 +95,7 @@ final class PauseScreen {
         Insets.pad(sv);
 
         if (fluidUi) {   // a small pill first: "MINDFUL PAUSE · YOUTUBE"
-            TextView tag = text(Tr.t("Mindful pause") + " \u00B7 " + app.shown(), 12, th.accent, false);
+            TextView tag = text(Tr.t("Mindful pause") + " \u00B7 " + app.shown(), 13, th.accent, false);
             tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             tag.setGravity(Gravity.CENTER);
             tag.setPadding(dp(14), dp(6), dp(14), dp(6));
@@ -111,7 +111,7 @@ final class PauseScreen {
         name.setGravity(Gravity.CENTER);
         col.addView(name, wide(fluidUi ? 18 : 0));
 
-        if (fluidUi) {   // "Before opening YouTube during ● Morning Study"
+        if (fluidUi) {   // "Before opening YouTube during Morning Study"
             col.addView(beforeLine(app.shown(), slotTitle), wide(8));
             if (dec.type == FocusRules.LIMIT || dec.type == FocusRules.STRICT) {   // what the limit or the focus time says stays, a little quieter
                 TextView more = text(message, 14, th.muted, false);
@@ -240,27 +240,23 @@ final class PauseScreen {
         }
     }
 
-    /** "Before opening YouTube during ● Morning Study": the dot is the slot's own teal. */
+    /** "Before opening YouTube during Morning Study": one sentence that wraps as one, with the slot's name a little stronger. */
     private View beforeLine(String appName, String slotTitle) {
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER);
         boolean has = slotTitle != null && !slotTitle.isEmpty();
-        TextView lead = text(Tr.t("Before opening") + " " + appName + (has ? " " + Tr.t("during") : ""), 16, th.muted, false);
-        lead.setGravity(Gravity.CENTER);
-        row.addView(lead, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        if (has) {
-            View dot = new View(a);
-            GradientDrawable g = new GradientDrawable();
-            g.setShape(GradientDrawable.OVAL);
-            g.setColor(th.accent);
-            dot.setBackground(g);
-            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(8), dp(8));
-            dl.setMargins(dp(8), 0, dp(6), 0);
-            row.addView(dot, dl);
-            row.addView(text(slotTitle, 16, th.muted, false), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // put together whole and then translated, so the words come in the order of the language
+        android.text.SpannableString s = new android.text.SpannableString(Tr.t("Before opening " + appName + (has ? " during " + slotTitle : "")));
+        int from = has ? s.toString().lastIndexOf(Tr.t(slotTitle)) : -1;
+        if (from >= 0) {
+            int to = from + Tr.t(slotTitle).length();
+            s.setSpan(new android.text.style.ForegroundColorSpan(th.text), from, to, 0);
+            s.setSpan(new android.text.style.TypefaceSpan("sans-serif-medium"), from, to, 0);
         }
-        return row;
+        TextView t = text("", 16, th.muted, false);
+        t.setText(s);
+        t.setGravity(Gravity.CENTER);
+        t.setLineSpacing(0, 1.2f);
+        t.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        return t;
     }
 
     private LinearLayout.LayoutParams wide(float topDp) {
@@ -284,7 +280,7 @@ final class PauseScreen {
             TextView q = text(label, filled ? 17 : 15, filled ? (th.tok.onFill) : th.muted, false);
             q.setGravity(Gravity.CENTER);
             q.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            q.setMinHeight(dp(filled ? 54 : 44));
+            q.setMinHeight(dp(filled ? 54 : 48));
             q.setPadding(dp(24), dp(filled ? 14 : 10), dp(24), dp(filled ? 14 : 10));
             if (filled) {
                 GradientDrawable f = new GradientDrawable();
@@ -344,7 +340,7 @@ final class PauseScreen {
         } else {
             escape.setText(left > 0 ? "Skip the challenge in " + left : "Skip the challenge");
         }
-        escape.setAlpha(left > 0 ? 0.45f : 1f);
+        escape.setAlpha(left > 0 ? 0.8f : 1f);   // still to come, but readable
     }
 
     // ------------------------------------------------------------------ the plain wait

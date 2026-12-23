@@ -47,6 +47,13 @@ final class PosterView extends View {
         invalidate();
     }
 
+    /** Leaves room under the day for a button that stands there (0 for none), in the poster's units: the screen is {@link DaySky#W} wide. */
+    void setFootRoom(float units) {
+        if (renderer.footRoom == units) return;
+        renderer.footRoom = units;
+        invalidate();
+    }
+
     /** Where the slot going on is drawn as a card, in pixels of this view, or null when there is none to point at. */
     RectF activeSlotRect() {
         return renderer.activeSlotRect();
@@ -56,7 +63,13 @@ final class PosterView extends View {
     boolean isNight() {
         if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {
-            return lookDesign >= 0 ? lookDark : LookStore.dark(getContext());
+            if (lookDesign >= 0) return lookDark;
+            int look = DayBackground.effective(getContext());
+            if (look == DaySky.THEME) return LookStore.dark(getContext());
+            // Day sky and Scenic keep their light sky at the top in the night setting too: the panel below it is what turns dark (Fluid Horizon turns dark whole)
+            if (look != DaySky.SIMPLE && !DaySky.isFluid(look)) return false;
+            int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            return PosterRenderer.isNight(routine(), night == Configuration.UI_MODE_NIGHT_YES);
         } catch (RuntimeException e) {
             return false;
         }
@@ -163,8 +176,8 @@ final class PosterView extends View {
                 return;
             }
             Routine routine = routine();
-            int design = lookDesign >= 0 ? lookDesign : LookStore.design(getContext());
-            renderer.setLook(design, lookDesign >= 0 ? lookDark : LookStore.dark(getContext()), LookStore.head(design));
+            if (lookDesign >= 0) renderer.setLook(lookDesign, lookDark, LookStore.head(lookDesign));
+            else DayBackground.dress(getContext(), renderer);
             renderer.drawLive(canvas, w, h, routine, Store.overrides(getContext(), routine), now, Store.zone(),
                     night == Configuration.UI_MODE_NIGHT_YES, routine.showScreen ? ScreenTime.last : null,
                     Store.posterExtras(getContext(), routine));

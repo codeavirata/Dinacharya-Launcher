@@ -2839,3 +2839,115 @@ Phone use {1}	استخدام الهاتف {1}
 Strict lock	قفل صارم
 Lock	قفل
 Mindful pause	وقفة واعية
+Phone so far: {1}	الهاتف حتى الآن: {1}
+in {1}	بعد {1}
+{1} total	المجموع {1}
+{1} group active	المجموعات النشطة: {1}
+{1} groups active	المجموعات النشطة: {1}
+Before opening {1}	قبل فتح {1}
+Before opening {1} during {2}	قبل فتح {1} أثناء {2}
+Focus and locks	التركيز والأقفال
+Alarms and phone	المنبّهات والهاتف
+General	عام
+Not set	غير محدد
+Earn Pro	احصل على Pro
+See Pro ›	عرض Pro ›
+Goals, unlimited locks, themes & no ads	أهداف وأقفال بلا حدود وسمات وبلا إعلانات
+Shortcuts & app list	الاختصارات وقائمة التطبيقات
+Permissions & features	الأذونات والميزات
+Guided walkthrough	جولة إرشادية
+Background	الخلفية
+Display	العرض
+Sleep screen	شاشة النوم
+Day sky	سماء النهار
+Scenic	منظر طبيعي
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	شفق هادئ ويومك على زجاج ضبابي، وعلى الحافة خط من 24 ساعة يبيّن أين أنت من يومك.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	شفق هادئ مع شمس تتحرك على قوس طوال اليوم، وتحتها فتراتك على خط.
+A calm sky and hills that follow the sun through your day.	سماء هادئة وتلال تتبع الشمس طوال يومك.
+Mountains, forest and a lake, with your slots on frosted cards.	جبال وغابة وبحيرة، وفتراتك على بطاقات ضبابية.
+Your day on a clean, flat design.	يومك بتصميم بسيط ونظيف.
+Daily Score	نتيجة اليوم
+Silence notifications and lock distracting apps	كتم الإشعارات وقفل التطبيقات المشتتة
+Silence alerts & lock distracting apps	كتم التنبيهات وقفل التطبيقات المشتتة
+Change plan for today	تغيير خطة اليوم
++ Add task	+ إضافة مهمة
+Swap with which slot?	التبديل مع أي فترة؟
+Dashboard	لوحة التحكم
+Paused	متوقف مؤقتًا
+Search apps...	البحث عن التطبيقات...
+Uninstall	إلغاء التثبيت
+App pauses	الإيقاف المؤقت للتطبيقات
+App list	قائمة التطبيقات
+Shortcut	اختصار
+Library & Quiet	المكتبة والهدوء
+Library on	المكتبة مفعّلة
+Active	نشط
+Strict	صارم
+None set	لم يُحدد شيء
+None yet	لا شيء بعد
+Today's summary	ملخص اليوم
+No pauses so far today	لا توقفات اليوم حتى الآن
+Manage boundaries, app limits, and quiet hours	إدارة الحدود وحدود التطبيقات وساعات الهدوء
+Went back	عدت
+Opened anyway	فُتح رغم ذلك
+What is this?	ما هذا؟
++ Lock apps	+ قفل التطبيقات
+Take a slow breath	خذ نفسًا بطيئًا
+Solve a quick sum	حل عملية جمع سريعة
+Type it to open	اكتبها للفتح
+Say why you are opening it	قل لماذا تفتحه
+Go back to your day	العودة إلى يومك
+Strict locks cannot be broken until the slot ends.	لا يمكن كسر الأقفال الصارمة حتى تنتهي الفترة.
+Google Drive Backup	نسخة احتياطية على Google Drive
+Back up now	النسخ الاحتياطي الآن
+Backup settings	إعدادات النسخ الاحتياطي
+Private app space	مساحة خاصة بالتطبيق
+Connected	متصل
+Last backup	آخر نسخة احتياطية
+Recover your routine, goals, and history	استعد روتينك وأهدافك وسجلك
+Automatic backups run in the background when the phone is online and the battery is not low.	يعمل النسخ الاحتياطي التلقائي في الخلفية عندما يكون الهاتف متصلًا والبطارية غير منخفضة.
+Tap Back up now to make the first one.	اضغط على «النسخ الاحتياطي الآن» لإنشاء أول نسخة.
+Unlock your full routine	افتح روتينك بالكامل
+Zero ads, unlimited routines, strict locks, goals & themes.	بلا إعلانات، روتينات بلا حدود، أقفال صارمة، أهداف وسمات.
+Lifetime	مدى الحياة
+Best value	أفضل قيمة
+Billed monthly · Cancel anytime	دفع شهري · ألغِ في أي وقت
+One-time payment · Own forever	دفعة واحدة · لك إلى الأبد
+once	مرة واحدة
+Try Pro free for 24 hours	جرّب Pro مجانًا لمدة 24 ساعة
+Compare Free & Pro	مقارنة المجاني وPro
+Feature	الميزة
+Some	بعضها
+See every feature ›	عرض كل الميزات ›
+Pro feature	ميزة Pro
+Weekly, monthly and custom trends	اتجاهات أسبوعية وشهرية ومخصصة
+No days in this period yet	لا أيام في هذه المدة بعد
+The saved days	الأيام المحفوظة
+Kept slots, and slots without an alarm, count as done.	الفترات الملتزم بها والفترات بلا منبّه تُحسب منجزة.
+Nothing is counted yet. Time counts as the slots of your plan pass.	لم يُحسب شيء بعد. يُحسب الوقت مع مرور فترات خطتك.
+No app was used in this slot.	لم يُستخدم أي تطبيق في هذه الفترة.
+Weekday, weekend and one-time routines	روتينات أيام العمل ونهاية الأسبوع ولمرة واحدة
+Based on	بناءً على
+Create routine	إنشاء روتين
+Empty day	يوم فارغ
+First task	المهمة الأولى
+Repeat on	التكرار في
+Recurring	متكرر
+One-time	لمرة واحدة
+Schedule	الجدول
+Start of day settings	إعدادات بداية اليوم
+Wake-up	الاستيقاظ
+No alert	بلا تنبيه
++ New routine	+ روتين جديد
+Add slots in Routine to plan this day	أضف فترات في الروتين لتخطيط هذا اليوم
+Rest well, the day is done	استرح جيدًا، انتهى اليوم
+Your day has just begun	بدأ يومك للتو
+All your apps stay safe — swipe up anytime	كل تطبيقاتك تبقى آمنة — اسحب للأعلى في أي وقت
+Your routine stays private on your phone.	يبقى روتينك خاصًا على هاتفك.
+Switch back to your old home screen anytime.	عُد إلى شاشتك الرئيسية القديمة في أي وقت.
+No app clutter. Just your day.	بلا ازدحام تطبيقات. يومك فقط.
+Choose what you want	اختر ما تريد
+Home screen & wallpaper	الشاشة الرئيسية والخلفية
+Pause & lock apps	إيقاف التطبيقات وقفلها
+Phone use & app limits	استخدام الهاتف وحدود التطبيقات
+in {1} min	بعد {1} د

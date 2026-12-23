@@ -13,7 +13,8 @@ final class Glyph extends View {
     static final int HOME = 0, ROUTINE = 1, CHART = 2, CLOUD = 3, GEAR = 4, PALETTE = 5, BELL = 6, SHIELD = 7,
             HELP = 8, INFO = 9, PERSON = 10, TARGET = 11, CHEVRON = 12, GLOBE = 13, STAR = 14, MAIL = 15,
             LOCK = 16, CROWN = 17, SUNRISE = 18, CALENDAR = 19, HOURGLASS = 20, BOOK = 21, CHECKLIST = 22, TIMER = 23, CHECK = 24,
-            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39;
+            PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39, BACK = 40,
+            COFFEE = 41, SWAP = 42, MORE = 43, EDIT = 44, PLUS = 45, SEND = 46;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
@@ -510,6 +511,79 @@ final class Glyph extends View {
                 a.cubicTo(9.4f, 4f, 12, 5.8f, 12, 9f);
                 a.cubicTo(12, 5.8f, 14.6f, 4f, 15.6f, 5.6f);
                 a.cubicTo(16.4f, 7.2f, 14.8f, 9f, 12, 9f);
+                c.drawPath(a, p);
+                break;
+            case COFFEE:
+                stroke(1.8f);
+                a.reset();
+                a.moveTo(5, 9);
+                a.lineTo(16, 9);
+                a.lineTo(16, 14);
+                a.cubicTo(16, 16.8f, 13.8f, 19, 11, 19);
+                a.lineTo(10, 19);
+                a.cubicTo(7.2f, 19, 5, 16.8f, 5, 14);
+                a.close();
+                a.moveTo(16, 10);
+                a.lineTo(18, 10);
+                a.cubicTo(21.3f, 10, 21.3f, 15, 18, 15);
+                a.lineTo(16, 15);
+                a.moveTo(8, 3.2f);
+                a.lineTo(8, 5.2f);
+                a.moveTo(12, 3.2f);
+                a.lineTo(12, 5.2f);
+                c.drawPath(a, p);
+                break;
+            case SWAP:
+                stroke(1.8f);
+                a.reset();
+                a.moveTo(5, 8);
+                a.lineTo(18.5f, 8);
+                a.lineTo(15.5f, 5);
+                a.moveTo(19, 16);
+                a.lineTo(5.5f, 16);
+                a.lineTo(8.5f, 19);
+                c.drawPath(a, p);
+                break;
+            case MORE:
+                fill();
+                c.drawCircle(12, 5.5f, 1.7f, p);
+                c.drawCircle(12, 12, 1.7f, p);
+                c.drawCircle(12, 18.5f, 1.7f, p);
+                break;
+            case EDIT:
+                stroke(1.8f);
+                a.reset();
+                a.moveTo(4, 20);
+                a.lineTo(8, 20);
+                a.lineTo(19, 9);
+                a.cubicTo(21.4f, 6.2f, 17.8f, 2.6f, 15, 5);
+                a.lineTo(4, 16);
+                a.close();
+                c.drawPath(a, p);
+                break;
+            case PLUS:
+                stroke(2f);
+                c.drawLine(12, 5, 12, 19, p);
+                c.drawLine(5, 12, 19, 12, p);
+                break;
+            case SEND:
+                stroke(1.8f);
+                a.reset();
+                a.moveTo(5, 12);
+                a.lineTo(19, 12);
+                a.moveTo(13, 6);
+                a.lineTo(19, 12);
+                a.lineTo(13, 18);
+                c.drawPath(a, p);
+                break;
+            case BACK:
+                stroke(2f);
+                a.reset();
+                a.moveTo(19.5f, 12);
+                a.lineTo(4.5f, 12);
+                a.moveTo(11f, 5.5f);
+                a.lineTo(4.5f, 12);
+                a.lineTo(11f, 18.5f);
                 c.drawPath(a, p);
                 break;
             case CHEVRON:

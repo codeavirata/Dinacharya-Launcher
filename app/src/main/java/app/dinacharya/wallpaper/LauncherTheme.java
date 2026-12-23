@@ -25,7 +25,9 @@ final class LauncherTheme {
     }
 
     static LauncherTheme of(Context c, LauncherConfig cfg) {
-        return new LauncherTheme(LookStore.design(c), LookStore.dark(c));
+        // Auto follows the light or dark of the app; Dark and Light are the choice made for the list of apps and the pause screen alone
+        boolean dark = cfg != null && cfg.theme == LauncherConfig.THEME_DARK || (cfg == null || cfg.theme != LauncherConfig.THEME_LIGHT) && LookStore.dark(c);
+        return new LauncherTheme(LookStore.design(c), dark);
     }
 
     /** The background colour with the given opacity (0 to 255), for the see-through screens over the poster. */

@@ -4,6 +4,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -23,8 +24,10 @@ final class SettingsPage extends Page {
     private static int reopen = MENU;
     private int open = takeReopen();
     private PosterView preview;
-    /** The side margin of a page, which the band of the preview runs over. */
-    private static final int PAGE_EDGE_DP = 16;
+    private BackgroundPicker bgPicker;
+    private LinearLayout swatchBox;
+    /** The parts of the look page that belong to the older looks (their colours) and to the one of the theme. */
+    private LinearLayout colourBox, themeBox;
     private Button accessBtn;
     private TextView accessNote;
 
@@ -55,7 +58,9 @@ final class SettingsPage extends Page {
         if (open == PERMISSIONS) show(PERMISSIONS);
         if (open == LOOK) {
             refreshAccess();
-            if (liveCaption != null) liveCaption.setText(themeValue());   // the theme may have been changed
+            if (liveCaption != null) liveCaption.setText(lookCaption());   // the theme may have been changed
+            if (preview != null) preview.invalidate();
+            lookChanged();
         }
     }
 
@@ -113,7 +118,9 @@ final class SettingsPage extends Page {
     // ------------------------------------------------------------------ menu
 
     private void menu() {
-        title("Settings", null);
+        Kit.Head h = Kit.head(a, Glyph.GEAR, "Settings", null, helpAction("Settings"));
+        if (Kit.clean()) h.title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 36);
+        body.addView(h.view, Ui.wide(a, Kit.clean() ? 20 : 0));
         try {
             proCard();
         } catch (RuntimeException e) {
@@ -126,11 +133,21 @@ final class SettingsPage extends Page {
 
     private static final int V_NONE = 0, V_PLAIN = 1, V_TEAL = 2, V_GREEN = 3, V_AMBER = 4;
 
-    /** A group of the menu: its small label above and a card with a hairline under each row. */
+    /** The groups of the menu that are being filled, dressed once all their rows are in. */
+    private final java.util.List<LinearLayout> groups = new java.util.ArrayList<>();
+    private int turn;
+
+    /** A group of the menu, with its small label above it (Sunrise lets the first ones run on from the Pro card, with none). */
     private LinearLayout group(String label) {
-        LinearLayout card = Ui.section(a, body, label, null);
-        card.setPadding(0, a.dp(2), 0, a.dp(2));
-        return card;
+        if (label != null) {
+            TextView t = Ui.eyebrow(a, label);
+            t.setPaddingRelative(a.dp(Kit.sunrise() ? 0 : Kit.clean() ? 8 : 6), 0, 0, 0);
+            body.addView(t, Ui.wide(a, Kit.sunrise() ? 18 : Kit.clean() ? 26 : 22));
+        }
+        LinearLayout box = Kit.column(a);
+        body.addView(box, Ui.wide(a, label == null ? (Kit.sunrise() ? 0 : 12) : Kit.sunrise() ? 4 : 8));
+        groups.add(box);
+        return box;
     }
 
     private Runnable openHome(final int section, final String card) {
@@ -172,11 +189,15 @@ final class SettingsPage extends Page {
      */
     private void menuFluid() {
         final boolean simple = a.simpleMode();
-        LinearLayout style = group("Style");
+        final boolean plain = Kit.sunrise();
         int mode = simple ? AppMode.SIMPLE : AppMode.ROUTINE;
-        row(style, Glyph.SUNRISE, "Style", AppMode.about(mode), AppMode.title(mode), V_TEAL, this::chooseStyle);
-        row(style, Glyph.PALETTE, "Theme", null, themeValue(), V_PLAIN, this::openThemes);
-        LinearLayout home = group("Home screen");
+        groups.clear();
+        turn = 0;
+        LinearLayout style = group(plain ? null : "Style");
+        style.setTag(0);
+        row(style, Glyph.SUNRISE, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(AppMode.about(mode)), null, this::chooseStyle);
+        row(style, Glyph.PALETTE, "Theme", null, themeValue(), this::openThemes);
+        LinearLayout home = group(plain ? null : "Home screen");
         a.mark("homeapp", home);   // for the guided walkthrough
         boolean def = false;
         try {
@@ -184,42 +205,43 @@ final class SettingsPage extends Page {
         } catch (RuntimeException ignored) {
             // not known: shown as not set
         }
-        row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya" : "Not set", def ? V_TEAL : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
-        if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), V_PLAIN, this::openCalm);
-        else row(home, Glyph.TIMER, "Home screen look", null, null, V_NONE, () -> show(LOOK));
-        if (simple) row(home, Glyph.PERSON, "Home screen apps", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
-        row(home, Glyph.GRID, "Shortcuts & app list", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
+        row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya Minimalist Launcher" : "Not set", def ? V_PLAIN : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
+        if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), this::openCalm);
+        else row(home, Glyph.PALETTE, "Home screen look", "Background, colours, clock, phone use, spacing", null, () -> show(LOOK));
+        if (simple) row(home, Glyph.PERSON, "Home screen apps", "The apps you name on your home screen", null, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
+        row(home, Glyph.SWAP, "Shortcut", "What swiping left and right opens", null, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
+        row(home, Glyph.GRID, "App list", "Colours, text size and the keyboard in the list of all apps", null, openHome(LauncherSettingsActivity.SEC_HOME, "list"));
 
         LinearLayout focus = group("Focus and locks");
         String held = groupsValue();
-        row(focus, Glyph.LOCK, "Focus and locks", null, held, held.isEmpty() ? V_NONE : V_TEAL,
-                openHome(LauncherSettingsActivity.SEC_FOCUS, null));
+        row(focus, Glyph.LOCK, "Focus and locks", "Pauses, locked apps, Library and Quiet mode", held, V_GREEN, openHome(LauncherSettingsActivity.SEC_FOCUS, null));
 
         LinearLayout phone = group("Alarms and phone");
         String[] al = alarmsValue();
         if (!simple) row(phone, Glyph.ALARM, "Alarms", null, al[0], Integer.parseInt(al[1]), () -> show(ALARMS));
-        row(phone, Glyph.SHIELD, "Permissions & features", null, null, V_NONE, () -> show(PERMISSIONS));
+        row(phone, Glyph.SHIELD, "Permissions", "What the app may do, and why", null, () -> show(PERMISSIONS));
 
         LinearLayout general = group("General");
-        row(general, Glyph.GLOBE, "Language", null, languageSummary(), V_PLAIN, () -> LanguageDialog.show(a, Ui.dialogTheme()));
+        row(general, Glyph.GLOBE, "Language", null, languageSummary(), () -> LanguageDialog.show(a, Ui.dialogTheme()));
         if (!simple) {
-            row(general, Glyph.WAND, "Guided walkthrough", null, null, V_NONE, a::startWalkthrough);
+            row(general, Glyph.WAND, "Guided walkthrough", "A short tour with your own screens", null, a::startWalkthrough);
             a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
         }
-        row(general, Glyph.GIFT, "Invite friends", null, "Earn Pro", V_AMBER, () -> a.startActivity(new Intent(a, InviteActivity.class)));
-        row(general, Glyph.INFO, "Feature guide", null, null, V_NONE, () -> show(GUIDE));
-        row(general, Glyph.HELP, "Help and problem report", null, null, V_NONE, () -> show(HELP));
+        row(general, Glyph.GIFT, "Invite friends", "Share your code. You and your friend get free Pro days", null, () -> a.startActivity(new Intent(a, InviteActivity.class)));
+        row(general, Glyph.INFO, "Feature guide", "Every feature in a few words", null, () -> show(GUIDE));
+        row(general, Glyph.HELP, "Help and problem report", "When something does not work", null, () -> show(HELP));
         try {
             if (Ads.wanted(a) && Ads.get().privacyOptionsRequired()) {
-                row(general, Glyph.SHIELD, "Ad privacy choices", null, null, V_NONE, () -> Ads.get().showPrivacyOptions(a));
+                row(general, Glyph.SHIELD, "Ad privacy choices", null, null, () -> Ads.get().showPrivacyOptions(a));
             }
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings ad privacy row", e);
         }
-        row(general, Glyph.MAIL, "Send feedback", null, null, V_NONE, this::feedback);
-        row(general, Glyph.STAR, "Rate Dinacharya", null, null, V_NONE, () -> RateApp.open(a));
-        row(general, Glyph.UPLOAD, "App updates", null, AppUpdate.label(a), V_PLAIN, () -> AppUpdate.checkNow(a));
-        row(general, Glyph.INFO, "About", null, null, V_NONE, () -> show(ABOUT));
+        row(general, Glyph.MAIL, "Send feedback", "By email, straight to the developer", null, this::feedback);
+        row(general, Glyph.STAR, "Rate Dinacharya", "On Google Play", null, () -> RateApp.open(a));
+        row(general, Glyph.UPLOAD, "App updates", null, AppUpdate.label(a), () -> AppUpdate.checkNow(a));
+        row(general, Glyph.INFO, "About", "Version, privacy and credits", null, () -> show(ABOUT));
+        for (LinearLayout g : groups) Kit.dressRows(g);
         a.addFooter(body);
     }
 
@@ -322,87 +344,37 @@ final class SettingsPage extends Page {
     }
 
     /**
-     * One line of a settings card: an icon, the title, a line under it or a short value on the right, and a chevron.
+     * One row of the menu: its icon in the shape of the theme, the name, and under it what is set now or what it is for.
      */
     private void row(LinearLayout parent, int icon, String title, String sub, String value, final Runnable action) {
-        row(parent, icon, title, sub, value, -1, action);
+        row(parent, icon, title, sub, value, V_PLAIN, action);
     }
 
-    /** The same with the look of the value chosen: V_PLAIN words, or a pill in the accent, green or amber. */
+    /** The same with the look of the value chosen: quiet words, or green or amber ones. */
     private void row(LinearLayout parent, int icon, String title, String sub, String value, int kind, final Runnable action) {
-        if (parent.getChildCount() > 0) {   // a hairline between two rows of a card
-            parent.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        boolean set = value != null && !value.isEmpty();
+        LinearLayout row = Kit.row(a, Kit.badge(a, icon, turn++), title, set ? value : sub, Kit.twilight() ? Kit.chevron(a) : null);
+        if (set && (kind == V_AMBER || kind == V_GREEN)) {
+            LinearLayout words = (LinearLayout) row.getChildAt(1);
+            ((TextView) words.getChildAt(1)).setTextColor(kind == V_AMBER ? Ui.AMBER : Ui.night ? 0xFF7ADB99 : 0xFF146C2E);
         }
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(a.dp(64));
-        row.setPadding(a.dp(14), a.dp(8), a.dp(12), a.dp(8));
-        row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 0, Ui.RIPPLE));
-        row.addView(badge(icon), new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
-        LinearLayout words = new LinearLayout(a);
-        words.setOrientation(LinearLayout.VERTICAL);
-        words.setPadding(a.dp(14), 0, a.dp(6), 0);
-        words.addView(Ui.label(a, title, 16, Ui.INK, Ui.look == Looks.SUNRISE));
-        if (sub != null && !sub.isEmpty() && (value == null || value.isEmpty())) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 2));   // one or the other: both do not fit
-        row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (value != null && !value.isEmpty()) {
-            if (kind < 0) kind = value.indexOf('\u00B7') < 0 && value.length() < 18 ? V_TEAL : V_PLAIN;
-            boolean pill = kind >= V_TEAL;
-            int ink = Ui.MUTED, fill = 0;
-            if (kind == V_TEAL) {
-                ink = Ui.TEAL_DARK;
-                fill = Ui.ACCENT_SOFT;
-            } else if (kind == V_GREEN) {
-                ink = Ui.night ? 0xFF5BC57F : 0xFF15803D;
-                fill = Ui.night ? 0xFF1D322B : 0xFFDCFCE7;
-            } else if (kind == V_AMBER) {
-                ink = Ui.AMBER;
-                fill = Ui.AMBER_SOFT;
-            }
-            TextView v = Ui.label(a, value, 14, ink, false);
-            if (pill) {
-                v.setPadding(a.dp(12), a.dp(5), a.dp(12), a.dp(5));
-                v.setBackground(Ui.box(a, fill, 0, 999));
-            }
-            LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            vl.rightMargin = a.dp(6);
-            row.addView(v, vl);
-        }
-        row.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
+        row.setClickable(true);
+        row.setFocusable(true);
         row.setOnClickListener(v -> run(action, title));
         parent.addView(row, Ui.wide(a, 0));
     }
 
-    /** The picture of a row on a small coloured ground: an arch in Sunrise, a circle in the others. The colour goes by the picture, so it stays the same. */
-    private View badge(int icon) {
-        Glyph g = new Glyph(a, icon, Ui.look == Looks.SUNRISE ? 0xFF3A1D33 : Ui.INK);
-        g.setPadding(a.dp(9), a.dp(9), a.dp(9), a.dp(9));
-        int hue = icon % Ui.T.kinds.length;
-        int fill = Ui.look == Looks.SUNRISE ? Ui.T.kinds[hue] : Ui.look == Looks.CLEAN ? Looks.block(Ui.T, hue) : Ui.TONAL;
-        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
-        d.setColor(fill);
-        float r = a.dp(20), foot = Ui.look == Looks.SUNRISE ? a.dp(10) : r;
-        d.setCornerRadii(new float[]{r, r, r, r, foot, foot, foot, foot});
-        g.setBackground(d);
-        return g;
-    }
-
     /** "‹ Settings" and the page title. */
     private void header(String title) {
-        if (Ui.modern) {   // Fluid Horizon: a back arrow and the title on one line
-            LinearLayout bar = new LinearLayout(a);
-            bar.setOrientation(LinearLayout.HORIZONTAL);
-            bar.setGravity(Gravity.CENTER_VERTICAL);
-            TextView arrow = Ui.label(a, "\u2190", 26, Ui.INK, false);
-            arrow.setGravity(Gravity.CENTER);
-            arrow.setContentDescription(Lang.tr("Settings"));
-            arrow.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
-            arrow.setOnClickListener(v -> show(MENU));
-            bar.addView(arrow, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
-            TextView t = Ui.label(a, title, 26, Ui.INK, true);
-            t.setPadding(a.dp(6), 0, 0, 0);
-            bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (Ui.modern) {   // a back arrow and the title on one line
+            LinearLayout bar = Kit.line(a);
+            bar.setMinimumHeight(a.dp(56));
+            LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(a.dp(48), a.dp(48));
+            al.setMarginStart(a.dp(-10));
+            bar.addView(Ui.back(a, "Settings", v -> show(MENU)), al);
+            TextView t = Ui.display(a, title, 24, Ui.INK);
+            t.setPaddingRelative(a.dp(4), 0, 0, 0);
+            bar.addView(t, Kit.grow());
             body.addView(bar, Ui.wide(a, 0));
             return;
         }
@@ -448,7 +420,7 @@ final class SettingsPage extends Page {
             a.registerPreview(preview);
         }
         if (preview.getParent() != null) ((ViewGroup) preview.getParent()).removeView(preview);
-        lookFluid(lookBox);
+        lookFluid(lookBox, r);
 
         // ---- Display: what the home screen shows, and its spacing
         LinearLayout show = Ui.modern ? quiet(displayBox, "On the home screen", 8) : Ui.section(a, displayBox, "On the home screen", null);
@@ -507,9 +479,13 @@ final class SettingsPage extends Page {
         return box;
     }
 
-    /** The Look part of Home screen look: the live preview (a band across the screen, the top of your home screen in a frame) and the theme. */
-    private void lookFluid(LinearLayout lookBox) {
-        final int edge = a.dp(PAGE_EDGE_DP);
+    /**
+     * The Look part of Home screen look, top to bottom: the live preview (a band across the screen, the top of your home screen in a frame with
+     * its name under it), Background (the looks in a row that slides sideways: the one of the theme, Simple, both Fluid Horizon looks, Day sky
+     * and Scenic), and what belongs to the chosen one: the theme, or Light and Night and the four sets of colours.
+     */
+    private void lookFluid(LinearLayout lookBox, final Routine r) {
+        final int edge = a.dp(BackgroundPicker.PAGE_EDGE_DP);
         DisplayMetrics dm = a.getResources().getDisplayMetrics();
         int pw = Math.min((int) (dm.widthPixels * 0.345f), a.dp(190));   // the frame, bezel and all
         int bezel = a.dp(4);
@@ -571,15 +547,68 @@ final class SettingsPage extends Page {
         LinearLayout.LayoutParams pdl = new LinearLayout.LayoutParams(a.dp(6), a.dp(6));
         pdl.rightMargin = a.dp(8);
         pill.addView(pdot, pdl);
-        liveCaption = Ui.label(a, themeValue(), 13, Ui.MUTED, false);
+        liveCaption = Ui.label(a, lookCaption(), 13, Ui.MUTED, false);
         pill.addView(liveCaption);
         LinearLayout.LayoutParams pillLp = Ui.wrap(a, -1);
         pillLp.gravity = Gravity.CENTER_HORIZONTAL;
         inner.addView(pill, pillLp);
 
-        LinearLayout themeCard = Ui.section(a, lookBox, "Theme", null);
-        themeCard.setPadding(0, a.dp(2), 0, a.dp(2));
-        row(themeCard, Glyph.PALETTE, "Theme", null, themeValue(), V_PLAIN, this::openThemes);
+        // ---- Background: the home screen of the theme, or one of the looks of its own
+        lookBox.addView(Ui.eyebrow(a, "Background"), Ui.wide(a, 19));
+        bgPicker = new BackgroundPicker(a, lookBox);
+        bgPicker.onChanged(this::lookChanged);
+
+        // ---- the look of the theme: which theme it is
+        themeBox = Kit.column(a);
+        lookBox.addView(themeBox, Ui.wide(a, 24));
+        LinearLayout themeRow = Kit.row(a, Kit.badge(a, Glyph.PALETTE, 0), "Theme", themeValue(), Kit.chevron(a));
+        themeRow.setClickable(true);
+        themeRow.setOnClickListener(v -> run(this::openThemes, "Theme"));
+        themeBox.addView(themeRow, Ui.wide(a, 0));
+        Kit.dressRows(themeBox);
+
+        // ---- the looks of their own: light or night, and four sets of colours
+        colourBox = Kit.column(a);
+        colourBox.setClipChildren(false);
+        lookBox.addView(colourBox, Ui.wide(a, 0));
+        colourBox.addView(Ui.eyebrow(a, "Light or night"), Ui.wide(a, 24));
+        Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"}, 40);
+        themeSeg.pick(r.theme, false);
+        themeSeg.setListener(i -> themeChosen(r, i));
+        colourBox.addView(themeSeg, Ui.wide(a, 12));
+        colourBox.addView(Ui.eyebrow(a, "Colours"), Ui.wide(a, 24));
+        swatchBox = new LinearLayout(a);
+        swatchBox.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams sbl = Ui.wide(a, 8);
+        sbl.leftMargin = -edge;
+        sbl.rightMargin = -edge;
+        colourBox.addView(swatchBox, sbl);
+        rebuildSwatches();
+        lookChanged();
+    }
+
+    /** Shows the parts of the page that belong to the look in use. */
+    private void lookChanged() {
+        if (colourBox == null || themeBox == null) return;
+        boolean theme = DayBackground.effective(a) == DaySky.THEME;
+        themeBox.setVisibility(theme ? View.VISIBLE : View.GONE);
+        colourBox.setVisibility(theme ? View.GONE : View.VISIBLE);
+        if (liveCaption != null) liveCaption.setText(lookCaption());
+    }
+
+    private void themeChosen(Routine r, int i) {
+        r.theme = i;
+        a.persist();
+        rebuildSwatches();
+        a.previewChanged();
+    }
+
+    /** Whether the older looks are in their night form now (the look page's own Light, Night and Auto). */
+    private boolean nightNow() {
+        Routine r = a.routine();
+        if (r.theme == Routine.THEME_NIGHT) return true;
+        if (r.theme == Routine.THEME_LIGHT) return false;
+        return Ui.phoneNight(a);
     }
 
     /** The frame of the preview: a bezel around the top of the home screen, open at the foot (where the caption is). */
@@ -613,6 +642,76 @@ final class SettingsPage extends Page {
     }
 
     private TextView liveCaption;
+
+    /** "Fluid Horizon · Teal · Auto": the background, the colours and the theme the preview shows. */
+    private String lookCaption() {
+        try {
+            if (DayBackground.effective(a) == DaySky.THEME) return themeValue();
+            Routine r = a.routine();
+            String mode = r.theme == Routine.THEME_NIGHT ? "Night" : r.theme == Routine.THEME_LIGHT ? "Light" : "Auto";
+            return Lang.tr(DaySky.NAMES[DayBackground.effective(a)]) + " \u00B7 " + Lang.tr(Routine.PALETTE_NAMES[r.palette]) + " \u00B7 " + Lang.tr(mode);
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
+    private GradientDrawable ring(int fill, int stroke, float radiusDp, float strokeDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(fill);
+        g.setCornerRadius(a.dp(radiusDp));
+        g.setStroke(a.dp(strokeDp), stroke);
+        return g;
+    }
+
+    /** Applies a set of colours: saves it and redraws the swatches and everything that shows the day. */
+    private void choosePalette(Routine r, int id) {
+        r.palette = id;
+        a.persist();
+        rebuildSwatches();
+        a.routineChanged();
+    }
+
+    private void rebuildSwatches() {
+        if (swatchBox == null) return;
+        if (bgPicker != null) bgPicker.reload();   // Day sky and Scenic take the colours and the Light or Night setting
+        swatchBox.removeAllViews();
+        final Routine r = a.routine();
+        boolean night = nightNow();
+        if (liveCaption != null) liveCaption.setText(lookCaption());
+        // round swatches of 44dp: the picked one ringed in teal, "PRO" under the ones that need it
+            for (int i = 0; i < Routine.PALETTE_NAMES.length; i++) {
+                final int id = i;
+                int[] c = PosterRenderer.swatch(i, night);
+                boolean sel = r.palette == i;
+                LinearLayout cell = new LinearLayout(a);
+                cell.setOrientation(LinearLayout.VERTICAL);
+                cell.setGravity(Gravity.CENTER_HORIZONTAL);
+                cell.setPadding(0, a.dp(4), 0, a.dp(2));
+                android.widget.FrameLayout disc = new android.widget.FrameLayout(a);
+                disc.setBackground(sel ? ring(0, Ui.TEAL_DARK, 28, 2f) : ring(0, 0, 28, 0));
+                disc.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
+                View dotv = new View(a);
+                dotv.setBackground(Ui.box(a, c[2], 0, 22));
+                disc.addView(dotv, new android.widget.FrameLayout.LayoutParams(a.dp(44), a.dp(44)));
+                if (sel) {
+                    Glyph tick = new Glyph(a, Glyph.CHECK, 0xFFFFFFFF);
+                    android.widget.FrameLayout.LayoutParams tl = new android.widget.FrameLayout.LayoutParams(a.dp(22), a.dp(22));
+                    tl.gravity = Gravity.CENTER;
+                    disc.addView(tick, tl);
+                }
+                cell.addView(disc, new LinearLayout.LayoutParams(a.dp(56), a.dp(56)));
+                cell.addView(Ui.label(a, Routine.PALETTE_NAMES[i], 13, sel ? Ui.TEAL_DARK : Ui.INK, sel), Ui.wrap(a, 6));
+                boolean locked = !Pro.hasLook(a, id) && !sel;
+                if (locked) cell.addView(Ui.proPill(a), Ui.wrap(a, 4));
+                cell.setContentDescription(Routine.PALETTE_NAMES[i] + " colours" + (sel ? ", selected" : locked ? ", needs Pro" : ""));
+                cell.setOnClickListener(v -> {
+                    if (r.palette == id) return;
+                    if (id > 0 && !a.requirePro(DayPass.lookItem(id), "The " + Routine.PALETTE_NAMES[id] + " colours", () -> choosePalette(r, id))) return;
+                    choosePalette(r, id);
+                });
+                swatchBox.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+    }
 
     private void addSlider(LinearLayout card, final String name, int value, final boolean top) {
         final TextView t = Ui.label(a, name + ": " + value + "%", 14, Ui.INK, false);
@@ -666,38 +765,61 @@ final class SettingsPage extends Page {
     /** The card at the top of the Settings menu. */
     private void proCard() {
         boolean owned = Pro.isPro(a);
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(a.dp(18), a.dp(16), a.dp(14), a.dp(16));
-        card.setBackground(owned ? Ui.box(a, Ui.SURFACE, 0, Ui.cardRadius()) : Ui.accent(a, Ui.cardRadius()));
-        LinearLayout words = new LinearLayout(a);
-        words.setOrientation(LinearLayout.VERTICAL);
-        int ink = owned ? Ui.INK : Ui.onAccent();
-        int soft = owned ? Ui.MUTED : (Ui.onAccent() & 0x00FFFFFF) | 0xE6000000;
-        words.addView(Ui.label(a, owned ? "Dinacharya Pro \u2713" : "Dinacharya Pro", 18, ink, true));
         String pass = owned ? "" : VideoPass.line(a);
-        words.addView(Ui.label(a, owned ? "Thank you for supporting the app."
-                : Ui.modern && pass.isEmpty() ? "Goals, unlimited locks, themes & no ads"
-                : !pass.isEmpty() ? pass
-                : VideoPass.offered(a)
-                ? "No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, themes. Or watch " + VideoProgress.NEED + " short videos for a free day of Pro"
-                : "No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, themes", 13, soft, false), Ui.wide(a, 3));
-        card.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (Ui.modern && !owned) {   // Fluid Horizon: the star, and a white "See Pro" pill
-            Glyph star = new Glyph(a, Glyph.CROWN, Ui.onAccent());
-            card.addView(star, 0, new LinearLayout.LayoutParams(a.dp(34), a.dp(34)));
-            words.setPadding(a.dp(14), 0, a.dp(8), 0);
-            TextView see = Ui.label(a, "See Pro \u203A", 14, Ui.T.hero, true);
-            see.setGravity(Gravity.CENTER);
-            see.setPadding(a.dp(14), a.dp(9), a.dp(14), a.dp(9));
-            see.setBackground(Ui.box(a, Ui.onAccent(), 0, 20));
-            card.addView(see, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        } else {
-            card.addView(new Glyph(a, Glyph.CHEVRON, owned ? Ui.MUTED : Ui.onAccent()), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
+        String line = owned ? "Thank you for supporting the app." : pass.isEmpty() ? "Goals, unlimited locks, themes & no ads" : pass;
+        View card;
+        if (Kit.clean()) {   // a row like the others, with a blue star
+            LinearLayout box = Kit.column(a);
+            LinearLayout r = Kit.row(a, Kit.badge(a, Glyph.STAR, Ui.night ? 0xFFA9C7FF : 0xFF0B57D0, Ui.night ? 0xFF00315F : 0xFFFFFFFF), "Dinacharya Pro", line, null);
+            box.addView(r, Ui.wide(a, 0));
+            Kit.dressRows(box);
+            r.setOnClickListener(v -> a.openPro());
+            body.addView(box, Ui.wide(a, 20));
+            return;
         }
+        if (Kit.sunrise()) {   // an orange card with a sun coming up in its corner
+            android.widget.FrameLayout sun = new android.widget.FrameLayout(a);
+            sun.setBackground(Kit.corners(a, 0xFFF2A65A, 28, 28, 28, 28));
+            sun.setClipToOutline(true);
+            sun.setMinimumHeight(a.dp(124));
+            View disc = new View(a);
+            disc.setBackground(Ui.box(a, 0xFFFFD98A, 0, 75));
+            android.widget.FrameLayout.LayoutParams dl = new android.widget.FrameLayout.LayoutParams(a.dp(150), a.dp(150), Gravity.BOTTOM | Gravity.END);
+            dl.setMarginEnd(a.dp(-24));
+            dl.bottomMargin = a.dp(-54);
+            sun.addView(disc, dl);
+            LinearLayout words = Kit.column(a);
+            words.setPaddingRelative(a.dp(20), a.dp(20), a.dp(132), a.dp(20));
+            TextView t = Ui.label(a, "Dinacharya Pro", 20, 0xFF3A1D33, true);
+            t.setTypeface(LookStore.strong(Ui.look));
+            words.addView(t, Ui.wide(a, 0));
+            words.addView(Ui.label(a, line, 15, 0xFF3A1D33, false), Ui.wide(a, 0));
+            sun.addView(words, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            card = sun;
+        } else {   // an amber card with a round star
+            int fill = Ui.night ? 0xFF5F4100 : 0xFFFFDEA6, ink = Ui.night ? 0xFFFFDEA6 : 0xFF281900, star = Ui.night ? 0xFFF2BF5B : 0xFF805600;
+            LinearLayout h = Kit.hero(a, fill);
+            LinearLayout top = Kit.line(a);
+            View orb = Kit.orb(a, Glyph.SPARK, star, fill, 56);
+            LinearLayout.LayoutParams ol = (LinearLayout.LayoutParams) orb.getLayoutParams();
+            ol.setMargins(a.dp(-6), a.dp(-6), a.dp(-6), a.dp(-6));
+            top.addView(orb, ol);
+            LinearLayout words = Kit.column(a);
+            words.addView(Ui.label(a, "Dinacharya Pro", 16, ink, true), Ui.wide(a, 0));
+            words.addView(Ui.label(a, line, 14, ink, false), Ui.wide(a, 0));
+            LinearLayout.LayoutParams wl = Kit.grow();
+            wl.setMarginStart(a.dp(22));
+            top.addView(words, wl);
+            top.addView(new Glyph(a, owned ? Glyph.CHECK : Glyph.CHEVRON, ink), Kit.start(a, a.dp(24), a.dp(24), 8));
+            h.addView(top, Ui.wide(a, 0));
+            card = h;
+        }
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setContentDescription(Lang.tr("Dinacharya Pro"));
         card.setOnClickListener(v -> a.openPro());
-        body.addView(card, Ui.wide(a, 16));
+        body.addView(card, Ui.wide(a, Kit.sunrise() ? 16 : 12));
+        if (Kit.sunrise()) body.addView(new View(a), Ui.lp(a, 1, a.dp(14), 0));
     }
 
     // ------------------------------------------------------------------ alarms

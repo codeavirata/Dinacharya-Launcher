@@ -107,8 +107,8 @@ public class WalkStepsTest {
             }
         }
         ok("every anchor is on the screen its step names", marked);
-        ok("the routine marks the grip and the alarm of its first slot in both slot layouts",
-                count(routine, "a.mark(\"grip\"") == 2 && count(routine, "a.mark(\"alarm\"") == 2);
+        ok("the routine marks its first slot for holding it and for its alarm",
+                count(routine, "a.mark(\"grip\"") == 1 && count(routine, "a.mark(\"alarm\"") == 1);
 
         // the way in, and the old ways gone
         ok("Settings has one row that starts it", settings.contains("\"Guided walkthrough\"") && settings.contains("a::startWalkthrough")

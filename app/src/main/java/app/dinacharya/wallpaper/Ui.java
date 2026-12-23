@@ -93,6 +93,11 @@ final class Ui {
         return LookStore.head(look);
     }
 
+    /** The typeface of ordinary words in the theme in use. */
+    static Typeface words(boolean medium) {
+        return LookStore.words(look, medium);
+    }
+
     /** The pill of a main call to action (Back up now, Get started, Start my day). */
     static Button cta(Context c, String text, View.OnClickListener click) {
         Button b = button(c, text, true, click);
@@ -163,8 +168,8 @@ final class Ui {
             w.setStatusBarColor(0);
             w.setNavigationBarColor(0);
             Insets.bars(a, !isNight);
-            // once more when the screen is up: the system theme of a screen may set its own icons after this
-            w.getDecorView().post(() -> Insets.bars(a, !night));
+            // the theme sets the icons once more when the window is shown; a page dressed in the other colours says it again after that
+            w.getDecorView().post(() -> Insets.bars(a, !isNight));
         } catch (RuntimeException ignored) {
             // the screen keeps the theme's own background
         }
@@ -174,16 +179,16 @@ final class Ui {
         screen(a, Glass.night(r));
     }
 
-    /** The ground of a whole screen: the colour of the theme with a quiet light at the top (Clean is flat). */
+    /** The ground of a whole screen: the colour of the theme; Twilight has a teal light at the top with three faint rings in it. */
     static Drawable ground(Context c, boolean isNight) {
         Looks.Tok k = Looks.tok(look, isNight);
         Drawable flat = new android.graphics.drawable.ColorDrawable(k.bg);
-        if (k.glow == k.bg) return flat;
+        if (k.glow == k.bg || look == Looks.SUNRISE) return flat;   // Sunrise and Clean are flat; Twilight has its light and rings
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{k.glow, DaySky.mix(k.glow, k.bg, 0.6f), k.bg});
         g.setGradientType(GradientDrawable.RADIAL_GRADIENT);
         g.setGradientCenter(0.5f, 0f);
         g.setGradientRadius(c.getResources().getDisplayMetrics().heightPixels * 0.55f);
-        return new android.graphics.drawable.LayerDrawable(new Drawable[]{flat, g});
+        return new android.graphics.drawable.LayerDrawable(new Drawable[]{flat, g, new Kit.Rings(c, k.accent, 130, 0.16f, 0.10f, 0.06f)});
     }
 
     /** The style of the dialogs for the mode: frosted glass, dark at night and light by day. */
@@ -220,7 +225,7 @@ final class Ui {
 
     static GradientDrawable box(Context c, int fill, int stroke, float radiusDp) {
         GradientDrawable g = new GradientDrawable();
-        if (stroke == 0 && radiusDp >= 10 && (fill == SURFACE || fill == SOFT)) stroke = EDGE;   // a piece of glass has a bright edge
+        if (fill == SURFACE && stroke == EDGE) stroke = 0;   // a card of the themes is a plain piece, with no line round it
         g.setColor(fill);
         g.setCornerRadius(dp(c, radiusDp));
         if (stroke != 0) g.setStroke(dp(c, 1), stroke);
@@ -253,8 +258,38 @@ final class Ui {
         t.setText(text);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
-        if (bold) t.setTypeface(sp >= 17 && look == Looks.SUNRISE ? head() : Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(words(bold));
         t.setFontFeatureSettings("tnum");   // digits of one width: a clock, a countdown or a percentage does not jitter as it changes
+        return t;
+    }
+
+    /** A button answers a touch by going in a little and coming back (still, when the phone's animations are off). */
+    static void springy(View v) {
+        android.animation.StateListAnimator s = new android.animation.StateListAnimator();
+        s.addState(new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled}, scaleTo(0.97f, 90));
+        s.addState(new int[]{}, scaleTo(1f, 175));
+        v.setStateListAnimator(s);
+    }
+
+    private static android.animation.Animator scaleTo(float to, long ms) {
+        android.animation.ObjectAnimator a = android.animation.ObjectAnimator.ofPropertyValuesHolder((Object) null,
+                android.animation.PropertyValuesHolder.ofFloat("scaleX", to), android.animation.PropertyValuesHolder.ofFloat("scaleY", to));
+        a.setDuration(ms);
+        a.setInterpolator(new android.view.animation.PathInterpolator(0.24f, 1f, 0.4f, 1f));
+        return a;
+    }
+
+    /** The way back at the start of a page's title: a drawn arrow in a 48dp round place, in line with the title. */
+    static TextView back(Context c, String says, View.OnClickListener click) {
+        TextView t = new TextView(c);
+        int in = dp(c, 12);
+        t.setBackground(new RippleDrawable(ColorStateList.valueOf(RIPPLE),
+                new android.graphics.drawable.InsetDrawable(Glyph.drawable(c, Glyph.BACK, INK, dp(c, 24)), in), box(c, 0xFFFFFFFF, 0, 24)));
+        if (c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) t.setScaleX(-1f);
+        t.setContentDescription(Lang.tr(says));
+        t.setClickable(true);
+        t.setFocusable(true);
+        t.setOnClickListener(click);
         return t;
     }
 
@@ -264,10 +299,10 @@ final class Ui {
         b.setAllCaps(false);
         b.setText(text);
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        b.setTypeface(words(true));
         b.setTextColor(primary ? BTN_INK : INK);
         b.setBackground(primary ? pressable(c, BTN, 0, 26, DaySky.alpha(BTN_INK, 0.24f)) : pressable(c, TONAL, 0, 24, RIPPLE));
-        b.setStateListAnimator(null);
+        springy(b);
         b.setMinHeight(dp(c, primary ? 52 : 48));
         b.setMinimumHeight(dp(c, primary ? 52 : 48));
         b.setPadding(dp(c, 18), dp(c, 12), dp(c, 18), dp(c, 12));
@@ -284,14 +319,14 @@ final class Ui {
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setTextColor(color);
         b.setGravity(Gravity.CENTER);
-        b.setBackground(pressable(c, SOFT, EDGE, 20, RIPPLE));
+        b.setBackground(pressable(c, SOFT, EDGE, 22, RIPPLE));
         b.setStateListAnimator(null);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
         b.setMinHeight(0);
         b.setMinimumHeight(0);
         b.setPadding(0, 0, 0, 0);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(c, 40), dp(c, 40));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(c, 44), dp(c, 44));
         p.leftMargin = dp(c, 6);
         b.setLayoutParams(p);
         b.setOnClickListener(click);
@@ -313,7 +348,7 @@ final class Ui {
     }
 
     static TextView eyebrow(Context c, String text) {
-        return label(c, text, 14, look == Looks.SUNRISE ? INK : TEAL_DARK, true);
+        return label(c, text, 14, look == Looks.SUNRISE ? MUTED : TEAL_DARK, true);
     }
 
     /**
@@ -324,11 +359,11 @@ final class Ui {
         boolean outside = modern && (title == null || title.isEmpty());   // Fluid Horizon: the small label sits above the card
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 16), dp(c, outside ? 12 : 18), dp(c, outside ? 6 : 18));
+        card.setPadding(dp(c, outside ? 12 : 20), dp(c, outside ? 8 : 16), dp(c, outside ? 12 : 20), dp(c, outside ? 8 : 20));
         if (outside) {
             TextView above = eyebrow(c, eyebrow);
             above.setPadding(dp(c, 4), 0, 0, 0);
-            page.addView(above, wide(c, 22));
+            page.addView(above, wide(c, 24));
             card.setBackground(box(c, SURFACE, 0, cardRadius()));
             animateChangesLater(card);
             page.addView(card, wide(c, 8));
@@ -338,7 +373,7 @@ final class Ui {
         animateChangesLater(card);
         card.addView(eyebrow(c, eyebrow));
         if (title != null && !title.isEmpty()) card.addView(label(c, title, modern ? 18 : 20, INK, true), wide(c, 4));
-        page.addView(card, wide(c, 16));
+        page.addView(card, wide(c, 12));
         return card;
     }
 
@@ -353,7 +388,7 @@ final class Ui {
 
     /** The small "PRO" mark that goes beside the name of something that needs Pro. */
     static TextView proPill(Context c) {
-        TextView t = label(c, "PRO", 10, AMBER, true);
+        TextView t = label(c, "PRO", 11, AMBER, true);
         t.setPadding(dp(c, 6), dp(c, 1), dp(c, 6), dp(c, 1));
         t.setBackground(box(c, AMBER_SOFT, 0, 8));
         return t;
@@ -385,6 +420,7 @@ final class Ui {
         s.setText(text);
         s.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         s.setTextColor(INK);
+        s.setTypeface(words(false));
         s.setChecked(on);
         s.setMinHeight(dp(c, 48));
         s.setMinimumHeight(dp(c, 48));
@@ -393,11 +429,53 @@ final class Ui {
         return s;
     }
 
-    /** Draws a switch as glass: an accent track with a white thumb when it is on, a quiet track with a soft thumb when it is off. */
+    /** Draws a switch so that both its places can be told at a glance: a filled track when it is on, an outlined one when it is off. */
     static void glassSwitch(Switch s) {
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        s.setThumbTintList(new ColorStateList(states, new int[]{ON_FILL, night ? MUTED : 0xFFFFFFFF}));
-        s.setTrackTintList(new ColorStateList(states, new int[]{TEAL, DaySky.alpha(INK, 0.3f)}));
+        dressSwitch(s, TEAL, ON_FILL, MUTED);
+    }
+
+    /** The same in given colours: the track that is on, the thumb on it, and the outline and thumb of one that is off. */
+    static void dressSwitch(Switch s, int on, int onThumb, int off) {
+        Context c = s.getContext();
+        android.graphics.drawable.StateListDrawable track = new android.graphics.drawable.StateListDrawable();
+        track.addState(new int[]{android.R.attr.state_checked}, trackOf(c, on, 0));
+        track.addState(new int[]{}, trackOf(c, 0, off));
+        android.graphics.drawable.StateListDrawable thumb = new android.graphics.drawable.StateListDrawable();
+        thumb.addState(new int[]{android.R.attr.state_checked}, thumbOf(c, onThumb, 20, true));
+        thumb.addState(new int[]{}, thumbOf(c, off, 14, false));
+        s.setThumbTintList(null);
+        s.setTrackTintList(null);
+        s.setTrackDrawable(track);
+        s.setThumbDrawable(thumb);
+        s.setThumbTextPadding(0);
+        s.setSwitchMinWidth(dp(c, 52));
+        s.setSplitTrack(false);
+        s.setShowText(false);
+    }
+
+    private static Drawable trackOf(Context c, int fill, int line) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(fill);
+        g.setCornerRadius(dp(c, 15));
+        if (line != 0) g.setStroke(dp(c, 2), line);
+        g.setSize(dp(c, 52), dp(c, 30));
+        return g;
+    }
+
+    /**
+     * A round thumb of {@code sizeDp}, in the half of the track (26dp) the switch gives it. It stands {@code (30 - size) / 2} from the end it
+     * rests at, the same as from the top and the bottom, so it sits in the round end of the track.
+     */
+    private static Drawable thumbOf(Context c, int color, int sizeDp, boolean atEnd) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(color);
+        int size = dp(c, sizeDp), rest = dp(c, (30 - sizeDp) / 2f), other = Math.max(0, dp(c, 26) - size - rest);
+        g.setSize(size, size);
+        boolean right = atEnd != (c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL);
+        android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new Drawable[]{g});
+        l.setLayerInset(0, right ? other : rest, rest, right ? rest : other, rest);
+        return l;
     }
 
     /**

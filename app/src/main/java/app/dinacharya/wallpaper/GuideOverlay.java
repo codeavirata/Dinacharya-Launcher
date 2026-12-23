@@ -140,8 +140,7 @@ final class GuideOverlay extends FrameLayout {
         addView(coach, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         card = new TipCard(activity, look);
-        eyebrow = text(12, look.accent, true);
-        eyebrow.setLetterSpacing(0.1f);
+        eyebrow = text(13, look.accent, true);
         eyebrow.setFontFeatureSettings("tnum");
         card.addView(eyebrow);
         title = text(18, look.ink, true);
@@ -275,7 +274,7 @@ final class GuideOverlay extends FrameLayout {
         }
         step = at;
         final int mine = ++gen;
-        eyebrow.setText(Lang.tr("Step " + (step + 1) + " of " + WalkSteps.count()).toUpperCase(Locale.ROOT));
+        eyebrow.setText(Lang.tr("Step " + (step + 1) + " of " + WalkSteps.count()));
         title.setText(Lang.tr(s.title));
         body.setText(Lang.tr(s.body));
         back.setVisibility(WalkSteps.first(step) ? GONE : VISIBLE);

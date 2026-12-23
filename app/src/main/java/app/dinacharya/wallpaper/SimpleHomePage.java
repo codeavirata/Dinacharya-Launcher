@@ -30,7 +30,7 @@ final class SimpleHomePage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        TextView title = Ui.display(a, "Your calm home", Ui.modern ? 26 : 30, Ui.INK);
+        TextView title = Ui.display(a, "Your calm home", 28, Ui.INK);
         body.addView(title);
         body.addView(Ui.label(a, AppMode.about(AppMode.SIMPLE), 14, Ui.MUTED, false), Ui.wide(a, 2));
 

@@ -25,6 +25,7 @@ public class App extends Application {
         }
         LookStore.loadType(this);
         LookStore.begin(this);   // once: which theme an older version becomes
+        FluidDefault.apply(this);   // once: home screen looks saved by the oldest versions become Fluid Horizon
         try {
             Ui.nightNow(this);   // which theme is in use, before any screen is built
         } catch (RuntimeException e) {

@@ -117,6 +117,13 @@ abstract class Page {
     void hidden() {
     }
 
+    /** The "?" at the end of a page's title, which says what the page is for; null when there is nothing to say. */
+    protected View helpAction(final String page) {
+        final String help = helpText();
+        if (help == null || help.isEmpty()) return null;
+        return Kit.action(a, Glyph.HELP, "What is this?", v -> new DBuilder(a).setTitle(page).setMessage(help).setPositiveButton("Got it", null).show());
+    }
+
     /** A big page title with a smaller line under it. */
     protected void title(String big, String small) {
         final String help = Ui.modern ? helpText() : null;
@@ -128,9 +135,9 @@ abstract class Page {
             Glyph q = new Glyph(a, Glyph.HELP, Ui.MUTED);
             q.setContentDescription(Lang.tr("What is this?"));
             q.setBackground(Ui.pressable(a, 0x00000000, 0, 22, Ui.RIPPLE));
-            q.setPadding(a.dp(6), a.dp(6), a.dp(6), a.dp(6));
+            q.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
             q.setOnClickListener(v -> new DBuilder(a).setTitle(big).setMessage(help).setPositiveButton("Got it", null).show());
-            row.addView(q, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
+            row.addView(q, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
             body.addView(row);
             if (small != null && !small.isEmpty()) body.addView(Ui.label(a, small, 14, Ui.MUTED, false), Ui.wide(a, 2));
             return;

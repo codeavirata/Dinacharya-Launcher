@@ -68,20 +68,13 @@ public class LauncherSettingsActivity extends LangActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
 
-        TextView back = Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
+        TextView back = Ui.modern ? Ui.back(this, "Back", v -> goBack()) : Ui.label(this, "‹  Back", 15, Ui.TEAL_DARK, true);
         TextView title = Ui.label(this, section == SEC_FOCUS ? "Focus and locks" : "Home screen", Ui.modern ? 26 : 22, Ui.INK, true);
         if (Ui.modern) {   // Fluid Horizon: a back arrow, the title, and a "?" in one row
             LinearLayout bar = new LinearLayout(this);
             bar.setOrientation(LinearLayout.HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
             bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 6));
-            back.setText("\u2190");
-            back.setTextSize(26);
-            back.setTextColor(Ui.INK);
-            back.setTypeface(android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL));
-            back.setGravity(Gravity.CENTER);
-            back.setBackground(Ui.pressable(this, 0x00000000, 0, 22, Ui.RIPPLE));
-            back.setOnClickListener(v -> goBack());
             bar.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
             title.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
             bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -89,13 +82,13 @@ public class LauncherSettingsActivity extends LangActivity {
                 Glyph q = new Glyph(this, Glyph.HELP, Ui.MUTED);
                 q.setContentDescription(Lang.tr("What is this?"));
                 q.setBackground(Ui.pressable(this, 0x00000000, 0, 22, Ui.RIPPLE));
-                q.setPadding(Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6));
+                q.setPadding(Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
                 q.setOnClickListener(v -> new DBuilder(this, Ui.dialogTheme()).setTitle("Focus and locks")
                         .setMessage("Decide which apps can interrupt your day. An app pause makes you wait a moment before an app opens. "
                                 + "A locked group closes a set of apps for the hours you choose. Library and Quiet mode keep the phone calm, "
                                 + "and phone use in slots shows when you pick the phone up during a slot.")
                         .setPositiveButton("Got it", null).show());
-                bar.addView(q, new LinearLayout.LayoutParams(Ui.dp(this, 42), Ui.dp(this, 42)));
+                bar.addView(q, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
             }
             root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } else {
@@ -446,7 +439,7 @@ public class LauncherSettingsActivity extends LangActivity {
         t.addView(Ui.label(this, title, 15, Ui.INK, true), Ui.wrap(this, 10));
         TextView words = Ui.label(this, about, 12, Ui.MUTED, false);
         t.addView(words, Ui.wide(this, 2));
-        TextView state = Ui.label(this, chip, 11, "Pro".equals(chip) ? Ui.AMBER : Ui.TEAL_DARK, true);
+        TextView state = Ui.label(this, chip, 12, "Pro".equals(chip) ? Ui.AMBER : Ui.TEAL_DARK, true);
         state.setPadding(Ui.dp(this, 8), Ui.dp(this, 3), Ui.dp(this, 8), Ui.dp(this, 3));
         state.setBackground(Ui.box(this, "Pro".equals(chip) ? Ui.AMBER_SOFT : Ui.TONAL, 0, 10));
         t.addView(state, Ui.wrap(this, 10));
@@ -683,8 +676,16 @@ public class LauncherSettingsActivity extends LangActivity {
     }
 
     private void lookCard() {
-        LinearLayout c = card("list", "App list", "Text size and the keyboard in the list of all apps").body;
-        addRow(c, Ui.label(this, "Text size in the list of all apps", 14, Ui.MUTED, true), 4);
+        LinearLayout c = card("list", "App list", "Colours, text size and the keyboard in the list of all apps").body;
+        addRow(c, Ui.label(this, "Colours of the list of all apps and the pause screen", 14, Ui.MUTED, true), 4);
+        Segmented theme = new Segmented(this, LauncherConfig.THEME_NAMES);
+        theme.pick(cfg.theme, false);
+        theme.setListener(i -> {
+            cfg.theme = i;
+            save();
+        });
+        addRow(c, theme, 4);
+        addRow(c, Ui.label(this, "Text size in the list of all apps", 14, Ui.MUTED, true), 12);
         Segmented size = new Segmented(this, LauncherConfig.SIZE_NAMES);
         size.pick(cfg.size, false);
         size.setListener(i -> {

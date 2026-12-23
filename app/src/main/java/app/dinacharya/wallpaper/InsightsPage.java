@@ -57,7 +57,10 @@ final class InsightsPage extends Page {
 
     @Override
     void build(LinearLayout body) {
-        title("Insights", Ui.modern ? null : "How your days are going");
+        // Sunrise: the score itself is the head of the page, on a large sun. The others have the name of the page.
+        sunBox = Kit.column(a);
+        if (Kit.sunrise()) body.addView(sunBox, Ui.wide(a, 0));
+        else body.addView(Kit.head(a, Glyph.CHART, "Insights", Kit.twilight() ? "How your days are going" : null, helpAction("Insights")).view, Ui.wide(a, 0));
         final LinearLayout live = new LinearLayout(a);
         live.setOrientation(LinearLayout.VERTICAL);
         final LinearLayout analyticsWrap = new LinearLayout(a);
@@ -65,17 +68,22 @@ final class InsightsPage extends Page {
         final LinearLayout reportsWrap = new LinearLayout(a);
         reportsWrap.setOrientation(LinearLayout.VERTICAL);
         if (Ui.modern) {   // "Today so far", "Analytics" (the charts) and "Reports" (the saved days) as three tabs under the title
-            Segmented tabs = new Segmented(a, new String[]{"Today so far", "Analytics", "Reports"});
+            Kit.Tabs tabs = new Kit.Tabs(a, new String[]{"Today so far", "Analytics", "Reports"});
             tabs.setListener(i -> {
                 live.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
                 analyticsWrap.setVisibility(i == 1 ? View.VISIBLE : View.GONE);
                 reportsWrap.setVisibility(i == 2 ? View.VISIBLE : View.GONE);
             });
-            body.addView(tabs, Ui.wide(a, 14));
+            LinearLayout.LayoutParams tl = Ui.wide(a, Kit.sunrise() ? 40 : 0);
+            if (!Kit.sunrise()) {   // the line under the tabs runs from edge to edge
+                tl.leftMargin = -a.dp(16);
+                tl.rightMargin = -a.dp(16);
+            }
+            body.addView(tabs, tl);
             tabs.pick(0, false);
             analyticsWrap.setVisibility(View.GONE);
             reportsWrap.setVisibility(View.GONE);
-            body.addView(live, Ui.wide(a, 12));
+            body.addView(live, Ui.wide(a, Kit.sunrise() ? 12 : 16));
             body.addView(analyticsWrap, Ui.wide(a, 0));
             body.addView(reportsWrap, Ui.wide(a, 0));
         }
@@ -154,46 +162,14 @@ final class InsightsPage extends Page {
 
         // Today so far: the score, and where the time went.
         if (Ui.modern) {
-            fluidScoreCard(today);
-            addTimeRingFluid(m, lines);
-            goalsBox.addView(goalsCard(a, lines, streaks, "Daily goals", addGoalButton()), Ui.wide(a, 12));
-            addGoalList((LinearLayout) goalsBox.getChildAt(0), m);
+            showScore(today);
+            showTime(m, lines);
+            showGoals(m, lines, streaks);
+            showParts(today);
             addSlots(today, m);
             addPhone(today, m);
             showOtherTypes(lines);
-            return;
         }
-        LinearLayout card = Ui.section(a, todayBox, "Today so far", null);
-        a.mark("today", card);   // for the guided walkthrough
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView big = Ui.label(a, today.score >= 0 ? String.valueOf(today.score) : "–", 44, scoreColor(today.score), true);
-        row.addView(big, new LinearLayout.LayoutParams(a.dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout parts = new LinearLayout(a);
-        parts.setOrientation(LinearLayout.VERTICAL);
-        parts.addView(Ui.label(a, Analyzer.grade(today.score), 16, Ui.INK, true));
-        parts.addView(Ui.label(a, part("Plan kept", today.planKept) + "   " + part("Focus", today.focus) + "   " + part("Sleep", today.sleep),
-                13, Ui.MUTED, false), Ui.wide(a, 4));
-        row.addView(parts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        card.addView(row, Ui.wide(a, 8));
-        if (today.phoneKnown) {
-            card.addView(a.note("Phone so far: " + Routine.formatDuration((int) (today.phoneMs / 60000L))), Ui.wide(a, 6));
-        }
-        addTimeRing(card, m, lines);
-
-        // Goals.
-        goalsBox.addView(goalsCard(a, lines, streaks, "Daily goals", addGoalButton()), Ui.wide(a, 16));
-        LinearLayout gc = (LinearLayout) goalsBox.getChildAt(0);
-        addGoalList(gc, m);
-
-        // Every slot so far, with the apps used in it.
-        addSlots(today, m);
-
-        // Phone use.
-        addPhone(today, m);
-
-        showOtherTypes(lines);
     }
 
     /** The types with no goal of their own: one bar each, in a card that opens. */
@@ -208,60 +184,69 @@ final class InsightsPage extends Page {
         }
     }
 
-    /** The Daily Score card of Fluid Horizon: the arc on the left, the three marks that make the score on the right. */
-    private void fluidScoreCard(DayReport today) {
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
-        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
+    /** Where the score stands in Sunrise: over the tabs, on the sun (see {@link MainActivity#sunSky}). */
+    private LinearLayout sunBox;
+
+    private TextView centred(String words, float sp, int color, boolean bold) {
+        TextView t = Ui.label(a, words, sp, color, bold);
+        t.setGravity(Gravity.CENTER);
+        return t;
+    }
+
+    /** The score of the day so far. Sunrise: large on the sun at the top of the page. Clean: a card with large blue digits. Twilight: a ring and a word. */
+    private void showScore(DayReport today) {
+        String score = today.score < 0 ? "\u2013" : String.valueOf(today.score);
+        String grade = today.score < 0 ? "" : Lang.tr(Analyzer.grade(today.score));
+        String said = Lang.tr("Day score") + " " + (today.score < 0 ? "-" : today.score) + (grade.isEmpty() ? "" : ", " + grade);
+        if (Kit.sunrise()) {
+            sunBox.removeAllViews();
+            int ink = 0xFF3A1D33;   // it stands on the sun, by day and by night
+            sunBox.addView(centred("Today so far", 15, ink, true), Ui.wide(a, 0));
+            TextView big = centred(score, 92, ink, true);
+            big.setLetterSpacing(-0.055f);
+            big.setIncludeFontPadding(false);
+            big.setContentDescription(said);
+            sunBox.addView(big, Ui.wide(a, 0));
+            sunBox.addView(centred(grade, 18, ink, true), Ui.wide(a, 0));
+            a.mark("today", sunBox);   // for the guided walkthrough
+            a.sunSky(true);
+            return;
+        }
+        LinearLayout card = Kit.twilight() ? Kit.hero(a, Ui.SURFACE) : Kit.card(a);
         a.mark("today", card);   // for the guided walkthrough
-        card.addView(Ui.label(a, "Daily Score", 16, Ui.INK, true));
-        String date = java.time.LocalDate.now(Store.zone()).format(java.time.format.DateTimeFormatter.ofPattern("EEE, d MMM", Lang.locale()));
-        card.addView(Ui.label(a, (today.score >= 0 ? Lang.tr(Analyzer.grade(today.score)) + "  \u00B7  " : "") + date,
-                13, Ui.MUTED, false), Ui.wide(a, 2));
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout left = new LinearLayout(a);
-        left.setOrientation(LinearLayout.VERTICAL);
-        left.setGravity(Gravity.CENTER_HORIZONTAL);
-        // the score itself: a sun in Sunrise, plain large digits in Clean, a ring in Twilight
-        if (Ui.look == Looks.TWILIGHT) {
-            left.addView(new ScoreGauge(a, today.score, scoreColor(today.score), 116), new LinearLayout.LayoutParams(a.dp(116), a.dp(116)));
+        LinearLayout row = Kit.line(a);
+        LinearLayout words = Kit.column(a);
+        if (Kit.clean()) {
+            words.addView(Ui.label(a, grade.isEmpty() ? "Today so far" : grade, 24, Ui.INK, false), Ui.wide(a, 0));
+            words.addView(Ui.label(a, part(Lang.tr("Plan kept"), today.planKept), 14, Ui.MUTED, false), Ui.wide(a, 0));
+            row.addView(words, Kit.grow());
+            TextView big = Ui.label(a, score, 57, Ui.TEAL_DARK, false);
+            big.setIncludeFontPadding(false);
+            big.setContentDescription(said);
+            row.addView(big);
         } else {
-            TextView big = Ui.display(a, today.score < 0 ? "\u2013" : String.valueOf(today.score), Ui.look == Looks.SUNRISE ? 40 : 52, Ui.look == Looks.SUNRISE ? 0xFF3A1D33 : Ui.TEAL_DARK);
-            big.setGravity(Gravity.CENTER);
-            big.setContentDescription(Lang.tr("Day score") + " " + (today.score < 0 ? "-" : today.score));
-            if (Ui.look == Looks.SUNRISE) {
-                android.graphics.drawable.GradientDrawable disc = new android.graphics.drawable.GradientDrawable();
-                disc.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-                disc.setColor(0xFFFFC76B);
-                disc.setStroke(a.dp(10), Ui.night ? 0xFF7A5230 : 0xFFFFE0AE);
-                big.setBackground(disc);
-            }
-            left.addView(big, new LinearLayout.LayoutParams(a.dp(120), a.dp(Ui.look == Looks.SUNRISE ? 120 : 84)));
+            row.addView(new ScoreGauge(a, today.score, Ui.TEAL_DARK, 92), new LinearLayout.LayoutParams(a.dp(92), a.dp(92)));
+            words.addView(Ui.display(a, grade.isEmpty() ? "Today so far" : grade, 30, Ui.INK), Ui.wide(a, 0));
+            words.addView(Ui.label(a, part(Lang.tr("Plan kept"), today.planKept) + " \u00B7 " + part(Lang.tr("Focus"), today.focus) + " \u00B7 " + part(Lang.tr("Sleep"), today.sleep),
+                    14, Ui.MUTED, false), Ui.wide(a, 0));
+            LinearLayout.LayoutParams wl = Kit.grow();
+            wl.setMarginStart(a.dp(20));
+            row.addView(words, wl);
         }
-        if (today.score >= 0) {
-            TextView pill = Ui.label(a, Lang.tr(Analyzer.grade(today.score)), 11, scoreColor(today.score), true);
-            pill.setGravity(Gravity.CENTER);
-            pill.setPadding(a.dp(10), a.dp(3), a.dp(10), a.dp(3));
-            pill.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 999));
-            left.addView(pill, Ui.wide(a, 8));
-        }
-        row.addView(left, new LinearLayout.LayoutParams(WRAP_C, WRAP_C));
-        LinearLayout bars = new LinearLayout(a);
-        bars.setOrientation(LinearLayout.VERTICAL);
-        bars.setPadding(a.dp(18), 0, 0, 0);
-        int indigo = Ui.night ? 0xFFB9BCFF : 0xFF5156C7;
-        scoreBar(bars, "Plan kept", today.planKept, Ui.TEAL_DARK, 0);
-        scoreBar(bars, "Focus", today.focus, Ui.AMBER, 12);
-        scoreBar(bars, "Sleep", today.sleep, indigo, 12);
-        row.addView(bars, new LinearLayout.LayoutParams(0, WRAP_C, 1f));
-        card.addView(row, Ui.wide(a, 10));
-        if (today.phoneKnown) {
-            card.addView(a.note("Phone so far: " + Routine.formatDuration((int) (today.phoneMs / 60000L))), Ui.wide(a, 8));
-        }
+        card.addView(row, Ui.wide(a, 0));
         todayBox.addView(card, Ui.wide(a, 0));
+    }
+
+    /** What the score is made of: the plan, focus and sleep, each with its bar, and the time on the phone. */
+    private void showParts(DayReport today) {
+        LinearLayout card = Kit.card(a);
+        card.addView(Ui.label(a, "Daily Score", 16, Ui.INK, true), Ui.wide(a, 0));
+        // the colour says how it went, the same way for all three: good, middling or poor
+        scoreBar(card, "Plan kept", today.planKept, scoreColor(today.planKept), 12);
+        scoreBar(card, "Focus", today.focus, scoreColor(today.focus), 12);
+        scoreBar(card, "Sleep", today.sleep, scoreColor(today.sleep), 12);
+        if (today.phoneKnown) card.addView(a.note("Phone so far: " + Routine.formatDuration((int) (today.phoneMs / 60000L))), Ui.wide(a, 12));
+        goalsBox.addView(card, Ui.wide(a, 12));
     }
 
     private static final int WRAP_C = ViewGroup.LayoutParams.WRAP_CONTENT;
@@ -276,7 +261,7 @@ final class InsightsPage extends Page {
         line.addView(v);
         into.addView(line, Ui.wide(a, top));
         FrameLayout bar = new FrameLayout(a);
-        bar.setBackground(Ui.box(a, DaySky.alpha(Ui.INK, 0.14f), 0, 4));
+        bar.setBackground(Ui.box(a, DaySky.alpha(Ui.INK, 0.12f), 0, 4));
         final View fill = new View(a);
         fill.setBackground(Ui.box(a, color, 0, 4));
         bar.addView(fill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -289,61 +274,155 @@ final class InsightsPage extends Page {
         into.addView(bar, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(6), 6));
     }
 
-    /** The time by type of Fluid Horizon: a card with a donut on the left and a legend (name, time, share) on the right. */
-    private void addTimeRingFluid(Routine m, List<TypeStats.Line> lines) {
+    /** The time each kind of activity has had. Sunrise: a bar for each. Clean: a ring over a list. Twilight: a ring beside a list. */
+    private void showTime(Routine m, List<TypeStats.Line> lines) {
         List<Charts.Slice> slices = new ArrayList<>();
-        long total = 0;
+        java.util.Set<Integer> used = new java.util.HashSet<>();
+        long total = 0, most = 1;
         for (TypeStats.Line l : lines) {
-            if (l.doneMin <= 0 || !l.slot.isEmpty()) continue;
-            slices.add(new Charts.Slice(l.label(), l.doneMin * 60000L, SubColors.of(m, l.kind, l.sub)));
+            if (l.doneMin <= 0 || !l.slot.isEmpty()) continue;   // a slot's goal is part of its type, not another type
+            int color = Looks.strong(Ui.look, Ui.night, Looks.type(l.kind, l.sub));
+            if (!used.add(color)) color = SubColors.of(m, l.kind, l.sub);   // a second type of the same kind has a colour of its own
+            slices.add(new Charts.Slice(l.label(), l.doneMin * 60000L, color));
             total += l.doneMin;
+            most = Math.max(most, l.doneMin);
         }
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
-        card.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, Ui.cardRadius()));
-        card.addView(Ui.label(a, "Time by type", 16, Ui.INK, true));
-        card.addView(Ui.label(a, slices.isEmpty() ? Lang.tr("counted so far") : Routine.formatDuration((int) total) + " " + Lang.tr("total"), 12, Ui.MUTED, false), Ui.wide(a, 2));
+        slices.sort((x, y) -> Long.compare(y.value, x.value));
+        LinearLayout card = Kit.card(a);
+        todayBox.addView(card, Ui.wide(a, todayBox.getChildCount() == 0 ? 0 : 12));
+        LinearLayout head = Kit.line(a);
+        head.addView(Ui.label(a, "Time by type so far", 16, Ui.INK, true), Kit.grow());
+        card.addView(head, Ui.wide(a, 0));
         if (slices.isEmpty()) {
             card.addView(a.note("Nothing is counted yet. Time counts as the slots of your plan pass."), Ui.wide(a, 8));
-            todayBox.addView(card, Ui.wide(a, 12));
             return;
         }
-        LinearLayout both = new LinearLayout(a);
-        both.setOrientation(LinearLayout.HORIZONTAL);
-        both.setGravity(Gravity.CENTER_VERTICAL);
-        both.addView(new Charts.Ring(a, slices, Routine.formatDuration((int) total), ""), new LinearLayout.LayoutParams(a.dp(116), a.dp(116)));
-        LinearLayout legend = new LinearLayout(a);
-        legend.setOrientation(LinearLayout.VERTICAL);
-        legend.setPadding(a.dp(16), 0, 0, 0);
+        String all = Routine.formatDuration((int) total);
+        if (Kit.sunrise()) {
+            TextView sum = Ui.label(a, all, 15, Ui.INK, true);
+            sum.setTypeface(LookStore.strong(Ui.look));
+            head.addView(sum);
+            int shown = 0;
+            for (Charts.Slice s : slices) {
+                if (shown++ >= 7) break;
+                LinearLayout row = Kit.line(a);
+                row.setMinimumHeight(a.dp(38));
+                TextView name = Ui.label(a, s.label, 13, Ui.INK, false);
+                name.setMaxLines(2);
+                name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                row.addView(name, new LinearLayout.LayoutParams(a.dp(104), WRAP_C));
+                LinearLayout track = Kit.line(a);
+                float part = s.value / 60000f / most;
+                View bar = new View(a);
+                bar.setBackground(Kit.corners(a, s.color, 9, 9, 9, 9));
+                track.addView(bar, new LinearLayout.LayoutParams(0, a.dp(18), Math.max(0.08f, part)));
+                track.addView(new View(a), new LinearLayout.LayoutParams(0, 1, Math.max(0f, 1f - Math.max(0.08f, part))));
+                LinearLayout.LayoutParams tl = Kit.grow();
+                tl.setMarginStart(a.dp(10));
+                row.addView(track, tl);
+                TextView time = Ui.label(a, Routine.formatDuration((int) (s.value / 60000L)), 13, Ui.INK, false);
+                time.setGravity(Gravity.END);
+                LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(a.dp(58), WRAP_C);
+                ml.setMarginStart(a.dp(8));
+                row.addView(time, ml);
+                card.addView(row, Ui.wide(a, shown == 1 ? 6 : 0));
+            }
+            if (slices.size() > 7) card.addView(Ui.label(a, "and " + (slices.size() - 7) + " more", 13, Ui.MUTED, false), Ui.wide(a, 4));
+            return;
+        }
+        LinearLayout legend = Kit.column(a);
         int shown = 0;
         for (Charts.Slice s : slices) {
-            if (shown++ >= 6) break;
-            LinearLayout item = new LinearLayout(a);
-            item.setOrientation(LinearLayout.HORIZONTAL);
-            item.setGravity(Gravity.CENTER_VERTICAL);
+            if (shown++ >= 7) break;
+            LinearLayout item = Kit.line(a);
+            item.setMinimumHeight(a.dp(Kit.clean() ? 28 : 24));
             View dot = new View(a);
-            dot.setBackground(Ui.box(a, s.color, 0, 5));
-            item.addView(dot, new LinearLayout.LayoutParams(a.dp(8), a.dp(8)));
-            TextView name = Ui.label(a, s.label, 13, Ui.INK, false);
+            int size = Kit.clean() ? 12 : 8;
+            dot.setBackground(Kit.corners(a, s.color, 4, 4, 4, 4));
+            item.addView(dot, new LinearLayout.LayoutParams(a.dp(size), a.dp(size)));
+            TextView name = Ui.label(a, s.label, 14, Ui.INK, false);
             name.setSingleLine(true);
-            name.setPadding(a.dp(8), 0, 0, 0);
-            item.addView(name, new LinearLayout.LayoutParams(0, WRAP_C, 1f));
-            long mins = s.value / 60000L;
-            TextView time = Ui.label(a, Routine.formatDuration((int) mins), 12, Ui.MUTED, false);
-            time.setFontFeatureSettings("tnum");
-            item.addView(time);
-            TextView pct = Ui.label(a, Math.round(100f * mins / Math.max(1, total)) + "%", 12, Ui.MUTED, true);
-            pct.setFontFeatureSettings("tnum");
-            pct.setGravity(Gravity.END);
-            pct.setPadding(a.dp(8), 0, 0, 0);
-            item.addView(pct, new LinearLayout.LayoutParams(a.dp(40), WRAP_C));
-            legend.addView(item, Ui.wide(a, shown == 1 ? 0 : 6));
+            name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams nl = Kit.grow();
+            nl.setMarginStart(a.dp(Kit.clean() ? 12 : 8));
+            item.addView(name, nl);
+            item.addView(Ui.label(a, Routine.formatDuration((int) (s.value / 60000L)), 14, Ui.MUTED, false), Kit.start(a, WRAP_C, WRAP_C, 8));
+            legend.addView(item, Ui.wide(a, 0));
         }
-        if (slices.size() > 6) legend.addView(Ui.label(a, "and " + (slices.size() - 6) + " more", 12, Ui.MUTED, false), Ui.wide(a, 4));
-        both.addView(legend, new LinearLayout.LayoutParams(0, WRAP_C, 1f));
-        card.addView(both, Ui.wide(a, 12));
-        todayBox.addView(card, Ui.wide(a, 12));
+        if (slices.size() > 7) legend.addView(Ui.label(a, "and " + (slices.size() - 7) + " more", 13, Ui.MUTED, false), Ui.wide(a, 4));
+        Charts.Ring ring = new Charts.Ring(a, slices, all, Kit.clean() ? "" : "so far");
+        if (Kit.clean()) {
+            LinearLayout.LayoutParams rl = Ui.lp(a, a.dp(124), a.dp(124), 12);
+            rl.gravity = Gravity.CENTER_HORIZONTAL;
+            card.addView(ring, rl);
+            card.addView(legend, Ui.wide(a, 12));
+        } else {
+            LinearLayout both = Kit.line(a);
+            both.addView(ring, new LinearLayout.LayoutParams(a.dp(112), a.dp(112)));
+            LinearLayout.LayoutParams ll = Kit.grow();
+            ll.setMarginStart(a.dp(16));
+            both.addView(legend, ll);
+            card.addView(both, Ui.wide(a, 12));
+        }
+    }
+
+    /** The goals of the day in one line; the goals themselves, and the way to add one, open under it. */
+    private void showGoals(Routine m, List<TypeStats.Line> lines, Map<String, Integer> streaks) {
+        TypeStats.Summary sm = TypeStats.summary(lines);
+        final LinearLayout card = Kit.card(a);
+        goalsBox.addView(card, Ui.wide(a, Kit.sunrise() ? 10 : 12));
+        final LinearLayout more = Kit.column(a);
+        final android.content.SharedPreferences sp = Store.prefs(a);
+        final boolean none = sm.goals == 0;
+        final String count = none ? "" : sm.met + " of " + sm.goals + " goals";
+        final String left = none ? "" : sm.minLeft > 0 ? Routine.formatDuration(sm.minLeft) + " to go" : "All goals done";
+        LinearLayout head = Kit.line(a);
+        head.setMinimumHeight(a.dp(28));
+        if (Kit.twilight()) {
+            head.addView(Ui.label(a, "Daily goals", 16, Ui.INK, true), Kit.grow());
+            View plus = Kit.action(a, Glyph.PLUS, "New goal", v -> chooseGoalDay());
+            LinearLayout.LayoutParams pl = (LinearLayout.LayoutParams) plus.getLayoutParams();
+            pl.topMargin = pl.bottomMargin = a.dp(-10);
+            pl.setMarginEnd(a.dp(-10));
+            head.addView(plus, pl);
+            card.addView(head, Ui.wide(a, 0));
+            if (!none) {
+                LinearLayout line = Kit.line(a);
+                line.addView(new GoalRing(a, 48, sm.pct / 100f, Ui.TEAL_DARK, String.valueOf(sm.pct), sm.met == sm.goals), new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
+                LinearLayout words = Kit.column(a);
+                words.addView(Ui.label(a, count, 16, Ui.INK, false), Ui.wide(a, 0));
+                words.addView(Ui.label(a, left, 14, Ui.MUTED, false), Ui.wide(a, 0));
+                LinearLayout.LayoutParams wl = Kit.grow();
+                wl.setMarginStart(a.dp(12));
+                line.addView(words, wl);
+                card.addView(line, Ui.wide(a, 8));
+            }
+        } else {
+            LinearLayout words = Kit.column(a);
+            words.addView(Ui.label(a, "Daily goals", 16, Ui.INK, Kit.sunrise()), Ui.wide(a, 0));
+            if (Kit.sunrise() && !none) words.addView(Ui.label(a, left, 13, Ui.MUTED, false), Ui.wide(a, 0));
+            head.addView(words, Kit.grow());
+            TextView end = Ui.label(a, count, Kit.sunrise() ? 15 : 14, Kit.sunrise() ? Ui.INK : Ui.MUTED, Kit.sunrise());
+            if (Kit.sunrise()) end.setTypeface(LookStore.strong(Ui.look));
+            head.addView(end);
+            card.addView(head, Ui.wide(a, 0));
+        }
+        for (TypeStats.Line l : lines) if (l.hasGoal()) addBar(a, more, l, streaks == null ? null : streaks.get(TypeStats.lineKey(l)));
+        if (none) more.addView(a.note("Set a daily target for a slot of your routine, for example 2 hours for Morning study, with its own to-do list, and see it fill up through the day."), Ui.wide(a, 6));
+        addGoalList(more, m);
+        if (!Kit.twilight()) more.addView(Ui.button(a, "New goal", false, v -> chooseGoalDay()), Ui.wide(a, 12));
+        card.addView(more, Ui.wide(a, 4));
+        boolean open = none || sp.getBoolean("ins_goals_open", false);
+        more.setVisibility(open ? View.VISIBLE : View.GONE);
+        if (none) return;
+        card.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
+        card.setContentDescription(Lang.tr("Daily goals") + ", " + Lang.tr(count) + ", " + Lang.tr(open ? "expanded" : "collapsed"));
+        card.setOnClickListener(v -> {
+            boolean now = more.getVisibility() != View.VISIBLE;
+            more.setVisibility(now ? View.VISIBLE : View.GONE);
+            sp.edit().putBoolean("ins_goals_open", now).apply();
+            card.setContentDescription(Lang.tr("Daily goals") + ", " + Lang.tr(count) + ", " + Lang.tr(now ? "expanded" : "collapsed"));
+        });
     }
 
     // ------------------------------------------------------------------ today: charts and app use
@@ -357,49 +436,6 @@ final class InsightsPage extends Page {
         java.util.Calendar cal = java.util.Calendar.getInstance();
         cal.setTimeInMillis(ms);
         return cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE);
-    }
-
-    /** A ring chart of the time counted so far by type, each type in its own colour, with a legend. */
-    private void addTimeRing(LinearLayout card, Routine m, List<TypeStats.Line> lines) {
-        List<Charts.Slice> slices = new ArrayList<>();
-        long total = 0;
-        for (TypeStats.Line l : lines) {
-            if (l.doneMin <= 0 || !l.slot.isEmpty()) continue;   // a slot's goal is part of its type, not another type
-            slices.add(new Charts.Slice(l.label(), l.doneMin * 60000L, SubColors.of(m, l.kind, l.sub)));
-            total += l.doneMin;
-        }
-        card.addView(Ui.eyebrow(a, "Time by type so far"), Ui.wrap(a, 18));
-        if (slices.isEmpty()) {
-            card.addView(a.note("Nothing is counted yet. Time counts as the slots of your plan pass."), Ui.wide(a, 6));
-            return;
-        }
-        LinearLayout both = new LinearLayout(a);
-        both.setOrientation(LinearLayout.HORIZONTAL);
-        both.setGravity(Gravity.CENTER_VERTICAL);
-        Charts.Ring ring = new Charts.Ring(a, slices, Routine.formatDuration((int) total), "counted so far");
-        both.addView(ring, new LinearLayout.LayoutParams(a.dp(150), a.dp(150)));
-        LinearLayout legend = new LinearLayout(a);
-        legend.setOrientation(LinearLayout.VERTICAL);
-        legend.setPadding(a.dp(14), 0, 0, 0);
-        int shown = 0;
-        for (Charts.Slice s : slices) {
-            if (shown++ >= 7) break;
-            LinearLayout item = new LinearLayout(a);
-            item.setOrientation(LinearLayout.HORIZONTAL);
-            item.setGravity(Gravity.CENTER_VERTICAL);
-            View dot = new View(a);
-            dot.setBackground(Ui.box(a, s.color, 0, 5));
-            item.addView(dot, new LinearLayout.LayoutParams(a.dp(10), a.dp(10)));
-            TextView name = Ui.label(a, s.label, 13, Ui.INK, false);
-            name.setSingleLine(true);
-            name.setPadding(a.dp(8), 0, 0, 0);
-            item.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            item.addView(Ui.label(a, Routine.formatDuration((int) (s.value / 60000L)), 13, Ui.MUTED, true));
-            legend.addView(item, Ui.wide(a, 4));
-        }
-        if (slices.size() > 7) legend.addView(Ui.label(a, "and " + (slices.size() - 7) + " more", 12, Ui.MUTED, false), Ui.wide(a, 4));
-        both.addView(legend, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        card.addView(both, Ui.wide(a, 8));
     }
 
     /** One line for each slot that has started: its time, how much of it had an app in use, and (tap) each app, breaks and put-off time. */
@@ -681,13 +717,6 @@ final class InsightsPage extends Page {
             });
         }
         parent.addView(box, Ui.wide(a, 6));
-    }
-
-    /** The one small plus of the goals card. It asks when the goal is for, then opens the editor. */
-    private View addGoalButton() {
-        Button plus = Ui.iconButton(a, "＋", Ui.TEAL_DARK, v -> chooseGoalDay());
-        plus.setContentDescription(Lang.tr("New goal"));
-        return plus;
     }
 
     /** A short sheet at the bottom of the screen: every day, today only, or tomorrow only. */
