@@ -19,7 +19,7 @@ import android.widget.TextView;
 
 /** The Settings tab: a menu, and one page per group of settings. */
 final class SettingsPage extends Page {
-    static final int MENU = -1, LOOK = 0, ALARMS = 1, PERMISSIONS = 2, HELP = 3, ABOUT = 4, GUIDE = 5, SKY = 6;
+    static final int MENU = -1, LOOK = 0, ALARMS = 1, PERMISSIONS = 2, HELP = 3, ABOUT = 4, GUIDE = 5, SKY = 6, COLOUR = 7;
     /** The page to come back to when the screen is rebuilt in the other colours (the person is still on it). */
     private static int reopen = MENU;
     /** How far down that page the person was. */
@@ -115,6 +115,7 @@ final class SettingsPage extends Page {
             switch (which) {
                 case LOOK: look(); break;
                 case SKY: skyPage(); break;
+                case COLOUR: colourPage(); break;
                 case ALARMS: alarms(); break;
                 case PERMISSIONS: permissions(); break;
                 case HELP: help(); break;
@@ -228,6 +229,7 @@ final class SettingsPage extends Page {
         style.setTag(0);
         row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A calm wallpaper and a quiet home screen" : "Your day in slots, with alarms that ask"), null, this::chooseStyle);
         if (simple) row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);   // Minimalist only has a wallpaper, and no look of the day to choose
+        if (simple && Looks.colourful(LookStore.design(a))) row(style, Glyph.PALETTE, "Theme colour", null, Looks.COLOUR_NAMES[Math.max(0, LookStore.colour(a, LookStore.design(a)))], () -> show(COLOUR));
         if (simple) row(style, Glyph.PALETTE, "Sun and weather", "A wallpaper that follows the sky outside", null, () -> show(SKY));
         else row(style, Glyph.PALETTE, "Appearance", "Theme, light or dark, and your home screen", themeValue(), () -> show(LOOK));
         LinearLayout home = group(plain ? null : "Home screen");
@@ -523,6 +525,20 @@ final class SettingsPage extends Page {
         a.previewChanged();
     }
 
+    /** Minimalist only has no Appearance page: the colour of its theme is a page of its own there. */
+    private void colourPage() {
+        header("Theme colour");
+        LinearLayout box = Kit.column(a);
+        body.addView(box, Ui.wide(a, 12));
+        new ColourCard(a, box, this::colourChosen);
+    }
+
+    /** Another colour: the screen is built again in it, on this page. */
+    private void colourChosen() {
+        a.previewChanged();
+        if (!a.restyle()) show(open);
+    }
+
     /** Minimalist only has no Appearance page: "Sun and weather" is a page of its own there. */
     private void skyPage() {
         header("Sun and weather");
@@ -616,6 +632,14 @@ final class SettingsPage extends Page {
         themeRow.setOnClickListener(v -> run(this::openThemes, "Theme"));
         themeBox.addView(themeRow, Ui.wide(a, 0));
         Kit.dressRows(themeBox);
+
+        // ---- the colour of the theme, for the two that can take one
+        if (Looks.colourful(LookStore.design(a))) {
+            lookBox.addView(Ui.eyebrow(a, "Theme colour"), Ui.wide(a, 24));
+            LinearLayout colours = Kit.column(a);
+            lookBox.addView(colours, Ui.wide(a, 8));
+            new ColourCard(a, colours, this::colourChosen);
+        }
 
         // ---- light or dark: one choice, for the app and for the home screen whatever its look
         lookBox.addView(Ui.eyebrow(a, "Light or dark"), Ui.wide(a, 24));
@@ -901,7 +925,7 @@ final class SettingsPage extends Page {
         View card;
         if (Kit.clean()) {   // a row like the others, with a blue star
             LinearLayout box = Kit.column(a);
-            LinearLayout r = Kit.row(a, Kit.badge(a, Glyph.STAR, Ui.night ? 0xFFA9C7FF : 0xFF0B57D0, Ui.night ? 0xFF00315F : 0xFFFFFFFF), "Dinacharya Pro", line, null);
+            LinearLayout r = Kit.row(a, Kit.badge(a, Glyph.STAR, Ui.T.fill, Ui.T.onFill), "Dinacharya Pro", line, null);
             box.addView(r, Ui.wide(a, 0));
             Kit.dressRows(box);
             r.setOnClickListener(v -> a.openPro());

@@ -41,12 +41,23 @@ final class SkyTones {
         int[] out = new int[3];
         for (int i = 0; i < 3; i++) {
             int c;
-            if (dark) c = DaySky.mix(DARK[look][0][i], DARK[look][1][i], s.night);
-            else c = phase(LIGHT[look], i, s);
+            if (dark) c = DaySky.mix(set(look, true)[0][i], set(look, true)[1][i], s.night);
+            else c = phase(set(look, false), i, s);
             float g = s.grey() * (look == TWILIGHT && i == 2 ? 0.25f : 1f);   // the page of Twilight stays a page
             out[i] = DaySky.mix(c, grey(look, dark, s), g);
         }
         return out;
+    }
+
+    /** The colours of a look through the day. Twilight has the light of its own colour at noon and in the afternoon, and its own page below all of them. */
+    private static int[][] set(int look, boolean dark) {
+        final int[][] own = (dark ? DARK : LIGHT)[look];
+        if (look != TWILIGHT || Looks.painted(Looks.TWILIGHT) == Looks.ownColour(Looks.TWILIGHT)) return own;
+        final Looks.Tok t = Looks.tok(Looks.TWILIGHT, dark);
+        final int half = DaySky.mix(t.glow, t.bg, 0.5f);
+        if (dark) return new int[][]{{t.glow, half, t.bg}, {own[1][0], own[1][1], t.bg}};
+        return new int[][]{{own[DAWN][0], own[DAWN][1], t.bg}, {t.glow, half, t.bg},
+                {DaySky.mix(t.glow, 0xFFFFF3DC, 0.3f), DaySky.mix(half, 0xFFFFF3DC, 0.2f), t.bg}, {own[DUSK][0], own[DUSK][1], t.bg}};
     }
 
     private static int phase(int[][] set, int i, SkyNow s) {

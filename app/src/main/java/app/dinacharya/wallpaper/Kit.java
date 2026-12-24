@@ -275,12 +275,12 @@ final class Kit {
     static View badge(Context c, int glyph, int turn) {
         int t = Math.floorMod(turn, 5);
         int type = clean() ? CLEAN_TURN[t] : SUN_TURN[t];
-        if (twilight()) return badge(c, glyph, Ui.T.now, Ui.night ? 0xFF9EF2E3 : 0xFF00201C);
+        if (twilight()) return badge(c, glyph, Ui.T.now, Ui.T.nowInk);
         return badge(c, glyph, Looks.ground(Ui.look, Ui.night, type), Looks.words(Ui.look, Ui.night, type));
     }
 
     static View typeBadge(Context c, int type) {
-        if (twilight()) return badge(c, glyphOf(type), Ui.T.now, Ui.night ? 0xFF9EF2E3 : 0xFF00201C);
+        if (twilight()) return badge(c, glyphOf(type), Ui.T.now, Ui.T.nowInk);
         return badge(c, glyphOf(type), Looks.ground(Ui.look, Ui.night, type), Looks.words(Ui.look, Ui.night, type));
     }
 
@@ -593,7 +593,7 @@ final class Kit {
                 cell.addView(new Glyph(c, s.glyph, Ui.INK), new LinearLayout.LayoutParams(Ui.dp(c, 24), Ui.dp(c, 24)));
                 cell.addView(t, Ui.wide(c, 6));
             } else {
-                int tint = Ui.night ? 0xFF2A3446 : 0xFFE1E8F8, ink = Ui.night ? 0xFFD6E3FF : 0xFF00315F;
+                int tint = Ui.T.tile, ink = Ui.T.deep;
                 FrameLayout tile = new FrameLayout(c);
                 tile.setBackground(corners(c, tint, r[0], r[1], r[2], r[3]));
                 tile.setForeground(touch(c, corners(c, 0, 0, 0, 0, 0), r[0], r[1], r[2], r[3], Ui.RIPPLE));
@@ -638,7 +638,7 @@ final class Kit {
             chip.setPaddingRelative(Ui.dp(c, 18), 0, Ui.dp(c, 18), 0);
             chip.setBackground(Ui.pressable(c, on ? Ui.TEAL : Ui.TONAL, 0, 24, Ui.RIPPLE));
         } else {
-            ink = on ? (clean() ? (Ui.night ? 0xFFD6E3FF : 0xFF00315F) : Ui.T.onTab) : clean() ? Ui.INK : Ui.MUTED;
+            ink = on ? (clean() ? Ui.T.deep : Ui.T.onTab) : clean() ? Ui.INK : Ui.MUTED;
             chip.setPaddingRelative(Ui.dp(c, 14), 0, Ui.dp(c, 14), 0);
             int up = Ui.dp(c, 4);
             chip.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(c, on ? Ui.TONAL : 0x00FFFFFF, on ? 0 : clean() ? 0xFF74777F : 0xFF7C8784, 12, Ui.RIPPLE), 0, up, 0, up));

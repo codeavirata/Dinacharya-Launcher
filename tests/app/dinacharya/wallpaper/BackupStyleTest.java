@@ -49,8 +49,10 @@ public class BackupStyleTest {
 
         // The code that collects and applies it.
         String data = read("BackupData.java");
-        ok("a backup collects the theme the person chose",
-                data.contains("out.put(LookStore.BACKUP_FILE, Looks.backup(LookStore.saved(c), LookStore.mode(c), LookStore.kept(c))"));
+        ok("a backup collects the theme the person chose, and its colours",
+                data.contains("out.put(LookStore.BACKUP_FILE, Looks.backup(LookStore.saved(c), LookStore.mode(c), LookStore.kept(c),")
+                        && data.contains("LookStore.savedColour(c, Looks.CLEAN), LookStore.savedColour(c, Looks.TWILIGHT))"));
+        ok("a restore puts the colours back", data.contains("LookStore.K_COLOUR + Looks.CLEAN, look[3]") && data.contains("LookStore.K_COLOUR + Looks.TWILIGHT, look[4]"));
         ok("a restore puts the theme back, and leaves this phone's choice when the backup has none",
                 data.contains("Looks.fromBackup(") && data.contains("if (look != null) {") && data.contains("putInt(LookStore.K_DESIGN, look[0])"));
 

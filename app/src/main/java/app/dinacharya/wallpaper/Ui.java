@@ -119,7 +119,8 @@ final class Ui {
 
     /** Which theme a screen was dressed in, as one number: a change of theme needs a rebuild, not only a change of light and dark. */
     static int paletteKey(Context c) {
-        return LookStore.design(c);
+        int d = LookStore.design(c);
+        return d * 16 + Math.max(0, LookStore.colour(c, d));
     }
 
     /** Whether the phone itself is in its dark mode right now. */
@@ -181,23 +182,23 @@ final class Ui {
     }
 
     static int dialogTheme(int design, boolean dark) {
-        if (design == Looks.CLEAN) return dark ? R.style.DialogCleanDark : R.style.DialogCleanLight;
-        if (design == Looks.TWILIGHT) return dark ? R.style.DialogTwilightDark : R.style.DialogTwilightLight;
+        if (Looks.colourful(design)) return ThemeStyles.dialog(design, dark);
         if (design == Looks.SUMMIT) return dark ? R.style.DialogSummitDark : R.style.DialogSummitLight;
         return dark ? R.style.DialogSunriseDark : R.style.DialogSunriseLight;
     }
 
     /** Whether a dialog theme is a dark one; 0 (none given) is as the screen is. */
     static boolean dialogDark(int theme) {
-        if (theme == R.style.DialogSunriseDark || theme == R.style.DialogCleanDark || theme == R.style.DialogTwilightDark || theme == R.style.DialogSummitDark) return true;
-        if (theme == R.style.DialogSunriseLight || theme == R.style.DialogCleanLight || theme == R.style.DialogTwilightLight || theme == R.style.DialogSummitLight) return false;
+        final int made = ThemeStyles.dark(theme);
+        if (made >= 0) return made == 1;
+        if (theme == R.style.DialogSunriseDark || theme == R.style.DialogSummitDark) return true;
+        if (theme == R.style.DialogSunriseLight || theme == R.style.DialogSummitLight) return false;
         return night;
     }
 
     /** The system theme of a screen: its accent, its background while it opens, and its dialogs. */
     static int screenTheme(boolean dark) {
-        if (look == Looks.CLEAN) return dark ? R.style.AppCleanDark : R.style.AppCleanLight;
-        if (look == Looks.TWILIGHT) return dark ? R.style.AppTwilightDark : R.style.AppTwilightLight;
+        if (Looks.colourful(look)) return ThemeStyles.app(look, dark);
         if (look == Looks.SUMMIT) return dark ? R.style.AppSummitDark : R.style.AppSummitLight;
         return dark ? R.style.AppSunriseDark : R.style.AppSunriseLight;
     }

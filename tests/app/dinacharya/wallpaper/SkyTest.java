@@ -91,14 +91,15 @@ public class SkyTest {
 
         // --- the words read, at every quarter of an hour, in every weather, in Light and in Dark
         int[][] ink = {{0xFF111827, 0xFFF1F5F9}, {0xFF3A1D33, 0xFFFFF3EA}, {0xFF0A1F44, 0xFFDCE7FB}, {0xFF171D1C, 0xFFDEE4E2}, {0xFF14213A, 0xFFF5F7FA}};
-        for (int look = 0; look < 5; look++) for (int k = 0; k < 2; k++) for (int m = 0; m < 1440; m += 15) for (int w = 0; w < 8; w++) {
+        for (int paint = 0; paint < Looks.COLOURS; paint++) for (int look = paint == 0 ? 0 : SkyTones.TWILIGHT; look < (paint == 0 ? 5 : SkyTones.TWILIGHT + 1); look++) for (int k = 0; k < 2; k++) for (int m = 0; m < 1440; m += 15) for (int w = 0; w < 8; w++) {
             SkyNow n = delhi(m / 60, m % 60);
             n.weather = w;
             boolean dark = k == 1;
+            Looks.paint(Looks.TWILIGHT, (paint + Looks.TEAL) % Looks.COLOURS);
             int[] sky = SkyTones.sky(look, dark, n);
             int cl = SkyTones.cloud(look, dark, n), mut = SkyTones.quiet(look, dark);
             for (int i = 0; i < (look == SkyTones.SUNRISE || look == SkyTones.SUMMIT ? 2 : 3); i++) {
-                String what = "look " + look + (dark ? " dark" : " light") + " minute " + m + " weather " + w + " part " + i;
+                String what = "look " + look + " colour " + Looks.painted(Looks.TWILIGHT) + (dark ? " dark" : " light") + " minute " + m + " weather " + w + " part " + i;
                 read(what + " words", ink[look][k], sky[i]);
                 read(what + " quiet words", mut, sky[i]);
                 if (look == SkyTones.FLUID) for (int land : dark ? LAND_DARK : LAND_LIGHT) {

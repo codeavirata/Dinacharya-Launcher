@@ -39,8 +39,8 @@ public class DaySkyTest {
         ok("an unknown style may not be used", !DaySky.allowed(9, true, true));
 
         // 2. The two items sit with the other Pro items, open with Pro and need no reset.
-        ok("there are items 16 and 17 for the backgrounds, 18 to 20 for the themes, and they are valid", DayPass.DAY_SKY == 16 && DayPass.DAY_SCENIC == 17 && DayPass.LAST == 20
-                && DayPass.valid(16) && DayPass.valid(17) && DayPass.valid(18) && DayPass.valid(20) && !DayPass.valid(21));
+        ok("there are items 16 and 17 for the backgrounds, 18 to 21 for the themes and their colours, and they are valid", DayPass.DAY_SKY == 16 && DayPass.DAY_SCENIC == 17 && DayPass.LAST == 21
+                && DayPass.valid(16) && DayPass.valid(17) && DayPass.valid(18) && DayPass.valid(21) && !DayPass.valid(22));
         ok("Pro opens both", DayPass.has(DayPass.ALL, DayPass.DAY_SKY) && DayPass.has(DayPass.ALL, DayPass.DAY_SCENIC));
         ok("they are in the Looks group", DayPass.area(DayPass.DAY_SKY) == DayPass.AREA_LOOKS && DayPass.area(DayPass.DAY_SCENIC) == DayPass.AREA_LOOKS);
         ok("they have words", !DayPass.name(16).isEmpty() && !DayPass.title(17).isEmpty() && !DayPass.shortName(16).isEmpty());
