@@ -3016,3 +3016,23 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	Dein Tag als Weg der Sonne: jeder Abschnitt auf dem Bogen, die Sonne dort, wo du gerade bist, und darunter, was als Nächstes kommt.
 Focused {1}	Fokussiert {1}
 Day line	Tageslinie
+Sun and weather	Sonne und Wetter
+Follow the sun and weather	Sonne und Wetter folgen
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	Dein Hintergrund geht von Sonnenaufgang bis Sonnenuntergang und Nacht mit, samt Wolken und Regen draußen.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	Für das Wetter braucht Dinacharya deinen ungefähren Standort. Er wird auf etwa 11 km gerundet, bevor er dein Handy verlässt, nur für das Wetter genutzt und nicht auf unserem Server gespeichert. Ohne ihn werden Sonnenaufgang und Sonnenuntergang geschätzt, und es wird kein Wetter gezeigt.
+Use my approximate location	Meinen ungefähren Standort nutzen
+Location is switched off on your phone, so there is no weather yet.	Der Standort ist auf deinem Handy aus, daher gibt es noch kein Wetter.
+Open location settings	Standorteinstellungen öffnen
+The weather has not been fetched yet. It needs the internet.	Das Wetter wurde noch nicht geladen. Dafür wird Internet gebraucht.
+Show the weather on the home screen	Wetter auf dem Startbildschirm zeigen
+Weather data: MET Norway, CC BY 4.0, simplified	Wetterdaten: MET Norway, CC BY 4.0, vereinfacht
+A wallpaper that follows the sky outside	Ein Hintergrund, der dem Himmel draußen folgt
+Clear sky	Klar
+Partly cloudy	Teils bewölkt
+Cloudy	Bewölkt
+Rain	Regen
+Heavy rain	Starker Regen
+Thunderstorm	Gewitter
+Fog	Nebel
+Snow	Schnee
+Looking for your approximate location. This can take a minute.	Dein ungefährer Standort wird gesucht. Das kann eine Minute dauern.

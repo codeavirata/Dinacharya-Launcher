@@ -308,6 +308,7 @@ public class PosterWallpaperService extends WallpaperService {
         /** Reads today's screen time in the background, then redraws. Does nothing if the user turned it off. */
         private void refreshScreen() {
             if (!visible) return;
+            if (!isPreview()) SkyStore.sync(PosterWallpaperService.this);   // the forecast, when it is due (the place is only read on a screen of the app)
             if (Modes.quietHome(PosterWallpaperService.this)) return;   // the minimalist home has no screen time, slot use or sleep report to read
             if (Store.load(PosterWallpaperService.this).showScreen) {
                 ScreenTime.refresh(PosterWallpaperService.this, () -> safe("screen time", this::drawFrame));
@@ -391,6 +392,7 @@ public class PosterWallpaperService extends WallpaperService {
                 // another theme, another look) can ever show through, whatever a look draws on top.
                 if (canvas != null) canvas.drawColor(0xFF000000);
                 if (canvas != null && simple) {
+                    calm.live = true;
                     calm.draw(canvas, width, height, PosterWallpaperService.this, System.currentTimeMillis(), lock <= 0f);
                 } else if (canvas != null && !drawSleep(canvas, clock)) {
                     Routine r = Store.load(PosterWallpaperService.this);

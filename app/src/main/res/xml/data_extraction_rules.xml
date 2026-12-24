@@ -5,10 +5,12 @@
         <exclude domain="sharedpref" path="account.xml" />
         <exclude domain="sharedpref" path="pro.xml" />
         <exclude domain="sharedpref" path="alarm_diag.xml" />
+        <exclude domain="sharedpref" path="sky_state.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="account.xml" />
         <exclude domain="sharedpref" path="pro.xml" />
         <exclude domain="sharedpref" path="alarm_diag.xml" />
+        <exclude domain="sharedpref" path="sky_state.xml" />
     </device-transfer>
 </data-extraction-rules>

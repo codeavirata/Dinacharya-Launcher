@@ -28,7 +28,29 @@ final class SkyScene {
      * hills and the sheet down (or up) when the person gave the top of the screen more or less room. {@code h} is the screen's height.
      */
     void day(Canvas c, int look, float tod, float dy, DaySky.Panel panel, float h) {
-        int[] s = DaySky.sky(look, tod);
+        day(c, look, tod, dy, panel, h, null);
+    }
+
+    private final SkyPaint sky = new SkyPaint();
+
+    /** A colour of the land in the light of {@code n} (as it is when nothing follows the sky). */
+    private static int lit(int color, SkyNow n) {
+        return n == null ? color : SkyTones.dayLand(color, n);
+    }
+
+    /** The weather and the moon over Day sky or Scenic, between {@code y0} and {@code y1}, falling on to {@code foot}. */
+    private void over(Canvas c, int[] s, SkyNow n, float moonTop, float y0, float y1, float foot) {
+        // the moon keeps to the space right of the clock and above the date
+        if (!n.up) sky.moon(c, 172f + 150f * n.moon, moonTop + 60f - 20f * (float) Math.sin(Math.PI * n.moon), 13f, (0.25f + 0.75f * n.night) * n.through());
+        int cloud = n.wet() ? DaySky.mix(s[1], 0xFF55636F, 0.35f) : DaySky.mix(s[1], 0xFFFFFFFF, 0.6f * (1f - 0.8f * n.night));
+        int fall = n.weather == SkyNow.SNOW ? DaySky.alpha(0xFFFFFFFF, 0.8f) : DaySky.alpha(DaySky.mix(0xFF4F6678, 0xFFB9CBD8, n.night), 0.38f);
+        sky.weather(c, n, DaySky.alpha(cloud, 0.5f), fall, y0, y1, foot, SkyPaint.WIDE);
+    }
+
+    /** Day sky, under the sky of this minute when {@code n} is given. */
+    void day(Canvas c, int look, float tod, float dy, DaySky.Panel panel, float h, SkyNow n) {
+        int[] s = n == null ? DaySky.sky(look, tod) : SkyTones.daySky(look, n);
+        if (n != null) tod = n.tod();
         c.drawColor(panel.sheet);
 
         float band = 190f + dy;
@@ -37,17 +59,23 @@ final class SkyScene {
         c.drawRect(0, 0, W, band, p);
         p.setShader(null);
 
-        stars(c, tod, 1f);
+        if (n == null) stars(c, tod, 1f);
+        else sky.stars(c, 10f, 130f + dy, 16, n.night * n.through());
 
         float sx = DaySky.sunX(tod);
         float sy = DaySky.sunY(tod) + dy;
         int disc = DaySky.disc(tod);
-        p.setColor(DaySky.alpha(disc, 0.08f));
-        c.drawCircle(sx, sy, 31f, p);
-        p.setColor(DaySky.alpha(disc, 0.22f));
-        c.drawCircle(sx, sy, 22f, p);
-        p.setColor(disc);
-        c.drawCircle(sx, sy, 15f, p);
+        if (n == null || n.up) {
+            float seen = n == null ? 1f : n.through();
+            p.setColor(DaySky.alpha(disc, 0.08f * seen));
+            c.drawCircle(sx, sy, 31f, p);
+            p.setColor(DaySky.alpha(disc, 0.22f * seen));
+            c.drawCircle(sx, sy, 22f, p);
+            p.setColor(DaySky.alpha(disc, seen));
+            c.drawCircle(sx, sy, 15f, p);
+        }
+        if (n != null) over(c, s, n, dy, 34f, 130f + Math.max(0f, dy), 160f + dy);
+        p.setStyle(Paint.Style.FILL);
 
         // two hills: the far one lighter and hazy, the near one deep
         path.reset();
@@ -57,7 +85,7 @@ final class SkyScene {
         path.lineTo(390, 190 + dy);
         path.lineTo(0, 190 + dy);
         path.close();
-        p.setColor(DaySky.farHill(look, tod));
+        p.setColor(lit(DaySky.farHill(look, tod), n));
         c.drawPath(path, p);
         path.reset();
         path.moveTo(0, 176 + dy);
@@ -66,7 +94,7 @@ final class SkyScene {
         path.lineTo(390, 190 + dy);
         path.lineTo(0, 190 + dy);
         path.close();
-        p.setColor(DaySky.nearHill(look));
+        p.setColor(lit(DaySky.nearHill(look), n));
         c.drawPath(path, p);
 
         // the sheet: rounded at the top, with a soft shadow on the hills
@@ -108,14 +136,21 @@ final class SkyScene {
      * never ends up over the mountains; the pines stay at the bottom.
      */
     void scenic(Canvas c, int look, float tod, float h, float dy) {
+        scenic(c, look, tod, h, dy, null);
+    }
+
+    /** Scenic, under the sky of this minute when {@code n} is given. */
+    void scenic(Canvas c, int look, float tod, float h, float dy, SkyNow n) {
         DaySky.Look l = DaySky.look(look);
-        int[] s = DaySky.sky(look, tod);
+        int[] s = n == null ? DaySky.sky(look, tod) : SkyTones.daySky(look, n);
+        if (n != null) tod = n.tod();
+        final float seen = n == null ? 1f : n.up ? n.through() : 0f;
         int top = s[0], mid = s[1], hor = s[2], sun = s[3];
         float sx = DaySky.sunX(tod);
         float sy = DaySky.sunY(tod);
         float low = DaySky.low(tod);
-        float glowA = 0.55f + 0.3f * low;
-        float litA = 0.42f + 0.3f * low;
+        float glowA = (0.55f + 0.3f * low) * seen;
+        float litA = (0.42f + 0.3f * low) * seen;
         float litB = litA * 0.6f;
 
         // the sky: colour at the top, the horizon's colour from a fifth of the way down
@@ -125,7 +160,8 @@ final class SkyScene {
         p.setShader(null);
 
         // the stars of the evening stay up at the top
-        stars(c, tod, 1f);
+        if (n == null) stars(c, tod, 1f);
+        else sky.stars(c, 10f, 150f, 24, n.night * n.through());
 
         // from here the scene moves with the header; what it stands on (the lake and the pines) is as far down as the screen is
         c.save();
@@ -139,16 +175,20 @@ final class SkyScene {
         p.setShader(null);
         int disc = DaySky.discC(tod);
         int edge = DaySky.discEdgeC(tod);
-        p.setColor(DaySky.alpha(sun, 0.4f));
-        c.drawCircle(sx, sy, 50f, p);
-        p.setColor(DaySky.alpha(disc, 0.7f));
-        c.drawCircle(sx, sy, 27f, p);
-        p.setShader(new RadialGradient(sx, sy, 15f, new int[]{0xFFFFFFFF, disc, edge}, new float[]{0f, 0.62f, 1f}, Shader.TileMode.CLAMP));
-        c.drawCircle(sx, sy, 15f, p);
-        p.setShader(null);
+        if (seen > 0f) {
+            p.setColor(DaySky.alpha(sun, 0.4f * seen));
+            c.drawCircle(sx, sy, 50f, p);
+            p.setColor(DaySky.alpha(disc, 0.7f * seen));
+            c.drawCircle(sx, sy, 27f, p);
+            p.setColor(0xFF000000);
+            p.setShader(new RadialGradient(sx, sy, 15f, new int[]{DaySky.alpha(0xFFFFFFFF, seen), DaySky.alpha(disc, seen), DaySky.alpha(edge, seen)},
+                    new float[]{0f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+            c.drawCircle(sx, sy, 15f, p);
+            p.setShader(null);
+        }
 
         // a few thin clouds, lit from the sun
-        int lit = DaySky.alpha(DaySky.mix(sun, 0xFFFFFFFF, 0.5f), 0.7f);
+        int lit = DaySky.alpha(DaySky.mix(sun, 0xFFFFFFFF, 0.5f), n == null ? 0.7f : 0.7f - 0.55f * n.night);
         int under = DaySky.alpha(DaySky.mix(hor, 0xFFFF9A7A, 0.5f), 0.5f);
         cloud(c, 90, 46, 72, 7, lit, 1f);
         cloud(c, 104, 52, 56, 5, under, 1f);
@@ -160,14 +200,19 @@ final class SkyScene {
         cloud(c, 182, 81, 54, 4, under, 0.8f);
 
         // the far mountains, with snow, then the sun's light on them
-        int far = DaySky.farMountain(look, tod);
+        if (n != null) over(c, s, n, 0f, 34f, 118f, 300f);
+        p.setStyle(Paint.Style.FILL);
+        int far = lit(DaySky.farMountain(look, tod), n);
         shape("M0 176 L24 160 L50 174 L80 150 L100 138 L122 120 L146 142 L172 134 L200 156 L238 140 L262 128 L276 110 L300 134 L318 152 L338 172 L366 156 L390 168 L390 360 L0 360Z");
         p.setColor(far);
         c.drawPath(path, p);
         p.setShader(new RadialGradient(sx, sy, 240f, DaySky.alpha(sun, litA), DaySky.alpha(sun, 0f), Shader.TileMode.CLAMP));
         c.drawPath(path, p);
         p.setShader(null);
-        int snow = DaySky.alpha(DaySky.mix(sun, 0xFFFFFFFF, 0.5f), 0.92f);
+        int snow = DaySky.mix(sun, 0xFFFFFFFF, 0.5f);
+        // the snow on the peaks stands behind the date: in the dark it is as dim as the night, so the white words read on it
+        if (n != null) snow = DaySky.mix(snow, 0xFF3E4C68, n.night);
+        snow = DaySky.alpha(snow, 0.92f);
         p.setColor(snow);
         shape("M122 120 L110 137 L117 133 L122 141 L128 133 L135 137Z M276 110 L263 128 L270 124 L276 133 L283 124 L290 128Z M100 138 L94 148 L98 145 L100 150 L104 145 L108 148Z");
         c.drawPath(path, p);
@@ -180,7 +225,7 @@ final class SkyScene {
 
         // the nearer mountains and the forest
         shape("M0 215 L40 190 L92 222 L150 196 L200 228 L252 200 L310 226 L360 196 L390 210 L390 360 L0 360Z");
-        p.setColor(DaySky.midMountain(look, tod));
+        p.setColor(lit(DaySky.midMountain(look, tod), n));
         c.drawPath(path, p);
         p.setShader(new RadialGradient(sx, sy, 260f, DaySky.alpha(sun, litB), DaySky.alpha(sun, 0f), Shader.TileMode.CLAMP));
         c.drawPath(path, p);
@@ -192,12 +237,12 @@ final class SkyScene {
         path.lineTo(390, 360);
         path.lineTo(0, 360);
         path.close();
-        int forest = DaySky.forest(look);
+        int forest = lit(DaySky.forest(look), n);
         p.setColor(forest);
         c.drawPath(path, p);
 
         // the lake, the forest's reflection along its shore, the sun's glints on it and a few ripples
-        p.setShader(new LinearGradient(0, 318, 0, h, DaySky.lakeTop(look, tod), DaySky.lakeBottom(look, tod), Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, 318, 0, h, lit(DaySky.lakeTop(look, tod), n), lit(DaySky.lakeBottom(look, tod), n), Shader.TileMode.CLAMP));
         c.drawRect(0, 318, W, h, p);
         p.setShader(new LinearGradient(0, 318, 0, 438, DaySky.alpha(forest, 0.55f), DaySky.alpha(forest, 0f), Shader.TileMode.CLAMP));
         c.drawRect(0, 318, W, 438, p);
@@ -206,7 +251,7 @@ final class SkyScene {
             float w = 10f + k * 5.5f;
             float gy = h - 60f + k * 6.5f;
             float gx = sx - w / 2f + ((k % 2) != 0 ? 5f : -4f);
-            p.setColor(DaySky.alpha(sun, 0.85f * (1f - k * 0.07f)));
+            p.setColor(DaySky.alpha(sun, (n == null ? 0.85f : 0.25f + 0.6f * n.through()) * (1f - k * 0.07f)));
             rect.set(gx, gy, gx + w, gy + 2.5f);
             c.drawRoundRect(rect, 2f, 2f, p);
         }
@@ -227,7 +272,7 @@ final class SkyScene {
 
         // the pines at the bottom corners, and the bank they stand on
         float py = h - 90f;
-        int pine = DaySky.pine(look);
+        int pine = lit(DaySky.pine(look), n);
         p.setColor(pine);
         path.reset();
         path.moveTo(0, py + 72);

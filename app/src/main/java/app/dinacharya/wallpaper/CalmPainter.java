@@ -39,6 +39,11 @@ final class CalmPainter {
         return y >= h * CLOCK_Y - w * 0.27f && y <= clockBottom(w, h) + w * 0.02f;
     }
 
+    /** True on the home screen and the wallpaper: the drawn pictures follow the sun and the weather there, and stay as they are in the gallery. */
+    boolean live;
+    private final SkyPaint skyPaint = new SkyPaint();
+    private SkyNow sky;
+
     private Bitmap bitmap;
     private String bitmapKey = "";
 
@@ -50,11 +55,12 @@ final class CalmPainter {
     /** Draws wallpaper {@code id}. A picture that cannot be opened (or no memory for it) gives the default drawn one instead. */
     void draw(Canvas c, int w, int h, Context ctx, String id, long now, boolean words) {
         if (w <= 0 || h <= 0) return;
+        sky = live ? SkyStore.now(ctx, now) : null;
         boolean light = true;
         CalmCatalog.Scene s = CalmCatalog.builtIn(id);
         if (s != null) {
             scene(c, w, h, s);
-            light = s.light;
+            light = s.light || sky != null && sky.night > 0.45f;
         } else {
             CalmCatalog.Entry e = CalmStore.entry(ctx, id);
             Bitmap b = e == null ? null : picture(ctx, e, w, h);
@@ -64,7 +70,7 @@ final class CalmPainter {
             } else {
                 s = CalmCatalog.builtIn(CalmCatalog.DEFAULT_ID);
                 scene(c, w, h, s);
-                light = s.light;
+                light = s.light || sky != null && sky.night > 0.45f;
             }
         }
         if (words) clock(c, w, h, ctx, now, light);
@@ -78,8 +84,18 @@ final class CalmPainter {
 
     // ------------------------------------------------------------------ the drawn scenes
 
+    /** A colour of a drawn picture in the light of this minute: warmer at the horizon when the sun is low, greyer in bad weather, dark at night. */
+    private int lit(int color, boolean dark, float warm) {
+        if (sky == null) return color;
+        int k = color;
+        if (sky.up) k = DaySky.mix(k, dark ? 0xFFB4685A : 0xFFFFC08A, warm * DaySky.clamp(1f - sky.high / 0.45f, 0f, 1f));
+        k = DaySky.mix(k, dark ? 0xFF2A343C : 0xFFB4BEC4, sky.grey() * 0.6f);
+        return DaySky.mix(k, 0xFF0A1120, (dark ? 0.45f : 0.80f) * sky.night);
+    }
+
     private void scene(Canvas c, int w, int h, CalmCatalog.Scene s) {
-        fill.setShader(new LinearGradient(0, 0, 0, h, new int[]{s.top, s.mid, s.bottom}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
+        fill.setColor(0xFF000000);
+        fill.setShader(new LinearGradient(0, 0, 0, h, new int[]{lit(s.top, s.light, 0.05f), lit(s.mid, s.light, 0.35f), lit(s.bottom, s.light, 0.3f)}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
         fill.setStyle(Paint.Style.FILL);
         c.drawRect(0, 0, w, h, fill);
         fill.setShader(null);
@@ -94,6 +110,18 @@ final class CalmPainter {
                 c.drawCircle(x, y, r, fill);
             }
             fill.setAlpha(255);
+        }
+        if (sky != null) {
+            c.save();
+            float k = w / DaySky.W, hh = h / k;
+            c.scale(k, k);
+            if (!s.stars) skyPaint.stars(c, 10f, hh * 0.5f, 30, sky.night * sky.through());
+            int mid = lit(s.mid, s.light, 0.35f);
+            boolean dim = s.light || sky.night > 0.45f;
+            int cloud = DaySky.alpha(DaySky.mix(mid, sky.wet() ? 0xFF5A6874 : 0xFFFFFFFF, dim ? 0.14f : sky.wet() ? 0.28f : 0.45f), 0.6f);
+            int fall = sky.weather == SkyNow.SNOW ? DaySky.alpha(0xFFFFFFFF, 0.7f) : DaySky.alpha(dim ? 0xFFB9CBD8 : 0xFF4F6678, 0.3f);
+            skyPaint.weather(c, sky, cloud, fall, hh * 0.36f, hh * 0.54f, hh * 0.80f, SkyPaint.WIDE);   // under the time and the date
+            c.restore();
         }
         for (int i = s.hills - 1; i >= 0; i--) {   // the farthest first
             float base = h * (0.86f - 0.09f * i);
@@ -110,7 +138,7 @@ final class CalmPainter {
             }
             path.lineTo(w, h);
             path.close();
-            fill.setColor(CalmCatalog.hillColor(s, i, s.hills));
+            fill.setColor(lit(CalmCatalog.hillColor(s, i, s.hills), s.light, 0.12f));
             c.drawPath(path, fill);
         }
     }
@@ -161,6 +189,7 @@ final class CalmPainter {
         // the clock follows the phone's own 12 or 24 hour setting: a simple launcher has no time setting of its own
         String time = CalmClock.time(now, Store.zone(), android.text.format.DateFormat.is24HourFormat(ctx));
         String date = CalmClock.date(now, Store.zone(), Lang.locale());
+        String weather = SkyStore.text(ctx, sky);
         int ink = light ? 0xFFF6F3EC : 0xFF22303A;
         text.setColor(ink);
         int align = LauncherStore.load(ctx).homeAlign;   // the clock stands in line with the app names under it
@@ -182,6 +211,7 @@ final class CalmPainter {
         text.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         text.setTextSize(w * 0.046f);
         text.setAlpha(light ? 220 : 200);
+        if (weather != null && text.measureText(date + " · " + weather) <= w - 2 * side) date += " · " + weather;
         c.drawText(date, x, y + w * 0.085f, text);
         text.clearShadowLayer();
         text.setAlpha(255);

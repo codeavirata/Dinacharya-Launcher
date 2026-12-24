@@ -89,6 +89,24 @@ npx wrangler d1 execute dinacharya-invites --remote --command "DELETE FROM ident
 Deleting the person's own row as a friend lets them use an invite code again; that is the cost of deleting. Free Pro
 days already added to the phone stay on the phone. Reply to the person when it is done.
 
+### The weather on the wallpaper (optional feature, 24 December 2026)
+
+Only when the person taps "Use my approximate location" and allows it. The app asks for `ACCESS_COARSE_LOCATION` alone (never the precise or
+the background location), rounds the place to a tenth of a degree (about 11 km) and sends it to the developer's server, which asks MET Norway
+for the weather there. The server code does not store it (`server/src/index.js`, `weather`); Cloudflare caches the weather of an area for half an hour.
+
+| Play Console category | Collected | Shared | Purpose to tick | Required or optional |
+| --- | --- | --- | --- | --- |
+| Location > Approximate location | Yes (cautious) | No | **App functionality** | Optional |
+
+- In the form, answer "processed ephemerally" with **Yes** for this row: the place is only used to answer the request. Google then may not show it on
+  the store page. Read the form's own words on "ephemeral" before you tick it; without that tick the row is still right.
+- "Shared" is **No**: MET Norway gets a rounded place with no ID or network address. Check it against the form's definition of sharing.
+- **Ads:** the location is not given to AdMob. The app uses `play-services-ads` 25.5.0. Google's other library ("GMA Next-Gen SDK") collects the
+  approximate location by default from version 1.7.0 when the app has the permission: do not move to it without turning that off first, and read the
+  release notes before every update of the ad library. Also check in AdMob that no setting uses location data for this app.
+- The privacy policy with "Sun and weather" (24 December 2026) must be live before a version with this permission is sent for review.
+
 ### The Drive backup (optional feature)
 
 The backup file goes to the user's own Google Drive, in the app's hidden space, and the developer

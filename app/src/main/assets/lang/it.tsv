@@ -3016,3 +3016,23 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	La tua giornata come il percorso del sole: ogni fascia lungo l’arco, il sole dove sei adesso e sotto ciò che viene dopo.
 Focused {1}	Concentrato {1}
 Day line	Linea del giorno
+Sun and weather	Sole e meteo
+Follow the sun and weather	Segui il sole e il meteo
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	Lo sfondo passa dall’alba al tramonto e alla notte, con le nuvole e la pioggia di fuori.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	Per il meteo Dinacharya ha bisogno della tua posizione approssimativa. Viene arrotondata a circa 11 km prima di lasciare il telefono, serve solo per il meteo e non viene conservata sul nostro server. Senza, alba e tramonto sono stimati e il meteo non viene mostrato.
+Use my approximate location	Usa la mia posizione approssimativa
+Location is switched off on your phone, so there is no weather yet.	La posizione è disattivata sul telefono, quindi non c’è ancora il meteo.
+Open location settings	Apri le impostazioni di posizione
+The weather has not been fetched yet. It needs the internet.	Il meteo non è ancora stato scaricato. Serve Internet.
+Show the weather on the home screen	Mostra il meteo nella schermata Home
+Weather data: MET Norway, CC BY 4.0, simplified	Dati meteo: MET Norway, CC BY 4.0, semplificati
+A wallpaper that follows the sky outside	Uno sfondo che segue il cielo di fuori
+Clear sky	Sereno
+Partly cloudy	Poco nuvoloso
+Cloudy	Nuvoloso
+Rain	Pioggia
+Heavy rain	Pioggia forte
+Thunderstorm	Temporale
+Fog	Nebbia
+Snow	Neve
+Looking for your approximate location. This can take a minute.	Ricerca della tua posizione approssimativa. Può volerci un minuto.

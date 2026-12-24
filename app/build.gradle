@@ -61,6 +61,8 @@ dependencies {
     // Google Play Billing: the "Pro" plans (a monthly subscription and a lifetime purchase).
     implementation 'com.android.billingclient:billing:9.1.0'
     // Google AdMob: small banner ads for people who have not bought Pro, and the consent form.
+    // The app may hold the approximate location (for the weather) and the privacy policy says ads do not get it: before any update, or a move to
+    // Google's Next-Gen ad library (which collects it by default), read the release notes and turn that off.
     implementation 'com.google.android.gms:play-services-ads:25.5.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
     // Google Play in-app updates: the dashboard offers a new version and Google Play downloads it in the background.

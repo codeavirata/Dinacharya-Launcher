@@ -81,6 +81,24 @@ final class PosterView extends View {
     }
 
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
+    /** Scenic after dark: the pines and the lake behind the navigation bar are dark as well. */
+    boolean nightLand() {
+        return nightSky() && DayBackground.effective(getContext()) == DaySky.SCENIC;
+    }
+
+    /** Day sky and Scenic after dark: a night sky behind the status bar, whatever the panel below it is. */
+    boolean nightSky() {
+        try {
+            if (quiet() || lookDesign >= 0 || sleeping()) return false;
+            int look = DayBackground.effective(getContext());
+            if (look == DaySky.SIMPLE || look == DaySky.THEME || DaySky.isFluid(look)) return false;
+            SkyNow n = SkyStore.now(getContext(), System.currentTimeMillis());
+            return n != null && n.night > 0.5f;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     boolean isNight() {
         if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {
@@ -238,6 +256,7 @@ final class PosterView extends View {
         try {
             long now = System.currentTimeMillis();
             if (quiet()) {   // Simple, or a day off: the calm picture with the time and date, as the live wallpaper draws it
+                calm.live = true;
                 calm.draw(canvas, w, h, getContext(), now, !lockPicture);
                 if (lockPicture) phoneClock(canvas, w, h, now, routine());
                 return;
