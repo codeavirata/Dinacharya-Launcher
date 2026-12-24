@@ -115,9 +115,8 @@ final class SkyStore {
     static void onScreen(Context ctx) {
         final Context c = ctx.getApplicationContext();
         try {
-            if (!on(c)) return;
-            if (!allowed(c)) {
-                if (state(c).contains(LAT)) forget(c);   // the permission was taken back
+            if (!on(c) || !allowed(c)) {
+                if (state(c).contains(LAT)) forget(c);   // switched off, or the permission was taken back
                 return;
             }
             long at = state(c).getLong(PLACED, 0), now = System.currentTimeMillis();

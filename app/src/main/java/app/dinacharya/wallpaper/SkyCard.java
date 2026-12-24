@@ -32,7 +32,8 @@ final class SkyCard {
         final boolean on = SkyStore.on(a);
         box.addView(Ui.toggle(a, "Follow the sun and weather", on, (b, v) -> {
             Store.prefs(a).edit().putBoolean(SkyStore.K_ON, v).apply();
-            if (v) SkyStore.onScreen(a);
+            if (!v) SkyStore.forget(a);   // the place is not kept for a wallpaper that does not follow the sky
+            else SkyStore.onScreen(a);
             a.previewChanged();
             box.post(this::fill);
         }), Ui.wide(a, 0));
