@@ -5,4 +5,5 @@
     <exclude domain="sharedpref" path="pro.xml" />
     <exclude domain="sharedpref" path="alarm_diag.xml" />
     <exclude domain="sharedpref" path="sky_state.xml" />
+    <exclude domain="sharedpref" path="circle.xml" />
 </full-backup-content>

@@ -10,8 +10,8 @@ public final class AppMode {
     public static final int ROUTINE = 0, SIMPLE = 1;
 
     /** The tabs of the dashboard, in the numbers {@link MainActivity} uses. */
-    public static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_INSIGHTS = 2, TAB_BACKUP = 3, TAB_SETTINGS = 4;
-    public static final int TABS = 5;
+    public static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_CIRCLE = 2, TAB_INSIGHTS = 3, TAB_BACKUP = 4, TAB_SETTINGS = 5;
+    public static final int TABS = 6;
 
     private AppMode() {
     }
@@ -30,16 +30,24 @@ public final class AppMode {
         return mode == SIMPLE;
     }
 
-    /** Whether a tab is on the bottom bar. Simple has no Routine and no Insights (they are about the day's slots). */
+    /**
+     * Whether a tab is on the bottom bar. Routine has Home, Routine, Circle, Insights and Settings, and its Backup is a page of Settings. Simple has
+     * Home, Backup and Settings: the others are about the day's slots.
+     */
     public static boolean shows(int mode, int tab) {
         if (tab < 0 || tab >= TABS) return false;
-        if (mode != SIMPLE) return true;
-        return tab != TAB_ROUTINE && tab != TAB_INSIGHTS;
+        if (mode != SIMPLE) return tab != TAB_BACKUP;
+        return tab != TAB_ROUTINE && tab != TAB_CIRCLE && tab != TAB_INSIGHTS;
+    }
+
+    /** The tab that is lit while the page of {@code tab} is open. */
+    public static int lit(int mode, int tab) {
+        return tab == TAB_BACKUP && !shows(mode, tab) ? TAB_SETTINGS : tab;
     }
 
     /** The tab to open for a wish to open {@code tab}: that tab when this mode has it, Home when it does not. */
     public static int landing(int mode, int tab) {
-        return shows(mode, tab) ? tab : TAB_HOME;
+        return shows(mode, tab) || tab == TAB_BACKUP ? tab : TAB_HOME;
     }
 
     /** How many tabs the bottom bar has. */
@@ -54,7 +62,7 @@ public final class AppMode {
      * those this mode does not have. -1 when there is none (no wrap-around).
      */
     public static int step(int mode, int from, int dir) {
-        if (dir == 0) return -1;
+        if (dir == 0 || lit(mode, from) != from) return -1;   // Backup as a page of Settings has no neighbours
         int t = from + (dir > 0 ? 1 : -1);
         while (t >= 0 && t < TABS) {
             if (shows(mode, t)) return t;

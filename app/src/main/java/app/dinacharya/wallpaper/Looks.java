@@ -279,7 +279,7 @@ public final class Looks {
     public static final String[] COLOUR_NAMES = {"Blue", "Teal", "Green", "Purple", "Maroon", "Orange", "Slate", "Navy"};
     /** Each colour on a light screen, and on a dark one. */
     private static final int[] DEEP = {0xFF0B57D0, 0xFF00695F, 0xFF2E6B34, 0xFF6741A5, 0xFF8C2F45, 0xFFA34A12, 0xFF46566B, 0xFF1F3050};
-    private static final int[] PALE = {0xFFA9C7FF, 0xFF82D5C8, 0xFF9BD49E, 0xFFD3BCFF, 0xFFFFB2BF, 0xFFFFB68F, 0xFFB7C8DE, 0xFFA9B9E8};
+    private static final int[] PALE = {0xFFA9C7FF, 0xFF82D5C8, 0xFF9BD49E, 0xFFD3BCFF, 0xFFFFB2BF, 0xFFFFB68F, 0xFFC4CDD8, 0xFF8FA6E6};
     /** The colour each theme has in use; -1 for a theme that has only its own. */
     private static final int[] PAINT = {-1, BLUE, TEAL, -1};
     private static final Tok[][] MADE = new Tok[COUNT * 2][COLOURS];

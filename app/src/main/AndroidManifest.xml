@@ -202,6 +202,28 @@
             </intent-filter>
         </activity>
 
+        <!-- One circle: its ranking, its members and what is shared in it. -->
+        <activity
+            android:name=".CircleActivity"
+            android:exported="false"
+            android:label="Circle"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <!-- A circle's link, dinacharya://circle/CODE: opens the Circle tab, which asks before anything is joined. -->
+        <activity
+            android:name=".CircleLinkActivity"
+            android:exported="true"
+            android:label="Circle"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dinacharya" android:host="circle" />
+            </intent-filter>
+        </activity>
+
         <!-- Free and Pro side by side: the last screen of the tour, and a link from the Pro screen. -->
         <activity
             android:name=".CompareActivity"
@@ -310,6 +332,12 @@
 
         <service
             android:name=".DriveJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Circle: sends the day's numbers a few times a day. Runs only while signed in to Circle. -->
+        <service
+            android:name=".CircleStore$CircleJob"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 

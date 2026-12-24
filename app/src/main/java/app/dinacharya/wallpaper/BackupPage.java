@@ -142,6 +142,11 @@ final class BackupPage extends Page {
      * other ways to sign in.
      */
     private void buildFluid(LinearLayout body) {
+        if (!a.simpleMode()) {   // a page of Settings, which is the way back; Minimalist only has it on the bar
+            LinearLayout.LayoutParams back = Ui.lp(a, a.dp(48), a.dp(48), 0);
+            back.setMarginStart(a.dp(-10));
+            body.addView(Ui.back(a, "Settings", v -> a.go(MainActivity.TAB_SETTINGS)), back);
+        }
         body.addView(Kit.head(a, Glyph.CLOUD, "Backup", "Your days, safe in Google Drive", helpAction("Backup")).view, Ui.wide(a, 0));
 
         LinearLayout hero = Kit.twilight() ? Kit.hero(a, Ui.SURFACE) : Kit.card(a);

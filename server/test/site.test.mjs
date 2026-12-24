@@ -72,7 +72,7 @@ ok('the script writes no HTML, runs no text as code and sets no style attribute'
   const rl = toml.indexOf('# --- rate limits');
   ok('wrangler.toml serves public/ and sits before the part the deploy may cut off', a > 0 && rl > a && /directory = "\.\/public"/.test(toml));
   const first = (toml.match(/run_worker_first = \[([^\]]*)\]/) || [, ''])[1];
-  ok('the Worker runs first for the invite calls, the invite links and the health check, and for nothing else', ['"/v1/*"', '"/i/*"', '"/health"'].every(x => first.includes(x)) && first.split(',').length === 3);
+  ok('the Worker runs first for the invite calls, the links of invites and circles and the health check, and for nothing else', ['"/v1/*"', '"/i/*"', '"/c/*"', '"/health"'].every(x => first.includes(x)) && first.split(',').length === 4);
   ok('a missing page is the 404 page', /not_found_handling = "404-page"/.test(toml));
 }
 

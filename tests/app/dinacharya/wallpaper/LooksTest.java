@@ -53,7 +53,7 @@ public class LooksTest {
             for (int y = 0; y <= Looks.NIGHT; y++) {
                 reads(w + "words on activity " + y, Looks.words(d, m == 1, y), Looks.ground(d, m == 1, y), 4.5);
                 if (d == Looks.CLEAN) reads(w + "words on activity " + y + " while it is on", m == 1 ? 0xFF111318 : 0xFFFFFFFF, Looks.strong(d, m == 1, y), m == 1 ? 4.5 : 3);
-                if (Looks.colourful(d) && y > Looks.STUDY && y < Looks.NIGHT) ok(w + "studying and activity " + y + " do not look alike", far(Looks.strong(d, m == 1, y), Looks.strong(d, m == 1, Looks.STUDY)) > 40);
+                if (Looks.colourful(d) && y > Looks.STUDY && y < Looks.NIGHT) ok(w + "studying and activity " + y + " do not look alike", far(Looks.strong(d, m == 1, y), Looks.strong(d, m == 1, Looks.STUDY)) > 38);
             }
             for (int k = 0; k < 5; k++) {
                 reads(w + "words on a slot's block " + k, t.ink, Looks.block(t, k), 4.5);

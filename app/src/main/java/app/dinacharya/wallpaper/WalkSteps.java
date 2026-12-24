@@ -9,7 +9,7 @@ package app.dinacharya.wallpaper;
  */
 final class WalkSteps {
     /** The tabs of the dashboard, in the numbers {@link MainActivity} uses. */
-    static final int HOME = 0, ROUTINE = 1, INSIGHTS = 2, BACKUP = 3, SETTINGS = 4;
+    static final int HOME = 0, ROUTINE = 1, INSIGHTS = 3, BACKUP = 4, SETTINGS = 5;
 
     /** Where a step is shown: on the dashboard, on the home screen, or on the list of all apps (the last two belong to the launcher). */
     static final int ON_DASHBOARD = 0, ON_HOME = 1, ON_DRAWER = 2;

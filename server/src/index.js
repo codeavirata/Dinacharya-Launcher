@@ -4,6 +4,8 @@
 // No names, emails or phone numbers are stored. A person is recognised by three keys (see who() below), so that deleting and installing
 // the app again gives the same code, and a new install cannot be used to redeem a second code.
 
+import { circle } from './circle.js';
+
 export const FRIEND_DAYS = 7;
 export const INVITER_DAYS = 7;          // days for each of the first TIER_ONE_COUNT friends
 export const TIER_ONE_COUNT = 4;
@@ -71,10 +73,10 @@ function newCode() {
   return s;
 }
 
-async function body(req) {
+async function body(req, most = 2000) {
   try {
     const t = await req.text();
-    if (t.length > 2000) return null;
+    if (t.length > most) return null;
     const j = JSON.parse(t);
     return j && typeof j === 'object' ? j : null;
   } catch (e) { return null; }
@@ -181,6 +183,19 @@ async function weather(b, now) {
   return bad('The weather is not available right now.', 503);
 }
 
+// ---- the link of a circle
+// Opens the app on the circle's code; a phone without the app gets the way to it. Nothing is looked up, so the page says the same for any code.
+function circlePage(code) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Join a circle in Dinacharya</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,Roboto,sans-serif;background:#f8f9fe;color:#191c20}
+main{max-width:400px;padding:32px 24px;text-align:center}h1{font-weight:500;font-size:28px;line-height:1.25;margin:0 0 8px}p{margin:0 0 20px;color:#44474e}b{display:block;font-size:34px;letter-spacing:.12em;margin:20px 0;font-weight:500}
+a{display:block;border-radius:28px;padding:15px;margin-top:12px;text-decoration:none;background:#d6e3ff;color:#00315f;font-weight:500}a.m{background:#0b57d0;color:#fff}@media(prefers-color-scheme:dark){body{background:#111318;color:#e2e2e9}p{color:#c4c6d0}}</style></head>
+<body><main><h1>You are invited to a circle</h1><p>Study with people you know, and see who used the week best.</p><b>${code}</b><a class="m" href="dinacharya://circle/${code}">Open in Dinacharya</a><a href="${PLAY}">Get the app</a>
+<p style="margin-top:20px">Already have it? Open the Circle tab and type the code.</p></main></body></html>`;
+  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
+    'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
+}
+
 export async function handle(req, env) {
   const url = new URL(req.url);
   const now = typeof env.NOW === 'function' ? env.NOW() : Date.now();
@@ -188,12 +203,19 @@ export async function handle(req, env) {
   if (req.method === 'GET' && (url.pathname === '/health' || (url.pathname === '/' && !env.ASSETS))) return json({ ok: true, service: 'dinacharya-invites' });
   const land = req.method === 'GET' ? url.pathname.match(/^\/i\/([A-Za-z0-9-]{1,16})$/) : null;
   if (land) return openLink(req, env, normaliseCode(land[1]), now);
+  const join = req.method === 'GET' ? url.pathname.match(/^\/c\/([A-Z0-9]{8})$/) : null;
+  if (join) return circlePage(join[1]);
   // Anything else that is only looked at is a page of the site (the Worker runs first only for the routes in wrangler.toml, so this is a safety net).
   if ((req.method === 'GET' || req.method === 'HEAD') && env.ASSETS && typeof env.ASSETS.fetch === 'function') return env.ASSETS.fetch(req);
   if (req.method !== 'POST') return bad('not found', 404);
-  const strict = url.pathname === '/v1/redeem' || url.pathname === '/v1/check';   // the two that tell whether a code exists
+  const strict = url.pathname === '/v1/redeem' || url.pathname === '/v1/check'   // those that tell whether a code exists
+    || url.pathname === '/v1/circle/look' || url.pathname === '/v1/circle/join' || url.pathname === '/v1/circle/signin';
   if (await limited(req, env, strict ? 'STRICT' : 'LIMITER', url.pathname)) return bad('Too many tries. Please wait a minute and try again.', 429);
   if (url.pathname === '/v1/weather') return weather(await body(req), now);   // knows nothing about the person: no device, and nothing is stored
+  if (url.pathname.startsWith('/v1/circle/')) {
+    const cb = await body(req, 8000);   // a Google token alone can be 2000 letters
+    return cb ? circle(url.pathname.slice(11), cb, req, env, now) : bad('bad request');
+  }
   const db = env.DB;
   const b = await body(req);
   if (!b || !validDevice(b.device)) return bad('bad request');
