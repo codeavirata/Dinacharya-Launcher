@@ -91,7 +91,7 @@ final class SkyStore {
     /** "Rain 20°", or null when the weather is not known or not wanted on the home screen. */
     static String text(Context c, SkyNow s) {
         if (s == null || !s.known || !words(c)) return null;
-        return Lang.tr(SkyNow.WORDS[s.weather]) + " " + SkyNow.degrees(s.temp, Locale.getDefault().getCountry());
+        return Lang.tr(SkyNow.WORDS[s.weather]) + " " + SkyNow.degrees(s.temp, Locale.getDefault().getCountry(), Store.zone().getId());
     }
 
     /** When the forecast in use was fetched (0 for never). */

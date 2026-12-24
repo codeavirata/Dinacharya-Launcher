@@ -81,6 +81,19 @@ final class PosterView extends View {
     }
 
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
+    /** Day sky and Scenic after dark: a night sky behind the status bar, whatever the panel below it is. */
+    boolean nightSky() {
+        try {
+            if (quiet() || lookDesign >= 0 || sleeping()) return false;
+            int look = DayBackground.effective(getContext());
+            if (look == DaySky.SIMPLE || look == DaySky.THEME || DaySky.isFluid(look)) return false;
+            SkyNow n = SkyStore.now(getContext(), System.currentTimeMillis());
+            return n != null && n.night > 0.5f;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     boolean isNight() {
         if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
         try {

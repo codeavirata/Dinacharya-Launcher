@@ -50,7 +50,7 @@ final class SkyCard {
                 button("Open location settings", () -> open(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)));
             } else if (s != null && s.known) {
                 TextView now = Ui.label(a, Lang.tr("Now") + ": " + Lang.tr(SkyNow.WORDS[s.weather]) + " "
-                        + SkyNow.degrees(s.temp, java.util.Locale.getDefault().getCountry()), 14, Ui.INK, false);
+                        + SkyNow.degrees(s.temp, java.util.Locale.getDefault().getCountry(), Store.zone().getId()), 14, Ui.INK, false);
                 box.addView(now, Ui.wide(a, 12));
             } else note("The weather has not been fetched yet. It needs the internet.", 12);
             box.addView(Ui.toggle(a, "Show the weather on the home screen", SkyStore.words(a), (b, v) -> {

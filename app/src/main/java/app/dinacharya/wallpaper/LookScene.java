@@ -69,8 +69,8 @@ final class LookScene {
             if (dark) sky.stars(c, 10f, h * 0.24f, 18, (s.up ? 0f : dim) * thru);
             sky.weather(c, s, SkyTones.TWILIGHT, dark, h * 0.05f, h * 0.19f, h * 0.27f, SkyPaint.RIGHT);
             rings(c, w / 2f, 150f, t.accent);
-            // the sun and the moon go round on the first ring
-            double a = Math.PI * (s.up ? s.sun : s.moon);
+            // the sun and the moon go round on the first ring, over the part of it that is free: from above the clock to the right, above the date
+            double a = 1.17 + 1.69 * (s.up ? s.sun : s.moon);
             float x = w / 2f - 115f * (float) Math.cos(a), y = 150f - 115f * (float) Math.sin(a);
             int sun = dark ? 0xFFE9C48A : DaySky.mix(0xFFE8963C, 0xFFF0B45A, s.high);
             if (s.up) {
