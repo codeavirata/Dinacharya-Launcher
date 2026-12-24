@@ -95,9 +95,13 @@ public final class SkyNow {
         return -1;
     }
 
-    /** The temperature in whole degrees, as people of a country write it. */
-    public static String degrees(float celsius, String country) {
-        boolean f = country != null && " US BS BZ KY PW LR FM MH ".contains(" " + country + " ");
+    /**
+     * The temperature in whole degrees, as people of a country write it. Phones outside the United States are often left on "English (United States)",
+     * so Fahrenheit also needs a time zone of America or the Pacific.
+     */
+    public static String degrees(float celsius, String country, String zone) {
+        boolean near = zone != null && (zone.startsWith("America/") || zone.startsWith("Pacific/") || zone.startsWith("US/"));
+        boolean f = near && country != null && " US BS BZ KY PW LR FM MH ".contains(" " + country + " ");
         long v = Math.round(f ? celsius * 9.0 / 5.0 + 32.0 : celsius);
         return v + "°";
     }

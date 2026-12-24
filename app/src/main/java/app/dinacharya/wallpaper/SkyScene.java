@@ -39,8 +39,9 @@ final class SkyScene {
     }
 
     /** The weather and the moon over Day sky or Scenic, between {@code y0} and {@code y1}, falling on to {@code foot}. */
-    private void over(Canvas c, int[] s, SkyNow n, float y0, float y1, float foot) {
-        if (!n.up) sky.moon(c, 50f + 290f * n.moon, 120f - 72f * (float) Math.sin(Math.PI * n.moon), 13f, (0.25f + 0.75f * n.night) * n.through());
+    private void over(Canvas c, int[] s, SkyNow n, float moonTop, float y0, float y1, float foot) {
+        // the moon keeps to the space right of the clock and above the date
+        if (!n.up) sky.moon(c, 172f + 150f * n.moon, moonTop + 60f - 20f * (float) Math.sin(Math.PI * n.moon), 13f, (0.25f + 0.75f * n.night) * n.through());
         int cloud = n.wet() ? DaySky.mix(s[1], 0xFF55636F, 0.35f) : DaySky.mix(s[1], 0xFFFFFFFF, 0.6f * (1f - 0.8f * n.night));
         int fall = n.weather == SkyNow.SNOW ? DaySky.alpha(0xFFFFFFFF, 0.8f) : DaySky.alpha(DaySky.mix(0xFF4F6678, 0xFFB9CBD8, n.night), 0.38f);
         sky.weather(c, n, DaySky.alpha(cloud, 0.5f), fall, y0, y1, foot, SkyPaint.WIDE);
@@ -73,7 +74,7 @@ final class SkyScene {
             p.setColor(DaySky.alpha(disc, seen));
             c.drawCircle(sx, sy, 15f, p);
         }
-        if (n != null) over(c, s, n, 34f, 130f + Math.max(0f, dy), 160f + dy);
+        if (n != null) over(c, s, n, dy, 34f, 130f + Math.max(0f, dy), 160f + dy);
         p.setStyle(Paint.Style.FILL);
 
         // two hills: the far one lighter and hazy, the near one deep
@@ -199,7 +200,7 @@ final class SkyScene {
         cloud(c, 182, 81, 54, 4, under, 0.8f);
 
         // the far mountains, with snow, then the sun's light on them
-        if (n != null) over(c, s, n, 34f, 118f, 300f);
+        if (n != null) over(c, s, n, 0f, 34f, 118f, 300f);
         p.setStyle(Paint.Style.FILL);
         int far = lit(DaySky.farMountain(look, tod), n);
         shape("M0 176 L24 160 L50 174 L80 150 L100 138 L122 120 L146 142 L172 134 L200 156 L238 140 L262 128 L276 110 L300 134 L318 152 L338 172 L366 156 L390 168 L390 360 L0 360Z");

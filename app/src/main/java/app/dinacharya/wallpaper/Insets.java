@@ -101,22 +101,28 @@ final class Insets {
     }
 
     /** Dark status and navigation bar icons ({@code darkIcons}) for a light screen, or light icons for a dark one. */
-    @SuppressWarnings("deprecation")
     static void bars(Activity a, boolean darkIcons) {
+        bars(a, darkIcons, darkIcons);
+    }
+
+    /** The same with a choice for each bar: a night sky at the top may stand over a light panel. */
+    @SuppressWarnings("deprecation")
+    static void bars(Activity a, boolean darkStatus, boolean darkNavigation) {
         try {
             if (Build.VERSION.SDK_INT >= 30) {
                 WindowInsetsController c = a.getWindow().getInsetsController();
                 if (c != null) {
                     int both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                             | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                    c.setSystemBarsAppearance(darkIcons ? both : 0, both);
+                    c.setSystemBarsAppearance((darkStatus ? WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0)
+                            | (darkNavigation ? WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS : 0), both);
                 }
             } else {
                 View d = a.getWindow().getDecorView();
                 int f = d.getSystemUiVisibility();
-                int mask = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                if (Build.VERSION.SDK_INT >= 26) mask |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                d.setSystemUiVisibility(darkIcons ? (f | mask) : (f & ~mask));
+                f = darkStatus ? (f | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) : (f & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                if (Build.VERSION.SDK_INT >= 26) f = darkNavigation ? (f | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR) : (f & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                d.setSystemUiVisibility(f);
             }
         } catch (RuntimeException ignored) {
             // the icons just keep the theme's colour

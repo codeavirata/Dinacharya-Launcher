@@ -86,7 +86,7 @@ public class SkyTest {
         ok("an old forecast is not", !delhi(15, 20).weather((hour - 7200) + ",rain,19.6", now).known);
         ok("nor one that has not begun", !delhi(15, 20).weather((hour + 3600) + ",rain,19.6", now).known);
         ok("nonsense is passed over", !delhi(15, 20).weather("x;;1,2;" + hour + ",lava,20;" + hour + ",rain,900;" + hour + ",rain,abc", now).known && !delhi(15, 20).weather(null, now).known);
-        ok("degrees are written as the country does", SkyNow.degrees(19.6f, "IN").equals("20°") && SkyNow.degrees(20f, "US").equals("68°") && SkyNow.degrees(-0.4f, "IN").equals("0°"));
+        ok("degrees are written as the country does", SkyNow.degrees(19.6f, "IN", "Asia/Kolkata").equals("20°") && SkyNow.degrees(20f, "US", "America/New_York").equals("68°") && SkyNow.degrees(20f, "US", "Asia/Kolkata").equals("20°") && SkyNow.degrees(-0.4f, "IN", "Asia/Kolkata").equals("0°"));
         ok("every kind of weather has its words", SkyNow.WORDS.length == 8 && SkyNow.code("snow") == SkyNow.SNOW && SkyNow.code("heavyrain") == SkyNow.HEAVY_RAIN);
 
         // --- the words read, at every quarter of an hour, in every weather, in Light and in Dark

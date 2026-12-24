@@ -91,7 +91,7 @@ final class SkyStore {
     /** "Rain 20°", or null when the weather is not known or not wanted on the home screen. */
     static String text(Context c, SkyNow s) {
         if (s == null || !s.known || !words(c)) return null;
-        return Lang.tr(SkyNow.WORDS[s.weather]) + " " + SkyNow.degrees(s.temp, Locale.getDefault().getCountry());
+        return Lang.tr(SkyNow.WORDS[s.weather]) + " " + SkyNow.degrees(s.temp, Locale.getDefault().getCountry(), Store.zone().getId());
     }
 
     /** When the forecast in use was fetched (0 for never). */
@@ -115,9 +115,8 @@ final class SkyStore {
     static void onScreen(Context ctx) {
         final Context c = ctx.getApplicationContext();
         try {
-            if (!on(c)) return;
-            if (!allowed(c)) {
-                if (state(c).contains(LAT)) forget(c);   // the permission was taken back
+            if (!on(c) || !allowed(c)) {
+                if (state(c).contains(LAT)) forget(c);   // switched off, or the permission was taken back
                 return;
             }
             long at = state(c).getLong(PLACED, 0), now = System.currentTimeMillis();
