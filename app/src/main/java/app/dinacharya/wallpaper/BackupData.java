@@ -37,7 +37,8 @@ final class BackupData {
         // The home screen look chosen for the schedule is a number of its own, not a text like the ones above.
         if (p.contains(DaySky.K_STYLE)) out.put(DaySky.BACKUP_FILE, DaySky.backupText(DayBackground.saved(c)));
         // The theme is a few numbers of its own too.
-        out.put(LookStore.BACKUP_FILE, Looks.backup(LookStore.saved(c), LookStore.mode(c), LookStore.kept(c)).getBytes(StandardCharsets.UTF_8));
+        out.put(LookStore.BACKUP_FILE, Looks.backup(LookStore.saved(c), LookStore.mode(c), LookStore.kept(c),
+                LookStore.savedColour(c, Looks.CLEAN), LookStore.savedColour(c, Looks.TWILIGHT)).getBytes(StandardCharsets.UTF_8));
         String lang = c.getSharedPreferences("language", Context.MODE_PRIVATE).getString("lang", null);
         if (lang != null) out.put("prefs/lang.txt", lang.getBytes(StandardCharsets.UTF_8));
         out.put("prefs/since.txt", String.valueOf(Store.since(c)).getBytes(StandardCharsets.UTF_8));
@@ -132,6 +133,7 @@ final class BackupData {
         int[] look = theme == null ? null : Looks.fromBackup(new String(theme, StandardCharsets.UTF_8));
         if (look != null) {
             ed.putInt(LookStore.K_DESIGN, look[0]).putInt(LookStore.K_MODE, look[1]);
+            ed.putInt(LookStore.K_COLOUR + Looks.CLEAN, look[3]).putInt(LookStore.K_COLOUR + Looks.TWILIGHT, look[4]);
             if (look[2] == 1) ed.putBoolean(LookStore.K_KEPT, true);   // someone who keeps Twilight keeps it on a new phone too
         }
         byte[] lang = b.files.get("prefs/lang.txt");

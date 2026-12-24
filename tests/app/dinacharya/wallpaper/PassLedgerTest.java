@@ -45,7 +45,7 @@ public class PassLedgerTest {
         // ---------- the three-video pass opens everything, for one day
         PassLedger g = new PassLedger();
         int allOpened = g.add(DayPass.ALL, DayPass.LENGTH_MS, t, "all");
-        ok("all: the pass opens every item", allOpened == DayPass.ALL && g.open(t + 1) == DayPass.ALL && DayPass.count(g.open(t + 1)) == 20);
+        ok("all: the pass opens every item", allOpened == DayPass.ALL && g.open(t + 1) == DayPass.ALL && DayPass.count(g.open(t + 1)) == 21);
         ok("all: including the deeper analysis", DayPass.has(g.open(t + 1), DayPass.ANALYSIS) && DayPass.has(g.open(t + 1), DayPass.GOALS));
         ok("all: for a day, then everything shuts at once", g.open(t + DAY - 1) == DayPass.ALL && g.open(t + DAY) == DayPass.FREE
                 && g.nextEnd(t + 1) == t + DAY);
@@ -66,7 +66,7 @@ public class PassLedgerTest {
         // ---------- bad input opens nothing
         PassLedger b = new PassLedger();
         ok("refused: no items, items that do not exist, no time, more than three days",
-                b.add(0, DAY, t, "") == 0 && b.add(1, DAY, t, "") == 0 && b.add(1 << 21, DAY, t, "") == 0
+                b.add(0, DAY, t, "") == 0 && b.add(1, DAY, t, "") == 0 && b.add(1 << 22, DAY, t, "") == 0
                         && b.add(bit(DayPass.GOALS), 0, t, "") == 0 && b.add(bit(DayPass.GOALS), -5, t, "") == 0
                         && b.add(bit(DayPass.GOALS), DayPass.MAX_MS + 1, t, "") == 0 && b.size() == 0 && b.open(t) == 0);
         ok("refused: a pass cannot be given before it starts or after it ended (by hand)", PassLedger.parse("DINAPASSES1\n" + bit(DayPass.GOALS) + "\t" + (t + DAY) + "\t" + (t + 2 * DAY) + "\t")

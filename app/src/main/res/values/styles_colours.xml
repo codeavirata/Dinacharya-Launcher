@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clean and Twilight in the other colours (Looks.DEEP and Looks.PALE; ThemeStyles names them): only the accent of the system's own pickers and dialogs. -->
+<resources>
+    <style name="DialogCleanLightTeal" parent="DialogCleanLight">
+        <item name="android:colorAccent">#FF00695F</item>
+    </style>
+    <style name="AppCleanLightTeal" parent="AppCleanLight">
+        <item name="android:colorPrimary">#FF00695F</item>
+        <item name="android:colorAccent">#FF00695F</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLightTeal</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLightTeal</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLightTeal</item>
+    </style>
+    <style name="DialogCleanLightGreen" parent="DialogCleanLight">
+        <item name="android:colorAccent">#FF2E6B34</item>
+    </style>
+    <style name="AppCleanLightGreen" parent="AppCleanLight">
+        <item name="android:colorPrimary">#FF2E6B34</item>
+        <item name="android:colorAccent">#FF2E6B34</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLightGreen</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLightGreen</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLightGreen</item>
+    </style>
+    <style name="DialogCleanLightPurple" parent="DialogCleanLight">
+        <item name="android:colorAccent">#FF6741A5</item>
+    </style>
+    <style name="AppCleanLightPurple" parent="AppCleanLight">
+        <item name="android:colorPrimary">#FF6741A5</item>
+        <item name="android:colorAccent">#FF6741A5</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLightPurple</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLightPurple</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLightPurple</item>
+    </style>
+    <style name="DialogCleanLightMaroon" parent="DialogCleanLight">
+        <item name="android:colorAccent">#FF8C2F45</item>
+    </style>
+    <style name="AppCleanLightMaroon" parent="AppCleanLight">
+        <item name="android:colorPrimary">#FF8C2F45</item>
+        <item name="android:colorAccent">#FF8C2F45</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLightMaroon</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLightMaroon</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLightMaroon</item>
+    </style>
+    <style name="DialogCleanLightOrange" parent="DialogCleanLight">
+        <item name="android:colorAccent">#FFA34A12</item>
+    </style>
+    <style name="AppCleanLightOrange" parent="AppCleanLight">
+        <item name="android:colorPrimary">#FFA34A12</item>
+        <item name="android:colorAccent">#FFA34A12</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLightOrange</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLightOrange</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLightOrange</item>
+    </style>
+    <style name="DialogCleanLightSlate" parent="DialogCleanLight">
+        <item name="android:colorAccent">#FF46566B</item>
+    </style>
+    <style name="AppCleanLightSlate" parent="AppCleanLight">
+        <item name="android:colorPrimary">#FF46566B</item>
+        <item name="android:colorAccent">#FF46566B</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLightSlate</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLightSlate</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLightSlate</item>
+    </style>
+    <style name="DialogCleanLightNavy" parent="DialogCleanLight">
+        <item name="android:colorAccent">#FF1F3050</item>
+    </style>
+    <style name="AppCleanLightNavy" parent="AppCleanLight">
+        <item name="android:colorPrimary">#FF1F3050</item>
+        <item name="android:colorAccent">#FF1F3050</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLightNavy</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLightNavy</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLightNavy</item>
+    </style>
+    <style name="DialogCleanDarkTeal" parent="DialogCleanDark">
+        <item name="android:colorAccent">#FF82D5C8</item>
+    </style>
+    <style name="AppCleanDarkTeal" parent="AppCleanDark">
+        <item name="android:colorPrimary">#FF82D5C8</item>
+        <item name="android:colorAccent">#FF82D5C8</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDarkTeal</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDarkTeal</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDarkTeal</item>
+    </style>
+    <style name="DialogCleanDarkGreen" parent="DialogCleanDark">
+        <item name="android:colorAccent">#FF9BD49E</item>
+    </style>
+    <style name="AppCleanDarkGreen" parent="AppCleanDark">
+        <item name="android:colorPrimary">#FF9BD49E</item>
+        <item name="android:colorAccent">#FF9BD49E</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDarkGreen</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDarkGreen</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDarkGreen</item>
+    </style>
+    <style name="DialogCleanDarkPurple" parent="DialogCleanDark">
+        <item name="android:colorAccent">#FFD3BCFF</item>
+    </style>
+    <style name="AppCleanDarkPurple" parent="AppCleanDark">
+        <item name="android:colorPrimary">#FFD3BCFF</item>
+        <item name="android:colorAccent">#FFD3BCFF</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDarkPurple</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDarkPurple</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDarkPurple</item>
+    </style>
+    <style name="DialogCleanDarkMaroon" parent="DialogCleanDark">
+        <item name="android:colorAccent">#FFFFB2BF</item>
+    </style>
+    <style name="AppCleanDarkMaroon" parent="AppCleanDark">
+        <item name="android:colorPrimary">#FFFFB2BF</item>
+        <item name="android:colorAccent">#FFFFB2BF</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDarkMaroon</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDarkMaroon</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDarkMaroon</item>
+    </style>
+    <style name="DialogCleanDarkOrange" parent="DialogCleanDark">
+        <item name="android:colorAccent">#FFFFB68F</item>
+    </style>
+    <style name="AppCleanDarkOrange" parent="AppCleanDark">
+        <item name="android:colorPrimary">#FFFFB68F</item>
+        <item name="android:colorAccent">#FFFFB68F</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDarkOrange</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDarkOrange</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDarkOrange</item>
+    </style>
+    <style name="DialogCleanDarkSlate" parent="DialogCleanDark">
+        <item name="android:colorAccent">#FFB7C8DE</item>
+    </style>
+    <style name="AppCleanDarkSlate" parent="AppCleanDark">
+        <item name="android:colorPrimary">#FFB7C8DE</item>
+        <item name="android:colorAccent">#FFB7C8DE</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDarkSlate</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDarkSlate</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDarkSlate</item>
+    </style>
+    <style name="DialogCleanDarkNavy" parent="DialogCleanDark">
+        <item name="android:colorAccent">#FFA9B9E8</item>
+    </style>
+    <style name="AppCleanDarkNavy" parent="AppCleanDark">
+        <item name="android:colorPrimary">#FFA9B9E8</item>
+        <item name="android:colorAccent">#FFA9B9E8</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDarkNavy</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDarkNavy</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDarkNavy</item>
+    </style>
+    <style name="DialogTwilightLightBlue" parent="DialogTwilightLight">
+        <item name="android:colorAccent">#FF0B57D0</item>
+    </style>
+    <style name="AppTwilightLightBlue" parent="AppTwilightLight">
+        <item name="android:colorPrimary">#FF0B57D0</item>
+        <item name="android:colorAccent">#FF0B57D0</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLightBlue</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLightBlue</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLightBlue</item>
+    </style>
+    <style name="DialogTwilightLightGreen" parent="DialogTwilightLight">
+        <item name="android:colorAccent">#FF2E6B34</item>
+    </style>
+    <style name="AppTwilightLightGreen" parent="AppTwilightLight">
+        <item name="android:colorPrimary">#FF2E6B34</item>
+        <item name="android:colorAccent">#FF2E6B34</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLightGreen</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLightGreen</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLightGreen</item>
+    </style>
+    <style name="DialogTwilightLightPurple" parent="DialogTwilightLight">
+        <item name="android:colorAccent">#FF6741A5</item>
+    </style>
+    <style name="AppTwilightLightPurple" parent="AppTwilightLight">
+        <item name="android:colorPrimary">#FF6741A5</item>
+        <item name="android:colorAccent">#FF6741A5</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLightPurple</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLightPurple</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLightPurple</item>
+    </style>
+    <style name="DialogTwilightLightMaroon" parent="DialogTwilightLight">
+        <item name="android:colorAccent">#FF8C2F45</item>
+    </style>
+    <style name="AppTwilightLightMaroon" parent="AppTwilightLight">
+        <item name="android:colorPrimary">#FF8C2F45</item>
+        <item name="android:colorAccent">#FF8C2F45</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLightMaroon</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLightMaroon</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLightMaroon</item>
+    </style>
+    <style name="DialogTwilightLightOrange" parent="DialogTwilightLight">
+        <item name="android:colorAccent">#FFA34A12</item>
+    </style>
+    <style name="AppTwilightLightOrange" parent="AppTwilightLight">
+        <item name="android:colorPrimary">#FFA34A12</item>
+        <item name="android:colorAccent">#FFA34A12</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLightOrange</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLightOrange</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLightOrange</item>
+    </style>
+    <style name="DialogTwilightLightSlate" parent="DialogTwilightLight">
+        <item name="android:colorAccent">#FF46566B</item>
+    </style>
+    <style name="AppTwilightLightSlate" parent="AppTwilightLight">
+        <item name="android:colorPrimary">#FF46566B</item>
+        <item name="android:colorAccent">#FF46566B</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLightSlate</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLightSlate</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLightSlate</item>
+    </style>
+    <style name="DialogTwilightLightNavy" parent="DialogTwilightLight">
+        <item name="android:colorAccent">#FF1F3050</item>
+    </style>
+    <style name="AppTwilightLightNavy" parent="AppTwilightLight">
+        <item name="android:colorPrimary">#FF1F3050</item>
+        <item name="android:colorAccent">#FF1F3050</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLightNavy</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLightNavy</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLightNavy</item>
+    </style>
+    <style name="DialogTwilightDarkBlue" parent="DialogTwilightDark">
+        <item name="android:colorAccent">#FFA9C7FF</item>
+    </style>
+    <style name="AppTwilightDarkBlue" parent="AppTwilightDark">
+        <item name="android:colorPrimary">#FFA9C7FF</item>
+        <item name="android:colorAccent">#FFA9C7FF</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDarkBlue</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDarkBlue</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDarkBlue</item>
+    </style>
+    <style name="DialogTwilightDarkGreen" parent="DialogTwilightDark">
+        <item name="android:colorAccent">#FF9BD49E</item>
+    </style>
+    <style name="AppTwilightDarkGreen" parent="AppTwilightDark">
+        <item name="android:colorPrimary">#FF9BD49E</item>
+        <item name="android:colorAccent">#FF9BD49E</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDarkGreen</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDarkGreen</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDarkGreen</item>
+    </style>
+    <style name="DialogTwilightDarkPurple" parent="DialogTwilightDark">
+        <item name="android:colorAccent">#FFD3BCFF</item>
+    </style>
+    <style name="AppTwilightDarkPurple" parent="AppTwilightDark">
+        <item name="android:colorPrimary">#FFD3BCFF</item>
+        <item name="android:colorAccent">#FFD3BCFF</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDarkPurple</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDarkPurple</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDarkPurple</item>
+    </style>
+    <style name="DialogTwilightDarkMaroon" parent="DialogTwilightDark">
+        <item name="android:colorAccent">#FFFFB2BF</item>
+    </style>
+    <style name="AppTwilightDarkMaroon" parent="AppTwilightDark">
+        <item name="android:colorPrimary">#FFFFB2BF</item>
+        <item name="android:colorAccent">#FFFFB2BF</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDarkMaroon</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDarkMaroon</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDarkMaroon</item>
+    </style>
+    <style name="DialogTwilightDarkOrange" parent="DialogTwilightDark">
+        <item name="android:colorAccent">#FFFFB68F</item>
+    </style>
+    <style name="AppTwilightDarkOrange" parent="AppTwilightDark">
+        <item name="android:colorPrimary">#FFFFB68F</item>
+        <item name="android:colorAccent">#FFFFB68F</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDarkOrange</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDarkOrange</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDarkOrange</item>
+    </style>
+    <style name="DialogTwilightDarkSlate" parent="DialogTwilightDark">
+        <item name="android:colorAccent">#FFB7C8DE</item>
+    </style>
+    <style name="AppTwilightDarkSlate" parent="AppTwilightDark">
+        <item name="android:colorPrimary">#FFB7C8DE</item>
+        <item name="android:colorAccent">#FFB7C8DE</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDarkSlate</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDarkSlate</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDarkSlate</item>
+    </style>
+    <style name="DialogTwilightDarkNavy" parent="DialogTwilightDark">
+        <item name="android:colorAccent">#FFA9B9E8</item>
+    </style>
+    <style name="AppTwilightDarkNavy" parent="AppTwilightDark">
+        <item name="android:colorPrimary">#FFA9B9E8</item>
+        <item name="android:colorAccent">#FFA9B9E8</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDarkNavy</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDarkNavy</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDarkNavy</item>
+    </style>
+</resources>

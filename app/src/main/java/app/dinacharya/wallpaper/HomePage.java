@@ -254,8 +254,8 @@ final class HomePage extends Page {
 
         // Sunrise has no card: the arc and the answers stand on the page. Clean: a white card. Twilight: a tinted one.
         final boolean sunrise = Kit.sunrise();
-        final int heroInk = Kit.twilight() ? (Ui.night ? 0xFF9EF2E3 : 0xFF00201C) : Ui.INK;
-        final int heroQuiet = Kit.twilight() ? (Ui.night ? 0xFFC2F2E8 : 0xFF1C3B36) : Ui.MUTED;
+        final int heroInk = Kit.twilight() ? Ui.T.nowInk : Ui.INK;
+        final int heroQuiet = Kit.twilight() ? Ui.T.nowQuiet : Ui.MUTED;
         LinearLayout card = sunrise ? Kit.column(a) : Kit.hero(a, Ui.T.now);
         card.setOnClickListener(v -> a.go(MainActivity.TAB_ROUTINE));
 
@@ -327,7 +327,7 @@ final class HomePage extends Page {
             } else {   // Twilight: a round icon beside the name, and the times as two small facts
                 LinearLayout top = Kit.line(a);
                 int type = Looks.type(owner.kind, owner.sub);
-                View orb = Kit.orb(a, dayOff ? Glyph.SUNRISE : onBreak ? Glyph.COFFEE : Kit.glyphOf(type), Ui.night ? 0xFF82D5C8 : 0xFF006A60, Ui.T.now, 56);
+                View orb = Kit.orb(a, dayOff ? Glyph.SUNRISE : onBreak ? Glyph.COFFEE : Kit.glyphOf(type), Ui.T.fill, Ui.T.now, 56);
                 LinearLayout.LayoutParams ol = (LinearLayout.LayoutParams) orb.getLayoutParams();
                 ol.setMarginStart(a.dp(-6));
                 ol.topMargin = a.dp(-6);
@@ -345,13 +345,13 @@ final class HomePage extends Page {
                 card.addView(top, Ui.wide(a, 0));
                 if (plainNow) {
                     Glass.Flow facts = new Glass.Flow(a, 8);
-                    int fill = DaySky.mix(Ui.T.now, Ui.night ? 0xFF82D5C8 : 0xFF006A60, 0.16f);
+                    int fill = DaySky.mix(Ui.T.now, Ui.T.fill, 0.16f);
                     facts.addView(Kit.fact(a, Glyph.CLOCK, range, fill, heroInk));
                     facts.addView(Kit.fact(a, Glyph.HOURGLASS, leftWords, fill, heroInk));
                     card.addView(facts, Ui.wide(a, 14));
                 }
                 if (!dayOff) {
-                    View bar = Kit.progress(a, frac, Ui.night ? 0xFF82D5C8 : 0xFF006A60, Ui.night ? 0xFF303635 : 0xFFDEE4E3, 4);
+                    View bar = Kit.progress(a, frac, Ui.T.fill, Ui.night ? 0xFF303635 : 0xFFDEE4E3, 4);
                     ((LinearLayout.LayoutParams) bar.getLayoutParams()).topMargin = a.dp(14);
                     card.addView(bar);
                 }
@@ -619,7 +619,7 @@ final class HomePage extends Page {
             }), Ui.wide(a, Kit.sunrise() ? 10 : Kit.clean() ? 16 : 10));
         }
         if (strict) {
-            TextView note = Ui.label(a, Strict.note(a, strictNow.endMs), 14, Kit.twilight() ? (Ui.night ? 0xFFC2F2E8 : 0xFF1C3B36) : Ui.MUTED, true);
+            TextView note = Ui.label(a, Strict.note(a, strictNow.endMs), 14, Kit.twilight() ? Ui.T.nowQuiet : Ui.MUTED, true);
             card.addView(note, Ui.wide(a, 12));
         }
         addInlineTodos(card, saved, sIdx);

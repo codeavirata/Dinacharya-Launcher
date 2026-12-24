@@ -1328,7 +1328,7 @@ final class PosterRenderer {
                 themeColours(t, true);
             } else {
                 lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, 1f, 0f, sky);
-                if (locked && !lookDark) lockShade(c, DaySky.W, hh, lookDesign == Looks.CLEAN ? 0xFF0B2A5C : 0xFF0B3F39);
+                if (locked && !lookDark) lockShade(c, DaySky.W, hh, DaySky.mix(t.fill, 0xFF000000, lookDesign == Looks.CLEAN ? 0.55f : 0.42f));
                 if (locked && lookDesign == Looks.CLEAN) {
                     from = hh * lockTop;
                     cleanPage(c, from, hh, t);
@@ -1488,7 +1488,7 @@ final class PosterRenderer {
 
     /** What the slot going on and today stand on in Clean, with white words. */
     private int cleanFill(Looks.Tok t) {
-        return lookDark ? 0xFF1F4E9E : t.fill;
+        return t.nowFill;
     }
 
     /** The whole day on one line, each slot as long as it lasts in the colour of its type, what is over paler, and a mark for now. */
@@ -1687,7 +1687,7 @@ final class PosterRenderer {
             cleanDayLine(c, 24f, DaySky.W - 24f, from + 40f, r, day.tt, t);
         } else if (twilight) {
             rect.set(16f, y - inset, DaySky.W - 16f, bottom);
-            glass(c, rect.left, rect.top, rect.right, rect.bottom, 24f, lookDark ? 0xCC0A1110 : 0xD9FFFFFF, lookDark ? 0x1AFFFFFF : 0x14006A60);
+            glass(c, rect.left, rect.top, rect.right, rect.bottom, 24f, lookDark ? 0xCC0A1110 : 0xD9FFFFFF, lookDark ? 0x1AFFFFFF : DaySky.alpha(t.fill, 0.08f));
         }
         for (int i : themeRows) {
             Routine.Slot sl = themeSc.slots.get(i);
