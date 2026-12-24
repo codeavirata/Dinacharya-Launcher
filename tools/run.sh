@@ -12,15 +12,8 @@ sky() { adb shell am force-stop $P; n=$(adb shell date +%s | tr -d '\r'); s=$((n
 printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><float name=\"lat\" value=\"28.6\" /><float name=\"lon\" value=\"77.2\" /><long name=\"placed_at\" value=\"${n}000\" /><long name=\"fetched_at\" value=\"${n}000\" /><long name=\"next_at\" value=\"$((n+36000))000\" /><string name=\"hours\">$hrs</string></map>" > k.xml; adb push k.xml /data/local/tmp/k.xml >/dev/null; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cat > shared_prefs/sky_state.xml' < /data/local/tmp/k.xml"; }
 # w HHMM word degrees design mode look name
 w() { at $1; sky $2 $3; home $4 $5 $6; shot $7 1; }
-w 0655 clear 9 0 1 5 h1
-w 1150 fair 21 0 1 5 h2
-w 1320 rain 18 0 1 5 h3
-w 1720 clear 19 0 1 5 h4
-w 1150 clear 21 0 2 5 h5
-w 1930 clear 14 0 2 5 h6
-at 1150; sky fair 21
-for m in 1 2; do prefs "$base$(T 0 $m "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot d${m}_home 1; up 700; shot d${m}_home2 1
-find_tap Routine; sleep 3; shot d${m}_routine 1; find_tap Insights; sleep 3; shot d${m}_insights 1; find_tap Backup; sleep 2; shot d${m}_backup 1; find_tap Settings; sleep 2; shot d${m}_settings 1; find_tap Style; sleep 2; shot d${m}_dialog 1; find_tap Cancel; sleep 1
-go AlarmActivity $A; sleep 4; shot d${m}_alarm 1; adb shell am force-stop $P; go ProActivity; sleep 4; shot d${m}_pro 1; go ThemeActivity; sleep 4; shot d${m}_theme 1; done
-adb shell pm clear $P >/dev/null; go WelcomeActivity; sleep 5; shot w1 1; find_tap "Get started"; sleep 3; find_tap "Minimalist only"; sleep 1; shot w2 1
-adb shell "run-as $P cat files/problems.log" | cut -c1-900 | head -20 | sed 's/^/@@NOTE /'
+w 1150 clear 21 0 1 5 n1
+for m in 1 2; do prefs "$base$(T 0 $m "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; find_tap Settings; sleep 3; shot e${m}_settings 1; find_tap Style; sleep 2; shot e${m}_dialog 1; find_tap Cancel; sleep 1; up 700; shot e${m}_settings2 1
+go MainActivity --es open look; sleep 3; shot e${m}_look 1; done
+prefs "$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')$(T 0 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; find_tap Settings; sleep 3; shot pro_card 1
+prefs "$base$(T 0 1 "$(D 5)")"; go LauncherActivity; sleep 4; up 500; sleep 2; shot apps 1
