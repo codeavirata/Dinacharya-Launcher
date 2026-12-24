@@ -12,17 +12,25 @@ sky() { adb shell am force-stop $P; n=$(adb shell date +%s | tr -d '\r'); s=$((n
 printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><float name=\"lat\" value=\"28.6\" /><float name=\"lon\" value=\"77.2\" /><long name=\"placed_at\" value=\"${n}000\" /><long name=\"fetched_at\" value=\"${n}000\" /><long name=\"next_at\" value=\"$((n+36000))000\" /><string name=\"hours\">$hrs</string></map>" > k.xml; adb push k.xml /data/local/tmp/k.xml >/dev/null; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cat > shared_prefs/sky_state.xml' < /data/local/tmp/k.xml"; }
 # w HHMM word degrees design mode look name
 w() { at $1; sky $2 $3; home $4 $5 $6; shot $7 1; }
-# the real thing: the live server, the real date, the emulator's own location
-B=https://dinacharya-invites.codeavirata.workers.dev
-for q in '{"lat":28.6,"lon":77.2}' '{"lat":19.1,"lon":72.9}' '{"lat":999,"lon":1}'; do echo "@@NOTE POST $q -> $(curl -s -m 20 -w ' [%{http_code}]' -H 'content-type: application/json' -d "$q" $B/v1/weather | cut -c1-260)"; done
-echo "@@NOTE invites $(curl -s -m 20 -o /dev/null -w '%{http_code}' $B/privacy/) policy $(curl -s -m 20 $B/privacy/ | grep -c 'Sun and weather') calm $(curl -s -m 20 $B/calm/manifest.tsv | wc -l)"
-echo "@@NOTE site $(curl -sL -m 20 https://dinacharya.codeavirata.in/privacy | grep -o 'Last updated: [0-9A-Za-z ]*') $(curl -sL -m 20 https://dinacharya.codeavirata.in/privacy | grep -c 'id="sun-and-weather"')"
-now() { adb shell "date $(TZ=Asia/Kolkata date +%m%d%H%M%Y.%S)"; }
-adb shell am force-stop $P; adb shell "run-as $P rm -f shared_prefs/sky_state.xml"; now
-adb shell cmd location set-location-enabled true; adb emu geo fix 77.2090 28.6139 | sed 's/^/@@NOTE geo /'
-prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 5; go MainActivity --es open look; sleep 1; up 1000; up 700; shot live_wait 0
-for k in 1 2 3 4 5 6 7 8 9 10 11 12; do adb emu geo fix 77.20$k 28.61$k >/dev/null; sleep 4; done; shot live_set 1
-adb shell "run-as $P cat shared_prefs/sky_state.xml" | cut -c1-400 | sed 's/^/@@NOTE state /'
-go LauncherActivity; sleep 4; shot live_home 1
-prefs "$base$(T 1 1 "$(D 4)")"; go LauncherActivity; sleep 4; shot live_sun 1
+adb shell cmd location set-location-enabled true
+pf() { adb shell "run-as $P cat shared_prefs/dinacharya.xml" | grep -o '[^<]*name="\(app_mode\|setup_done\|setup_begun\|tour_done\|features_chosen\|setup_done_at\)"[^<]*' | tr '\n' ';' | sed "s/^/@@NOTE $1 /"; echo; }
+top() { adb shell dumpsys activity activities | grep -m1 -i "ResumedActivity" | sed "s/^/@@NOTE top $1 /"; }
+# A: a new phone, Minimalist only first
+adb shell pm clear $P >/dev/null; go WelcomeActivity; sleep 5; shot a01 1
+find_tap "Get started"; sleep 2; shot a02 1; find_tap "Minimalist only"; sleep 1; find_tap "Continue"; sleep 3; shot a03 1
+for t in "Use this theme" "Continue" "Use Sunrise"; do find_tap "$t"; done; sleep 3; shot a04 1
+for t in "Use this wallpaper" "Continue"; do find_tap "$t"; done; sleep 4; shot a05 1; pf simple; top simple
+find_tap "Not now"; sleep 3; shot a06 1; find_tap "Skip this one"; sleep 3; shot a07 1; find_tap "Use my approximate location"; sleep 3; shot a08 1
+find_tap "While using the app"; sleep 4; shot a09 1; find_tap "Done"; sleep 4; shot a10 1; adb shell input keyevent 4; sleep 2; shot a11 1; top dash
+go MainActivity; sleep 3; find_tap "Settings"; sleep 2; find_tap "Style"; sleep 1; adb shell uiautomator dump /sdcard/u.xml >/dev/null; shot a12 1; find_tap "Minimalist only · A calm wallpaper and a quiet home screen"; sleep 2; shot a13 1
+adb shell "input tap 540 860"; sleep 2; shot a14 1; find_tap "Switch"; sleep 4; shot a15 1; pf switched; top switched
+find_tap "Day alarms"; sleep 1; shot a16 0; find_tap "Set up 1 feature"; sleep 3; shot a17 1; find_tap "Allow notifications"; sleep 2; shot a18 1
+# B: somebody who switched in the older version
+prefs "$base" ; adb shell "run-as $P sed -i 's/.*setup_begun.*//' shared_prefs/dinacharya.xml"; pf raw
+small='<boolean name="setup_done" value="true" /><boolean name="tour_done" value="true" /><string name="app_mode">routine</string><int name="look_design" value="1" /><int name="look_mode" value="1" /><int name="features_chosen" value="8" />'
+adb shell pm revoke $P android.permission.ACCESS_COARSE_LOCATION
+prefs "$small"; go WelcomeActivity; sleep 6; shot b1 1; pf older; top older
+# C: the card on Home
+adb shell pm clear $P >/dev/null; prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot c1 1; up 700; shot c2 1; top c
+prefs "$base$(T 1 1 "$(D 5)")<string name=\"app_mode\">simple</string>"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot c3 1; find_tap "Not now"; sleep 2; shot c4 1
 adb shell "run-as $P cat files/problems.log" | cut -c1-900 | head -40 | sed 's/^/@@NOTE /'
