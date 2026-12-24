@@ -15,22 +15,17 @@ w() { at $1; sky $2 $3; home $4 $5 $6; shot $7 1; }
 adb shell cmd location set-location-enabled true
 pf() { adb shell "run-as $P cat shared_prefs/dinacharya.xml" | grep -o '[^<]*name="\(app_mode\|setup_done\|setup_begun\|tour_done\|features_chosen\|setup_done_at\)"[^<]*' | tr '\n' ';' | sed "s/^/@@NOTE $1 /"; echo; }
 top() { adb shell dumpsys activity activities | grep -m1 -i "ResumedActivity" | sed "s/^/@@NOTE top $1 /"; }
-# A: a new phone, Minimalist only first
-adb shell pm clear $P >/dev/null; go WelcomeActivity; sleep 5; shot a01 1
-find_tap "Get started"; sleep 2; shot a02 1; find_tap "Minimalist only"; sleep 1; find_tap "Continue"; sleep 3; shot a03 1
-for t in "Use this theme" "Continue" "Use Sunrise"; do find_tap "$t"; done; sleep 3; shot a04 1
-for t in "Use this wallpaper" "Continue"; do find_tap "$t"; done; sleep 4; shot a05 1; pf simple; top simple
-find_tap "Not now"; sleep 3; shot a06 1; find_tap "Skip this one"; sleep 3; shot a07 1; find_tap "Use my approximate location"; sleep 3; shot a08 1
-find_tap "While using the app"; sleep 4; shot a09 1; find_tap "Done"; sleep 4; shot a10 1; adb shell input keyevent 4; sleep 2; shot a11 1; top dash
-go MainActivity; sleep 3; find_tap "Settings"; sleep 2; find_tap "Style"; sleep 1; adb shell uiautomator dump /sdcard/u.xml >/dev/null; shot a12 1; find_tap "Minimalist only · A calm wallpaper and a quiet home screen"; sleep 2; shot a13 1
-adb shell "input tap 540 860"; sleep 2; shot a14 1; find_tap "Switch"; sleep 4; shot a15 1; pf switched; top switched
-find_tap "Day alarms"; sleep 1; shot a16 0; find_tap "Set up 1 feature"; sleep 3; shot a17 1; find_tap "Allow notifications"; sleep 2; shot a18 1
-# B: somebody who switched in the older version
-prefs "$base" ; adb shell "run-as $P sed -i 's/.*setup_begun.*//' shared_prefs/dinacharya.xml"; pf raw
-small='<boolean name="setup_done" value="true" /><boolean name="tour_done" value="true" /><string name="app_mode">routine</string><int name="look_design" value="1" /><int name="look_mode" value="1" /><int name="features_chosen" value="8" />'
-adb shell pm revoke $P android.permission.ACCESS_COARSE_LOCATION
-prefs "$small"; go WelcomeActivity; sleep 6; shot b1 1; pf older; top older
-# C: the card on Home
-adb shell pm clear $P >/dev/null; prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot c1 1; up 700; shot c2 1; top c
-prefs "$base$(T 1 1 "$(D 5)")<string name=\"app_mode\">simple</string>"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot c3 1; find_tap "Not now"; sleep 2; shot c4 1
+# A: a new phone, Minimalist only first, then the switch, to the end
+adb shell pm clear $P >/dev/null; go WelcomeActivity; sleep 5
+find_tap "Get started"; sleep 2; find_tap "Minimalist only"; sleep 1; find_tap "Continue"; sleep 3; find_tap "Use Sunrise"; sleep 3; find_tap "Use this wallpaper"; sleep 4; pf simple
+find_tap "Not now"; sleep 3; find_tap "Skip this one"; sleep 3; find_tap "Skip this one"; sleep 3; find_tap "Done"; sleep 4; adb shell input keyevent 4; sleep 2; top dash
+go MainActivity; sleep 3; find_tap "Settings"; sleep 2; find_tap "Style"; sleep 2; shot b01 1; find_tap "Switch"; sleep 5; shot b02 1; pf switched; top switched
+# cut short: the app is closed and opened again
+adb shell am force-stop $P; go WelcomeActivity; sleep 5; shot b03 1; top again
+find_tap "Day alarms"; sleep 1; find_tap "Home screen and wallpaper"; sleep 1; up 900; find_tap "Home screen and wallpaper"; sleep 1; shot b04 0
+adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -o 'text="Set up[^"]*"' | sed 's/^/@@NOTE /'
+find_tap "Set up 1 feature"; find_tap "Set up 2 features"; sleep 3; shot b05 1; find_tap "Allow notifications"; sleep 3; shot b06 1; find_tap "Allow"; sleep 4; shot b07 1
+for k in 1 2 3 4 5 6; do find_tap "Skip this one"; sleep 2; find_tap "Not now"; sleep 3; shot b1$k 0; done
+find_tap "Continue"; sleep 4; shot b20 1; top after; pf after
+for k in 1 2 3; do find_tap "Skip"; sleep 3; done; find_tap "Done"; sleep 3; shot b21 1; find_tap "Stay here"; sleep 2; shot b22 1; top end; pf end
 adb shell "run-as $P cat files/problems.log" | cut -c1-900 | head -40 | sed 's/^/@@NOTE /'
