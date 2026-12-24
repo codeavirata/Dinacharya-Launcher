@@ -16,7 +16,7 @@ import android.provider.Settings;
 final class Permissions {
     static final int NOTIF = FeaturePlan.S_NOTIF, ALARMS_ON = FeaturePlan.S_ALARMS_ON, EXACT = FeaturePlan.S_EXACT,
             FULLSCREEN = FeaturePlan.S_FULLSCREEN, USAGE = FeaturePlan.S_USAGE, BATTERY = FeaturePlan.S_BATTERY, MAKER = FeaturePlan.S_MAKER,
-            HOME = FeaturePlan.S_HOME, WALLPAPER = FeaturePlan.S_WALLPAPER, OVERLAY = FeaturePlan.S_OVERLAY, DND = FeaturePlan.S_DND;
+            HOME = FeaturePlan.S_HOME, WALLPAPER = FeaturePlan.S_WALLPAPER, OVERLAY = FeaturePlan.S_OVERLAY, DND = FeaturePlan.S_DND, WEATHER = FeaturePlan.S_WEATHER;
     static final int REQ_NOTIF = 7401, REQ_WALL = 7402;
     private static final String PREF_MAKER_DONE = "setup_maker_done";
 
@@ -40,6 +40,7 @@ final class Permissions {
                 case WALLPAPER: return WallpaperSetup.settled(c);
                 case OVERLAY: return StrongMode.hasOverlay(c);
                 case DND: return Quiet.hasAccess(c);
+                case WEATHER: return SkyStore.allowed(c) || !SkyStore.on(c);   // nobody who switched the sky off is asked
                 default: return true;
             }
         } catch (RuntimeException e) {
@@ -75,6 +76,7 @@ final class Permissions {
                 case WALLPAPER: WallpaperSetup.request(a, REQ_WALL); break;
                 case OVERLAY: StrongMode.askOverlay(a); break;
                 case DND: QuietDialog.openAccess(a); break;
+                case WEATHER: SkyStore.ask(a); break;
                 default: break;
             }
         } catch (RuntimeException e) {

@@ -111,7 +111,11 @@ final class SimpleHomePage extends Page {
                 card.addView(Ui.button(a, "Make it my home app", true, v -> HomeRole.request(a)), Ui.wide(a, 12));
             }
             java.util.List<Integer> todo = Features.unfinished(a);
-            if (todo.isEmpty()) return;
+            if (todo.isEmpty()) {
+                android.view.View sky = setupBox.getChildCount() == 0 ? HomePage.skyOffer(a, this::refreshSetup) : null;
+                if (sky != null) setupBox.addView(sky, Ui.wide(a, 6));
+                return;
+            }
             LinearLayout card = Ui.section(a, setupBox, "Setup", "One more setting");
             boolean first = true;
             for (final int f : todo) {

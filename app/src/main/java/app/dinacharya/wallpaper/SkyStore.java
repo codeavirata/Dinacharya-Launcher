@@ -28,7 +28,7 @@ final class SkyStore {
     static final String K_ON = "sky_live", K_WORDS = "sky_words";
     /** Written to the usual settings when there is something new to draw: the wallpaper and the home screen listen to those. */
     private static final String K_TOUCH = "sky_at";
-    private static final String STATE = "sky_state", LAT = "lat", LON = "lon", PLACED = "placed_at", HOURS = "hours", FETCHED = "fetched_at", NEXT = "next_at", FAILS = "fails";
+    private static final String STATE = "sky_state", LAT = "lat", LON = "lon", PLACED = "placed_at", HOURS = "hours", FETCHED = "fetched_at", NEXT = "next_at", FAILS = "fails", TRIED = "tried_at";
     private static final long MIN = 60000L, HOUR = 3600000L;
     /** How long a place is good for before it is looked at again, and how far a move has to be to ask for another forecast (degrees). */
     private static final long PLACE_MS = 2 * HOUR;
@@ -51,6 +51,45 @@ final class SkyStore {
 
     static boolean words(Context c) {
         return Store.prefs(c).getBoolean(K_WORDS, true);
+    }
+
+    /** Whether the wallpaper in use now changes with the sky: every look but Timeline, and the calm wallpapers that come with the app. */
+    static boolean shows(Context c) {
+        try {
+            if (Modes.simple(c)) return CalmCatalog.builtIn(CalmStore.chosen(c)) != null;
+            return DayBackground.effective(c) != DaySky.SIMPLE;
+        } catch (RuntimeException e) {
+            return true;
+        }
+    }
+
+    static final int REQ_LOCATION = 83;
+    private static final String K_ASKED = "sky_asked", K_NO = "sky_not_now";
+
+    /** Whether Home should offer the weather: only while nobody has been asked, and not after "Not now". */
+    static boolean offer(Context c) {
+        SharedPreferences p = Store.prefs(c);
+        return on(c) && !allowed(c) && shows(c) && !p.getBoolean(K_ASKED, false) && !p.getBoolean(K_NO, false);
+    }
+
+    static void notNow(Context c) {
+        Store.prefs(c).edit().putBoolean(K_NO, true).apply();
+    }
+
+    /** Android's question for the approximate location. Turned down for good, Android does not ask again: then the app's own page in the phone's settings. */
+    static void ask(android.app.Activity a) {
+        boolean asked = Store.prefs(a).getBoolean(K_ASKED, false);
+        if (asked && !a.shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)) {
+            try {
+                a.startActivity(new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", a.getPackageName(), null)));
+            } catch (RuntimeException e) {
+                CrashLog.note(a, "sky settings", e);
+            }
+            return;
+        }
+        Store.prefs(a).edit().putBoolean(K_ASKED, true).apply();
+        a.requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
     }
 
     static boolean allowed(Context c) {
@@ -120,6 +159,8 @@ final class SkyStore {
                 return;
             }
             long at = state(c).getLong(PLACED, 0), now = System.currentTimeMillis();
+            // the last try failed (no internet, say): somebody looking at the app does not wait out the pause between the tries
+            if (state(c).getInt(FAILS, 0) > 0 && Math.abs(now - state(c).getLong(TRIED, 0)) > MIN) state(c).edit().remove(NEXT).apply();
             if (now - at < PLACE_MS && now >= at) sync(c);
             else locate(c);
         } catch (RuntimeException e) {
@@ -251,7 +292,7 @@ final class SkyStore {
                 if (got != null) e.putString(HOURS, got).putLong(FETCHED, at).putInt(FAILS, 0).putLong(NEXT, at + HOUR + (long) (Math.random() * 15 * MIN));
                 else {
                     int f = Math.min(5, p.getInt(FAILS, 0) + 1);
-                    e.putInt(FAILS, f).putLong(NEXT, at + f * 15 * MIN + (long) (Math.random() * 5 * MIN));
+                    e.putInt(FAILS, f).putLong(TRIED, at).putLong(NEXT, at + f * 15 * MIN + (long) (Math.random() * 5 * MIN));
                 }
                 e.apply();
                 if (got != null) touch(c);
