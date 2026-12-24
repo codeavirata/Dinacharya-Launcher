@@ -1275,7 +1275,7 @@ final class PosterRenderer {
     // ================================================================== the three themes
 
     private final LookScene lookScene = new LookScene();
-    private int lookDesign = Looks.SUNRISE;
+    private int lookDesign = Looks.DEFAULT;
     private boolean lookDark;
     /** The typeface of headings and large numbers in the theme being drawn (set with it). */
     private Typeface head = LIGHT;
@@ -1284,7 +1284,7 @@ final class PosterRenderer {
     void setLook(int design, boolean dark, Typeface headings) {
         style = DaySky.FLUID;
         themed = true;
-        lookDesign = Looks.valid(design) ? design : Looks.SUNRISE;
+        lookDesign = Looks.valid(design) ? design : Looks.DEFAULT;
         lookDark = dark;
         if (headings != null) head = headings;
     }
@@ -1317,14 +1317,14 @@ final class PosterRenderer {
             c.scale(k, k);
             themeColours(t, false);
             float from;   // the highest the day may begin
-            if (lookDesign == Looks.SUNRISE) {
+            if (Looks.sun(lookDesign)) {
                 float head = locked ? hh * lockTop * 0.8f : hh * 0.137f + dy + 33f + (r.showScreen && screen != null ? 28f : skyWords != null ? 18f : 0f);
                 from = Math.max(hh * 0.53f, locked ? hh * lockTop + 24f : head + 190f);
                 themePick(day, bottom - from, 42f, false, true);   // how high the day reaches says where the land begins
                 float y = bottom - Math.min(bottom - from, themeNeed(themeRows, themeCur, 46f));
                 lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, y - 34f, head, sky);
                 if (!locked) sunriseHeader(c, hh, dy, r, cal, top.adjusted, screen);
-                else if (!lookDark) lockShade(c, DaySky.W, hh, 0xFF1F3050);
+                else if (!lookDark) lockShade(c, DaySky.W, hh, Looks.sunOf(lookDesign).land);
                 themeColours(t, true);
             } else {
                 lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, 1f, 0f, sky);
@@ -1363,12 +1363,13 @@ final class PosterRenderer {
         DaySky.Panel q = new DaySky.Panel();
         q.dark = lookDark || land;
         q.k = t.kinds;
-        q.ink = land ? 0xFFF5F7FA : lookDesign == Looks.SUNRISE && lookDark ? 0xFFF5F7FA : t.ink;
-        q.mut = land ? 0xFFD5DDE9 : lookDesign == Looks.SUNRISE ? (lookDark ? 0xFFD5DDE9 : 0xFF3B475C) : t.muted;
-        if (sky != null && !land) q.mut = SkyTones.quiet(lookDesign == Looks.CLEAN ? SkyTones.CLEAN : lookDesign == Looks.TWILIGHT ? SkyTones.TWILIGHT : SkyTones.SUNRISE, lookDark);
-        q.acc = land ? 0xFFE3C27E : lookDesign == Looks.SUNRISE && !lookDark ? t.ink : t.accent;
+        final Looks.Sun s = Looks.sunOf(lookDesign);
+        q.ink = land ? s.landInk : Looks.sun(lookDesign) && lookDark ? s.landInk : t.ink;
+        q.mut = land ? s.landMuted : Looks.sun(lookDesign) ? (lookDark ? s.landMuted : s.skyMuted) : t.muted;
+        if (sky != null && !land) q.mut = SkyTones.quiet(SkyTones.of(lookDesign), lookDark);
+        q.acc = land ? s.landAccent : Looks.sun(lookDesign) && !lookDark ? t.ink : t.accent;
         q.accText = q.acc;
-        q.doneInk = DaySky.mix(q.mut, land ? 0xFF1F3050 : t.surface, 0.18f);
+        q.doneInk = DaySky.mix(q.mut, land ? s.land : t.surface, 0.18f);
         q.sheet = t.bg;
         skyQ = q;
         skyPal = new Palette(q.sheet, t.surface, q.ink, q.mut, DaySky.alpha(q.ink, 0.14f), q.acc, t.onFill, q.k, new int[q.k.length]);
@@ -1600,7 +1601,7 @@ final class PosterRenderer {
     private float themeNowH() {
         float lines = (curUse + curLines) * FluidRules.LINE;
         if (lines > 0) lines += 8f;
-        return (lookDesign == Looks.SUNRISE ? 104f : lookDesign == Looks.CLEAN ? 96f + CLEAN_UNDER : 70f) + lines;
+        return (Looks.sun(lookDesign) ? 104f : lookDesign == Looks.CLEAN ? 96f + CLEAN_UNDER : 70f) + lines;
     }
 
     private float themeNeed(java.util.List<Integer> rows, int cur, float row) {
@@ -1777,11 +1778,11 @@ final class PosterRenderer {
 
     /** The typeface of ordinary words in the theme being drawn. */
     private Typeface plainFace() {
-        return lookDesign == Looks.SUNRISE ? LookStore.words(lookDesign, false) : REG;
+        return Looks.sun(lookDesign) ? LookStore.words(lookDesign, false) : REG;
     }
 
     private int warn(Looks.Tok t) {
-        return lookDesign == Looks.SUNRISE ? 0xFFFFB4AB : t.red;
+        return Looks.sun(lookDesign) ? 0xFFFFB4AB : t.red;
     }
 
     /** The slot going on: its name, how long is left, how far through it is, and its phone use and to-dos. */
@@ -1815,8 +1816,8 @@ final class PosterRenderer {
             track = DaySky.alpha(t.ink, 0.22f);
             bar = t.accent;
         } else {
-            track = 0xFF4A5E84;
-            bar = 0xFFE3C27E;
+            track = Looks.sunOf(lookDesign).track;
+            bar = Looks.sunOf(lookDesign).landAccent;
         }
         final DaySky.Panel q = skyQ;
         final float timeW = 44f;
@@ -1834,7 +1835,7 @@ final class PosterRenderer {
             } else {
                 String kept = fluidDur(Math.max(0, sl.end - tt)) + " left";
                 String type = sl.block.sub.isEmpty() || Routine.isOther(sl.block.sub) ? Routine.KIND_NAMES[sl.block.kind] : sl.block.sub;
-                sub = lookDesign == Looks.SUNRISE ? kept : Lang.tr(type) + " · " + Lang.tr(kept);
+                sub = Looks.sun(lookDesign) ? kept : Lang.tr(type) + " · " + Lang.tr(kept);
             }
         }
         float barY, first;

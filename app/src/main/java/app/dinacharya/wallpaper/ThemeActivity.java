@@ -17,7 +17,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * "Choose your look": the three themes as large panels that slide sideways, each showing the person's own home screen in it, and one switch for
+ * "Choose your look": the themes as large panels that slide sideways, each showing the person's own home screen in it, and one switch for
  * Auto, Light and Dark. The page itself takes the colours of the theme in the middle. Sliding only shows; the button uses it, and leaving the
  * page any other way changes nothing. It is a step of the first setup, and Settings, Theme.
  */
@@ -47,7 +47,7 @@ public class ThemeActivity extends LangActivity {
         setup = getIntent().getBooleanExtra(EXTRA_SETUP, false);
         design = b != null ? b.getInt("design") : LookStore.design(this);
         mode = b != null ? b.getInt("mode") : LookStore.mode(this);
-        if (!Looks.valid(design)) design = Looks.SUNRISE;
+        if (!Looks.valid(design)) design = Looks.DEFAULT;
 
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -61,7 +61,7 @@ public class ThemeActivity extends LangActivity {
 
         Routine day = sample();
         boolean dashboard = Modes.get(this) == AppMode.SIMPLE;   // Minimalist only keeps its calm wallpaper: there the theme dresses the app's own pages
-        for (int i = 0; i < Looks.COUNT; i++) panels[i] = dashboard ? new Dashboard(i) : poster(i, day);
+        for (int i = 0; i < Looks.COUNT; i++) panels[i] = dashboard ? new Dashboard(Looks.ORDER[i]) : poster(Looks.ORDER[i], day);
         slider = new PanelSlider(this, panels);
         stage.addView(slider, PanelSlider.full());
         final float ratio = ratio();
@@ -72,10 +72,10 @@ public class ThemeActivity extends LangActivity {
         root.addView(foot, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         Insets.pad(root);
         setContentView(root);
-        slider.go(design, false);
+        slider.go(place(design), false);
         slider.setListener(i -> {
-            if (i == design) return;
-            design = i;
+            if (Looks.ORDER[i] == design) return;
+            design = Looks.ORDER[i];
             dress();
         });
         dress();
@@ -92,6 +92,12 @@ public class ThemeActivity extends LangActivity {
     protected void onResume() {
         super.onResume();
         dress();   // another screen may have set other colours, and Pro may have been bought
+    }
+
+    /** Where a theme stands among the panels. */
+    private static int place(int design) {
+        for (int i = 0; i < Looks.ORDER.length; i++) if (Looks.ORDER[i] == design) return i;
+        return 0;
     }
 
     private boolean dark() {
@@ -185,19 +191,19 @@ public class ThemeActivity extends LangActivity {
         steer.setOrientation(LinearLayout.HORIZONTAL);
         steer.setGravity(Gravity.CENTER);
         steer.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        View prev = arrow(Glyph.CHEVRON, "The theme before", true, v -> slider.go(design - 1, true));
-        View next = arrow(Glyph.CHEVRON, "The next theme", false, v -> slider.go(design + 1, true));
-        enable(prev, design > 0);
-        enable(next, design < Looks.COUNT - 1);
+        View prev = arrow(Glyph.CHEVRON, "The theme before", true, v -> slider.go(place(design) - 1, true));
+        View next = arrow(Glyph.CHEVRON, "The next theme", false, v -> slider.go(place(design) + 1, true));
+        enable(prev, place(design) > 0);
+        enable(next, place(design) < Looks.COUNT - 1);
         steer.addView(prev, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
         for (int i = 0; i < Looks.COUNT; i++) {
             final int to = i;
             FrameLayout hit = new FrameLayout(this);
             View dot = new View(this);
-            boolean on = i == design;
+            boolean on = Looks.ORDER[i] == design;
             dot.setBackground(Ui.box(this, on ? Ui.TEAL_DARK : DaySky.alpha(Ui.INK, 0.3f), 0, 5));
             hit.addView(dot, new FrameLayout.LayoutParams(Ui.dp(this, on ? 26 : 10), Ui.dp(this, 10), Gravity.CENTER));
-            hit.setContentDescription(Lang.tr(Looks.NAMES[i]) + (on ? ", " + Lang.tr("selected") : ""));
+            hit.setContentDescription(Lang.tr(Looks.NAMES[Looks.ORDER[i]]) + (on ? ", " + Lang.tr("selected") : ""));
             hit.setOnClickListener(v -> slider.go(to, true));
             steer.addView(hit, new LinearLayout.LayoutParams(Ui.dp(this, on ? 48 : 40), Ui.dp(this, 48)));
         }
@@ -237,16 +243,16 @@ public class ThemeActivity extends LangActivity {
         foot.addView(use, Ui.wide(this, 14));
 
         for (int i = 0; i < panels.length; i++) {
-            if (panels[i] instanceof PosterView) ((PosterView) panels[i]).setLook(i, dark);
+            if (panels[i] instanceof PosterView) ((PosterView) panels[i]).setLook(Looks.ORDER[i], dark);
             else ((Dashboard) panels[i]).setDark(dark);
-            panels[i].setContentDescription(Lang.tr(Looks.NAMES[i]) + ". " + Lang.tr(Looks.ABOUT[i]));
+            panels[i].setContentDescription(Lang.tr(Looks.NAMES[Looks.ORDER[i]]) + ". " + Lang.tr(Looks.ABOUT[Looks.ORDER[i]]));
         }
     }
 
     // whole sentences, so that each can be said properly in every language
-    private static final String[] USE = {"Use Sunrise", "Use Clean", "Use Twilight"};
-    private static final String[] BUY = {"Use Sunrise", "Get Pro to use Clean", "Get Pro to use Twilight"};
-    private static final String[] WHAT = {"The Sunrise theme", "The Clean theme", "The Twilight theme"};
+    private static final String[] USE = {"Use Sunrise", "Use Clean", "Use Twilight", "Use Summit"};
+    private static final String[] BUY = {"Use Sunrise", "Use Clean", "Get Pro to use Twilight", "Get Pro to use Summit"};
+    private static final String[] WHAT = {"The Sunrise theme", "The Clean theme", "The Twilight theme", "The Summit theme"};
 
     private View arrow(int icon, String said, boolean left, View.OnClickListener click) {
         Glyph g = new Glyph(this, icon, Ui.INK);
@@ -275,7 +281,7 @@ public class ThemeActivity extends LangActivity {
         try {
             if (!LookStore.allowed(this, design)) {
                 final int asked = design;
-                ProPrompt.show(this, asked == Looks.CLEAN ? DayPass.THEME_CLEAN : DayPass.THEME_TWILIGHT, WHAT[asked], Ui.dialogTheme(), () -> {
+                ProPrompt.show(this, asked == Looks.SUMMIT ? DayPass.THEME_SUMMIT : DayPass.THEME_TWILIGHT, WHAT[asked], Ui.dialogTheme(), () -> {
                     if (!isFinishing() && design == asked && LookStore.allowed(this, asked)) apply();
                 });
                 return;

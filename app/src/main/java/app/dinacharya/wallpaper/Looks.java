@@ -1,21 +1,63 @@
 package app.dinacharya.wallpaper;
 
 /**
- * The three themes of the app, each in a light and a dark form: <b>Sunrise</b> (navy, slate and a little gold, the day as a sun crossing the sky), <b>Clean</b> (plain
- * Material surfaces, the day as a calendar) and <b>Twilight</b> (quiet teal light with soft rings). A theme dresses the whole app: the dashboard,
+ * The four themes of the app, each in a light and a dark form: <b>Sunrise</b> (warm, the day as a sun crossing the sky), <b>Clean</b> (plain
+ * Material surfaces, the day as a calendar) and <b>Twilight</b> (quiet teal light with soft rings), and <b>Summit</b> (the shapes of Sunrise in navy, slate and gold). A theme dresses the whole app: the dashboard,
  * the home screen, the list of apps, the alarms and the locks.
  *
  * Only rules and colours are here, with nothing from Android, so they can be tested on their own (that every word reads on what is behind it, what
  * is free, and what someone who had an older version gets). {@link LookStore} keeps the choice; {@link Ui} and {@link PosterRenderer} draw with it.
  */
 public final class Looks {
-    public static final int SUNRISE = 0, CLEAN = 1, TWILIGHT = 2, COUNT = 3;
+    public static final int SUNRISE = 0, CLEAN = 1, TWILIGHT = 2, SUMMIT = 3, COUNT = 4;
+    /** The theme of a new install, which is free. */
+    public static final int DEFAULT = CLEAN;
+    /** The order they are shown in: the free ones first. */
+    public static final int[] ORDER = {CLEAN, SUNRISE, SUMMIT, TWILIGHT};
     public static final int AUTO = 0, LIGHT = 1, DARK = 2;
-    public static final String[] NAMES = {"Sunrise", "Clean", "Twilight"};
-    public static final String[] ABOUT = {"Your day as a sun crossing the sky", "Plain and clear, like a calendar", "Quiet teal light with a large clock"};
+    public static final String[] NAMES = {"Sunrise", "Clean", "Twilight", "Summit"};
+    public static final String[] ABOUT = {"Your day as a sun crossing the sky", "Plain and clear, like a calendar", "Quiet teal light with a large clock", "Navy hills under a golden sun"};
     public static final String[] MODES = {"Auto", "Light", "Dark"};
 
     private Looks() {
+    }
+
+    /** Whether a theme has the shapes of Sunrise: the sun over the hills, the arc of the day, the arched badges and its letters. */
+    public static boolean sun(int design) {
+        return design == SUNRISE || design == SUMMIT;
+    }
+
+    /** The colours that only the themes with the sun have: the sun on the pages, what is written on the land, the arc of the day and the alarm. */
+    public static final class Sun {
+        /** The words on the sun, by day and by night; the words and the quiet words on the land; the quiet words on the sky by day. */
+        public final int ink, landInk, landMuted, skyMuted;
+        /** The land the day is written on; its accent; the empty part of a bar on it. */
+        public final int land, landAccent, track;
+        /** The sun behind the score; the arc of the day, by day and by night: what is to come, what is gone; the sun on it. */
+        public final int disc, arc, arcNight, gone, goneNight, arcSun;
+        /** The Start button of the alarm, by day and by night. */
+        public final int start, startNight;
+        /** The Pro card in the settings, its sun and its words. */
+        public final int card, cardSun, cardInk;
+        /** The slot going on in the routine, by day and by night, and the words on it by day. */
+        public final int row, rowNight, onRow;
+
+        Sun(int... c) {
+            ink = c[0]; landInk = c[1]; landMuted = c[2]; skyMuted = c[3]; land = c[4]; landAccent = c[5]; track = c[6];
+            disc = c[7]; arc = c[8]; arcNight = c[9]; gone = c[10]; goneNight = c[11]; arcSun = c[12]; start = c[13]; startNight = c[14];
+            card = c[15]; cardSun = c[16]; cardInk = c[17]; row = c[18]; rowNight = c[19]; onRow = c[20];
+        }
+    }
+
+    private static final Sun WARM = new Sun(0xFF3A1D33, 0xFFFFF3EA, 0xFFFFE0D2, 0xFF4B2A42, 0xFF5B2A4B, 0xFFFFC48A, 0xFF8A5270,
+            0xFFFFC76B, 0xFFF3BE9F, 0xFF65405A, 0xFFE2703F, 0xFFF2A65A, 0xFFFFC23D, 0xFFFFE08A, 0xFFFFC27A,
+            0xFFF2A65A, 0xFFFFD98A, 0xFF3A1D33, 0xFF3A1D33, 0xFFFFE9DC, 0xFFFFF3EA);
+    private static final Sun FORMAL = new Sun(0xFF14213A, 0xFFF5F7FA, 0xFFD5DDE9, 0xFF3B475C, 0xFF1F3050, 0xFFE3C27E, 0xFF4A5E84,
+            0xFFE6C47C, 0xFFD3DBE7, 0xFF33425F, 0xFFB98A2F, 0xFFE3C27E, 0xFFE6C47C, 0xFFF3D590, 0xFFE6BE7A,
+            0xFF22345A, 0xFFE6C47C, 0xFFFFFFFF, 0xFF1F3050, 0xFFE9EDF4, 0xFFFFFFFF);
+
+    public static Sun sunOf(int design) {
+        return design == SUMMIT ? FORMAL : WARM;
     }
 
     /** The colours of one theme in one form. */
@@ -43,17 +85,17 @@ public final class Looks {
     private static final Tok[] ALL = new Tok[COUNT * 2];
 
     static {
-        Tok t = ALL[0] = new Tok();   // Sunrise, light: navy and slate on white, with gold kept for the sun and the accents
-        t.bg = 0xFFF4F5F8; t.glow = 0xFFE9EDF3; t.surface = 0xFFFFFFFF; t.tonal = 0xFFDCE3EE; t.ink = 0xFF14213A; t.muted = 0xFF4A566B;
-        t.accent = 0xFF7A5410; t.fill = 0xFF1F3050; t.onFill = 0xFFFFFFFF; t.soft = 0xFFF3EAD6; t.line = 0xFFD9DFE9; t.edge = 0xFFE6EAF1; t.bar = 0xFFFFFFFF;
-        t.tab = 0xFFDCE3EE; t.onTab = 0xFF14213A; t.amber = 0xFF7A4E00; t.amberSoft = 0xFFF6E3B4; t.red = 0xFFB3261E;
-        t.hero = 0xFF1F3050; t.hero2 = 0xFF344B75; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF9DB3D6, 0xFFB4C1BC, 0xFFDDC184, 0xFFCBA9A6, 0xFFB3AACC}; t.radius = 28;
+        Tok t = ALL[0] = new Tok();   // Sunrise, light
+        t.bg = 0xFFFFE9DC; t.glow = 0xFFFFDCC2; t.surface = 0xFFFFF7F1; t.tonal = 0xFFFFD0B0; t.ink = 0xFF3A1D33; t.muted = 0xFF6E4A60;
+        t.accent = 0xFFA83E18; t.fill = 0xFF3A1D33; t.onFill = 0xFFFFF3EA; t.soft = 0xFFFFE0CB; t.line = 0xFFF3DACA; t.edge = 0xFFF8E4D7; t.bar = 0xFFFFF7F1;
+        t.tab = 0xFFFFB37A; t.onTab = 0xFF3A1D33; t.amber = 0xFF7A4E00; t.amberSoft = 0xFFFFE2A3; t.red = 0xFFB3261E;
+        t.hero = 0xFFF2A65A; t.hero2 = 0xFFFFD98A; t.onHero = 0xFF3A1D33; t.kinds = new int[]{0xFFF2A65A, 0xFFB9C6A0, 0xFFF6CD6B, 0xFFE9A3B4, 0xFFC9A6CF}; t.radius = 28;
         t = ALL[1] = new Tok();   // Sunrise, dark
         t.dark = true;
-        t.bg = 0xFF0F1727; t.glow = 0xFF18233A; t.surface = 0xFF1A253B; t.tonal = 0xFF2C3A56; t.ink = 0xFFE9EDF4; t.muted = 0xFFB6C0D1;
-        t.accent = 0xFFE3C27E; t.fill = 0xFFE3C27E; t.onFill = 0xFF14213A; t.soft = 0xFF35322A; t.line = 0xFF2E3B54; t.edge = 0xFF25314A; t.bar = 0xFF141E31;
-        t.tab = 0xFF2C3A56; t.onTab = 0xFFF0DDB2; t.amber = 0xFFF0C869; t.amberSoft = 0xFF423719; t.red = 0xFFFFB4AB;
-        t.hero = 0xFF22345A; t.hero2 = 0xFF344B75; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF9DB3D6, 0xFFB4C1BC, 0xFFDDC184, 0xFFCBA9A6, 0xFFB3AACC}; t.radius = 28;
+        t.bg = 0xFF2A1526; t.glow = 0xFF46213A; t.surface = 0xFF3A2135; t.tonal = 0xFF573349; t.ink = 0xFFFFE9DC; t.muted = 0xFFD9B9C4;
+        t.accent = 0xFFFFB37A; t.fill = 0xFFFFB37A; t.onFill = 0xFF3A1D33; t.soft = 0xFF553040; t.line = 0xFF4F2F49; t.edge = 0xFF472A41; t.bar = 0xFF34192F;
+        t.tab = 0xFFFFB37A; t.onTab = 0xFF3A1D33; t.amber = 0xFFFFCB6B; t.amberSoft = 0xFF5A3D24; t.red = 0xFFFFB4AB;
+        t.hero = 0xFFF2A65A; t.hero2 = 0xFFFFD98A; t.onHero = 0xFF3A1D33; t.kinds = new int[]{0xFFF2A65A, 0xFFB9C6A0, 0xFFF6CD6B, 0xFFE9A3B4, 0xFFC9A6CF}; t.radius = 28;
         t = ALL[2] = new Tok();   // Clean, light
         t.bg = 0xFFF8F9FE; t.glow = 0xFFF8F9FE; t.surface = 0xFFFFFFFF; t.tonal = 0xFFD6E3FF; t.ink = 0xFF1A1C20; t.muted = 0xFF44474E;
         t.accent = 0xFF0B57D0; t.fill = 0xFF0B57D0; t.onFill = 0xFFFFFFFF; t.soft = 0xFFE1EAFF; t.line = 0xFFDDDFE8; t.edge = 0xFFECEEF6; t.bar = 0xFFEDEEF6;
@@ -76,10 +118,21 @@ public final class Looks {
         t.accent = 0xFF82D5C8; t.fill = 0xFF82D5C8; t.onFill = 0xFF003731; t.soft = 0xFF1F3B37; t.line = 0xFF2F3A38; t.edge = 0xFF252E2C; t.bar = 0xFF161F1E;
         t.tab = 0xFF334B47; t.onTab = 0xFFCCE8E2; t.amber = 0xFFF2BF5B; t.amberSoft = 0xFF4A3610; t.red = 0xFFFFB4AB;
         t.hero = 0xFF005048; t.hero2 = 0xFF00796D; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF2DBFAE, 0xFFF2BF5B, 0xFF7DA9C4, 0xFFFB8DA0, 0xFF9A9FF0}; t.now = 0xFF005048; t.radius = 24;
+        t = ALL[6] = new Tok();   // Summit, light: navy and slate on white, with gold kept for the sun and the accents
+        t.bg = 0xFFF4F5F8; t.glow = 0xFFE9EDF3; t.surface = 0xFFFFFFFF; t.tonal = 0xFFDCE3EE; t.ink = 0xFF14213A; t.muted = 0xFF4A566B;
+        t.accent = 0xFF7A5410; t.fill = 0xFF1F3050; t.onFill = 0xFFFFFFFF; t.soft = 0xFFF3EAD6; t.line = 0xFFD9DFE9; t.edge = 0xFFE6EAF1; t.bar = 0xFFFFFFFF;
+        t.tab = 0xFFDCE3EE; t.onTab = 0xFF14213A; t.amber = 0xFF7A4E00; t.amberSoft = 0xFFF6E3B4; t.red = 0xFFB3261E;
+        t.hero = 0xFF1F3050; t.hero2 = 0xFF344B75; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF9DB3D6, 0xFFB4C1BC, 0xFFDDC184, 0xFFCBA9A6, 0xFFB3AACC}; t.radius = 28;
+        t = ALL[7] = new Tok();   // Summit, dark
+        t.dark = true;
+        t.bg = 0xFF0F1727; t.glow = 0xFF18233A; t.surface = 0xFF1A253B; t.tonal = 0xFF2C3A56; t.ink = 0xFFE9EDF4; t.muted = 0xFFB6C0D1;
+        t.accent = 0xFFE3C27E; t.fill = 0xFFE3C27E; t.onFill = 0xFF14213A; t.soft = 0xFF35322A; t.line = 0xFF2E3B54; t.edge = 0xFF25314A; t.bar = 0xFF141E31;
+        t.tab = 0xFF2C3A56; t.onTab = 0xFFF0DDB2; t.amber = 0xFFF0C869; t.amberSoft = 0xFF423719; t.red = 0xFFFFB4AB;
+        t.hero = 0xFF22345A; t.hero2 = 0xFF344B75; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF9DB3D6, 0xFFB4C1BC, 0xFFDDC184, 0xFFCBA9A6, 0xFFB3AACC}; t.radius = 28;
     }
 
     public static Tok tok(int design, boolean dark) {
-        return ALL[(valid(design) ? design : SUNRISE) * 2 + (dark ? 1 : 0)];
+        return ALL[(valid(design) ? design : DEFAULT) * 2 + (dark ? 1 : 0)];
     }
 
     public static boolean valid(int design) {
@@ -109,7 +162,7 @@ public final class Looks {
     /** The row of a slot in the routine: its kind in Sunrise and Clean, the plain card in Twilight (which marks the kind with a dot). */
     public static int row(int design, Tok t, int kind) {
         if (design == TWILIGHT) return t.surface;
-        if (design == SUNRISE && !t.dark) return t.kinds[Math.max(0, Math.min(t.kinds.length - 1, kind))];
+        if (sun(design) && !t.dark) return t.kinds[Math.max(0, Math.min(t.kinds.length - 1, kind))];
         return block(t, kind);
     }
 
@@ -146,29 +199,35 @@ public final class Looks {
 
     // for each theme, light then dark: the ground of a slot, the words on it, and the strong form (a chart, a dot, the slot going on in Clean)
     private static final int[][] GROUND = {
-            {0xFFC3D1E8, 0xFFE6D3B8, 0xFFC5DAD2, 0xFFEFDDAF, 0xFFD6CFE6, 0xFFD9DFE8, 0xFFCBD2EA},
-            {0xFF2F4570, 0xFF57452C, 0xFF2B4C46, 0xFF544721, 0xFF463F63, 0xFF39455A, 0xFF333E68},
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
             {0xFFD6E3FF, 0xFFFFDCC2, 0xFFC4EED0, 0xFFFFE08D, 0xFFF3DAFF, 0xFFE1E3EB, 0xFFDFE0FF},
             {0xFF284777, 0xFF683C16, 0xFF1F5132, 0xFF5B4300, 0xFF563A6C, 0xFF44474E, 0xFF3B4279},
             {0xFFCCE8E2, 0xFFE4DEFB, 0xFFDAE2F7, 0xFFFFDEA6, 0xFFFFD9E2, 0xFFDEE4E3, 0xFFDDE1F9},
-            {0xFF1F4B45, 0xFF3D3563, 0xFF2A3B5F, 0xFF55400F, 0xFF5A2F40, 0xFF303635, 0xFF333A5E}};
+            {0xFF1F4B45, 0xFF3D3563, 0xFF2A3B5F, 0xFF55400F, 0xFF5A2F40, 0xFF303635, 0xFF333A5E},
+            {0xFFC3D1E8, 0xFFE6D3B8, 0xFFC5DAD2, 0xFFEFDDAF, 0xFFD6CFE6, 0xFFD9DFE8, 0xFFCBD2EA},
+            {0xFF2F4570, 0xFF57452C, 0xFF2B4C46, 0xFF544721, 0xFF463F63, 0xFF39455A, 0xFF333E68}};
     private static final int[][] WORDS = {
-            {0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A},
-            {0xFFD8E3F7, 0xFFF1E0C6, 0xFFD2E9E1, 0xFFF4E4B8, 0xFFE4DDF4, 0xFFE0E6EF, 0xFFDBE1F8},
+            {0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33},
+            {0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33},
             {0xFF00315F, 0xFF4A2000, 0xFF07381A, 0xFF3F2E00, 0xFF3B1452, 0xFF2B2E35, 0xFF1A1F5C},
             {0xFFD6E3FF, 0xFFFFDCC2, 0xFFC4EED0, 0xFFFFE08D, 0xFFF3DAFF, 0xFFE1E3EB, 0xFFDFE0FF},
             {0xFF05201C, 0xFF1F1148, 0xFF0B1B3E, 0xFF281900, 0xFF3E001D, 0xFF171D1C, 0xFF111A44},
-            {0xFFCCE8E2, 0xFFE4DEFB, 0xFFDAE2F7, 0xFFFFDEA6, 0xFFFFD9E2, 0xFFDEE4E2, 0xFFDDE1F9}};
+            {0xFFCCE8E2, 0xFFE4DEFB, 0xFFDAE2F7, 0xFFFFDEA6, 0xFFFFD9E2, 0xFFDEE4E2, 0xFFDDE1F9},
+            {0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A},
+            {0xFFD8E3F7, 0xFFF1E0C6, 0xFFD2E9E1, 0xFFF4E4B8, 0xFFE4DDF4, 0xFFE0E6EF, 0xFFDBE1F8}};
     private static final int[][] STRONG = {
-            {0xFF3D5A8C, 0xFF96692F, 0xFF3F7D6B, 0xFFA07A1E, 0xFF6E619C, 0xFF6F7C93, 0xFF4C5796},
-            {0xFF9DB3D6, 0xFFD9B98C, 0xFF9FC6B8, 0xFFE3C27E, 0xFFBDB3DA, 0xFFB4BFCE, 0xFFA9B4E0},
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
             {0xFF0B57D0, 0xFFC2570C, 0xFF198639, 0xFFB98900, 0xFF8E4EC6, 0xFF5F6470, 0xFF4F58C9},
             {0xFFA9C7FF, 0xFFFFB782, 0xFF7ADB99, 0xFFF0C048, 0xFFDDB8FF, 0xFFB9BECB, 0xFFBDC2FF},
             {0xFF006A60, 0xFF6A55B0, 0xFF3F5FA8, 0xFF805600, 0xFFA8365E, 0xFF6F7977, 0xFF4C57A0},
-            {0xFF82D5C8, 0xFFCFBDFF, 0xFFA9C7FF, 0xFFF2BF5B, 0xFFFFB1C8, 0xFF899390, 0xFFB9C1FF}};
+            {0xFF82D5C8, 0xFFCFBDFF, 0xFFA9C7FF, 0xFFF2BF5B, 0xFFFFB1C8, 0xFF899390, 0xFFB9C1FF},
+            {0xFF3D5A8C, 0xFF96692F, 0xFF3F7D6B, 0xFFA07A1E, 0xFF6E619C, 0xFF6F7C93, 0xFF4C5796},
+            {0xFF9DB3D6, 0xFFD9B98C, 0xFF9FC6B8, 0xFFE3C27E, 0xFFBDB3DA, 0xFFB4BFCE, 0xFFA9B4E0}};
 
     private static int of(int[][] table, int design, boolean dark, int type) {
-        return table[(valid(design) ? design : SUNRISE) * 2 + (dark ? 1 : 0)][Math.max(0, Math.min(NIGHT, type))];
+        return table[(valid(design) ? design : DEFAULT) * 2 + (dark ? 1 : 0)][Math.max(0, Math.min(NIGHT, type))];
     }
 
     public static int ground(int design, boolean dark, int type) {
@@ -186,20 +245,20 @@ public final class Looks {
     // ------------------------------------------------------------------ what is free, and what an older version becomes
 
     /**
-     * Whether a theme may be used: Sunrise is free for everyone; the others need Pro (or a pass for that one), except that someone who had the
-     * app before the themes keeps Twilight, the theme their own look became, for good ({@code kept}).
+     * Whether a theme may be used: Clean (the first one) and Sunrise are free for everyone; the others need Pro (or a pass for that one), except
+     * that someone who had the app before the themes keeps Twilight, the theme their own look became, for good ({@code kept}).
      */
-    public static boolean allowed(int design, boolean cleanOk, boolean twilightOk, boolean kept) {
-        if (design == SUNRISE) return true;
-        if (design == CLEAN) return cleanOk;
+    public static boolean allowed(int design, boolean summitOk, boolean twilightOk, boolean kept) {
+        if (design == CLEAN || design == SUNRISE) return true;
+        if (design == SUMMIT) return summitOk;
         return design == TWILIGHT && (twilightOk || kept);
     }
 
-    /** What is really shown: the choice, or the free theme while the choice is not open (it is kept, and comes back with Pro). */
-    public static int effective(int saved, boolean cleanOk, boolean twilightOk, boolean kept) {
-        int d = valid(saved) ? saved : SUNRISE;
-        if (allowed(d, cleanOk, twilightOk, kept)) return d;
-        return kept ? TWILIGHT : SUNRISE;
+    /** What is really shown: the choice, or a free theme while the choice is not open (it is kept, and comes back with Pro). */
+    public static int effective(int saved, boolean summitOk, boolean twilightOk, boolean kept) {
+        int d = valid(saved) ? saved : DEFAULT;
+        if (allowed(d, summitOk, twilightOk, kept)) return d;
+        return kept ? TWILIGHT : DEFAULT;
     }
 
     /** Light, dark or automatic, from the app colours of an older version: 0 was dark, 1 and 3 were light, and the rest followed the phone. */
@@ -209,7 +268,7 @@ public final class Looks {
 
     /** The choice as the text a backup keeps: theme, mode, and whether Twilight is kept. */
     public static String backup(int design, int mode, boolean kept) {
-        return (valid(design) ? design : SUNRISE) + "," + mode(mode) + "," + (kept ? 1 : 0);
+        return (valid(design) ? design : DEFAULT) + "," + mode(mode) + "," + (kept ? 1 : 0);
     }
 
     /** {theme, mode, kept}, or null when the text is not one of ours. */

@@ -409,7 +409,7 @@ public class PassResetTest {
         ok("every item has a short name and a group", DayPass.shortName(DayPass.REPORT_DAYS).equals("Saved days") && DayPass.areaName(DayPass.area(DayPass.LOOK_OCEAN)).equals("Looks")
                 && DayPass.shortName(DayPass.ANALYSIS).equals("Deeper analysis") && DayPass.shortName(0).isEmpty() && DayPass.shortName(20).isEmpty()
                 && DayPass.shortName(DayPass.DAY_SKY).equals("Day sky background") && DayPass.shortName(DayPass.DAY_SCENIC).equals("Scenic background")
-                && DayPass.shortName(DayPass.THEME_CLEAN).equals("Clean theme") && DayPass.shortName(DayPass.THEME_TWILIGHT).equals("Twilight theme")
+                && DayPass.shortName(DayPass.THEME_SUMMIT).equals("Summit theme") && DayPass.shortName(DayPass.THEME_TWILIGHT).equals("Twilight theme")
                 && DayPass.areaName(DayPass.area(DayPass.DAY_SKY)).equals("Looks") && DayPass.areaName(DayPass.area(DayPass.DAY_SCENIC)).equals("Looks"));
 
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
