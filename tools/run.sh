@@ -20,5 +20,5 @@ circ() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><m
 inn() { circ "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"; }
 open_() { go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open circle; sleep 5; }
 at 1200; sky none 0
-for l in ar ta de; do lang $l; prefs "$base$(T 1 1 "$(D 5)")"; inn; prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; shot ${l}_list 1; find_tap "UPSC 2027 friends"; sleep 5; shot ${l}_rank 1; X=780; [ $l = ar ] && X=300; adb shell input tap $X 440; sleep 2; shot ${l}_mem 1; done
+for l in ar; do lang $l; prefs "$base$(T 1 1 "$(D 5)")"; inn; prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; shot ${l}_list 1; find_tap "UPSC 2027 friends"; sleep 5; shot ${l}_rank 1; X=780; [ $l = ar ] && X=300; adb shell input tap $X 440; sleep 2; shot ${l}_mem 1; done
 adb shell dumpsys jobscheduler 2>/dev/null | grep -E "JOB #.*dinacharya" | sed 's/^/@@NOTE job /' 
