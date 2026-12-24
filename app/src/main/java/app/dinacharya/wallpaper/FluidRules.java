@@ -13,6 +13,9 @@ final class FluidRules {
 
     // ------------------------------------------------------------------ colours (from the design)
 
+    /** The five ranges of hills, from the farthest to the nearest: the colour of the ridge and the one it fades into. */
+    static final int[] LAND_DARK = {0xFF26444F, 0xFF16303B, 0xFF1F3B48, 0xFF122A35, 0xFF173039, 0xFF0D222B, 0xFF0F222B, 0xFF08171D, 0xFF091B22, 0xFF060F14};
+    static final int[] LAND_LIGHT = {0xFFDCE6E7, 0xFFE6EEEE, 0xFFD6E1E3, 0xFFE2EBEC, 0xFFCFDBDD, 0xFFDCE6E7, 0xFFC8D6D8, 0xFFD4E0E1, 0xFFC0CFD1, 0xFFD0DCDE};
     static final int DARK_BG_TOP = 0xFF081014, DARK_BG_BOTTOM = 0xFF122229;
     static final int LIGHT_BG_TOP = 0xFFEDF3F5, LIGHT_BG_BOTTOM = 0xFFF7F4EE;
     // the spec's frosted glass: dark_glass #B8121E24 with a 1dp #26FFFFFF hairline; light_glass #D9FFFFFF with the 1dp light_border #E5E7EB

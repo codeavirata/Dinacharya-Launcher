@@ -19,7 +19,7 @@ import android.widget.TextView;
 
 /** The Settings tab: a menu, and one page per group of settings. */
 final class SettingsPage extends Page {
-    static final int MENU = -1, LOOK = 0, ALARMS = 1, PERMISSIONS = 2, HELP = 3, ABOUT = 4, GUIDE = 5;
+    static final int MENU = -1, LOOK = 0, ALARMS = 1, PERMISSIONS = 2, HELP = 3, ABOUT = 4, GUIDE = 5, SKY = 6;
     /** The page to come back to when the screen is rebuilt in the other colours (the person is still on it). */
     private static int reopen = MENU;
     /** How far down that page the person was. */
@@ -85,6 +85,7 @@ final class SettingsPage extends Page {
         if (!built()) return;
         if (open == ALARMS || open == PERMISSIONS) a.extras.refresh();
         if (open == PERMISSIONS) show(PERMISSIONS);
+        if (skyCard != null && (open == LOOK || open == SKY)) skyCard.fill();
         if (open == LOOK) {
             refreshAccess();
             if (liveCaption != null) liveCaption.setText(lookCaption());   // the theme may have been changed
@@ -113,6 +114,7 @@ final class SettingsPage extends Page {
         try {
             switch (which) {
                 case LOOK: look(); break;
+                case SKY: skyPage(); break;
                 case ALARMS: alarms(); break;
                 case PERMISSIONS: permissions(); break;
                 case HELP: help(); break;
@@ -226,6 +228,7 @@ final class SettingsPage extends Page {
         style.setTag(0);
         row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A calm wallpaper and a quiet home screen" : "Your day in slots, with alarms that ask"), null, this::chooseStyle);
         if (simple) row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);   // Minimalist only has a wallpaper, and no look of the day to choose
+        if (simple) row(style, Glyph.PALETTE, "Sun and weather", "A wallpaper that follows the sky outside", null, () -> show(SKY));
         else row(style, Glyph.PALETTE, "Appearance", "Theme, light or dark, and your home screen", themeValue(), () -> show(LOOK));
         LinearLayout home = group(plain ? null : "Home screen");
         a.mark("homeapp", home);   // for the guided walkthrough
@@ -510,6 +513,22 @@ final class SettingsPage extends Page {
         return box;
     }
 
+    private SkyCard skyCard;
+
+    /** The location was allowed or not: the part says so, and the pictures are drawn again. */
+    void skyChanged() {
+        if (skyCard != null && (open == LOOK || open == SKY)) skyCard.fill();
+        a.previewChanged();
+    }
+
+    /** Minimalist only has no Appearance page: "Sun and weather" is a page of its own there. */
+    private void skyPage() {
+        header("Sun and weather");
+        LinearLayout box = Kit.column(a);
+        body.addView(box, Ui.wide(a, 12));
+        skyCard = new SkyCard(a, box);
+    }
+
     /**
      * The Look part of Home screen look, top to bottom: the live preview (a band across the screen, the top of your home screen in a frame with
      * its name under it), Background (the looks in a row that slides sideways: the one of the theme, Simple, both Fluid Horizon looks, Day sky
@@ -613,6 +632,12 @@ final class SettingsPage extends Page {
         lookBox.addView(Ui.eyebrow(a, "Home screen look"), Ui.wide(a, 24));
         bgPicker = new BackgroundPicker(a, lookBox);
         bgPicker.onChanged(this::lookChanged);
+
+        // ---- the sky of the home screen
+        lookBox.addView(Ui.eyebrow(a, "Sun and weather"), Ui.wide(a, 24));
+        LinearLayout skyBox = Kit.column(a);
+        lookBox.addView(skyBox, Ui.wide(a, 8));
+        skyCard = new SkyCard(a, skyBox);
 
         // ---- the looks of their own have four sets of colours
         colourBox = Kit.column(a);

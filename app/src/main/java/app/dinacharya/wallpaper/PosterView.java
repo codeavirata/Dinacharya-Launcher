@@ -238,6 +238,7 @@ final class PosterView extends View {
         try {
             long now = System.currentTimeMillis();
             if (quiet()) {   // Simple, or a day off: the calm picture with the time and date, as the live wallpaper draws it
+                calm.live = true;
                 calm.draw(canvas, w, h, getContext(), now, !lockPicture);
                 if (lockPicture) phoneClock(canvas, w, h, now, routine());
                 return;

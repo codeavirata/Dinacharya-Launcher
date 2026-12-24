@@ -3016,3 +3016,22 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	يومك كمسار الشمس: كل فترة على القوس، والشمس حيث أنت الآن، وما يليها في الأسفل.
 Focused {1}	تركيز {1}
 Day line	خط اليوم
+Sun and weather	الشمس والطقس
+Follow the sun and weather	اتبع الشمس والطقس
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	تنتقل خلفيتك من الشروق إلى الغروب ثم الليل، مع الغيوم والمطر في الخارج.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	لعرض الطقس يحتاج Dinacharya إلى موقعك التقريبي. يُقرَّب إلى نحو 11 كم قبل أن يغادر هاتفك، ويُستخدم لمعرفة الطقس فقط، ولا يُحفظ على خادمنا. من دونه يُقدَّر الشروق والغروب ولا يظهر الطقس.
+Use my approximate location	استخدم موقعي التقريبي
+Location is switched off on your phone, so there is no weather yet.	الموقع مغلق على هاتفك، لذلك لا يوجد طقس بعد.
+Open location settings	افتح إعدادات الموقع
+The weather has not been fetched yet. It needs the internet.	لم يُجلب الطقس بعد. يلزم اتصال بالإنترنت.
+Show the weather on the home screen	أظهر الطقس على الشاشة الرئيسية
+Weather data: MET Norway, CC BY 4.0, simplified	بيانات الطقس: MET Norway، CC BY 4.0، مبسّطة
+A wallpaper that follows the sky outside	خلفية تتبع السماء في الخارج
+Clear sky	سماء صافية
+Partly cloudy	غائم جزئيًا
+Cloudy	غائم
+Rain	مطر
+Heavy rain	مطر غزير
+Thunderstorm	عاصفة رعدية
+Fog	ضباب
+Snow	ثلج

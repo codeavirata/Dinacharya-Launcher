@@ -15,6 +15,36 @@ final class FluidScene {
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
 
+    private final SkyPaint sky = new SkyPaint();
+
+    /** The same land under the sky of this minute: its colours, the stars and the weather. {@code arc} leaves the sun and the moon to the sun arc. */
+    void draw(Canvas c, float w, float h, boolean dark, SkyNow s, boolean arc) {
+        if (s == null) {
+            draw(c, w, h, dark);
+            return;
+        }
+        int[] k = SkyTones.sky(SkyTones.FLUID, dark, s);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFF000000);
+        p.setShader(new LinearGradient(0, 0, 0, h, new int[]{k[0], k[1], k[2], k[2]}, new float[]{0f, 0.42f, 0.70f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, p);
+        p.setShader(null);
+        if (dark) sky.stars(c, 14f, h * 0.45f, 26, (0.35f + 0.65f * s.night) * s.through());
+        if (!arc) {   // low over the hills, where no words are but the quiet end of a row
+            float x = 60f + 230f * (s.up ? s.sun : s.moon), y = h * (s.up ? 0.62f - 0.44f * s.high : 0.40f - 0.18f * (float) Math.sin(Math.PI * s.moon));
+            if (s.up) sky.glow(c, x, y, 190f, SkyTones.sun(SkyTones.FLUID, dark, s), (dark ? 0.16f : 0.38f) * s.through());
+            else if (dark) sky.moon(c, 306f, h * 0.115f, 15f, (0.25f + 0.75f * s.night) * s.through());
+        }
+        sky.weather(c, s, SkyTones.FLUID, dark, h * 0.085f, h * 0.225f, h * 0.70f, arc ? SkyPaint.WIDE : SkyPaint.RIGHT);
+        int[] g = dark ? FluidRules.LAND_DARK : FluidRules.LAND_LIGHT;
+        float[][] at = {{0.640f, 13f, 0f, 1.3f, 0.3f, 60f}, {0.678f, 17f, 10f, 1.7f, 2.0f, 65f}, {0.722f, 20f, 24f, 2.1f, 3.7f, 65f},
+                {0.775f, 24f, 50f, 1.5f, 5.1f, 85f}, {0.845f, 20f, 20f, 2.4f, 1.1f, 120f}};
+        for (int i = 0; i < 5; i++) {
+            hill(c, w, h, h * at[i][0], at[i][1], at[i][2], at[i][3], at[i][4], SkyTones.land(SkyTones.FLUID, dark, s, g[2 * i], 0.2f),
+                    SkyTones.land(SkyTones.FLUID, dark, s, g[2 * i + 1], 0.2f), at[i][5]);
+        }
+    }
+
     void draw(Canvas c, float w, float h, boolean dark) {
         int top = dark ? FluidRules.DARK_BG_TOP : FluidRules.LIGHT_BG_TOP;
         int bottom = dark ? FluidRules.DARK_BG_BOTTOM : FluidRules.LIGHT_BG_BOTTOM;

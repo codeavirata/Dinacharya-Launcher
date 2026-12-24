@@ -3016,3 +3016,22 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	Tu día como el camino del sol: cada franja en el arco, el sol donde estás ahora y debajo lo que viene después.
 Focused {1}	Concentrado {1}
 Day line	Línea del día
+Sun and weather	Sol y tiempo
+Follow the sun and weather	Seguir el sol y el tiempo
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	Tu fondo va del amanecer al atardecer y la noche, con las nubes y la lluvia de fuera.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	Para el tiempo, Dinacharya necesita tu ubicación aproximada. Se redondea a unos 11 km antes de salir del teléfono, se usa solo para obtener el tiempo y no se guarda en nuestro servidor. Sin ella, el amanecer y el atardecer se estiman y no se muestra el tiempo.
+Use my approximate location	Usar mi ubicación aproximada
+Location is switched off on your phone, so there is no weather yet.	La ubicación está desactivada en tu teléfono, así que aún no hay tiempo.
+Open location settings	Abrir los ajustes de ubicación
+The weather has not been fetched yet. It needs the internet.	Aún no se ha obtenido el tiempo. Hace falta internet.
+Show the weather on the home screen	Mostrar el tiempo en la pantalla de inicio
+Weather data: MET Norway, CC BY 4.0, simplified	Datos del tiempo: MET Norway, CC BY 4.0, simplificados
+A wallpaper that follows the sky outside	Un fondo que sigue el cielo de fuera
+Clear sky	Despejado
+Partly cloudy	Parcialmente nublado
+Cloudy	Nublado
+Rain	Lluvia
+Heavy rain	Lluvia fuerte
+Thunderstorm	Tormenta
+Fog	Niebla
+Snow	Nieve

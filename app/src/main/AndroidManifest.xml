@@ -27,6 +27,14 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Only used for Google sign-in and the Drive backup. Nothing is sent unless you sign in. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The weather on the wallpaper: only the approximate place, only when the person allows it, and only read while a screen of the app is open. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false" />
     <!-- Lets the automatic backup wait for Wi-Fi when you choose "Wi-Fi only", and lets ads load. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- The "Pro" plans (monthly and lifetime) through Google Play. -->
