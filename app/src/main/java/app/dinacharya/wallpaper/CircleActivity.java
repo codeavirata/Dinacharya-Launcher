@@ -33,7 +33,7 @@ public class CircleActivity extends LangActivity {
         String name = "";
         for (CircleClient.Circle c : CircleStore.circles(this)) if (c.id.equals(id)) name = c.name;
         frame = Kit.frame(this, name, this::back);
-        Lang.keep(frame.title);
+        CircleKit.asTyped(frame.title);
         frame.title.setMaxLines(2);
         sub = Ui.label(this, "", 14, Ui.MUTED, false);
         frame.body.addView(sub, Ui.wide(this, 0));
@@ -211,7 +211,7 @@ public class CircleActivity extends LangActivity {
         TextView big = Ui.display(this, code, 32, Ui.INK);
         big.setLetterSpacing(0.12f);
         big.setTextIsSelectable(true);
-        Lang.keep(big);
+        CircleKit.asTyped(big);
         invite.addView(big, Ui.wide(this, 4));
         invite.addView(Ui.label(this, "Anyone with this code can join, so send it only to people you know.", 14, Ui.MUTED, false), Ui.wide(this, 4));
         invite.addView(Kit.answer(this, true, Glyph.SHARE, "Share", v -> send(code)), Ui.wide(this, 14));

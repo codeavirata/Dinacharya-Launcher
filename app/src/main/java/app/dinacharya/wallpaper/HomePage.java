@@ -1259,7 +1259,7 @@ final class HomePage extends Page {
         final CircleClient.Circle c = mine.get(0);
         LinearLayout list = Kit.column(a);
         LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.PEOPLE, 2), CirclePage.status(c), c.name + " \u00B7 " + Lang.tr(CircleClient.members(c.members)), Kit.chevron(a));
-        Lang.keep(((LinearLayout) row.getChildAt(1)).getChildAt(1));
+        CircleKit.asTyped(((LinearLayout) row.getChildAt(1)).getChildAt(1));
         row.setOnClickListener(v -> a.startActivity(new android.content.Intent(a, CircleActivity.class).putExtra(CircleActivity.EXTRA_ID, c.id)));
         list.addView(row, Ui.wide(a, 0));
         Kit.dressRows(list);
