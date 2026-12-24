@@ -12,18 +12,18 @@ sky() { adb shell am force-stop $P; n=$(adb shell date +%s | tr -d '\r'); s=$((n
 printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><float name=\"lat\" value=\"28.6\" /><float name=\"lon\" value=\"77.2\" /><long name=\"placed_at\" value=\"${n}000\" /><long name=\"fetched_at\" value=\"${n}000\" /><long name=\"next_at\" value=\"$((n+36000))000\" /><string name=\"hours\">$hrs</string></map>" > k.xml; adb push k.xml /data/local/tmp/k.xml >/dev/null; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cat > shared_prefs/sky_state.xml' < /data/local/tmp/k.xml"; }
 # w HHMM word degrees design mode look name
 w() { at $1; sky $2 $3; home $4 $5 $6; shot $7 1; }
-at 1150
-adb shell pm clear $P >/dev/null; go WelcomeActivity; sleep 5; shot n1 1; find_tap "Get started"; sleep 3; find_tap "Minimalist with routine"; sleep 1; find_tap "Continue"; sleep 4; shot n2 1
-find_tap "Use Clean"; sleep 3; shot n3 1; pfd=$(adb shell "run-as $P cat shared_prefs/dinacharya.xml" | grep -o 'name="look_[a-z]*"[^/]*' | tr '\n' ';'); echo "@@NOTE saved $pfd"
-adb shell pm clear $P >/dev/null; prefs "$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go ThemeActivity; sleep 4; shot c1 1
-for k in 2 3 4; do adb shell input swipe 850 900 200 900 250; sleep 2; shot c$k 1; done
-find_tap "Get Pro to use Twilight"; sleep 3; shot c5 1; adb shell input keyevent 4
-prefs "$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')$(T 0 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot free_sun 1
-w 1150 clear 21 0 1 5 s_h1
-w 1930 clear 14 0 2 5 s_h2
-w 1720 clear 19 3 1 5 m_h1
-w 1930 clear 14 3 2 5 m_h2
+K() { echo "<int name=\"look_colour_$1\" value=\"$2\" />"; }
 at 1150; sky fair 21
-for d in 0 3; do prefs "$base$(T $d 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot p${d}_home 1; find_tap Routine; sleep 3; shot p${d}_routine 1; find_tap Insights; sleep 3; shot p${d}_insights 1; adb shell input tap 960 2070; sleep 3; shot p${d}_settings 1; go AlarmActivity $A; sleep 4; shot p${d}_alarm 1; done
-prefs "$base$(T 0 2 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot p0d_home 1; find_tap Routine; sleep 3; shot p0d_routine 1
-adb shell "run-as $P cat files/problems.log" | cut -c1-900 | head -20 | sed 's/^/@@NOTE /'
+for k in 1 2 3 4 5 6 7; do home 1 1 5 "$(K 1 $k)"; shot c${k}_l 1; done
+for k in 3 4 5 7; do home 1 2 5 "$(K 1 $k)"; shot c${k}_d 1; done
+for k in 0 3 4 5 6; do home 2 1 5 "$(K 2 $k)"; shot t${k}_l 1; done
+home 2 2 5 "$(K 2 4)"; shot t4_d 1
+tour() { go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot $1_home 1; find_tap Routine; sleep 3; shot $1_routine 1; find_tap Insights; sleep 3; shot $1_insights 1; adb shell input tap 960 2070; sleep 3; shot $1_settings 1; go AlarmActivity $A; sleep 4; shot $1_alarm 1; }
+prefs "$base$(T 1 1 "$(D 5)$(K 1 4)")"; tour m
+prefs "$base$(T 2 1 "$(D 5)$(K 2 3)")"; tour p
+prefs "$base$(T 1 2 "$(D 5)$(K 1 5)")"; tour o
+# the circles, by hand
+free="$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')"
+prefs "$free$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open look; sleep 3; up 1000; shot a1 1; find_tap "Teal"; sleep 4; shot a2 1; find_tap "Maroon"; sleep 3; shot a3 1; adb shell input keyevent 4; sleep 1; go LauncherActivity; sleep 3; shot a4 1
+prefs "$free$(T 1 1 "$(D 5)")<string name=\"app_mode\">simple</string>"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 2; adb shell input tap 900 2070; sleep 3; shot a5 1; find_tap "Theme colour"; sleep 3; shot a6 1
+adb shell "run-as $P cat files/problems.log" | cut -c1-900 | grep -v "consent\|gms\|android\." | head -20 | sed 's/^/@@NOTE /'
