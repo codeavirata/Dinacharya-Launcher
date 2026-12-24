@@ -20,10 +20,5 @@ circ() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><m
 inn() { circ "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"; }
 open_() { go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open circle; sleep 5; }
 at 1200; sky none 0
-srv() { sed "s/^/@@NOTE srv $1 /" /tmp/circled.log | tail -${2:-4}; }
-typ() { find_tap "Name of the circle"; sleep 2; adb shell input text "$1"; sleep 1; shot $2 1; find_tap Create; sleep 7; }
-prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; find_tap "Create a circle"; sleep 3; typ Mornings make; shot made 1; srv pro 5
-find_tap Members; sleep 2; find_tap Share; sleep 4; shot send 1; adb shell input keyevent 4; sleep 2; adb shell input swipe 540 1700 540 700 500; sleep 1; find_tap "Report this circle"; sleep 2; shot rep 1; find_tap "Something else"; sleep 3; shot rep2 1; srv report 3
-find_tap "What I share"; sleep 2; find_tap "Leave the circle"; sleep 2; shot leave 1; find_tap Leave; sleep 6; shot left 1; srv leave 5
-free="$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')"
-prefs "$free$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; inn; open_; find_tap "Create a circle"; sleep 3; typ Second make2; shot pro 1; srv free 4
+for l in ar ta de; do lang $l; prefs "$base$(T 1 1 "$(D 5)")"; circ ""; open_; shot ${l}_in 1; inn; open_; shot ${l}_list 1; find_tap "UPSC 2027 friends"; sleep 5; shot ${l}_rank 1; X=780; [ $l = ar ] && X=300; adb shell input tap $X 440; sleep 2; shot ${l}_mem 1; done
+adb shell dumpsys jobscheduler 2>/dev/null | grep -E "JOB #.*dinacharya" | sed 's/^/@@NOTE job /' 
