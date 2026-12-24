@@ -20,12 +20,14 @@ circ() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><m
 inn() { circ "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"; }
 open_() { go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open circle; sleep 5; }
 at 1200; sky none 0
-prefs "$base$(T 1 1 "$(D 5)")"; circ ""; open_; shot in1 1; up 900; shot in2 1
-prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; shot list 1; find_tap "UPSC 2027 friends"; sleep 5; shot rank 1; up 700; shot rank2 1; find_tap Members; sleep 2; shot mem 1; up 1200; shot mem2 1; find_tap "What I share"; sleep 2; shot share 1; find_tap "Pause sharing for today"; sleep 5; shot share2 1; find_tap "Share again today"; sleep 4; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
-adb shell am start -W -a android.intent.action.VIEW -d "dinacharya://circle/$CODE" $P | grep -i error; sleep 5; shot link 1; find_tap Join; sleep 6; shot joined 1; adb shell input keyevent 4; sleep 2
-go MainActivity; find_tap Home; sleep 4; shot home 1; up 700; shot home2 1; find_tap Settings; sleep 3; shot set 1; find_tap Backup; sleep 3; shot back 1; adb shell input keyevent 4; sleep 2; shot back2 1
+cnt() { echo "@@NOTE srv $1: $(grep -c 'circle/' /tmp/circled.log)"; }
+prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; cnt opened; sleep 75; cnt "after 75 s idle"
+find_tap "UPSC 2027 friends"; sleep 5; shot rank 1; find_tap Members; sleep 2; shot mem 1; up 1200; sleep 1; find_tap "Report this circle"; sleep 2; shot rep 1; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
+adb shell am start -W -a android.intent.action.VIEW -d "dinacharya://circle/$CODE" $P | grep -i error; sleep 5; shot link 1; adb shell input keyevent 4; sleep 1
+find_tap "Your Circle account"; sleep 2; shot acc 1; adb shell input keyevent 4; sleep 1
+find_tap Settings; sleep 3; find_tap "Your days, safe in Google Drive"; sleep 3; shot back 1; adb shell input keyevent 4; sleep 2; shot back2 1
 free="$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')"
-prefs "$free$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; open_; up 900; find_tap "Create a circle"; sleep 3; shot make 1; adb shell input text "Mornings"; find_tap Create; sleep 5; shot pro 1
-for x in "2 1 t" "0 1 s" "3 2 m" "1 2 cd"; do set -- $x; prefs "$base$(T $1 $2 "$(D 5)")"; inn; open_; shot $3_list 1; find_tap "UPSC 2027 friends"; sleep 5; shot $3_rank 1; find_tap Members; sleep 2; shot $3_mem 1; adb shell input keyevent 4; sleep 1; done
+prefs "$free$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; inn; open_; find_tap "Create a circle"; sleep 3; shot make 1; adb shell input tap 540 1750; adb shell input text "Mornings"; adb shell input keyevent 111; sleep 1; find_tap Create; sleep 5; shot pro 1; cnt "after create"
+prefs "$base$(T 1 1 "$(D 5)")<string name=\"app_mode\">simple</string>"; go MainActivity; sleep 5; adb shell input keyevent 4; go MainActivity; sleep 2; shot simple 1; adb shell am start -W -a android.intent.action.VIEW -d "dinacharya://circle/$CODE" $P; sleep 4; shot simple2 1
+lang hi; prefs "$base$(T 1 1 "$(D 5)")"; circ ""; open_; shot h_in 1; inn; prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; shot h_list 1; find_tap "UPSC 2027 friends"; sleep 5; shot h_rank 1; adb shell input tap 780 440; sleep 2; shot h_mem 1; up 1200; adb shell input tap 540 1560; sleep 2; shot h_share 1
 sed 's/^/@@NOTE srv /' /tmp/circled.log | sort | uniq -c | head -30
-adb shell "run-as $P cat files/problems.log" | cut -c1-900 | grep -v "consent\|gms\|android\." | head -20 | sed 's/^/@@NOTE /' 
