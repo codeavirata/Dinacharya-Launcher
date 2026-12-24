@@ -133,6 +133,54 @@ async function openLink(req, env, code, now) {
   return new Response(null, { status: 302, headers: { location: playUrl(code), 'cache-control': 'no-store' } });
 }
 
+// ---- the weather for the wallpapers
+// The app sends its approximate place, already rounded to a tenth of a degree. It is asked from the Norwegian Meteorological Institute
+// (api.met.no, CC BY 4.0) by this server, so the phone's address never reaches them, and it is not written down anywhere here. Their terms ask
+// for a name and a contact in the User-Agent, and for answers to be kept for a while: Cloudflare keeps each place for half an hour.
+const MET = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
+const MET_AGENT = 'DinacharyaLauncher/1.0 https://dinacharya.codeavirata.in codeavirata.support@gmail.com';
+
+// The word the app knows for a symbol of theirs ("lightrainshowers_day" and the like), or null.
+export function skyWord(symbol) {
+  const s = typeof symbol === 'string' ? symbol.split('_')[0] : '';
+  if (!s) return null;
+  if (s.includes('thunder')) return 'thunder';
+  if (s.includes('snow') || s.includes('sleet')) return 'snow';
+  if (s.includes('rain')) return s.startsWith('heavy') ? 'heavyrain' : 'rain';
+  return { clearsky: 'clear', fair: 'fair', partlycloudy: 'fair', cloudy: 'cloudy', fog: 'fog' }[s] || null;
+}
+
+// "seconds,word,degrees;..." for the hours from the one going on to a day from now.
+export function skyHours(doc, now) {
+  const out = [];
+  const list = doc && doc.properties && Array.isArray(doc.properties.timeseries) ? doc.properties.timeseries : [];
+  for (const h of list) {
+    const at = Date.parse(h && h.time);
+    if (!(at > now - 3600e3) || at > now + 26 * 3600e3) continue;
+    const d = h.data || {};
+    const span = d.next_1_hours || d.next_6_hours;
+    const word = skyWord(span && span.summary && span.summary.symbol_code);
+    const deg = d.instant && d.instant.details ? d.instant.details.air_temperature : NaN;
+    if (word && Number.isFinite(deg)) out.push(Math.round(at / 1000) + ',' + word + ',' + deg);
+  }
+  return out.join(';');
+}
+
+async function weather(b, now) {
+  const lat = b && b.lat, lon = b && b.lon;
+  if (typeof lat !== 'number' || typeof lon !== 'number' || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) return bad('bad request');
+  try {
+    const r = await fetch(MET + '?lat=' + lat.toFixed(1) + '&lon=' + lon.toFixed(1), {
+      headers: { 'user-agent': MET_AGENT, accept: 'application/json' },
+      cf: { cacheTtlByStatus: { '200-203': 1800, '204-599': 0 }, cacheEverything: true },
+      signal: AbortSignal.timeout(8000),
+    });
+    const hours = r.ok ? skyHours(await r.json(), now) : '';
+    if (hours) return json({ ok: true, hours });
+  } catch (e) { /* they are down or slow: the app keeps the forecast it has */ }
+  return bad('The weather is not available right now.', 503);
+}
+
 export async function handle(req, env) {
   const url = new URL(req.url);
   const now = typeof env.NOW === 'function' ? env.NOW() : Date.now();
@@ -145,6 +193,7 @@ export async function handle(req, env) {
   if (req.method !== 'POST') return bad('not found', 404);
   const strict = url.pathname === '/v1/redeem' || url.pathname === '/v1/check';   // the two that tell whether a code exists
   if (await limited(req, env, strict ? 'STRICT' : 'LIMITER', url.pathname)) return bad('Too many tries. Please wait a minute and try again.', 429);
+  if (url.pathname === '/v1/weather') return weather(await body(req), now);   // knows nothing about the person: no device, and nothing is stored
   const db = env.DB;
   const b = await body(req);
   if (!b || !validDevice(b.device)) return bad('bad request');

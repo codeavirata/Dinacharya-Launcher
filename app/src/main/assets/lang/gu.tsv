@@ -3020,3 +3020,22 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	તમારો દિવસ સૂર્યના માર્ગ જેવો: ચાપ પર દરેક સ્લૉટ, સૂર્ય તમે અત્યારે છો ત્યાં, અને નીચે આગળ શું છે.
 Focused {1}	ફોકસ {1}
 Day line	દિવસની રેખા
+Sun and weather	સૂર્ય અને હવામાન
+Follow the sun and weather	સૂર્ય અને હવામાન સાથે બદલો
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	તમારું વૉલપેપર સૂર્યોદયથી સૂર્યાસ્ત અને રાત સુધી બદલાય છે, બહારના વાદળો અને વરસાદ સાથે.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	હવામાન માટે દિનચર્યાને તમારું આશરે સ્થાન જોઈએ. ફોનની બહાર જતાં પહેલાં તે લગભગ 11 કિમી સુધી ગોળ કરાય છે, ફક્ત હવામાન માટે વપરાય છે અને અમારા સર્વર પર રખાતું નથી. તેના વગર સૂર્યોદય અને સૂર્યાસ્ત અંદાજે હોય છે અને હવામાન દેખાતું નથી.
+Use my approximate location	મારું આશરે સ્થાન વાપરો
+Location is switched off on your phone, so there is no weather yet.	તમારા ફોન પર સ્થાન બંધ છે, તેથી હજી હવામાન નથી.
+Open location settings	સ્થાન સેટિંગ્સ ખોલો
+The weather has not been fetched yet. It needs the internet.	હવામાન હજી મળ્યું નથી. તેના માટે ઇન્ટરનેટ જોઈએ.
+Show the weather on the home screen	હોમ સ્ક્રીન પર હવામાન બતાવો
+Weather data: MET Norway, CC BY 4.0, simplified	હવામાન ડેટા: MET Norway, CC BY 4.0, સરળ કરેલ
+A wallpaper that follows the sky outside	બહારના આકાશ જેવું વૉલપેપર
+Clear sky	ચોખ્ખું આકાશ
+Partly cloudy	આંશિક વાદળછાયું
+Cloudy	વાદળછાયું
+Rain	વરસાદ
+Heavy rain	ભારે વરસાદ
+Thunderstorm	વાવાઝોડું
+Fog	ધુમ્મસ
+Snow	બરફ

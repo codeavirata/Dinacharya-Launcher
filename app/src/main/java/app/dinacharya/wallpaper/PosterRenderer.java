@@ -28,6 +28,10 @@ final class PosterRenderer {
      * (and the arc of the sun), and the day begins this far down the screen (a part of its height).
      */
     float lockTop;
+    /** The sky of this minute, which the wallpapers of the looks are drawn from; null draws them as they always were. */
+    SkyNow sky;
+    /** The weather in words ("Rain 20°"), already in the person's language, or null. */
+    String skyWords;
 
 
     private static final class Palette {
@@ -1140,8 +1144,8 @@ final class PosterRenderer {
         int keep = c.save();
         try {
             c.scale(k, k);
-            if (scenic) scene.scenic(c, skyLook, skyTod, hh, dy);
-            else scene.day(c, skyLook, skyTod, dy, skyQ, hh);
+            if (scenic) scene.scenic(c, skyLook, skyTod, hh, dy, sky);
+            else scene.day(c, skyLook, skyTod, dy, skyQ, hh, sky);
             if (locked && !dark) lockShade(c, DaySky.W, hh, 0xFF17324D);
             // Past the halfway point of the scroll the wake, first task and bed times in the header are the new day's.
             Plan.DayPlan head = (change != null && change.progress >= 0.5f) ? change.to : day;
@@ -1194,6 +1198,7 @@ final class PosterRenderer {
     // ------------------------------------------------------------------ Fluid Horizon
 
     private final FluidScene fluidScene = new FluidScene();
+    private final SkyPaint sunMoon = new SkyPaint();
 
     /**
      * The poster in the Fluid Horizon look: a twilight (or a dawn mist) with the clock and date at the top, the schedule low on the screen
@@ -1213,6 +1218,10 @@ final class PosterRenderer {
         cal.setTimeInMillis(nowMs);
         int nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
         skyQ = DaySky.fluid(skyLook, dark);
+        if (sky != null) {   // the sky changes under the quiet words: they are a little stronger
+            skyQ.mut = SkyTones.quiet(SkyTones.FLUID, dark);
+            skyQ.doneInk = DaySky.mix(skyQ.mut, SkyTones.sky(SkyTones.FLUID, dark, sky)[2], 0.25f);
+        }
         skyPal = new Palette(skyQ.sheet, dark ? FluidRules.DARK_GLASS : FluidRules.LIGHT_GLASS, skyQ.ink, skyQ.mut,
                 DaySky.alpha(skyQ.ink, 0.14f), skyQ.acc, dark ? 0xFF06201F : 0xFFFFFFFF, skyQ.k, new int[skyQ.k.length]);
         // "Space at the top" moves the header and the schedule
@@ -1221,7 +1230,7 @@ final class PosterRenderer {
         int keep = c.save();
         try {
             c.scale(k, k);
-            fluidScene.draw(c, DaySky.W, hh, dark);
+            fluidScene.draw(c, DaySky.W, hh, dark, sky, layout == SunRules.SUN_ARC && lockTop <= 0f);
             final boolean locked = lockTop > 0f;
             if (locked && !dark) lockShade(c, DaySky.W, hh, 0xFF1F3F47);
             if (layout == SunRules.SUN_ARC) {
@@ -1309,16 +1318,16 @@ final class PosterRenderer {
             themeColours(t, false);
             float from;   // the highest the day may begin
             if (lookDesign == Looks.SUNRISE) {
-                float head = locked ? hh * lockTop * 0.8f : hh * 0.137f + dy + 33f + (r.showScreen && screen != null ? 28f : 0f);
+                float head = locked ? hh * lockTop * 0.8f : hh * 0.137f + dy + 33f + (r.showScreen && screen != null ? 28f : skyWords != null ? 18f : 0f);
                 from = Math.max(hh * 0.53f, locked ? hh * lockTop + 24f : head + 190f);
                 themePick(day, bottom - from, 42f, false, true);   // how high the day reaches says where the land begins
                 float y = bottom - Math.min(bottom - from, themeNeed(themeRows, themeCur, 46f));
-                lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, y - 34f, head);
+                lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, y - 34f, head, sky);
                 if (!locked) sunriseHeader(c, hh, dy, r, cal, top.adjusted, screen);
                 else if (!lookDark) lockShade(c, DaySky.W, hh, 0xFF5B2A4B);
                 themeColours(t, true);
             } else {
-                lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, 1f, 0f);
+                lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, 1f, 0f, sky);
                 if (locked && !lookDark) lockShade(c, DaySky.W, hh, lookDesign == Looks.CLEAN ? 0xFF0B2A5C : 0xFF0B3F39);
                 if (locked && lookDesign == Looks.CLEAN) {
                     from = hh * lockTop;
@@ -1356,6 +1365,7 @@ final class PosterRenderer {
         q.k = t.kinds;
         q.ink = land ? 0xFFFFF3EA : lookDesign == Looks.SUNRISE && lookDark ? 0xFFFFF3EA : t.ink;
         q.mut = land ? 0xFFFFE0D2 : lookDesign == Looks.SUNRISE ? (lookDark ? 0xFFFFE0D2 : 0xFF4B2A42) : t.muted;
+        if (sky != null && !land) q.mut = SkyTones.quiet(lookDesign == Looks.CLEAN ? SkyTones.CLEAN : lookDesign == Looks.TWILIGHT ? SkyTones.TWILIGHT : SkyTones.SUNRISE, lookDark);
         q.acc = land ? 0xFFFFC48A : lookDesign == Looks.SUNRISE && !lookDark ? t.ink : t.accent;
         q.accText = q.acc;
         q.doneInk = DaySky.mix(q.mut, land ? 0xFF5B2A4B : t.surface, 0.18f);
@@ -1368,6 +1378,24 @@ final class PosterRenderer {
 
     private String phoneUse(Routine r, ScreenTime.Result screen) {
         return r.showScreen && screen != null ? "Phone use " + fluidDur((int) Math.round(screen.totalMs / 60000.0)) : null;
+    }
+
+    /** The line of the phone use with the weather after it, or either alone, or null. */
+    private String withSky(String use) {
+        return skyWords == null ? use : use == null ? skyWords : Lang.tr(use) + " · " + skyWords;
+    }
+
+    /** Writes that line in {@code room}: a little smaller when it is long, and without the weather when even that is too long. */
+    private void skyLine(Canvas c, String use, float x, float y, float size, float room, Typeface face, Paint.Align align) {
+        String line = withSky(use);
+        if (line == null) return;
+        float z = size;
+        while (measure(line, z, face, 0f) > room && z > size * 0.84f) z *= 0.97f;
+        if (measure(line, z, face, 0f) > room && use != null) {
+            line = use;
+            z = size;
+        }
+        text(c, line, x, y, z, skyQ.mut, face, align, 0f);
     }
 
     private void sunriseHeader(Canvas c, float hh, float dy, Routine r, Calendar cal, boolean adjusted, ScreenTime.Result screen) {
@@ -1384,8 +1412,8 @@ final class PosterRenderer {
         base += 27f;
         plain(c, date(cal), mid - plain(null, date(cal), 0, 0, 15f, 0, head, 0f) / 2f, base, 15f, skyQ.ink, head, 0f);
         String use = phoneUse(r, screen);
+        skyLine(c, use, mid, base + 20f, 12.5f, DaySky.W - 48f, MED, Paint.Align.CENTER);
         if (use != null) {
-            text(c, use, mid, base + 20f, 12.5f, skyQ.mut, MED, Paint.Align.CENTER, 0f);
             fluidStrip(c, mid - 75f, base + 31f, screen, cal.get(Calendar.HOUR_OF_DAY));
         }
         headPills(c, mid, hh * 0.137f + dy - 70f, adjusted, true);
@@ -1398,12 +1426,12 @@ final class PosterRenderer {
     private float cleanHeader(Canvas c, float hh, float dy, Routine r, Calendar cal, boolean adjusted, ScreenTime.Result screen, Looks.Tok t) {
         final float f = Math.max(0.6f, Math.min(1.08f, hh / 873f));
         final float left = 24f, right = DaySky.W - 24f;
-        final int ink = lookDark ? 0xFFDCE7FB : 0xFF0A1F44, mut = lookDark ? 0xFFA3B2CC : 0xFF44536E;
+        final int ink = lookDark ? 0xFFDCE7FB : 0xFF0A1F44, mut = sky != null ? skyQ.mut : lookDark ? 0xFFA3B2CC : 0xFF44536E;
         float y = 78f * f + dy;
         plain(c, date(cal), left, y, 15.5f, ink, MED, 0f);
         String use = phoneUse(r, screen);
+        skyLine(c, use, right, y, 13f, right - left - plain(null, date(cal), 0, 0, 15.5f, 0, MED, 0f) - 14f, REG, Paint.Align.RIGHT);
         if (use != null) {
-            text(c, use, right, y, 13f, mut, REG, Paint.Align.RIGHT, 0f);
             fluidStrip(c, right - 150f, y + 15f, screen, cal.get(Calendar.HOUR_OF_DAY));
         }
         headPills(c, left, y - 25f, adjusted, false);
@@ -1510,7 +1538,7 @@ final class PosterRenderer {
         base += 30f;
         plain(c, date(cal), left, base, 16f, skyQ.ink, REG, 0f);
         String use = phoneUse(r, screen);
-        if (use != null) text(c, use, DaySky.W - 24f, base, 13f, skyQ.mut, REG, Paint.Align.RIGHT, 0f);
+        skyLine(c, use, DaySky.W - 24f, base, 13f, DaySky.W - 62f - plain(null, date(cal), 0, 0, 16f, 0, REG, 0f), REG, Paint.Align.RIGHT);
         base += 25f;
         // the three times of the day, as the older looks write them; smaller when they do not fit
         String first = day.sc.firstTaskStart >= 0 ? Routine.formatTime(day.sc.firstTaskStart, r.fmt24) : "none";
@@ -1902,7 +1930,7 @@ final class PosterRenderer {
     private void sunWords(Canvas c, float endY, float rise, Routine r, Calendar cal, boolean adjusted, ScreenTime.Result screen) {
         final float mid = SunRules.ARC_CX, f = Math.min(1f, rise / 205f);
         final String use = phoneUse(r, screen);
-        float base = endY - (use != null ? 56f : 40f) * f;   // the date
+        float base = endY - (use != null ? 56f : skyWords != null ? 48f : 40f) * f;   // the date
         if (r.showClock) {
             String[] now = clockParts(r, cal);
             final float size = 74f * f, clock = base - 28f * f;
@@ -1917,8 +1945,8 @@ final class PosterRenderer {
             headPills(c, mid, base - 32f * f, adjusted, true);
         }
         text(c, date(cal), mid, base, r.showClock ? 15f : 19f, skyQ.ink, MED, Paint.Align.CENTER, 0f);
+        skyLine(c, use, mid, base + 21f, 13f, 256f, REG, Paint.Align.CENTER);
         if (use != null) {
-            text(c, use, mid, base + 21f, 13f, skyQ.mut, REG, Paint.Align.CENTER, 0f);
             fluidStrip(c, mid - 75f, base + 35f, screen, cal.get(Calendar.HOUR_OF_DAY));
         }
     }
@@ -1931,10 +1959,12 @@ final class PosterRenderer {
         final int wake = sc.start, bed = Math.max(wake + 1, sc.bedStart);
         final float t = SunRules.dayFraction(day.tt, wake, bed);
         final float sx = SunRules.arcX(t), sy = SunRules.arcY(t, endY, rise);
-        final float a = SunRules.sunUp(day.tt, wake, bed) ? 1f : 0.45f;
+        final boolean moon = sky != null && !sky.up;   // the real sun has set: the moon goes the rest of the way
+        final float a = (SunRules.sunUp(day.tt, wake, bed) ? 1f : 0.45f) * (sky == null ? 1f : 0.25f + 0.75f * sky.through());
         p.setStyle(Paint.Style.FILL);
         p.setColor(0xFF000000);   // a gradient is multiplied by the paint's alpha: start opaque
-        p.setShader(new RadialGradient(sx, sy, 190f, new int[]{DaySky.alpha(sun, (q.dark ? 0.34f : 0.42f) * a), DaySky.alpha(sun, 0.10f * a), DaySky.alpha(sun, 0f)},
+        p.setShader(new RadialGradient(sx, sy, 190f, new int[]{DaySky.alpha(moon ? SkyTones.MOON : sun, (q.dark ? 0.34f : 0.42f) * a * (moon ? 0.4f : 1f)),
+                DaySky.alpha(moon ? SkyTones.MOON : sun, 0.10f * a * (moon ? 0.4f : 1f)), DaySky.alpha(sun, 0f)},
                 new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
         c.drawCircle(sx, sy, 190f, p);
         p.setShader(null);
@@ -1954,8 +1984,12 @@ final class PosterRenderer {
         p.setStyle(Paint.Style.FILL);
         p.setColor(q.dark ? DaySky.mix(FluidRules.DARK_BG_TOP, sun, 0.10f) : DaySky.mix(FluidRules.LIGHT_BG_TOP, 0xFFFFFFFF, 0.6f));   // clear of the line of the day
         c.drawCircle(sx, sy, SunRules.SUN_R + 4.5f, p);
-        p.setColor(DaySky.mix(sun, q.dark ? 0xFF3A4750 : 0xFFB9C4C8, 1f - a));
-        c.drawCircle(sx, sy, SunRules.SUN_R, p);
+        if (moon) {
+            sunMoon.crescent(c, sx, sy, SunRules.SUN_R, q.dark ? SkyTones.MOON : 0xFF5E6E86);
+        } else {
+            p.setColor(DaySky.mix(sun, q.dark ? 0xFF3A4750 : 0xFFB9C4C8, 1f - a));
+            c.drawCircle(sx, sy, SunRules.SUN_R, p);
+        }
         // its two ends: when the day begins and when it is over
         text(c, Lang.tr("Wake " + Routine.formatTime(wake, r.fmt24)), 24f, endY + SunRules.ENDS_DROP, 12.5f, q.mut, REG, Paint.Align.LEFT, 0f);
         text(c, Lang.tr((sc.hasSleep ? "Bed " : "End ") + Routine.formatTime(sc.bedStart, r.fmt24)), DaySky.W - 24f, endY + SunRules.ENDS_DROP, 12.5f, q.mut, REG, Paint.Align.RIGHT, 0f);
@@ -2156,12 +2190,12 @@ final class PosterRenderer {
         String use = null;
         if (r.showScreen && screen != null) use = "Phone use " + fluidDur((int) Math.round(screen.totalMs / 60000.0));
         float dwid = text(c, date, left, dateBase, 14f, skyQ.mut, REG, Paint.Align.LEFT, 0f);
-        if (use != null) {
+        if (use != null || skyWords != null) {
             float dot = left + dwid + 9f;
             p.setStyle(Paint.Style.FILL);
             p.setColor(skyQ.mut);
             c.drawCircle(dot, dateBase - 4.6f, 1.1f, p);
-            text(c, use, dot + 9f, dateBase, 14f, skyQ.mut, REG, Paint.Align.LEFT, 0f);
+            skyLine(c, use, dot + 9f, dateBase, 14f, DaySky.W - 40f - dot - 9f, REG, Paint.Align.LEFT);
         }
         float stripY = hh * FluidRules.STRIP_TOP + dy;
         if (r.showScreen && screen != null) fluidStrip(c, left + 1.3f, stripY, screen, nowMin / 60);
@@ -2498,7 +2532,7 @@ final class PosterRenderer {
 
     /** The clock on the left, the date on the right (or on the left with no clock), and the wake, first task and bed times under them. */
     private void headerDay(Canvas c, float dy, Routine r, Calendar cal, Routine.Schedule sc, boolean adjusted) {
-        int hdr = DaySky.headerInk(skyLook, skyTod);
+        int hdr = sky != null ? SkyTones.dayInk(skyLook, sky) : DaySky.headerInk(skyLook, skyTod);
         skyHeader(c, dy, r, cal, sc, adjusted, 60f, 66f, hdr, hdr, hdr, DaySky.alpha(hdr, 0.85f), 56f);
         skyStrip(c, 134f + dy, hdr, hdr, REG, sc, r);
     }
@@ -2506,6 +2540,11 @@ final class PosterRenderer {
     private void headerScenic(Canvas c, float dy, Routine r, Calendar cal, Routine.Schedule sc, boolean adjusted) {
         DaySky.Look l = DaySky.look(skyLook);
         int hAcc = DaySky.headerAccent(skyLook);
+        if (sky != null && SkyTones.dayInk(skyLook, sky) == 0xFFFFFFFF) {   // a dark sky: the whole header in white
+            skyHeader(c, dy, r, cal, sc, adjusted, 62f, 68f, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFE4EAF2, 58f);
+            skyStrip(c, 140f + dy, 0xFFE4EAF2, 0xFFFFFFFF, MED, sc, r);
+            return;
+        }
         skyHeader(c, dy, r, cal, sc, adjusted, 62f, 68f, hAcc, l.ink, l.ink, l.mutC, 58f);
         skyStrip(c, 140f + dy, l.mutC, l.ink, MED, sc, r);
     }
@@ -2537,6 +2576,7 @@ final class PosterRenderer {
         Paint.Align al = r.showClock ? Paint.Align.RIGHT : Paint.Align.LEFT;
         text(c, weekday, dx, DaySky.baseline(dateTop + dy, 15.6f, 13f), 13f, accent, BOLD, al, 0.14f);
         text(c, date, dx, DaySky.baseline(dateTop + 18.6f + dy, 22.8f, 19f), 19f, ink, MED, al, 0f);
+        if (skyWords != null) year += " · " + skyWords;
         text(c, year, dx, DaySky.baseline(dateTop + 42.4f + dy, 14.4f, 12f), 12f, quiet, MED, al, 0.06f);
     }
 

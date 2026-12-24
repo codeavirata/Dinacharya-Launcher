@@ -34,13 +34,14 @@ const missing = names.filter(([, n]) => n !== '' && !n.endsWith('/') && !files.i
 ok('every file the pages, the styles and the script name exists (' + names.length + ' names)' + (missing.length ? ': MISSING ' + missing.slice(0, 5).map(x => x.join(' -> ')).join('; ') : ''), missing.length === 0);
 
 // ---- nothing from another host is loaded
+// creativecommons.org only as the link to the licence of the weather data in the privacy policy, which that licence asks for
 // www.w3.org only as the name of the SVG namespace: it names a kind of element, nothing is fetched from it
-const allowedLinks = ['www.w3.org', 'play.google.com', 'myaccount.google.com', 'policies.google.com', 'dinacharya.codeavirata.in'];
+const allowedLinks = ['www.w3.org', 'creativecommons.org', 'play.google.com', 'myaccount.google.com', 'policies.google.com', 'dinacharya.codeavirata.in'];
 const text = [...pages.map(read), read('assets/site.js'), read('assets/site.css'), read('assets/doc.css'), read('assets/data.js')];
 const hosts = new Set();
 for (const t of text) for (const m of t.matchAll(/https?:\/\/([A-Za-z0-9.-]+)/g)) hosts.add(m[1]);
 const odd = [...hosts].filter(h => !allowedLinks.includes(h));
-ok('the site names no host but Google Play, Google\'s own policy pages, the developer\'s pages and itself' + (odd.length ? ': ' + odd.join(', ') : ''), odd.length === 0);
+ok('the site names no host but Google Play, Google\'s own policy pages, the licence of the weather data, the developer\'s pages and itself' + (odd.length ? ': ' + odd.join(', ') : ''), odd.length === 0);
 ok('no page loads a script, style, font or picture from another host',
   pages.every(f => !/<(?:script|link|img|iframe|source)[^>]+(?:src|href)="https?:\/\//.test(read(f).replace(/<a [^>]*>/g, ''))) && !/url\(["']?https?:/.test(read('assets/site.css') + read('assets/doc.css')));
 

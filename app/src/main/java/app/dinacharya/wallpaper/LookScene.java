@@ -28,6 +28,84 @@ final class LookScene {
         return dark ? new int[]{0xFF8A4359, 0xFF5F2A48, 0xFF2A1026} : new int[]{0xFFE98F78, 0xFFB65A6A, 0xFF5B2A4B};
     }
 
+    private final SkyPaint sky = new SkyPaint();
+
+    /** The home screen of a theme under the sky of this minute (or as it always was when {@code s} is null). The rest is as below. */
+    void draw(Canvas c, float w, float h, int design, boolean dark, float land, float head, SkyNow s) {
+        if (s == null) {
+            draw(c, w, h, design, dark, land, head);
+            return;
+        }
+        final Looks.Tok t = Looks.tok(design, dark);
+        final float thru = s.through(), dim = 0.25f + 0.75f * s.night;
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFF000000);
+        p.setShader(null);
+        if (design == Looks.CLEAN) {
+            int[] k = SkyTones.sky(SkyTones.CLEAN, dark, s);
+            float foot = h * 0.38f;
+            p.setShader(new LinearGradient(0, 0, 0, foot, k, new float[]{0f, 0.6f, 1f}, Shader.TileMode.CLAMP));
+            c.drawRect(0, 0, w, h, p);
+            p.setShader(null);
+            if (dark) sky.stars(c, 10f, h * 0.24f, 18, (s.up ? 0f : dim) * thru);
+            int sun = SkyTones.sun(SkyTones.CLEAN, dark, s);
+            // on a dark sky the light stands beside the clock, where it is under no words; on a light one it goes its way behind them
+            float x = dark ? 344f : 40f + 310f * s.sun, y = dark ? h * 0.158f : h * (0.29f - 0.215f * s.high);
+            if (s.up) {
+                sky.glow(c, x, y, dark ? 90f : 170f, sun, (dark ? 0.22f : 0.75f) * thru);
+                sky.disc(c, x, y, dark ? 15f : 21f, DaySky.alpha(sun, (dark ? 0.9f : 1f) * thru));
+            } else if (dark) sky.moon(c, x, y, 16f, dim * thru);
+            sky.weather(c, s, SkyTones.CLEAN, dark, h * 0.045f, h * 0.20f, h * 0.31f, SkyPaint.RIGHT);
+            return;
+        }
+        if (design == Looks.TWILIGHT) {
+            int[] k = SkyTones.sky(SkyTones.TWILIGHT, dark, s);
+            p.setColor(k[2]);
+            c.drawRect(0, 0, w, h, p);
+            p.setColor(0xFF000000);
+            p.setShader(new RadialGradient(w / 2f, 0, h * 0.52f, k, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+            c.drawRect(0, 0, w, h * 0.52f, p);
+            p.setShader(null);
+            if (dark) sky.stars(c, 10f, h * 0.24f, 18, (s.up ? 0f : dim) * thru);
+            sky.weather(c, s, SkyTones.TWILIGHT, dark, h * 0.05f, h * 0.19f, h * 0.27f, SkyPaint.RIGHT);
+            rings(c, w / 2f, 150f, t.accent);
+            // the sun and the moon go round on the first ring
+            double a = Math.PI * (s.up ? s.sun : s.moon);
+            float x = w / 2f - 115f * (float) Math.cos(a), y = 150f - 115f * (float) Math.sin(a);
+            int sun = dark ? 0xFFE9C48A : DaySky.mix(0xFFE8963C, 0xFFF0B45A, s.high);
+            if (s.up) {
+                sky.glow(c, x, y, 60f, sun, (dark ? 0.2f : 0.35f) * thru);
+                sky.disc(c, x, y, 7f, DaySky.alpha(sun, (dark ? 0.55f : 0.9f) * (0.3f + 0.7f * thru)));
+            } else if (dark) sky.crescent(c, x, y, 8f, DaySky.alpha(SkyTones.MOON, 0.55f * dim * thru));
+            return;
+        }
+        int[] k = SkyTones.sky(SkyTones.SUNRISE, dark, s);
+        p.setShader(new LinearGradient(0, 0, 0, h, k, new float[]{0f, 0.40f, 0.66f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, p);
+        p.setShader(null);
+        float far = Math.max(92f, Math.min(150f, land - head - 120f)), mid = far * 0.5f;
+        float crest = land - far - 30f;
+        float r = Math.max(30f, Math.min(74f, (crest + 60f - head) / 2f));
+        float top = Math.max(head + r + 10f, Math.min(h * 0.34f, crest - r * 0.3f)), low = land - far + r * 0.25f;
+        if (dark) sky.stars(c, 14f, crest, 30, (s.up ? 0f : dim) * thru);
+        if (s.up) {
+            float x = w / 2f + (s.sun - 0.5f) * 250f, y = low + (top - low) * (float) Math.pow(s.high, 0.8);
+            int sun = SkyTones.sun(SkyTones.SUNRISE, dark, s);
+            sky.disc(c, x, y, r * 1.84f, DaySky.alpha(sun, (dark ? 0.07f : 0.2f) * thru));
+            sky.disc(c, x, y, r * 1.38f, DaySky.alpha(sun, (dark ? 0.1f : 0.3f) * thru));
+            sky.disc(c, x, y, r, DaySky.alpha(sun, thru));
+        } else if (dark) {
+            float m = (float) Math.sin(Math.PI * s.moon);
+            sky.moon(c, w / 2f + (s.moon - 0.5f) * 230f, low + (top - low) * (0.25f + 0.75f * m), r * 0.6f, dim * thru);
+        }
+        sky.weather(c, s, SkyTones.SUNRISE, dark, head + 34f, crest - 4f, land - far * 0.6f, SkyPaint.WIDE);
+        int[] g = hills(dark);
+        hill(c, w, h, land - far, 30f, 0.9f, 0.5f, SkyTones.land(SkyTones.SUNRISE, dark, s, g[0], 0.12f));
+        hill(c, w, h, land - mid, 24f, 1.0f, 1.3f, SkyTones.land(SkyTones.SUNRISE, dark, s, g[1], 0.05f));
+        // the nearest hill is what the day is written on: it only gets darker
+        hill(c, w, h, land, 14f, 0.95f, 0.2f, DaySky.mix(DaySky.mix(g[2], 0xFF3E2A40, dark ? 0f : s.grey() * 0.5f), 0xFF140814, dark ? 0.35f * s.night : 0f));
+    }
+
     /**
      * {@code land} is where the nearest hill begins (its ground is what words are written on), or 0 for a screen with cards of its own;
      * {@code head} is where the words at the top end, which the sun stays under.

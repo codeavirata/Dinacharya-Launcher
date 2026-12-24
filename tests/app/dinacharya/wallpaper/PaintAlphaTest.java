@@ -41,7 +41,7 @@ public class PaintAlphaTest {
     }
 
     public static void main(String[] args) throws IOException {
-        ok("the backdrop has its gradients (the night one, the day one and the hills)", count("FluidScene.java", "") == 3);
+        ok("the backdrop has its gradients (the night one, the day one, the one that follows the sky and the hills)", count("FluidScene.java", "") == 4);
         ok("every gradient of the Fluid Horizon backdrop is drawn with an opaque paint", unguarded("FluidScene.java", "") == 0);
         ok("the light of the sun, the shade behind the phone's clock and the scrubber's trail too",
                 count("PosterRenderer.java", "sx, sy, 190f") == 1 && count("PosterRenderer.java", "0, 0, 0, end, new int[]") == 1 && count("PosterRenderer.java", "0, ny, 0, end") == 1

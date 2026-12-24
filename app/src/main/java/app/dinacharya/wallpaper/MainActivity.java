@@ -313,6 +313,7 @@ public class MainActivity extends LangActivity {
     protected void onResume() {
         super.onResume();
         LookStore.forgetEvening();
+        SkyStore.onScreen(this);
         ui.postDelayed(() -> Insets.noteBar(this), 600);   // once the screen has been laid out
         revision++;   // the phone's settings, the clock and the other apps may have changed while this screen was away
         syncAlarmSwitch();   // a setup screen may have switched alarms on while this one was behind it
@@ -542,6 +543,10 @@ public class MainActivity extends LangActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == SkyCard.REQ_LOCATION) {
+            SkyStore.onScreen(this);
+            if (pages[TAB_SETTINGS] instanceof SettingsPage) ((SettingsPage) pages[TAB_SETTINGS]).skyChanged();
+        }
         if (requestCode == ExtraSections.REQ_NOTIFICATIONS) {
             if (routine.alarmOn) extras.nextPermissionStep();   // then the exact-alarm switch, if it is still off
             extras.refresh();

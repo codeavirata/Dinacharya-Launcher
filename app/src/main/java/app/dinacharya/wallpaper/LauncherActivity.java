@@ -276,6 +276,7 @@ public class LauncherActivity extends LangActivity {
             passEpoch = PassSettle.epoch();
             cfg = LauncherStore.load(this);
             LookStore.forgetEvening();
+            SkyStore.onScreen(this);
             if (posterView != null) posterView.recheck();
             root.postDelayed(() -> {   // once the screen has been laid out
                 if (Insets.noteBar(this) && posterView != null) {

@@ -3016,3 +3016,22 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	Ваш день как путь солнца: каждый слот на дуге, солнце там, где вы сейчас, а ниже то, что будет дальше.
 Focused {1}	В фокусе {1}
 Day line	Линия дня
+Sun and weather	Солнце и погода
+Follow the sun and weather	Следовать за солнцем и погодой
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	Обои меняются от рассвета до заката и ночи, с облаками и дождём за окном.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	Для погоды Dinacharya нужно ваше примерное местоположение. Перед отправкой с телефона оно округляется примерно до 11 км, используется только для погоды и не хранится на нашем сервере. Без него рассвет и закат рассчитываются приблизительно, а погода не показывается.
+Use my approximate location	Использовать примерное местоположение
+Location is switched off on your phone, so there is no weather yet.	Геолокация на телефоне выключена, поэтому погоды пока нет.
+Open location settings	Открыть настройки геолокации
+The weather has not been fetched yet. It needs the internet.	Погода ещё не загружена. Нужен интернет.
+Show the weather on the home screen	Показывать погоду на главном экране
+Weather data: MET Norway, CC BY 4.0, simplified	Данные о погоде: MET Norway, CC BY 4.0, упрощены
+A wallpaper that follows the sky outside	Обои, которые следуют за небом за окном
+Clear sky	Ясно
+Partly cloudy	Переменная облачность
+Cloudy	Облачно
+Rain	Дождь
+Heavy rain	Сильный дождь
+Thunderstorm	Гроза
+Fog	Туман
+Snow	Снег

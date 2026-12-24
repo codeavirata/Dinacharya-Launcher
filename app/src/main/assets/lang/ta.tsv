@@ -3020,3 +3020,22 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	சூரியனின் பாதையாக உங்கள் நாள்: வளைவில் ஒவ்வொரு ஸ்லாட்டும், நீங்கள் இப்போது இருக்கும் இடத்தில் சூரியனும், கீழே அடுத்து வருவதும்.
 Focused {1}	கவனம் {1}
 Day line	நாள் கோடு
+Sun and weather	சூரியனும் வானிலையும்
+Follow the sun and weather	சூரியனையும் வானிலையையும் பின்பற்று
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	உங்கள் வால்பேப்பர் சூரிய உதயம் முதல் மறைவு, இரவு வரை, வெளியே உள்ள மேகம் மழையுடன் மாறும்.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	வானிலைக்கு தினசர்யாவிற்கு உங்கள் தோராயமான இருப்பிடம் தேவை. ஃபோனை விட்டுச் செல்லும் முன் அது சுமார் 11 கி.மீ அளவுக்கு முழுமையாக்கப்படும், வானிலைக்கு மட்டுமே பயன்படும், எங்கள் சர்வரில் வைக்கப்படாது. அது இல்லாமல் சூரிய உதயமும் மறைவும் தோராயமாக இருக்கும், வானிலை காட்டப்படாது.
+Use my approximate location	என் தோராயமான இருப்பிடத்தைப் பயன்படுத்து
+Location is switched off on your phone, so there is no weather yet.	உங்கள் ஃபோனில் இருப்பிடம் அணைக்கப்பட்டுள்ளது, எனவே இன்னும் வானிலை இல்லை.
+Open location settings	இருப்பிட அமைப்புகளைத் திற
+The weather has not been fetched yet. It needs the internet.	வானிலை இன்னும் பெறப்படவில்லை. அதற்கு இணையம் தேவை.
+Show the weather on the home screen	முகப்புத் திரையில் வானிலையைக் காட்டு
+Weather data: MET Norway, CC BY 4.0, simplified	வானிலைத் தரவு: MET Norway, CC BY 4.0, எளிமையாக்கப்பட்டது
+A wallpaper that follows the sky outside	வெளியே உள்ள வானத்தைப் பின்பற்றும் வால்பேப்பர்
+Clear sky	தெளிந்த வானம்
+Partly cloudy	ஓரளவு மேகமூட்டம்
+Cloudy	மேகமூட்டம்
+Rain	மழை
+Heavy rain	கனமழை
+Thunderstorm	இடியுடன் மழை
+Fog	மூடுபனி
+Snow	பனி

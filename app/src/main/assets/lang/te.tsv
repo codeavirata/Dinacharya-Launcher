@@ -3020,3 +3020,22 @@ Top space moves the clock and your day down. Bottom space leaves room for the ap
 Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	సూర్యుని దారిలా మీ రోజు: వంపుపై ప్రతి స్లాట్, మీరు ఇప్పుడు ఉన్న చోట సూర్యుడు, కింద తర్వాత వచ్చేవి.
 Focused {1}	ఫోకస్ {1}
 Day line	రోజు గీత
+Sun and weather	సూర్యుడు, వాతావరణం
+Follow the sun and weather	సూర్యుడిని, వాతావరణాన్ని అనుసరించు
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	మీ వాల్‌పేపర్ సూర్యోదయం నుండి సూర్యాస్తమయం, రాత్రి వరకు, బయటి మేఘాలు, వర్షంతో మారుతుంది.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	వాతావరణం కోసం దినచర్యకు మీ సుమారు లొకేషన్ కావాలి. ఫోన్ నుండి వెళ్లే ముందు దాన్ని సుమారు 11 కి.మీ.కు సవరిస్తాం, వాతావరణం కోసమే వాడతాం, మా సర్వర్‌లో ఉంచం. అది లేకుండా సూర్యోదయం, సూర్యాస్తమయం అంచనాగా ఉంటాయి, వాతావరణం కనిపించదు.
+Use my approximate location	నా సుమారు లొకేషన్ వాడు
+Location is switched off on your phone, so there is no weather yet.	మీ ఫోన్‌లో లొకేషన్ ఆఫ్‌లో ఉంది, కాబట్టి ఇంకా వాతావరణం లేదు.
+Open location settings	లొకేషన్ సెట్టింగ్‌లు తెరువు
+The weather has not been fetched yet. It needs the internet.	వాతావరణం ఇంకా రాలేదు. దానికి ఇంటర్నెట్ కావాలి.
+Show the weather on the home screen	హోమ్ స్క్రీన్‌పై వాతావరణం చూపించు
+Weather data: MET Norway, CC BY 4.0, simplified	వాతావరణ డేటా: MET Norway, CC BY 4.0, సరళీకరించబడింది
+A wallpaper that follows the sky outside	బయటి ఆకాశాన్ని అనుసరించే వాల్‌పేపర్
+Clear sky	నిర్మలమైన ఆకాశం
+Partly cloudy	పాక్షికంగా మేఘావృతం
+Cloudy	మేఘావృతం
+Rain	వర్షం
+Heavy rain	భారీ వర్షం
+Thunderstorm	ఉరుములతో వర్షం
+Fog	పొగమంచు
+Snow	మంచు
