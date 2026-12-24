@@ -37,8 +37,14 @@ final class CircleKit {
     /** Words that hold a name: already in the person's language, and left alone after that. */
     static TextView own(Activity a, String text, float sp, int color, boolean bold) {
         TextView t = Ui.label(a, text, sp, color, bold);
-        Lang.keep(t);
+        asTyped(t);
         return t;
+    }
+
+    /** For a view that holds a name: never translated, and at the side where the language begins, also when the name is in other letters. */
+    static void asTyped(View v) {
+        Lang.keep(v);
+        v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
     }
 
     static View bar(Activity a, int percent) {

@@ -149,7 +149,7 @@ final class CirclePage extends Page {
         box.addView(Kit.answer(a, false, -1, "Join with a code", v -> join()), Ui.wide(a, 12));
         LinearLayout list = Kit.column(a);
         LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.PERSON, 0), "Your Circle account", CircleStore.name(a), Kit.chevron(a));
-        Lang.keep(((LinearLayout) row.getChildAt(1)).getChildAt(1));
+        CircleKit.asTyped(((LinearLayout) row.getChildAt(1)).getChildAt(1));
         row.setOnClickListener(v -> account());
         list.addView(row, Ui.wide(a, 0));
         Kit.dressRows(list);
