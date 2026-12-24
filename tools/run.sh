@@ -20,8 +20,9 @@ echo "@@NOTE site $(curl -sL -m 20 https://dinacharya.codeavirata.in/privacy | g
 now() { adb shell "date $(TZ=Asia/Kolkata date +%m%d%H%M%Y.%S)"; }
 adb shell am force-stop $P; adb shell "run-as $P rm -f shared_prefs/sky_state.xml"; now
 adb shell cmd location set-location-enabled true; adb emu geo fix 77.2090 28.6139 | sed 's/^/@@NOTE geo /'
-prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 5; adb emu geo fix 77.2090 28.6139 >/dev/null; go MainActivity --es open look; sleep 3; up 1000; up 700; adb emu geo fix 77.2091 28.6138 >/dev/null; sleep 25; shot live_set 1
+prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 5; go MainActivity --es open look; sleep 1; up 1000; up 700; shot live_wait 0
+for k in 1 2 3 4 5 6 7 8 9 10 11 12; do adb emu geo fix 77.20$k 28.61$k >/dev/null; sleep 4; done; shot live_set 1
 adb shell "run-as $P cat shared_prefs/sky_state.xml" | cut -c1-400 | sed 's/^/@@NOTE state /'
 go LauncherActivity; sleep 4; shot live_home 1
-adb shell dumpsys location | grep -i "last location\|provider:" | head -8 | cut -c1-200 | sed 's/^/@@NOTE loc /'
+prefs "$base$(T 1 1 "$(D 4)")"; go LauncherActivity; sleep 4; shot live_sun 1
 adb shell "run-as $P cat files/problems.log" | cut -c1-900 | head -40 | sed 's/^/@@NOTE /'
