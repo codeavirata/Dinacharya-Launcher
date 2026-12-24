@@ -133,6 +133,7 @@ public class SetupActivity extends LangActivity {
         if (Permissions.isOk(this, step)) {
             launched = -1;
             tried = false;
+            if (step == Permissions.WEATHER) SkyStore.onScreen(this);   // fetched now, so it is there when the setup is done
             advance();
         } else {
             tried = true;
@@ -468,6 +469,7 @@ public class SetupActivity extends LangActivity {
             case FeaturePlan.S_MAKER: return Glyph.SHIELD;
             case FeaturePlan.S_HOME: return Glyph.HOME;
             case FeaturePlan.S_WALLPAPER: return Glyph.WALL;
+            case FeaturePlan.S_WEATHER: return Glyph.SUN;
             case FeaturePlan.S_OVERLAY: return Glyph.LAYERS;
             default: return Glyph.MOON;
         }

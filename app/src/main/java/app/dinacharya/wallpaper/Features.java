@@ -13,7 +13,7 @@ import java.util.List;
  * not chosen, and a chosen one can be finished later from Home or Settings.
  */
 final class Features {
-    private static final String PREF_CHOSEN = "features_chosen";
+    static final String PREF_CHOSEN = "features_chosen";
 
     private Features() {
     }
@@ -154,6 +154,7 @@ final class Features {
             case FeaturePlan.S_DND: return "silence the phone";
             case FeaturePlan.S_HOME: return "be your home screen";
             case FeaturePlan.S_WALLPAPER: return "show your day as wallpaper";
+            case FeaturePlan.S_WEATHER: return "show the weather";
             default: return "";
         }
     }
@@ -165,6 +166,7 @@ final class Features {
             case FeaturePlan.S_BATTERY: return "A short guide shows where to tap, then Android opens its battery list.";
             case FeaturePlan.S_HOME: return "Android asks which home app to use. Choose Dinacharya. You can change it back any time.";
             case FeaturePlan.S_WALLPAPER: return "Android shows a preview. Tap Set wallpaper to confirm.";
+            case FeaturePlan.S_WEATHER: return "Android shows a small box. Tap While using the app.";
             case FeaturePlan.S_MAKER: return "Your phone’s settings open. Switch Dinacharya on, then press Back.";
             default: return "Android opens a settings page. Find Dinacharya, switch it on, then press Back.";
         }
@@ -183,6 +185,7 @@ final class Features {
             case FeaturePlan.S_DND: return "Let Dinacharya silence your phone";
             case FeaturePlan.S_HOME: return "Make this your home screen";
             case FeaturePlan.S_WALLPAPER: return "Put your day on the lock screen";
+            case FeaturePlan.S_WEATHER: return "See the weather on your wallpaper";
             default: return "";
         }
     }
@@ -198,6 +201,8 @@ final class Features {
                 return "When your phone is locked, the question opens by itself, so you do not have to unlock first. Skip it and you get a notification instead.";
             case FeaturePlan.S_BATTERY:
                 return "Some phones put apps to sleep to save battery, and a sleeping app misses its alarm. Set its battery use to Unrestricted.";
+            case FeaturePlan.S_WEATHER:
+                return "For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.";
             case FeaturePlan.S_MAKER:
                 return "Your phone’s maker has its own battery rules that can close apps. Allow Dinacharya to keep running in the background.";
             case FeaturePlan.S_USAGE:
@@ -222,6 +227,7 @@ final class Features {
             case FeaturePlan.S_USAGE: return "Continue";
             case FeaturePlan.S_HOME: return "Choose home app";
             case FeaturePlan.S_WALLPAPER: return "Set the wallpaper";
+            case FeaturePlan.S_WEATHER: return "Use my approximate location";
             default: return "Open the setting";
         }
     }
@@ -238,6 +244,7 @@ final class Features {
             case FeaturePlan.S_OVERLAY: return FeatureScenes.FOCUS;
             case FeaturePlan.S_DND: return FeatureScenes.QUIET;
             case FeaturePlan.S_HOME:
+            case FeaturePlan.S_WEATHER:
             case FeaturePlan.S_WALLPAPER: return FeatureScenes.HOME;
             default: return FeatureScenes.DONE;
         }

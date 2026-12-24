@@ -14,8 +14,8 @@ public final class FeaturePlan {
 
     /** The things the phone is asked to allow or switch on. */
     public static final int S_NOTIF = 0, S_ALARMS_ON = 1, S_EXACT = 2, S_FULLSCREEN = 3, S_USAGE = 4, S_BATTERY = 5, S_MAKER = 6,
-            S_HOME = 7, S_WALLPAPER = 8, S_OVERLAY = 9, S_DND = 10;
-    public static final int STEPS = 11;
+            S_HOME = 7, S_WALLPAPER = 8, S_OVERLAY = 9, S_DND = 10, S_WEATHER = 11;
+    public static final int STEPS = 12;
 
     private FeaturePlan() {
     }
@@ -48,6 +48,7 @@ public final class FeaturePlan {
             case F_HOME:
                 out.add(S_HOME);
                 out.add(S_WALLPAPER);
+                out.add(S_WEATHER);   // the approximate location, for the clouds and the rain on it
                 break;
             case F_QUIET:
                 out.add(S_DND);
@@ -81,7 +82,7 @@ public final class FeaturePlan {
      * never leaves a reminder behind.
      */
     public static boolean optional(int step) {
-        return step == S_FULLSCREEN || step == S_BATTERY || step == S_MAKER || step == S_OVERLAY || step == S_WALLPAPER;
+        return step == S_FULLSCREEN || step == S_BATTERY || step == S_MAKER || step == S_OVERLAY || step == S_WALLPAPER || step == S_WEATHER;
     }
 
     public static int bit(int feature) {

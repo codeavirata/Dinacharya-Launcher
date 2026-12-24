@@ -39,6 +39,40 @@ final class Modes {
         return AppMode.schedules(get(c));
     }
 
+    /**
+     * Minimalist only ends its own short setup with "setup done", without the questions of the routine (which features, and what each needs from
+     * the phone). So the first time such a person uses Minimalist with routine, the setup is still to come.
+     */
+    static boolean needsSetup(Context c) {
+        return needsSetup(c, null);
+    }
+
+    /** In Minimalist only: whether a switch to the routine now would open the setup. */
+    static boolean firstRoutine(Context c) {
+        return needsSetup(c, AppMode.name(AppMode.ROUTINE));
+    }
+
+    private static boolean needsSetup(Context c, String mode) {
+        try {
+            android.content.SharedPreferences p = Store.prefs(c);
+            return FirstRun.setupAfterSwitch(mode != null ? mode : p.getString(PREF, null), p.getBoolean(SetupActivity.PREF_SETUP_DONE, false),
+                    p.getBoolean(SetupActivity.PREF_SETUP_BEGUN, false), RoutineGuard.setupAt(c) > 0, Store.load(c).alarmOn);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /**
+     * When the setup is still to come, marks it as begun and not done, so it is picked up again if it is cut short. True when it has to be
+     * opened. What Minimalist only had chosen is forgotten, so the setup starts with the list of features.
+     */
+    static boolean startSetup(Context c) {
+        if (!needsSetup(c)) return false;
+        Store.prefs(c).edit().putBoolean(SetupActivity.PREF_SETUP_DONE, false).putBoolean(LauncherActivity.PREF_TOUR_DONE, false)
+                .putBoolean(SetupActivity.PREF_SETUP_BEGUN, true).remove(Features.PREF_CHOSEN).apply();
+        return true;
+    }
+
     static void set(Context c, int mode) {
         Store.prefs(c).edit().putString(PREF, AppMode.name(mode)).apply();
     }
