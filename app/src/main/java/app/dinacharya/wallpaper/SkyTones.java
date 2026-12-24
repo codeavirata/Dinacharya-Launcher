@@ -15,19 +15,19 @@ final class SkyTones {
     // from the top of the sky down (Twilight: the light at the top, half way, and the page)
     private static final int[][][] LIGHT = {
             {{0xFFC9D3EC, 0xFFF3D9D3, 0xFFFFE3BE}, {0xFFCFE6F4, 0xFFE6F2F6, 0xFFF7F6EF}, {0xFFD2E4EE, 0xFFEDEFEA, 0xFFF9EEDC}, {0xFFC9C5E4, 0xFFF2C9C2, 0xFFFFD3A6}},
-            {{0xFFF9CFC6, 0xFFFFCDA6, 0xFFFFE2A8}, {0xFFFFE0B8, 0xFFFFD2A4, 0xFFFFC79C}, {0xFFFFD9B8, 0xFFFFBF9A, 0xFFF9A986}, {0xFFE39AA6, 0xFFF59A86, 0xFFFFB26B}},
+            {{0xFFCED8E8, 0xFFE2E3E8, 0xFFF3E6CB}, {0xFFC2D3E9, 0xFFD8E4F1, 0xFFECF1F7}, {0xFFC9D5E6, 0xFFDEE4EC, 0xFFF0E9DA}, {0xFFAEBBD6, 0xFFCFCAD6, 0xFFEBD3A6}},
             {{0xFFBFD0F6, 0xFFE3D8EE, 0xFFFBE3D2}, {0xFFA9CCFB, 0xFFCBE1FD, 0xFFE4EFFE}, {0xFFB6D1F6, 0xFFD4E3F8, 0xFFEAF0F9}, {0xFFB3B3EA, 0xFFE3BCD6, 0xFFFCD0B4}},
             {{0xFFF3D3C6, 0xFFF5E9E3, 0xFFF6FAF9}, {0xFFBDEBE2, 0xFFDDF4EF, 0xFFF6FAF9}, {0xFFCFEBDC, 0xFFE8F3E9, 0xFFF6FAF9}, {0xFFE9C3CF, 0xFFF0DFE6, 0xFFF6FAF9}},
     };
-    private static final int[] LIGHT_GREY = {0xFFB4C2C9, 0xFFC4A7A6, 0xFFAEBBCD, 0xFFB9C9C8};
+    private static final int[] LIGHT_GREY = {0xFFB4C2C9, 0xFFB3BECA, 0xFFAEBBCD, 0xFFB9C9C8};
     /** Dark: by day, and at night. */
     private static final int[][][] DARK = {
             {{0xFF081014, 0xFF15313D, 0xFF3C585E}, {0xFF050B10, 0xFF0D1E29, 0xFF22383F}},
-            {{0xFF2B1636, 0xFF6B2F50, 0xFFB65C58}, {0xFF160D2A, 0xFF35193F, 0xFF6A3450}},
+            {{0xFF121C31, 0xFF24355A, 0xFF5F6B87}, {0xFF0A101F, 0xFF131E38, 0xFF2C3C5D}},
             {{0xFF16243D, 0xFF12203A, 0xFF0F1828}, {0xFF070D1C, 0xFF0D1730, 0xFF14223F}},
             {{0xFF14403B, 0xFF0F2A27, 0xFF0B1514}, {0xFF13284A, 0xFF0E1B2B, 0xFF0B1514}},
     };
-    private static final int[] DARK_GREY = {0xFF26333A, 0xFF4A3A48, 0xFF252E3C, 0xFF24312F};
+    private static final int[] DARK_GREY = {0xFF26333A, 0xFF2B3546, 0xFF252E3C, 0xFF24312F};
 
     /** The three colours of the sky of {@code look}. */
     static int[] sky(int look, boolean dark, SkyNow s) {
@@ -60,15 +60,15 @@ final class SkyTones {
     /** The colour of the clouds, and how solid they are. */
     static int cloud(int look, boolean dark, SkyNow s) {
         int[] sky = sky(look, dark, s);
-        if (dark) return DaySky.alpha(DaySky.mix(sky[1], look == SUNRISE ? 0xFFB98A9C : 0xFF8FA3B4, s.wet() ? 0.12f : 0.2f), 0.72f);
-        if (s.wet()) return DaySky.alpha(DaySky.mix(grey(look, false, s), look == SUNRISE ? 0xFF7A5A6A : 0xFF6E8090, 0.30f), 0.62f);
-        return DaySky.alpha(look == SUNRISE ? 0xFFFFF3EA : 0xFFFFFFFF, s.weather == SkyNow.FAIR ? 0.6f : 0.72f);
+        if (dark) return DaySky.alpha(DaySky.mix(sky[1], 0xFF8FA3B4, s.wet() ? 0.12f : 0.2f), 0.72f);
+        if (s.wet()) return DaySky.alpha(DaySky.mix(grey(look, false, s), 0xFF6E8090, 0.30f), 0.62f);
+        return DaySky.alpha(0xFFFFFFFF, s.weather == SkyNow.FAIR ? 0.6f : 0.72f);
     }
 
     /** The colour of rain and snow. */
     static int fall(int look, boolean dark, SkyNow s) {
         if (s.weather == SkyNow.SNOW) return DaySky.alpha(0xFFFFFFFF, dark ? 0.6f : 0.95f);
-        return dark ? DaySky.alpha(0xFFB9CBD8, 0.26f) : DaySky.alpha(look == SUNRISE ? 0xFF6B4A5C : 0xFF4F6678, 0.34f);
+        return dark ? DaySky.alpha(0xFFB9CBD8, 0.26f) : DaySky.alpha(0xFF4F6678, 0.34f);
     }
 
     /** A colour of the land ({@code c}) in this light: a touch of the horizon, the grey of the weather, and darker at night in Dark. */
@@ -80,14 +80,14 @@ final class SkyTones {
 
     /** The disc of the sun. */
     static int sun(int look, boolean dark, SkyNow s) {
-        int noon = look == SUNRISE ? (dark ? 0xFFFFD7A0 : 0xFFFFF4D2) : dark ? 0xFFFFE3A8 : look == CLEAN ? 0xFFFFFFFF : 0xFFF59E0B;
-        int low = look == SUNRISE ? (dark ? 0xFFFFB277 : 0xFFFFE08F) : dark ? 0xFFFFC27A : look == CLEAN ? 0xFFFFC98C : 0xFFF08A24;
+        int noon = look == SUNRISE ? (dark ? 0xFFF3DDAE : 0xFFFFF6DC) : dark ? 0xFFFFE3A8 : look == CLEAN ? 0xFFFFFFFF : 0xFFF59E0B;
+        int low = look == SUNRISE ? (dark ? 0xFFE6BE7A : 0xFFF3D28A) : dark ? 0xFFFFC27A : look == CLEAN ? 0xFFFFC98C : 0xFFF08A24;
         return DaySky.mix(low, noon, DaySky.clamp(s.high / 0.5f, 0f, 1f));
     }
 
     /** The quiet words on the sky (the date, the phone use): a little stronger than those of the plain looks, because the sky changes under them. */
     static int quiet(int look, boolean dark) {
-        return (dark ? new int[]{0xFFC3D1DC, 0xFFFFE0D2, 0xFFB4C2DA, 0xFFBEC9C6} : new int[]{0xFF333E4B, 0xFF44253B, 0xFF293751, 0xFF34403E})[look];
+        return (dark ? new int[]{0xFFC3D1DC, 0xFFD5DDE9, 0xFFB4C2DA, 0xFFBEC9C6} : new int[]{0xFF333E4B, 0xFF2A3850, 0xFF293751, 0xFF34403E})[look];
     }
 
     static final int MOON = 0xFFEFF2F8;

@@ -1324,7 +1324,7 @@ final class PosterRenderer {
                 float y = bottom - Math.min(bottom - from, themeNeed(themeRows, themeCur, 46f));
                 lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, y - 34f, head, sky);
                 if (!locked) sunriseHeader(c, hh, dy, r, cal, top.adjusted, screen);
-                else if (!lookDark) lockShade(c, DaySky.W, hh, 0xFF5B2A4B);
+                else if (!lookDark) lockShade(c, DaySky.W, hh, 0xFF1F3050);
                 themeColours(t, true);
             } else {
                 lookScene.draw(c, DaySky.W, hh, lookDesign, lookDark, 1f, 0f, sky);
@@ -1363,12 +1363,12 @@ final class PosterRenderer {
         DaySky.Panel q = new DaySky.Panel();
         q.dark = lookDark || land;
         q.k = t.kinds;
-        q.ink = land ? 0xFFFFF3EA : lookDesign == Looks.SUNRISE && lookDark ? 0xFFFFF3EA : t.ink;
-        q.mut = land ? 0xFFFFE0D2 : lookDesign == Looks.SUNRISE ? (lookDark ? 0xFFFFE0D2 : 0xFF4B2A42) : t.muted;
+        q.ink = land ? 0xFFF5F7FA : lookDesign == Looks.SUNRISE && lookDark ? 0xFFF5F7FA : t.ink;
+        q.mut = land ? 0xFFD5DDE9 : lookDesign == Looks.SUNRISE ? (lookDark ? 0xFFD5DDE9 : 0xFF3B475C) : t.muted;
         if (sky != null && !land) q.mut = SkyTones.quiet(lookDesign == Looks.CLEAN ? SkyTones.CLEAN : lookDesign == Looks.TWILIGHT ? SkyTones.TWILIGHT : SkyTones.SUNRISE, lookDark);
-        q.acc = land ? 0xFFFFC48A : lookDesign == Looks.SUNRISE && !lookDark ? t.ink : t.accent;
+        q.acc = land ? 0xFFE3C27E : lookDesign == Looks.SUNRISE && !lookDark ? t.ink : t.accent;
         q.accText = q.acc;
-        q.doneInk = DaySky.mix(q.mut, land ? 0xFF5B2A4B : t.surface, 0.18f);
+        q.doneInk = DaySky.mix(q.mut, land ? 0xFF1F3050 : t.surface, 0.18f);
         q.sheet = t.bg;
         skyQ = q;
         skyPal = new Palette(q.sheet, t.surface, q.ink, q.mut, DaySky.alpha(q.ink, 0.14f), q.acc, t.onFill, q.k, new int[q.k.length]);
@@ -1815,8 +1815,8 @@ final class PosterRenderer {
             track = DaySky.alpha(t.ink, 0.22f);
             bar = t.accent;
         } else {
-            track = 0xFF8A5270;
-            bar = 0xFFFFC48A;
+            track = 0xFF4A5E84;
+            bar = 0xFFE3C27E;
         }
         final DaySky.Panel q = skyQ;
         final float timeW = 44f;

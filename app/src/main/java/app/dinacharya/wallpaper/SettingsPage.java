@@ -908,23 +908,23 @@ final class SettingsPage extends Page {
             body.addView(box, Ui.wide(a, 20));
             return;
         }
-        if (Kit.sunrise()) {   // an orange card with a sun coming up in its corner
+        if (Kit.sunrise()) {   // a navy card with a golden sun coming up in its corner
             android.widget.FrameLayout sun = new android.widget.FrameLayout(a);
-            sun.setBackground(Kit.corners(a, 0xFFF2A65A, 28, 28, 28, 28));
+            sun.setBackground(Kit.corners(a, 0xFF22345A, 28, 28, 28, 28));
             sun.setClipToOutline(true);
             sun.setMinimumHeight(a.dp(124));
             View disc = new View(a);
-            disc.setBackground(Ui.box(a, 0xFFFFD98A, 0, 75));
+            disc.setBackground(Ui.box(a, 0xFFE6C47C, 0, 75));
             android.widget.FrameLayout.LayoutParams dl = new android.widget.FrameLayout.LayoutParams(a.dp(150), a.dp(150), Gravity.BOTTOM | Gravity.END);
             dl.setMarginEnd(a.dp(-24));
             dl.bottomMargin = a.dp(-54);
             sun.addView(disc, dl);
             LinearLayout words = Kit.column(a);
             words.setPaddingRelative(a.dp(20), a.dp(20), a.dp(132), a.dp(20));
-            TextView t = Ui.label(a, "Dinacharya Pro", 20, 0xFF3A1D33, true);
+            TextView t = Ui.label(a, "Dinacharya Pro", 20, 0xFFFFFFFF, true);
             t.setTypeface(LookStore.strong(Ui.look));
             words.addView(t, Ui.wide(a, 0));
-            words.addView(Ui.label(a, line, 15, 0xFF3A1D33, false), Ui.wide(a, 0));
+            words.addView(Ui.label(a, line, 15, 0xFFFFFFFF, false), Ui.wide(a, 0));
             sun.addView(words, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             card = sun;
         } else {   // an amber card with a round star

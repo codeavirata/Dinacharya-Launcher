@@ -90,7 +90,7 @@ public class SkyTest {
         ok("every kind of weather has its words", SkyNow.WORDS.length == 8 && SkyNow.code("snow") == SkyNow.SNOW && SkyNow.code("heavyrain") == SkyNow.HEAVY_RAIN);
 
         // --- the words read, at every quarter of an hour, in every weather, in Light and in Dark
-        int[][] ink = {{0xFF111827, 0xFFF1F5F9}, {0xFF3A1D33, 0xFFFFF3EA}, {0xFF0A1F44, 0xFFDCE7FB}, {0xFF171D1C, 0xFFDEE4E2}};
+        int[][] ink = {{0xFF111827, 0xFFF1F5F9}, {0xFF14213A, 0xFFF5F7FA}, {0xFF0A1F44, 0xFFDCE7FB}, {0xFF171D1C, 0xFFDEE4E2}};
         for (int look = 0; look < 4; look++) for (int k = 0; k < 2; k++) for (int m = 0; m < 1440; m += 15) for (int w = 0; w < 8; w++) {
             SkyNow n = delhi(m / 60, m % 60);
             n.weather = w;
