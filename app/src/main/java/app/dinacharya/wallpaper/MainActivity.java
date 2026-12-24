@@ -31,15 +31,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The main screen: five tabs on a bar at the bottom (Home, Routine, Insights, Backup, Settings).
+ * The main screen: five tabs on a bar at the bottom (Home, Routine, Circle, Insights, Settings; Backup is a page of Settings).
  * Holds the routine being edited and saves it; the tabs themselves are in the *Page classes.
  */
 public class MainActivity extends LangActivity {
-    static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_INSIGHTS = 2, TAB_BACKUP = 3, TAB_SETTINGS = 4;
+    static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_CIRCLE = 2, TAB_INSIGHTS = 3, TAB_BACKUP = 4, TAB_SETTINGS = 5;
     /** How the app is used (see {@link AppMode}): Simple has no Routine and no Insights tab. Read when the screen is made; a switch remakes it. */
     private int appMode = AppMode.ROUTINE;
-    private static final String[] TAB_NAMES = {"Home", "Routine", "Insights", "Backup", "Settings"};
-    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
+    private static final String[] TAB_NAMES = {"Home", "Routine", "Circle", "Insights", "Backup", "Settings"};
+    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.PEOPLE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
     static final int REQ_GOOGLE = 81;
     /** An extra other screens can send to open a page: "pro" opens the Dinacharya Pro page, "ready" shows the end-of-setup message. */
     static final String EXTRA_OPEN = "open";
@@ -51,7 +51,7 @@ public class MainActivity extends LangActivity {
 
     private Routine routine;
     ExtraSections extras;
-    private final Page[] pages = new Page[5];
+    private final Page[] pages = new Page[6];
     /** The screen the pages and the bottom bar sit in: the guided walkthrough draws over it. */
     private FrameLayout shellRoot;
     private GuideOverlay guide;
@@ -59,9 +59,9 @@ public class MainActivity extends LangActivity {
     private final int[] room = new int[4];
     /** Places on the pages that the guided walkthrough can point at, by name (see {@link WalkSteps}). They are held weakly: a page that is made again marks its new views. */
     private final java.util.Map<String, java.lang.ref.WeakReference<View>> marks = new java.util.HashMap<>();
-    private final Glyph[] tabIcons = new Glyph[5];
-    private final TextView[] tabLabels = new TextView[5];
-    private final View[] tabPills = new View[5];
+    private final Glyph[] tabIcons = new Glyph[6];
+    private final TextView[] tabLabels = new TextView[6];
+    private final View[] tabPills = new View[6];
     private FrameLayout content;
     private int tab = -1;
     private final List<PosterView> previews = new ArrayList<>();
@@ -94,7 +94,7 @@ public class MainActivity extends LangActivity {
                 ui.postDelayed(this, 700);
                 return;
             }
-            int[] order = {TAB_ROUTINE, TAB_INSIGHTS, TAB_SETTINGS, TAB_BACKUP};
+            int[] order = {TAB_ROUTINE, TAB_INSIGHTS, TAB_SETTINGS, TAB_CIRCLE, TAB_BACKUP};
             while (warmNext < order.length) {
                 int t = order[warmNext++];
                 Page p = pages[t];
@@ -156,6 +156,7 @@ public class MainActivity extends LangActivity {
         final boolean setup = savedInstanceState == null && Modes.startSetup(this);   // switched to Routine before the switch opened the setup
         pages[TAB_HOME] = homePage();
         pages[TAB_ROUTINE] = new RoutinePage(this);
+        pages[TAB_CIRCLE] = new CirclePage(this);
         pages[TAB_INSIGHTS] = new InsightsPage(this);
         pages[TAB_BACKUP] = new BackupPage(this);
         pages[TAB_SETTINGS] = new SettingsPage(this);
@@ -238,7 +239,11 @@ public class MainActivity extends LangActivity {
         String open = intent.getStringExtra(EXTRA_OPEN);
         if (open == null) return;
         intent.removeExtra(EXTRA_OPEN);
-        if ("pro".equals(open)) openPro();
+        if (open.startsWith("circle")) {   // a circle's link, with its code after the slash
+            go(TAB_CIRCLE);
+            if (tab == TAB_CIRCLE) ((CirclePage) pages[TAB_CIRCLE]).offer(CircleClient.code(open));
+            else new DBuilder(this).setTitle("Circle").setMessage("Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
+        } else if ("pro".equals(open)) openPro();
         else if ("alarms".equals(open)) {
             go(TAB_SETTINGS);
             ((SettingsPage) pages[TAB_SETTINGS]).open(SettingsPage.ALARMS);
@@ -327,6 +332,8 @@ public class MainActivity extends LangActivity {
         Quiet.refresh(this);   // library mode may have begun or ended while the app was closed
         InstallReferrerReader.check(this, () -> InviteOffer.maybeShow(this));   // the code of a friend's invite link, read once after an install from Play
         ui.postDelayed(() -> InviteOffer.maybeShow(this), 2500);   // the offer waits for the other first-run questions
+        CircleStore.opened(this);
+        CircleStore.CircleJob.schedule(this);
         InviteSync.opened(this);   // free Pro days from invites: counts a day of use for a friend's record, collects rewards in the background
         RateApp.used(this);   // counts the days the app is in use, for the card that offers a rating on Google Play
         AppUpdate.onDashboard(this);   // looks for a new version on Google Play every few hours; never during Monk mode
@@ -527,6 +534,10 @@ public class MainActivity extends LangActivity {
         }
         if (Glass.back(this)) return;   // a sheet over the screen closes first
         if (tab >= 0 && pages[tab].onBack()) return;
+        if (AppMode.lit(appMode, tab) != tab) {   // Backup, opened from Settings
+            go(TAB_SETTINGS);
+            return;
+        }
         if (tab != TAB_HOME) {
             go(TAB_HOME);
             return;
@@ -720,8 +731,17 @@ public class MainActivity extends LangActivity {
 
     /** Opens Google's account list. The answer comes back to {@code cb}. */
     void signInWithGoogle(PickerAuth.Callback cb) {
+        signIn(PickerAuth.request(), cb);
+    }
+
+    /** For Circle: only who the person is. The token this gives cannot open the backup, so it is safe to show to the server. */
+    void signInToCircle(PickerAuth.Callback cb) {
+        signIn(PickerAuth.whoOnly(), cb);
+    }
+
+    private void signIn(com.google.android.gms.auth.api.identity.AuthorizationRequest what, PickerAuth.Callback cb) {
         googleCallback = cb;
-        PickerAuth.begin(this, REQ_GOOGLE, new PickerAuth.Callback() {
+        PickerAuth.begin(this, what, REQ_GOOGLE, new PickerAuth.Callback() {
             @Override
             public void token(String accessToken) {
                 googleCallback = null;
@@ -880,7 +900,7 @@ public class MainActivity extends LangActivity {
         nav.setBackground(navGround());
         nav.setPadding(dp(8), dp(12), dp(8), dp(8));
         nav.setMinimumHeight(dp(80));
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < pages.length; i++) {
             final int t = i;
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
@@ -1240,7 +1260,8 @@ public class MainActivity extends LangActivity {
 
     /** Lights the tab on the bottom bar. */
     private void markTab(int t) {
-        for (int i = 0; i < 5; i++) {
+        t = AppMode.lit(appMode, t);
+        for (int i = 0; i < pages.length; i++) {
             boolean on = i == t;
             tabIcons[i].setColor(on ? Ui.T.onTab : Ui.MUTED);
             tabLabels[i].setTextColor(on ? Ui.INK : Ui.MUTED);

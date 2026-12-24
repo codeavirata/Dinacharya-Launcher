@@ -15,7 +15,7 @@ final class Glyph extends View {
             LOCK = 16, CROWN = 17, SUNRISE = 18, CALENDAR = 19, HOURGLASS = 20, BOOK = 21, CHECKLIST = 22, TIMER = 23, CHECK = 24,
             PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39, BACK = 40,
             COFFEE = 41, SWAP = 42, MORE = 43, EDIT = 44, PLUS = 45, SEND = 46,
-            SUN = 47, ROWS = 48, SHARE = 49, CLOCK = 50, DOWNLOAD = 51, QR = 52, WALL = 53, PHONE = 54, EYE_OFF = 55, CHECK_ROUND = 56, SWIPE_UP = 57, LAYERS = 58, CALL = 59, CLIP = 60;
+            SUN = 47, ROWS = 48, SHARE = 49, CLOCK = 50, DOWNLOAD = 51, QR = 52, WALL = 53, PHONE = 54, EYE_OFF = 55, CHECK_ROUND = 56, SWIPE_UP = 57, LAYERS = 58, CALL = 59, CLIP = 60, PEOPLE = 61;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
@@ -226,6 +226,20 @@ final class Glyph extends View {
                 r.set(4.8f, 14.4f, 19.2f, 26);
                 c.drawRoundRect(r, 6.5f, 6.5f, p);
                 c.restore();
+                break;
+            case PEOPLE:   // two people, the second one half behind the first
+                c.drawCircle(9.2f, 8.4f, 3.5f, p);
+                c.save();
+                c.clipRect(0, 0, 24, 19.8f);
+                r.set(2.8f, 14f, 15.6f, 25.4f);
+                c.drawRoundRect(r, 6f, 6f, p);
+                c.restore();
+                r.set(11.4f, 4.9f, 18.4f, 11.9f);
+                c.drawArc(r, -80, 160, false, p);
+                a.reset();
+                a.moveTo(17.6f, 14.3f);
+                a.cubicTo(19.9f, 15f, 21.2f, 16.9f, 21.2f, 19.8f);
+                c.drawPath(a, p);
                 break;
             case TARGET:
                 c.drawCircle(12, 12, 8.6f, p);

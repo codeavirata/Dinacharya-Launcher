@@ -66,13 +66,13 @@ public class WalkStepsTest {
             WalkSteps.Step s = WalkSteps.at(i);
             words &= s.title != null && !s.title.isEmpty() && s.title.length() <= WalkSteps.MAX_TITLE
                     && s.body != null && s.body.length() > 20 && s.body.length() <= WalkSteps.MAX_BODY;
-            if (s.surface == WalkSteps.ON_DASHBOARD) tabs &= s.tab >= 0 && s.tab <= 4;
+            if (s.surface == WalkSteps.ON_DASHBOARD) tabs &= AppMode.shows(AppMode.ROUTINE, s.tab) || s.tab == WalkSteps.BACKUP;
             anchorsAll &= s.anchor != null && !s.anchor.isEmpty();
             titles.add(s.title);
             anchors.add(s.anchor);
         }
         ok("every title and body is there and short enough for two or three lines on the card", words);
-        ok("every dashboard step is on one of the five tabs", tabs);
+        ok("every dashboard step is on a tab of the bar, or on Backup in Settings", tabs);
         ok("every step points at a place, and no two at the same one", anchorsAll && anchors.size() == n);
         ok("no two steps have the same title", titles.size() == n);
 
@@ -84,7 +84,7 @@ public class WalkStepsTest {
 
         // the tabs are the numbers MainActivity uses
         String main = read("MainActivity.java");
-        Matcher m = Pattern.compile("TAB_HOME = (\\d), TAB_ROUTINE = (\\d), TAB_INSIGHTS = (\\d), TAB_BACKUP = (\\d), TAB_SETTINGS = (\\d)").matcher(main);
+        Matcher m = Pattern.compile("TAB_HOME = (\\d), TAB_ROUTINE = (\\d), TAB_CIRCLE = \\d, TAB_INSIGHTS = (\\d), TAB_BACKUP = (\\d), TAB_SETTINGS = (\\d)").matcher(main);
         ok("the tab numbers match MainActivity's", m.find() && Integer.parseInt(m.group(1)) == WalkSteps.HOME && Integer.parseInt(m.group(2)) == WalkSteps.ROUTINE
                 && Integer.parseInt(m.group(3)) == WalkSteps.INSIGHTS && Integer.parseInt(m.group(4)) == WalkSteps.BACKUP
                 && Integer.parseInt(m.group(5)) == WalkSteps.SETTINGS);
@@ -92,7 +92,7 @@ public class WalkStepsTest {
         // every place a step points at is marked by the screen that has it
         String home_ = read("HomePage.java"), routine = read("RoutinePage.java"), insights = read("InsightsPage.java"),
                 backup = read("BackupPage.java"), settings = read("SettingsPage.java"), launcher = read("LauncherActivity.java");
-        String[] byTab = {home_, routine, insights, backup, settings};
+        String[] byTab = {home_, routine, read("CirclePage.java"), insights, backup, settings};
         boolean marked = true;
         for (int i = 0; i < n; i++) {
             WalkSteps.Step s = WalkSteps.at(i);

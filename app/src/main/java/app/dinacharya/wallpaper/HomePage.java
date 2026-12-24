@@ -40,6 +40,7 @@ final class HomePage extends Page {
     private LinearLayout rateBox;
     private LinearLayout homeBox;
     private LinearLayout goalsBox;
+    private LinearLayout circleBox;
     private AdSlot adSlot;
     private final Runnable tick = new Runnable() {
         @Override
@@ -82,6 +83,8 @@ final class HomePage extends Page {
         body.addView(nowBox, Ui.wide(a, Kit.sunrise() ? 22 : Kit.clean() ? 8 : 8));
         todoBox = Kit.column(a);
         body.addView(todoBox, Ui.wide(a, 0));
+        circleBox = Kit.column(a);
+        body.addView(circleBox, Ui.wide(a, 0));
         // what comes next and Library mode stand together: two cards, or one list in Clean
         nextBox = Kit.column(a);
         body.addView(nextBox, Ui.wide(a, 0));
@@ -149,6 +152,7 @@ final class HomePage extends Page {
         refreshAlarmCard();
         refreshLibrary();
         refreshMonk();
+        refreshCircle();
         refreshGoals();
         refreshRate();
         adSlot.refresh();
@@ -1243,6 +1247,23 @@ final class HomePage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "rate card", e);
         }
+    }
+
+    // ------------------------------------------------------------------ circle
+
+    /** Once the person is in a circle: their place in the first one, as it was last known. A tap opens it. */
+    private void refreshCircle() {
+        circleBox.removeAllViews();
+        List<CircleClient.Circle> mine = CircleStore.circles(a);
+        if (mine.isEmpty()) return;
+        final CircleClient.Circle c = mine.get(0);
+        LinearLayout list = Kit.column(a);
+        LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.PEOPLE, 2), CirclePage.status(c), c.name + " \u00B7 " + Lang.tr(CircleClient.members(c.members)), Kit.chevron(a));
+        CircleKit.asTyped(((LinearLayout) row.getChildAt(1)).getChildAt(1));
+        row.setOnClickListener(v -> a.startActivity(new android.content.Intent(a, CircleActivity.class).putExtra(CircleActivity.EXTRA_ID, c.id)));
+        list.addView(row, Ui.wide(a, 0));
+        Kit.dressRows(list);
+        circleBox.addView(list, Ui.wide(a, 12));
     }
 
     // ------------------------------------------------------------------ goals today

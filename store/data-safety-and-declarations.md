@@ -107,6 +107,30 @@ for the weather there. The server code does not store it (`server/src/index.js`,
   release notes before every update of the ad library. Also check in AdMob that no setting uses location data for this app.
 - The privacy policy with "Sun and weather" (24 December 2026) must be live before a version with this permission is sent for review.
 
+### Circle (optional feature, not released yet: do all of this before the first version that has it)
+
+Only for people who sign in to Circle (`server/src/circle.js`). **With Circle in the app, several older answers in this file are no longer right:**
+
+- **Deletion:** "Do you provide a way for users to request that their data is deleted?" becomes **Yes**, with
+  `https://dinacharya.codeavirata.in/circle-delete.html`.
+- **Account creation:** the app now lets people make an account. Tick **OAuth** (Google sign-in) instead of "My app does not allow users to create an
+  account", and give the same page as the account deletion address.
+- **Content rating:** answer the questionnaire again. Users **do** interact and **do** share information with other users (names and daily numbers, no
+  chat, no pictures).
+- **Target audience:** look at the section below again. Circle itself has no age limit in the app, by the owner's decision of 24 December 2026.
+
+| Play Console category | Collected | Shared | Purpose to tick | Required or optional |
+| --- | --- | --- | --- | --- |
+| Personal info > Name (the name typed for Circle) | Yes | No | **App functionality** | Optional |
+| Personal info > User IDs (hashed Google account ID) | Yes | No | add **Account management** | Optional |
+| App activity > Other actions (daily score, plan, focus, minutes of study) | Yes | No | **App functionality** | Optional |
+
+- "Shared" is No because the person chooses to show the numbers to the members of a circle. Read the form's definition again when you fill it.
+- The policy with "Circle", `terms.html` and `circle-delete.html` must be live first.
+- **Reports:** read them with
+  `npx wrangler d1 execute dinacharya-invites --remote --command "SELECT * FROM reports ORDER BY created DESC LIMIT 50"` (from `server/`). Play expects
+  them to be looked at. To close an account, delete its row in `people`, `sessions`, `members` and `days` by the person's id.
+
 ### The Drive backup (optional feature)
 
 The backup file goes to the user's own Google Drive, in the app's hidden space, and the developer
