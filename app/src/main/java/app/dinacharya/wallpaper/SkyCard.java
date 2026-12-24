@@ -19,6 +19,7 @@ final class SkyCard {
 
     private final MainActivity a;
     private final LinearLayout box;
+    private Runnable look = () -> { };
 
     SkyCard(MainActivity a, LinearLayout box) {
         this.a = a;
@@ -26,8 +27,28 @@ final class SkyCard {
         fill();
     }
 
+    /** What the part says about the weather: 0 no place yet, 1 a place, 2 the weather. */
+    private int stage() {
+        SkyNow s = SkyStore.now(a, System.currentTimeMillis());
+        return !SkyStore.placed(a) ? 0 : s != null && s.known ? 2 : 1;
+    }
+
+    /** While the place and the forecast are on their way, looks every two seconds whether there is more to say, for a minute and a half. */
+    private void watch(int was, int left) {
+        box.removeCallbacks(look);
+        look = () -> {
+            if (a.isFinishing() || !SkyStore.on(a) || !SkyStore.allowed(a)) return;
+            if (stage() != was) {
+                a.previewChanged();
+                fill();
+            } else if (left > 0) watch(was, left - 1);
+        };
+        box.postDelayed(look, 2000);
+    }
+
     /** Builds the part again: a permission was given or taken back, or a forecast has come. */
     void fill() {
+        box.removeCallbacks(look);
         box.removeAllViews();
         final boolean on = SkyStore.on(a);
         box.addView(Ui.toggle(a, "Follow the sun and weather", on, (b, v) -> {
@@ -45,6 +66,7 @@ final class SkyCard {
         } else {
             boolean off = SkyStore.phoneOff(a);
             SkyNow s = SkyStore.now(a, System.currentTimeMillis());
+            if (stage() < 2) watch(stage(), 45);
             if (off && !SkyStore.placed(a)) {
                 note("Location is switched off on your phone, so there is no weather yet.", 12);
                 button("Open location settings", () -> open(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)));
@@ -52,7 +74,8 @@ final class SkyCard {
                 TextView now = Ui.label(a, Lang.tr("Now") + ": " + Lang.tr(SkyNow.WORDS[s.weather]) + " "
                         + SkyNow.degrees(s.temp, java.util.Locale.getDefault().getCountry(), Store.zone().getId()), 14, Ui.INK, false);
                 box.addView(now, Ui.wide(a, 12));
-            } else note("The weather has not been fetched yet. It needs the internet.", 12);
+            } else if (!SkyStore.placed(a)) note("Looking for your approximate location. This can take a minute.", 12);
+            else note("The weather has not been fetched yet. It needs the internet.", 12);
             box.addView(Ui.toggle(a, "Show the weather on the home screen", SkyStore.words(a), (b, v) -> {
                 Store.prefs(a).edit().putBoolean(SkyStore.K_WORDS, v).apply();
                 a.previewChanged();

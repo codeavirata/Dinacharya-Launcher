@@ -132,38 +132,55 @@ final class SkyStore {
         final LocationManager lm = (LocationManager) c.getSystemService(Context.LOCATION_SERVICE);
         if (lm == null) return;
         Location best = null;
-        String ask = null;
-        String[] from = Build.VERSION.SDK_INT >= 31 ? new String[]{LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER}
+        final java.util.List<String> ask = new java.util.ArrayList<>();
+        String[] from = Build.VERSION.SDK_INT >= 31 ? new String[]{LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER, LocationManager.PASSIVE_PROVIDER}
                 : new String[]{LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER};
         for (String f : from) {
             try {
                 if (!lm.getAllProviders().contains(f)) continue;
                 Location l = lm.getLastKnownLocation(f);
                 if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
-                if (ask == null && !LocationManager.PASSIVE_PROVIDER.equals(f) && lm.isProviderEnabled(f)) ask = f;
+                if (!LocationManager.PASSIVE_PROVIDER.equals(f) && lm.isProviderEnabled(f)) ask.add(f);
             } catch (SecurityException | IllegalArgumentException e) {
                 // the next one
             }
         }
         if (best != null) keep(c, best);
-        if (best != null && System.currentTimeMillis() - best.getTime() < PLACE_MS || ask == null) {
+        if (best != null && System.currentTimeMillis() - best.getTime() < PLACE_MS || ask.isEmpty()) {
             sync(c);
             return;
         }
         locating = true;
+        ask(c, lm, ask, 0);
+    }
+
+    /**
+     * Asks the ways a phone knows its place one after the other until one answers: some phones have the quick ones switched off or without an
+     * answer. The satellites are the last one, only from Android 12 on, where Android itself rounds their answer for an app like this.
+     */
+    private static void ask(final Context c, final LocationManager lm, final java.util.List<String> from, final int i) {
+        if (i >= from.size()) {
+            locating = false;   // no answer from any: go on with the place that is kept
+            sync(c);
+            return;
+        }
         final boolean[] done = {false};
         final LocationListener one = new LocationListener() {
             @Override
             public void onLocationChanged(Location l) {
                 if (done[0]) return;
                 done[0] = true;
-                locating = false;
                 try {
                     lm.removeUpdates(this);
                 } catch (RuntimeException ignored) {
                     // it was asked for once only
                 }
-                if (l != null) keep(c, l);
+                if (l == null) {
+                    ask(c, lm, from, i + 1);
+                    return;
+                }
+                locating = false;
+                keep(c, l);
                 sync(c);
             }
 
@@ -180,13 +197,13 @@ final class SkyStore {
             }
         };
         try {
-            if (Build.VERSION.SDK_INT >= 30) lm.getCurrentLocation(ask, null, c.getMainExecutor(), l -> one.onLocationChanged(l));
-            else lm.requestSingleUpdate(ask, one, Looper.getMainLooper());
+            if (Build.VERSION.SDK_INT >= 30) lm.getCurrentLocation(from.get(i), null, c.getMainExecutor(), l -> one.onLocationChanged(l));
+            else lm.requestSingleUpdate(from.get(i), one, Looper.getMainLooper());
         } catch (SecurityException | IllegalArgumentException e) {
             one.onLocationChanged((Location) null);
             return;
         }
-        MAIN.postDelayed(() -> one.onLocationChanged((Location) null), 30000L);   // no answer: go on with the place that is kept
+        MAIN.postDelayed(() -> one.onLocationChanged((Location) null), i + 1 < from.size() ? 10000L : 30000L);
     }
 
     private static void keep(Context c, Location l) {
