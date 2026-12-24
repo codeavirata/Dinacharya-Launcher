@@ -33,7 +33,7 @@ final class Ui {
     static Looks.Tok T = Looks.tok(Looks.SUNRISE, false);
 
     /** The accent as a soft tint (a pill behind an accent word, an icon's disc). */
-    static int ACCENT_SOFT = 0xFFFFE0CB;
+    static int ACCENT_SOFT = 0xFFF3EAD6;
 
     /** True when the screens are in their dark colours. */
     static boolean night = false;

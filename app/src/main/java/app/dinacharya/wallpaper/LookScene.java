@@ -17,15 +17,15 @@ final class LookScene {
 
     /** The colours of Sunrise's sky from the top down, its sun, and its three hills from the farthest to the nearest. */
     static int[] sky(boolean dark) {
-        return dark ? new int[]{0xFF2B1636, 0xFF6B2F50, 0xFFB65C58} : new int[]{0xFFFFD9B8, 0xFFFFB899, 0xFFF79A86};
+        return dark ? new int[]{0xFF121C31, 0xFF24355A, 0xFF5F6B87} : new int[]{0xFFCBD8E8, 0xFFDDE4EC, 0xFFF0E7D3};
     }
 
     static int sun(boolean dark) {
-        return dark ? 0xFFFFD7A0 : 0xFFFFF1C9;
+        return dark ? 0xFFF3DDAE : 0xFFF5DDA3;
     }
 
     static int[] hills(boolean dark) {
-        return dark ? new int[]{0xFF8A4359, 0xFF5F2A48, 0xFF2A1026} : new int[]{0xFFE98F78, 0xFFB65A6A, 0xFF5B2A4B};
+        return dark ? new int[]{0xFF3D5178, 0xFF273858, 0xFF101A2E} : new int[]{0xFF9FB1CB, 0xFF5F7699, 0xFF1F3050};
     }
 
     private final SkyPaint sky = new SkyPaint();
@@ -103,7 +103,7 @@ final class LookScene {
         hill(c, w, h, land - far, 30f, 0.9f, 0.5f, SkyTones.land(SkyTones.SUNRISE, dark, s, g[0], 0.12f));
         hill(c, w, h, land - mid, 24f, 1.0f, 1.3f, SkyTones.land(SkyTones.SUNRISE, dark, s, g[1], 0.05f));
         // the nearest hill is what the day is written on: it only gets darker
-        hill(c, w, h, land, 14f, 0.95f, 0.2f, DaySky.mix(DaySky.mix(g[2], 0xFF3E2A40, dark ? 0f : s.grey() * 0.5f), 0xFF140814, dark ? 0.35f * s.night : 0f));
+        hill(c, w, h, land, 14f, 0.95f, 0.2f, DaySky.mix(DaySky.mix(g[2], 0xFF2A3444, dark ? 0f : s.grey() * 0.5f), 0xFF070C17, dark ? 0.35f * s.night : 0f));
     }
 
     /**
@@ -136,7 +136,7 @@ final class LookScene {
             return;
         }
         boolean quiet = land <= 0;   // a screen of its own: a paler sky and hills, so that words read anywhere on it
-        int[] s = !quiet ? sky(dark) : dark ? new int[]{0xFF2A1526, 0xFF3A1D38, 0xFF54304A} : new int[]{0xFFFFEBDD, 0xFFFFDEC6, 0xFFFFD0B4};
+        int[] s = !quiet ? sky(dark) : dark ? new int[]{0xFF0F1727, 0xFF152038, 0xFF1F2D4A} : new int[]{0xFFF4F5F8, 0xFFEAEEF4, 0xFFDFE6EF};
         p.setShader(new LinearGradient(0, 0, 0, h, s, new float[]{0f, 0.48f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, w, h, p);
         p.setShader(null);
@@ -159,7 +159,7 @@ final class LookScene {
             p.setColor(sun);
             c.drawCircle(w / 2f, cy, r, p);
         }
-        int[] g = !quiet ? hills(dark) : dark ? new int[]{0xFF4C2944, 0xFF3F2139, 0xFF2E172B} : new int[]{0xFFFFD3B8, 0xFFFFCBAE, 0xFFFFC3A5};
+        int[] g = !quiet ? hills(dark) : dark ? new int[]{0xFF24365A, 0xFF1C2A47, 0xFF142036} : new int[]{0xFFD5DEE9, 0xFFCAD5E3, 0xFFBECADB};
         hill(c, w, h, land - far, 30f, 0.9f, 0.5f, g[0]);
         hill(c, w, h, land - mid, 24f, 1.0f, 1.3f, g[1]);
         hill(c, w, h, land, 14f, 0.95f, 0.2f, g[2]);
@@ -169,7 +169,7 @@ final class LookScene {
     void morning(Canvas c, float w, float h, boolean dark) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(0xFF000000);
-        p.setShader(new LinearGradient(0, 0, 0, h, dark ? sky(true) : new int[]{0xFFFFD27A, 0xFFFFA97F, 0xFFF08C80}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, 0, 0, h, dark ? sky(true) : new int[]{0xFFF1DFB2, 0xFFD3DAE4, 0xFFA3B5CF}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, w, h, p);
         p.setShader(null);
         int[] g = hills(dark);

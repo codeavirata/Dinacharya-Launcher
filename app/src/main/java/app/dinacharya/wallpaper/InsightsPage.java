@@ -200,7 +200,7 @@ final class InsightsPage extends Page {
         String said = Lang.tr("Day score") + " " + (today.score < 0 ? "-" : today.score) + (grade.isEmpty() ? "" : ", " + grade);
         if (Kit.sunrise()) {
             sunBox.removeAllViews();
-            int ink = 0xFF3A1D33;   // it stands on the sun, by day and by night
+            int ink = 0xFF14213A;   // it stands on the sun, by day and by night
             sunBox.addView(centred("Today so far", 15, ink, true), Ui.wide(a, 0));
             TextView big = centred(score, 92, ink, true);
             big.setLetterSpacing(-0.055f);
