@@ -74,27 +74,32 @@ export function rank(list) {
 
 // ---- Google
 
-// Whose token this is, or null. The token must have been made for this app (its audience starts with our Google Cloud project's number): a token
-// that a person gave to some other app is refused, so that app could not sign in here as them.
+// Whose token this is: { sub }, or { why } when it is refused. The token must have been made for this app (its audience starts with our Google Cloud
+// project's number): a token that a person gave to some other app is refused, so that app could not sign in here as them. A refusal for that reason
+// gives the number of the project the token does belong to. It is part of a client id, so no secret, and it is what has to go into GOOGLE_PROJECT when
+// the app itself is refused.
 export async function googleSub(token, projects) {
-  if (typeof token !== 'string' || token.length < 20 || token.length > 4000 || /\s/.test(token)) return null;
+  if (typeof token !== 'string' || token.length < 20 || token.length > 4000 || /\s/.test(token)) return { why: 'token' };
   const allowed = String(projects || '').split(',').map(s => s.trim()).filter(s => /^\d{6,}$/.test(s));
-  if (!allowed.length) return null;
-  const r = await fetch('https://oauth2.googleapis.com/tokeninfo', {   // in the body, so the token is in no address that could be logged
+  // in the body first, so the token is in no address; the documented form has it in the address, for the case that Google stops taking the other
+  let r = await fetch('https://oauth2.googleapis.com/tokeninfo', {
     method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'access_token=' + encodeURIComponent(token), signal: AbortSignal.timeout(8000),
   });
+  if (r.status === 404 || r.status === 405 || r.status === 411) r = await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(token), { signal: AbortSignal.timeout(8000) });
   if (r.status >= 500) throw new Error('google is down');
-  if (!r.ok) return null;
+  if (!r.ok) return { why: 'google' };
   const t = await r.json();
-  const aud = String(t.aud || '');
-  if (!allowed.some(p => aud === p || aud.startsWith(p + '-')) || !(Number(t.expires_in) > 0)) return null;
+  const project = (String(t.aud || t.azp || '').match(/^(\d{6,20})(?:-[a-z0-9]+)?(?:\.apps\.googleusercontent\.com)?$/) || [])[1];
+  if (!project) return { why: 'audience' };
+  if (!allowed.includes(project)) return { why: 'project', project };
+  if (!(Number(t.expires_in) > 0)) return { why: 'expired' };
   let sub = t.sub;
   if (!sub) {   // Google leaves the id out of this answer for some kinds of token
     const u = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(8000) });
-    if (!u.ok) return null;
+    if (!u.ok) return { why: 'person' };
     sub = (await u.json()).sub;
   }
-  return /^\d{5,40}$/.test(String(sub)) ? String(sub) : null;
+  return /^\d{5,40}$/.test(String(sub)) ? { sub: String(sub) } : { why: 'person' };
 }
 
 async function accountKey(env, sub) {
@@ -118,10 +123,11 @@ export async function circle(path, b, req, env, now) {
   if (path === 'signin') {
     if (!env.GOOGLE_PROJECT) return bad('Circle is not open yet.', 503);
     const name = cleanName(b.name, 24);
-    let sub;
-    try { sub = await googleSub(b.token, env.GOOGLE_PROJECT); } catch (e) { return bad('Google could not be reached. Please try again.', 503); }
-    if (!sub) return bad('Google did not accept this sign-in. Please try again.', 401);
-    const acct = await accountKey(env, sub);
+    let g;
+    try { g = await googleSub(b.token, env.GOOGLE_PROJECT); } catch (e) { return bad('Google could not be reached. Please try again.', 503); }
+    if (g.why === 'project') return bad('Circle does not know this app yet. Tell the developer this number: ' + g.project, 401, { why: g.why });
+    if (!g.sub) return bad('Google did not accept this sign-in. Please try again. (' + g.why + ')', 401, { why: g.why });
+    const acct = await accountKey(env, g.sub);
     let p = await one(db.prepare('SELECT id, name FROM people WHERE acct = ?').bind(acct));
     if (!p) {
       const wrong = nameProblem(b.name, name, 'yourself');

@@ -31,11 +31,12 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
   google.asked.push([String(url), init]);
   if (google.down) return new Response('no', { status: 503 });
-  const t = decodeURIComponent(String(init.body || '').replace('access_token=', '')) || String(init.headers.authorization).slice(7);
+  if (google.noPost && init.method === 'POST') return new Response('no', { status: 404 });
+  const t = decodeURIComponent(String(init.body || (String(url).split('?access_token=')[1] || '')).replace('access_token=', '')) || String((init.headers || {}).authorization).slice(7);
   const id = { asg: '1001', kabir: '1002', nisha: '1003', tara: '1004', evil: '1005' }[t.split('-')[0]];
   if (!id) return new Response('{"error":"invalid_token"}', { status: 400 });
   if (String(url).includes('userinfo')) return new Response(JSON.stringify({ sub: '10000' + id }));
-  return new Response(JSON.stringify({ aud: (t.includes('other') ? '999999999999' : t.includes('prefix') ? '3441570824671' : '344157082467') + '-abc.apps.googleusercontent.com', sub: t.includes('nosub') ? undefined : '10000' + id, expires_in: t.includes('old') ? '0' : '3000' }));
+  return new Response(JSON.stringify({ aud: (t.includes('other') ? '999999999999' : t.includes('prefix') ? '3441570824671' : '344157082467') + (t.includes('legacy') ? '' : '-abc') + '.apps.googleusercontent.com', sub: t.includes('nosub') ? undefined : '10000' + id, expires_in: t.includes('old') ? '0' : '3000' }));
 };
 const post = async (path, body, session, raw) => {
   const r = await handle(new Request('https://x.test/v1/circle/' + path, { method: 'POST', headers: session ? { authorization: 'Bearer ' + session } : {}, body: raw ?? JSON.stringify({ day: today, ...body }) }), env);
@@ -51,6 +52,13 @@ ok('without a project number nobody can sign in', (await handle(new Request('htt
 google.down = true;
 ok('Google being down is said as such', (await post('signin', { token: tok('asg'), name: 'A' })).status === 503);
 google.down = false;
+let e1 = await post('signin', { token: tok('evil-other'), name: 'E' });
+ok('a refusal for the project names the project, and nothing of the account', e1.why === 'project' && e1.error.includes('999999999999') && !JSON.stringify(e1).includes('1000010'));
+ok('other refusals say which', (await post('signin', { token: tok('evil-old'), name: 'E' })).why === 'expired' && (await post('signin', { token: tok('nobody'), name: 'E' })).why === 'google' && (await post('signin', { name: 'E' })).why === 'token');
+ok('an id in the older form is known too', (await post('signin', { token: tok('evil-legacy') })).need === 'name');
+google.noPost = true;
+ok('and the documented way is tried when the other is not taken', (await post('signin', { token: tok('evil') })).need === 'name');
+google.noPost = false; google.asked.length = 0;
 let r = await post('signin', { token: tok('asg') });
 ok('a new person is asked for a name', r.status === 400 && r.need === 'name');
 r = await post('signin', { token: tok('asg'), name: 'Asg' });
