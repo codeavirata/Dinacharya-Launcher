@@ -51,6 +51,11 @@ final class PickerAuth implements Tokens {
         return AuthorizationRequest.builder().setRequestedScopes(scopes).build();
     }
 
+    /** Only the name and the id of the account: no Drive, no email. */
+    static AuthorizationRequest whoOnly() {
+        return AuthorizationRequest.builder().setRequestedScopes(java.util.Collections.singletonList(new Scope(SCOPE_PROFILE))).build();
+    }
+
     /** The SHA-1 of the signing key in this project (app/signing/dinacharya.jks), as given in the README. */
     static final String EXPECTED_SHA1 = "48:94:D3:1F:BE:2F:4A:60:ED:4A:B2:1F:E9:00:61:FE:3D:8C:E8:B8";
 
@@ -110,9 +115,9 @@ final class PickerAuth implements Tokens {
     }
 
     /** Starts the sign-in from a screen. Shows the account list when Google needs the user. */
-    static void begin(final Activity a, final int requestCode, final Callback cb) {
+    static void begin(final Activity a, AuthorizationRequest what, final int requestCode, final Callback cb) {
         try {
-            Identity.getAuthorizationClient(a).authorize(request())
+            Identity.getAuthorizationClient(a).authorize(what)
                     .addOnSuccessListener(result -> {
                         if (result.hasResolution()) {
                             PendingIntent pi = result.getPendingIntent();

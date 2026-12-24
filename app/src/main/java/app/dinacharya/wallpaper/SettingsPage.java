@@ -232,6 +232,10 @@ final class SettingsPage extends Page {
         if (simple && Looks.colourful(LookStore.design(a))) row(style, Glyph.PALETTE, "Theme colour", null, Looks.COLOUR_NAMES[Math.max(0, LookStore.colour(a, LookStore.design(a)))], () -> show(COLOUR));
         if (simple) row(style, Glyph.PALETTE, "Sun and weather", "A wallpaper that follows the sky outside", null, () -> show(SKY));
         else row(style, Glyph.PALETTE, "Appearance", "Theme, light or dark, and your home screen", themeValue(), () -> show(LOOK));
+        if (!simple) {
+            LinearLayout safe = group(plain ? null : "Backup");
+            row(safe, Glyph.CLOUD, "Backup", "Your days, safe in Google Drive", backupValue(), () -> a.go(MainActivity.TAB_BACKUP));
+        }
         LinearLayout home = group(plain ? null : "Home screen");
         a.mark("homeapp", home);   // for the guided walkthrough
         boolean def = false;
@@ -277,6 +281,15 @@ final class SettingsPage extends Page {
         row(general, Glyph.INFO, "About", "Version, privacy and credits", null, () -> show(ABOUT));
         for (LinearLayout g : groups) Kit.dressRows(g);
         a.addFooter(body);
+    }
+
+    /** When the last backup was, or null when there is none yet. */
+    private String backupValue() {
+        AccountStore acc = new AccountStore(a);
+        long at = acc.lastOk();
+        if (!acc.signedIn() || at <= 0) return null;
+        java.time.ZonedDateTime t = java.time.Instant.ofEpochMilli(at).atZone(Store.zone());
+        return Lang.tr("Last backup") + ": " + t.format(java.time.format.DateTimeFormatter.ofPattern("d MMM", Lang.locale()));
     }
 
     /** The name of the wallpaper in use (Simple). */
@@ -1096,7 +1109,7 @@ final class SettingsPage extends Page {
                     + "If one does not ring, open Settings > Alarms: the checklist shows what is missing, and Ring a test alarm tries it in 10 seconds."},
             {"Goals", "On Insights, set a daily goal for a type such as Study. Kept slots of that type fill it up; days in a row make a streak."},
             {"Undo", "After deleting, moving or adding, a bar with Undo appears for a few seconds."},
-            {"Backup", "On Backup, sign in with Google and choose Daily, Weekly or Monthly. Restore on a new phone from the same tab."},
+            {"Backup", "On Backup, sign in with Google and choose Daily, Weekly or Monthly. Restore on a new phone from the same page."},
         };
         for (String[] t : tips) {
             Expander.Part tip = helpParts.add(Expander.more(a, card, t[0], "help_tip_" + (tipNo++), false));
@@ -1247,7 +1260,7 @@ final class SettingsPage extends Page {
                 "Open", () -> a.go(MainActivity.TAB_INSIGHTS));
         no = topic(card, parts, no, "Backup and restore",
                 "Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. "
-                        + "Set it up: open the Backup tab.",
+                        + "Set it up: open Backup in Settings.",
                 "Open", () -> a.go(MainActivity.TAB_BACKUP));
         no = topic(card, parts, no, "Look, theme and language",
                 "Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "

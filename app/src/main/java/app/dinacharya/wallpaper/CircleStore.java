@@ -1,0 +1,221 @@
+package app.dinacharya.wallpaper;
+
+import android.app.Activity;
+import android.app.job.JobInfo;
+import android.app.job.JobParameters;
+import android.app.job.JobScheduler;
+import android.app.job.JobService;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Function;
+
+/**
+ * Circle on this phone: the session (in its own file, "circle.xml", which Android's device backup leaves out), the last list of circles the server
+ * gave, and the sending of the day's numbers. Nothing is ever sent unless the person has signed in to Circle and is in a circle.
+ */
+final class CircleStore {
+    static final String SITE = "https://dinacharya.codeavirata.in/";
+    private static final long EVERY_MS = 10 * 60000L;
+    private static final int DAYS_BACK = 8;
+    private static volatile boolean sending;
+
+    private CircleStore() {
+    }
+
+    private static SharedPreferences p(Context c) {
+        return c.getSharedPreferences("circle", Context.MODE_PRIVATE);
+    }
+
+    static boolean signedIn(Context c) {
+        return !p(c).getString("session", "").isEmpty();
+    }
+
+    static String name(Context c) {
+        return p(c).getString("name", "");
+    }
+
+    static void setName(Context c, String name) {
+        p(c).edit().putString("name", name).apply();
+    }
+
+    static void signedInAs(Context c, String session, String name) {
+        p(c).edit().putString("session", session).putString("name", name).putString("state", "").putLong("sent", 0).apply();
+        CircleJob.schedule(c);
+    }
+
+    static void forget(Context c) {
+        p(c).edit().clear().apply();
+        CircleJob.schedule(c);
+    }
+
+    /** The circles as they were last known; empty when signed out. */
+    static List<CircleClient.Circle> circles(Context c) {
+        return signedIn(c) ? CircleClient.circles(p(c).getString("state", "")) : Collections.emptyList();
+    }
+
+    /** True once the list of circles has been read after signing in. */
+    static boolean known(Context c) {
+        return !p(c).getString("state", "").isEmpty();
+    }
+
+    /** The day it is for this person: a routine's day may go on after midnight. */
+    static String today(Context c) {
+        try {
+            if (Modes.schedules(c)) {
+                Routine base = Store.load(c);
+                return Plan.resolve(base, Store.overrides(c, base), System.currentTimeMillis(), Store.zone()).day.toString();
+            }
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "circle day", e);
+        }
+        return LocalDate.now(Store.zone()).toString();
+    }
+
+    static CircleClient client(Context c) {
+        return new CircleClient(new Http.Url(8000, 12000), InviteClient.BASE, p(c).getString("session", ""), today(c));
+    }
+
+    /** Runs a call away from the screen, then {@code then} on it, unless the screen has closed. A session that has ended is forgotten here, once. */
+    static void ask(Activity a, Function<CircleClient, CircleClient.Answer> call, Consumer<CircleClient.Answer> then) {
+        final Context c = a.getApplicationContext();
+        new Thread(() -> {
+            CircleClient.Answer r;
+            try {
+                r = call.apply(client(c));
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "circle call", e);
+                r = new CircleClient.Answer();
+                r.network = true;
+                r.error = CircleClient.DOWN;
+            }
+            if (r.signedOut) forget(c);
+            final CircleClient.Answer got = r;
+            a.runOnUiThread(() -> {
+                if (!a.isFinishing() && !a.isDestroyed()) then.accept(got);
+            });
+        }, "circle").start();
+    }
+
+    /** Sends the numbers of the last days if there is anybody to see them, then reads the circles again. Not on the main thread. */
+    static CircleClient.Answer sync(Context c) {
+        CircleClient api = client(c);
+        List<CircleClient.Circle> mine = circles(c);
+        boolean seen = false;
+        for (CircleClient.Circle x : mine) seen |= (x.shareScore || x.shareHours) && !x.paused;
+        if (seen) {
+            CircleClient.Answer r = api.call("days", "days", days(c));
+            if (r.signedOut || r.network) {
+                if (r.signedOut) forget(c);
+                return r;
+            }
+        }
+        CircleClient.Answer s = api.call("state");
+        if (s.ok) {
+            p(c).edit().putString("state", s.text).putString("name", s.str("name")).putLong("sent", System.currentTimeMillis()).apply();
+            boolean now = false;   // the first time after joining: the numbers of today go at once
+            for (CircleClient.Circle x : circles(c)) now |= (x.shareScore || x.shareHours) && !x.paused;
+            if (now && !seen && api.call("days", "days", days(c)).ok) {
+                CircleClient.Answer t = api.call("state");
+                if (t.ok) {
+                    p(c).edit().putString("state", t.text).apply();
+                    return t;
+                }
+            }
+        }
+        if (s.signedOut) forget(c);
+        return s;
+    }
+
+    /** The last days: the saved reports, and today as far as it has come. While Minimalist only is used, days without a report do not count. */
+    private static List<CircleClient.Day> days(Context c) {
+        List<CircleClient.Day> out = new ArrayList<>();
+        boolean routine = Modes.schedules(c);
+        LocalDate today = LocalDate.parse(today(c));
+        HistoryStore h = Store.history(c);
+        for (int i = DAYS_BACK; i >= 1; i--) {
+            String d = today.minusDays(i).toString();
+            DayReport r = h.hasReport(d) ? h.loadReport(d) : null;
+            if (r != null) out.add(CircleClient.Day.of(r));
+            else if (!routine) out.add(CircleClient.Day.off(d));
+        }
+        if (routine) out.add(CircleClient.Day.of(DayCloser.today(c)));
+        else out.add(CircleClient.Day.off(today.toString()));
+        return out;
+    }
+
+    /** The app was opened: brings the circles up to date in the background, at most every ten minutes. */
+    static void opened(Context context) {
+        final Context c = context.getApplicationContext();
+        long gone = System.currentTimeMillis() - p(c).getLong("sent", 0);
+        if (!signedIn(c) || sending || (gone >= 0 && gone < EVERY_MS)) return;
+        sending = true;
+        new Thread(() -> {
+            try {
+                sync(c);
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "circle sync", e);
+            } finally {
+                sending = false;
+            }
+        }, "circle-sync").start();
+    }
+
+    /** Sends the day's numbers a few times a day while the app is not open, and soon after a day has ended. */
+    public static class CircleJob extends JobService {
+        private static final int EVERY_ID = 4200, SOON_ID = 4201;
+
+        static void schedule(Context context) {
+            try {
+                Context c = context.getApplicationContext();
+                JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+                if (js == null) return;
+                if (!signedIn(c)) {
+                    js.cancel(EVERY_ID);
+                    js.cancel(SOON_ID);
+                } else if (js.getPendingJob(EVERY_ID) == null) {
+                    js.schedule(new JobInfo.Builder(EVERY_ID, new ComponentName(c, CircleJob.class)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                            .setRequiresBatteryNotLow(true).setPersisted(true).setPeriodic(4 * 3600000L).build());
+                }
+            } catch (RuntimeException e) {
+                CrashLog.note(context, "circle schedule", e);
+            }
+        }
+
+        /** A day has just been closed. */
+        static void soon(Context c) {
+            try {
+                JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+                if (js == null || !signedIn(c) || js.getPendingJob(SOON_ID) != null) return;
+                js.schedule(new JobInfo.Builder(SOON_ID, new ComponentName(c, CircleJob.class)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "circle soon", e);
+            }
+        }
+
+        @Override
+        public boolean onStartJob(final JobParameters params) {
+            final Context c = getApplicationContext();
+            new Thread(() -> {
+                try {
+                    if (signedIn(c)) sync(c);
+                } catch (RuntimeException e) {
+                    CrashLog.note(c, "circle job", e);
+                }
+                jobFinished(params, false);
+            }, "circle-job").start();
+            return true;
+        }
+
+        @Override
+        public boolean onStopJob(JobParameters params) {
+            return true;
+        }
+    }
+}

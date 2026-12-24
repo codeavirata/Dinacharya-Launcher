@@ -157,7 +157,7 @@ export async function circle(path, b, req, env, now) {
     return rank(people.map(p => {
       const got = by[p.id] || {}, off = list(p.paused);
       const w = standing(got, p.joined > week ? p.joined : week, today, off);
-      const o = { id: p.id, name: p.name, me: p.id === me.id, owner: p.id === c.owner, score: -1, plan: -1, focus: -1, study: -1, up: 0, paused: off.includes(today) };
+      const o = { id: p.id, name: p.name, me: p.id === me.id, owner: p.id === c.owner, score: -1, plan: -1, focus: -1, study: -1, up: 0, shares: !!p.s, paused: off.includes(today) };
       if (p.s) {
         Object.assign(o, { score: w.score, plan: w.plan, focus: w.focus });
         if (p.joined <= before) { const l = standing(got, before, plusDays(week, -1), off); if (l.score >= 0 && w.score >= 0) o.up = w.score - l.score; }

@@ -99,7 +99,7 @@ r = await post('days', { days: [{ day: '2027-01-05', score: 50, plan: 1, focus: 
 ok('days ahead, too old or out of range are not taken', r.kept === 0);
 await post('share', { circle: c1, score: false, hours: true }, tara);
 r = await post('open', { circle: c1 }, kabir);
-ok('a score that is not shared has no place, and its numbers are deleted', r.people[3].name === 'Tara' && r.people[3].rank === 0 && r.people[3].study === 120 && real.prepare("SELECT COUNT(*) AS n FROM days WHERE person = ? AND score >= 0").get(r.people[3].id).n === 0);
+ok('a score that is not shared has no place, and its numbers are deleted', r.people[3].name === 'Tara' && r.people[3].rank === 0 && r.people[3].shares === false && r.people[0].shares === true && r.people[3].study === 120 && real.prepare("SELECT COUNT(*) AS n FROM days WHERE person = ? AND score >= 0").get(r.people[3].id).n === 0);
 await post('share', { circle: c1, score: false, hours: false }, tara);
 ok('sharing nothing keeps nothing', real.prepare('SELECT COUNT(*) AS n FROM days WHERE person = ?').get(r.people[3].id).n === 0 && (await post('days', { days: days([50]) }, tara)).kept === 0);
 await post('share', { circle: c1, score: true, hours: true, paused: true }, asg);

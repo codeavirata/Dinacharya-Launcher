@@ -65,6 +65,7 @@ final class DayCloser {
             if (any) {
                 h.compact(now);
                 DriveJob.schedule(c);
+                CircleStore.CircleJob.soon(c);
             }
         }
     }
