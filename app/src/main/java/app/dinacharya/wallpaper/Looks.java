@@ -1,7 +1,7 @@
 package app.dinacharya.wallpaper;
 
 /**
- * The three themes of the app, each in a light and a dark form: <b>Sunrise</b> (warm, the day as a sun crossing the sky), <b>Clean</b> (plain
+ * The three themes of the app, each in a light and a dark form: <b>Sunrise</b> (navy, slate and a little gold, the day as a sun crossing the sky), <b>Clean</b> (plain
  * Material surfaces, the day as a calendar) and <b>Twilight</b> (quiet teal light with soft rings). A theme dresses the whole app: the dashboard,
  * the home screen, the list of apps, the alarms and the locks.
  *
@@ -43,17 +43,17 @@ public final class Looks {
     private static final Tok[] ALL = new Tok[COUNT * 2];
 
     static {
-        Tok t = ALL[0] = new Tok();   // Sunrise, light
-        t.bg = 0xFFFFE9DC; t.glow = 0xFFFFDCC2; t.surface = 0xFFFFF7F1; t.tonal = 0xFFFFD0B0; t.ink = 0xFF3A1D33; t.muted = 0xFF6E4A60;
-        t.accent = 0xFFA83E18; t.fill = 0xFF3A1D33; t.onFill = 0xFFFFF3EA; t.soft = 0xFFFFE0CB; t.line = 0xFFF3DACA; t.edge = 0xFFF8E4D7; t.bar = 0xFFFFF7F1;
-        t.tab = 0xFFFFB37A; t.onTab = 0xFF3A1D33; t.amber = 0xFF7A4E00; t.amberSoft = 0xFFFFE2A3; t.red = 0xFFB3261E;
-        t.hero = 0xFFF2A65A; t.hero2 = 0xFFFFD98A; t.onHero = 0xFF3A1D33; t.kinds = new int[]{0xFFF2A65A, 0xFFB9C6A0, 0xFFF6CD6B, 0xFFE9A3B4, 0xFFC9A6CF}; t.radius = 28;
+        Tok t = ALL[0] = new Tok();   // Sunrise, light: navy and slate on white, with gold kept for the sun and the accents
+        t.bg = 0xFFF4F5F8; t.glow = 0xFFE9EDF3; t.surface = 0xFFFFFFFF; t.tonal = 0xFFDCE3EE; t.ink = 0xFF14213A; t.muted = 0xFF4A566B;
+        t.accent = 0xFF7A5410; t.fill = 0xFF1F3050; t.onFill = 0xFFFFFFFF; t.soft = 0xFFF3EAD6; t.line = 0xFFD9DFE9; t.edge = 0xFFE6EAF1; t.bar = 0xFFFFFFFF;
+        t.tab = 0xFFDCE3EE; t.onTab = 0xFF14213A; t.amber = 0xFF7A4E00; t.amberSoft = 0xFFF6E3B4; t.red = 0xFFB3261E;
+        t.hero = 0xFF1F3050; t.hero2 = 0xFF344B75; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF9DB3D6, 0xFFB4C1BC, 0xFFDDC184, 0xFFCBA9A6, 0xFFB3AACC}; t.radius = 28;
         t = ALL[1] = new Tok();   // Sunrise, dark
         t.dark = true;
-        t.bg = 0xFF2A1526; t.glow = 0xFF46213A; t.surface = 0xFF3A2135; t.tonal = 0xFF573349; t.ink = 0xFFFFE9DC; t.muted = 0xFFD9B9C4;
-        t.accent = 0xFFFFB37A; t.fill = 0xFFFFB37A; t.onFill = 0xFF3A1D33; t.soft = 0xFF553040; t.line = 0xFF4F2F49; t.edge = 0xFF472A41; t.bar = 0xFF34192F;
-        t.tab = 0xFFFFB37A; t.onTab = 0xFF3A1D33; t.amber = 0xFFFFCB6B; t.amberSoft = 0xFF5A3D24; t.red = 0xFFFFB4AB;
-        t.hero = 0xFFF2A65A; t.hero2 = 0xFFFFD98A; t.onHero = 0xFF3A1D33; t.kinds = new int[]{0xFFF2A65A, 0xFFB9C6A0, 0xFFF6CD6B, 0xFFE9A3B4, 0xFFC9A6CF}; t.radius = 28;
+        t.bg = 0xFF0F1727; t.glow = 0xFF18233A; t.surface = 0xFF1A253B; t.tonal = 0xFF2C3A56; t.ink = 0xFFE9EDF4; t.muted = 0xFFB6C0D1;
+        t.accent = 0xFFE3C27E; t.fill = 0xFFE3C27E; t.onFill = 0xFF14213A; t.soft = 0xFF35322A; t.line = 0xFF2E3B54; t.edge = 0xFF25314A; t.bar = 0xFF141E31;
+        t.tab = 0xFF2C3A56; t.onTab = 0xFFF0DDB2; t.amber = 0xFFF0C869; t.amberSoft = 0xFF423719; t.red = 0xFFFFB4AB;
+        t.hero = 0xFF22345A; t.hero2 = 0xFF344B75; t.onHero = 0xFFFFFFFF; t.kinds = new int[]{0xFF9DB3D6, 0xFFB4C1BC, 0xFFDDC184, 0xFFCBA9A6, 0xFFB3AACC}; t.radius = 28;
         t = ALL[2] = new Tok();   // Clean, light
         t.bg = 0xFFF8F9FE; t.glow = 0xFFF8F9FE; t.surface = 0xFFFFFFFF; t.tonal = 0xFFD6E3FF; t.ink = 0xFF1A1C20; t.muted = 0xFF44474E;
         t.accent = 0xFF0B57D0; t.fill = 0xFF0B57D0; t.onFill = 0xFFFFFFFF; t.soft = 0xFFE1EAFF; t.line = 0xFFDDDFE8; t.edge = 0xFFECEEF6; t.bar = 0xFFEDEEF6;
@@ -146,22 +146,22 @@ public final class Looks {
 
     // for each theme, light then dark: the ground of a slot, the words on it, and the strong form (a chart, a dot, the slot going on in Clean)
     private static final int[][] GROUND = {
-            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
-            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFFC3D1E8, 0xFFE6D3B8, 0xFFC5DAD2, 0xFFEFDDAF, 0xFFD6CFE6, 0xFFD9DFE8, 0xFFCBD2EA},
+            {0xFF2F4570, 0xFF57452C, 0xFF2B4C46, 0xFF544721, 0xFF463F63, 0xFF39455A, 0xFF333E68},
             {0xFFD6E3FF, 0xFFFFDCC2, 0xFFC4EED0, 0xFFFFE08D, 0xFFF3DAFF, 0xFFE1E3EB, 0xFFDFE0FF},
             {0xFF284777, 0xFF683C16, 0xFF1F5132, 0xFF5B4300, 0xFF563A6C, 0xFF44474E, 0xFF3B4279},
             {0xFFCCE8E2, 0xFFE4DEFB, 0xFFDAE2F7, 0xFFFFDEA6, 0xFFFFD9E2, 0xFFDEE4E3, 0xFFDDE1F9},
             {0xFF1F4B45, 0xFF3D3563, 0xFF2A3B5F, 0xFF55400F, 0xFF5A2F40, 0xFF303635, 0xFF333A5E}};
     private static final int[][] WORDS = {
-            {0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33},
-            {0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33, 0xFF3A1D33},
+            {0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A, 0xFF14213A},
+            {0xFFD8E3F7, 0xFFF1E0C6, 0xFFD2E9E1, 0xFFF4E4B8, 0xFFE4DDF4, 0xFFE0E6EF, 0xFFDBE1F8},
             {0xFF00315F, 0xFF4A2000, 0xFF07381A, 0xFF3F2E00, 0xFF3B1452, 0xFF2B2E35, 0xFF1A1F5C},
             {0xFFD6E3FF, 0xFFFFDCC2, 0xFFC4EED0, 0xFFFFE08D, 0xFFF3DAFF, 0xFFE1E3EB, 0xFFDFE0FF},
             {0xFF05201C, 0xFF1F1148, 0xFF0B1B3E, 0xFF281900, 0xFF3E001D, 0xFF171D1C, 0xFF111A44},
             {0xFFCCE8E2, 0xFFE4DEFB, 0xFFDAE2F7, 0xFFFFDEA6, 0xFFFFD9E2, 0xFFDEE4E2, 0xFFDDE1F9}};
     private static final int[][] STRONG = {
-            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
-            {0xFFF2A65A, 0xFFE88B74, 0xFFE9A3B4, 0xFFF6CD6B, 0xFFC9A6CF, 0xFFB9C6A0, 0xFFB9B4E0},
+            {0xFF3D5A8C, 0xFF96692F, 0xFF3F7D6B, 0xFFA07A1E, 0xFF6E619C, 0xFF6F7C93, 0xFF4C5796},
+            {0xFF9DB3D6, 0xFFD9B98C, 0xFF9FC6B8, 0xFFE3C27E, 0xFFBDB3DA, 0xFFB4BFCE, 0xFFA9B4E0},
             {0xFF0B57D0, 0xFFC2570C, 0xFF198639, 0xFFB98900, 0xFF8E4EC6, 0xFF5F6470, 0xFF4F58C9},
             {0xFFA9C7FF, 0xFFFFB782, 0xFF7ADB99, 0xFFF0C048, 0xFFDDB8FF, 0xFFB9BECB, 0xFFBDC2FF},
             {0xFF006A60, 0xFF6A55B0, 0xFF3F5FA8, 0xFF805600, 0xFFA8365E, 0xFF6F7977, 0xFF4C57A0},

@@ -850,11 +850,11 @@ public class MainActivity extends LangActivity {
         @Override
         protected void onDraw(android.graphics.Canvas c) {
             float dp = getResources().getDisplayMetrics().density, x = getWidth() / 2f, y = Math.max(0, top) + 54 * dp;
-            p.setColor(DaySky.alpha(0xFFFFC76B, Ui.night ? 0.10f : 0.18f));
+            p.setColor(DaySky.alpha(0xFFE6C47C, Ui.night ? 0.10f : 0.18f));
             c.drawCircle(x, y, 240 * dp, p);
-            p.setColor(DaySky.alpha(0xFFFFC76B, Ui.night ? 0.16f : 0.35f));
+            p.setColor(DaySky.alpha(0xFFE6C47C, Ui.night ? 0.16f : 0.35f));
             c.drawCircle(x, y, 190 * dp, p);
-            p.setColor(0xFFFFC76B);
+            p.setColor(0xFFE6C47C);
             c.drawCircle(x, y, 150 * dp, p);
         }
     }

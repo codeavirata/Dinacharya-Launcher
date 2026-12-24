@@ -46,10 +46,10 @@ public class LooksTest {
             }
         }
         // the home screen of Sunrise is written on the land, and its alarm on a morning sky
-        reads("Sunrise home: words on the land by day", 0xFFFFE0D2, LookScene_land(false), 7);
-        reads("Sunrise home: words on the land by night", 0xFFFFE0D2, LookScene_land(true), 7);
-        reads("Sunrise home: the time left on the land", 0xFFFFC48A, LookScene_land(false), 4.5);
-        for (int sky : new int[]{0xFFFFD479, 0xFFFFBC80, 0xFFFAA388, 0xFFF6A27F, 0xFFF19678, 0xFFEB8A72}) reads("Sunrise alarm: words anywhere on the morning sky", 0xFF3A1D33, sky, 4.5);
+        reads("Sunrise home: words on the land by day", 0xFFD5DDE9, LookScene_land(false), 7);
+        reads("Sunrise home: words on the land by night", 0xFFD5DDE9, LookScene_land(true), 7);
+        reads("Sunrise home: the time left on the land", 0xFFE3C27E, LookScene_land(false), 4.5);
+        for (int sky : new int[]{0xFFF1DFB2, 0xFFD3DAE4, 0xFFA3B5CF, 0xFF9FB1CB}) reads("Sunrise alarm: words anywhere on the morning sky", 0xFF14213A, sky, 4.5);
 
         ok("Sunrise is free", Looks.allowed(Looks.SUNRISE, false, false, false));
         ok("Clean and Twilight need Pro", !Looks.allowed(Looks.CLEAN, false, true, true) && !Looks.allowed(Looks.TWILIGHT, true, false, false)
@@ -84,5 +84,5 @@ public class LooksTest {
     }
 
     /** The nearest hill, as in LookScene.hills. */
-    static int LookScene_land(boolean dark) { return dark ? 0xFF2A1026 : 0xFF5B2A4B; }
+    static int LookScene_land(boolean dark) { return dark ? 0xFF101A2E : 0xFF1F3050; }
 }

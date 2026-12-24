@@ -81,9 +81,15 @@ final class PosterView extends View {
     }
 
     /** Whether the poster is drawn in its night colours right now (so the status bar icons can match). */
-    /** Scenic after dark: the pines and the lake behind the navigation bar are dark as well. */
+    /** Whether the navigation bar stands on something dark under a light sky: the land of Sunrise, and Scenic's pines and lake after dark. */
     boolean nightLand() {
-        return nightSky() && DayBackground.effective(getContext()) == DaySky.SCENIC;
+        try {
+            if (quiet() || lookDesign >= 0 || sleeping()) return false;
+            int look = DayBackground.effective(getContext());
+            return look == DaySky.THEME ? LookStore.design(getContext()) == Looks.SUNRISE : look == DaySky.SCENIC && nightSky();
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     /** Day sky and Scenic after dark: a night sky behind the status bar, whatever the panel below it is. */

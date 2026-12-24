@@ -4,7 +4,7 @@
          shows while a screen opens, and the dialogs. Everything else is set in code (Ui). -->
     <style name="DialogSunriseLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:windowBackground">@drawable/dialog_sunriselight</item>
-        <item name="android:colorAccent">#FFA83E18</item>
+        <item name="android:colorAccent">#FF7A5410</item>
     </style>
 
     <style name="SpinnerSunriseLight" parent="@android:style/Widget.Material.Light.Spinner">
@@ -12,8 +12,8 @@
     </style>
 
     <style name="AppSunriseLight" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:colorPrimary">#FF3A1D33</item>
-        <item name="android:colorAccent">#FFA83E18</item>
+        <item name="android:colorPrimary">#FF1F3050</item>
+        <item name="android:colorAccent">#FF7A5410</item>
         <item name="android:windowBackground">@color/ground_sunriselight</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
@@ -26,7 +26,7 @@
 
     <style name="DialogSunriseDark" parent="@android:style/Theme.Material.Dialog.Alert">
         <item name="android:windowBackground">@drawable/dialog_sunrisedark</item>
-        <item name="android:colorAccent">#FFFFB37A</item>
+        <item name="android:colorAccent">#FFE3C27E</item>
     </style>
 
     <style name="SpinnerSunriseDark" parent="@android:style/Widget.Material.Spinner">
@@ -34,8 +34,8 @@
     </style>
 
     <style name="AppSunriseDark" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:colorPrimary">#FFFFB37A</item>
-        <item name="android:colorAccent">#FFFFB37A</item>
+        <item name="android:colorPrimary">#FFE3C27E</item>
+        <item name="android:colorAccent">#FFE3C27E</item>
         <item name="android:windowBackground">@color/ground_sunrisedark</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

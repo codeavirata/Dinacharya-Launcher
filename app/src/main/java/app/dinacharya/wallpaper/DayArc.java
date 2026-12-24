@@ -56,10 +56,10 @@ final class DayArc extends FrameLayout {
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeWidth(10 * dp);
-        p.setColor(Ui.night ? 0xFF65405A : 0xFFF3BE9F);
+        p.setColor(Ui.night ? 0xFF33425F : 0xFFD3DBE7);
         c.drawArc(box, 180f, 180f, false, p);
         if (at > 0.005f) {
-            p.setColor(Ui.night ? 0xFFF2A65A : 0xFFE2703F);
+            p.setColor(Ui.night ? 0xFFE3C27E : 0xFFB98A2F);
             c.drawArc(box, 180f, 180f * at, false, p);
         }
         double a = Math.PI * (1 - at);
@@ -67,7 +67,7 @@ final class DayArc extends FrameLayout {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Ui.T.bg);
         c.drawCircle(x, y, 25 * dp, p);
-        p.setColor(0xFFFFC23D);
+        p.setColor(0xFFE6C47C);
         c.drawCircle(x, y, 19 * dp, p);
     }
 }

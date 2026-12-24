@@ -590,12 +590,12 @@ public class AlarmActivity extends LangActivity {
             sl.bottomMargin = dp(-10);
             col.addView(sun(start), sl);
             col.addView(new View(this), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3f));   // the sun stands high, clear of the hills
-            if (strictStart) col.addView(middle(Strict.note(this, ev.slotEndMs), 14, 0xFFFFF3EA, true), Ui.wide(this, 0));
+            if (strictStart) col.addView(middle(Strict.note(this, ev.slotEndMs), 14, 0xFFF5F7FA, true), Ui.wide(this, 0));
             java.util.List<View> pills = new java.util.ArrayList<>(), words = new java.util.ArrayList<>();
-            if (prev != null) pills.add(answer("Continue", 0xFFFFF3EA, 0xFF3A1D33, 56, 16, carryOn));
-            if (canRest) pills.add(answer("Break first", 0xFFFFF3EA, 0xFF3A1D33, 56, 16, rest));
-            if (!strictStart) words.add(answer("Change plan", 0, 0xFFFFF3EA, 56, 16, change));
-            if (skip != null) words.add(answer("Skip", 0, 0xFFFFF3EA, 56, 16, leave));
+            if (prev != null) pills.add(answer("Continue", 0xFFF5F7FA, 0xFF14213A, 56, 16, carryOn));
+            if (canRest) pills.add(answer("Break first", 0xFFF5F7FA, 0xFF14213A, 56, 16, rest));
+            if (!strictStart) words.add(answer("Change plan", 0, 0xFFF5F7FA, 56, 16, change));
+            if (skip != null) words.add(answer("Skip", 0, 0xFFF5F7FA, 56, 16, leave));
             if (!pills.isEmpty()) col.addView(Glass.row(this, 10, pills.toArray(new View[0])), Ui.wide(this, 0));
             if (!words.isEmpty()) col.addView(Glass.row(this, 10, words.toArray(new View[0])), Ui.wide(this, 6));
         } else if (clean) {   // one very large Start, a large Continue, and three joined tiles
@@ -730,7 +730,7 @@ public class AlarmActivity extends LangActivity {
     /** The Start button of Sunrise: a sun with two soft rings of light. */
     private View sun(View.OnClickListener click) {
         FrameLayout sky = new FrameLayout(this);
-        int core = Ui.night ? 0xFFFFC27A : 0xFFFFE08A;
+        int core = Ui.night ? 0xFFE6BE7A : 0xFFF3D590;
         int[] size = {304, 248, 200};
         float[] strength = {0.22f, 0.4f, 1f};
         View last = null;
@@ -739,14 +739,14 @@ public class AlarmActivity extends LangActivity {
             g.setShape(GradientDrawable.OVAL);
             g.setColor(DaySky.alpha(core, strength[i]));
             last = i < 2 ? new View(this) : new LinearLayout(this);
-            last.setBackground(i < 2 ? g : new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x333A1D33), g, null));
+            last.setBackground(i < 2 ? g : new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x3314213A), g, null));
             sky.addView(last, new FrameLayout.LayoutParams(dp(size[i]), dp(size[i]), Gravity.CENTER));
         }
         LinearLayout disc = (LinearLayout) last;
         disc.setOrientation(LinearLayout.VERTICAL);
         disc.setGravity(Gravity.CENTER);
-        disc.addView(new Glyph(this, Glyph.SUN, 0xFF3A1D33), new LinearLayout.LayoutParams(dp(36), dp(36)));
-        TextView word = Ui.label(this, "Start", 26, 0xFF3A1D33, true);
+        disc.addView(new Glyph(this, Glyph.SUN, 0xFF14213A), new LinearLayout.LayoutParams(dp(36), dp(36)));
+        TextView word = Ui.label(this, "Start", 26, 0xFF14213A, true);
         word.setTypeface(LookStore.strong(Ui.look));
         word.setGravity(Gravity.CENTER);
         disc.addView(word, Ui.wide(this, 6));
