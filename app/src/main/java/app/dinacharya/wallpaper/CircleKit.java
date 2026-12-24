@@ -25,9 +25,9 @@ final class CircleKit {
     /** The round mark of a person: the first letter of the name, always in the same colour for the same person. */
     static View mark(Activity a, CircleClient.Person p) {
         int type = p.me ? Looks.STUDY : TURN[Math.floorMod(p.id.hashCode(), TURN.length)];
-        TextView t = Ui.label(a, CircleClient.initial(p.name), 16, Looks.words(Ui.look, Ui.night, type), true);
+        TextView t = Ui.label(a, CircleClient.initial(p.name), 16, p.me ? Ui.BTN_INK : Looks.words(Ui.look, Ui.night, type), true);
         t.setGravity(Gravity.CENTER);
-        t.setBackground(Ui.box(a, Looks.ground(Ui.look, Ui.night, type), 0, 22));
+        t.setBackground(Ui.box(a, p.me ? Ui.BTN : Looks.ground(Ui.look, Ui.night, type), 0, 22));
         t.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, 44), Ui.dp(a, 44)));
         t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         Lang.keep(t);
@@ -56,11 +56,18 @@ final class CircleKit {
     /** A sheet that asks for one line of text. */
     static void type(Activity a, String title, String line, String hint, String now, int most, boolean code, String yes, Consumer<String> then) {
         EditText e = field(a, hint, now, most, code);
-        LinearLayout box = Kit.column(a);
+        LinearLayout box = sheet(a);
         if (line != null) box.addView(Ui.label(a, line, 15, Ui.MUTED, false), Ui.wide(a, 0));
         box.addView(e, Ui.wide(a, line == null ? 4 : 12));
         new DBuilder(a).setTitle(title).setView(box).setNegativeButton("Cancel", null)
                 .setPositiveButton(yes, (d, w) -> then.accept(e.getText().toString().trim())).show();
+    }
+
+    /** What a sheet holds, in line with its title. */
+    static LinearLayout sheet(Activity a) {
+        LinearLayout box = Kit.column(a);
+        box.setPadding(Ui.dp(a, 22), Ui.dp(a, 4), Ui.dp(a, 22), 0);
+        return box;
     }
 
     static EditText field(Activity a, String hint, String now, int most, boolean code) {

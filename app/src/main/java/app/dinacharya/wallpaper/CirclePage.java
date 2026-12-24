@@ -14,6 +14,8 @@ final class CirclePage extends Page {
     private LinearLayout box;
     private TextView note;
     private boolean busy;
+    /** When the server was last asked, on the phone's running clock; 0 for never. */
+    private long asked;
     /** The code of a link that was opened before signing in: offered right after it. */
     private String waiting = "";
 
@@ -43,7 +45,14 @@ final class CirclePage extends Page {
             return;
         }
         show();
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (asked > 0 && now - asked < 60000L) return;   // the page is made again often; the server is asked at most once a minute
         reload();
+    }
+
+    /** Nothing here depends on Pro or on ads until a button is tapped, so their news changes nothing. */
+    @Override
+    void monetizationChanged() {
     }
 
     @Override
@@ -90,6 +99,7 @@ final class CirclePage extends Page {
                         return;
                     }
                     note.setText("");
+                    asked = 0;
                     CircleStore.signedInAs(a, r.str("session"), r.str("name"));
                     refresh();
                     if (!waiting.isEmpty()) offer(waiting);
@@ -106,6 +116,7 @@ final class CirclePage extends Page {
 
     /** Reads the circles again, and sends today's numbers with it. */
     private void reload() {
+        asked = android.os.SystemClock.elapsedRealtime();
         CircleStore.ask(a, api -> CircleStore.sync(a.getApplicationContext()), r -> {
             if (r.signedOut) {
                 refresh();
@@ -199,7 +210,7 @@ final class CirclePage extends Page {
                 open(r.str("circle"));
                 return;
             }
-            LinearLayout in = Kit.column(a);
+            LinearLayout in = CircleKit.sheet(a);
             in.addView(CircleKit.own(a, r.str("name"), 22, Ui.INK, true), Ui.wide(a, 0));
             in.addView(CircleKit.own(a, Lang.tr("Owner") + ": " + r.str("owner") + " \u00B7 " + Lang.tr(CircleClient.members(r.num("members"))), 15, Ui.MUTED, false), Ui.wide(a, 2));
             in.addView(Ui.label(a, "People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.", 15, Ui.INK, false), Ui.wide(a, 12));
@@ -260,7 +271,7 @@ final class CirclePage extends Page {
                 a.toastText("You have not blocked anyone");
                 return;
             }
-            LinearLayout in = Kit.column(a);
+            LinearLayout in = CircleKit.sheet(a);
             in.addView(Ui.label(a, "You and a blocked person do not see each other in any circle. Tap a name to unblock.", 15, Ui.MUTED, false), Ui.wide(a, 0));
             final android.app.AlertDialog[] dlg = new android.app.AlertDialog[1];
             for (CircleClient.Person p : who) {

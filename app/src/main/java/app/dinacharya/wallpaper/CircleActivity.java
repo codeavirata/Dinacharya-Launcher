@@ -41,6 +41,7 @@ public class CircleActivity extends LangActivity {
         tabs.pick(page == MEMBERS ? MEMBERS : RANKING, false);
         tabs.setListener(at -> {
             page = at;
+            frame.scroll.scrollTo(0, 0);
             show();
         });
         frame.body.addView(tabs, Ui.wide(this, 10));
@@ -129,7 +130,6 @@ public class CircleActivity extends LangActivity {
         if (page == RANKING) ranking(people);
         else if (page == MEMBERS) members(people);
         else share();
-        if (frame.scroll.getScrollY() > 0 && share) frame.scroll.scrollTo(0, 0);
     }
 
     // ------------------------------------------------------------------ the ranking
@@ -148,7 +148,7 @@ public class CircleActivity extends LangActivity {
             String name = p.me ? Lang.tr("You") : p.name;
             View row = person(p, p.rank > 0 ? p.rank + " \u00B7 " + name : name, line(p, climb), p.score >= 0 ? String.valueOf(p.score) : "");
             if (!first && !p.me) list.addView(Ui.rule(this), new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1))));
-            list.addView(row, Ui.wide(this, 0));
+            list.addView(row, wide(p, 0));
             first = false;
         }
         box.addView(list, Ui.wide(this, 14));
@@ -174,6 +174,16 @@ public class CircleActivity extends LangActivity {
         if (p.plan >= 0) parts.add(Lang.tr("Plan " + p.plan + "%"));
         if (p.focus >= 0) parts.add(Lang.tr("Focus " + p.focus + "%"));
         return String.join(" \u00B7 ", parts);
+    }
+
+    /** My own row reaches a little past the others, so the marks stay in one line. */
+    private LinearLayout.LayoutParams wide(CircleClient.Person p, float top) {
+        LinearLayout.LayoutParams lp = Ui.wide(this, top);
+        if (p.me) {
+            lp.setMarginStart(Ui.dp(this, -10));
+            lp.setMarginEnd(Ui.dp(this, -10));
+        }
+        return lp;
     }
 
     private LinearLayout person(CircleClient.Person p, String title, String under, String end) {
@@ -216,13 +226,14 @@ public class CircleActivity extends LangActivity {
                 row.addView(Kit.action(this, Glyph.MORE, "More", v -> about(p, owner)));
                 row.setOnClickListener(v -> about(p, owner));
             }
-            list.addView(row, Ui.wide(this, 2));
+            list.addView(row, wide(p, 2));
         }
         box.addView(list, Ui.wide(this, 12));
 
         LinearLayout more = Kit.column(this);
         row(more, Glyph.SHIELD, "What I share", "Your daily score and study hours", () -> {
             page = SHARE;
+            frame.scroll.scrollTo(0, 0);
             show();
         });
         if (owner) {
