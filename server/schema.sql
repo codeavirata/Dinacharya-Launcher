@@ -26,3 +26,65 @@ CREATE TABLE IF NOT EXISTS idents (
   key    TEXT PRIMARY KEY,
   device TEXT NOT NULL
 );
+
+-- Circle (src/circle.js). acct is a one-way hash of the Google account's id; no email is kept. Daily numbers are deleted after three weeks.
+CREATE TABLE IF NOT EXISTS people (
+  id      TEXT PRIMARY KEY,
+  acct    TEXT NOT NULL UNIQUE,
+  name    TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token  TEXT PRIMARY KEY,     -- a hash of the session, never the session itself
+  person TEXT NOT NULL,
+  seen   INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_person ON sessions (person);
+CREATE TABLE IF NOT EXISTS circles (
+  id      TEXT PRIMARY KEY,
+  name    TEXT NOT NULL,
+  code    TEXT NOT NULL UNIQUE,
+  owner   TEXT NOT NULL,
+  size    INTEGER NOT NULL,    -- how many may be in it
+  created INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS members (
+  circle TEXT NOT NULL,
+  person TEXT NOT NULL,
+  joined TEXT NOT NULL,        -- the day, as the phone had it
+  score  INTEGER NOT NULL,     -- 1: shares the daily score in this circle
+  hours  INTEGER NOT NULL,     -- 1: shares study hours in this circle
+  paused TEXT NOT NULL,        -- the days sharing was paused, "2026-12-24,2026-12-26"
+  PRIMARY KEY (circle, person)
+);
+CREATE INDEX IF NOT EXISTS members_person ON members (person);
+CREATE TABLE IF NOT EXISTS days (
+  person TEXT NOT NULL,
+  day    TEXT NOT NULL,
+  score  INTEGER NOT NULL,     -- -1: a day off, or not shared
+  plan   INTEGER NOT NULL,
+  focus  INTEGER NOT NULL,
+  study  INTEGER NOT NULL,     -- minutes
+  PRIMARY KEY (person, day)
+);
+CREATE INDEX IF NOT EXISTS days_day ON days (day);
+CREATE TABLE IF NOT EXISTS removed (
+  circle TEXT NOT NULL,
+  person TEXT NOT NULL,
+  PRIMARY KEY (circle, person)
+);
+CREATE TABLE IF NOT EXISTS blocks (
+  person TEXT NOT NULL,
+  other  TEXT NOT NULL,
+  PRIMARY KEY (person, other)
+);
+CREATE TABLE IF NOT EXISTS reports (
+  id          TEXT PRIMARY KEY,
+  circle      TEXT NOT NULL,
+  circle_name TEXT NOT NULL,
+  person      TEXT NOT NULL,   -- '' when the circle itself was reported
+  person_name TEXT NOT NULL,
+  why         TEXT NOT NULL,
+  by          TEXT NOT NULL,
+  created     INTEGER NOT NULL
+);

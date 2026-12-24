@@ -1,0 +1,341 @@
+// Circle: small groups of people who know each other, ranked by the week's average of the app's own daily score.
+// A person signs in with Google once. The server asks Google whose token it is, keeps a one-way hash of the account's id, and hands out a session of
+// its own; the Google token is not kept, and neither is the email. What is stored: the name the person typed, which circles they are in, what they
+// chose to share, and at most three weeks of daily numbers. Nothing is listed or searchable: a circle is only reached with its code.
+//
+// Every SQL text here is a fixed string with ? for each value (test/injection.test.mjs checks this file too).
+
+export const FREE_MEMBERS = 10, PRO_MEMBERS = 50, FREE_CIRCLES = 1, PRO_CIRCLES = 10;
+export const KEEP_DAYS = 21;                    // daily numbers older than this are deleted
+const SESSION_MS = 180 * 86400e3;               // a session not used for this long ends
+const REPORT_MS = 180 * 86400e3;
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+const bad = (msg, status = 400, more = {}) => json({ ok: false, error: msg, ...more }, status);
+const hex = (buf) => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+const random = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
+const sha = async (s) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+
+// ---- days, as text "2026-12-24"; the phone says which day it is there
+
+const at = (day) => Date.parse(day + 'T00:00:00Z');
+const text = (ms) => new Date(ms).toISOString().slice(0, 10);
+export const plusDays = (day, n) => text(at(day) + n * 86400e3);
+export const monday = (day) => plusDays(day, -((new Date(at(day)).getUTCDay() + 6) % 7));
+// a day that exists and is today somewhere on earth
+export function realToday(day, now) {
+  return typeof day === 'string' && DAY.test(day) && Number.isFinite(at(day)) && text(at(day)) === day && Math.abs(at(day) + 43200e3 - now) < 48 * 3600e3;
+}
+
+// ---- names
+
+// One line of plain text, or '' when nothing usable is left. Marks that hide or turn text around are taken out.
+export function cleanName(s, max) {
+  if (typeof s !== 'string') return '';
+  const t = s.normalize('NFC').replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Zl}\p{Zp}]/gu, (c) => (c === '\u200c' || c === '\u200d' ? c : ' ')).replace(/\s+/g, ' ').trim();
+  if (!/[\p{L}\p{N}]/u.test(t)) return '';
+  return [...t].slice(0, max).join('').trim();
+}
+// Names are the only thing one person can write to another, so they hold no address and no phone number.
+export const contact = (s) => /https?:|www\.|@|\.(com|in|me|net|org|io|co|link|gg|ly)\b/i.test(s) || /(\p{Nd}[\s().+-]*){7,}/u.test(s);
+
+const nameProblem = (raw, name, what) => !name ? 'Type a name for ' + what + '.' : contact(name) ? 'A name cannot hold a link, an email or a phone number.' : null;
+
+// ---- the week
+
+// The standing of one person: the average of the daily scores from their first counted day to today. A finished day the phone sent nothing for counts
+// as 0, so staying silent on a bad day does not help; a day off (sent with score -1) and a day they paused sharing are left out; today counts only
+// once it has a score. rows: day -> { score, plan, focus, study }.
+export function standing(rows, from, today, paused) {
+  let sum = 0, n = 0, plan = 0, planN = 0, focus = 0, focusN = 0, study = 0;
+  for (let d = from; d <= today; d = plusDays(d, 1)) {
+    if (paused.includes(d)) continue;
+    const r = rows[d];
+    if (!r) { if (d < today) n++; continue; }
+    study += r.study;
+    if (r.score < 0) continue;
+    sum += r.score; n++;
+    if (r.plan >= 0) { plan += r.plan; planN++; }
+    if (r.focus >= 0) { focus += r.focus; focusN++; }
+  }
+  const avg = (a, b) => b ? Math.round(a / b) : -1;
+  return { score: avg(sum, n), exact: n ? sum / n : -1, plan: avg(plan, planN), focus: avg(focus, focusN), study };
+}
+
+// Places from the best score down; the same score is the same place. Those without a score have place 0 and come last.
+export function rank(list) {
+  list.sort((a, b) => b.score - a.score || (b.study || 0) - (a.study || 0) || a.name.localeCompare(b.name));
+  let place = 0;
+  list.forEach((m, i) => { m.rank = m.score < 0 ? 0 : (i > 0 && list[i - 1].score === m.score ? place : (place = i + 1)); });
+  return list;
+}
+
+// ---- Google
+
+// Whose token this is, or null. The token must have been made for this app (its audience starts with our Google Cloud project's number): a token
+// that a person gave to some other app is refused, so that app could not sign in here as them.
+export async function googleSub(token, projects) {
+  if (typeof token !== 'string' || token.length < 20 || token.length > 4000 || /\s/.test(token)) return null;
+  const allowed = String(projects || '').split(',').map(s => s.trim()).filter(s => /^\d{6,}$/.test(s));
+  if (!allowed.length) return null;
+  const r = await fetch('https://oauth2.googleapis.com/tokeninfo', {   // in the body, so the token is in no address that could be logged
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'access_token=' + encodeURIComponent(token), signal: AbortSignal.timeout(8000),
+  });
+  if (r.status >= 500) throw new Error('google is down');
+  if (!r.ok) return null;
+  const t = await r.json();
+  const aud = String(t.aud || '');
+  if (!allowed.some(p => aud === p || aud.startsWith(p + '-')) || !(Number(t.expires_in) > 0)) return null;
+  let sub = t.sub;
+  if (!sub) {   // Google leaves the id out of this answer for some kinds of token
+    const u = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(8000) });
+    if (!u.ok) return null;
+    sub = (await u.json()).sub;
+  }
+  return /^\d{5,40}$/.test(String(sub)) ? String(sub) : null;
+}
+
+async function accountKey(env, sub) {
+  const enc = new TextEncoder();
+  if (!env.ID_PEPPER) return sha('circle:' + sub);
+  const k = await crypto.subtle.importKey('raw', enc.encode(String(env.ID_PEPPER)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', k, enc.encode('circle:' + sub)));
+}
+
+// ---- the calls
+
+const normal = (c) => typeof c === 'string' ? c.trim().toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+const list = (s) => (s ? String(s).split(',').filter(d => DAY.test(d)) : []);
+const whole = (v, max) => Number.isInteger(v) && v >= -1 && v <= max ? v : null;
+
+export async function circle(path, b, req, env, now) {
+  const db = env.DB;
+  const one = (q) => q.first();
+  const all = async (q) => (await q.all()).results || [];
+
+  if (path === 'signin') {
+    if (!env.GOOGLE_PROJECT) return bad('Circle is not open yet.', 503);
+    const name = cleanName(b.name, 24);
+    let sub;
+    try { sub = await googleSub(b.token, env.GOOGLE_PROJECT); } catch (e) { return bad('Google could not be reached. Please try again.', 503); }
+    if (!sub) return bad('Google did not accept this sign-in. Please try again.', 401);
+    const acct = await accountKey(env, sub);
+    let p = await one(db.prepare('SELECT id, name FROM people WHERE acct = ?').bind(acct));
+    if (!p) {
+      const wrong = nameProblem(b.name, name, 'yourself');
+      if (wrong) return bad(wrong, 400, { need: 'name' });
+      await db.prepare('INSERT OR IGNORE INTO people (id, acct, name, created) VALUES (?, ?, ?, ?)').bind(random(12), acct, name, now).run();
+      p = await one(db.prepare('SELECT id, name FROM people WHERE acct = ?').bind(acct));
+    }
+    const session = random(32);
+    await db.prepare('INSERT INTO sessions (token, person, seen) VALUES (?, ?, ?)').bind(await sha(session), p.id, now).run();
+    await db.prepare('DELETE FROM sessions WHERE seen < ?').bind(now - SESSION_MS).run();
+    await db.prepare('DELETE FROM reports WHERE created < ?').bind(now - REPORT_MS).run();
+    return json({ ok: true, session, id: p.id, name: p.name });
+  }
+
+  const m = (req.headers.get('authorization') || '').match(/^Bearer ([0-9a-f]{64})$/);
+  const key = m ? await sha(m[1]) : '';
+  const me = key ? await one(db.prepare('SELECT p.id, p.name, s.seen FROM sessions s JOIN people p ON p.id = s.person WHERE s.token = ? AND s.seen > ?').bind(key, now - SESSION_MS)) : null;
+  if (!me) return bad('Please sign in to Circle again.', 401, { signedOut: true });
+  if (now - me.seen > 86400e3) await db.prepare('UPDATE sessions SET seen = ? WHERE token = ?').bind(now, key).run();
+
+  const today = realToday(b.day, now) ? b.day : text(now);
+  // a circle this person is in, or null: every call about a circle goes through here first
+  const mine = async () => typeof b.circle === 'string' ? one(db.prepare('SELECT c.id, c.name, c.code, c.owner, c.size, m.score AS s, m.hours AS h, m.paused, m.joined FROM members m JOIN circles c ON c.id = m.circle WHERE m.circle = ? AND m.person = ?').bind(b.circle, me.id)) : null;
+  const GONE = 'You are not in this circle any more.';
+
+  // Everyone in a circle that this person may see, with places. Blocking works both ways: neither sees the other.
+  const table = async (c) => {
+    const week = monday(today), before = plusDays(week, -7);
+    const people = await all(db.prepare('SELECT p.id, p.name, m.score AS s, m.hours AS h, m.paused, m.joined FROM members m JOIN people p ON p.id = m.person WHERE m.circle = ?1 AND NOT EXISTS (SELECT 1 FROM blocks x WHERE (x.person = ?2 AND x.other = p.id) OR (x.person = p.id AND x.other = ?2))').bind(c.id, me.id));
+    const rows = await all(db.prepare('SELECT d.person, d.day, d.score, d.plan, d.focus, d.study FROM days d JOIN members m ON m.person = d.person WHERE m.circle = ? AND d.day >= ? AND d.day <= ?').bind(c.id, before, today));
+    const by = {};
+    for (const r of rows) (by[r.person] = by[r.person] || {})[r.day] = r;
+    return rank(people.map(p => {
+      const got = by[p.id] || {}, off = list(p.paused);
+      const w = standing(got, p.joined > week ? p.joined : week, today, off);
+      const o = { id: p.id, name: p.name, me: p.id === me.id, owner: p.id === c.owner, score: -1, plan: -1, focus: -1, study: -1, up: 0, paused: off.includes(today) };
+      if (p.s) {
+        Object.assign(o, { score: w.score, plan: w.plan, focus: w.focus });
+        if (p.joined <= before) { const l = standing(got, before, plusDays(week, -1), off); if (l.score >= 0 && w.score >= 0) o.up = w.score - l.score; }
+      }
+      if (p.h) o.study = w.study;
+      return o;
+    }));
+  };
+
+  if (path === 'state') {   // the list of circles, and what this person shares in each
+    const out = [];
+    for (const c of await all(db.prepare('SELECT c.id, c.name, c.code, c.owner, c.size, m.score AS s, m.hours AS h, m.paused, m.joined FROM members m JOIN circles c ON c.id = m.circle WHERE m.person = ? ORDER BY m.joined, c.created').bind(me.id))) {
+      const t = await table(c), own = t.find(p => p.me);
+      const ahead = own && own.rank > 1 ? t.filter(p => p.rank > 0 && p.score > own.score).pop() : null;
+      out.push({ id: c.id, name: c.name, members: t.length, owner: c.owner === me.id, rank: own ? own.rank : 0, score: own ? own.score : -1,
+        ahead: ahead ? ahead.name : '', behind: ahead ? ahead.score - own.score : 0, shareScore: !!c.s, shareHours: !!c.h, paused: list(c.paused).includes(today) });
+    }
+    const blocked = await all(db.prepare('SELECT p.id, p.name FROM blocks x JOIN people p ON p.id = x.other WHERE x.person = ? ORDER BY p.name').bind(me.id));
+    return json({ ok: true, id: me.id, name: me.name, circles: out, blocked });
+  }
+
+  if (path === 'open') {
+    const c = await mine();
+    if (!c) return bad(GONE, 404, { gone: true });
+    return json({ ok: true, id: c.id, name: c.name, code: c.code, size: c.size, owner: c.owner === me.id, ends: plusDays(monday(today), 6),
+      shareScore: !!c.s, shareHours: !!c.h, paused: list(c.paused).includes(today), people: await table(c) });
+  }
+
+  if (path === 'days') {   // the phone sends its last days again each time, so a day that could not be sent is made up later
+    const days = Array.isArray(b.days) ? b.days.slice(0, 10) : [];
+    const on = await one(db.prepare('SELECT MAX(score) AS s, MAX(hours) AS h FROM members WHERE person = ?').bind(me.id));
+    if (!on || (!on.s && !on.h)) return json({ ok: true, kept: 0 });   // shares nothing: nothing is kept, whatever was sent
+    let kept = 0;
+    for (const d of days) {
+      if (!d || !DAY.test(d.day) || !Number.isFinite(at(d.day)) || d.day > today || d.day < plusDays(today, -9)) continue;
+      const v = [whole(d.score, 100), whole(d.plan, 100), whole(d.focus, 100), whole(d.study, 1440)];
+      if (v.includes(null)) continue;
+      await db.prepare('INSERT INTO days (person, day, score, plan, focus, study) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(person, day) DO UPDATE SET score = excluded.score, plan = excluded.plan, focus = excluded.focus, study = excluded.study')
+        .bind(me.id, d.day, on.s ? v[0] : -1, on.s ? v[1] : -1, on.s ? v[2] : -1, on.h ? Math.max(0, v[3]) : 0).run();
+      kept++;
+    }
+    await db.prepare('DELETE FROM days WHERE day < ?').bind(plusDays(text(now), -KEEP_DAYS)).run();
+    return json({ ok: true, kept });
+  }
+
+  const count = async () => (await one(db.prepare('SELECT COUNT(*) AS n FROM members WHERE person = ?').bind(me.id))).n;
+  const room = async () => {
+    const most = b.pro === true ? PRO_CIRCLES : FREE_CIRCLES;
+    if (await count() < most) return null;
+    return b.pro === true ? bad('You are in ' + PRO_CIRCLES + ' circles, which is the most.') : bad('You can be in one circle without Pro.', 400, { pro: true });
+  };
+
+  if (path === 'create') {
+    const name = cleanName(b.name, 40), wrong = nameProblem(b.name, name, 'the circle');
+    if (wrong) return bad(wrong);
+    const full = await room();
+    if (full) return full;
+    const id = random(12);
+    for (let i = 0; i < 5; i++) {
+      const code = [...crypto.getRandomValues(new Uint8Array(8))].map(x => CODE_CHARS[x % CODE_CHARS.length]).join('');
+      if (await one(db.prepare('SELECT id FROM circles WHERE code = ?').bind(code))) continue;
+      await db.prepare('INSERT INTO circles (id, name, code, owner, size, created) VALUES (?, ?, ?, ?, ?, ?)').bind(id, name, code, me.id, b.pro === true ? PRO_MEMBERS : FREE_MEMBERS, now).run();
+      await db.prepare('INSERT INTO members (circle, person, joined, score, hours, paused) VALUES (?, ?, ?, 1, 1, ?)').bind(id, me.id, today, '').run();
+      return json({ ok: true, circle: id, code });
+    }
+    throw new Error('no code');
+  }
+
+  if (path === 'look' || path === 'join') {
+    const code = normal(b.code);
+    const c = code.length === 8 ? await one(db.prepare('SELECT c.id, c.name, c.size, p.name AS owner, c.owner AS boss, (SELECT COUNT(*) FROM members m WHERE m.circle = c.id) AS n FROM circles c JOIN people p ON p.id = c.owner WHERE c.code = ?').bind(code)) : null;
+    // someone who was removed, or blocked by the owner, is told the same as for a code that does not exist
+    const no = c && (await one(db.prepare('SELECT 1 AS x FROM removed WHERE circle = ? AND person = ?').bind(c.id, me.id)) || await one(db.prepare('SELECT 1 AS x FROM blocks WHERE person = ? AND other = ?').bind(c.boss, me.id)));
+    if (!c || no) return bad('No circle has this code. Check it and try again.');
+    if (await one(db.prepare('SELECT 1 AS x FROM members WHERE circle = ? AND person = ?').bind(c.id, me.id))) return json({ ok: true, circle: c.id, name: c.name, already: true });
+    if (path === 'look') return json({ ok: true, name: c.name, owner: c.owner, members: c.n });
+    if (c.n >= c.size) return bad('This circle is full.');
+    const full = await room();
+    if (full) return full;
+    // the count is asked again inside the same statement, so two people joining at once cannot go over the size
+    const r = await db.prepare('INSERT OR IGNORE INTO members (circle, person, joined, score, hours, paused) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE (SELECT COUNT(*) FROM members WHERE circle = ?1) < ?7')
+      .bind(c.id, me.id, today, b.score === false ? 0 : 1, b.hours === false ? 0 : 1, '', c.size).run();
+    if (!r.meta || !r.meta.changes) return bad('This circle is full.');
+    return json({ ok: true, circle: c.id, name: c.name });
+  }
+
+  if (path === 'name') {
+    const name = cleanName(b.name, 24), wrong = nameProblem(b.name, name, 'yourself');
+    if (wrong) return bad(wrong);
+    await db.prepare('UPDATE people SET name = ? WHERE id = ?').bind(name, me.id).run();
+    return json({ ok: true, name });
+  }
+
+  // What is no longer shared anywhere is deleted, not only hidden.
+  const tidy = async () => {
+    const on = await one(db.prepare('SELECT MAX(score) AS s, MAX(hours) AS h FROM members WHERE person = ?').bind(me.id));
+    if (!on || (!on.s && !on.h)) await db.prepare('DELETE FROM days WHERE person = ?').bind(me.id).run();
+    else if (!on.s) await db.prepare('UPDATE days SET score = -1, plan = -1, focus = -1 WHERE person = ?').bind(me.id).run();
+    else if (!on.h) await db.prepare('UPDATE days SET study = 0 WHERE person = ?').bind(me.id).run();
+  };
+  // Leaves a circle: the oldest member takes it over from an owner who goes, and an empty circle is deleted.
+  const leave = async (id, person) => {
+    await db.prepare('DELETE FROM members WHERE circle = ? AND person = ?').bind(id, person).run();
+    const next = await one(db.prepare('SELECT person FROM members WHERE circle = ? ORDER BY joined, rowid LIMIT 1').bind(id));
+    if (next) { await db.prepare('UPDATE circles SET owner = ? WHERE id = ? AND owner = ?').bind(next.person, id, person).run(); return; }
+    await db.prepare('DELETE FROM removed WHERE circle = ?').bind(id).run();
+    await db.prepare('DELETE FROM circles WHERE id = ?').bind(id).run();
+  };
+
+  if (path === 'share' || path === 'leave' || path === 'remove' || path === 'newcode' || path === 'rename' || path === 'report') {
+    const c = await mine();
+    if (!c) return bad(GONE, 404, { gone: true });
+    const owner = c.owner === me.id;
+
+    if (path === 'share') {
+      const off = list(c.paused).filter(d => d !== today && d >= plusDays(today, -14));
+      if (b.paused === true) off.push(today);
+      await db.prepare('UPDATE members SET score = ?, hours = ?, paused = ? WHERE circle = ? AND person = ?').bind(b.score === false ? 0 : 1, b.hours === false ? 0 : 1, off.join(','), c.id, me.id).run();
+      await tidy();
+      return json({ ok: true });
+    }
+    if (path === 'leave') {
+      await leave(c.id, me.id);
+      await tidy();
+      return json({ ok: true });
+    }
+    if (path === 'report') {
+      const other = typeof b.person === 'string' ? await one(db.prepare('SELECT p.id, p.name FROM members m JOIN people p ON p.id = m.person WHERE m.circle = ? AND m.person = ?').bind(c.id, b.person)) : null;
+      const why = ['name', 'rude', 'fake', 'other'].includes(b.why) ? b.why : 'other';
+      await db.prepare('INSERT INTO reports (id, circle, circle_name, person, person_name, why, by, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(random(8), c.id, c.name, other ? other.id : '', other ? other.name : '', why, me.id, now).run();
+      return json({ ok: true });
+    }
+    if (!owner) return bad('Only the owner of the circle can do that.', 403);
+    if (path === 'remove') {
+      if (typeof b.person !== 'string' || b.person === me.id) return bad('bad request');
+      await db.prepare('INSERT OR IGNORE INTO removed (circle, person) SELECT circle, person FROM members WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
+      await db.prepare('DELETE FROM members WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
+      return json({ ok: true });
+    }
+    if (path === 'rename') {
+      const name = cleanName(b.name, 40), wrong = nameProblem(b.name, name, 'the circle');
+      if (wrong) return bad(wrong);
+      await db.prepare('UPDATE circles SET name = ? WHERE id = ?').bind(name, c.id).run();
+      return json({ ok: true, name });
+    }
+    for (let i = 0; i < 5; i++) {   // a new code: the old one stops working at once
+      const code = [...crypto.getRandomValues(new Uint8Array(8))].map(x => CODE_CHARS[x % CODE_CHARS.length]).join('');
+      if (await one(db.prepare('SELECT id FROM circles WHERE code = ?').bind(code))) continue;
+      await db.prepare('UPDATE circles SET code = ? WHERE id = ?').bind(code, c.id).run();
+      return json({ ok: true, code });
+    }
+    throw new Error('no code');
+  }
+
+  if (path === 'block') {
+    if (typeof b.person !== 'string' || b.person === me.id) return bad('bad request');
+    if (b.on === false) await db.prepare('DELETE FROM blocks WHERE person = ? AND other = ?').bind(me.id, b.person).run();
+    // only someone in a circle with this person can be blocked, so ids cannot be tried out
+    else await db.prepare('INSERT OR IGNORE INTO blocks (person, other) SELECT ?1, y.person FROM members x JOIN members y ON y.circle = x.circle WHERE x.person = ?1 AND y.person = ?2 LIMIT 1').bind(me.id, b.person).run();
+    return json({ ok: true });
+  }
+
+  if (path === 'signout') {
+    await db.prepare('DELETE FROM sessions WHERE token = ?').bind(key).run();
+    return json({ ok: true });
+  }
+
+  if (path === 'delete') {   // everything about this person goes; a report they made stays without their id until it is old
+    for (const c of await all(db.prepare('SELECT circle FROM members WHERE person = ?').bind(me.id))) await leave(c.circle, me.id);
+    await db.prepare('DELETE FROM days WHERE person = ?').bind(me.id).run();
+    await db.prepare('DELETE FROM blocks WHERE person = ?1 OR other = ?1').bind(me.id).run();
+    await db.prepare('DELETE FROM removed WHERE person = ?').bind(me.id).run();
+    await db.prepare('UPDATE reports SET by = ? WHERE by = ?').bind('', me.id).run();
+    await db.prepare('DELETE FROM sessions WHERE person = ?').bind(me.id).run();
+    await db.prepare('DELETE FROM people WHERE id = ?').bind(me.id).run();
+    return json({ ok: true });
+  }
+
+  return bad('not found', 404);
+}
