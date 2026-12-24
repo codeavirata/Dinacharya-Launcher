@@ -7,6 +7,8 @@ import android.graphics.Typeface;
 /** The theme the person chose (see {@link Looks}), as it is kept on the phone, and the typeface that goes with it. */
 final class LookStore {
     static final String K_DESIGN = "look_design", K_MODE = "look_mode", K_KEPT = "look_kept", K_NEWS = "look_news";
+    /** The colour chosen for Clean and for Twilight: this and the number of the theme. */
+    static final String K_COLOUR = "look_colour_";
     static final String BACKUP_FILE = "prefs/look.txt";
 
     private static Typeface poppins, poppinsText, poppinsBold;
@@ -61,9 +63,43 @@ final class LookStore {
         return Looks.allowed(design, design != Looks.DEFAULT && Pro.has(c, Looks.item(design)), kept(c));
     }
 
-    /** The theme that is shown now. Never throws. */
+    /** The colour chosen for a theme, or -1 for its own. */
+    static int savedColour(Context c, int design) {
+        try {
+            int k = Store.prefs(c).getInt(K_COLOUR + design, -1);
+            return Looks.validColour(k) ? k : -1;
+        } catch (RuntimeException e) {
+            return -1;
+        }
+    }
+
+    static boolean colourAllowed(Context c, int design, int colour) {
+        return Looks.freeColour(design, colour) || Pro.has(c, DayPass.THEME_COLOURS);
+    }
+
+    /** The colour a theme is shown in now; -1 for one that has only its own colours. */
+    static int colour(Context c, int design) {
+        int k = savedColour(c, design);
+        return k < 0 || Looks.freeColour(design, k) ? Looks.effectiveColour(design, k, true) : Looks.effectiveColour(design, k, Pro.has(c, DayPass.THEME_COLOURS));
+    }
+
+    static void chooseColour(Context c, int design, int colour) {
+        if (!Looks.colourful(design)) return;
+        Store.prefs(c).edit().putInt(K_COLOUR + design, colour).apply();
+        paint(c);
+        DriveJob.changedSoon(c);
+    }
+
+    /** Puts Clean and Twilight in the colours chosen for them. */
+    private static void paint(Context c) {
+        Looks.paint(Looks.CLEAN, colour(c, Looks.CLEAN));
+        Looks.paint(Looks.TWILIGHT, colour(c, Looks.TWILIGHT));
+    }
+
+    /** The theme that is shown now, with its colour made ready. Never throws. */
     static int design(Context c) {
         try {
+            paint(c);
             int d = saved(c);
             if (d == Looks.DEFAULT) return d;
             return Looks.effective(d, Pro.has(c, Looks.item(d)), kept(c));

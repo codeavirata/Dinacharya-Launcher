@@ -16,11 +16,18 @@ public class LooksTest {
         ok(n + String.format(java.util.Locale.ROOT, " (%.2f)", c), c >= least);
     }
 
+    /** How far two colours are from each other, a rough distance in red, green and blue. */
+    static double far(int a, int b) {
+        double r = ((a >> 16) & 255) - ((b >> 16) & 255), g = ((a >> 8) & 255) - ((b >> 8) & 255), l = (a & 255) - (b & 255);
+        return Math.sqrt(r * r + g * g + l * l);
+    }
+
     public static void main(String[] a) {
         ok("four themes and three modes, each with its words", Looks.COUNT == 4 && Looks.NAMES.length == 4 && Looks.ABOUT.length == 4 && Looks.ORDER.length == 4 && Looks.MODES.length == 3);
-        for (int d = 0; d < Looks.COUNT; d++) for (int m = 0; m < 2; m++) {
+        for (int d = 0; d < Looks.COUNT; d++) for (int k0 = 0; k0 < (Looks.colourful(d) ? Looks.COLOURS : 1); k0++) for (int m = 0; m < 2; m++) {
+            Looks.paint(d, k0);
             Looks.Tok t = Looks.tok(d, m == 1);
-            String w = Looks.NAMES[d] + (m == 1 ? " dark: " : " light: ");
+            String w = Looks.NAMES[d] + (Looks.colourful(d) ? " " + Looks.COLOUR_NAMES[k0] : "") + (m == 1 ? " dark: " : " light: ");
             ok(w + "it says itself whether it is dark", t.dark == (m == 1) && (lum(t.bg) < 0.2) == t.dark);
             int now = t.now == 0 ? t.bg : t.now;
             int[] behind = {t.bg, t.glow, t.surface, now};
@@ -39,12 +46,33 @@ public class LooksTest {
             reads(w + "the icon of the tab that is on", t.onTab, t.tab, 4.5);
             reads(w + "words on the Pro card, left", t.onHero, t.hero, 4.5);
             reads(w + "words on the Pro card, right", t.onHero, t.hero2, 4.5);
+            reads(w + "words on the card of the slot going on", t.nowInk, now, 7);
+            reads(w + "quiet words on it", t.nowQuiet, now, 4.5);
+            if (d == Looks.CLEAN) reads(w + "white words on the slot of the home screen", 0xFFFFFFFF, t.nowFill, 4.5);
+            reads(w + "the icon of a tile", t.deep, t.tile, 4.5);
+            for (int y = 0; y <= Looks.NIGHT; y++) {
+                reads(w + "words on activity " + y, Looks.words(d, m == 1, y), Looks.ground(d, m == 1, y), 4.5);
+                if (d == Looks.CLEAN) reads(w + "words on activity " + y + " while it is on", m == 1 ? 0xFF111318 : 0xFFFFFFFF, Looks.strong(d, m == 1, y), m == 1 ? 4.5 : 3);
+                if (Looks.colourful(d) && y > Looks.STUDY && y < Looks.NIGHT) ok(w + "studying and activity " + y + " do not look alike", far(Looks.strong(d, m == 1, y), Looks.strong(d, m == 1, Looks.STUDY)) > 40);
+            }
             for (int k = 0; k < 5; k++) {
                 reads(w + "words on a slot's block " + k, t.ink, Looks.block(t, k), 4.5);
                 reads(w + "words on a slot's row " + k, t.ink, Looks.row(d, t, k), 4.5);
                 reads(w + "a kind as words " + k, Looks.kindInk(t, k), t.surface, 4.5);
             }
         }
+        Looks.paint(Looks.CLEAN, -1);
+        Looks.paint(Looks.TWILIGHT, 99);
+        ok("a number that is no colour is the theme's own", Looks.painted(Looks.CLEAN) == Looks.BLUE && Looks.painted(Looks.TWILIGHT) == Looks.TEAL);
+        ok("Clean in blue and Twilight in teal are as they were drawn", Looks.tok(Looks.CLEAN, false).fill == 0xFF0B57D0 && Looks.tok(Looks.CLEAN, false).tonal == 0xFFD6E3FF
+                && Looks.tok(Looks.TWILIGHT, false).fill == 0xFF006A60 && Looks.tok(Looks.TWILIGHT, true).now == 0xFF005048);
+        Looks.paint(Looks.SUNRISE, Looks.GREEN);
+        ok("Sunrise and Summit take no colour", Looks.painted(Looks.SUNRISE) == -1 && Looks.painted(Looks.SUMMIT) == -1 && Looks.tok(Looks.SUNRISE, false).fill == 0xFF3A1D33);
+        ok("blue, teal and slate are free, the others need Pro", Looks.freeColour(Looks.CLEAN, Looks.BLUE) && Looks.freeColour(Looks.CLEAN, Looks.TEAL) && Looks.freeColour(Looks.CLEAN, Looks.SLATE)
+                && !Looks.freeColour(Looks.CLEAN, Looks.GREEN) && !Looks.freeColour(Looks.CLEAN, Looks.PURPLE) && !Looks.freeColour(Looks.CLEAN, Looks.MAROON)
+                && !Looks.freeColour(Looks.CLEAN, Looks.ORANGE) && !Looks.freeColour(Looks.CLEAN, Looks.NAVY));
+        ok("a colour that is not open shows the theme's own", Looks.effectiveColour(Looks.CLEAN, Looks.MAROON, false) == Looks.BLUE && Looks.effectiveColour(Looks.CLEAN, Looks.MAROON, true) == Looks.MAROON
+                && Looks.effectiveColour(Looks.CLEAN, Looks.SLATE, false) == Looks.SLATE && Looks.effectiveColour(Looks.TWILIGHT, -1, true) == Looks.TEAL && Looks.effectiveColour(Looks.SUMMIT, Looks.TEAL, true) == -1);
         // the home screen of Sunrise is written on the land, and its alarm on a morning sky
         reads("Sunrise home: words on the land by day", 0xFFFFE0D2, LookScene_land(false), 7);
         reads("Sunrise home: words on the land by night", 0xFFFFE0D2, LookScene_land(true), 7);
@@ -91,10 +119,12 @@ public class LooksTest {
                 && Looks.modeFromOld(2) == Looks.AUTO && Looks.modeFromOld(4) == Looks.AUTO && Looks.modeFromOld(-5) == Looks.AUTO);
         boolean trip = true;
         for (int d = 0; d < 4; d++) for (int m = 0; m < 3; m++) for (int k = 0; k < 2; k++) {
-            int[] b = Looks.fromBackup(Looks.backup(d, m, k == 1));
-            trip &= b != null && b[0] == d && b[1] == m && b[2] == k;
+            int[] b = Looks.fromBackup(Looks.backup(d, m, k == 1, d * 2, m - 1));
+            trip &= b != null && b[0] == d && b[1] == m && b[2] == k && b[3] == d * 2 && b[4] == m - 1;
         }
         ok("every choice survives a backup", trip);
+        ok("a backup from before the colours, or without any, keeps the theme's own", "1,2,0".equals(Looks.backup(1, 2, false, -1, -1)) && java.util.Arrays.equals(Looks.fromBackup("1,2,0"), new int[]{1, 2, 0, -1, -1})
+                && Looks.fromBackup("1,1,1,99,3")[3] == -1 && Looks.fromBackup("1,1,1,99,3")[4] == 3);
         ok("text that is not a choice is ignored", Looks.fromBackup(null) == null && Looks.fromBackup("") == null && Looks.fromBackup("1,2") == null
                 && Looks.fromBackup("5,0,0") == null && Looks.fromBackup("1,9,0") == null && Looks.fromBackup("a,b,c") == null && Looks.fromBackup("1,1,7") == null);
         ok("the archive accepts the file", BackupArchive.allowed("prefs/look.txt"));
@@ -104,7 +134,7 @@ public class LooksTest {
         ok("a day without Sleep has no evening", !Looks.evening(false, 1439, 1290));
         ok("Light and Dark do not follow the phone or the evening", !Looks.dark(Looks.LIGHT, true) && Looks.dark(Looks.DARK, false) && Looks.dark(Looks.AUTO, true) && !Looks.dark(Looks.AUTO, false));
         ok("the Pro items of the themes have names", DayPass.name(DayPass.THEME_SUMMIT).equals("the Summit theme") && DayPass.name(DayPass.THEME_TWILIGHT).equals("the Twilight theme")
-                && DayPass.area(DayPass.THEME_SUMMIT) == DayPass.AREA_LOOKS && !PassReset.needsReset(DayPass.THEME_SUMMIT) && !PassReset.needsReset(DayPass.THEME_TWILIGHT));
+                && DayPass.area(DayPass.THEME_SUMMIT) == DayPass.AREA_LOOKS && !PassReset.needsReset(DayPass.THEME_SUMMIT) && !PassReset.needsReset(DayPass.THEME_TWILIGHT) && !PassReset.needsReset(DayPass.THEME_COLOURS));
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
     }
 
