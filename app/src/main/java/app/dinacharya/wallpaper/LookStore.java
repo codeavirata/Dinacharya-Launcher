@@ -16,7 +16,7 @@ final class LookStore {
 
     /**
      * Once, before any screen: someone who has the app set up already moves to Twilight (the theme closest to the look they had) in the light
-     * or dark they had, keeps it for good, and is told about the themes one time. A new install begins with Sunrise.
+     * or dark they had, keeps it for good, and is told about the themes one time. A new install begins with Clean.
      */
     static void begin(Context c) {
         try {
@@ -27,7 +27,7 @@ final class LookStore {
                     e.putInt(K_DESIGN, Looks.TWILIGHT).putInt(K_MODE, Looks.modeFromOld(p.getInt("app_colours", 4))).putBoolean(K_KEPT, true).putBoolean(K_NEWS, true);
                     if (!p.contains(DaySky.K_STYLE)) e.putInt(DaySky.K_STYLE, DaySky.FLUID);   // the home screen they had stays the one they see
                 } else {
-                    e.putInt(K_DESIGN, Looks.SUNRISE).putInt(K_MODE, Looks.AUTO);
+                    e.putInt(K_DESIGN, Looks.DEFAULT).putInt(K_MODE, Looks.AUTO);
                 }
                 e.apply();
             }
@@ -38,10 +38,10 @@ final class LookStore {
 
     static int saved(Context c) {
         try {
-            int d = Store.prefs(c).getInt(K_DESIGN, Looks.SUNRISE);
-            return Looks.valid(d) ? d : Looks.SUNRISE;
+            int d = Store.prefs(c).getInt(K_DESIGN, Looks.DEFAULT);
+            return Looks.valid(d) ? d : Looks.DEFAULT;
         } catch (RuntimeException e) {
-            return Looks.SUNRISE;
+            return Looks.DEFAULT;
         }
     }
 
@@ -58,17 +58,17 @@ final class LookStore {
     }
 
     static boolean allowed(Context c, int design) {
-        return Looks.allowed(design, Pro.has(c, DayPass.THEME_CLEAN), Pro.has(c, DayPass.THEME_TWILIGHT), kept(c));
+        return Looks.allowed(design, design != Looks.DEFAULT && Pro.has(c, Looks.item(design)), kept(c));
     }
 
     /** The theme that is shown now. Never throws. */
     static int design(Context c) {
         try {
             int d = saved(c);
-            if (d == Looks.SUNRISE) return d;
-            return Looks.effective(d, Pro.has(c, DayPass.THEME_CLEAN), Pro.has(c, DayPass.THEME_TWILIGHT), kept(c));
+            if (d == Looks.DEFAULT) return d;
+            return Looks.effective(d, Pro.has(c, Looks.item(d)), kept(c));
         } catch (RuntimeException e) {
-            return Looks.SUNRISE;
+            return Looks.DEFAULT;
         }
     }
 
@@ -128,7 +128,7 @@ final class LookStore {
     }
 
     static void choose(Context c, int design, int mode) {
-        Store.prefs(c).edit().putInt(K_DESIGN, Looks.valid(design) ? design : Looks.SUNRISE).putInt(K_MODE, Looks.mode(mode)).putBoolean(K_NEWS, false).apply();
+        Store.prefs(c).edit().putInt(K_DESIGN, Looks.valid(design) ? design : Looks.DEFAULT).putInt(K_MODE, Looks.mode(mode)).putBoolean(K_NEWS, false).apply();
         DriveJob.changedSoon(c);
     }
 
@@ -154,7 +154,7 @@ final class LookStore {
 
     /** The typeface of ordinary words in a theme, plain or a little heavier: Poppins in Sunrise, the phone's own in the others. */
     static Typeface words(int design, boolean medium) {
-        if (design == Looks.SUNRISE) {
+        if (Looks.sun(design)) {
             Typeface t = medium ? poppins : poppinsText;
             if (t != null) return t;
         }
@@ -163,13 +163,13 @@ final class LookStore {
 
     /** The heaviest of a theme, for the one name a screen is about. */
     static Typeface strong(int design) {
-        if (design == Looks.SUNRISE && poppinsBold != null) return poppinsBold;
+        if (Looks.sun(design) && poppinsBold != null) return poppinsBold;
         return Typeface.create("sans-serif-medium", Typeface.NORMAL);
     }
 
     /** The typeface of headings and large numbers in a theme: Poppins in Sunrise, the phone's own in Clean, and its light one in Twilight. */
     static Typeface head(int design) {
-        if (design == Looks.SUNRISE) return poppins != null ? poppins : Typeface.create("sans-serif-medium", Typeface.NORMAL);
+        if (Looks.sun(design)) return poppins != null ? poppins : Typeface.create("sans-serif-medium", Typeface.NORMAL);
         return Typeface.create(design == Looks.TWILIGHT ? "sans-serif-light" : "sans-serif", Typeface.NORMAL);
     }
 }

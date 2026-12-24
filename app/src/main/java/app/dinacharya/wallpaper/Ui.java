@@ -29,8 +29,8 @@ final class Ui {
     static final boolean modern = true;
 
     /** The theme in use (set by {@link #nightNow}) and its colours (set by {@link #mode(boolean)}). */
-    static int look = Looks.SUNRISE;
-    static Looks.Tok T = Looks.tok(Looks.SUNRISE, false);
+    static int look = Looks.DEFAULT;
+    static Looks.Tok T = Looks.tok(Looks.DEFAULT, false);
 
     /** The accent as a soft tint (a pill behind an accent word, an icon's disc). */
     static int ACCENT_SOFT = 0xFFF3EAD6;
@@ -167,7 +167,7 @@ final class Ui {
     static Drawable ground(Context c, boolean isNight) {
         Looks.Tok k = Looks.tok(look, isNight);
         Drawable flat = new android.graphics.drawable.ColorDrawable(k.bg);
-        if (k.glow == k.bg || look == Looks.SUNRISE) return flat;   // Sunrise and Clean are flat; Twilight has its light and rings
+        if (k.glow == k.bg || Looks.sun(look)) return flat;   // Sunrise and Clean are flat; Twilight has its light and rings
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{k.glow, DaySky.mix(k.glow, k.bg, 0.6f), k.bg});
         g.setGradientType(GradientDrawable.RADIAL_GRADIENT);
         g.setGradientCenter(0.5f, 0f);
@@ -183,13 +183,14 @@ final class Ui {
     static int dialogTheme(int design, boolean dark) {
         if (design == Looks.CLEAN) return dark ? R.style.DialogCleanDark : R.style.DialogCleanLight;
         if (design == Looks.TWILIGHT) return dark ? R.style.DialogTwilightDark : R.style.DialogTwilightLight;
+        if (design == Looks.SUMMIT) return dark ? R.style.DialogSummitDark : R.style.DialogSummitLight;
         return dark ? R.style.DialogSunriseDark : R.style.DialogSunriseLight;
     }
 
     /** Whether a dialog theme is a dark one; 0 (none given) is as the screen is. */
     static boolean dialogDark(int theme) {
-        if (theme == R.style.DialogSunriseDark || theme == R.style.DialogCleanDark || theme == R.style.DialogTwilightDark) return true;
-        if (theme == R.style.DialogSunriseLight || theme == R.style.DialogCleanLight || theme == R.style.DialogTwilightLight) return false;
+        if (theme == R.style.DialogSunriseDark || theme == R.style.DialogCleanDark || theme == R.style.DialogTwilightDark || theme == R.style.DialogSummitDark) return true;
+        if (theme == R.style.DialogSunriseLight || theme == R.style.DialogCleanLight || theme == R.style.DialogTwilightLight || theme == R.style.DialogSummitLight) return false;
         return night;
     }
 
@@ -197,6 +198,7 @@ final class Ui {
     static int screenTheme(boolean dark) {
         if (look == Looks.CLEAN) return dark ? R.style.AppCleanDark : R.style.AppCleanLight;
         if (look == Looks.TWILIGHT) return dark ? R.style.AppTwilightDark : R.style.AppTwilightLight;
+        if (look == Looks.SUMMIT) return dark ? R.style.AppSummitDark : R.style.AppSummitLight;
         return dark ? R.style.AppSunriseDark : R.style.AppSunriseLight;
     }
 
@@ -227,7 +229,7 @@ final class Ui {
     static TextView display(Context c, String text, float sp, int color) {
         TextView t = label(c, text, sp, color, false);
         t.setTypeface(head());
-        if (look == Looks.SUNRISE) t.setLetterSpacing(-0.02f);
+        if (Looks.sun(look)) t.setLetterSpacing(-0.02f);
         return t;
     }
 
@@ -332,7 +334,7 @@ final class Ui {
     }
 
     static TextView eyebrow(Context c, String text) {
-        return label(c, text, 14, look == Looks.SUNRISE ? MUTED : TEAL_DARK, true);
+        return label(c, text, 14, Looks.sun(look) ? MUTED : TEAL_DARK, true);
     }
 
     /**

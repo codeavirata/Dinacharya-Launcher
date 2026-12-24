@@ -26,7 +26,7 @@ final class Kit {
     }
 
     static boolean sunrise() {
-        return Ui.look == Looks.SUNRISE;
+        return Looks.sun(Ui.look);
     }
 
     static boolean clean() {

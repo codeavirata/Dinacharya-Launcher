@@ -908,23 +908,23 @@ final class SettingsPage extends Page {
             body.addView(box, Ui.wide(a, 20));
             return;
         }
-        if (Kit.sunrise()) {   // a navy card with a golden sun coming up in its corner
+        if (Kit.sunrise()) {   // a card with a sun coming up in its corner
             android.widget.FrameLayout sun = new android.widget.FrameLayout(a);
-            sun.setBackground(Kit.corners(a, 0xFF22345A, 28, 28, 28, 28));
+            sun.setBackground(Kit.corners(a, Looks.sunOf(Ui.look).card, 28, 28, 28, 28));
             sun.setClipToOutline(true);
             sun.setMinimumHeight(a.dp(124));
             View disc = new View(a);
-            disc.setBackground(Ui.box(a, 0xFFE6C47C, 0, 75));
+            disc.setBackground(Ui.box(a, Looks.sunOf(Ui.look).cardSun, 0, 75));
             android.widget.FrameLayout.LayoutParams dl = new android.widget.FrameLayout.LayoutParams(a.dp(150), a.dp(150), Gravity.BOTTOM | Gravity.END);
             dl.setMarginEnd(a.dp(-24));
             dl.bottomMargin = a.dp(-54);
             sun.addView(disc, dl);
             LinearLayout words = Kit.column(a);
             words.setPaddingRelative(a.dp(20), a.dp(20), a.dp(132), a.dp(20));
-            TextView t = Ui.label(a, "Dinacharya Pro", 20, 0xFFFFFFFF, true);
+            TextView t = Ui.label(a, "Dinacharya Pro", 20, Looks.sunOf(Ui.look).cardInk, true);
             t.setTypeface(LookStore.strong(Ui.look));
             words.addView(t, Ui.wide(a, 0));
-            words.addView(Ui.label(a, line, 15, 0xFFFFFFFF, false), Ui.wide(a, 0));
+            words.addView(Ui.label(a, line, 15, Looks.sunOf(Ui.look).cardInk, false), Ui.wide(a, 0));
             sun.addView(words, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             card = sun;
         } else {   // an amber card with a round star
@@ -1226,7 +1226,7 @@ final class SettingsPage extends Page {
                         + "Set it up: open the Backup tab.",
                 "Open", () -> a.go(MainActivity.TAB_BACKUP));
         no = topic(card, parts, no, "Look, theme and language",
-                "Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "
+                "Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "
                         + "Set it up: Settings > Appearance, and Settings > Language.",
                 "Appearance", () -> show(LOOK),
                 "Language", () -> LanguageDialog.show(a, Ui.dialogTheme()));

@@ -17,7 +17,7 @@ public class LooksTest {
     }
 
     public static void main(String[] a) {
-        ok("three themes and three modes, each with its words", Looks.COUNT == 3 && Looks.NAMES.length == 3 && Looks.ABOUT.length == 3 && Looks.MODES.length == 3);
+        ok("four themes and three modes, each with its words", Looks.COUNT == 4 && Looks.NAMES.length == 4 && Looks.ABOUT.length == 4 && Looks.ORDER.length == 4 && Looks.MODES.length == 3);
         for (int d = 0; d < Looks.COUNT; d++) for (int m = 0; m < 2; m++) {
             Looks.Tok t = Looks.tok(d, m == 1);
             String w = Looks.NAMES[d] + (m == 1 ? " dark: " : " light: ");
@@ -46,26 +46,51 @@ public class LooksTest {
             }
         }
         // the home screen of Sunrise is written on the land, and its alarm on a morning sky
-        reads("Sunrise home: words on the land by day", 0xFFD5DDE9, LookScene_land(false), 7);
-        reads("Sunrise home: words on the land by night", 0xFFD5DDE9, LookScene_land(true), 7);
-        reads("Sunrise home: the time left on the land", 0xFFE3C27E, LookScene_land(false), 4.5);
-        for (int sky : new int[]{0xFFF1DFB2, 0xFFD3DAE4, 0xFFA3B5CF, 0xFF9FB1CB}) reads("Sunrise alarm: words anywhere on the morning sky", 0xFF14213A, sky, 4.5);
+        reads("Sunrise home: words on the land by day", 0xFFFFE0D2, LookScene_land(false), 7);
+        reads("Sunrise home: words on the land by night", 0xFFFFE0D2, LookScene_land(true), 7);
+        reads("Sunrise home: the time left on the land", 0xFFFFC48A, LookScene_land(false), 4.5);
+        for (int sky : new int[]{0xFFFFD479, 0xFFFFBC80, 0xFFFAA388, 0xFFF6A27F, 0xFFF19678, 0xFFEB8A72}) reads("Sunrise alarm: words anywhere on the morning sky", 0xFF3A1D33, sky, 4.5);
 
-        ok("Sunrise is free", Looks.allowed(Looks.SUNRISE, false, false, false));
-        ok("Clean and Twilight need Pro", !Looks.allowed(Looks.CLEAN, false, true, true) && !Looks.allowed(Looks.TWILIGHT, true, false, false)
-                && Looks.allowed(Looks.CLEAN, true, false, false) && Looks.allowed(Looks.TWILIGHT, false, true, false));
-        ok("someone from before the themes keeps Twilight without Pro", Looks.allowed(Looks.TWILIGHT, false, false, true));
-        ok("a choice that is not open shows the free theme, and is not forgotten", Looks.effective(Looks.CLEAN, false, false, false) == Looks.SUNRISE
-                && Looks.effective(Looks.CLEAN, true, false, false) == Looks.CLEAN);
-        ok("or Twilight for someone who keeps it", Looks.effective(Looks.CLEAN, false, false, true) == Looks.TWILIGHT);
-        ok("a number that is no theme is Sunrise", Looks.effective(9, true, true, false) == Looks.SUNRISE && Looks.effective(-1, true, true, false) == Looks.SUNRISE
-                && !Looks.valid(3) && Looks.tok(9, false) == Looks.tok(Looks.SUNRISE, false));
+        Looks.Sun f = Looks.sunOf(Looks.SUMMIT), w0 = Looks.sunOf(Looks.SUNRISE);
+        for (int land : new int[]{0xFF1F3050, 0xFF101A2E}) {
+            reads("Summit home: words on the land", f.landInk, land, 7);
+            reads("Summit home: quiet words on the land", f.landMuted, land, 7);
+            reads("Summit home: the time left on the land", f.landAccent, land, 4.5);
+        }
+        for (int sky : new int[]{0xFFF1DFB2, 0xFFD3DAE4, 0xFFA3B5CF, 0xFF9FB1CB}) reads("Summit alarm: words anywhere on the sky", f.ink, sky, 4.5);
+        for (Looks.Sun s : new Looks.Sun[]{f, w0}) {
+            reads("words on the sun", s.ink, s.disc, 7);
+            reads("words on the Start button by day", s.ink, s.start, 7);
+            reads("words on the Start button by night", s.ink, s.startNight, 7);
+            reads("words on the Pro card", s.cardInk, s.card, 4.5);
+            reads("words on the slot going on by day", s.onRow, s.row, 7);
+            reads("words on the slot going on by night", s.ink, s.rowNight, 7);
+        }
+        ok("Summit has the shapes of Sunrise, the others do not", Looks.sun(Looks.SUMMIT) && Looks.sun(Looks.SUNRISE) && !Looks.sun(Looks.CLEAN) && !Looks.sun(Looks.TWILIGHT));
+        ok("a new install starts with Clean, which is shown first", Looks.DEFAULT == Looks.CLEAN && Looks.ORDER[0] == Looks.CLEAN);
+        ok("the numbers that are kept never change", Looks.SUNRISE == 0 && Looks.CLEAN == 1 && Looks.TWILIGHT == 2 && Looks.SUMMIT == 3);
+        int seen = 0;
+        for (int d : Looks.ORDER) seen |= 1 << d;
+        ok("every theme is shown once", seen == 15);
+
+        ok("only Clean is free", Looks.allowed(Looks.CLEAN, false, false) && !Looks.allowed(Looks.SUNRISE, false, false)
+                && !Looks.allowed(Looks.SUMMIT, false, false) && !Looks.allowed(Looks.TWILIGHT, false, false));
+        ok("Pro opens the others", Looks.allowed(Looks.SUNRISE, true, false) && Looks.allowed(Looks.SUMMIT, true, false) && Looks.allowed(Looks.TWILIGHT, true, false));
+        ok("someone from before the themes keeps Twilight without Pro, and only that", Looks.allowed(Looks.TWILIGHT, false, true)
+                && !Looks.allowed(Looks.SUNRISE, false, true) && !Looks.allowed(Looks.SUMMIT, false, true));
+        ok("each theme but the free one has its own item of Pro", Looks.item(Looks.CLEAN) == DayPass.NONE && Looks.item(Looks.SUNRISE) == DayPass.THEME_SUNRISE
+                && Looks.item(Looks.SUMMIT) == DayPass.THEME_SUMMIT && Looks.item(Looks.TWILIGHT) == DayPass.THEME_TWILIGHT && DayPass.has(DayPass.ALL, DayPass.THEME_SUNRISE));
+        ok("a choice that is not open shows the free theme, and is not forgotten", Looks.effective(Looks.SUMMIT, false, false) == Looks.CLEAN
+                && Looks.effective(Looks.SUNRISE, false, false) == Looks.CLEAN && Looks.effective(Looks.SUMMIT, true, false) == Looks.SUMMIT);
+        ok("or Twilight for someone who keeps it", Looks.effective(Looks.SUMMIT, false, true) == Looks.TWILIGHT);
+        ok("a number that is no theme is Clean", Looks.effective(9, true, false) == Looks.CLEAN && Looks.effective(-1, true, false) == Looks.CLEAN
+                && !Looks.valid(4) && Looks.tok(9, false) == Looks.tok(Looks.CLEAN, false));
         ok("auto follows the phone, light and dark do not", Looks.dark(Looks.AUTO, true) && !Looks.dark(Looks.AUTO, false) && !Looks.dark(Looks.LIGHT, true)
                 && Looks.dark(Looks.DARK, false) && Looks.mode(7) == Looks.AUTO);
         ok("the light or dark someone had is kept", Looks.modeFromOld(0) == Looks.DARK && Looks.modeFromOld(1) == Looks.LIGHT && Looks.modeFromOld(3) == Looks.LIGHT
                 && Looks.modeFromOld(2) == Looks.AUTO && Looks.modeFromOld(4) == Looks.AUTO && Looks.modeFromOld(-5) == Looks.AUTO);
         boolean trip = true;
-        for (int d = 0; d < 3; d++) for (int m = 0; m < 3; m++) for (int k = 0; k < 2; k++) {
+        for (int d = 0; d < 4; d++) for (int m = 0; m < 3; m++) for (int k = 0; k < 2; k++) {
             int[] b = Looks.fromBackup(Looks.backup(d, m, k == 1));
             trip &= b != null && b[0] == d && b[1] == m && b[2] == k;
         }
@@ -78,11 +103,11 @@ public class LooksTest {
         ok("Auto is dark from an hour before bedtime, through Sleep and past midnight", Looks.evening(true, 1230, 1290) && Looks.evening(true, 22 * 60 + 33, 1290) && Looks.evening(true, 1440 + 180, 1290));
         ok("a day without Sleep has no evening", !Looks.evening(false, 1439, 1290));
         ok("Light and Dark do not follow the phone or the evening", !Looks.dark(Looks.LIGHT, true) && Looks.dark(Looks.DARK, false) && Looks.dark(Looks.AUTO, true) && !Looks.dark(Looks.AUTO, false));
-        ok("the Pro items of the themes have names", DayPass.name(DayPass.THEME_CLEAN).equals("the Clean theme") && DayPass.name(DayPass.THEME_TWILIGHT).equals("the Twilight theme")
-                && DayPass.area(DayPass.THEME_CLEAN) == DayPass.AREA_LOOKS && !PassReset.needsReset(DayPass.THEME_CLEAN) && !PassReset.needsReset(DayPass.THEME_TWILIGHT));
+        ok("the Pro items of the themes have names", DayPass.name(DayPass.THEME_SUMMIT).equals("the Summit theme") && DayPass.name(DayPass.THEME_TWILIGHT).equals("the Twilight theme")
+                && DayPass.area(DayPass.THEME_SUMMIT) == DayPass.AREA_LOOKS && !PassReset.needsReset(DayPass.THEME_SUMMIT) && !PassReset.needsReset(DayPass.THEME_TWILIGHT));
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
     }
 
     /** The nearest hill, as in LookScene.hills. */
-    static int LookScene_land(boolean dark) { return dark ? 0xFF101A2E : 0xFF1F3050; }
+    static int LookScene_land(boolean dark) { return dark ? 0xFF2A1026 : 0xFF5B2A4B; }
 }

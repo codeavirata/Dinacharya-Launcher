@@ -28,8 +28,8 @@ public final class DayPass {
             LOOK_SUNSET = 12, LOOK_OCEAN = 13, LOOK_GRAPHITE = 14,
             ANALYSIS = 15,
             DAY_SKY = 16, DAY_SCENIC = 17,
-            THEME_CLEAN = 18, THEME_TWILIGHT = 19;
-    public static final int FIRST = REPORT_DAYS, LAST = THEME_TWILIGHT;
+            THEME_SUMMIT = 18, THEME_TWILIGHT = 19, THEME_SUNRISE = 20;
+    public static final int FIRST = REPORT_DAYS, LAST = THEME_SUNRISE;
     /** How many videos earn a pass. */
     public static final int VIDEOS = 3;
     /** The groups of items, as the Pro screen lists them. */
@@ -71,8 +71,9 @@ public final class DayPass {
             "the deeper analysis in Insights",
             "the Day sky background",
             "the Scenic background",
-            "the Clean theme",
+            "the Summit theme",
             "the Twilight theme",
+            "the Sunrise theme",
     };
     private static final String[] TITLE = {
             "",
@@ -93,13 +94,14 @@ public final class DayPass {
             "Insights: slot analysis, habits, phone use in slots",
             "Looks: Day sky background",
             "Looks: Scenic background",
-            "Looks: Clean theme",
+            "Looks: Summit theme",
             "Looks: Twilight theme",
+            "Looks: Sunrise theme",
     };
     private static final String[] SHORT = {
             "", "Saved days", "Week view", "More paused apps", "Strict pauses", "Daily limits", "Playful pauses",
             "More locks", "More locked apps", "Strict locks", "Routines", "Goals", "Sunset look", "Ocean look", "Graphite look",
-            "Deeper analysis", "Day sky background", "Scenic background", "Clean theme", "Twilight theme",
+            "Deeper analysis", "Day sky background", "Scenic background", "Summit theme", "Twilight theme", "Sunrise theme",
     };
     private static final String[] AREA_NAME = {"Insights", "Pauses", "Locks", "Routines", "Goals", "Looks"};
 

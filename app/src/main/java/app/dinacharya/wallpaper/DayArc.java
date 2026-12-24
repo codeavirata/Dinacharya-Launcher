@@ -50,16 +50,17 @@ final class DayArc extends FrameLayout {
 
     @Override
     protected void onDraw(Canvas c) {
+        final Looks.Sun s = Looks.sunOf(Ui.look);
         float r = radius(getWidth());
         float cx = getWidth() / 2f, cy = r + 22 * dp;
         box.set(cx - r, cy - r, cx + r, cy + r);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeWidth(10 * dp);
-        p.setColor(Ui.night ? 0xFF33425F : 0xFFD3DBE7);
+        p.setColor(Ui.night ? s.arcNight : s.arc);
         c.drawArc(box, 180f, 180f, false, p);
         if (at > 0.005f) {
-            p.setColor(Ui.night ? 0xFFE3C27E : 0xFFB98A2F);
+            p.setColor(Ui.night ? s.goneNight : s.gone);
             c.drawArc(box, 180f, 180f * at, false, p);
         }
         double a = Math.PI * (1 - at);
@@ -67,7 +68,7 @@ final class DayArc extends FrameLayout {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Ui.T.bg);
         c.drawCircle(x, y, 25 * dp, p);
-        p.setColor(0xFFE6C47C);
+        p.setColor(s.arcSun);
         c.drawCircle(x, y, 19 * dp, p);
     }
 }

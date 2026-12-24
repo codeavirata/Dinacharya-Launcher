@@ -38,7 +38,7 @@ final class DaySky {
             "Mountains, forest and a lake, with your slots on frosted cards.",
             "A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.",
             "Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.",
-            "Goes with the theme of the app: Sunrise, Clean or Twilight.",
+            "Goes with the theme of the app: Clean, Sunrise, Summit or Twilight.",
     };
 
     /** The width of the design, and the scale every size in this class is in. */
