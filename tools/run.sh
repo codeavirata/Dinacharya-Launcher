@@ -13,17 +13,19 @@ printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><float
 # w HHMM word degrees design mode look name
 w() { at $1; sky $2 $3; home $4 $5 $6; shot $7 1; }
 K() { echo "<int name=\"look_colour_$1\" value=\"$2\" />"; }
-at 1150; sky fair 21
-for k in 1 2 3 4 5 6 7; do home 1 1 5 "$(K 1 $k)"; shot c${k}_l 1; done
-for k in 3 4 5 7; do home 1 2 5 "$(K 1 $k)"; shot c${k}_d 1; done
-for k in 0 3 4 5 6; do home 2 1 5 "$(K 2 $k)"; shot t${k}_l 1; done
-home 2 2 5 "$(K 2 4)"; shot t4_d 1
-tour() { go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot $1_home 1; find_tap Routine; sleep 3; shot $1_routine 1; find_tap Insights; sleep 3; shot $1_insights 1; adb shell input tap 960 2070; sleep 3; shot $1_settings 1; go AlarmActivity $A; sleep 4; shot $1_alarm 1; }
-prefs "$base$(T 1 1 "$(D 5)$(K 1 4)")"; tour m
-prefs "$base$(T 2 1 "$(D 5)$(K 2 3)")"; tour p
-prefs "$base$(T 1 2 "$(D 5)$(K 1 5)")"; tour o
-# the circles, by hand
+K() { echo "<int name=\"look_colour_$1\" value=\"$2\" />"; }
+N=$(ls -d /opt/hostedtoolcache/node/2[2-9]*/x64/bin/node 2>/dev/null | tail -1); [ -z "$N" ] && N=$(which node); echo "@@NOTE node $N $($N -v)"
+$N tools/circled.mjs > /tmp/circled.log 2>&1 & sleep 5; . /tmp/circle.env; echo "@@NOTE circle $CODE"
+circ() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>$1</map>" > ci.xml; adb push ci.xml /data/local/tmp/ci.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/circle.xml' < /data/local/tmp/ci.xml"; }
+inn() { circ "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"; }
+open_() { go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open circle; sleep 5; }
+at 1200; sky none 0
+prefs "$base$(T 1 1 "$(D 5)")"; circ ""; open_; shot in1 1; up 900; shot in2 1
+prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; shot list 1; find_tap "UPSC 2027 friends"; sleep 5; shot rank 1; up 700; shot rank2 1; find_tap Members; sleep 2; shot mem 1; up 1200; shot mem2 1; find_tap "What I share"; sleep 2; shot share 1; find_tap "Pause sharing for today"; sleep 5; shot share2 1; find_tap "Share again today"; sleep 4; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
+adb shell am start -W -a android.intent.action.VIEW -d "dinacharya://circle/$CODE" $P | grep -i error; sleep 5; shot link 1; find_tap Join; sleep 6; shot joined 1; adb shell input keyevent 4; sleep 2
+go MainActivity; find_tap Home; sleep 4; shot home 1; up 700; shot home2 1; find_tap Settings; sleep 3; shot set 1; find_tap Backup; sleep 3; shot back 1; adb shell input keyevent 4; sleep 2; shot back2 1
 free="$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')"
-prefs "$free$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open look; sleep 3; up 1000; shot a1 1; find_tap "Teal"; sleep 4; shot a2 1; find_tap "Maroon"; sleep 3; shot a3 1; adb shell input keyevent 4; sleep 1; go LauncherActivity; sleep 3; shot a4 1
-prefs "$free$(T 1 1 "$(D 5)")<string name=\"app_mode\">simple</string>"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 2; adb shell input tap 900 2070; sleep 3; shot a5 1; find_tap "Theme colour"; sleep 3; shot a6 1
-adb shell "run-as $P cat files/problems.log" | cut -c1-900 | grep -v "consent\|gms\|android\." | head -20 | sed 's/^/@@NOTE /'
+prefs "$free$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; open_; up 900; find_tap "Create a circle"; sleep 3; shot make 1; adb shell input text "Mornings"; find_tap Create; sleep 5; shot pro 1
+for x in "2 1 t" "0 1 s" "3 2 m" "1 2 cd"; do set -- $x; prefs "$base$(T $1 $2 "$(D 5)")"; inn; open_; shot $3_list 1; find_tap "UPSC 2027 friends"; sleep 5; shot $3_rank 1; find_tap Members; sleep 2; shot $3_mem 1; adb shell input keyevent 4; sleep 1; done
+sed 's/^/@@NOTE srv /' /tmp/circled.log | sort | uniq -c | head -30
+adb shell "run-as $P cat files/problems.log" | cut -c1-900 | grep -v "consent\|gms\|android\." | head -20 | sed 's/^/@@NOTE /' 
