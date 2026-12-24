@@ -17,6 +17,8 @@ adb shell pm clear $P >/dev/null; go WelcomeActivity; sleep 5; shot n1 1; find_t
 find_tap "Use Clean"; sleep 3; shot n3 1; pfd=$(adb shell "run-as $P cat shared_prefs/dinacharya.xml" | grep -o 'name="look_[a-z]*"[^/]*' | tr '\n' ';'); echo "@@NOTE saved $pfd"
 adb shell pm clear $P >/dev/null; prefs "$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')$(T 1 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go ThemeActivity; sleep 4; shot c1 1
 for k in 2 3 4; do adb shell input swipe 850 900 200 900 250; sleep 2; shot c$k 1; done
+find_tap "Get Pro to use Twilight"; sleep 3; shot c5 1; adb shell input keyevent 4
+prefs "$(echo "$base" | sed 's/<boolean name="pro_owned"[^>]*>//')$(T 0 1 "$(D 5)")"; adb shell "run-as $P rm -f shared_prefs/pro.xml"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot free_sun 1
 w 1150 clear 21 0 1 5 s_h1
 w 1930 clear 14 0 2 5 s_h2
 w 1720 clear 19 3 1 5 m_h1
