@@ -19,6 +19,7 @@ $N tools/circled.mjs > /tmp/circled.log 2>&1 & sleep 5; . /tmp/circle.env; echo 
 circ() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>$1</map>" > ci.xml; adb push ci.xml /data/local/tmp/ci.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/circle.xml' < /data/local/tmp/ci.xml"; }
 inn() { circ "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"; }
 open_() { go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open circle; sleep 5; }
-at 1200; sky none 0
-for l in ar; do lang $l; prefs "$base$(T 1 1 "$(D 5)")"; inn; prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; shot ${l}_list 1; find_tap "UPSC 2027 friends"; sleep 5; shot ${l}_rank 1; X=780; [ $l = ar ] && X=300; adb shell input tap $X 440; sleep 2; shot ${l}_mem 1; done
-adb shell dumpsys jobscheduler 2>/dev/null | grep -E "JOB #.*dinacharya" | sed 's/^/@@NOTE job /' 
+sky none 0; adb shell settings put global auto_time 1; adb shell "date $(date -u +%m%d%H%M%Y.%S)"; adb shell date | sed 's/^/@@NOTE date /'
+lang en; prefs "$base$(T 1 1 "$(D 5)")"; circ "<string name=\"session\">$(printf 'a%.0s' $(seq 64))</string><string name=\"name\">Asg</string>"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity --es open circle; sleep 10; shot live1 1; up 900; shot live2 1
+adb shell "run-as $P cat shared_prefs/circle.xml" | sed 's/^/@@NOTE prefs /'
+adb shell am start -a android.intent.action.VIEW -d "https://dinacharya-invites.codeavirata.workers.dev/c/ABCD2345"; sleep 14; shot web 1 
