@@ -1175,8 +1175,8 @@ final class RoutinePage extends Page {
             LinearLayout line = new LinearLayout(a);
             line.setOrientation(LinearLayout.HORIZONTAL);
             final boolean sun = Kit.sunrise();
-            int ground = !on ? Looks.ground(Ui.look, Ui.night, type) : sun ? (Ui.night ? 0xFFE9EDF4 : 0xFF1F3050) : Looks.strong(Ui.look, Ui.night, type);
-            int ink = !on ? Looks.words(Ui.look, Ui.night, type) : sun ? (Ui.night ? 0xFF14213A : 0xFFFFFFFF) : Ui.night ? 0xFF111318 : 0xFFFFFFFF;
+            int ground = !on ? Looks.ground(Ui.look, Ui.night, type) : sun ? (Ui.night ? Looks.sunOf(Ui.look).rowNight : Looks.sunOf(Ui.look).row) : Looks.strong(Ui.look, Ui.night, type);
+            int ink = !on ? Looks.words(Ui.look, Ui.night, type) : sun ? (Ui.night ? Looks.sunOf(Ui.look).ink : Looks.sunOf(Ui.look).onRow) : Ui.night ? 0xFF111318 : 0xFFFFFFFF;
             final TextView time = label("", 13, Ui.MUTED, false);
             time.setGravity(Gravity.END);
             time.setPadding(0, dp(9), 0, 0);

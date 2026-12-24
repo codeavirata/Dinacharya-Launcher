@@ -658,7 +658,7 @@ public class MainActivity extends LangActivity {
         try {
             new DBuilder(this)
                     .setTitle("New themes")
-                    .setMessage("Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. "
+                    .setMessage("Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. You are on Twilight, and it stays free for you. "
                             + "Your home screen keeps the look you chose; it can also go with the theme.")
                     .setPositiveButton("See the themes", (d, w) -> startActivity(new Intent(this, ThemeActivity.class)))
                     .setNegativeButton("Not now", null)
@@ -793,7 +793,7 @@ public class MainActivity extends LangActivity {
     private android.graphics.drawable.Drawable navGround() {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setColor(Ui.BAR);
-        float r = Ui.look == Looks.SUNRISE ? dp(36) : Ui.look == Looks.TWILIGHT ? dp(28) : 0f;
+        float r = Kit.sunrise() ? dp(36) : Ui.look == Looks.TWILIGHT ? dp(28) : 0f;
         g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         return g;
     }
@@ -802,7 +802,7 @@ public class MainActivity extends LangActivity {
     private android.graphics.drawable.Drawable tabGround() {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setColor(Ui.T.tab);
-        float r = Ui.look == Looks.SUNRISE ? dp(17) : dp(16), foot = Ui.look == Looks.SUNRISE ? dp(6) : r;
+        float r = Kit.sunrise() ? dp(17) : dp(16), foot = Kit.sunrise() ? dp(6) : r;
         g.setCornerRadii(new float[]{r, r, r, r, foot, foot, foot, foot});
         return g;
     }
@@ -850,11 +850,11 @@ public class MainActivity extends LangActivity {
         @Override
         protected void onDraw(android.graphics.Canvas c) {
             float dp = getResources().getDisplayMetrics().density, x = getWidth() / 2f, y = Math.max(0, top) + 54 * dp;
-            p.setColor(DaySky.alpha(0xFFE6C47C, Ui.night ? 0.10f : 0.18f));
+            p.setColor(DaySky.alpha(Looks.sunOf(Ui.look).disc, Ui.night ? 0.10f : 0.18f));
             c.drawCircle(x, y, 240 * dp, p);
-            p.setColor(DaySky.alpha(0xFFE6C47C, Ui.night ? 0.16f : 0.35f));
+            p.setColor(DaySky.alpha(Looks.sunOf(Ui.look).disc, Ui.night ? 0.16f : 0.35f));
             c.drawCircle(x, y, 190 * dp, p);
-            p.setColor(0xFFE6C47C);
+            p.setColor(Looks.sunOf(Ui.look).disc);
             c.drawCircle(x, y, 150 * dp, p);
         }
     }

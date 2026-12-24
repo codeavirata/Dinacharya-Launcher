@@ -61,7 +61,7 @@ final class LookBackdrop extends Drawable {
         c.clipRect(getBounds());
         c.translate(getBounds().left - dx, getBounds().top - dy);
         c.scale(k, k);
-        if (bright && design == Looks.SUNRISE) scene.morning(c, DaySky.W, h / k, dark);
+        if (bright && Looks.sun(design)) scene.morning(c, DaySky.W, h / k, design == Looks.SUMMIT, dark);
         else if (blue && design == Looks.TWILIGHT) scene.night(c, DaySky.W, h / k, dark);
         else scene.draw(c, DaySky.W, h / k, design, dark, 0f, 0f);
         c.restoreToCount(save);

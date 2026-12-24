@@ -40,7 +40,7 @@ final class LookSketch {
             box(c, p, r, 94f, y + 27f, 230f - i * 22f, y + 37f, 5f, t.ink);
             box(c, p, r, 94f, y + 48f, 320f - i * 30f, y + 55f, 3.5f, DaySky.alpha(t.muted, 0.6f));
         }
-        float top = hh - 84f, round = design == Looks.SUNRISE ? 32f : design == Looks.TWILIGHT ? 28f : 0f;
+        float top = hh - 84f, round = Looks.sun(design) ? 32f : design == Looks.TWILIGHT ? 28f : 0f;
         box(c, p, r, 0f, top, 390f, hh + 40f, round, t.bar);
         for (int i = 0; i < 3; i++) {
             float cx = 75f + i * 120f;
