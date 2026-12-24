@@ -1942,3 +1942,25 @@ Android 8.0 or newer.
 **1.0, build 31:** the settings are sorted into categories in Settings, with nothing removed. **General** has Language, Take the tour and Check phone settings. **Home screen** has Home app, Swipes, App list, Hidden apps and Home screen look. **Focus and locks** has Focus (the pauses), Locked apps and Phone use in slots. **Alarms and phone** has Alarms and Permissions. Each line opens its page with its card open, and on every settings page only one card is open at a time: opening one closes the other. The strong lock is now a switch inside the Locked apps card, next to the locks it makes hold everywhere (a group's own *strict* choice is separate: it only decides whether that lock can be broken). Removed as duplicates: the second Language, Take the tour and Check phone settings lines that were inside the old Home screen page, and the button that sent you from the home settings to the look page (Home screen look is in the Settings list).
 
 **1.0, build 30:** the app's Google Play package name (`applicationId`) is now `app.dinacharya.launcher` (the code keeps its folders and `namespace`). The report-sharing provider uses the new name too, so the new app installs beside an older build. Nothing else changed.
+
+## Circle (branch `circle`)
+
+Small groups ranked by the week's average of the app's daily score. Part 1: sign-in, circles, sharing, ranking. Later parts: live study; mentor and
+monitor; challenges and awards.
+
+- **Screens:** `CirclePage` (the tab), `CircleActivity` (ranking, members, what I share), `CircleKit` (their small parts), `CircleLinkActivity`
+  (`dinacharya://circle/CODE`, which the page `/c/CODE` of the server opens). A card on Home once the person is in a circle. Not in Minimalist only.
+- **Tabs:** Home, Routine, Circle, Insights, Settings. Backup is a page of Settings; Minimalist only keeps it on its bar (`AppMode`).
+- **Numbers:** `CircleClient.Day.of(report)` reads the score, its plan and focus parts and the minutes of study slots. `CircleStore` sends the last days
+  again each time (when the app opens, every four hours, after a day closes), so a day that could not be sent is made up later.
+- **Ranking:** the average of the daily scores since Monday or since joining. A finished day without numbers is 0; a day off or a paused day does not count.
+- **Server:** `server/src/circle.js` on the same Worker and D1. Tables are made by the deploy workflow (`schema.sql`).
+- **Sign-in:** the app asks Google for a token with the profile scope only and shows it to the server, which asks Google whose it is and accepts it only
+  when it was made for our Google Cloud project. Nothing new is needed in Google Cloud beyond the Android client that Backup uses, but its **project
+  number** must be in `server/wrangler.toml` (`GOOGLE_PROJECT`). The value there now is the Firebase project's number; if the Android client is in another
+  project, put that number instead (or both, with a comma).
+- **Limits:** without Pro one circle, and 10 people in a circle you make; with Pro 10 circles and 50 people. The app says whether it has Pro and the server
+  believes it, so this is a limit for honest phones.
+
+**Before it goes live:** 1) the project number, 2) `docs/privacy.html`, `docs/terms.html` and `docs/circle-delete.html` on the website, 3) "Deploy invite
+server" from this branch, 4) the Play forms (`store/data-safety-and-declarations.md`, "Circle").
