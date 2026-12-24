@@ -36,7 +36,8 @@ final class ColourCard {
             }
             row.addView(cell(design, i, i == now), new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         }
-        TextView note = Ui.label(a, "Colours the buttons, the tabs and the slot you are in, in the app and on the home screen of your theme.", 13, Ui.MUTED, false);
+        TextView note = Ui.label(a, a.simpleMode() ? "Colours the buttons and the tabs of the app."
+                : "Colours the buttons, the tabs and the slot you are in, in the app and on the home screen of your theme.", 13, Ui.MUTED, false);
         box.addView(note, Ui.wide(a, 10));
     }
 
