@@ -188,7 +188,7 @@ final class SkyScene {
         }
 
         // a few thin clouds, lit from the sun
-        int lit = DaySky.alpha(DaySky.mix(sun, 0xFFFFFFFF, 0.5f), 0.7f);
+        int lit = DaySky.alpha(DaySky.mix(sun, 0xFFFFFFFF, 0.5f), n == null ? 0.7f : 0.7f - 0.55f * n.night);
         int under = DaySky.alpha(DaySky.mix(hor, 0xFFFF9A7A, 0.5f), 0.5f);
         cloud(c, 90, 46, 72, 7, lit, 1f);
         cloud(c, 104, 52, 56, 5, under, 1f);
@@ -209,7 +209,10 @@ final class SkyScene {
         p.setShader(new RadialGradient(sx, sy, 240f, DaySky.alpha(sun, litA), DaySky.alpha(sun, 0f), Shader.TileMode.CLAMP));
         c.drawPath(path, p);
         p.setShader(null);
-        int snow = DaySky.alpha(DaySky.mix(sun, 0xFFFFFFFF, 0.5f), 0.92f);
+        int snow = DaySky.mix(sun, 0xFFFFFFFF, 0.5f);
+        // the snow on the peaks stands behind the date: in the dark it is as dim as the night, so the white words read on it
+        if (n != null) snow = DaySky.mix(snow, 0xFF3E4C68, n.night);
+        snow = DaySky.alpha(snow, 0.92f);
         p.setColor(snow);
         shape("M122 120 L110 137 L117 133 L122 141 L128 133 L135 137Z M276 110 L263 128 L270 124 L276 133 L283 124 L290 128Z M100 138 L94 148 L98 145 L100 150 L104 145 L108 148Z");
         c.drawPath(path, p);

@@ -481,7 +481,8 @@ public class LauncherActivity extends LangActivity {
     /** Status and navigation bar icons that read against what is behind them: the poster, or the list's own colour. */
     private void updateBars() {
         boolean darkIcons = overlayKind == NONE ? (posterView == null || !posterView.isNight()) : !th.dark;
-        Insets.bars(this, darkIcons && !(overlayKind == NONE && posterView != null && posterView.nightSky()), darkIcons);
+        boolean open = overlayKind == NONE && posterView != null;
+        Insets.bars(this, darkIcons && !(open && posterView.nightSky()), darkIcons && !(open && posterView.nightLand()));
         // the sleep screen has a line of its own where the button stands: the button then stands over it
         if (home == null) return;
         if (posterView != null && posterView.sleeping()) home.setTranslationY(-dp(44));
