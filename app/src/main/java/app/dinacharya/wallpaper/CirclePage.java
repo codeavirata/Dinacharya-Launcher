@@ -174,7 +174,10 @@ final class CirclePage extends Page {
 
     private void create() {
         CircleKit.type(a, "Create a circle", null, "Name of the circle", "", 40, false, "Create", name -> {
-            if (name.isEmpty()) return;
+            if (name.isEmpty()) {
+                a.toastText("Type a name for the circle.");
+                return;
+            }
             CircleStore.ask(a, api -> api.call("create", "name", name, "pro", CircleKit.pro(a)), r -> {
                 if (r.ok) {
                     reload();
