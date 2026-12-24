@@ -92,7 +92,7 @@ public class WalkStepsTest {
         // every place a step points at is marked by the screen that has it
         String home_ = read("HomePage.java"), routine = read("RoutinePage.java"), insights = read("InsightsPage.java"),
                 backup = read("BackupPage.java"), settings = read("SettingsPage.java"), launcher = read("LauncherActivity.java");
-        String[] byTab = {home_, routine, insights, backup, settings};
+        String[] byTab = {home_, routine, read("CirclePage.java"), insights, backup, settings};
         boolean marked = true;
         for (int i = 0; i < n; i++) {
             WalkSteps.Step s = WalkSteps.at(i);
