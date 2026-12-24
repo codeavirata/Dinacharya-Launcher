@@ -42,7 +42,7 @@ public class DriveJob extends JobService {
         }
     }
 
-    private static final int SOON_ID = 4101;
+    private static final int SOON_ID = 4102;   // 4101 is HealthJob's: with the same number this one was never set
 
     /**
      * Something worth keeping changed (a routine, a to-do, a setting): back up in a couple of minutes, once, when the phone is online.
