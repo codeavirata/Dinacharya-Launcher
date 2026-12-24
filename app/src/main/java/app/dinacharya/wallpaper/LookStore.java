@@ -58,15 +58,15 @@ final class LookStore {
     }
 
     static boolean allowed(Context c, int design) {
-        return Looks.allowed(design, Pro.has(c, DayPass.THEME_SUMMIT), Pro.has(c, DayPass.THEME_TWILIGHT), kept(c));
+        return Looks.allowed(design, design != Looks.DEFAULT && Pro.has(c, Looks.item(design)), kept(c));
     }
 
     /** The theme that is shown now. Never throws. */
     static int design(Context c) {
         try {
             int d = saved(c);
-            if (d == Looks.CLEAN || d == Looks.SUNRISE) return d;
-            return Looks.effective(d, Pro.has(c, DayPass.THEME_SUMMIT), Pro.has(c, DayPass.THEME_TWILIGHT), kept(c));
+            if (d == Looks.DEFAULT) return d;
+            return Looks.effective(d, Pro.has(c, Looks.item(d)), kept(c));
         } catch (RuntimeException e) {
             return Looks.DEFAULT;
         }

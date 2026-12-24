@@ -251,7 +251,7 @@ public class ThemeActivity extends LangActivity {
 
     // whole sentences, so that each can be said properly in every language
     private static final String[] USE = {"Use Sunrise", "Use Clean", "Use Twilight", "Use Summit"};
-    private static final String[] BUY = {"Use Sunrise", "Use Clean", "Get Pro to use Twilight", "Get Pro to use Summit"};
+    private static final String[] BUY = {"Get Pro to use Sunrise", "Use Clean", "Get Pro to use Twilight", "Get Pro to use Summit"};
     private static final String[] WHAT = {"The Sunrise theme", "The Clean theme", "The Twilight theme", "The Summit theme"};
 
     private View arrow(int icon, String said, boolean left, View.OnClickListener click) {
@@ -281,7 +281,7 @@ public class ThemeActivity extends LangActivity {
         try {
             if (!LookStore.allowed(this, design)) {
                 final int asked = design;
-                ProPrompt.show(this, asked == Looks.SUMMIT ? DayPass.THEME_SUMMIT : DayPass.THEME_TWILIGHT, WHAT[asked], Ui.dialogTheme(), () -> {
+                ProPrompt.show(this, Looks.item(asked), WHAT[asked], Ui.dialogTheme(), () -> {
                     if (!isFinishing() && design == asked && LookStore.allowed(this, asked)) apply();
                 });
                 return;

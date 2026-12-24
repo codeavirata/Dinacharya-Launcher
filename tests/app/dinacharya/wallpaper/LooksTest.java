@@ -73,14 +73,17 @@ public class LooksTest {
         for (int d : Looks.ORDER) seen |= 1 << d;
         ok("every theme is shown once", seen == 15);
 
-        ok("Clean and Sunrise are free", Looks.allowed(Looks.CLEAN, false, false, false) && Looks.allowed(Looks.SUNRISE, false, false, false));
-        ok("Summit and Twilight need Pro", !Looks.allowed(Looks.SUMMIT, false, true, true) && !Looks.allowed(Looks.TWILIGHT, true, false, false)
-                && Looks.allowed(Looks.SUMMIT, true, false, false) && Looks.allowed(Looks.TWILIGHT, false, true, false));
-        ok("someone from before the themes keeps Twilight without Pro", Looks.allowed(Looks.TWILIGHT, false, false, true));
-        ok("a choice that is not open shows the free theme, and is not forgotten", Looks.effective(Looks.SUMMIT, false, false, false) == Looks.CLEAN
-                && Looks.effective(Looks.SUMMIT, true, false, false) == Looks.SUMMIT);
-        ok("or Twilight for someone who keeps it", Looks.effective(Looks.SUMMIT, false, false, true) == Looks.TWILIGHT);
-        ok("a number that is no theme is Clean", Looks.effective(9, true, true, false) == Looks.CLEAN && Looks.effective(-1, true, true, false) == Looks.CLEAN
+        ok("only Clean is free", Looks.allowed(Looks.CLEAN, false, false) && !Looks.allowed(Looks.SUNRISE, false, false)
+                && !Looks.allowed(Looks.SUMMIT, false, false) && !Looks.allowed(Looks.TWILIGHT, false, false));
+        ok("Pro opens the others", Looks.allowed(Looks.SUNRISE, true, false) && Looks.allowed(Looks.SUMMIT, true, false) && Looks.allowed(Looks.TWILIGHT, true, false));
+        ok("someone from before the themes keeps Twilight without Pro, and only that", Looks.allowed(Looks.TWILIGHT, false, true)
+                && !Looks.allowed(Looks.SUNRISE, false, true) && !Looks.allowed(Looks.SUMMIT, false, true));
+        ok("each theme but the free one has its own item of Pro", Looks.item(Looks.CLEAN) == DayPass.NONE && Looks.item(Looks.SUNRISE) == DayPass.THEME_SUNRISE
+                && Looks.item(Looks.SUMMIT) == DayPass.THEME_SUMMIT && Looks.item(Looks.TWILIGHT) == DayPass.THEME_TWILIGHT && DayPass.has(DayPass.ALL, DayPass.THEME_SUNRISE));
+        ok("a choice that is not open shows the free theme, and is not forgotten", Looks.effective(Looks.SUMMIT, false, false) == Looks.CLEAN
+                && Looks.effective(Looks.SUNRISE, false, false) == Looks.CLEAN && Looks.effective(Looks.SUMMIT, true, false) == Looks.SUMMIT);
+        ok("or Twilight for someone who keeps it", Looks.effective(Looks.SUMMIT, false, true) == Looks.TWILIGHT);
+        ok("a number that is no theme is Clean", Looks.effective(9, true, false) == Looks.CLEAN && Looks.effective(-1, true, false) == Looks.CLEAN
                 && !Looks.valid(4) && Looks.tok(9, false) == Looks.tok(Looks.CLEAN, false));
         ok("auto follows the phone, light and dark do not", Looks.dark(Looks.AUTO, true) && !Looks.dark(Looks.AUTO, false) && !Looks.dark(Looks.LIGHT, true)
                 && Looks.dark(Looks.DARK, false) && Looks.mode(7) == Looks.AUTO);

@@ -12,7 +12,7 @@ public final class Looks {
     public static final int SUNRISE = 0, CLEAN = 1, TWILIGHT = 2, SUMMIT = 3, COUNT = 4;
     /** The theme of a new install, which is free. */
     public static final int DEFAULT = CLEAN;
-    /** The order they are shown in: the free ones first. */
+    /** The order they are shown in: the free one first. */
     public static final int[] ORDER = {CLEAN, SUNRISE, SUMMIT, TWILIGHT};
     public static final int AUTO = 0, LIGHT = 1, DARK = 2;
     public static final String[] NAMES = {"Sunrise", "Clean", "Twilight", "Summit"};
@@ -245,19 +245,23 @@ public final class Looks {
     // ------------------------------------------------------------------ what is free, and what an older version becomes
 
     /**
-     * Whether a theme may be used: Clean (the first one) and Sunrise are free for everyone; the others need Pro (or a pass for that one), except
-     * that someone who had the app before the themes keeps Twilight, the theme their own look became, for good ({@code kept}).
+     * Whether a theme may be used: Clean, the one a new install starts with, is free for everyone; the others need Pro (or a pass for that one,
+     * {@code open}), except that someone who had the app before the themes keeps Twilight, the theme their own look became, for good
+     * ({@code kept}).
      */
-    public static boolean allowed(int design, boolean summitOk, boolean twilightOk, boolean kept) {
-        if (design == CLEAN || design == SUNRISE) return true;
-        if (design == SUMMIT) return summitOk;
-        return design == TWILIGHT && (twilightOk || kept);
+    public static boolean allowed(int design, boolean open, boolean kept) {
+        return design == DEFAULT || valid(design) && (open || design == TWILIGHT && kept);
     }
 
-    /** What is really shown: the choice, or a free theme while the choice is not open (it is kept, and comes back with Pro). */
-    public static int effective(int saved, boolean summitOk, boolean twilightOk, boolean kept) {
+    /** The item of Pro that opens a theme; {@link DayPass#NONE} for the free one. */
+    public static int item(int design) {
+        return design == SUNRISE ? DayPass.THEME_SUNRISE : design == SUMMIT ? DayPass.THEME_SUMMIT : design == TWILIGHT ? DayPass.THEME_TWILIGHT : DayPass.NONE;
+    }
+
+    /** What is really shown: the choice, or the free theme while the choice is not open (it is kept, and comes back with Pro). */
+    public static int effective(int saved, boolean open, boolean kept) {
         int d = valid(saved) ? saved : DEFAULT;
-        if (allowed(d, summitOk, twilightOk, kept)) return d;
+        if (allowed(d, open, kept)) return d;
         return kept ? TWILIGHT : DEFAULT;
     }
 
