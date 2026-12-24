@@ -25,4 +25,17 @@ public final class FirstRun {
         if (!tourDone) return TOUR;
         return DASHBOARD;
     }
+
+    /**
+     * Whether the setup of the routine is still to come for someone who has the app set up. It is when they began with Minimalist only, whose
+     * short setup asks for the home screen and the wallpaper alone, and then switched to the routine.
+     *
+     * @param mode       the saved style (nothing is saved for people from before there were two: they had the whole setup)
+     * @param setupBegun the setup of the routine was opened once
+     * @param finished   the setup of the routine was finished once
+     * @param alarmsOn   the alarms are on, so the routine is in use already
+     */
+    public static boolean setupAfterSwitch(String mode, boolean setupDone, boolean setupBegun, boolean finished, boolean alarmsOn) {
+        return "routine".equals(mode) && setupDone && !setupBegun && !finished && !alarmsOn;
+    }
 }

@@ -304,6 +304,8 @@ final class SettingsPage extends Page {
                     .setMessage(toSimple
                             ? "A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine "
                             + "is as you left it."
+                            : Modes.firstRoutine(a) ? "Your day in slots, with alarms that ask and a report on how it went. A short setup comes next. "
+                            + "It asks only for what you choose."
                             : "Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. "
                             + "Alarms ring only if you have switched them on.")
                     .setPositiveButton("Switch", (d, w) -> a.switchMode(target))
@@ -994,6 +996,7 @@ final class SettingsPage extends Page {
         }
         LinearLayout card = Ui.section(a, body, "This phone", null);
         perm(card, "Usage access", "Phone use on the home screen and in reports.", usage, () -> openUsageAccess());
+        perm(card, "Approximate location", "The weather on your wallpaper.", SkyStore.allowed(a), () -> SkyStore.ask(a));
         perm(card, "Notifications", "The alarm question, also on the lock screen.", notif, () -> {
             Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
             i.putExtra(Settings.EXTRA_APP_PACKAGE, a.getPackageName());

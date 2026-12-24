@@ -1,6 +1,5 @@
 package app.dinacharya.wallpaper;
 
-import android.Manifest;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.Settings;
@@ -14,9 +13,6 @@ import android.widget.TextView;
  * in Minimalist only, on a page of its own.
  */
 final class SkyCard {
-    static final int REQ_LOCATION = 83;
-    private static final String K_ASKED = "sky_asked";
-
     private final MainActivity a;
     private final LinearLayout box;
     private Runnable look = () -> { };
@@ -60,9 +56,10 @@ final class SkyCard {
         }), Ui.wide(a, 0));
         note("Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.", 2);
         if (!on) return;
+        if (!SkyStore.shows(a)) note("The wallpaper you use now stays as it is. Choose another look or a wallpaper that comes with the app to see the sky.", 8);
         if (!SkyStore.allowed(a)) {
             note("For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.", 12);
-            button("Use my approximate location", this::ask);
+            button("Use my approximate location", () -> SkyStore.ask(a));
         } else {
             boolean off = SkyStore.phoneOff(a);
             SkyNow s = SkyStore.now(a, System.currentTimeMillis());
@@ -95,17 +92,6 @@ final class SkyCard {
     private void button(String words, Runnable go) {
         View b = Ui.button(a, words, true, v -> go.run());
         box.addView(b, Ui.wide(a, 10));
-    }
-
-    private void ask() {
-        boolean asked = Store.prefs(a).getBoolean(K_ASKED, false);
-        // turned down for good: Android does not ask again, so the switch is in the phone's own settings of the app
-        if (asked && !a.shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)) {
-            open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)));
-            return;
-        }
-        Store.prefs(a).edit().putBoolean(K_ASKED, true).apply();
-        a.requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
     }
 
     private void open(Intent i) {

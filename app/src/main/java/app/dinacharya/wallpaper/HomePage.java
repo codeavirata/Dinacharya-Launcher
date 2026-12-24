@@ -1011,6 +1011,7 @@ final class HomePage extends Page {
                 // Fluid Horizon: when the alarms are fine there is nothing to say here. The next alarm and the test are under Settings, Alarms.
                 addWallpaperCard();   // these two only show when a step is left
                 addLockCard();
+                addSkyCard();
                 return;
             } else {
                 card.setBackground(Ui.box(a, Ui.SURFACE, 0, 22));
@@ -1052,6 +1053,7 @@ final class HomePage extends Page {
         }
         if (!calmShown) addWallpaperCard();   // one next step at a time while the first ones are still to do
         if (!calmShown) addLockCard();
+        if (!calmShown) addSkyCard();
     }
 
     /** Set once the alarms were on with everything allowed: from then on a missing permission is a fault, not a step still to do. */
@@ -1129,6 +1131,40 @@ final class HomePage extends Page {
             alarmBox.addView(card, Ui.wide(a, 16));
         } catch (RuntimeException e) {
             CrashLog.note(a, "lock card", e);
+        }
+    }
+
+    /** The weather is offered once, when nothing else is waiting: it needs the approximate location, which is asked for only after a tap. */
+    private void addSkyCard() {
+        if (alarmBox.getChildCount() > 0 && Ui.modern) return;   // one next step at a time
+        View card = skyOffer(a, this::refreshAlarmCard);
+        if (card != null) alarmBox.addView(card, Ui.wide(a, 12));
+    }
+
+    /** The card that offers the weather, for both Home pages; null when there is nothing to offer. */
+    static View skyOffer(MainActivity a, Runnable changed) {
+        try {
+            if (!SkyStore.offer(a)) return null;
+            LinearLayout card = new LinearLayout(a);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(a.dp(20), a.dp(16), a.dp(20), a.dp(12));
+            card.setBackground(Ui.box(a, Ui.TONAL, 0, Ui.cardRadius()));
+            card.addView(Ui.label(a, "See the weather on your wallpaper", 18, Ui.INK, true), Ui.wide(a, 0));
+            card.addView(Ui.label(a, "It can show the clouds and the rain outside. For that, Dinacharya needs your approximate location, rounded to about 11 km.",
+                    13, Ui.MUTED, false), Ui.wide(a, 4));
+            card.addView(Ui.button(a, "Use my approximate location", true, v -> SkyStore.ask(a)), Ui.wide(a, 14));
+            TextView no = Ui.label(a, "Not now", 15, Ui.TEAL_DARK, true);
+            no.setGravity(android.view.Gravity.CENTER);
+            no.setMinHeight(a.dp(48));
+            no.setOnClickListener(v -> {
+                SkyStore.notNow(a);
+                changed.run();
+            });
+            card.addView(no, Ui.wide(a, 2));
+            return card;
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "sky offer", e);
+            return null;
         }
     }
 

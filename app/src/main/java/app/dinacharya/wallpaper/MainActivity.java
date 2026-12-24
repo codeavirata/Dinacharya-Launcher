@@ -153,6 +153,7 @@ public class MainActivity extends LangActivity {
         Store.since(this);
         extras = new ExtraSections(this);
         appMode = Modes.get(this);
+        final boolean setup = savedInstanceState == null && Modes.startSetup(this);   // switched to Routine before the switch opened the setup
         pages[TAB_HOME] = homePage();
         pages[TAB_ROUTINE] = new RoutinePage(this);
         pages[TAB_INSIGHTS] = new InsightsPage(this);
@@ -167,7 +168,8 @@ public class MainActivity extends LangActivity {
         int start = savedInstanceState != null ? savedInstanceState.getInt("tab", TAB_HOME) : TAB_HOME;
         go(start);
         ui.postDelayed(warm, 1200);
-        if (savedInstanceState == null) handleOpenExtra(getIntent());
+        if (setup) ui.post(this::openSetup);
+        else if (savedInstanceState == null) handleOpenExtra(getIntent());
 
         AlarmScheduler.reschedule(this);
         DayCloser.schedule(this);
@@ -543,8 +545,9 @@ public class MainActivity extends LangActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == SkyCard.REQ_LOCATION) {
+        if (requestCode == SkyStore.REQ_LOCATION) {
             SkyStore.onScreen(this);
+            refreshVisible();   // the card on Home that asked for it goes
             if (pages[TAB_SETTINGS] instanceof SettingsPage) ((SettingsPage) pages[TAB_SETTINGS]).skyChanged();
         }
         if (requestCode == ExtraSections.REQ_NOTIFICATIONS) {
@@ -743,6 +746,18 @@ public class MainActivity extends LangActivity {
         return appMode == AppMode.SIMPLE;
     }
 
+    /** Opens the first setup in place of the dashboard (it ends in the dashboard again). False when it could not be opened. */
+    private boolean openSetup() {
+        try {
+            startActivity(new Intent(this, SetupActivity.class));
+            finish();
+            return true;
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "setup after a switch", e);
+            return false;
+        }
+    }
+
     /**
      * Switches between Routine and Simple (Settings asks first). Nothing is deleted: Simple sets the routine aside and Routine brings it back.
      * The screen is made again, so the tabs, the Home tab, the alarms and the wallpaper all follow.
@@ -763,9 +778,11 @@ public class MainActivity extends LangActivity {
             }
         }
         Modes.set(this, mode);
+        boolean setup = Modes.startSetup(this);
         AlarmScheduler.reschedule(this);   // sets the day's alarm in Routine, takes it away in Simple
         DayCloser.schedule(this);
         previewChanged();
+        if (setup && openSetup()) return true;
         recreate();
         return true;
     }

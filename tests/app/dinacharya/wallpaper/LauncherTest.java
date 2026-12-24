@@ -492,6 +492,12 @@ public class LauncherTest {
         // ---------- what the app's icon leads to
         ok("first run: welcome, then the tour, then the dashboard", FirstRun.next(false, false) == FirstRun.WELCOME
                 && FirstRun.next(true, false) == FirstRun.TOUR && FirstRun.next(true, true) == FirstRun.DASHBOARD);
+        ok("Minimalist only first, then the routine: the setup is still to come", FirstRun.setupAfterSwitch("routine", true, false, false, false));
+        ok("in Minimalist only itself it is not", !FirstRun.setupAfterSwitch("simple", true, false, false, false));
+        ok("nor after it was opened or finished, or when the alarms are on", !FirstRun.setupAfterSwitch("routine", true, true, false, false)
+                && !FirstRun.setupAfterSwitch("routine", true, false, true, false) && !FirstRun.setupAfterSwitch("routine", true, false, false, true));
+        ok("nor for people from before the two styles, nor in the first setup", !FirstRun.setupAfterSwitch(null, true, false, false, false)
+                && !FirstRun.setupAfterSwitch("routine", false, false, false, false));
         ok("an unfinished setup starts again from the welcome", FirstRun.next(false, true) == FirstRun.WELCOME);
         ok("a setup that was started and cut short is picked up again, not started over from the welcome",
                 FirstRun.next(false, false, true) == FirstRun.SETUP && FirstRun.next(false, false, false) == FirstRun.WELCOME);
