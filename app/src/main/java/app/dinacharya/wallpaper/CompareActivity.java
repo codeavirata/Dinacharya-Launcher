@@ -25,6 +25,9 @@ public class CompareActivity extends LangActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {   // newer phones do not call onBackPressed for the back gesture
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::close);
+        }
         if (b != null) openGroup = b.getInt("open", -1);
         Kit.Frame f = Kit.frame(this, "Compare Free and Pro", this::close);
         body = f.body;

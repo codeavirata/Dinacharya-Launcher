@@ -74,6 +74,9 @@ public class SetupActivity extends LangActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {   // newer phones do not call onBackPressed for the back gesture
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackPressed);
+        }
         review = getIntent().getBooleanExtra(EXTRA_REVIEW, false);
         direct = getIntent().getIntExtra(EXTRA_FEATURE, -1);
         if (direct >= FeaturePlan.FEATURES) direct = -1;
