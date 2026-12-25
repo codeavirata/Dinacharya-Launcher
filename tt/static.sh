@@ -19,3 +19,4 @@ echo "@@OBF new.apk"; ls -la out/*.apk app/build/outputs/bundle/release/*.aab
 A=$(ls $ANDROID_HOME/build-tools/*/dexdump | tail -1)
 for f in new old131 ; do [ -f out/$f.apk ] || continue; rm -rf /tmp/dx; mkdir /tmp/dx; unzip -q -o out/$f.apk '*.dex' -d /tmp/dx; for d in /tmp/dx/*.dex; do $A $d 2>/dev/null | grep "Class descriptor"; done > /tmp/cl.txt; echo "@@OBF $f classes $(wc -l < /tmp/cl.txt), with our package name $(grep -c 'app/dinacharya' /tmp/cl.txt), dex bytes $(cat /tmp/dx/*.dex | wc -c)"; grep 'app/dinacharya' /tmp/cl.txt | grep -o "wallpaper/[^;]*" | sort | tr '\n' ' ' | cut -c1-2500; echo; done
 unzip -l app/build/outputs/bundle/release/app-release.aab | grep -iE "proguard|mapping"; ls -la app/build/outputs/mapping/release; cat app/build/outputs/mapping/release/missing_rules.txt 2>/dev/null
+exit 0
