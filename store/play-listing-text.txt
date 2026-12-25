@@ -56,7 +56,7 @@ Free, with an optional upgrade
 The home screen, planner, alarms, to-dos and today's report are free, with one pause and one app lock. The free version has small ads on some dashboard pages, never on the home screen, alarms or lock screens. Dinacharya Pro, monthly or once for life, removes the ads and opens everything marked Pro above.
 
 Your data
-Your routine and reports stay on your phone. Backup is optional and goes to your own Google Drive. Weather and invites are optional too, and send only what they need. A few anonymous usage numbers help us improve the app, and you can turn them off in Settings. Dinacharya does not use the accessibility service. It asks for usage access and "display over other apps" only for app time and for locks that also hold outside the launcher.
+Your routine and reports stay on your phone unless you choose to back them up or share your score. Backup is optional and goes to your own Google Drive. Weather and invites are optional too, and send only what they need. A few anonymous usage numbers help us improve the app, and you can turn them off in Settings. Dinacharya does not use the accessibility service. It asks for usage access and "display over other apps" only for app time and for locks that also hold outside the launcher.
 
 You can return to your old home screen at any time from Android's settings.
 
