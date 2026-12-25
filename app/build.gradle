@@ -44,7 +44,9 @@ android {
             signingConfig signingConfigs.shared
         }
         release {
-            minifyEnabled false
+            // R8 shortens the names of classes and methods and drops unused code, so the app is harder to read when taken apart.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig System.getenv('UPLOAD_KEYSTORE_FILE') ? signingConfigs.upload : signingConfigs.shared
         }
     }
