@@ -306,10 +306,12 @@ final class CircleDraw {
                     CircleClient.Person q = who.get(i);
                     float fx = cx(w, i), fy = cy(i);
                     boolean above = Math.abs(fx - x) < 2 && fy < y;   // the words of the one at the top stand over the face, the others under it
-                    float most = above ? 170 : n <= 8 ? 76 : 62, name = above ? fy - d / 2 - 24 : fy + d / 2 + 18;
+                    float most = Math.abs(fx - x) < 2 ? 170 : n <= 8 ? 76 : 62, name = above ? fy - d / 2 - 24 : fy + d / 2 + 18, under = most;
+                    float dy = Math.abs(name + 11 - y);   // the line under the name must not touch the ring beside it
+                    if (most < 170 && dy < 99) under = Math.max(44, Math.min(most, 2 * (Math.abs(fx - x) - (float) Math.sqrt(99 * 99 - dy * dy) - 1)));
                     face(c, q, fx, fy, d);
                     words(c, q.me ? Lang.tr("You") : q.name, fx, name, 13, Ui.INK, true, most);
-                    words(c, says.get(i), fx, name + 15, 12, "study".equals(q.live) ? Ui.TEAL_DARK : "break".equals(q.live) ? Ui.AMBER : Ui.MUTED, "study".equals(q.live), most);
+                    words(c, says.get(i), fx, name + 15, 12, "study".equals(q.live) ? Ui.TEAL_DARK : "break".equals(q.live) ? Ui.AMBER : Ui.MUTED, "study".equals(q.live), under);
                 }
             } else {
                 int[] n = new int[4];
