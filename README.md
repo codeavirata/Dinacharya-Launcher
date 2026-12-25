@@ -1978,3 +1978,10 @@ The app is called **Dinacharya: Focus Launcher** (before: Dinacharya Minimalist 
 Google shows it (the app label, "find ... in the list", the PDF, About, the store, the legal pages); inside sentences the app is just **Dinacharya**, in all
 15 languages. The package name, the Firebase project id and the styles "Minimalist only" and "Minimalist with routine" stay as they are. The name also
 has to be changed by hand in Play Console (store listing) and in Google Cloud (Google Auth Platform > Branding).
+
+## Words on the calm wallpapers (branch `clear_words`)
+
+In **Minimalist only** the clock, the date and every app name take their colour from the wallpaper right behind them (`CalmInk`, `CalmPainter.behind`): near-black
+or white, whichever has the higher contrast there at this minute, so it is right by day, at dusk, in rain, at night and on pictures. The names of one home screen
+share a colour when it reads well on all of them. The names and the date are medium weight without a glow; a word that crosses a moon or a ridge gets a
+stronger edge. The phone's own icons at the top and the bottom follow the same rule.

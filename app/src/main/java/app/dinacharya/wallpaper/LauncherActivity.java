@@ -610,7 +610,8 @@ public class LauncherActivity extends LangActivity {
             final int place = i;
             final LauncherConfig.HomeApp h = cfg.homeApps[i];
             TextView t = text(nameOn(h), LauncherConfig.textSp(cfg.size), CalmInk.ink(light), false);
-            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            t.setTypeface(CalmPainter.face(this, CalmPainter.MEDIUM));
+            t.setLetterSpacing(-0.01f);
             Lang.keep(t);   // an app's name stays as the phone, or the person, gives it
             t.setSingleLine(true);
             t.setEllipsize(android.text.TextUtils.TruncateAt.END);
