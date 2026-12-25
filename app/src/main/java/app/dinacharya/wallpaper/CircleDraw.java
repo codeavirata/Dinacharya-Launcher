@@ -87,7 +87,7 @@ final class CircleDraw {
             words(c, s, x, y, size, color, bold, 1000f);
         }
 
-        /** Words in the middle of {@code x}, cut short when they are longer than {@code most}. */
+        /** Words in the middle of {@code x}: a little smaller when they are longer than {@code most}, and cut short only when that is not enough. */
         void words(Canvas c, String s, float x, float y, float size, int color, boolean bold, float most) {
             p.setStyle(Paint.Style.FILL);
             p.setTypeface(Ui.words(bold));
@@ -95,7 +95,9 @@ final class CircleDraw {
             p.setTextSize(size * scale());
             p.setColor(color);
             String t = s;
-            if (p.measureText(t) > most) t = android.text.TextUtils.ellipsize(t, new android.text.TextPaint(p), most, android.text.TextUtils.TruncateAt.END).toString();
+            float wide = p.measureText(t);
+            if (wide > most) p.setTextSize(p.getTextSize() * Math.max(0.76f, most / wide));
+            if (p.measureText(t) > most + 1) t = android.text.TextUtils.ellipsize(t, new android.text.TextPaint(p), most, android.text.TextUtils.TruncateAt.END).toString();
             c.drawText(t, x, y, p);
         }
 
@@ -304,7 +306,7 @@ final class CircleDraw {
                     CircleClient.Person q = who.get(i);
                     float fx = cx(w, i), fy = cy(i);
                     boolean above = Math.abs(fx - x) < 2 && fy < y;   // the words of the one at the top stand over the face, the others under it
-                    float most = above ? 170 : n <= 8 ? 84 : 62, name = above ? fy - d / 2 - 24 : fy + d / 2 + 18;
+                    float most = above ? 170 : n <= 8 ? 76 : 62, name = above ? fy - d / 2 - 24 : fy + d / 2 + 18;
                     face(c, q, fx, fy, d);
                     words(c, q.me ? Lang.tr("You") : q.name, fx, name, 13, Ui.INK, true, most);
                     words(c, says.get(i), fx, name + 15, 12, "study".equals(q.live) ? Ui.TEAL_DARK : "break".equals(q.live) ? Ui.AMBER : Ui.MUTED, "study".equals(q.live), most);
@@ -351,8 +353,8 @@ final class CircleDraw {
             }
             p.setTypeface(Ui.head());
             words(c, String.valueOf(studying), x, y + (faces() ? 6 : 12), faces() ? 52 / scale() : 70 / scale(), Ui.TEAL_DARK, false);
-            words(c, Lang.tr("studying now"), x, y + (faces() ? 29 : 38), faces() ? 14 : 16, Ui.INK, true, 150);
-            words(c, under, x, y + (faces() ? 48 : 58), 13, Ui.MUTED, false, 150);
+            words(c, Lang.tr("studying now"), x, y + (faces() ? 29 : 38), faces() ? 14 : 16, Ui.INK, true, faces() ? 140 : 184);
+            words(c, under, x, y + (faces() ? 48 : 58), 13, Ui.MUTED, false, faces() ? 124 : 184);
         }
 
         @Override
@@ -528,6 +530,7 @@ final class CircleDraw {
 
         @Override
         void art(Canvas c, float w, float h) {
+            if (getLayoutDirection() == LAYOUT_DIRECTION_RTL) c.scale(-1, 1, w / 2, h / 2);   // mine is beside my face
             float part = a + b <= 0 ? 0.5f : Math.max(0.04f, Math.min(0.96f, a / (a + b))), x = (w - 3) * part;
             boolean none = a + b <= 0;
             bar(c, 0, 0, x, h, 5, none ? pale() : full());
@@ -549,6 +552,7 @@ final class CircleDraw {
 
         @Override
         void art(Canvas c, float w, float h) {
+            if (getLayoutDirection() == LAYOUT_DIRECTION_RTL) c.scale(-1, 1, w / 2, h / 2);
             float parts = t.rounds * t.study + (t.rounds - 1) * Math.max(t.rest, t.study / 5f), k = (w - 3 * (2 * t.rounds - 2)) / parts, x = 0;
             long at = t.start;
             for (int i = 0; i < t.rounds; i++) {

@@ -1105,12 +1105,24 @@ public class CircleActivity extends CircleScreen {
             c.addView(h, plain());
             c.addView(new CircleDraw.Bar(this, done / (float) Math.max(1, of), CircleDraw.full(), CircleDraw.pale()), Ui.wide(this, 12));
             LinearLayout f = Kit.line(this);
-            f.addView(CircleKit.quiet(this, CircleKit.due(this, CircleClient.str(k, "due"))), Kit.grow());
-            f.addView(Kit.link(this, "Remind the other " + (of - done), v -> nudge("task", kid)));
-            f.addView(Kit.link(this, "Take back", v -> CircleKit.sure(this, "Take this task back?", "It goes away for everyone.", "Take back", () -> change(this::load, "taskoff", "id", kid))));
+            TextView due = CircleKit.quiet(this, CircleKit.due(this, CircleClient.str(k, "due")));
+            TextView[] links = {Kit.link(this, "Remind the other " + (of - done), v -> nudge("task", kid)),
+                    Kit.link(this, "Take back", v -> CircleKit.sure(this, "Take this task back?", "It goes away for everyone.", "Take back", () -> change(this::load, "taskoff", "id", kid)))};
+            // One line when it fits; in a language with longer words the day has a line of its own, and if need be each link too.
+            int room = getResources().getDisplayMetrics().widthPixels - Ui.dp(this, 84), both = 0;
+            for (TextView l : links) both += wide(l);
+            if (both + wide(due) <= room) f.addView(due, Kit.grow());
+            else c.addView(due, Ui.wide(this, 8));
+            if (both > room) f.setOrientation(LinearLayout.VERTICAL);
+            for (TextView l : links) f.addView(l);
             c.addView(f, Ui.wide(this, 2));
             c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), Ui.dp(this, 4));
         }
+    }
+
+    /** The words as they will be shown: a text is translated only once it is on the screen. */
+    private static int wide(TextView t) {
+        return (int) Math.ceil(t.getPaint().measureText(Lang.tr(t.getText().toString()))) + t.getPaddingLeft() + t.getPaddingRight();
     }
 
     /** Which teams a mentor looks after. */
