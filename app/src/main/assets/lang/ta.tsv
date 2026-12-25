@@ -3233,3 +3233,437 @@ Time for a break	இடைவேளை நேரம்
 This session is over.	இந்த அமர்வு முடிந்துவிட்டது.
 This session has not begun yet.	இந்த அமர்வு இன்னும் தொடங்கவில்லை.
 A session is already planned in this circle.	இந்த வட்டத்தில் ஏற்கெனவே ஓர் அமர்வு திட்டமிடப்பட்டுள்ளது.
+Invite	அழை
+Notices	அறிவிப்புகள்
+Challenges	சவால்கள்
+You are the mentor of {1}	நீங்கள் {1} பேரின் வழிகாட்டி
+{1} hours today	இன்று {1} மணிநேரம்
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	வளையத்தின் ஒவ்வொரு பகுதியும் ஒருவரின் நாள்; திட்டத்தைக் கடைப்பிடித்த அளவுக்கு நிரம்பும். பிரகாசமான பகுதிகள் இப்போது படிக்கின்றன.
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	வளையத்தின் ஒவ்வொரு பகுதியும் ஒருவரின் நாள்; திட்டத்தைக் கடைப்பிடித்த அளவுக்கு நிரம்பும். அடர்ந்த பகுதிகள் இப்போது படிக்கின்றன.
+My timer	என் டைமர்
+Study now	இப்போது படி
+Study rooms	படிப்பு அறைகள்
+Find a common time	பொது நேரம் தேடு
+Send the code to your friends with the button at the top.	மேலே உள்ள பொத்தானால் உங்கள் நண்பர்களுக்குக் குறியீட்டை அனுப்புங்கள்.
+studying	படிக்கிறார்கள்
+on a break	இடைவேளையில்
+studied earlier	முன்பு படித்தவர்கள்
+not started	தொடங்கவில்லை
+Friends first	முதலில் நண்பர்கள்
+My team first	முதலில் என் அணி
+Nobody is studying now. Be the first.	இப்போது யாரும் படிக்கவில்லை. நீங்களே முதலாவதாக இருங்கள்.
+See all	அனைத்தையும் பார்
+Your place	உங்கள் இடம்
+of {1}	{1} பேரில்
+of {1} teams	{1} அணிகளில்
+Up {1} points from last week	கடந்த வாரத்தை விட {1} புள்ளிகள் அதிகம்
+Down {1} points from last week	கடந்த வாரத்தை விட {1} புள்ளிகள் குறைவு
+The week ends on Sunday night	வாரம் ஞாயிறு இரவு முடிகிறது
+Your team, {1} on average	உங்கள் அணி, சராசரி {1}
+Team	அணி
+{1} of {2} have done it	{2} பேரில் {1} பேர் முடித்துள்ளனர்
+Notice from	அறிவிப்பு அனுப்பியவர்:
+Read	படி
+Open now	இப்போது திறந்துள்ளது
+{1} studying in it	இதில் {1} பேர் படிக்கிறார்கள்
+I cannot come	என்னால் வர முடியாது
+I am coming	நான் வருகிறேன்
+Coming up	அடுத்து வருவது
+Set a goal for everyone	அனைவருக்கும் ஒரு இலக்கை வை
+Our goal	நம் இலக்கு
+This week’s goal	இந்த வார இலக்கு
+{1} of {2} hours	{2} மணிநேரத்தில் {1}
+You made it together.	நீங்கள் சேர்ந்து சாதித்துவிட்டீர்கள்.
+{1} hours to go by Sunday.	ஞாயிறுக்குள் இன்னும் {1} மணிநேரம்.
+That is {1} hours each.	அதாவது ஒவ்வொருவருக்கும் {1} மணிநேரம்.
+Goal for this circle	இந்த வட்டத்தின் இலக்கு
+Hours of study each week, everyone together. 0 takes the goal away.	அனைவரும் சேர்ந்து வாரத்தில் படிக்கும் மணிநேரம். 0 என்றால் இலக்கு நீங்கும்.
+Type a number.	ஒரு எண்ணை எழுதுங்கள்.
+{1} days in a row	தொடர்ந்து {1} நாட்கள்
+Worth a cheer	பாராட்டுக்குரியவர்கள்
+Cheered	பாராட்டப்பட்டது
+Cheer	பாராட்டு
+People	நபர்கள்
+Teams	அணிகள்
+{1} teams	{1} அணிகள்
+Ends on Sunday night	ஞாயிறு இரவு முடிகிறது
+Last week	கடந்த வாரம்
+Top 3	முதல் 3
+Around you	உங்களைச் சுற்றி
+Everyone	அனைவரும்
+See all {1}	{1} பேரையும் பார்
+Shares hours, not the score	மணிநேரத்தைப் பகிர்கிறார், மதிப்பெண்ணை அல்ல
+up {1}	{1} அதிகம்
+down {1}	{1} குறைவு
+no change	மாற்றமில்லை
+Score	மதிப்பெண்
+Your score is {1}	உங்கள் மதிப்பெண் {1}
+1 point behind	1 புள்ளி பின்னால், முன்னால்:
+{1} points behind	{1} புள்ளிகள் பின்னால், முன்னால்:
+Every study slot you keep today closes the gap.	இன்று கடைப்பிடிக்கும் ஒவ்வொரு படிப்பு ஸ்லாட்டும் இடைவெளியைக் குறைக்கும்.
+your team	உங்கள் அணி
+Level with	சமநிலையில்:
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	அணிகளை வழிகாட்டி அமைக்கிறார். ஒவ்வொரு அணிக்கும் சம வாய்ப்பு கிடைக்க ஆப் அனைவரையும் கலக்கலாம்.
+No challenge is running	எந்தச் சவாலும் நடக்கவில்லை
+Start one: get up early together, study without the phone, or measure yourself with one person.	ஒன்றைத் தொடங்குங்கள்: சேர்ந்து சீக்கிரம் எழுங்கள், ஃபோன் இல்லாமல் படியுங்கள், அல்லது ஒருவருடன் ஒப்பிடுங்கள்.
+Start a challenge	சவாலைத் தொடங்கு
+Finished	முடிந்தவை
+Up before	இதற்கு முன் எழுதல்:
+No phone in study slots	படிப்பு ஸ்லாட்டில் ஃபோன் இல்லை
+Our circle and	நம் வட்டமும்
+Day {1} of 7	7 இல் நாள் {1}
+Until Sunday	ஞாயிறு வரை
+Waiting for the owner of the other circle	மற்ற வட்டத்தின் உரிமையாளருக்காகக் காத்திருக்கிறது
+They ask your circle for a challenge	அவர்கள் உங்கள் வட்டத்தைச் சவாலுக்கு அழைக்கிறார்கள்
+Average score of everyone who shares it	பகிரும் அனைவரின் சராசரி மதிப்பெண்
+Our circle	நம் வட்டம்
+Who studies more hours this week	இந்த வாரம் யார் அதிக மணிநேரம் படிக்கிறார்
+You are asked: who studies more hours this week?	உங்களைக் கேட்கிறார்கள்: இந்த வாரம் யார் அதிக மணிநேரம் படிக்கிறார்?
+Waiting for an answer	பதிலுக்காகக் காத்திருக்கிறது
+{1} of {2} have not missed a day	{2} பேரில் {1} பேர் ஒரு நாளும் தவறவில்லை
+Leave this challenge	இந்தச் சவாலை விட்டு விலகு
+Join in	சேர்ந்துகொள்
+Accept	ஏற்றுக்கொள்
+End this challenge	இந்தச் சவாலை முடி
+End this challenge?	இந்தச் சவாலை முடிக்கவா?
+It ends for both sides.	இரு தரப்புக்கும் இது முடியும்.
+End it	முடி
+First	முதலிடம்
+{1} of 7 days	7 நாட்களில் {1}
+Up early, for 7 days	7 நாட்கள் சீக்கிரம் எழுதல்
+Before	இதற்கு முன்:
+When does the first slot begin?	முதல் ஸ்லாட் எப்போது தொடங்குகிறது?
+No phone in study slots, for 7 days	7 நாட்கள் படிப்பு ஸ்லாட்டில் ஃபோன் இல்லை
+You and one person: hours this week	நீங்களும் ஒருவரும்: இந்த வார மணிநேரம்
+Against another circle	வேறொரு வட்டத்துக்கு எதிராக
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	அதன் குறியீட்டை எழுதுங்கள். அதன் உரிமையாளர் ஏற்க வேண்டும். ஒவ்வொரு தரப்பும் மற்றதன் பெயரையும் சராசரி மதிப்பெண்ணையும் மட்டுமே பார்க்கும்.
+Ask them	அவர்களைக் கேள்
+Nobody else shares study hours here.	இங்கே வேறு யாரும் படிப்பு மணிநேரத்தைப் பகிரவில்லை.
+With whom?	யாருடன்?
+Search {1} members	{1} உறுப்பினர்களில் தேடு
+Studying {1}	படிப்போர் {1}
+Friends {1}	நண்பர்கள் {1}
+1 person asks to join	1 நபர் சேரக் கேட்கிறார்
+{1} people ask to join	{1} பேர் சேரக் கேட்கிறார்கள்
+Only mentors and the owner see this	இதை வழிகாட்டிகளும் உரிமையாளரும் மட்டுமே பார்ப்பார்கள்
+Mentors	வழிகாட்டிகள்
+Mentor, owner of the circle	வழிகாட்டி, வட்டத்தின் உரிமையாளர்
+Mentor	வழிகாட்டி
+mentor	வழிகாட்டி
+Nobody here	இங்கே யாரும் இல்லை
+A to Z	பெயர் வரிசையில்
+Studying	படிக்கிறார்
+Friend	நண்பர்
+Mark as a friend	நண்பராகக் குறி
+behind	பின்னால்
+Nobody has joined yet	இன்னும் யாரும் சேரவில்லை
+Send the code to your students. You find it under Who can join.	உங்கள் மாணவர்களுக்குக் குறியீட்டை அனுப்புங்கள். அது "யார் சேரலாம்" என்பதில் உள்ளது.
+Who can join	யார் சேரலாம்
+Today, person by person	இன்று, ஒவ்வொருவராக
+on plan	திட்டப்படி
+away 3 days	3 நாட்களாக இல்லை
+do not share it	பகிரவில்லை
+Make teams	அணிகளை அமை
+No team	அணி இல்லை
+Tap a team to open it.	அணியைத் திறக்க அதைத் தட்டுங்கள்.
+Give a task	பணி கொடு
+Report as PDF	PDF அறிக்கை
+1 team	1 அணி
+Add a mentor	வழிகாட்டியைச் சேர்
+{1} of {2} on plan	{2} பேரில் {1} பேர் திட்டப்படி
+They need you today	இன்று இவர்களுக்கு நீங்கள் தேவை
+1 is behind	1 நபர் பின்தங்கியுள்ளார்
+{1} are behind	{1} பேர் பின்தங்கியுள்ளனர்
+Nudge them together	அனைவருக்கும் ஒன்றாக நினைவூட்டு
+Nudge	நினைவூட்டு
+1 has not started	1 நபர் தொடங்கவில்லை
+{1} have not started	{1} பேர் தொடங்கவில்லை
+1 is away	1 நபர் இல்லை
+{1} are away	{1} பேர் இல்லை
+Nothing from them for 3 days	3 நாட்களாக அவர்களிடமிருந்து எதுவும் இல்லை
+Nothing for {1} days	{1} நாட்களாக எதுவும் இல்லை
+Score fell from {1} to {2}	மதிப்பெண் {1} இலிருந்து {2} ஆகக் குறைந்தது
+Missed {1} slots today	இன்று {1} ஸ்லாட்டுகள் தவறின
+Nudged	நினைவூட்டப்பட்டது
+Show {1} more	மேலும் {1} காட்டு
+Sent. They see it when they open the app, or within about an hour.	அனுப்பப்பட்டது. அவர்கள் ஆப்பைத் திறக்கும்போது அல்லது சுமார் ஒரு மணிநேரத்தில் பார்ப்பார்கள்.
+Remind the other {1}	மீதமுள்ள {1} பேருக்கு நினைவூட்டு
+Take back	திரும்பப் பெறு
+Take this task back?	இந்தப் பணியைத் திரும்பப் பெறவா?
+It goes away for everyone.	இது அனைவரிடமிருந்தும் நீங்கும்.
+Which teams?	எந்த அணிகள்?
+Who helps you as a mentor?	வழிகாட்டியாக உங்களுக்கு யார் உதவுவார்?
+{1} teams of about {2}	{1} அணிகள், ஒவ்வொன்றிலும் சுமார் {2} பேர்
+No teams	அணிகள் வேண்டாம்
+There are too few people for teams.	அணிகளுக்குப் போதுமான நபர்கள் இல்லை.
+Mix everyone into equal teams	அனைவரையும் சம அணிகளாகக் கலக்கு
+A date to work for	தயாராக ஒரு தேதி
+For me in this circle	இந்த வட்டத்தில் எனக்காக
+Everyone sees how many days are left. Leave it empty to take it away.	இன்னும் எத்தனை நாட்கள் என்று அனைவரும் பார்ப்பார்கள். நீக்க காலியாக விடுங்கள்.
+Mock test, exam…	மாதிரித் தேர்வு, தேர்வு…
+Works until	இந்தத் தேதி வரை செல்லும்:
+What the rings mean	வளையங்களின் பொருள்
+updated every minute	ஒவ்வொரு நிமிடமும் புதுப்பிக்கப்படும்
+My team	என் அணி
+Friends	நண்பர்கள்
+In a room	அறையில்
+My team and friends	என் அணியும் நண்பர்களும்
+Others	மற்றவர்கள்
+Longest first	அதிக நேரம் முதலில்
+1 person	1 நபர்
+{1} people	{1} பேர்
+Nobody is studying here now	இப்போது இங்கே யாரும் படிக்கவில்லை
+Be the first. The others see it in the ring.	நீங்களே முதலாவதாக இருங்கள். மற்றவர்கள் அதை வளையத்தில் பார்ப்பார்கள்.
+and 1 more, without a name	மேலும் 1 நபர், பெயர் இல்லாமல்
+and {1} more, without a name	மேலும் {1} பேர், பெயர் இல்லாமல்
+The time under the name is this sitting, without breaks.	பெயருக்குக் கீழே உள்ளது இந்த அமர்வின் நேரம், இடைவேளைகள் நீங்கலாக.
+Studying in a room	அறையில் படிக்கிறார்
+Two rings. Tap the person to go to the same room.	இரண்டு வளையங்கள். அதே அறைக்குச் செல்ல அந்த நபரைத் தட்டுங்கள்.
+Ends by itself after 30 minutes.	30 நிமிடத்துக்குப் பிறகு தானாகவே முடியும்.
+No ring. Shows how much it was today.	வளையம் இல்லை. இன்று எவ்வளவு படித்தார் என்பதைக் காட்டும்.
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	நேரலையில் படிக்கும்போது மட்டும், அதுவும் நீங்கள் அனுமதித்தால் மட்டுமே காட்டப்படுவீர்கள். எந்தப் பாடம் அல்லது ஆப் என்பதை யாரும் பார்க்க மாட்டார்கள்.
+Until	அதுவரை:
+Well done	நன்று
+This sitting is over. Your circle sees the study of today.	இந்த அமர்வு முடிந்தது. இன்றைய படிப்பை உங்கள் வட்டம் பார்க்கும்.
+Study again	மீண்டும் படி
+Back to the circle	வட்டத்துக்குத் திரும்பு
+You are the first one today	இன்று நீங்களே முதலாமவர்
+1 other is studying with you	இன்னும் 1 நபர் உங்களுடன் படிக்கிறார்
+{1} others are studying with you	இன்னும் {1} பேர் உங்களுடன் படிக்கிறார்கள்
+Your circle sees you with a ring and the time. Cheers wait until you finish.	உங்கள் வட்டம் உங்களை வளையத்துடனும் நேரத்துடனும் பார்க்கும். நீங்கள் முடிக்கும் வரை பாராட்டுகள் காத்திருக்கும்.
+This circle does not see that you study. You can change it under What I share.	நீங்கள் படிப்பதை இந்த வட்டம் பார்க்காது. "நான் பகிர்வது" என்பதில் மாற்றலாம்.
+No room is open	எந்த அறையும் திறந்திருக்கவில்லை
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	அறையில் படிப்புச் சுற்றுகளும் இடையே இடைவேளைகளும் உண்டு. அதில் உள்ள அனைவரும் ஒரே நேரத்தில் படித்து ஓய்வெடுப்பார்கள்.
+Open a room	அறையைத் திற
+There is no talking and no chat in a room.	அறையில் பேச்சும் அரட்டையும் இல்லை.
+1 person is in it	இதில் 1 நபர் இருக்கிறார்
+{1} people are in it	இதில் {1} பேர் இருக்கிறார்கள்
+Study in {1} min	{1} நிமிடத்தில் படிப்பு
+Ends in {1} min	{1} நிமிடத்தில் முடியும்
+Break in {1} min	{1} நிமிடத்தில் இடைவேளை
+1 person came last time	கடந்த முறை 1 நபர் வந்தார்
+{1} people came last time	கடந்த முறை {1} பேர் வந்தனர்
+Nobody yet	இன்னும் யாரும் இல்லை
+Close this room?	இந்த அறையை மூடவா?
+Close it	மூடு
+Name of the room	அறையின் பெயர்
+Silent hall	அமைதி அறை
+When?	எப்போது?
+Once, at a time I choose	ஒரு முறை, நான் தேர்வு செய்யும் நேரத்தில்
+Every week on this day	ஒவ்வொரு வாரமும் இந்த நாளில்
+Every week	ஒவ்வொரு வாரமும்
+The room is planned. Everyone in the circle sees it.	அறை திட்டமிடப்பட்டது. வட்டத்தில் அனைவரும் அதைப் பார்ப்பார்கள்.
+See when the others study	மற்றவர்கள் எப்போது படிக்கிறார்கள் என்று பாருங்கள்
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	ஆப் உங்கள் நேரங்களை ஒப்பிட்டு சேர்ந்து படிக்க சிறந்த நேரத்தைக் கண்டறியும். நேரம் மட்டுமே பகிரப்படும், ஸ்லாட்டின் பெயர் ஒருபோதும் இல்லை. உங்கள் நேரத்தைப் பகிரும்போது மற்றவர்களின் நேரத்தைப் பார்க்கலாம்.
+Share my study hours	என் படிப்பு நேரத்தைப் பகிர்
+When each of you studies	உங்களில் யார் எப்போது படிக்கிறார்
+{1} of {2} share their hours	{2} பேரில் {1} பேர் நேரத்தைப் பகிர்கிறார்கள்
+Best times	சிறந்த நேரங்கள்
+{1} of {2} study then	அப்போது {2} பேரில் {1} பேர் படிக்கிறார்கள்
+Plan it	திட்டமிடு
+No time on this day suits two of you. Try another day.	இந்த நாளில் உங்களில் இருவருக்குப் பொருந்தும் நேரம் இல்லை. வேறு நாளைப் பாருங்கள்.
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	இங்கே நேரம் மட்டுமே காட்டப்படும், ஸ்லாட்டின் பெயர் ஒருபோதும் இல்லை. ஒவ்வொருவரும் இதை அணைக்கலாம்.
+Plan a room?	அறையைத் திட்டமிடவா?
+Everyone in the circle sees it and can say that they are coming.	வட்டத்தில் அனைவரும் அதைப் பார்த்து வருவதாகச் சொல்லலாம்.
+Shares the kept slots with you	கடைப்பிடித்த ஸ்லாட்டுகளை உங்களுடன் பகிர்கிறார்
+Does not share the kept slots	கடைப்பிடித்த ஸ்லாட்டுகளைப் பகிரவில்லை
+Studying for	படிக்கும் நேரம்:
+Not studying now	இப்போது படிக்கவில்லை
+Has not studied yet today	இன்று இன்னும் படிக்கவில்லை
+In the room	அறையில் இருக்கிறார்
+of study	படிப்பு
+days in a row	தொடர் நாட்கள்
+usual start	வழக்கமான தொடக்கம்
+Challenge	சவால் விடு:
+Who studies more hours this week?	இந்த வாரம் யார் அதிக மணிநேரம் படிக்கிறார்?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	இருவரும் மற்றவரின் மணிநேரத்தைப் பார்ப்பார்கள். மற்றவர் ஏற்கும்போது தொடங்கி ஞாயிறன்று முடியும்.
+Ask	கேள்
+Sent. It begins when the other accepts.	அனுப்பப்பட்டது. மற்றவர் ஏற்கும்போது தொடங்கும்.
+Ask to study together	சேர்ந்து படிக்கக் கேள்
+It is asked. Open a room so that you can meet.	கேட்கப்பட்டது. சந்திக்க ஒரு அறையைத் திறங்கள்.
+Send a cheer	பாராட்டு அனுப்பு
+Already sent today	இன்று ஏற்கனவே அனுப்பப்பட்டது
+Sent	அனுப்பப்பட்டது
+sees it after the slot, so it never interrupts study.	ஸ்லாட்டுக்குப் பிறகே பார்ப்பார், எனவே படிப்பு ஒருபோதும் தடைபடாது.
+{1} on average	சராசரி {1}
+Down {1} points	{1} புள்ளிகள் குறைவு
+Up {1} points	{1} புள்ளிகள் அதிகம்
+Missed	தவறியது
+Today’s study slots	இன்றைய படிப்பு ஸ்லாட்டுகள்
+{1} of {2} kept	{2} இல் {1} கடைப்பிடிக்கப்பட்டது
+Note to	குறிப்பு, இவருக்கு:
+What helps now?	இப்போது எது உதவும்?
+Send the note	குறிப்பை அனுப்பு
+Suggest a lighter day	இலகுவான நாளைப் பரிந்துரை
+Suggest a lighter day?	இலகுவான நாளைப் பரிந்துரைக்கவா?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	நாளை குறைவான படிப்பு ஸ்லாட்டுகளை ஆப் பரிந்துரைக்கும். அதைப் பயன்படுத்துவதா என்று மாணவர் மட்டுமே முடிவு செய்வார்.
+Suggest it	பரிந்துரை
+Not a friend any more	இனி நண்பர் அல்ல
+Move to another team	வேறு அணிக்கு மாற்று
+Which team?	எந்த அணி?
+Not a mentor any more	இனி வழிகாட்டி அல்ல
+Make a mentor	வழிகாட்டியாக்கு
+Nothing to show yet	காட்ட இன்னும் எதுவும் இல்லை
+The result of a week is here from Monday on.	வாரத்தின் முடிவு திங்கள் முதல் இங்கே இருக்கும்.
+{1}h of study	{1} மணிநேரப் படிப்பு
+everyone together	அனைவரும் சேர்ந்து
+Together you studied {1} hours	சேர்ந்து {1} மணிநேரம் படித்தீர்கள்
+Together you reached {1} of {2} hours	சேர்ந்து {2} மணிநேரத்தில் {1} எட்டினீர்கள்
+Together: {1} of {2} hours	சேர்ந்து: {2} மணிநேரத்தில் {1}
+Most improved	அதிக முன்னேற்றம்
+Longest run	நீண்ட தொடர்
+Earliest start	மிகச் சீக்கிரத் தொடக்கம்
+My place	என் இடம்
+Share the result	முடிவைப் பகிர்
+Set the next goal: {1} hours	அடுத்த இலக்கை வை: {1} மணிநேரம்
+on most days at	பெரும்பாலான நாட்களில்
+What should they do?	அவர்கள் என்ன செய்ய வேண்டும்?
+Write 2 answers…	2 பதில்கள் எழுதுங்கள்…
+How they see it	அவர்கள் பார்ப்பது
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	இது அவர்களின் அடுத்த படிப்பு ஸ்லாட்டின் பணிப் பட்டியலில் சேரும். அங்கே டிக் செய்யும்போது நீங்கள் பார்ப்பீர்கள்.
+Due	எப்போதுக்குள்
+due	கடைசி நாள்:
+Tonight	இன்றிரவு
+Sunday	ஞாயிறு
+Choose a day	நாளைத் தேர்ந்தெடு
+For	யாருக்கு
+All {1}	அனைவரும் {1}
+Only those behind	பின்தங்கியவர்கள் மட்டும்
+Choose people	நபர்களைத் தேர்ந்தெடு
+Give the task	பணியைக் கொடு
+Write the task first.	முதலில் பணியை எழுதுங்கள்.
+The task is given	பணி கொடுக்கப்பட்டது
+Who gets it?	யாருக்குக் கிடைக்கும்?
+{1} min ago	{1} நிமிடத்துக்கு முன்
+{1}h ago	{1} மணிநேரத்துக்கு முன்
+yesterday	நேற்று
+{1} days ago	{1} நாட்களுக்கு முன்
+Write a notice	அறிவிப்பை எழுது
+No notices yet	இன்னும் அறிவிப்புகள் இல்லை
+A mentor can tell everyone something here, or ask for a vote.	வழிகாட்டி இங்கே அனைவருக்கும் ஏதாவது சொல்லலாம் அல்லது வாக்கு கேட்கலாம்.
+Stays on top	மேலேயே இருக்கும்
+Seen by {1} of {2}	{2} பேரில் {1} பேர் பார்த்தனர்
+I have read it	நான் படித்துவிட்டேன்
+Do not keep on top	மேலே வைக்காதே
+Keep on top	மேலே வை
+Delete this notice?	இந்த அறிவிப்பை நீக்கவா?
+Only mentors and the owner write here, so your phone is never full of messages.	இங்கே வழிகாட்டிகளும் உரிமையாளரும் மட்டுமே எழுதுவார்கள், எனவே உங்கள் ஃபோன் ஒருபோதும் செய்திகளால் நிரம்பாது.
+The vote is closed	வாக்கெடுப்பு முடிந்தது
+Open until	அதுவரை திறந்திருக்கும்:
+1 has voted	1 நபர் வாக்களித்தார்
+{1} have voted	{1} பேர் வாக்களித்தனர்
+your vote	உங்கள் வாக்கு
+In one line	ஒரே வரியில்
+More about it, if needed	தேவையானால் மேலும் விவரம்
+For a vote: one answer on each line	வாக்குக்கு: ஒவ்வொரு வரியிலும் ஒரு பதில்
+Send	அனுப்பு
+Asked	கேட்டது:
+Decline	மறு
+Rules	விதிகள்
+Ask me first	முதலில் என்னைக் கேள்
+A mentor or you accept each new person	ஒவ்வொரு புதிய நபரையும் வழிகாட்டி அல்லது நீங்கள் ஏற்கிறீர்கள்
+Members may invite	உறுப்பினர்கள் அழைக்கலாம்
+They see the code and can share it	அவர்கள் குறியீட்டைப் பார்த்துப் பகிரலாம்
+Size limit	உறுப்பினர் வரம்பு
+now	இப்போது
+Works until you make a new one	நீங்கள் புதியதை உருவாக்கும் வரை செல்லும்
+New code	புதிய குறியீடு
+It works for 7 days	இது 7 நாட்கள் செல்லும்
+It works until I change it	நான் மாற்றும் வரை செல்லும்
+A new code stops the old one and its links. People you removed cannot come back with it.	புதிய குறியீடு பழையதையும் அதன் இணைப்புகளையும் நிறுத்தும். நீங்கள் நீக்கியவர்கள் இதைக் கொண்டு திரும்ப வர முடியாது.
+Who sees me studying	நான் படிப்பதை யார் பார்ப்பார்கள்
+Best for a big circle. Friends are the people you marked.	பெரிய வட்டத்துக்குச் சிறந்தது. நண்பர்கள் என்பவர்கள் நீங்கள் குறித்தவர்கள்.
+All members of this circle	இந்த வட்டத்தின் அனைத்து உறுப்பினர்களும்
+Nobody	யாரும் இல்லை
+You still count as one who studies, without a name	படிப்போரின் எண்ணிக்கையில் இருப்பீர்கள், பெயர் இல்லாமல்
+Studying now is switched off for this circle under What I share.	"நான் பகிர்வது" என்பதில் இந்த வட்டத்துக்கு "இப்போது படிக்கிறார்" அணைக்கப்பட்டுள்ளது.
+Alerts	எச்சரிக்கைகள்
+Important only	முக்கியமானவை மட்டும்
+Notices, tasks, notes and rooms I joined	அறிவிப்புகள், பணிகள், குறிப்புகள், நான் சேர்ந்த அறைகள்
+Also cheers and challenges	பாராட்டுகளும் சவால்களும் கூட
+I look in the app myself	நானே ஆப்பில் பார்ப்பேன்
+One summary a day	நாளுக்கு ஒரு சுருக்கம்
+At 9 in the evening, for everything else. For all your circles.	மற்ற அனைத்துக்கும் இரவு 9 மணிக்கு. உங்கள் எல்லா வட்டங்களுக்கும்.
+Quiet while I study	படிக்கும்போது அமைதி
+Everything waits until the slot ends. For all your circles.	ஸ்லாட் முடியும் வரை அனைத்தும் காத்திருக்கும். உங்கள் எல்லா வட்டங்களுக்கும்.
+With everyone here	இங்குள்ள அனைவருடனும்
+Used for the ranking, with plan and focus	தரவரிசைக்கு, திட்டமும் ஃபோகஸும் சேர்த்து
+Counts towards our goal	நம் இலக்கில் சேரும்
+Shows you in the ring while you study live	நேரலையில் படிக்கும்போது உங்களை வளையத்தில் காட்டும்
+When I study	நான் எப்போது படிக்கிறேன்
+Only the hours, to find a common time, and when your day begins	நேரம் மட்டும், பொதுவான நேரத்தைக் கண்டறிய, மேலும் உங்கள் நாள் எப்போது தொடங்குகிறது என்பது
+With the mentors only	வழிகாட்டிகளுடன் மட்டும்
+Only with	இவருடன் மட்டும்:
+Which slots I kept	நான் கடைப்பிடித்த ஸ்லாட்டுகள்
+The times of your study slots, so that a mentor can help	உங்கள் படிப்பு ஸ்லாட்டுகளின் நேரங்கள், வழிகாட்டி உதவுவதற்காக
+What your slots are called, your notes, apps, messages, location, email or phone number.	உங்கள் ஸ்லாட்டுகளின் பெயர்கள், குறிப்புகள், ஆப்கள், செய்திகள், இருப்பிடம், மின்னஞ்சல் அல்லது ஃபோன் எண்.
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	நீங்கள் படிப்பதையும் எவ்வளவு நேரம் என்பதையும் இந்த வட்டத்தில் உள்ளவர்கள் பார்ப்பார்கள். எதைப் படிக்கிறீர்கள் என்பதைப் பார்க்க மாட்டார்கள். "நான் பகிர்வது" என்பதில் இதை அணைக்கலாம்.
+You are not coming any more	நீங்கள் இனி வரவில்லை
+1 person is going	1 நபர் வருகிறார்
+{1} people are going	{1} பேர் வருகிறார்கள்
+Not yet today	இன்று இன்னும் இல்லை
+today	இன்று
+Next at	அடுத்தது:
+Everyone is on the way	அனைவரும் சரியான பாதையில் உள்ளனர்
+1 person needs you today	இன்று 1 நபருக்கு நீங்கள் தேவை
+{1} people need you today	இன்று {1} பேருக்கு நீங்கள் தேவை
+For you	உங்களுக்காக
+Rooms	அறைகள்
+Thank	நன்றி சொல்
+We study together	நாங்கள் சேர்ந்து படிக்கிறோம்
+You are in the ranking like everyone else	மற்றவர்களைப் போல நீங்களும் தரவரிசையில் இருப்பீர்கள்
+I am the mentor	நான் வழிகாட்டி
+You guide the others, give tasks and are in no ranking	நீங்கள் மற்றவர்களை வழிநடத்தி, பணிகள் கொடுப்பீர்கள்; எந்தத் தரவரிசையிலும் இருக்க மாட்டீர்கள்
+You have asked already. A mentor has to accept you.	நீங்கள் ஏற்கனவே கேட்டுள்ளீர்கள். வழிகாட்டி உங்களை ஏற்க வேண்டும்.
+A mentor has to accept you first.	முதலில் வழிகாட்டி உங்களை ஏற்க வேண்டும்.
+Ask to join	சேரக் கேள்
+Your request was sent. You are in when a mentor accepts it.	உங்கள் கோரிக்கை அனுப்பப்பட்டது. வழிகாட்டி ஏற்றதும் நீங்கள் உள்ளே.
+due tonight	இன்றிரவுக்குள்
+due tomorrow	நாளைக்குள்
+Task from	பணி கொடுத்தவர்:
+a challenge for you	உங்களுக்கு ஒரு சவால்
+a note for you	உங்களுக்கு ஒரு குறிப்பு
+Your mentor is thinking of you	உங்கள் வழிகாட்டி உங்களை நினைக்கிறார்
+Fewer study slots for tomorrow	நாளைக்குக் குறைவான படிப்பு ஸ்லாட்டுகள்
+Open a room and begin	ஒரு அறையைத் திறந்து தொடங்குங்கள்
+A cheer from your circle	உங்கள் வட்டத்திலிருந்து ஒரு பாராட்டு
+News from your circles	உங்கள் வட்டங்களின் செய்திகள்
+1 cheer	1 பாராட்டு
+{1} cheers	{1} பாராட்டுகள்
+1 challenge	1 சவால்
+{1} challenges	{1} சவால்கள்
+Your circles today	இன்று உங்கள் வட்டங்கள்
+Tomorrow is light already.	நாளை ஏற்கனவே இலகுவாக உள்ளது.
+take tomorrow a little easier. These slots would be free:	நாளை சற்று இலகுவாக வையுங்கள். இந்த ஸ்லாட்டுகள் காலியாக இருக்கும்:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	நாளை மட்டுமே மாறும். உங்கள் வழக்கம் அப்படியே இருக்கும், வழக்கம் தாவலில் எந்த ஸ்லாட்டையும் திரும்பக் கொண்டுவரலாம்.
+A lighter day?	இலகுவான நாளா?
+No, thank you	வேண்டாம், நன்றி
+Use it tomorrow	நாளை பயன்படுத்து
+Tomorrow is lighter now.	நாளை இப்போது இலகுவாக உள்ளது.
+Good start	நல்ல தொடக்கம்
+Take some rest	சற்று ஓய்வெடுங்கள்
+Thank you	நன்றி
+Time to study	படிக்கும் நேரம்
+Suggests a lighter day	இலகுவான நாளைப் பரிந்துரைக்கிறார்
+Wants to study with you	உங்களுடன் படிக்க விரும்புகிறார்
+Week until	இந்தத் தேதி வரையிலான வாரம்:
+Made on your phone by Dinacharya: Focus Launcher	Dinacharya: Focus Launcher மூலம் உங்கள் ஃபோனில் உருவாக்கப்பட்டது
+Could not make the PDF.	PDF உருவாக்க முடியவில்லை.
+studying now	இப்போது படிக்கிறார்கள்
+The room is open now	அறை இப்போது திறந்துள்ளது
+The room is closed	அறை மூடப்பட்டது
+{1}st	{1}வது
+{1}nd	{1}வது
+{1}rd	{1}வது
+{1}th	{1}வது
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Pro இல்லாமல் நீங்கள் ஒரு வட்டத்தில் இருக்கலாம், நீங்கள் உருவாக்கும் வட்டத்தில் 10 பேர் வரை இருக்கலாம். Pro உடன் நீங்கள் 10 வட்டங்களில் இருக்கலாம், நீங்கள் உருவாக்கும் வட்டத்தில் 150 பேர் வரை இருக்கலாம்.
+On plan	திட்டப்படி
+Behind	பின்னால்
+Not started	தொடங்கவில்லை
+Not started or not shared	தொடங்கவில்லை அல்லது பகிரவில்லை
+nobody yet	இன்னும் யாரும் இல்லை
+It is seen after the slot, so it never interrupts study.	இது ஸ்லாட்டுக்குப் பிறகே தெரியும், எனவே படிப்பு ஒருபோதும் தடைபடாது.
+See	பார்
+{1} days	{1} நாட்கள்
+{1} hours	{1} மணிநேரம்
+{1} people now, mentors too	இப்போது {1} பேர், வழிகாட்டிகளும் சேர்த்து
