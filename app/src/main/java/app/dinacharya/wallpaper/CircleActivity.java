@@ -845,7 +845,7 @@ public class CircleActivity extends CircleScreen {
         if (asks > 0) {
             LinearLayout c = CircleKit.card(this, box, 12);
             c.setPadding(c.getPaddingLeft(), Ui.dp(this, 4), c.getPaddingRight(), Ui.dp(this, 4));
-            CircleKit.item(this, c, null, Lang.tr(asks == 1 ? "1 person asks to join" : asks + " people ask to join"), Lang.tr("Only mentors and the owner see this"), CircleKit.small(this, "Look", v -> go("join")));
+            CircleKit.item(this, c, null, Lang.tr(asks == 1 ? "1 person asks to join" : asks + " people ask to join"), Lang.tr("Only mentors and the owner see this"), CircleKit.small(this, "See", v -> go("join")));
         }
         box.addView(list, plain());
         names(list, false);

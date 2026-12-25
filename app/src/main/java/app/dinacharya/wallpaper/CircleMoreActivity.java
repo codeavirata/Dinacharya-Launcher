@@ -948,7 +948,7 @@ public class CircleMoreActivity extends CircleScreen {
             c.addView(l, plain());
             CircleKit.toggle(this, l, "Ask me first", "A mentor or you accept each new person", open.data.yes("ask"), on -> change(null, "rules", "ask", on));
             CircleKit.toggle(this, l, "Members may invite", "They see the code and can share it", open.data.yes("invite"), on -> change(null, "rules", "invite", on));
-            CircleKit.item(this, l, null, Lang.tr("Size limit"), Lang.tr(CircleClient.members(open.people.size() + open.mentors.size())) + " " + Lang.tr("now"), CircleKit.small(this, String.valueOf(open.data.num("size")), v -> size()));
+            CircleKit.item(this, l, null, Lang.tr("Size limit"), Lang.tr(open.people.size() + open.mentors.size() + " people now, mentors too"), CircleKit.small(this, String.valueOf(open.data.num("size")), v -> size()));
         }
         LinearLayout c = CircleKit.card(this, box, 16);
         c.addView(CircleKit.head(this, "Code", null), plain());

@@ -177,9 +177,9 @@ final class CirclePage extends Page {
         for (final CircleAlerts.Item i : all) {
             if (n++ >= 8) break;
             View end;
-            if (!i.type.equals("word")) end = CircleKit.small(a, i.type.equals("notice") ? "Read" : i.type.equals("asks") ? "Look" : "Open", v -> away(i));
+            if (!i.type.equals("word")) end = CircleKit.small(a, i.type.equals("notice") ? "Read" : i.type.equals("asks") ? "See" : "Open", v -> away(i));
             else if (i.kind.equals("note")) end = CircleKit.small(a, "Read", v -> note(i));
-            else if (i.kind.equals("lighter")) end = CircleKit.small(a, "Look", v -> CircleDay.offer(a, i.name, () -> seen(i)));
+            else if (i.kind.equals("lighter")) end = CircleKit.small(a, "See", v -> CircleDay.offer(a, i.name, () -> seen(i)));
             else if (i.kind.equals("together")) end = CircleKit.small(a, "Rooms", v -> {
                 seen(i);
                 more(i.circle, "rooms");
