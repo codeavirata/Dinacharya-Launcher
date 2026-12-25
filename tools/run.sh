@@ -64,16 +64,16 @@ case $PART in
 5) inn $ME; pg s_tab 2; co $CA; pg s_today 3; ftl Week; pg s_week 2; ftl Challenges 4; pg s_chal 3; ftl Members; pg s_memb 2; back
 cp_ $CA common; pg s_common 2; back; cp_ $CA person --es person $KABIR --es name Kabir; pg s_person 2; back; cp_ $CA share; pg s_share 2; back; cp_ $CA mine; pg s_mine 2; back; cp_ $CA rooms; shot s_rooms 1; back
 curl -s --noproxy '*' -X POST localhost:8787/v1/circle/week -d '{}' >/dev/null; adb shell am force-stop $P; adb shell "date 113012002026.00"; demo 1200; cp_ $CA result; pg s_result 2 ;;
-6) inn $ME; co $CC; pg b_today 3; ftl Week; pg b_week 3; adb shell input swipe 540 700 540 2000 200; sleep 1; ft Teams; pg b_teams 2; ftl Members; pg b_memb 2; back
-cp_ $CC live; pg b_live 3; ft "What the rings mean"; shot b_rings 1; back; back; cp_ $CC rooms; pg b_rooms 2; back; cp_ $CC notices; pg b_notices 2; back
-co $CC; ft "Study now"; shot b_ask 1; ft "50 minutes" "" 5; shot b_timer 6; adb shell cmd statusbar expand-notifications; shot b_note 2; adb shell cmd statusbar collapse ;;
+6) inn $ME; co $CC; ftl Week; adb shell input tap 780 580; sleep 3; pg b_teams 3 ;;
+
+
 7) inn $ME; co $CB; pg m_board 3; cp_ $CB person --es person $POOJA --es name Pooja; pg m_student 3; back; cp_ $CB task; shot m_task 1; back; cp_ $CB join; shot m_join 1; back
 inn $MEERA; shot m_tab 1; co $CC; pg h_board 3; cp_ $CC join; pg h_join 2; back ;;
 8) inn $ME 1 2; pg d_tab 2; co $CA; pg d_today 3; ftl Week; shot d_week 1; ftl Challenges 4; shot d_chal 1; co $CC; pg d_big 2; cp_ $CC live; shot d_live 1; back; cp_ $CB person --es person $POOJA --es name Pooja; shot d_student 1; back
 inn $ME 0 1; co $CA; pg r_today 2; inn $ME 2 1; co $CA; pg t_today 2 ;;
 9) for v in "0700 lake l_dawn" "1200 lake l_day" "1840 lake l_dusk" "2130 lake l_night" "0700 dawn a_dawn" "1200 dawn a_day" "1840 dawn a_dusk" "2130 dawn a_night" "1200 dunes u_day" "1200 mist f_day" "1200 sage i_day" "2130 night n_night"; do set -- $v; at $1; sky none 0; sm $2 $3; done
 sky rain 24; at 1200; sm lake l_rain ;;
-10) lang hi; inn $ME; shot k_tab 1; co $CA; pg k_today 3; adb shell input tap 390 370; sleep 2; pg k_week 2; adb shell input tap 650 370; sleep 2; pg k_chal 3; adb shell input tap 910 370; sleep 2; shot k_memb 1; cp_ $CC live; shot k_live 1; back; co $CC; shot k_big 1; back; co $CB; pg k_board 3; cp_ $CA person --es person $KABIR --es name Kabir; pg k_person 2; back; cp_ $CA common; shot k_common 1; back; cp_ $CC rooms; shot k_rooms 1; back; cp_ $CB task; shot k_task 1; back; cp_ $CB join; shot k_join 1 ;;
+10) lang hi; inn $ME; pg k_tab 3; co $CA; pg k_today 3; cp_ $CC notices; shot k_note 1; back; cp_ $CA share; pg k_share 2; back; cp_ $CA mine; pg k_mine 2 ;;
 esac
 grep -vE " 200 *$" /tmp/circled.log | head -20 | sed 's/^/@@NOTE srv /'
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
