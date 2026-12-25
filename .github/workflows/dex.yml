@@ -5,29 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.13' }
-      - env:
-          UPLOAD_KEYSTORE_FILE: ${{ github.workspace }}/app/signing/dinacharya.jks
-          UPLOAD_KEYSTORE_PASSWORD: dinacharya
-          UPLOAD_KEY_ALIAS: dinacharya
-          UPLOAD_KEY_PASSWORD: dinacharya
-        run: |
-          gradle bundleRelease --no-daemon -q 2>&1 | tail -20
-          B=app/build/outputs/bundle/release/app-release.aab
-          unzip -l $B | grep -iE "METADATA|dex$"
-          mkdir x; unzip -q $B 'BUNDLE-METADATA/*' 'base/dex/*' -d x
-          for f in $(find x/BUNDLE-METADATA -name '*r8*' -o -name '*.json'); do echo "@@F $f"; head -c 3000 $f; echo; done
-          python3 - <<'P'
-          import re
-          o=k=mo=mk=0
-          for l in open('app/build/outputs/mapping/release/mapping.txt'):
-              m=re.match(r'^(\S+) -> (\S+):$',l)
-              if m:
-                  if m[1]==m[2]: k+=1
-                  else: o+=1
-          print('@@C classes renamed',o,'kept',k,'%.0f%%'%(100*o/(o+k)))
-          P
-          head -8 app/build/outputs/mapping/release/mapping.txt
+      - run: |
+          A=$(ls $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
+          for v in "a0b1afd old" "4027470 now" "origin/obfuscate obf"; do set -- $v; git worktree add -f /tmp/$2 $1 -q; (cd /tmp/$2 && gradle assembleRelease --no-daemon -q 2>&1 | tail -5); f=/tmp/$2/app/build/outputs/apk/release/app-release.apk; $A dump badging $f | grep -vE "^application-label|^launchable|^application:" > /tmp/$2.txt; $A dump xmltree --file AndroidManifest.xml $f | grep -A4 -E "E: (uses-library|uses-feature|uses-native|supports|compatible|queries|property)" > /tmp/$2.x; cp /tmp/$2/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml /tmp/$2.xml; done
+          echo "@@A now"; grep -E "feature|sdk|native|library|supports|densit" /tmp/now.txt
+          echo "@@A diff old now"; diff /tmp/old.txt /tmp/now.txt || true
+          echo "@@A diff now obf"; diff /tmp/now.txt /tmp/obf.txt || true
+          echo "@@A xml"; diff /tmp/old.x /tmp/now.x || true
+          echo "@@A end"
