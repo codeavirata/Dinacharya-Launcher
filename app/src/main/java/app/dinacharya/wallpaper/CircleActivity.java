@@ -34,7 +34,7 @@ public class CircleActivity extends LangActivity {
             long gone = (System.currentTimeMillis() - readAt) / 1000;
             for (Object[] k : clocks) ((TextView) k[0]).setText(LiveTimer.clock((int) k[1] + gone));
             if (System.currentTimeMillis() - askedAt >= LOOK_MS) load();
-            box.postDelayed(this, 1000);
+            box.postDelayed(this, 12000);
         }
     };
 
@@ -268,7 +268,7 @@ public class CircleActivity extends LangActivity {
             box.addView(Kit.answer(this, false, -1, "Finish", v -> mine(() -> CircleLive.finish(this))), Ui.wide(this, 12));
         }
         if (s == null) box.addView(Kit.answer(this, false, -1, "Plan a session for later", v -> plan()), Ui.wide(this, 12));
-        if (front) box.postDelayed(second, 1000);
+        if (front) box.postDelayed(second, 12000);
     }
 
     private LinearLayout.LayoutParams cell(int column) {

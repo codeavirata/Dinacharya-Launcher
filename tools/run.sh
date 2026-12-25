@@ -24,13 +24,10 @@ adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null
 prefs "$base$(T 1 1 "$(D 5)")"; inn; prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; shot list 1
 go MainActivity; find_tap Home; sleep 5; shot home 1
 adb shell am start -n $P/app.dinacharya.wallpaper.MainActivity --es open circle >/dev/null; sleep 5; find_tap "UPSC 2027 friends"; sleep 5; find_tap Live; sleep 3; shot live 1
-up 900; sleep 1; find_tap "Join live study"; sleep 3; shot ask 1; find_tap "Show it"; sleep 6; shot long 1; find_tap "50 minutes"; sleep 6; adb shell input swipe 540 700 540 1900 300; sleep 2; shot on 1; up 900; shot on2 1
-adb shell cmd statusbar expand-notifications; sleep 3; shot note 1; find_tap "Take a break"; sleep 4; shot note2 1; adb shell cmd statusbar collapse; sleep 2
-adb shell input swipe 540 700 540 1900 300; sleep 32; shot brk 1; up 900; find_tap "Back to study"; sleep 5; find_tap Finish; sleep 5; shot fin 1
-find_tap "Plan a session for later"; sleep 2; shot plan 1; find_tap "25 min study, 5 min break, 4 rounds"; sleep 2; shot when 1; find_tap "In 30 minutes"; sleep 7; adb shell input swipe 540 700 540 1900 300; sleep 1; shot sess 1
-find_tap Members; sleep 2; up 1300; find_tap "What I share"; sleep 2; shot share 1; adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
-adb shell am start -n $P/app.dinacharya.wallpaper.MainActivity --es open circle >/dev/null; sleep 4; find_tap "Evening batch"; sleep 5; find_tap Live; sleep 3; shot tog 1; find_tap "Join this session"; sleep 4; find_tap "Show it"; sleep 8; shot tog2 1; adb shell cmd statusbar expand-notifications; sleep 3; shot note3 1; adb shell cmd statusbar collapse
-adb shell dumpsys alarm | grep -A3 "CircleLive" | grep -iE "tag|when|type" | head -6 | sed 's/^/@@NOTE alarm /'
-for x in "2 1 t" "3 2 m"; do set -- $x; prefs "$base$(T $1 $2 "$(D 5)")"; inn; open_; find_tap "UPSC 2027 friends"; sleep 5; find_tap Live; sleep 3; shot $3_live 1; done
+find_tap "Join live study"; sleep 3; shot ask 1; find_tap "Show it"; sleep 7; shot long 1; find_tap "50 minutes"; sleep 6; adb shell input swipe 540 900 540 1900 300; sleep 2; shot on 1
+adb shell cmd statusbar expand-notifications; sleep 3; adb shell input swipe 540 1240 540 1700 400; sleep 2; shot note 1; find_tap "Take a break"; sleep 4; shot note2 1; adb shell cmd statusbar collapse; sleep 34; shot brk 1; find_tap "Back to study"; sleep 6; shot back 1; find_tap Finish; sleep 6; shot fin 1
+find_tap "Plan a session for later"; sleep 2; shot plan 1; find_tap "25 min study, 5 min break, 4 rounds"; sleep 2; shot when 1; find_tap "In 30 minutes"; sleep 8; shot sess 1
+adb shell dumpsys alarm | grep -B1 -A4 "dinacharya.*remind\|\*walarm\*:remind\|:remind" | head -6 | sed 's/^/@@NOTE alarm /'
+find_tap Members; sleep 2; up 1400; sleep 1; find_tap "What I share"; sleep 2; shot share 1; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
 grep -E "/live|/session|/share" /tmp/circled.log | sed 's/^/@@NOTE srv /'; echo "@@NOTE srv total $(wc -l < /tmp/circled.log)"
 adb shell "run-as $P cat files/problems.log" | cut -c1-900 | grep -v "consent\|gms\|android\." | head -20 | sed 's/^/@@NOTE /' 
