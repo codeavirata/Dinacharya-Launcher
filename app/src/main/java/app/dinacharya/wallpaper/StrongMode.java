@@ -95,7 +95,9 @@ final class StrongMode {
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
                 else c.startService(i);
             } else {
-                c.stopService(new Intent(c, GuardService.class));
+                // Stopped before it has shown its notification, Android would close the whole app. While it is still starting it is left
+                // alone: it looks at the settings itself and stops when there is nothing to hold.
+                if (GuardService.up()) c.stopService(new Intent(c, GuardService.class));
             }
         } catch (RuntimeException e) {
             // Android may refuse to start a service from where we are (the app is in the background): the next screen opens it.
