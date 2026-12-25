@@ -135,7 +135,8 @@ final class CirclePage extends Page {
         for (CircleClient.Circle c : mine) {
             LinearLayout card = Kit.card(a);
             card.addView(CircleKit.own(a, c.name, 20, Ui.INK, true), Ui.wide(a, 0));
-            card.addView(Ui.label(a, CircleClient.members(c.members), 14, Ui.MUTED, false), Ui.wide(a, 1));
+            boolean live = c.studying > 0 && CircleStore.fresh(a);
+            card.addView(CircleKit.own(a, Lang.tr(CircleClient.members(c.members)) + (live ? " \u00B7 " + Lang.tr(c.studying + " studying now") : ""), 14, Ui.MUTED, false), Ui.wide(a, 1));
             if (c.score >= 0) card.addView(CircleKit.bar(a, c.score), withTop(CircleKit.bar(a, 0).getLayoutParams().height, 10));
             card.addView(Ui.label(a, status(c), 14, Ui.MUTED, false), Ui.wide(a, 8));
             card.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));

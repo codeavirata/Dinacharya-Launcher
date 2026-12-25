@@ -12,8 +12,9 @@ import java.util.List;
 
 /** One circle: the ranking of the week, its members, and what this person shares in it. */
 public class CircleActivity extends LangActivity {
-    static final String EXTRA_ID = "circle";
-    private static final int RANKING = 0, MEMBERS = 1, SHARE = 2;
+    static final String EXTRA_ID = "circle", EXTRA_LIVE = "live";
+    private static final int RANKING = 0, LIVE = 1, MEMBERS = 2, SHARE = 3;
+    private static final long LOOK_MS = 30000L;
 
     private String id = "";
     private Kit.Frame frame;
@@ -22,6 +23,20 @@ public class CircleActivity extends LangActivity {
     private LinearLayout box;
     private CircleClient.Answer data;
     private int page = RANKING;
+    /** When the answer on the screen came, and the clocks that run on it: a view, the seconds it had then, and whether it counts down. */
+    private long readAt, askedAt;
+    private final List<Object[]> clocks = new ArrayList<>();
+    private boolean front;
+    private final Runnable second = new Runnable() {
+        @Override
+        public void run() {
+            if (!front || page != LIVE || data == null) return;
+            long gone = (System.currentTimeMillis() - readAt) / 1000;
+            for (Object[] k : clocks) ((TextView) k[0]).setText(LiveTimer.clock((int) k[1] + gone));
+            if (System.currentTimeMillis() - askedAt >= LOOK_MS) load();
+            box.postDelayed(this, 1000);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle b) {
@@ -29,6 +44,7 @@ public class CircleActivity extends LangActivity {
         CrashLog.install(this);
         String asked = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_ID);
         id = asked == null ? "" : asked;
+        if (getIntent() != null && getIntent().getBooleanExtra(EXTRA_LIVE, false)) page = LIVE;
         if (b != null) page = b.getInt("page", RANKING);
         String name = "";
         for (CircleClient.Circle c : CircleStore.circles(this)) if (c.id.equals(id)) name = c.name;
@@ -37,8 +53,8 @@ public class CircleActivity extends LangActivity {
         frame.title.setMaxLines(2);
         sub = Ui.label(this, "", 14, Ui.MUTED, false);
         frame.body.addView(sub, Ui.wide(this, 0));
-        tabs = new Kit.Tabs(this, new String[]{"Ranking", "Members"});
-        tabs.pick(page == MEMBERS ? MEMBERS : RANKING, false);
+        tabs = new Kit.Tabs(this, new String[]{"Ranking", "Live", "Members"});
+        tabs.pick(page == SHARE ? MEMBERS : page, false);
         tabs.setListener(at -> {
             page = at;
             frame.scroll.scrollTo(0, 0);
@@ -59,7 +75,15 @@ public class CircleActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        front = true;
         load();
+    }
+
+    @Override
+    protected void onPause() {
+        front = false;
+        box.removeCallbacks(second);
+        super.onPause();
     }
 
     @Override
@@ -82,9 +106,11 @@ public class CircleActivity extends LangActivity {
     }
 
     private void load() {
+        askedAt = System.currentTimeMillis();
         CircleStore.ask(this, api -> api.call("open", "circle", id), r -> {
             if (r.ok) {
                 data = r;
+                readAt = System.currentTimeMillis();
                 note.setText("");
                 show();
             } else if (r.gone || r.signedOut) {
@@ -122,12 +148,15 @@ public class CircleActivity extends LangActivity {
     private void show() {
         if (data == null) return;
         box.removeAllViews();
+        box.removeCallbacks(second);
+        clocks.clear();
         boolean share = page == SHARE;
         frame.title.setText(share ? Lang.tr("What I share") : data.str("name"));
         tabs.setVisibility(share ? View.GONE : View.VISIBLE);
         sub.setText(share ? "You can change this at any time" : "This week \u00B7 ends Sunday night");
         List<CircleClient.Person> people = CircleClient.people(data, "people");
-        if (page == RANKING) ranking(people);
+        if (page == LIVE) live(people);
+        else if (page == RANKING) ranking(people);
         else if (page == MEMBERS) members(people);
         else share();
     }
@@ -199,6 +228,191 @@ public class CircleActivity extends LangActivity {
         row.addView(words, CircleKit.after(this, 12));
         if (!end.isEmpty()) row.addView(CircleKit.own(this, end, 18, Ui.INK, true), Kit.start(this, -2, -2, 10));
         return row;
+    }
+
+    // ------------------------------------------------------------------ live study
+
+    private void live(List<CircleClient.Person> all) {
+        List<CircleClient.Person> people = CircleClient.byLive(all);
+        int n = 0, total = 0;
+        for (CircleClient.Person p : people) {
+            if ("study".equals(p.live)) n++;
+            total += p.today;
+        }
+        sub.setText(Lang.tr(n == 0 ? "Nobody is studying now" : n + " studying now") + " \u00B7 " + Lang.tr("no camera, no microphone"));
+        LinearLayout row = null;
+        for (int i = 0; i < people.size(); i++) {
+            if (i % 3 == 0) {
+                row = new LinearLayout(this);
+                row.setBaselineAligned(false);
+                box.addView(row, Ui.wide(this, i == 0 ? 14 : 10));
+            }
+            row.addView(tile(people.get(i)), cell(i % 3));
+        }
+        for (int i = people.size() % 3; i > 0 && i < 3; i++) row.addView(new View(this), cell(i));
+
+        final CircleClient.Session s = CircleClient.session(data, readAt);
+        if (s != null) session(s);
+
+        LinearLayout sum = Kit.card(this);
+        sum.addView(Ui.label(this, "Together today", 17, Ui.INK, true), Ui.wide(this, 0));
+        sum.addView(Ui.display(this, LiveTimer.length(total), 40, Ui.TEAL_DARK), Ui.wide(this, 2));
+        sum.addView(Ui.label(this, "The study of everyone who shares it here", 14, Ui.MUTED, false), Ui.wide(this, 2));
+        box.addView(sum, Ui.wide(this, 12));
+
+        int is = CircleLive.now(this);
+        if (is == CircleLive.NONE) box.addView(Kit.answer(this, true, -1, "Join live study", v -> allowed(this::choose)), Ui.wide(this, 14));
+        else {
+            if (is == CircleLive.STUDY) box.addView(Kit.answer(this, false, -1, "Take a break", v -> mine(() -> CircleLive.rest(this))), Ui.wide(this, 14));
+            if (is == CircleLive.BREAK) box.addView(Kit.answer(this, true, -1, "Back to study", v -> mine(() -> CircleLive.back(this))), Ui.wide(this, 14));
+            box.addView(Kit.answer(this, false, -1, "Finish", v -> mine(() -> CircleLive.finish(this))), Ui.wide(this, 12));
+        }
+        if (s == null) box.addView(Kit.answer(this, false, -1, "Plan a session for later", v -> plan()), Ui.wide(this, 12));
+        if (front) box.postDelayed(second, 1000);
+    }
+
+    private LinearLayout.LayoutParams cell(int column) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1f);
+        lp.setMarginStart(Ui.dp(this, column == 0 ? 0 : 5));
+        lp.setMarginEnd(Ui.dp(this, column == 2 ? 0 : 5));
+        return lp;
+    }
+
+    private View tile(CircleClient.Person p) {
+        boolean study = "study".equals(p.live), rest = "break".equals(p.live);
+        LinearLayout t = Kit.column(this);
+        t.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        t.setPadding(Ui.dp(this, 6), Ui.dp(this, 14), Ui.dp(this, 6), Ui.dp(this, 14));
+        t.setBackground(Ui.box(this, Ui.SURFACE, 0, Kit.cardR()));
+        View mark = CircleKit.mark(this, p);
+        if (!study) mark.setAlpha(0.5f);
+        t.addView(mark);
+        TextView name = CircleKit.own(this, p.me ? Lang.tr("You") : p.name, 15, Ui.INK, true);
+        name.setSingleLine(true);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        name.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        t.addView(name, Ui.wide(this, 6));
+        TextView say = CircleKit.own(this, study ? LiveTimer.clock(p.secs + (System.currentTimeMillis() - readAt) / 1000) : Lang.tr(rest ? "On a break" : p.today > 0 ? LiveTimer.length(p.today) + " today" : "Not now"), 14, study ? Ui.TEAL_DARK : Ui.MUTED, study);
+        say.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        if (study) {
+            say.setFontFeatureSettings("tnum");
+            clocks.add(new Object[]{say, p.secs});
+        }
+        t.addView(say, Ui.wide(this, 1));
+        return t;
+    }
+
+    /** Showing it is a choice of its own in each circle; asked the first time, never assumed. */
+    private void allowed(Runnable then) {
+        if (data.yes("shareLive")) {
+            askNotifications();
+            then.run();
+            return;
+        }
+        CircleKit.sure(this, "Show when you study?", "People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.", "Show it",
+                () -> change(() -> {
+                    load();
+                    askNotifications();
+                    then.run();
+                }, "share", "score", data.yes("shareScore"), "hours", data.yes("shareHours"), "paused", data.yes("paused"), "live", true));
+    }
+
+    /** The running clock with its buttons, and the bell of a session, are notifications. */
+    private void askNotifications() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7);
+        }
+    }
+
+    private void choose() {
+        final long now = System.currentTimeMillis();
+        List<String> names = new ArrayList<>();
+        final List<Long> ends = new ArrayList<>();
+        SlotNow s = SlotNow.read(this);
+        int type = s.kind == Routine.TASK ? Looks.type(s.kind, s.sub) : -1;
+        if ((type == Looks.STUDY || type == Looks.AFFAIRS) && s.runEndMs - now > 5 * 60000L && s.runEndMs - now <= 240 * 60000L) {
+            names.add(Lang.tr("Until my slot ends") + ", " + CircleLive.clock(this, s.runEndMs));
+            ends.add(s.runEndMs);
+        }
+        for (int m : new int[]{25, 50, 90, 120, 180}) {
+            names.add(Lang.tr(m + " minutes"));
+            ends.add(now + m * 60000L);
+        }
+        new DBuilder(this).setTitle("How long will you study?").setItems(names.toArray(new String[0]), (d, w) -> mine(() -> CircleLive.study(this, ends.get(w), false))).setNegativeButton("Cancel", null).show();
+    }
+
+    /** Changes what I am doing and tells the server before the page is read again. */
+    private void mine(Runnable what) {
+        what.run();
+        note.setText("One moment…");
+        CircleStore.ask(this, api -> {
+            CircleClient.Answer r = CircleLive.push(api, getApplicationContext());
+            return r == null ? api.call("state") : r;
+        }, r -> {
+            if (!r.ok) CircleKit.failed(this, r);
+            if (r.network) CircleStore.CircleJob.soon(this);
+            load();
+        });
+    }
+
+    // ------------------------------------------------------------------ studying together
+
+    private void session(final CircleClient.Session s) {
+        final long now = System.currentTimeMillis();
+        int at = s.timer.phase(now);
+        LinearLayout c = Kit.card(this);
+        c.addView(Ui.label(this, "Study together", 17, Ui.INK, true), Ui.wide(this, 0));
+        c.addView(CircleKit.own(this, rounds(s.timer) + " \u00B7 " + s.by, 14, Ui.MUTED, false), Ui.wide(this, 2));
+        int left = LiveTimer.minutesLeft(s.timer.next(now), now);
+        String line = at == LiveTimer.BEFORE ? Lang.tr("Begins at") + " " + CircleLive.clock(this, s.timer.start)
+                : Lang.tr(at == LiveTimer.BREAK ? "Break" : "Round " + s.timer.round(now) + " of " + s.timer.rounds) + " \u00B7 " + Lang.tr(left == 1 ? "1 minute left" : left + " minutes left");
+        c.addView(CircleKit.own(this, line, 16, Ui.TEAL_DARK, true), Ui.wide(this, 8));
+        if (at == LiveTimer.BEFORE) {
+            if (CircleLive.reminded(this, id, s.timer.start)) c.addView(Ui.label(this, "You will be reminded when it begins", 14, Ui.MUTED, false), Ui.wide(this, 8));
+            else c.addView(Kit.answer(this, false, -1, "Remind me", v -> {
+                askNotifications();
+                CircleLive.remind(this, id, data.str("name"), s.timer.start);
+                show();
+            }), Ui.wide(this, 12));
+        } else if (!CircleLive.session(this).equals(id)) {
+            c.addView(Kit.answer(this, true, -1, "Join this session", v -> allowed(() -> mine(() -> CircleLive.together(this, id, s.timer)))), Ui.wide(this, 12));
+        }
+        if (s.mine) c.addView(Kit.link(this, "Call it off", v -> CircleKit.sure(this, "Call this session off?", "It ends for everyone in the circle.", "Call it off", () -> change("session", "off", true))), Ui.wrap(this, 6));
+        box.addView(c, Ui.wide(this, 12));
+    }
+
+    private static String rounds(LiveTimer t) {
+        String each = t.rest == 0 || t.rounds == 1 ? Lang.tr(t.study + " min study") : Lang.tr(t.study + " min study") + ", " + Lang.tr(t.rest + " min break");
+        return each + ", " + Lang.tr(t.rounds == 1 ? "1 round" : t.rounds + " rounds");
+    }
+
+    private void plan() {
+        final int[][] kinds = {{25, 5, 4}, {50, 10, 2}, {50, 10, 3}, {90, 15, 2}, {45, 0, 1}};
+        String[] names = new String[kinds.length];
+        for (int i = 0; i < kinds.length; i++) names[i] = rounds(new LiveTimer(0, kinds[i][0], kinds[i][1], kinds[i][2]));
+        new DBuilder(this).setTitle("Study together").setItems(names, (d, w) -> when(kinds[w])).setNegativeButton("Cancel", null).show();
+    }
+
+    private void when(final int[] kind) {
+        final int[] in = {0, 10, 30, 60};
+        new DBuilder(this).setTitle("When does it begin?").setItems(new String[]{"Now", "In 10 minutes", "In 30 minutes", "In 1 hour", "At a time"}, (d, w) -> {
+            if (w < in.length) {
+                begin(kind, in[w]);
+                return;
+            }
+            java.time.ZonedDateTime n = java.time.ZonedDateTime.now(Store.zone());
+            new android.app.TimePickerDialog(this, (tp, h, m) -> {
+                java.time.ZonedDateTime t = n.withHour(h).withMinute(m).withSecond(0).withNano(0);
+                if (!t.isAfter(n)) t = t.plusDays(1);   // the next time the clock shows it
+                begin(kind, LiveTimer.minutesLeft(t.toInstant().toEpochMilli(), System.currentTimeMillis()));
+            }, n.plusHours(1).getHour(), 0, android.text.format.DateFormat.is24HourFormat(this)).show();
+        }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void begin(int[] kind, int in) {
+        final boolean remind = in > 0;
+        if (remind) CircleLive.remind(this, id, data.str("name"), System.currentTimeMillis() + in * 60000L);
+        change("session", "study", kind[0], "rest", kind[1], "rounds", kind[2], "startIn", Math.min(1440, in));
     }
 
     // ------------------------------------------------------------------ the members
@@ -287,12 +501,25 @@ public class CircleActivity extends LangActivity {
     // ------------------------------------------------------------------ what I share
 
     private void share() {
-        final boolean score = data.yes("shareScore"), hours = data.yes("shareHours"), paused = data.yes("paused");
+        final boolean score = data.yes("shareScore"), hours = data.yes("shareHours"), paused = data.yes("paused"), live = data.yes("shareLive");
         LinearLayout card = Kit.card(this);
         toggle(card, "Daily score", "Everyone in the circle sees it, with plan and focus", score, on -> change("share", "score", on, "hours", hours, "paused", paused));
         card.addView(Ui.rule(this), new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1))));
         toggle(card, "Study hours", "Everyone in the circle sees them", hours, on -> change("share", "score", score, "hours", on, "paused", paused));
+        card.addView(Ui.rule(this), new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1))));
+        toggle(card, "Studying now", "Everyone in the circle sees when you study live", live, on -> {
+            if (!on && CircleLive.now(this) != CircleLive.NONE && others() == 0) CircleLive.finish(this);
+            change("share", "score", score, "hours", hours, "paused", paused, "live", on);
+        });
         box.addView(card, Ui.wide(this, 14));
+        if (live) {
+            LinearLayout self = Kit.card(this);
+            toggle(self, "Start live study by itself", "When you tap Start now on a study slot, until the slot ends. For all your circles.", CircleLive.auto(this), on -> {
+                CircleLive.setAuto(this, on);
+                if (on) askNotifications();
+            });
+            box.addView(self, Ui.wide(this, 12));
+        }
         box.addView(CircleKit.words(this, "Never shared", "Your apps, messages, location, email or phone number."), Ui.wide(this, 12));
         if (paused) box.addView(Kit.answer(this, false, -1, "Share again today", v -> change("share", "score", score, "hours", hours, "paused", false)), Ui.wide(this, 14));
         else box.addView(Kit.answer(this, false, -1, "Pause sharing for today", v -> change("share", "score", score, "hours", hours, "paused", true)), Ui.wide(this, 14));
@@ -302,6 +529,13 @@ public class CircleActivity extends LangActivity {
         leave.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 28, Ui.RIPPLE));
         leave.setOnClickListener(v -> CircleKit.sure(this, "Leave this circle?", "Its people stop seeing your name and numbers at once. You can join again with the code.", "Leave", () -> change(this::finish, "leave")));
         box.addView(leave, Ui.wide(this, 12));
+    }
+
+    /** How many other circles may see that I study. */
+    private int others() {
+        int n = 0;
+        for (CircleClient.Circle c : CircleStore.circles(this)) if (c.shareLive && !c.id.equals(id)) n++;
+        return n;
     }
 
     private void toggle(LinearLayout into, String title, String under, boolean on, java.util.function.Consumer<Boolean> then) {

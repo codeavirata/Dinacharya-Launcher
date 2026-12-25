@@ -1251,16 +1251,26 @@ final class HomePage extends Page {
 
     // ------------------------------------------------------------------ circle
 
-    /** Once the person is in a circle: their place in the first one, as it was last known. A tap opens it. */
+    /** The circles were read again in the background. */
+    void circleRead() {
+        if (built()) refreshCircle();
+    }
+
+    /** Once the person is in a circle: who is studying now, or their place in the first one, as it was last known. A tap opens it. */
     private void refreshCircle() {
+        if (circleBox == null) return;
         circleBox.removeAllViews();
         List<CircleClient.Circle> mine = CircleStore.circles(a);
         if (mine.isEmpty()) return;
-        final CircleClient.Circle c = mine.get(0);
+        CircleClient.Circle first = mine.get(0);
+        if (CircleStore.fresh(a)) for (CircleClient.Circle x : mine) if (x.studying > first.studying) first = x;
+        final CircleClient.Circle c = first;
+        final boolean live = c.studying > 0 && CircleStore.fresh(a);
         LinearLayout list = Kit.column(a);
-        LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.PEOPLE, 2), CirclePage.status(c), c.name + " \u00B7 " + Lang.tr(CircleClient.members(c.members)), Kit.chevron(a));
+        LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.PEOPLE, 2), live ? CircleClient.friends(c.studying) : CirclePage.status(c),
+                c.name + " \u00B7 " + Lang.tr(live ? CirclePage.status(c) : CircleClient.members(c.members)), Kit.chevron(a));
         CircleKit.asTyped(((LinearLayout) row.getChildAt(1)).getChildAt(1));
-        row.setOnClickListener(v -> a.startActivity(new android.content.Intent(a, CircleActivity.class).putExtra(CircleActivity.EXTRA_ID, c.id)));
+        row.setOnClickListener(v -> a.startActivity(new android.content.Intent(a, CircleActivity.class).putExtra(CircleActivity.EXTRA_ID, c.id).putExtra(CircleActivity.EXTRA_LIVE, live)));
         list.addView(row, Ui.wide(a, 0));
         Kit.dressRows(list);
         circleBox.addView(list, Ui.wide(a, 12));

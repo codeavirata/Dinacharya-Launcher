@@ -332,7 +332,9 @@ public class MainActivity extends LangActivity {
         Quiet.refresh(this);   // library mode may have begun or ended while the app was closed
         InstallReferrerReader.check(this, () -> InviteOffer.maybeShow(this));   // the code of a friend's invite link, read once after an install from Play
         ui.postDelayed(() -> InviteOffer.maybeShow(this), 2500);   // the offer waits for the other first-run questions
-        CircleStore.opened(this);
+        CircleStore.opened(this, () -> {
+            if (tab == TAB_HOME) ((HomePage) pages[TAB_HOME]).circleRead();
+        });
         CircleStore.CircleJob.schedule(this);
         InviteSync.opened(this);   // free Pro days from invites: counts a day of use for a friend's record, collects rewards in the background
         RateApp.used(this);   // counts the days the app is in use, for the card that offers a rating on Google Play

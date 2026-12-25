@@ -22,7 +22,7 @@ import java.util.function.Function;
  */
 final class CircleStore {
     static final String SITE = "https://dinacharya.codeavirata.in/";
-    private static final long EVERY_MS = 10 * 60000L;
+    private static final long EVERY_MS = 5 * 60000L;
     private static final int DAYS_BACK = 8;
     private static volatile boolean sending;
 
@@ -51,6 +51,7 @@ final class CircleStore {
     }
 
     static void forget(Context c) {
+        CircleLive.stop(c);
         p(c).edit().clear().apply();
         CircleJob.schedule(c);
     }
@@ -63,6 +64,12 @@ final class CircleStore {
     /** True once the list of circles has been read after signing in. */
     static boolean known(Context c) {
         return !p(c).getString("state", "").isEmpty();
+    }
+
+    /** Whether the list is new enough to say who is studying now. */
+    static boolean fresh(Context c) {
+        long age = System.currentTimeMillis() - p(c).getLong("sent", 0);
+        return age >= 0 && age < 10 * 60000L;
     }
 
     /** The day it is for this person: a routine's day may go on after midnight. */
@@ -106,6 +113,7 @@ final class CircleStore {
     /** Sends the numbers of the last days if there is anybody to see them, then reads the circles again. Not on the main thread. */
     static CircleClient.Answer sync(Context c) {
         CircleClient api = client(c);
+        CircleLive.push(api, c);
         List<CircleClient.Circle> mine = circles(c);
         boolean seen = false;
         for (CircleClient.Circle x : mine) seen |= (x.shareScore || x.shareHours) && !x.paused;
@@ -150,15 +158,18 @@ final class CircleStore {
         return out;
     }
 
-    /** The app was opened: brings the circles up to date in the background, at most every ten minutes. */
-    static void opened(Context context) {
-        final Context c = context.getApplicationContext();
+    /** The app was opened: brings the circles up to date in the background, at most every five minutes, then {@code then} on the screen. */
+    static void opened(Activity a, Runnable then) {
+        final Context c = a.getApplicationContext();
         long gone = System.currentTimeMillis() - p(c).getLong("sent", 0);
         if (!signedIn(c) || sending || (gone >= 0 && gone < EVERY_MS)) return;
         sending = true;
         new Thread(() -> {
             try {
                 sync(c);
+                a.runOnUiThread(() -> {
+                    if (!a.isFinishing() && !a.isDestroyed()) then.run();
+                });
             } catch (RuntimeException e) {
                 CrashLog.note(c, "circle sync", e);
             } finally {

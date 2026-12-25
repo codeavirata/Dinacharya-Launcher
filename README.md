@@ -1943,7 +1943,7 @@ Android 8.0 or newer.
 
 **1.0, build 30:** the app's Google Play package name (`applicationId`) is now `app.dinacharya.launcher` (the code keeps its folders and `namespace`). The report-sharing provider uses the new name too, so the new app installs beside an older build. Nothing else changed.
 
-## Circle (branch `circle`)
+## Circle
 
 Small groups ranked by the week's average of the app's daily score. Part 1: sign-in, circles, sharing, ranking. Later parts: live study; mentor and
 monitor; challenges and awards.
@@ -1957,10 +1957,12 @@ monitor; challenges and awards.
 - **Server:** `server/src/circle.js` on the same Worker and D1. Tables are made by the deploy workflow (`schema.sql`).
 - **Sign-in:** the app asks Google for a token with the profile scope only and shows it to the server, which asks Google whose it is and accepts it only
   when it was made for our Google Cloud project. Nothing new is needed in Google Cloud beyond the Android client that Backup uses, but its **project
-  number** must be in `server/wrangler.toml` (`GOOGLE_PROJECT`). The value there now is the Firebase project's number; if the Android client is in another
-  project, put that number instead (or both, with a comma).
+  number** must be in `server/wrangler.toml` (`GOOGLE_PROJECT`). It is 577670501709, the project "Dinacharya" that holds
+  the Android clients. The Firebase project (344157082467) is another one and has no clients.
+  When the number is wrong the app says "Circle does not know this app yet" with the number that belongs there. Any other refusal ends with its reason in
+  brackets: `token`, `google` (Google does not know the token), `audience`, `expired` or `person`.
 - **Limits:** without Pro one circle, and 10 people in a circle you make; with Pro 10 circles and 50 people. The app says whether it has Pro and the server
   believes it, so this is a limit for honest phones.
 
 **Before it goes live:** 1) the project number, 2) `docs/privacy.html`, `docs/terms.html` and `docs/circle-delete.html` on the website, 3) "Deploy invite
-server" from this branch, 4) the Play forms (`store/data-safety-and-declarations.md`, "Circle").
+server" (from `theme_change` until it is in `main`), 4) the Play forms (`store/data-safety-and-declarations.md`, "Circle").
