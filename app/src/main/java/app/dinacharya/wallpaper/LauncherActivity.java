@@ -696,8 +696,8 @@ public class LauncherActivity extends LangActivity {
             for (int i = 0; i < n; i++) {
                 TextView t = (TextView) col.getChildAt(i);
                 t.setTextColor(CalmInk.ink(light[i]));
-                if (light[i]) t.setShadowLayer(dp(3), 0, dp(0.5f), 0x59000000);
-                else t.setShadowLayer(0, 0, 0, 0);
+                int edge = CalmInk.edge(light[i], CalmInk.rough(under[i], light[i]));
+                t.setShadowLayer(edge == 0 ? 0 : dp(4), 0, 0, edge);
             }
         } catch (RuntimeException e) {
             CrashLog.note(this, "home names colour", e);
