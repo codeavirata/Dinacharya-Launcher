@@ -47,11 +47,25 @@ press() { dump; q=$(python3 tools/ui.py "$1" $2) || { echo "@@NOTE MISS $1"; ret
 fling() { adb shell input swipe ${1:-60} 1650 ${1:-60} 650 260; sleep 2; }
 rpg() { shot $1 1; cp s.png p0.png; j=2; while [ $j -le $2 ]; do fling $3; adb exec-out screencap -p > s.png; d=$(compare -metric AE -fuzz 4% s.png p0.png null: 2>&1 | cut -d. -f1 | cut -d' ' -f1); [ "${d:-0}" -lt 60000 ] 2>/dev/null && break; shot $1-$j 0; cp s.png p0.png; j=$((j+1)); done; }
 rseek() { for k in 1 2 3 4 5 6 7 8; do dump; if q=$(python3 tools/ui.py "$1"); then set -- "$1" $q; if [ $3 -gt 1700 ]; then adb shell input swipe 60 1500 60 1000 500; sleep 1; dump; q=$(python3 tools/ui.py "$1"); fi; adb shell input swipe $q $q 90; sleep 2; return 0; fi; fling; done; echo "@@NOTE MISS $1"; return 1; }
+simple='<string name="app_mode">simple</string>'
+{ sed '/^R/d;/^G/d' tools/cfg/n.txt; echo "homeReady=1"; i=0; for x in "com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity@0|Phone" "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity@0|Messages" "com.android.camera2/com.android.camera.CameraLauncher@0|Camera" "com.sample.music/com.sample.music.A@0|Music"; do printf 'H\t%s\t%s\t%s\t\n' $i "${x%|*}" "${x#*|}"; i=$((i+1)); done; } > tools/cfg/m.txt
+base=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml m | sed 's/[&|]/\\&/g')</string>|")
+sm() { prefs "$base$(T 1 1 "$(D 5)")$simple$list<string name=\"calm_scene\">$1</string>"; go LauncherActivity; sleep 4; shot $2 1; }
 case $PART in
 1) :
-at 1012; for l in en hi ar de; do lang $l; go WelcomeActivity; sleep 5; shot welcome-$l 1; adb shell am force-stop $P; done
-for l in en hi; do lang $l; prefs "$base$(T 1 1 "$(D 5)")"; go LauncherSettingsActivity --ei section 0; sleep 4; shot home-app-$l 1; go AlarmHealthNone 2>/dev/null; done
-lang en; home 1 1 5; up 500; sleep 1; shot apps 1; main; ft Settings; seek About; shot about 2; main; ft Settings; shot settings 1; adb shell input keyevent 3; adb shell am start -a android.settings.HOME_SETTINGS >/dev/null; sleep 3; shot android-home 1
+at 0940; sky fair 21; for s in dawn lake dunes mist sage night; do sm $s day_$s; done
+at 1730; sky clear 21; for s in dawn dunes mist sage; do sm $s eve_$s; done
+at 1758; sky clear 20; for s in dawn dunes mist sage; do sm $s dusk_$s; done
+;;
+2) :
+at 1812; sky clear 20; for s in dawn dunes mist sage; do sm $s late_$s; done
+at 1500; sky heavyrain 19; for s in dawn dunes mist sage lake; do sm $s rain_$s; done
+at 2030; sky clear 15; for s in dawn dunes mist; do sm $s night_$s; done
+adb push tools/calmpics /data/local/tmp/calmpics >/dev/null; adb shell chmod -R 755 /data/local/tmp/calmpics; adb shell "run-as $P sh -c 'mkdir -p files/calm; cp /data/local/tmp/calmpics/*.jpg files/calm/'"
+list="<string name=\"calm_list\">$(sed 's/\t/\&#9;/g; s/$/\&#10;/' tools/calmpics/manifest.tsv | tr -d '\n')</string>"
+at 0940; sky fair 21; for s in meadow harbour mountains forest moonrise paper coast aurora; do sm $s pic_$s; done
+main "$simple"; go CalmGalleryActivity; sleep 5; shot gallery 1
+adb shell "run-as $P cat files/problems.log" | cut -c1-300 | grep -i "colour\|calm" | head
 ;;
 esac
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
