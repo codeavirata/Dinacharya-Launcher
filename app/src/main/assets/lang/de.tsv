@@ -58,9 +58,9 @@ No battery limits	Keine Akkubeschränkungen
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	Verhindert, dass das Telefon die App in den Ruhezustand versetzt. Stelle den Akku auf der App-Infoseite auf „Nicht eingeschränkt“.
 Allow background activity	Hintergrundaktivität zulassen
 Some phones stop apps unless you allow this in their own settings.	Manche Telefone beenden Apps, wenn du das nicht in ihren eigenen Einstellungen erlaubst.
-Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Suche Dinacharya Minimalist Launcher und erlaube Autostart oder Hintergrundaktivität.
+Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Suche Dinacharya: Focus Launcher und erlaube Autostart oder Hintergrundaktivität.
 Open Battery, and choose Unrestricted or Allow background activity.	Öffne „Akku“ und wähle „Nicht eingeschränkt“ oder „Hintergrundaktivität zulassen“.
-Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	Öffne Einstellungen, Apps, Dinacharya Minimalist Launcher, Akku
+Open Settings, Apps, Dinacharya: Focus Launcher, Battery	Öffne Einstellungen, Apps, Dinacharya: Focus Launcher, Akku
 Alarms	Alarme
 Rings when a slot of your day starts	Klingelt, wenn ein Slot deines Tages beginnt
 Missed alarms	Verpasste Alarme
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	Die Sicherungsdatei enthält einen
 The backup file has too many entries.	Die Sicherungsdatei hat zu viele Einträge.
 The backup file is too large.	Die Sicherungsdatei ist zu groß.
 The backup file is damaged.	Die Sicherungsdatei ist beschädigt.
-This is not a Dinacharya Minimalist Launcher backup.	Das ist keine Sicherung von Dinacharya Minimalist Launcher.
+This is not a Dinacharya backup.	Das ist keine Sicherung von Dinacharya.
 This backup was made by a newer version of the app. Update the app first.	Diese Sicherung wurde mit einer neueren Version der App erstellt. Aktualisiere zuerst die App.
 The backup has no readable routine.	Die Sicherung enthält keine lesbare Routine.
 Could not make a folder for the backup.	Es konnte kein Ordner für die Sicherung erstellt werden.
@@ -175,11 +175,11 @@ Only when I tap “Back up”	Nur wenn ich auf „Sichern“ tippe
 Daily	Täglich
 Weekly	Wöchentlich
 Monthly	Monatlich
-Let Dinacharya Minimalist Launcher run in the background	Dinacharya Minimalist Launcher im Hintergrund laufen lassen
-So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	Damit Alarme nie zu spät kommen, stelle die Akkunutzung von Dinacharya Minimalist Launcher auf „Nicht eingeschränkt“ (manche Telefone sagen „Nicht optimieren“ oder „Keine Einschränkungen“).\n\n1. Tippe unten auf „App-Info öffnen“.\n2. Tippe auf „Akku“ (oder „App-Akkunutzung“).\n3. Wähle „Nicht eingeschränkt“.\n\nIn der allgemeinen Akkuliste von Android ist Dinacharya Minimalist Launcher ausgeblendet, bis du den Filter auf „Alle Apps“ stellst.
+Let Dinacharya run in the background	Dinacharya im Hintergrund laufen lassen
+So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	Damit Alarme nie zu spät kommen, stelle die Akkunutzung von Dinacharya: Focus Launcher auf „Nicht eingeschränkt“ (manche Telefone sagen „Nicht optimieren“ oder „Keine Einschränkungen“).\n\n1. Tippe unten auf „App-Info öffnen“.\n2. Tippe auf „Akku“ (oder „App-Akkunutzung“).\n3. Wähle „Nicht eingeschränkt“.\n\nIn der allgemeinen Akkuliste von Android ist Dinacharya: Focus Launcher ausgeblendet, bis du den Filter auf „Alle Apps“ stellst.
 Open app info	App-Info öffnen
 Battery list	Akkuliste
-Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	Stelle den Filter auf „Alle Apps“ und suche dann Dinacharya Minimalist Launcher.
+Switch the filter to All apps, then find Dinacharya: Focus Launcher.	Stelle den Filter auf „Alle Apps“ und suche dann Dinacharya: Focus Launcher.
 Not signed in to Google.	Nicht bei Google angemeldet.
 Could not reach Google Drive{1}	Google Drive nicht erreichbar{1}
 Backup failed: {1}	Sicherung fehlgeschlagen: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	Android erla
 Test alarm set	Testwecker gestellt
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	Er klingelt in 10 Sekunden. Um ihn so zu testen, wie er wirklich sein wird, drücke jetzt die Ein-/Aus-Taste, um das Telefon zu sperren.{1}
 Could not open that screen	Dieser Bildschirm konnte nicht geöffnet werden
-Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	Öffne Einstellungen, Apps, Dinacharya Minimalist Launcher, Wecker und Erinnerungen
-Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	Öffne Einstellungen, Apps, Dinacharya Minimalist Launcher, Benachrichtigungen
-Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	Öffne Einstellungen, Apps, Dinacharya Minimalist Launcher und erlaube Vollbild-Benachrichtigungen
+Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	Öffne Einstellungen, Apps, Dinacharya: Focus Launcher, Wecker und Erinnerungen
+Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	Öffne Einstellungen, Apps, Dinacharya: Focus Launcher, Benachrichtigungen
+Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	Öffne Einstellungen, Apps, Dinacharya: Focus Launcher und erlaube Vollbild-Benachrichtigungen
 Choose Alerting, and allow pop-up on screen.	Wähle „Mit Ton“ und erlaube das Pop-up auf dem Bildschirm.
 Alarms are off, so nothing is set in Android.	Die Wecker sind aus, daher ist in Android nichts eingestellt.
 Set in Android for {1}	In Android eingestellt für {1}
@@ -388,7 +388,7 @@ Go back	Zurück
 Open anyway	Trotzdem öffnen
 Opening the lock screen…	Sperrbildschirm wird geöffnet…
 This lock is strict. There is no way past it until it ends.	Diese Sperre ist streng. Es gibt keinen Weg daran vorbei, bis sie endet.
-To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	Um diese Sperre zu brechen, öffne die App vom Startbildschirm des Dinacharya Minimalist Launcher.
+To break this lock, open the app from the Dinacharya home screen.	Um diese Sperre zu brechen, öffne die App vom Startbildschirm des Dinacharya.
 You can open it in {1} s	Du kannst sie in {1} s öffnen
 You can open it now.	Du kannst sie jetzt öffnen.
 Your home screen	Dein Startbildschirm
@@ -422,14 +422,14 @@ Every slot has its alarm off.	Bei jedem Slot ist die Glocke aus.
 Test	Test
 Tip: allow background use so alarms are never late. Tap to open.	Tipp: Erlaube die Nutzung im Hintergrund, damit Wecker nie zu spät kommen. Tippe zum Öffnen.
 Today's goals	Ziele von heute
-Dinacharya Minimalist Launcher closed unexpectedly last time	Dinacharya Minimalist Launcher wurde beim letzten Mal unerwartet beendet
+Dinacharya closed unexpectedly last time	Dinacharya wurde beim letzten Mal unerwartet beendet
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	Das tut uns leid. Tippe auf „Details kopieren“ und sende sie an den Entwickler, damit es behoben werden kann.
 Copy details	Details kopieren
 Dismiss	Schließen
 Dinacharya problem report	Dinacharya-Problembericht
 Details copied	Details kopiert
-Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher ist nicht mehr deine Start-App
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder einer Neuinstallation oder wenn eine andere Start-App gewählt wird. Dinacharya Minimalist Launcher wieder zu deiner Start-App machen?
+Dinacharya is not your home app any more	Dinacharya ist nicht mehr deine Start-App
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya your home app again?	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder einer Neuinstallation oder wenn eine andere Start-App gewählt wird. Dinacharya wieder zu deiner Start-App machen?
 Make it my home app	Zu meiner Start-App machen
 Stop asking	Nicht mehr fragen
 Open Settings, then Apps, Default apps, Home app	Öffne Einstellungen, dann Apps, Standard-Apps, Start-App
@@ -473,7 +473,7 @@ Could not open the app info.	Die App-Info konnte nicht geöffnet werden.
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	Der Startbildschirm konnte nicht gestartet werden.\nMit deinen Apps ist alles in Ordnung. Versuche es erneut oder wähle eine andere Start-App.
 Try again	Erneut versuchen
 Change home app	Start-App ändern
-Open Dinacharya Minimalist Launcher	Dinacharya Minimalist Launcher öffnen
+Open Dinacharya	Dinacharya öffnen
 Auto	Automatisch
 Dark	Dunkel
 Light	Hell
@@ -487,12 +487,12 @@ Nothing	Nichts
 Change	Ändern
 Home app	Start-App
 A calmer home screen	Ein ruhigerer Startbildschirm
-Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher ist deine Start-App
+Dinacharya is your home app	Dinacharya ist deine Start-App
 Not your home app yet	Noch nicht deine Start-App
 Pressing Home shows this screen.	Beim Drücken von Home erscheint dieser Bildschirm.
 Press Try it to look first.	Tippe auf „Ausprobieren“, um erst einmal zu schauen.
 Set	Festlegen
-The Dinacharya Minimalist Launcher wallpaper is on	Das Dinacharya-Launcher-Hintergrundbild ist aktiv
+The Dinacharya wallpaper is on	Das Dinacharya-Launcher-Hintergrundbild ist aktiv
 Only the lock screen has it	Nur der Sperrbildschirm hat es
 Wallpaper not in place yet	Hintergrundbild noch nicht gesetzt
 Your day shows on the home screen, lock screen and recent apps.	Dein Tag erscheint auf dem Startbildschirm, dem Sperrbildschirm und in den zuletzt verwendeten Apps.
@@ -543,7 +543,7 @@ Lock apps for a time	Apps für eine Zeit sperren
 Add a locked group	Gesperrte Gruppe hinzufügen
 More than one lock	Mehr als eine Sperre
 Hold locks and pauses everywhere	Sperren und Pausen überall durchsetzen
-Lets Dinacharya Minimalist Launcher see which app is in front	Lässt Dinacharya Minimalist Launcher sehen, welche App im Vordergrund ist
+Lets Dinacharya see which app is in front	Lässt Dinacharya sehen, welche App im Vordergrund ist
 Display over other apps	Über anderen Apps anzeigen
 Lets the lock screen appear over an app	Lässt den Sperrbildschirm über einer App erscheinen
 Hidden apps	Ausgeblendete Apps
@@ -583,7 +583,7 @@ Home	Start
 Routine	Routine
 You’re all set	Alles bereit
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	Drücke die Home-Taste, um deinen Tag zu sehen. Alles andere findest du hier im Dashboard: deine Routine, Einblicke, Backup und Einstellungen.
-One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Noch ein Schritt: Mach Dinacharya Minimalist Launcher zu deiner Start-App, damit du beim Drücken von Home deinen Tag siehst. Alles andere findest du hier im Dashboard: deine Routine, Einblicke, Backup und Einstellungen.
+One more step: make Dinacharya your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Noch ein Schritt: Mach Dinacharya zu deiner Start-App, damit du beim Drücken von Home deinen Tag siehst. Alles andere findest du hier im Dashboard: deine Routine, Einblicke, Backup und Einstellungen.
 Stay here	Hier bleiben
 Go to my home screen	Zu meinem Startbildschirm
 Your video pass has ended	Dein Video-Pass ist abgelaufen
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	Ausgegraut oder „Eingeschränkte Einst
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	Verhindert, dass das Telefon die App in den Ruhezustand versetzt. Stelle den Akku auf der Info-Seite der App auf „Nicht eingeschränkt“.
 Open Android’s battery list	Android-Akkuliste öffnen
 Your phone's maker stops apps in the background unless you allow it.	Der Hersteller deines Telefons beendet Apps im Hintergrund, sofern du es nicht erlaubst.
-Make Dinacharya Minimalist Launcher your home app	Mach Dinacharya Minimalist Launcher zu deiner Start-App
+Make Dinacharya your home app	Mach Dinacharya zu deiner Start-App
 Pressing Home shows your day.	Beim Drücken von Home siehst du deinen Tag.
-Put the Dinacharya Minimalist Launcher wallpaper in place	Das Dinacharya-Launcher-Hintergrundbild einrichten
+Put the Dinacharya wallpaper in place	Das Dinacharya-Launcher-Hintergrundbild einrichten
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	Nur der Sperrbildschirm hat es. Wähle in der Android-Vorschau „Startbildschirm“ (oder beide).
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	Zeigt deinen Tag auf dem Sperrbildschirm und in den zuletzt verwendeten Apps. Android bittet dich einmal um Bestätigung.
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	Der Google-Anmeldebildschirm wurde ohne Konto geschlossen. Wenn du ihn nicht selbst geschlossen hast, akzeptiert Google diese App noch nicht. Tippe auf „Einrichtung prüfen“, um diese App mit deinen Google-Cloud-Einstellungen zu vergleichen.
@@ -764,7 +764,7 @@ That report is no longer on the phone	Dieser Bericht ist nicht mehr auf dem Tele
 In your Google Drive backup.	In deinem Google-Drive-Backup.
 Goes into your Google Drive backup next time it runs.	Kommt beim nächsten Lauf in dein Google-Drive-Backup.
 Tip: sign in under Backup to keep every day in your Google Drive.	Tipp: Melde dich unter Backup an, um jeden Tag in deinem Google Drive zu behalten.
-Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	Auf deinem Telefon von Dinacharya Minimalist Launcher erstellt  ·  Seite {1} von {2}
+Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	Auf deinem Telefon von Dinacharya: Focus Launcher erstellt  ·  Seite {1} von {2}
 Time by activity type, so far	Zeit nach Aktivitätsart, bisher
 Time by activity type	Zeit nach Aktivitätsart
 Suggestions for tomorrow	Vorschläge für morgen
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	Braucht Aufmerksamkeit: {1}, in {2}
 Days with a score of 70 or more: {1} of {2}.	Tage mit einem Wert von 70 oder mehr: {1} von {2}.
 Habits appear after a few answered days.	Gewohnheiten erscheinen nach einigen Tagen mit Antworten.
 Suggestions	Vorschläge
-Open Settings, Apps, Dinacharya Minimalist Launcher	Öffne Einstellungen, Apps, Dinacharya Minimalist Launcher
+Open Settings, Apps, Dinacharya: Focus Launcher	Öffne Einstellungen, Apps, Dinacharya: Focus Launcher
 Android is holding this setting back	Android hält diese Einstellung zurück
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Android sperrt einige Schalter für eine App, die aus einer Datei statt über Google Play installiert wurde. Das ist eine einmalige Freigabe:\n\n1. Tippe unten auf „App-Info öffnen“.\n2. Tippe oben rechts auf das ⋮-Menü.\n3. Wähle „Eingeschränkte Einstellungen zulassen“ und bestätige mit PIN oder Fingerabdruck.\n4. Geh zurück und schalte den Nutzungszugriff ein.\n\nWenn ⋮ diese Auswahl noch nicht zeigt, versuche zuerst, den Nutzungszugriff einmal einzuschalten: Dann zeigt Android sie an.
 Teal	Türkis
@@ -1009,7 +1009,7 @@ Space at bottom	Abstand unten
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Füge oben Abstand hinzu, wenn dein Sperrbildschirm eine große Uhr zeigt, und unten für das App-Dock.
 The {1} colours	Die Farben von {1}
 Phone use is read on this phone only. Nothing is sent anywhere.	Die Bildschirmzeit wird nur auf diesem Telefon gelesen. Es wird nichts irgendwohin gesendet.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	Um die Bildschirmzeit anzuzeigen, braucht Android dein Okay. Tippe auf die Schaltfläche, suche Dinacharya Minimalist Launcher in der Liste und schalte es ein.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	Um die Bildschirmzeit anzuzeigen, braucht Android dein Okay. Tippe auf die Schaltfläche, suche Dinacharya: Focus Launcher in der Liste und schalte es ein.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Danke, dass du die App unterstützt.
 This phone	Dieses Telefon
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	Die Wecker-Frage, auch auf dem Sper
 Rings at the exact minute a slot starts.	Klingelt in der genauen Minute, in der ein Slot beginnt.
 Keeps alarms and backups on time on phones that stop apps.	Hält Wecker und Backups pünktlich auf Telefonen, die Apps beenden.
 {1} Not allowed yet.	{1} Noch nicht erlaubt.
-Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	Öffne die Einstellungen des Telefons, dann Apps, Dinacharya Minimalist Launcher
+Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	Öffne die Einstellungen des Telefons, dann Apps, Dinacharya: Focus Launcher
 Help	Hilfe
 Quick guide	Kurzanleitung
-Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher ist dein Startbildschirm: keine Apps darauf, nur dein Tag, mit dem aktuellen Slot hervorgehoben. Tippe auf deinen Tag, um das Dashboard zu öffnen, wische nach oben für alle Apps, nach unten für Benachrichtigungen, halte gedrückt für die Einstellungen. Unter Einstellungen > Startbildschirm findest du den Rest, und „Rundgang starten“ zeigt alles.
+Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya ist dein Startbildschirm: keine Apps darauf, nur dein Tag, mit dem aktuellen Slot hervorgehoben. Tippe auf deinen Tag, um das Dashboard zu öffnen, wische nach oben für alle Apps, nach unten für Benachrichtigungen, halte gedrückt für die Einstellungen. Unter Einstellungen > Startbildschirm findest du den Rest, und „Rundgang starten“ zeigt alles.
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	Wähle eine Startzeit; jeder Slot folgt. Ziehe ≡, um einen Slot zu verschieben, wische nach links zum Löschen, nach rechts, um darunter einen hinzuzufügen. Tippe bei einem Slot auf ⋮ für Notizen, Duplizieren und mehr.
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	Füge im Tab Routine eine weitere Routine hinzu und tippe auf die Tage, an denen sie verwendet wird. Wecker, Startbildschirm und Berichte folgen jeden Tag der richtigen.
 Weekdays and weekends	Wochentage und Wochenenden
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	Kostenlos, und Pro, wenn du mehr willst
 Your day is the wallpaper	Dein Tag ist das Hintergrundbild
 Last check	Letzte Prüfung
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	Keine Symbole und kein Durcheinander. Dein ganzer Startbildschirm ist dein Tag: die Uhrzeit, das Datum und jeder Slot, mit dem aktuellen hervorgehoben.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	Alle Apps als einfache Liste über einer sanften Unschärfe deines Tages. Tippe zum Suchen. Wische am A-bis-Z-Streifen entlang, um zu einem Buchstaben zu springen. Halte eine App gedrückt, um eine Pause hinzuzufügen, sie auszublenden oder ihre Info zu öffnen. Dinacharya Minimalist Launcher steht auch in der Liste: Tippe darauf für das Dashboard.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	Alle Apps als einfache Liste über einer sanften Unschärfe deines Tages. Tippe zum Suchen. Wische am A-bis-Z-Streifen entlang, um zu einem Buchstaben zu springen. Halte eine App gedrückt, um eine Pause hinzuzufügen, sie auszublenden oder ihre Info zu öffnen. Dinacharya: Focus Launcher steht auch in der Liste: Tippe darauf für das Dashboard.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	Tippe auf deinen Tag, um das Dashboard zu öffnen. Wische nach unten für Benachrichtigungen. Wische nach links für die Kamera und nach rechts für das Telefon: Du kannst beides auf jede App ändern. Halte irgendwo gedrückt für die Einstellungen.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	Lege deine Aufstehzeit fest und gliedere den Tag in Slots: Lernen, Pause, Mahlzeiten und mehr. Behalte eine Routine für Wochentage und andere für Wochenenden oder Prüfungstage. Öffne das Dashboard, um sie zu bearbeiten.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Jeder Slot kann bei seinem Beginn klingeln und eine Frage stellen: weitermachen oder den Plan ändern? Zur Schlafenszeit fragt er, wann du schlafen gegangen bist, und wenn du mehr Zeit brauchst, sagt er dir, was das an Schlaf kostet. Die Frage erscheint von selbst und noch einmal, wenn du das Telefon aufweckst oder zum Startbildschirm zurückkehrst.
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Sperre die Apps, die deine Zeit fressen, für Stunden deiner Wahl: jeden Tag oder an einigen Tagen oder nur für die nächste Stunde. Eine gesperrte App ist in der Liste ausgegraut, und der Sperrbildschirm zeigt, wann sie wieder öffnet. Du kannst eine Sperre brechen, indem du eine halbe Minute wartest und einen Satz tippst. Kostenlos: zwei Apps sperren. Pro: App-Gruppen, beliebig viele Sperren und strenge Sperren, die sich nicht brechen lassen. Richte es in den Einstellungen des Startbildschirms ein.
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Ein Wert für jeden Tag, Telefonzeit nach Stunde und nach App, Ziele mit Serien und einfache Vorschläge. Heute und die letzten drei Tage sind kostenlos, und jeder kann als PDF gespeichert werden. Pro ergänzt jeden gespeicherten Tag und die Wochenansicht.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Melde dich mit Google an, um in einem privaten Bereich deines eigenen Drive zu sichern und auf einem neuen Telefon wiederherzustellen. Die Einstellungen des Startbildschirms, deine Routinen und deine Berichte sind alle darin.
-The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Das Live-Hintergrundbild von Dinacharya Minimalist Launcher zeigt die Uhrzeit, das Datum und jeden Slot deines Tages, mit dem aktuellen hervorgehoben, und hält sich selbst aktuell. Es gehört zum Startbildschirm: Dinacharya Minimalist Launcher bittet Android, es einzurichten, und du bestätigst einmal, sodass es auch auf deinem Sperrbildschirm und in deinen zuletzt verwendeten Apps erscheint.
+The Dinacharya live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Das Live-Hintergrundbild von Dinacharya zeigt die Uhrzeit, das Datum und jeden Slot deines Tages, mit dem aktuellen hervorgehoben, und hält sich selbst aktuell. Es gehört zum Startbildschirm: Dinacharya bittet Android, es einzurichten, und du bestätigst einmal, sodass es auch auf deinem Sperrbildschirm und in deinen zuletzt verwendeten Apps erscheint.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Alles, was an der Einrichtung noch fehlt, steht hier. Du kannst es jetzt überspringen und in den Einstellungen wiederkommen.
 Skip	Überspringen
 Next	Weiter
@@ -1190,7 +1190,7 @@ Stop here	Hier aufhören
 It could not be opened. Please try again.	Es konnte nicht geöffnet werden. Bitte versuche es erneut.
 Thank you for watching.\n{1}	Danke fürs Ansehen.\n{1}
 This phone has no live wallpaper screen	Dieses Telefon hat keinen Bildschirm für Live-Hintergrundbilder
-Welcome to Dinacharya Minimalist Launcher	Willkommen bei Dinacharya Minimalist Launcher
+Welcome to Dinacharya	Willkommen bei Dinacharya
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	Ein ruhiger Startbildschirm aus deiner täglichen Routine: dein ganzer Tag, live, und sonst nichts darauf. Wecker, die nachfragen, eine Pause oder Sperre für die Apps, die dich ablenken, und ein Bericht darüber, wie jeder Tag lief.
 Get started	Los geht’s
 It takes about a minute. Every step can be skipped.	Es dauert etwa eine Minute. Jeder Schritt lässt sich überspringen.
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	Oder sieh dir kurze Videos an, um einige davon für eine Weile zu öffnen: 1 Video öffnet nur EINE davon für einen Tag, 2 Videos für 3 Tage, 3 Videos die ganze Gruppe, zu der sie gehört.
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	Tippe auf „Videos ansehen“, wo immer du „Teil von Pro“ siehst, oder auf dem Pro-Bildschirm.
 What you set up with it goes back to the free version when the time is up.	Was du damit eingerichtet hast, geht zur kostenlosen Version zurück, wenn die Zeit um ist.
-Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher liest, welche Apps du wie lange genutzt hast, um deine Telefonzeit auf dem Startbildschirm und in deinen Berichten anzuzeigen und die Minuten für jedes Tageslimit einer App zu zählen, das du auf dem Startbildschirm festlegst.
+Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya liest, welche Apps du wie lange genutzt hast, um deine Telefonzeit auf dem Startbildschirm und in deinen Berichten anzuzeigen und die Minuten für jedes Tageslimit einer App zu zählen, das du auf dem Startbildschirm festlegst.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	Es wird nur auf diesem Telefon gelesen. Es wird nicht an den Entwickler oder an andere gesendet. Wenn du das Google-Drive-Backup einschaltest, gehen deine gespeicherten Berichte (einschließlich der Namen der am häufigsten genutzten Apps) in deinen eigenen privaten Bereich in deinem eigenen Drive und sonst nirgendwohin.
-Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	Als Nächstes öffnen sich die Einstellungen von Android. Suche Dinacharya Minimalist Launcher in der Liste und schalte es ein. Dort kannst du es jederzeit wieder ausschalten.
+Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	Als Nächstes öffnen sich die Einstellungen von Android. Suche Dinacharya: Focus Launcher in der Liste und schalte es ein. Dort kannst du es jederzeit wieder ausschalten.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	Wenn der Schalter ausgegraut ist („Eingeschränkte Einstellung“), tippe auf „Ausgegraut?“ für die einmalige Freigabe.
 {1} is open now.	{1} ist jetzt offen.
 Watch one more video to keep {1} open for 3 days.	Sieh dir noch ein Video an, um {1} 3 Tage lang offen zu halten.
@@ -1588,7 +1588,6 @@ This evening, {1}	Heute Abend, {1}
 Take the rest of today off?	Den Rest von heute freinehmen?
 Take it off	Freinehmen
 Could not take the rest of today off	Der Tag konnte nicht freigenommen werden
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Dein Tag ist frei, also klingelt kein Wecker, bis du ihn wieder planst. Jetzt planen, später, oder so lassen?
 In 1 hour	In 1 Stunde
 Ask me again	Frag mich nochmal
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	„{1}“ sollte um {2} enden. Beende es jetzt, und „{3}“ beginnt früher. Es endet trotzdem um {4}, bekommt also die übrige Zeit.
@@ -2027,18 +2026,18 @@ An app can still be opened from Recents or App info.	Eine App kann trotzdem übe
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Erlaube, was Android verlangt, und eine Sperre hält, egal von wo die App geöffnet wird.
 Hold them everywhere	Überall halten lassen
 Allow display over other apps?	„Über anderen Apps anzeigen“ erlauben?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	Damit eine Sperre hält, wenn eine App über Zuletzt verwendet, App-Info oder eine Benachrichtigung geöffnet wird, zeigt Dinacharya Minimalist Launcher seinen Sperrbildschirm vor dieser App.
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app.	Damit eine Sperre hält, wenn eine App über Zuletzt verwendet, App-Info oder eine Benachrichtigung geöffnet wird, zeigt Dinacharya seinen Sperrbildschirm vor dieser App.
 Android asks you to allow this.	Android bittet dich, das zu erlauben.
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	Damit eine Sperre hält, wenn eine App über Zuletzt verwendet, App-Info oder eine Benachrichtigung geöffnet wird, muss er außerdem sehen, welche App vorne ist.
 Only the name of that app is compared with your own list of locked apps.	Nur der Name dieser App wird mit deiner eigenen Liste gesperrter Apps verglichen.
 Nothing is saved or sent.	Nichts wird gespeichert oder gesendet.
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	Eine Sperre, die nur funktioniert, wenn du eine App von diesem Startbildschirm aus öffnest, lässt sich leicht umgehen: Öffne die App stattdessen über Zuletzt verwendet oder App-Info.
-With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Mit eingeschalteter starker Sperre hält Dinacharya Minimalist Launcher auch eine App, die über Zuletzt verwendet, App-Info, eine Benachrichtigung, ein Widget oder eine andere Start-App geöffnet wird, und eine App, die schon offen ist, wenn eine Sperre beginnt.
+With the strong lock on, Dinacharya also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Mit eingeschalteter starker Sperre hält Dinacharya auch eine App, die über Zuletzt verwendet, App-Info, eine Benachrichtigung, ein Widget oder eine andere Start-App geöffnet wird, und eine App, die schon offen ist, wenn eine Sperre beginnt.
 It starts by itself as soon as something is locked or paused.	Sie startet von selbst, sobald etwas gesperrt oder pausiert ist.
 The phone, Settings, the keyboard and system screens are never blocked.	Telefon, Einstellungen, Tastatur und Systembildschirme werden nie blockiert.
 It shows a small notification while it runs.	Sie zeigt eine kleine Benachrichtigung, solange sie läuft.
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	Sie schaut nur auf den Namen der vordersten App, auf diesem Telefon, und speichert oder sendet nichts.
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	Wenn dein Telefon Hintergrund-Apps zum Akkusparen stoppt und die Sperre nicht mehr hält, erlaube Dinacharya Minimalist Launcher in den Akkueinstellungen des Telefons, im Hintergrund zu laufen.
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya to run in the background in the phone's battery settings.	Wenn dein Telefon Hintergrund-Apps zum Akkusparen stoppt und die Sperre nicht mehr hält, erlaube Dinacharya in den Akkueinstellungen des Telefons, im Hintergrund zu laufen.
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Die starke Sperre ist an, daher hält eine Sperre auch eine App, die über Zuletzt verwendet, App-Info, eine Benachrichtigung, ein Widget oder eine andere Start-App geöffnet wird, und eine, die offen ist, wenn die Sperre beginnt.
 For now a lock holds only when you open an app from this home screen.	Vorerst hält eine Sperre nur, wenn du eine App von diesem Startbildschirm aus öffnest.
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Erlaube die zwei Dinge in der Karte Starke Sperre unten, und sie hält auch eine App, die über Zuletzt verwendet, App-Info, eine Benachrichtigung, ein Widget oder eine andere Start-App geöffnet wird, und eine, die offen ist, wenn die Sperre beginnt.
@@ -2111,7 +2110,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	Gilt, wann
 Holds only when a slot of the types you pick is going on inside the hours you set.	Gilt nur, wenn ein Slot der gewählten Typen innerhalb der festgelegten Zeiten läuft.
 Holds at the hours you set, whatever you are doing.	Gilt zu den Zeiten, die du festlegst, egal was du tust.
 A break, a slot you took off and the time between slots do not count.	Eine Pause, ein freigenommener Slot und die Zeit zwischen Slots zählen nicht.
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Um ganz lautlos zu werden oder Bitte nicht stören zu nutzen, braucht Android deine Erlaubnis, das zu ändern. Dinacharya Minimalist Launcher nutzt sie nur dafür und liest nie deine Benachrichtigungen. Bis du sie erlaubst, vibriert das Telefon nur.
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Um ganz lautlos zu werden oder Bitte nicht stören zu nutzen, braucht Android deine Erlaubnis, das zu ändern. Dinacharya nutzt sie nur dafür und liest nie deine Benachrichtigungen. Bis du sie erlaubst, vibriert das Telefon nur.
 During	Während
 or	oder
 library mode	Bibliotheksmodus
@@ -2342,7 +2341,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	Alarm läuft
 Dinacharya is not your home app	Dinacharya ist nicht deine Start-App
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder auf manchen Handys, wenn die App über App-Info beendet wird (Beenden erzwingen). Ein Tipp holt Dinacharya zurück.
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder einer Neuinstallation, wenn eine andere Start-App gewählt wird, oder auf manchen Handys, wenn die App über App-Info beendet wird (Beenden erzwingen). Dinacharya Minimalist Launcher wieder zu deiner Start-App machen?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya your home app again?	Die Home-Taste öffnet jetzt einen anderen Launcher. Das passiert nach einem Update oder einer Neuinstallation, wenn eine andere Start-App gewählt wird, oder auf manchen Handys, wenn die App über App-Info beendet wird (Beenden erzwingen). Dinacharya wieder zu deiner Start-App machen?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	Auf manchen Handys stellt das Schließen der App über App-Info (Beenden erzwingen) die Home-Taste auf den Launcher des Handys zurück. Öffne Dinacharya über sein Symbol und tippe auf Festlegen, um es zurückzuholen.
 +5 min	+5 Min.
 Stop	Stopp
@@ -2441,7 +2440,7 @@ Free Pro days left: {1}	Verbleibende kostenlose Pro-Tage: {1}
 Could not reach the invite server. Please try again later.	Der Einladungsserver ist nicht erreichbar. Bitte versuche es später erneut.
 That did not work. Please try again.	Das hat nicht geklappt. Bitte versuche es erneut.
 A friend joined: you earned {1} free Pro days	Ein Freund ist beigetreten: Du hast {1} kostenlose Pro-Tage bekommen
-I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Ich plane meinen Tag mit Dinacharya Minimalist Launcher. Hol sie dir und nutze meinen Code {1} für 7 Tage Pro kostenlos: {2}
+I plan my day with Dinacharya. Get it and use my code {1} for 7 days of free Pro: {2}	Ich plane meinen Tag mit Dinacharya. Hol sie dir und nutze meinen Code {1} für 7 Tage Pro kostenlos: {2}
 Share your code. You and your friend get free Pro days	Teile deinen Code. Du und dein Freund bekommt kostenlose Pro-Tage
 Start from a template	Mit einer Vorlage beginnen
 Share this routine	Diese Routine teilen
@@ -2452,7 +2451,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	Verwenden
 This routine could not be shared	Diese Routine konnte nicht geteilt werden
 Copy a shared routine message (or your routine from the web app) first	Kopiere zuerst eine geteilte Routine-Nachricht (oder deine Routine aus der Web-App)
-My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Meine Tagesroutine „{1}“ in Dinacharya Minimalist Launcher.\nSo nutzt du sie: Kopiere diese ganze Nachricht, öffne Dinacharya > Routine > Weitere Werkzeuge > Routine einfügen.\n\n{2}\n\nHol dir die App: {3}
+My daily routine “{1}” on Dinacharya.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Meine Tagesroutine „{1}“ in Dinacharya.\nSo nutzt du sie: Kopiere diese ganze Nachricht, öffne Dinacharya > Routine > Weitere Werkzeuge > Routine einfügen.\n\n{2}\n\nHol dir die App: {3}
 MY DAY	MEIN TAG
 Plan your day. Free on Google Play.	Plane deinen Tag. Kostenlos bei Google Play.
 + {1} more	+ {1} weitere
@@ -2739,3 +2738,928 @@ Check now	Jetzt prüfen
 Updates come from Google Play on this phone	Updates kommen auf diesem Telefon von Google Play
 You have the latest version	Du hast die neueste Version
 Update ready. The app restarts to finish it.	Update bereit. Die App startet neu, um es abzuschließen.
+Your style	Dein Stil
+How do you want to use Dinacharya?	Wie möchtest du Dinacharya nutzen?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Wähle einen. Du kannst jederzeit in den Einstellungen wechseln, und dabei wird nichts gelöscht.
+Simple	Einfach
+A calm wallpaper and a quiet home screen.	Ein ruhiger Hintergrund und ein aufgeräumter Startbildschirm.
+Calm wallpapers, free	Ruhige Hintergründe, kostenlos
+No schedule, no alarms, no reports	Kein Zeitplan, keine Alarme, keine Berichte
+Your day in slots, with alarms that ask.	Dein Tag in Slots, mit Alarmen, die nachfragen.
+Your whole day, live on the home screen	Dein ganzer Tag, live auf dem Startbildschirm
+Alarms that ask what you are doing	Alarme, die fragen, was du gerade machst
+A report on how each day went	Ein Bericht, wie jeder Tag gelaufen ist
+Every alarm starts off. Nothing rings until you switch it on.	Jeder Alarm ist zu Beginn aus. Nichts klingelt, bis du ihn einschaltest.
+Choose a style	Stil wählen
+Choose a calm wallpaper	Einen ruhigen Hintergrund wählen
+You can change it any time in Settings.	Du kannst ihn jederzeit in den Einstellungen ändern.
+Use this wallpaper	Diesen Hintergrund verwenden
+Wallpaper changed	Hintergrund geändert
+Downloading…	Wird heruntergeladen…
+Could not download it. Check your connection and try again.	Download nicht möglich. Prüfe deine Verbindung und versuche es erneut.
+Looking for more wallpapers…	Suche nach weiteren Hintergründen…
+More wallpapers need a connection. These work without one.	Weitere Hintergründe brauchen eine Verbindung. Diese hier funktionieren auch ohne.
+Soft dawn	Sanfte Morgenröte
+Still lake	Stiller See
+Warm dunes	Warme Dünen
+Misty hills	Dunstige Hügel
+Quiet sage	Ruhiger Salbei
+Still night	Stille Nacht
+Your calm home	Dein ruhiges Zuhause
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Ein ruhiger Launcher mit ruhigem Hintergrund. Kein Zeitplan, keine Alarme.
+Your day in slots, with alarms that ask and a report on how it went.	Dein Tag in Slots, mit Alarmen, die nachfragen, und einem Bericht, wie er gelaufen ist.
+Change wallpaper	Hintergrund ändern
+Swipe up for all your apps.	Für alle Apps nach oben wischen.
+Swipe down for your notifications.	Für deine Benachrichtigungen nach unten wischen.
+Tap the time to come back here.	Tippe auf die Uhrzeit, um hierher zurückzukehren.
+The Home button opens another launcher now. One tap puts Dinacharya back.	Die Home-Taste öffnet jetzt einen anderen Launcher. Ein Tipp bringt Dinacharya zurück.
+One more setting	Noch eine Einstellung
+Style	Stil
+Calm wallpapers for your home screen	Ruhige Hintergründe für deinen Startbildschirm
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Ein ruhiger Hintergrund und ein aufgeräumter Startbildschirm. Alarme, Slots und Tagesberichte werden beiseitegelegt, nicht gelöscht: Wechselst du zurück, ist deine Routine so, wie du sie verlassen hast.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Dein Tag in Slots, mit Alarmen, die nachfragen, und einem Bericht, wie er gelaufen ist. Deine Routine ist so, wie du sie verlassen hast. Alarme klingeln nur, wenn du sie eingeschaltet hast.
+Bring back your wallpaper	Hintergrund zurückholen
+Set your wallpaper	Hintergrund einrichten
+Minimalist only	Nur minimalistisch
+Minimalist with routine	Minimalistisch mit Tagesplan
+Your apps as plain names, no icons	Deine Apps als schlichte Namen, ohne Symbole
+Switch to Minimalist only?	Zu „Nur minimalistisch“ wechseln?
+Switch to Minimalist with routine?	Zu „Minimalistisch mit Tagesplan“ wechseln?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Ein strenger Slot oder der Mönchsmodus läuft. Danach kannst du zu “Nur minimalistisch” wechseln.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Kein Wecker klingelt und dein Startbildschirm bleibt minimalistisch, bis du den Tag neu planst. Jetzt planen, später oder so lassen?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Genieße deinen freien Tag. Dein Tagesplan und deine Wecker sind morgen wieder da.
+Tap a name to open the app. Hold it to change or rename it.	Tippe auf einen Namen, um die App zu öffnen. Halte ihn gedrückt, um sie zu ändern oder umzubenennen.
+Hold an empty place for the launcher settings.	Halte eine leere Stelle gedrückt, um die Launcher-Einstellungen zu öffnen.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Deine Apps sind schlichte Namen auf einem ruhigen Hintergrund. Wische nach oben für alle Apps.
+Home screen apps	Apps auf dem Startbildschirm
+The names on your home screen	Die Namen auf deinem Startbildschirm
+Shown on your home screen on a day off	An freien Tagen auf deinem Startbildschirm
+Number of apps	Anzahl der Apps
+Position	Ausrichtung
+Left	Links
+Centre	Mitte
+Right	Rechts
+On the home screen, hold a name to change or rename it.	Halte auf dem Startbildschirm einen Namen gedrückt, um ihn zu ändern oder umzubenennen.
+Choose an app	App auswählen
+Change app	App ändern
+Leave it empty to use the app’s own name.	Leer lassen, um den eigenen Namen der App zu verwenden.
+Choose your look	Wähle deinen Stil
+Sunrise	Sonnenaufgang
+Clean	Klar
+Twilight	Dämmerung
+Your day as a sun crossing the sky	Dein Tag als Sonne, die über den Himmel zieht
+Plain and clear, like a calendar	Schlicht und übersichtlich, wie ein Kalender
+Quiet teal light with a large clock	Ruhiges blaugrünes Licht mit großer Uhr
+The next theme	Das nächste Design
+The theme before	Das vorherige Design
+New themes	Neue Designs
+See the themes	Designs ansehen
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya hat ein neues Aussehen in drei Designs: Sonnenaufgang, Klar und Dämmerung. Sie ersetzen die bisherigen Farben und Hintergründe. Du nutzt Dämmerung, und es bleibt für dich kostenlos.
+Text size and the keyboard in the list of all apps	Textgröße und Tastatur in der Liste aller Apps
+Live preview	Live-Vorschau
+Day score	Tageswertung
+Wake {1}	Aufstehen {1}
+Bed {1}	Schlafen {1}
+End {1}	Ende {1}
+Bed	Schlafen
+End	Ende
+Use Sunrise	Sonnenaufgang verwenden
+The Sunrise theme	Das Design Sonnenaufgang
+Use Clean	Klar verwenden
+The Clean theme	Das Design Klar
+Get Pro to use Clean	Pro holen für Klar
+Use Twilight	Dämmerung verwenden
+The Twilight theme	Das Design Dämmerung
+Get Pro to use Twilight	Pro holen für Dämmerung
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	Kostenlos: der Startbildschirm, die Wecker, Aufgaben, der Bericht von heute, eine pausierte App und eine gesperrte App. {1}Pro fügt Ziele mit eigenen Aufgaben, jeden gespeicherten Tag und die tiefere Analyse, mehr Pausen und Sperren, mehr Routinen, jedes Design und keine Werbung hinzu.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Wähle eines von drei Designs, jedes hell, dunkel oder automatisch: Sonnenaufgang ist kostenlos, und Pro fügt Klar und Dämmerung hinzu. Du kannst auch die Uhr, die Telefonzeit und den Abstand ändern. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Einrichten: Einstellungen > Design und Einstellungen > Sprache.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Kostenlos bietet den Startbildschirm, Wecker, Aufgaben, den Bericht von heute, eine pausierte App und eine gesperrte App, mit kleiner Werbung auf einigen Bildschirmen des Dashboards. Pro entfernt die Werbung und öffnet Ziele, jeden gespeicherten Tag, mehr Pausen und Sperren, zusätzliche Routinen und alle Designs. Wenn es angeboten wird, kannst du Pro zuerst testen: Sieh dir ein paar kurze Videos an, und alles in Pro öffnet sich für einen Tag. Einrichten: die Pro-Karte oben in den Einstellungen.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Wähle eines von drei Designs, jedes hell, dunkel oder automatisch: Sonnenaufgang ist kostenlos, und Pro fügt Klar und Dämmerung hinzu. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Der Bibliotheksmodus und Ruheregeln halten dein Telefon in den gewählten Slots still. Einstellungen > Funktionsübersicht erklärt jede Funktion und wie du sie einrichtest.
+Phone use {1}	Telefonnutzung {1}
+Strict lock	Strenge Sperre
+Lock	Sperre
+Mindful pause	Achtsame Pause
+Phone so far: {1}	Handyzeit bisher: {1}
+in {1}	in {1}
+{1} total	{1} insgesamt
+{1} group active	{1} Gruppe aktiv
+{1} groups active	{1} Gruppen aktiv
+Before opening {1}	Bevor du {1} öffnest
+Before opening {1} during {2}	Bevor du {1} während {2} öffnest
+Focus and locks	Fokus und Sperren
+Alarms and phone	Wecker und Telefon
+General	Allgemein
+Not set	Nicht festgelegt
+Earn Pro	Pro verdienen
+See Pro ›	Pro ansehen ›
+Goals, unlimited locks, themes & no ads	Ziele, unbegrenzte Sperren, Designs und keine Werbung
+Shortcuts & app list	Verknüpfungen und App-Liste
+Permissions & features	Berechtigungen und Funktionen
+Guided walkthrough	Geführter Rundgang
+Background	Hintergrund
+Display	Anzeige
+Sleep screen	Schlafbildschirm
+Day sky	Tageshimmel
+Scenic	Landschaft
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Eine ruhige Dämmerung, dein Tag auf mattem Glas und am Rand eine 24-Stunden-Linie, die zeigt, wo du gerade bist.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Eine ruhige Dämmerung mit einer Sonne, die im Bogen durch den Tag zieht, darunter deine Slots auf einer Linie.
+A calm sky and hills that follow the sun through your day.	Ein ruhiger Himmel und Hügel, die der Sonne durch deinen Tag folgen.
+Mountains, forest and a lake, with your slots on frosted cards.	Berge, Wald und ein See, deine Slots auf matten Karten.
+Your day on a clean, flat design.	Dein Tag in klarem, schlichtem Design.
+Daily Score	Tageswert
+Silence notifications and lock distracting apps	Stellt Benachrichtigungen stumm und sperrt ablenkende Apps
+Silence alerts & lock distracting apps	Stellt Hinweise stumm und sperrt ablenkende Apps
+Change plan for today	Plan für heute ändern
++ Add task	+ Aufgabe hinzufügen
+Swap with which slot?	Mit welchem Slot tauschen?
+Dashboard	Übersicht
+Paused	Pausiert
+Search apps...	Apps suchen...
+Uninstall	Deinstallieren
+App pauses	App-Pausen
+App list	App-Liste
+Shortcut	Verknüpfung
+Library & Quiet	Bibliothek und Ruhe
+Library on	Bibliothek an
+Active	Aktiv
+Strict	Streng
+None set	Keine festgelegt
+None yet	Noch keine
+Today's summary	Heute im Überblick
+No pauses so far today	Heute noch keine Pausen
+Manage boundaries, app limits, and quiet hours	Grenzen, App-Limits und Ruhezeiten verwalten
+Went back	Zurückgegangen
+Opened anyway	Trotzdem geöffnet
+What is this?	Was ist das?
++ Lock apps	+ Apps sperren
+Take a slow breath	Atme langsam ein
+Solve a quick sum	Löse eine kleine Aufgabe
+Type it to open	Tippe es ein, um zu öffnen
+Say why you are opening it	Sag, warum du sie öffnest
+Go back to your day	Zurück zu deinem Tag
+Strict locks cannot be broken until the slot ends.	Strenge Sperren lassen sich bis zum Ende des Slots nicht aufheben.
+Google Drive Backup	Google-Drive-Sicherung
+Back up now	Jetzt sichern
+Backup settings	Sicherungseinstellungen
+Private app space	Privater App-Bereich
+Connected	Verbunden
+Last backup	Letzte Sicherung
+Recover your routine, goals, and history	Hol dir Routine, Ziele und Verlauf zurück
+Automatic backups run in the background when the phone is online and the battery is not low.	Automatische Sicherungen laufen im Hintergrund, wenn das Telefon online ist und der Akku nicht schwach ist.
+Tap Back up now to make the first one.	Tippe auf Jetzt sichern, um die erste zu erstellen.
+Unlock your full routine	Schalte deine ganze Routine frei
+Zero ads, unlimited routines, strict locks, goals & themes.	Keine Werbung, unbegrenzte Routinen, strenge Sperren, Ziele und Designs.
+Lifetime	Dauerhaft
+Best value	Bester Preis
+Billed monthly · Cancel anytime	Monatliche Zahlung · Jederzeit kündbar
+One-time payment · Own forever	Einmalige Zahlung · Für immer deins
+once	einmalig
+Try Pro free for 24 hours	Pro 24 Stunden kostenlos testen
+Compare Free & Pro	Kostenlos und Pro vergleichen
+Feature	Funktion
+Some	Teilweise
+See every feature ›	Alle Funktionen ansehen ›
+Pro feature	Pro-Funktion
+Weekly, monthly and custom trends	Trends pro Woche, Monat und nach Wahl
+No days in this period yet	In diesem Zeitraum noch keine Tage
+The saved days	Die gespeicherten Tage
+Kept slots, and slots without an alarm, count as done.	Eingehaltene Slots und solche ohne Wecker zählen als erledigt.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Noch nichts gezählt. Die Zeit zählt, während die Slots deines Plans vergehen.
+No app was used in this slot.	In diesem Slot wurde keine App benutzt.
+Weekday, weekend and one-time routines	Routinen für Werktage, Wochenende und einmalig
+Based on	Basiert auf
+Create routine	Routine erstellen
+Empty day	Leerer Tag
+First task	Erste Aufgabe
+Repeat on	Wiederholen am
+Recurring	Wiederkehrend
+One-time	Einmalig
+Schedule	Zeitplan
+Start of day settings	Einstellungen für den Tagesbeginn
+Wake-up	Aufstehen
+No alert	Kein Hinweis
++ New routine	+ Neue Routine
+Add slots in Routine to plan this day	Füge unter Routine Slots hinzu, um diesen Tag zu planen
+Rest well, the day is done	Ruh dich aus, der Tag ist geschafft
+Your day has just begun	Dein Tag hat gerade begonnen
+All your apps stay safe — swipe up anytime	Alle deine Apps bleiben da — wische jederzeit nach oben
+Your routine stays private on your phone.	Deine Routine bleibt privat auf deinem Telefon.
+Switch back to your old home screen anytime.	Wechsle jederzeit zu deinem alten Startbildschirm zurück.
+No app clutter. Just your day.	Kein App-Chaos. Nur dein Tag.
+Choose what you want	Wähle, was du möchtest
+Home screen & wallpaper	Startbildschirm und Hintergrundbild
+Pause & lock apps	Apps pausieren und sperren
+Phone use & app limits	Handyzeit und App-Limits
+in {1} min	in {1} Min.
+Sign in with Google first. Then your backup can be restored here.	Melde dich zuerst mit Google an. Danach kann dein Backup hier wiederhergestellt werden.
+Calm wallpapers	Ruhige Hintergründe
+Everything the app does, Free and Pro side by side.	Alles, was die App kann: Free und Pro nebeneinander.
+Goes with the theme of the app: Sunrise, Clean or Twilight.	Folgt dem Design der App: Sonnenaufgang, Klar oder Dämmerung.
+Keeps every alarm silent	Hält alle Wecker stumm
+Keeps every alarm silent, with vibration only	Hält alle Wecker stumm, nur mit Vibration
+1 activity	1 Aktivität
+{1} activities	{1} Aktivitäten
+Mark the phone use that is not part of a slot's activity	Markiere die Handynutzung, die nicht zur Aktivität des Slots gehört
+Decide which apps can interrupt your day	Entscheide, welche Apps deinen Tag unterbrechen dürfen
+One tap makes it the screen the Home button opens.	Ein Tippen, und die Home-Taste öffnet diesen Bildschirm.
+The wallpaper is on	Der Hintergrund ist aktiv
+Try it, change it, or go back to your old one	Ausprobieren, ändern oder zum alten zurückkehren
+What swiping left and right opens	Was Wischen nach links und rechts öffnet
+Apps kept out of the list of all apps	Apps, die nicht in der Liste aller Apps stehen
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	Dinacharya hat ein neues Design in drei Varianten: Sonnenaufgang, Klar und Dämmerung. Du nutzt Dämmerung, und es bleibt für dich kostenlos. Dein Startbildschirm behält das Aussehen, das du gewählt hast; er kann auch dem Design folgen.
+Right now	Gerade jetzt
+Is this the best use of the next few minutes?	Ist das die beste Nutzung der nächsten Minuten?
+Tap a slot for its name, type, length and alarm. Hold it to move it.	Tippe auf einen Slot für Name, Typ, Dauer und Wecker. Halte ihn, um ihn zu verschieben.
+Add slot	Slot hinzufügen
+Days of this routine	Tage dieser Routine
+Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. The day keeps its length: minutes only move from one slot to another.	Tippe auf einen Slot für Name, Typ, Dauer, Wecker und mehr. Halte und ziehe ihn, um ihn zu verschieben. Wische nach links zum Löschen, nach rechts, um darunter einen hinzuzufügen. Der Tag behält seine Länge: Minuten wandern nur von einem Slot zum anderen.
+The alarms on the slots do not ring until you turn them on.	Die Wecker der Slots klingeln erst, wenn du sie einschaltest.
+Alarm when this slot starts	Wecker beim Start dieses Slots
+A calm wallpaper and a quiet home screen	Ein ruhiger Hintergrund und ein stiller Startbildschirm
+Your day in slots, with alarms that ask	Dein Tag in Slots, mit Weckern, die fragen
+The apps you name on your home screen	Die Apps, die du auf dem Startbildschirm benennst
+Pauses, locked apps, Library and Quiet mode	Pausen, gesperrte Apps, Bibliotheks- und Ruhemodus
+A short tour with your own screens	Eine kurze Tour mit deinen eigenen Bildschirmen
+Every feature in a few words	Jede Funktion in wenigen Worten
+When something does not work	Wenn etwas nicht funktioniert
+By email, straight to the developer	Per E-Mail, direkt an den Entwickler
+On Google Play	Bei Google Play
+Version, privacy and credits	Version, Datenschutz und Danksagungen
+Light or night	Hell oder Nacht
+Use its home screen too	Auch den Startbildschirm davon nutzen
+Swipe a slot to the right to add one below it. Swipe left to delete it, tap it to rename it.	Wische einen Slot nach rechts, um darunter einen hinzuzufügen. Nach links löscht ihn, Tippen benennt ihn um.
+Press and hold a slot, then drag it up or down to move it. The times follow.	Halte einen Slot und ziehe ihn nach oben oder unten. Die Zeiten passen sich an.
+Tap a slot to set its alarm: ring, vibrate, a silent notification or nothing. The first one wakes you.	Tippe auf einen Slot, um seinen Wecker einzustellen: Klingeln, Vibration, stille Benachrichtigung oder nichts. Der erste weckt dich.
+All your apps stay safe. Swipe up anytime.	Alle deine Apps bleiben erhalten. Wische jederzeit nach oben.
+Well done.	Gut gemacht.
+Enter Monk mode	Mönchsmodus betreten
+so far	bisher
+1 group	1 Gruppe
+{1} groups	{1} Gruppen
+First task {1}	Erste Aufgabe {1}
+Wake-up {1} · First task {2} · {3}. {4}	Aufstehen {1} · Erste Aufgabe {2} · {3}. {4}
+Appearance	Aussehen
+Theme, light or dark, and your home screen	Design, hell oder dunkel, und dein Startbildschirm
+Light or dark	Hell oder dunkel
+Match my theme	Wie mein Design
+Recommended	Empfohlen
+The app and the home screen stay light, day and night.	App und Startbildschirm bleiben Tag und Nacht hell.
+The app and the home screen stay dark, day and night.	App und Startbildschirm bleiben Tag und Nacht dunkel.
+Dark when your phone is dark, and from one hour before bedtime until you wake up. Light the rest of the day.	Dunkel, wenn dein Handy dunkel ist, und von einer Stunde vor dem Schlafengehen bis zum Aufwachen. Sonst hell.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	Wähle eines von drei Designs, jedes hell, dunkel oder automatisch: Sonnenaufgang ist kostenlos, und Pro fügt Klar und Dämmerung hinzu. Du kannst auch die Uhr, die Telefonzeit und den Abstand ändern. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Einrichten: Einstellungen > Aussehen und Einstellungen > Sprache.
+On the lock screen	Auf dem Sperrbildschirm
+Make room for the phone's clock	Platz für die Uhr des Handys lassen
+While your phone is locked, its own clock stands over your day. The clock and date of Dinacharya are then left out, and your day begins lower.	Ist das Handy gesperrt, steht seine eigene Uhr über deinem Tag. Uhrzeit und Datum von Dinacharya fallen dann weg, und dein Tag beginnt weiter unten.
+Where your day begins	Wo dein Tag beginnt
+Your lock screen	Dein Sperrbildschirm
+Top space moves the clock and your day down. Bottom space leaves room for the app dock.	Abstand oben schiebt die Uhr und deinen Tag nach unten. Abstand unten lässt Platz für das App-Dock.
+Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	Dein Tag als Weg der Sonne: jeder Abschnitt auf dem Bogen, die Sonne dort, wo du gerade bist, und darunter, was als Nächstes kommt.
+Focused {1}	Fokussiert {1}
+Day line	Tageslinie
+Sun and weather	Sonne und Wetter
+Follow the sun and weather	Sonne und Wetter folgen
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	Dein Hintergrund geht von Sonnenaufgang bis Sonnenuntergang und Nacht mit, samt Wolken und Regen draußen.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	Für das Wetter braucht Dinacharya deinen ungefähren Standort. Er wird auf etwa 11 km gerundet, bevor er dein Handy verlässt, nur für das Wetter genutzt und nicht auf unserem Server gespeichert. Ohne ihn werden Sonnenaufgang und Sonnenuntergang geschätzt, und es wird kein Wetter gezeigt.
+Use my approximate location	Meinen ungefähren Standort nutzen
+Location is switched off on your phone, so there is no weather yet.	Der Standort ist auf deinem Handy aus, daher gibt es noch kein Wetter.
+Open location settings	Standorteinstellungen öffnen
+The weather has not been fetched yet. It needs the internet.	Das Wetter wurde noch nicht geladen. Dafür wird Internet gebraucht.
+Show the weather on the home screen	Wetter auf dem Startbildschirm zeigen
+Weather data: MET Norway, CC BY 4.0, simplified	Wetterdaten: MET Norway, CC BY 4.0, vereinfacht
+A wallpaper that follows the sky outside	Ein Hintergrund, der dem Himmel draußen folgt
+Clear sky	Klar
+Partly cloudy	Teils bewölkt
+Cloudy	Bewölkt
+Rain	Regen
+Heavy rain	Starker Regen
+Thunderstorm	Gewitter
+Fog	Nebel
+Snow	Schnee
+Looking for your approximate location. This can take a minute.	Dein ungefährer Standort wird gesucht. Das kann eine Minute dauern.
+See the weather on your wallpaper	Das Wetter auf deinem Hintergrund sehen
+show the weather	das Wetter zeigen
+Android shows a small box. Tap While using the app.	Android zeigt ein kleines Fenster. Tippe auf „Bei Nutzung der App“.
+The wallpaper you use now stays as it is. Choose another look or a wallpaper that comes with the app to see the sky.	Dein jetziger Hintergrund bleibt, wie er ist. Wähle einen anderen Stil oder einen Hintergrund aus der App, um den Himmel zu sehen.
+It can show the clouds and the rain outside. For that, Dinacharya needs your approximate location, rounded to about 11 km.	Er kann die Wolken und den Regen draußen zeigen. Dafür braucht Dinacharya deinen ungefähren Standort, gerundet auf etwa 11 km.
+Approximate location	Ungefährer Standort
+The weather on your wallpaper.	Das Wetter auf deinem Hintergrund.
+Your day in slots, with alarms that ask and a report on how it went. A short setup comes next. It asks only for what you choose.	Dein Tag in Abschnitten, mit Weckern, die nachfragen, und einem Bericht. Als Nächstes kommt eine kurze Einrichtung. Sie fragt nur nach dem, was du auswählst.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya hat ein neues Aussehen in vier Designs: Klar, Sonnenaufgang, Gipfel und Dämmerung. Sie ersetzen die bisherigen Farben und Hintergründe. Du nutzt Dämmerung, und es bleibt für dich kostenlos.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Wähle eines von vier Designs, jedes hell, dunkel oder automatisch: Klar ist kostenlos, und Pro fügt Sonnenaufgang, Gipfel und Dämmerung hinzu. Du kannst auch die Uhr, die Telefonzeit und den Abstand ändern. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Einrichten: Einstellungen > Design und Einstellungen > Sprache.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Wähle eines von vier Designs, jedes hell, dunkel oder automatisch: Klar ist kostenlos, und Pro fügt Sonnenaufgang, Gipfel und Dämmerung hinzu. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Der Bibliotheksmodus und Ruheregeln halten dein Telefon in den gewählten Slots still. Einstellungen > Funktionsübersicht erklärt jede Funktion und wie du sie einrichtest.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	Dinacharya hat ein neues Aussehen in vier Designs: Klar, Sonnenaufgang, Gipfel und Dämmerung. Du nutzt Dämmerung, und es bleibt für dich kostenlos. Dein Startbildschirm behält das Aussehen, das du gewählt hast; er kann auch dem Design folgen.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	Wähle eines von vier Designs, jedes hell, dunkel oder automatisch: Klar ist kostenlos, und Pro fügt Sonnenaufgang, Gipfel und Dämmerung hinzu. Du kannst auch die Uhr, die Telefonzeit und den Abstand ändern. Die App spricht Englisch, Hindi, Marathi, Gujarati, Bengalisch, Tamil, Telugu, Französisch, Italienisch, Russisch, Deutsch, Spanisch, Indonesisch, Portugiesisch und Arabisch. Einrichten: Einstellungen > Aussehen und Einstellungen > Sprache.
+Goes with the theme of the app: Clean, Sunrise, Summit or Twilight.	Folgt dem Design der App: Klar, Sonnenaufgang, Gipfel oder Dämmerung.
+Use Summit	Gipfel verwenden
+The Summit theme	Das Design Gipfel
+Get Pro to use Summit	Pro holen für Gipfel
+Summit	Gipfel
+Navy hills under a golden sun	Marineblaue Hügel unter einer goldenen Sonne
+Get Pro to use Sunrise	Pro holen für Sonnenaufgang
+Theme colour	Farbe des Designs
+Colours the buttons, the tabs and the slot you are in, in the app and on the home screen of your theme.	Färbt die Tasten, die Tabs und den laufenden Abschnitt, in der App und auf dem Startbildschirm deines Designs.
+This colour	Diese Farbe
+Blue	Blau
+Green	Grün
+Purple	Violett
+Maroon	Weinrot
+Orange	Orange
+Slate	Schiefer
+Navy	Marineblau
+Colours the buttons and the tabs of the app.	Färbt die Tasten und die Tabs der App.
+Circle	Kreis
+Study with people you know	Lerne mit Leuten, die du kennst
+A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	Ein Kreis ist eine kleine Gruppe von Leuten, die du kennst. Er ordnet die Woche nach dem Tageswert aller, und jeden Montag geht es von vorn los. Ohne den Code kann niemand einen Kreis finden.
+See who used the week best	Sieh, wer die Woche am besten genutzt hat
+Everyone is ranked by their daily score, and each Monday starts fresh.	Alle werden nach ihrem Tageswert geordnet, und jeden Montag geht es von vorn los.
+You choose what others see	Du bestimmst, was andere sehen
+Your name, your daily score and your study hours. You can switch each one off.	Deinen Namen, deinen Tageswert und deine Lernstunden. Du kannst jedes davon ausschalten.
+Never shared	Wird nie geteilt
+Your apps, messages, location, email or phone number.	Deine Apps, Nachrichten, dein Standort, deine E-Mail oder Telefonnummer.
+Your name in circles	Dein Name in Kreisen
+Continue with Google	Weiter mit Google
+By continuing you agree to the terms and the privacy policy.	Wenn du fortfährst, stimmst du den Bedingungen und der Datenschutzerklärung zu.
+Terms	Bedingungen
+Privacy policy	Datenschutzerklärung
+Type your name first.	Gib zuerst deinen Namen ein.
+You are not in a circle yet	Du bist noch in keinem Kreis
+Make one and send its code to your friends, or type the code a friend sent you.	Erstelle einen und schick den Code an deine Freunde, oder gib den Code ein, den du bekommen hast.
+Create a circle	Kreis erstellen
+Join with a code	Mit Code beitreten
+Your Circle account	Dein Kreis-Konto
+Sharing is paused for today	Teilen ist für heute pausiert
+You do not share your score here	Du teilst deinen Wert hier nicht
+No score yet this week	Diese Woche noch kein Wert
+Name of the circle	Name des Kreises
+A code has 8 letters and numbers	Ein Code hat 8 Buchstaben und Zahlen
+Sign in first. Then you can join.	Melde dich zuerst an. Dann kannst du beitreten.
+Owner	Inhaber
+People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	Die Mitglieder sehen deinen Namen, deinen Tageswert mit Plan und Fokus und deine Lernstunden. Du kannst das jederzeit ändern.
+Join this circle?	Diesem Kreis beitreten?
+Join	Beitreten
+Change your name	Deinen Namen ändern
+Blocked people	Blockierte Personen
+Sign out of Circle	Von Kreis abmelden
+Sign out of Circle?	Von Kreis abmelden?
+You stay in your circles, but this phone sends nothing until you sign in again.	Du bleibst in deinen Kreisen, aber dieses Handy sendet nichts, bis du dich wieder anmeldest.
+Delete my Circle account	Mein Kreis-Konto löschen
+Delete your Circle account?	Dein Kreis-Konto löschen?
+You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Du verlässt alle Kreise, und dein Name und alle deine Zahlen werden vom Server gelöscht. Das lässt sich nicht rückgängig machen. Dein Tagesplan auf diesem Handy bleibt.
+Your Circle account is deleted	Dein Kreis-Konto ist gelöscht
+You have not blocked anyone	Du hast niemanden blockiert
+You and a blocked person do not see each other in any circle. Tap a name to unblock.	Du und eine blockierte Person seht einander in keinem Kreis. Tippe auf einen Namen, um die Blockierung aufzuheben.
+Ranking	Rangliste
+Members	Mitglieder
+What I share	Was ich teile
+You can change this at any time	Du kannst das jederzeit ändern
+This week · ends Sunday night	Diese Woche · endet Sonntagnacht
+You	Du
+Only you are here so far	Bisher bist nur du hier
+Send the code to your friends. You find it under Members.	Schick den Code an deine Freunde. Du findest ihn unter Mitglieder.
+Your best climb	Dein bester Aufstieg
+1 point behind the next place.	1 Punkt hinter dem nächsten Platz.
+{1} points behind the next place.	{1} Punkte hinter dem nächsten Platz.
+Keep your next slots to catch up.	Halte deine nächsten Slots ein, um aufzuholen.
+You lead this week	Du führst diese Woche
+Keep your next slots to stay ahead.	Halte deine nächsten Slots ein, um vorn zu bleiben.
+How the ranking works	So funktioniert die Rangliste
+Does not share the score	Teilt den Wert nicht
+Up {1} from last week	{1} mehr als letzte Woche
+Plan {1}%	Plan {1}%
+Focus {1}%	Fokus {1}%
+Code of this circle	Code dieses Kreises
+Anyone with this code can join, so send it only to people you know.	Jeder mit diesem Code kann beitreten, also schick ihn nur an Leute, die du kennst.
+room for {1}	Platz für {1}
+{1}h {2}m of study this week	{1} Std. {2} Min. gelernt diese Woche
+Your daily score and study hours	Dein Tageswert und deine Lernstunden
+Change the name of the circle	Namen des Kreises ändern
+Make a new code	Neuen Code erstellen
+The old code stops working	Der alte Code funktioniert nicht mehr
+Make a new code?	Neuen Code erstellen?
+The old code and its links stop working. Everyone who has joined stays.	Der alte Code und seine Links funktionieren nicht mehr. Wer schon beigetreten ist, bleibt.
+Report this circle	Diesen Kreis melden
+Join my circle in Dinacharya with the code {1}	Tritt meinem Kreis in Dinacharya bei, mit dem Code {1}
+Remove from the circle	Aus dem Kreis entfernen
+Remove this person?	Diese Person entfernen?
+They cannot join this circle again, even with a new code.	Sie kann diesem Kreis nicht wieder beitreten, auch nicht mit einem neuen Code.
+Block	Blockieren
+Block this person?	Diese Person blockieren?
+You will not see each other in any circle. They are not told.	Ihr seht einander in keinem Kreis mehr. Die Person erfährt es nicht.
+Report	Melden
+What is wrong?	Was stimmt nicht?
+The name is not acceptable	Der Name ist nicht in Ordnung
+Rude or unkind	Unhöflich oder gemein
+Pretends to be someone else	Gibt sich als jemand anderes aus
+Something else	Etwas anderes
+Thank you. Your report was sent.	Danke. Deine Meldung wurde gesendet.
+Everyone in the circle sees it, with plan and focus	Alle im Kreis sehen ihn, mit Plan und Fokus
+Study hours	Lernstunden
+Everyone in the circle sees them	Alle im Kreis sehen sie
+Share again today	Heute wieder teilen
+Pause sharing for today	Teilen für heute pausieren
+Leave the circle	Kreis verlassen
+Leave this circle?	Diesen Kreis verlassen?
+Its people stop seeing your name and numbers at once. You can join again with the code.	Die Mitglieder sehen deinen Namen und deine Zahlen sofort nicht mehr. Mit dem Code kannst du wieder beitreten.
+Leave	Verlassen
+Could not reach the server. Check your connection and try again.	Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.
+You are 1st this week	Du bist diese Woche auf Platz 1
+You are 2nd this week	Du bist diese Woche auf Platz 2
+You are 3rd this week	Du bist diese Woche auf Platz 3
+You are {1}th this week	Du bist diese Woche auf Platz {1}
+You are number {1} this week	Diese Woche bist du auf Platz {1}
+1 member	1 Mitglied
+{1} members	{1} Mitglieder
+Circle is not open yet.	Kreis ist noch nicht verfügbar.
+Please sign in to Circle again.	Bitte melde dich wieder bei Kreis an.
+You can be in one circle without Pro.	Ohne Pro kannst du in einem Kreis sein.
+No circle has this code. Check it and try again.	Kein Kreis hat diesen Code. Prüfe ihn und versuche es noch einmal.
+This circle is full.	Dieser Kreis ist voll.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	Dein Platz ist der Durchschnitt deiner Tageswerte seit Montag oder seit dem Tag deines Beitritts. Ein Tag ohne gesendeten Wert zählt als 0. Ein freier Tag und ein Tag, an dem du das Teilen pausiert hast, zählen nicht.\n\nJeder Wert kommt vom Handy der jeweiligen Person, daher klappt ein Kreis am besten mit Leuten, denen du vertraust.
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Ohne Pro kannst du in einem Kreis sein, und ein Kreis von dir hat Platz für 10 Personen. Mit Pro kannst du in 10 Kreisen sein, und ein Kreis von dir hat Platz für 50.
+Type a name for the circle.	Gib einen Namen für den Kreis ein.
+Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	Kreis gibt es in Minimalistisch mit Tagesplan, weil er die Tage ordnet, die du planst. Du kannst den Stil in den Einstellungen wechseln.
+Circle does not know this app yet. Tell the developer this number: {1}	Kreis kennt diese App noch nicht. Nenne dem Entwickler diese Nummer: {1}
+Live	Live
+Studying now	Lernt gerade
+Nobody is studying now	Gerade lernt niemand
+{1} studying now	{1} lernen gerade
+no camera, no microphone	keine Kamera, kein Mikrofon
+1 friend is studying now	1 Freund lernt gerade
+{1} friends are studying now	{1} Freunde lernen gerade
+Together today	Heute zusammen
+The study of everyone who shares it here	Die Lernzeit aller, die sie hier teilen
+Join live study	Live mitlernen
+Back to study	Weiterlernen
+Not studying	Lernt nicht
+Show when you study?	Zeigen, wann du lernst?
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	Die Leute in diesem Kreis sehen, dass du lernst und wie lange schon. Sie sehen nicht, was du lernst. Du kannst es unter Mitglieder, Was ich teile, ausschalten.
+Show it	Zeigen
+Until my slot ends	Bis mein Slot endet
+How long will you study?	Wie lange willst du lernen?
+{1} minutes	{1} Minuten
+Plan a session for later	Sitzung für später planen
+Study together	Zusammen lernen
+Begins at	Beginn:
+Round {1} of {2}	Runde {1} von {2}
+1 minute left	Noch 1 Minute
+{1} minutes left	Noch {1} Minuten
+You will be reminded when it begins	Du wirst erinnert, wenn es losgeht
+Join this session	An dieser Sitzung teilnehmen
+Call it off	Sitzung absagen
+Call this session off?	Diese Sitzung absagen?
+It ends for everyone in the circle.	Sie endet für alle im Kreis.
+{1} min study	{1} Min. lernen
+{1} min break	{1} Min. Pause
+1 round	1 Runde
+{1} rounds	{1} Runden
+When does it begin?	Wann geht es los?
+In 10 minutes	In 10 Minuten
+In 30 minutes	In 30 Minuten
+At a time	Zu einer Uhrzeit
+Everyone in the circle sees when you study live	Alle im Kreis sehen, wenn du live lernst
+Start live study by itself	Live-Lernen von selbst starten
+When you tap Start now on a study slot, until the slot ends. For all your circles.	Wenn du bei einem Lern-Slot auf Jetzt starten tippst, bis der Slot endet. Für alle deine Kreise.
+Live study	Live-Lernen
+Studying live	Du lernst live
+Your circle sees this until	Dein Kreis sieht das bis:
+Study together begins now	Das gemeinsame Lernen beginnt jetzt
+The session is over	Die Sitzung ist vorbei
+Well done. You studied together.	Gut gemacht. Ihr habt zusammen gelernt.
+Time for a break	Zeit für eine Pause
+This session is over.	Diese Sitzung ist vorbei.
+This session has not begun yet.	Diese Sitzung hat noch nicht begonnen.
+A session is already planned in this circle.	In diesem Kreis ist schon eine Sitzung geplant.
+Invite	Einladen
+Notices	Mitteilungen
+Challenges	Challenges
+You are the mentor of {1}	Du bist Mentor von {1}
+{1} hours today	{1} Stunden heute
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	Jeder Teil des Rings ist der Tag einer Person, so weit gefüllt, wie der Plan eingehalten wurde. Die hellen Teile lernen gerade.
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	Jeder Teil des Rings ist der Tag einer Person, so weit gefüllt, wie der Plan eingehalten wurde. Die dunklen Teile lernen gerade.
+My timer	Mein Timer
+Study now	Jetzt lernen
+Study rooms	Lernräume
+Find a common time	Gemeinsame Zeit finden
+Send the code to your friends with the button at the top.	Schick deinen Freunden den Code mit der Taste oben.
+studying	lernen
+on a break	in der Pause
+studied earlier	haben vorhin gelernt
+not started	nicht begonnen
+Friends first	Freunde zuerst
+My team first	Mein Team zuerst
+Nobody is studying now. Be the first.	Gerade lernt niemand. Mach den Anfang.
+See all	Alle ansehen
+Your place	Dein Platz
+of {1}	von {1}
+of {1} teams	von {1} Teams
+Up {1} points from last week	{1} Punkte mehr als letzte Woche
+Down {1} points from last week	{1} Punkte weniger als letzte Woche
+The week ends on Sunday night	Die Woche endet am Sonntagabend
+Your team, {1} on average	Dein Team, im Schnitt {1}
+Team	Team
+{1} of {2} have done it	{1} von {2} haben es erledigt
+Notice from	Mitteilung von
+Read	Lesen
+Open now	Jetzt offen
+{1} studying in it	{1} lernen darin
+I cannot come	Ich kann nicht kommen
+I am coming	Ich komme
+Coming up	Demnächst
+Set a goal for everyone	Ein Ziel für alle setzen
+Our goal	Unser Ziel
+This week’s goal	Das Ziel dieser Woche
+{1} of {2} hours	{1} von {2} Stunden
+You made it together.	Ihr habt es zusammen geschafft.
+{1} hours to go by Sunday.	Noch {1} Stunden bis Sonntag.
+That is {1} hours each.	Das sind {1} Stunden für jeden.
+Goal for this circle	Ziel für diesen Kreis
+Hours of study each week, everyone together. 0 takes the goal away.	Lernstunden pro Woche, alle zusammen. 0 entfernt das Ziel.
+Type a number.	Gib eine Zahl ein.
+{1} days in a row	{1} Tage in Folge
+Worth a cheer	Einen Beifall wert
+Cheered	Beifall gesendet
+Cheer	Beifall
+People	Personen
+Teams	Teams
+{1} teams	{1} Teams
+Ends on Sunday night	Endet am Sonntagabend
+Last week	Letzte Woche
+Top 3	Top 3
+Around you	Rund um dich
+Everyone	Alle
+See all {1}	Alle {1} ansehen
+Shares hours, not the score	Teilt Stunden, nicht den Wert
+up {1}	{1} mehr
+down {1}	{1} weniger
+no change	unverändert
+Score	Wert
+Your score is {1}	Dein Wert ist {1}
+1 point behind	1 Punkt hinter
+{1} points behind	{1} Punkte hinter
+Every study slot you keep today closes the gap.	Jeder Lern-Slot, den du heute einhältst, verkleinert den Abstand.
+your team	dein Team
+Level with	Gleichauf mit
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	Der Mentor stellt die Teams zusammen. Die App kann alle so mischen, dass jedes Team eine faire Chance hat.
+No challenge is running	Keine Challenge läuft
+Start one: get up early together, study without the phone, or measure yourself with one person.	Starte eine: steht zusammen früh auf, lernt ohne Handy oder miss dich mit einer Person.
+Start a challenge	Challenge starten
+Finished	Beendet
+Up before	Aufstehen vor
+No phone in study slots	Kein Handy in Lern-Slots
+Our circle and	Unser Kreis und
+Day {1} of 7	Tag {1} von 7
+Until Sunday	Bis Sonntag
+Waiting for the owner of the other circle	Warten auf den Besitzer des anderen Kreises
+They ask your circle for a challenge	Sie fordern deinen Kreis heraus
+Average score of everyone who shares it	Durchschnittswert aller, die ihn teilen
+Our circle	Unser Kreis
+Who studies more hours this week	Wer lernt diese Woche mehr Stunden
+You are asked: who studies more hours this week?	Du wirst gefragt: Wer lernt diese Woche mehr Stunden?
+Waiting for an answer	Warten auf eine Antwort
+{1} of {2} have not missed a day	{1} von {2} haben keinen Tag ausgelassen
+Leave this challenge	Diese Challenge verlassen
+Join in	Mitmachen
+Accept	Annehmen
+End this challenge	Diese Challenge beenden
+End this challenge?	Diese Challenge beenden?
+It ends for both sides.	Sie endet für beide Seiten.
+End it	Beenden
+First	Erster Platz
+{1} of 7 days	{1} von 7 Tagen
+Up early, for 7 days	Früh aufstehen, 7 Tage lang
+Before	Vor
+When does the first slot begin?	Wann beginnt der erste Slot?
+No phone in study slots, for 7 days	Kein Handy in Lern-Slots, 7 Tage lang
+You and one person: hours this week	Du und eine Person: Stunden dieser Woche
+Against another circle	Gegen einen anderen Kreis
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	Gib seinen Code ein. Sein Besitzer muss annehmen. Jede Seite sieht nur den Namen und den Durchschnittswert der anderen.
+Ask them	Anfragen
+Nobody else shares study hours here.	Sonst teilt hier niemand Lernstunden.
+With whom?	Mit wem?
+Search {1} members	{1} Mitglieder durchsuchen
+Studying {1}	Lernen {1}
+Friends {1}	Freunde {1}
+1 person asks to join	1 Person möchte beitreten
+{1} people ask to join	{1} Personen möchten beitreten
+Only mentors and the owner see this	Nur Mentoren und der Besitzer sehen das
+Mentors	Mentoren
+Mentor, owner of the circle	Mentor, Besitzer des Kreises
+Mentor	Mentor
+mentor	Mentor
+Nobody here	Niemand hier
+A to Z	A bis Z
+Studying	Lernt
+Friend	Freund
+Mark as a friend	Als Freund markieren
+behind	im Rückstand
+Nobody has joined yet	Noch niemand ist beigetreten
+Send the code to your students. You find it under Who can join.	Schick den Code deinen Lernenden. Du findest ihn unter „Wer beitreten kann“.
+Who can join	Wer beitreten kann
+Today, person by person	Heute, Person für Person
+on plan	im Plan
+away 3 days	3 Tage weg
+do not share it	teilen es nicht
+Make teams	Teams bilden
+No team	Kein Team
+Tap a team to open it.	Tippe auf ein Team, um es zu öffnen.
+Give a task	Aufgabe geben
+Report as PDF	Bericht als PDF
+1 team	1 Team
+Add a mentor	Mentor hinzufügen
+{1} of {2} on plan	{1} von {2} im Plan
+They need you today	Sie brauchen dich heute
+1 is behind	1 ist im Rückstand
+{1} are behind	{1} sind im Rückstand
+Nudge them together	Alle zusammen anstupsen
+Nudge	Anstupsen
+1 has not started	1 hat nicht begonnen
+{1} have not started	{1} haben nicht begonnen
+1 is away	1 ist weg
+{1} are away	{1} sind weg
+Nothing from them for 3 days	Seit 3 Tagen nichts von ihnen
+Nothing for {1} days	Seit {1} Tagen nichts
+Score fell from {1} to {2}	Wert von {1} auf {2} gefallen
+Missed {1} slots today	Heute {1} Slots verpasst
+Nudged	Angestupst
+Show {1} more	{1} weitere zeigen
+Sent. They see it when they open the app, or within about an hour.	Gesendet. Sie sehen es, wenn sie die App öffnen, oder innerhalb von etwa einer Stunde.
+Remind the other {1}	Die anderen {1} erinnern
+Take back	Zurücknehmen
+Take this task back?	Diese Aufgabe zurücknehmen?
+It goes away for everyone.	Sie verschwindet bei allen.
+Which teams?	Welche Teams?
+Who helps you as a mentor?	Wer hilft dir als Mentor?
+{1} teams of about {2}	{1} Teams mit je etwa {2}
+No teams	Keine Teams
+There are too few people for teams.	Für Teams sind es zu wenige Personen.
+Mix everyone into equal teams	Alle in gleich starke Teams mischen
+A date to work for	Ein Datum, auf das ihr hinarbeitet
+For me in this circle	Für mich in diesem Kreis
+Everyone sees how many days are left. Leave it empty to take it away.	Alle sehen, wie viele Tage bleiben. Leer lassen, um es zu entfernen.
+Mock test, exam…	Probetest, Prüfung…
+Works until	Gilt bis
+What the rings mean	Was die Ringe bedeuten
+updated every minute	jede Minute aktualisiert
+My team	Mein Team
+Friends	Freunde
+In a room	In einem Raum
+My team and friends	Mein Team und Freunde
+Others	Andere
+Longest first	Längste zuerst
+1 person	1 Person
+{1} people	{1} Personen
+Nobody is studying here now	Hier lernt gerade niemand
+Be the first. The others see it in the ring.	Mach den Anfang. Die anderen sehen es im Ring.
+and 1 more, without a name	und 1 weitere Person, ohne Namen
+and {1} more, without a name	und {1} weitere, ohne Namen
+The time under the name is this sitting, without breaks.	Die Zeit unter dem Namen gilt für diese Sitzung, ohne Pausen.
+Studying in a room	Lernt in einem Raum
+Two rings. Tap the person to go to the same room.	Zwei Ringe. Tippe auf die Person, um in denselben Raum zu gehen.
+Ends by itself after 30 minutes.	Endet nach 30 Minuten von selbst.
+No ring. Shows how much it was today.	Kein Ring. Zeigt, wie viel es heute war.
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	Du wirst nur gezeigt, während du live lernst, und nur, wenn du es erlaubst. Niemand sieht Fach oder App.
+Until	Bis
+Well done	Gut gemacht
+This sitting is over. Your circle sees the study of today.	Diese Sitzung ist vorbei. Dein Kreis sieht, wie viel du heute gelernt hast.
+Study again	Weiterlernen
+Back to the circle	Zurück zum Kreis
+You are the first one today	Du machst heute den Anfang
+1 other is studying with you	1 weitere Person lernt mit dir
+{1} others are studying with you	{1} andere lernen mit dir
+Your circle sees you with a ring and the time. Cheers wait until you finish.	Dein Kreis sieht dich mit einem Ring und der Zeit. Beifall wartet, bis du fertig bist.
+This circle does not see that you study. You can change it under What I share.	Dieser Kreis sieht nicht, dass du lernst. Du kannst das unter „Was ich teile“ ändern.
+No room is open	Kein Raum ist offen
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	Ein Raum hat Lernrunden mit Pausen dazwischen. Alle darin lernen und ruhen zur gleichen Zeit.
+Open a room	Raum öffnen
+There is no talking and no chat in a room.	In einem Raum wird nicht geredet und nicht gechattet.
+1 person is in it	1 Person ist darin
+{1} people are in it	{1} Personen sind darin
+Study in {1} min	Lernen in {1} Min.
+Ends in {1} min	Endet in {1} Min.
+Break in {1} min	Pause in {1} Min.
+1 person came last time	Letztes Mal kam 1 Person
+{1} people came last time	Letztes Mal kamen {1} Personen
+Nobody yet	Noch niemand
+Close this room?	Diesen Raum schließen?
+Close it	Schließen
+Name of the room	Name des Raums
+Silent hall	Stiller Saal
+When?	Wann?
+Once, at a time I choose	Einmal, zu einer Zeit meiner Wahl
+Every week on this day	Jede Woche an diesem Tag
+Every week	Jede Woche
+The room is planned. Everyone in the circle sees it.	Der Raum ist geplant. Alle im Kreis sehen ihn.
+See when the others study	Sieh, wann die anderen lernen
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	Die App vergleicht eure Zeiten und findet die beste gemeinsame. Nur die Zeiten werden geteilt, nie der Name eines Slots. Du siehst die Zeiten der anderen, wenn du deine teilst.
+Share my study hours	Meine Lernzeiten teilen
+When each of you studies	Wann jeder von euch lernt
+{1} of {2} share their hours	{1} von {2} teilen ihre Zeiten
+Best times	Beste Zeiten
+{1} of {2} study then	{1} von {2} lernen dann
+Plan it	Planen
+No time on this day suits two of you. Try another day.	An diesem Tag passt keine Zeit für zwei von euch. Versuch einen anderen Tag.
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	Hier werden nur die Zeiten gezeigt, nie der Name eines Slots. Jeder kann das ausschalten.
+Plan a room?	Einen Raum planen?
+Everyone in the circle sees it and can say that they are coming.	Alle im Kreis sehen ihn und können zusagen.
+Shares the kept slots with you	Teilt die eingehaltenen Slots mit dir
+Does not share the kept slots	Teilt die eingehaltenen Slots nicht
+Studying for	Lernt seit
+Not studying now	Lernt gerade nicht
+Has not studied yet today	Hat heute noch nicht gelernt
+In the room	Im Raum
+of study	gelernt
+days in a row	Tage in Folge
+usual start	übliche Startzeit
+Challenge	Herausfordern:
+Who studies more hours this week?	Wer lernt diese Woche mehr Stunden?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	Beide sehen die Stunden des anderen. Es beginnt, wenn die andere Person annimmt, und endet am Sonntag.
+Ask	Fragen
+Sent. It begins when the other accepts.	Gesendet. Es beginnt, wenn die andere Person annimmt.
+Ask to study together	Zum gemeinsamen Lernen einladen
+It is asked. Open a room so that you can meet.	Die Frage ist gesendet. Öffne einen Raum, damit ihr euch treffen könnt.
+Send a cheer	Beifall senden
+Already sent today	Heute schon gesendet
+Sent	Gesendet
+sees it after the slot, so it never interrupts study.	sieht es nach dem Slot, das Lernen wird also nie gestört.
+{1} on average	im Schnitt {1}
+Down {1} points	{1} Punkte weniger
+Up {1} points	{1} Punkte mehr
+Missed	Verpasst
+Today’s study slots	Die Lern-Slots von heute
+{1} of {2} kept	{1} von {2} eingehalten
+Note to	Notiz an
+What helps now?	Was hilft jetzt?
+Send the note	Notiz senden
+Suggest a lighter day	Leichteren Tag vorschlagen
+Suggest a lighter day?	Einen leichteren Tag vorschlagen?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	Die App schlägt für morgen weniger Lern-Slots vor. Nur die lernende Person entscheidet, ob sie es nutzt.
+Suggest it	Vorschlagen
+Not a friend any more	Kein Freund mehr
+Move to another team	In ein anderes Team
+Which team?	Welches Team?
+Not a mentor any more	Kein Mentor mehr
+Make a mentor	Zum Mentor machen
+Nothing to show yet	Noch nichts zu zeigen
+The result of a week is here from Monday on.	Das Ergebnis einer Woche steht hier ab Montag.
+{1}h of study	{1} Std. gelernt
+everyone together	alle zusammen
+Together you studied {1} hours	Zusammen habt ihr {1} Stunden gelernt
+Together you reached {1} of {2} hours	Zusammen habt ihr {1} von {2} Stunden erreicht
+Together: {1} of {2} hours	Zusammen: {1} von {2} Stunden
+Most improved	Am meisten verbessert
+Longest run	Längste Serie
+Earliest start	Frühester Start
+My place	Mein Platz
+Share the result	Ergebnis teilen
+Set the next goal: {1} hours	Nächstes Ziel setzen: {1} Stunden
+on most days at	an den meisten Tagen um
+What should they do?	Was sollen sie tun?
+Write 2 answers…	2 Antworten schreiben…
+How they see it	So sehen sie es
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	Es landet in der Aufgabenliste ihres nächsten Lern-Slots. Wenn sie es dort abhaken, siehst du es.
+Due	Fällig
+due	fällig am
+Tonight	Heute Abend
+Sunday	Sonntag
+Choose a day	Tag wählen
+For	Für
+All {1}	Alle {1}
+Only those behind	Nur wer im Rückstand ist
+Choose people	Personen wählen
+Give the task	Aufgabe geben
+Write the task first.	Schreib zuerst die Aufgabe.
+The task is given	Die Aufgabe ist vergeben
+Who gets it?	Wer bekommt sie?
+{1} min ago	vor {1} Min.
+{1}h ago	vor {1} Std.
+yesterday	gestern
+{1} days ago	vor {1} Tagen
+Write a notice	Mitteilung schreiben
+No notices yet	Noch keine Mitteilungen
+A mentor can tell everyone something here, or ask for a vote.	Ein Mentor kann hier allen etwas sagen oder um eine Abstimmung bitten.
+Stays on top	Bleibt oben
+Seen by {1} of {2}	Von {1} von {2} gesehen
+I have read it	Ich habe es gelesen
+Do not keep on top	Nicht oben halten
+Keep on top	Oben halten
+Delete this notice?	Diese Mitteilung löschen?
+Only mentors and the owner write here, so your phone is never full of messages.	Hier schreiben nur Mentoren und der Besitzer, dein Handy ist also nie voller Nachrichten.
+The vote is closed	Die Abstimmung ist beendet
+Open until	Offen bis
+1 has voted	1 hat abgestimmt
+{1} have voted	{1} haben abgestimmt
+your vote	deine Stimme
+In one line	In einer Zeile
+More about it, if needed	Mehr dazu, falls nötig
+For a vote: one answer on each line	Für eine Abstimmung: eine Antwort pro Zeile
+Send	Senden
+Asked	Angefragt:
+Decline	Ablehnen
+Rules	Regeln
+Ask me first	Mich zuerst fragen
+A mentor or you accept each new person	Ein Mentor oder du nimmst jede neue Person an
+Members may invite	Mitglieder dürfen einladen
+They see the code and can share it	Sie sehen den Code und können ihn teilen
+Size limit	Größenlimit
+now	jetzt
+Works until you make a new one	Gilt, bis du einen neuen machst
+New code	Neuer Code
+It works for 7 days	Er gilt 7 Tage
+It works until I change it	Er gilt, bis ich ihn ändere
+A new code stops the old one and its links. People you removed cannot come back with it.	Ein neuer Code beendet den alten und dessen Links. Wen du entfernt hast, kommt damit nicht zurück.
+Who sees me studying	Wer mich lernen sieht
+Best for a big circle. Friends are the people you marked.	Am besten für einen großen Kreis. Freunde sind die Personen, die du markiert hast.
+All members of this circle	Alle Mitglieder dieses Kreises
+Nobody	Niemand
+You still count as one who studies, without a name	Du zählst trotzdem als lernend, ohne Namen
+Studying now is switched off for this circle under What I share.	„Lernt gerade“ ist für diesen Kreis unter „Was ich teile“ ausgeschaltet.
+Alerts	Hinweise
+Important only	Nur Wichtiges
+Notices, tasks, notes and rooms I joined	Mitteilungen, Aufgaben, Notizen und Räume, denen ich zugesagt habe
+Also cheers and challenges	Auch Beifall und Challenges
+I look in the app myself	Ich sehe selbst in der App nach
+One summary a day	Eine Zusammenfassung am Tag
+At 9 in the evening, for everything else. For all your circles.	Um 9 Uhr abends, für alles andere. Für alle deine Kreise.
+Quiet while I study	Ruhe, während ich lerne
+Everything waits until the slot ends. For all your circles.	Alles wartet, bis der Slot endet. Für alle deine Kreise.
+With everyone here	Mit allen hier
+Used for the ranking, with plan and focus	Für die Rangliste, mit Plan und Fokus
+Counts towards our goal	Zählt für unser Ziel
+Shows you in the ring while you study live	Zeigt dich im Ring, während du live lernst
+When I study	Wann ich lerne
+Only the hours, to find a common time, and when your day begins	Nur die Zeiten, um eine gemeinsame zu finden, und wann dein Tag beginnt
+With the mentors only	Nur mit den Mentoren
+Only with	Nur mit
+Which slots I kept	Welche Slots ich eingehalten habe
+The times of your study slots, so that a mentor can help	Die Zeiten deiner Lern-Slots, damit ein Mentor helfen kann
+What your slots are called, your notes, apps, messages, location, email or phone number.	Wie deine Slots heißen, deine Notizen, Apps, Nachrichten, dein Standort, deine E-Mail oder Telefonnummer.
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Die Leute in diesem Kreis sehen, dass du lernst und wie lange. Sie sehen nicht, was du lernst. Du kannst das unter „Was ich teile“ ausschalten.
+You are not coming any more	Du kommst nicht mehr
+1 person is going	1 Person kommt
+{1} people are going	{1} Personen kommen
+Not yet today	Heute noch nicht
+today	heute
+Next at	Als Nächstes um
+Everyone is on the way	Alle sind auf gutem Weg
+1 person needs you today	1 Person braucht dich heute
+{1} people need you today	{1} Personen brauchen dich heute
+For you	Für dich
+Rooms	Räume
+Thank	Danken
+We study together	Wir lernen zusammen
+You are in the ranking like everyone else	Du bist in der Rangliste wie alle anderen
+I am the mentor	Ich bin der Mentor
+You guide the others, give tasks and are in no ranking	Du begleitest die anderen, gibst Aufgaben und bist in keiner Rangliste
+You have asked already. A mentor has to accept you.	Du hast schon angefragt. Ein Mentor muss dich annehmen.
+A mentor has to accept you first.	Zuerst muss dich ein Mentor annehmen.
+Ask to join	Beitritt anfragen
+Your request was sent. You are in when a mentor accepts it.	Deine Anfrage ist gesendet. Du bist dabei, wenn ein Mentor sie annimmt.
+due tonight	fällig heute Abend
+due tomorrow	fällig morgen
+Task from	Aufgabe von
+a challenge for you	eine Challenge für dich
+a note for you	eine Notiz für dich
+Your mentor is thinking of you	Dein Mentor denkt an dich
+Fewer study slots for tomorrow	Weniger Lern-Slots für morgen
+Open a room and begin	Öffne einen Raum und fang an
+A cheer from your circle	Beifall aus deinem Kreis
+News from your circles	Neues aus deinen Kreisen
+1 cheer	1 Beifall
+{1} cheers	{1} Mal Beifall
+1 challenge	1 Challenge
+{1} challenges	{1} Challenges
+Your circles today	Deine Kreise heute
+Tomorrow is light already.	Morgen ist schon leicht.
+take tomorrow a little easier. These slots would be free:	geh es morgen etwas ruhiger an. Diese Slots wären frei:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	Nur morgen ändert sich. Deine Routine bleibt, wie sie ist, und im Tab Routine kannst du einen Slot zurückholen.
+A lighter day?	Ein leichterer Tag?
+No, thank you	Nein, danke
+Use it tomorrow	Morgen nutzen
+Tomorrow is lighter now.	Morgen ist jetzt leichter.
+Good start	Guter Start
+Take some rest	Ruh dich etwas aus
+Thank you	Danke
+Time to study	Zeit zum Lernen
+Suggests a lighter day	Schlägt einen leichteren Tag vor
+Wants to study with you	Möchte mit dir lernen
+Week until	Woche bis
+Made on your phone by Dinacharya: Focus Launcher	Auf deinem Handy erstellt von Dinacharya: Focus Launcher
+Could not make the PDF.	Das PDF konnte nicht erstellt werden.
+studying now	lernen gerade
+The room is open now	Der Raum ist jetzt offen
+The room is closed	Der Raum ist geschlossen
+{1}st	{1}.
+{1}nd	{1}.
+{1}rd	{1}.
+{1}th	{1}.
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Ohne Pro kannst du in einem Kreis sein, und ein Kreis, den du erstellst, fasst 10 Personen. Mit Pro kannst du in 10 Kreisen sein, und ein Kreis, den du erstellst, fasst 150.
+On plan	Im Plan
+Behind	Im Rückstand
+Not started	Nicht begonnen
+Not started or not shared	Nicht begonnen oder nicht geteilt
+nobody yet	noch niemand
+It is seen after the slot, so it never interrupts study.	Es wird nach dem Slot gesehen, das Lernen wird also nie gestört.
+See	Ansehen
+{1} days	{1} Tage
+{1} hours	{1} Stunden
+{1} people now, mentors too	jetzt {1} Personen, mit Mentoren

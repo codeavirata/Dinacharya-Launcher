@@ -31,13 +31,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The main screen: five tabs on a bar at the bottom (Home, Routine, Insights, Backup, Settings).
+ * The main screen: five tabs on a bar at the bottom (Home, Routine, Circle, Insights, Settings; Backup is a page of Settings).
  * Holds the routine being edited and saves it; the tabs themselves are in the *Page classes.
  */
 public class MainActivity extends LangActivity {
-    static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_INSIGHTS = 2, TAB_BACKUP = 3, TAB_SETTINGS = 4;
-    private static final String[] TAB_NAMES = {"Home", "Routine", "Insights", "Backup", "Settings"};
-    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
+    static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_CIRCLE = 2, TAB_INSIGHTS = 3, TAB_BACKUP = 4, TAB_SETTINGS = 5;
+    /** How the app is used (see {@link AppMode}): Simple has no Routine and no Insights tab. Read when the screen is made; a switch remakes it. */
+    private int appMode = AppMode.ROUTINE;
+    private static final String[] TAB_NAMES = {"Home", "Routine", "Circle", "Insights", "Backup", "Settings"};
+    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.PEOPLE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
     static final int REQ_GOOGLE = 81;
     /** An extra other screens can send to open a page: "pro" opens the Dinacharya Pro page, "ready" shows the end-of-setup message. */
     static final String EXTRA_OPEN = "open";
@@ -49,7 +51,7 @@ public class MainActivity extends LangActivity {
 
     private Routine routine;
     ExtraSections extras;
-    private final Page[] pages = new Page[5];
+    private final Page[] pages = new Page[6];
     /** The screen the pages and the bottom bar sit in: the guided walkthrough draws over it. */
     private FrameLayout shellRoot;
     private GuideOverlay guide;
@@ -57,12 +59,9 @@ public class MainActivity extends LangActivity {
     private final int[] room = new int[4];
     /** Places on the pages that the guided walkthrough can point at, by name (see {@link WalkSteps}). They are held weakly: a page that is made again marks its new views. */
     private final java.util.Map<String, java.lang.ref.WeakReference<View>> marks = new java.util.HashMap<>();
-    private final Glyph[] tabIcons = new Glyph[5];
-    private final TextView[] tabLabels = new TextView[5];
-    private final View[] tabPills = new View[5];
-    private final View[] tabDots = new View[5];
-    /** The bottom bar is one design in every app theme: the floating glass bar with a pill under the tab that is on. */
-    private static final boolean HAIRLINE_BAR = false;
+    private final Glyph[] tabIcons = new Glyph[6];
+    private final TextView[] tabLabels = new TextView[6];
+    private final View[] tabPills = new View[6];
     private FrameLayout content;
     private int tab = -1;
     private final List<PosterView> previews = new ArrayList<>();
@@ -95,11 +94,11 @@ public class MainActivity extends LangActivity {
                 ui.postDelayed(this, 700);
                 return;
             }
-            int[] order = {TAB_ROUTINE, TAB_INSIGHTS, TAB_SETTINGS, TAB_BACKUP};
+            int[] order = {TAB_ROUTINE, TAB_INSIGHTS, TAB_SETTINGS, TAB_CIRCLE, TAB_BACKUP};
             while (warmNext < order.length) {
                 int t = order[warmNext++];
                 Page p = pages[t];
-                if (p == null || p.built()) continue;
+                if (p == null || p.built() || !AppMode.shows(appMode, t)) continue;   // a tab this style does not have is never built
                 try {
                     p.view();
                     if (t == TAB_ROUTINE) {   // its slots are the longest to draw
@@ -144,6 +143,8 @@ public class MainActivity extends LangActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SettingsPage.reopenAt(savedInstanceState != null ? savedInstanceState.getInt("settings_page", SettingsPage.MENU) : SettingsPage.MENU,
+                savedInstanceState != null ? savedInstanceState.getInt("settings_down", 0) : 0);
         CrashLog.install(this);
         PassSettle.run(this);   // a video pass that ended while the app was closed gives its changes back first
         passEpoch = PassSettle.epoch();
@@ -151,8 +152,11 @@ public class MainActivity extends LangActivity {
         startOfDayByDefault();
         Store.since(this);
         extras = new ExtraSections(this);
-        pages[TAB_HOME] = new HomePage(this);
+        appMode = Modes.get(this);
+        final boolean setup = savedInstanceState == null && Modes.startSetup(this);   // switched to Routine before the switch opened the setup
+        pages[TAB_HOME] = homePage();
         pages[TAB_ROUTINE] = new RoutinePage(this);
+        pages[TAB_CIRCLE] = new CirclePage(this);
         pages[TAB_INSIGHTS] = new InsightsPage(this);
         pages[TAB_BACKUP] = new BackupPage(this);
         pages[TAB_SETTINGS] = new SettingsPage(this);
@@ -165,7 +169,8 @@ public class MainActivity extends LangActivity {
         int start = savedInstanceState != null ? savedInstanceState.getInt("tab", TAB_HOME) : TAB_HOME;
         go(start);
         ui.postDelayed(warm, 1200);
-        if (savedInstanceState == null) handleOpenExtra(getIntent());
+        if (setup) ui.post(this::openSetup);
+        else if (savedInstanceState == null) handleOpenExtra(getIntent());
 
         AlarmScheduler.reschedule(this);
         DayCloser.schedule(this);
@@ -234,7 +239,11 @@ public class MainActivity extends LangActivity {
         String open = intent.getStringExtra(EXTRA_OPEN);
         if (open == null) return;
         intent.removeExtra(EXTRA_OPEN);
-        if ("pro".equals(open)) openPro();
+        if (open.startsWith("circle")) {   // a circle's link, with its code after the slash
+            go(TAB_CIRCLE);
+            if (tab == TAB_CIRCLE) ((CirclePage) pages[TAB_CIRCLE]).offer(CircleClient.code(open));
+            else new DBuilder(this).setTitle("Circle").setMessage("Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
+        } else if ("pro".equals(open)) openPro();
         else if ("alarms".equals(open)) {
             go(TAB_SETTINGS);
             ((SettingsPage) pages[TAB_SETTINGS]).open(SettingsPage.ALARMS);
@@ -248,7 +257,7 @@ public class MainActivity extends LangActivity {
         } else if ("change_plan".equals(open) || "slot_todos".equals(open)) {
             // from the quick card on the home screen: the Home tab, on that very sheet
             go(TAB_HOME);
-            ((HomePage) pages[TAB_HOME]).quick(open);
+            if (pages[TAB_HOME] instanceof HomePage) ((HomePage) pages[TAB_HOME]).quick(open);   // Simple has no slot to open
         }
     }
 
@@ -266,7 +275,7 @@ public class MainActivity extends LangActivity {
                     .setTitle("You\u2019re all set")
                     .setMessage(home
                             ? "Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings."
-                            : "One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. "
+                            : "One more step: make Dinacharya your home app, so your day is what you see when you press Home. "
                             + "Everything else is here in the dashboard: your routine, insights, backup and settings.")
                     .setNegativeButton("Stay here", null)
                     .setNeutralButton("Show me around", (d, w) -> startGuide(0));
@@ -301,11 +310,18 @@ public class MainActivity extends LangActivity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("tab", tab);
+        if (pages[TAB_SETTINGS] instanceof SettingsPage) {
+            out.putInt("settings_page", ((SettingsPage) pages[TAB_SETTINGS]).openPage());
+            out.putInt("settings_down", ((SettingsPage) pages[TAB_SETTINGS]).down());
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        LookStore.forgetEvening();
+        SkyStore.onScreen(this);
+        ui.postDelayed(() -> Insets.noteBar(this), 600);   // once the screen has been laid out
         revision++;   // the phone's settings, the clock and the other apps may have changed while this screen was away
         syncAlarmSwitch();   // a setup screen may have switched alarms on while this one was behind it
         if (AlarmService.showIfRinging(this)) return;
@@ -316,12 +332,18 @@ public class MainActivity extends LangActivity {
         Quiet.refresh(this);   // library mode may have begun or ended while the app was closed
         InstallReferrerReader.check(this, () -> InviteOffer.maybeShow(this));   // the code of a friend's invite link, read once after an install from Play
         ui.postDelayed(() -> InviteOffer.maybeShow(this), 2500);   // the offer waits for the other first-run questions
+        CircleStore.opened(this, () -> {
+            if (tab == TAB_HOME) ((HomePage) pages[TAB_HOME]).circleRead();
+        });
+        CircleStore.CircleJob.schedule(this);
         InviteSync.opened(this);   // free Pro days from invites: counts a day of use for a friend's record, collects rewards in the background
         RateApp.used(this);   // counts the days the app is in use, for the card that offers a rating on Google Play
         AppUpdate.onDashboard(this);   // looks for a new version on Google Play every few hours; never during Monk mode
         // The alarms and the wallpaper are looked at again every time the dashboard comes up (settlePass above saved first).
         Keeper.ensure(this, "dashboard");
-        if (HomeRole.lost(this) && !homeOffered) {
+        if (LookStore.news(this)) {   // said once, and only it this time: the other questions wait for the next visit
+            ui.postDelayed(this::tellThemes, 700);
+        } else if (HomeRole.lost(this) && !homeOffered) {
             homeOffered = true;   // once each time the dashboard is opened
             ui.postDelayed(() -> HomeRole.offerBack(this, 0), 600);
         } else {
@@ -514,6 +536,10 @@ public class MainActivity extends LangActivity {
         }
         if (Glass.back(this)) return;   // a sheet over the screen closes first
         if (tab >= 0 && pages[tab].onBack()) return;
+        if (AppMode.lit(appMode, tab) != tab) {   // Backup, opened from Settings
+            go(TAB_SETTINGS);
+            return;
+        }
         if (tab != TAB_HOME) {
             go(TAB_HOME);
             return;
@@ -532,6 +558,11 @@ public class MainActivity extends LangActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == SkyStore.REQ_LOCATION) {
+            SkyStore.onScreen(this);
+            refreshVisible();   // the card on Home that asked for it goes
+            if (pages[TAB_SETTINGS] instanceof SettingsPage) ((SettingsPage) pages[TAB_SETTINGS]).skyChanged();
+        }
         if (requestCode == ExtraSections.REQ_NOTIFICATIONS) {
             if (routine.alarmOn) extras.nextPermissionStep();   // then the exact-alarm switch, if it is still off
             extras.refresh();
@@ -634,6 +665,23 @@ public class MainActivity extends LangActivity {
         }
     }
 
+    /** Once after the update that brought the themes: what changed, what was kept, and the way to them. */
+    private void tellThemes() {
+        if (isFinishing() || isDestroyed() || !LookStore.news(this)) return;
+        try {
+            new DBuilder(this)
+                    .setTitle("New themes")
+                    .setMessage("Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. You are on Twilight, and it stays free for you. "
+                            + "Your home screen keeps the look you chose; it can also go with the theme.")
+                    .setPositiveButton("See the themes", (d, w) -> startActivity(new Intent(this, ThemeActivity.class)))
+                    .setNegativeButton("Not now", null)
+                    .show();
+            LookStore.told(this);
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "themes news", e);
+        }
+    }
+
     /** Tells every built page that alarms were switched or their permissions changed. */
     void refreshAlarmViews() {
         revision++;
@@ -685,8 +733,17 @@ public class MainActivity extends LangActivity {
 
     /** Opens Google's account list. The answer comes back to {@code cb}. */
     void signInWithGoogle(PickerAuth.Callback cb) {
+        signIn(PickerAuth.request(), cb);
+    }
+
+    /** For Circle: only who the person is. The token this gives cannot open the backup, so it is safe to show to the server. */
+    void signInToCircle(PickerAuth.Callback cb) {
+        signIn(PickerAuth.whoOnly(), cb);
+    }
+
+    private void signIn(com.google.android.gms.auth.api.identity.AuthorizationRequest what, PickerAuth.Callback cb) {
         googleCallback = cb;
-        PickerAuth.begin(this, REQ_GOOGLE, new PickerAuth.Callback() {
+        PickerAuth.begin(this, what, REQ_GOOGLE, new PickerAuth.Callback() {
             @Override
             public void token(String accessToken) {
                 googleCallback = null;
@@ -701,20 +758,140 @@ public class MainActivity extends LangActivity {
         });
     }
 
+    /** The Home tab of the way the app is used: the day (Routine) or the calm wallpaper (Simple). */
+    private Page homePage() {
+        return appMode == AppMode.SIMPLE ? new SimpleHomePage(this) : new HomePage(this);
+    }
+
+    /** True when the app is used in the Simple way. */
+    boolean simpleMode() {
+        return appMode == AppMode.SIMPLE;
+    }
+
+    /** Opens the first setup in place of the dashboard (it ends in the dashboard again). False when it could not be opened. */
+    private boolean openSetup() {
+        try {
+            startActivity(new Intent(this, SetupActivity.class));
+            finish();
+            return true;
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "setup after a switch", e);
+            return false;
+        }
+    }
+
+    /**
+     * Switches between Routine and Simple (Settings asks first). Nothing is deleted: Simple sets the routine aside and Routine brings it back.
+     * The screen is made again, so the tabs, the Home tab, the alarms and the wallpaper all follow.
+     */
+    boolean switchMode(int mode) {
+        if (mode == appMode) return false;
+        if (mode == AppMode.SIMPLE) {
+            // Simple takes the schedule away, and with it a strict slot's locks: it must never be a way out of Disciple or Monk mode
+            boolean held;
+            try {
+                held = SlotNow.readRaw(this).strict || ZenStore.live(this) != null;
+            } catch (RuntimeException e) {
+                held = true;   // when in doubt, it waits
+            }
+            if (held) {
+                toastText("A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.");
+                return false;
+            }
+        }
+        Modes.set(this, mode);
+        boolean setup = Modes.startSetup(this);
+        AlarmScheduler.reschedule(this);   // sets the day's alarm in Routine, takes it away in Simple
+        DayCloser.schedule(this);
+        previewChanged();
+        if (setup && openSetup()) return true;
+        recreate();
+        return true;
+    }
+
     // ------------------------------------------------------------------ the frame: pages, bottom bar, undo bar
 
-    /** A one-pixel-high line along the top of a layer drawable (the hairline over the Fluid Horizon bottom bar). */
-    private android.graphics.drawable.Drawable hairlineTop() {
-        android.graphics.drawable.ColorDrawable line = new android.graphics.drawable.ColorDrawable(Ui.LINE);
-        android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{line});
-        l.setLayerGravity(0, Gravity.TOP | Gravity.FILL_HORIZONTAL);
-        l.setLayerHeight(0, Math.max(1, dp(1)));
-        return l;
+    /** The background of the bottom bar: rounded at the top in Sunrise and Twilight, a flat strip in Clean. */
+    private android.graphics.drawable.Drawable navGround() {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(Ui.BAR);
+        float r = Kit.sunrise() ? dp(36) : Ui.look == Looks.TWILIGHT ? dp(28) : 0f;
+        g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        return g;
+    }
+
+    /** What stands behind the icon of the tab that is on: an arch in Sunrise, a pill in the others. */
+    private android.graphics.drawable.Drawable tabGround() {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(Ui.T.tab);
+        float r = Kit.sunrise() ? dp(17) : dp(16), foot = Kit.sunrise() ? dp(6) : r;
+        g.setCornerRadii(new float[]{r, r, r, r, foot, foot, foot, foot});
+        return g;
+    }
+
+    private SunSky sky;
+    private boolean skyOn;
+
+    /** The sun behind the score of Insights is shown from now on (Sunrise only). */
+    void sunSky(boolean on) {
+        skyOn = on;
+        placeSky();
+    }
+
+    /** Keeps the sun with the page it belongs to: it goes up as the page is scrolled and sideways when the tabs are swiped. */
+    private void placeSky() {
+        if (sky == null) return;
+        Page p = pages[TAB_INSIGHTS];
+        boolean show = skyOn && p != null && p.built() && p.view().getVisibility() == View.VISIBLE && p.view().getParent() != null;
+        if (sky.getVisibility() != (show ? View.VISIBLE : View.INVISIBLE)) sky.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+        if (!show) return;
+        View v = p.view();
+        sky.place(room[1]);
+        if (sky.getTranslationX() != v.getTranslationX()) sky.setTranslationX(v.getTranslationX());
+        if (sky.getTranslationY() != -v.getScrollY()) sky.setTranslationY(-v.getScrollY());
+        if (sky.getAlpha() != v.getAlpha()) sky.setAlpha(v.getAlpha());
+    }
+
+    /** A sun of 300dp with two rings of light, its middle a little above the score. */
+    private static final class SunSky extends View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private int top = -1;
+
+        SunSky(Context c) {
+            super(c);
+            setVisibility(INVISIBLE);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        void place(int inset) {
+            if (top == inset) return;
+            top = inset;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas c) {
+            float dp = getResources().getDisplayMetrics().density, x = getWidth() / 2f, y = Math.max(0, top) + 54 * dp;
+            p.setColor(DaySky.alpha(Looks.sunOf(Ui.look).disc, Ui.night ? 0.10f : 0.18f));
+            c.drawCircle(x, y, 240 * dp, p);
+            p.setColor(DaySky.alpha(Looks.sunOf(Ui.look).disc, Ui.night ? 0.16f : 0.35f));
+            c.drawCircle(x, y, 190 * dp, p);
+            p.setColor(Looks.sunOf(Ui.look).disc);
+            c.drawCircle(x, y, 150 * dp, p);
+        }
     }
 
     private void buildShell() {
         FrameLayout root = new FrameLayout(this);
         shellRoot = root;
+        sky = Kit.sunrise() ? new SunSky(this) : null;
+        if (sky != null) {   // the large sun behind the score of Insights: it stands behind the bars of the phone too, and moves with the page
+            root.addView(sky, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            root.getViewTreeObserver().addOnPreDrawListener(() -> {
+                placeSky();
+                return true;
+            });
+        }
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         content = new SwipeFrame(this);
@@ -722,16 +899,10 @@ public class MainActivity extends LangActivity {
 
         LinearLayout nav = new LinearLayout(this);
         nav.setOrientation(LinearLayout.HORIZONTAL);
-        if (HAIRLINE_BAR) {   // Fluid Horizon: a bar of its own across the width, a hairline on top, nothing floating
-            nav.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
-                    new android.graphics.drawable.ColorDrawable(Ui.BAR), hairlineTop()}));
-            nav.setPadding(dp(4), dp(6), dp(4), dp(4));
-            nav.setMinimumHeight(dp(64));
-        } else {
-            nav.setBackground(Ui.box(this, Ui.BAR, Ui.EDGE, 30));   // a floating bar of glass
-            nav.setPadding(dp(4), dp(6), dp(4), dp(6));
-        }
-        for (int i = 0; i < 5; i++) {
+        nav.setBackground(navGround());
+        nav.setPadding(dp(8), dp(12), dp(8), dp(8));
+        nav.setMinimumHeight(dp(80));
+        for (int i = 0; i < pages.length; i++) {
             final int t = i;
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
@@ -740,22 +911,16 @@ public class MainActivity extends LangActivity {
             item.setPadding(0, dp(4), 0, dp(2));
             item.setContentDescription(TAB_NAMES[i]);
             FrameLayout pill = new FrameLayout(this);
-            pill.setBackground(Ui.box(this, Ui.TONAL, 0, 16));
             Glyph g = new Glyph(this, TAB_ICONS[i], Ui.MUTED);
-            pill.addView(g, new FrameLayout.LayoutParams(dp(HAIRLINE_BAR ? 22 : 24), dp(HAIRLINE_BAR ? 22 : 24), Gravity.CENTER));
-            item.addView(pill, new LinearLayout.LayoutParams(dp(56), dp(HAIRLINE_BAR ? 28 : 30)));
-            TextView label = Ui.label(this, TAB_NAMES[i], 11.5f, Ui.MUTED, false);
+            final boolean sun = Kit.sunrise();   // an arch in Sunrise, a wide pill in the others
+            pill.addView(g, new FrameLayout.LayoutParams(dp(sun ? 22 : 24), dp(sun ? 22 : 24), Gravity.CENTER));
+            item.addView(pill, new LinearLayout.LayoutParams(dp(sun ? 48 : Kit.clean() ? 60 : 64), dp(sun ? 34 : 32)));
+            TextView label = Ui.label(this, TAB_NAMES[i], 12, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
-            item.addView(label, Ui.wrap(this, HAIRLINE_BAR ? 1 : 3));
-            if (HAIRLINE_BAR) {   // the dot under the tab that is on
-                View dot = new View(this);
-                dot.setBackground(Ui.box(this, Ui.TEAL, 0, 2));
-                LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(4), dp(4));
-                dl.topMargin = dp(2);
-                item.addView(dot, dl);
-                tabDots[i] = dot;
-            }
+            label.setSingleLine(true);
+            item.addView(label, Ui.wrap(this, Kit.sunrise() ? 2 : 4));
             item.setOnClickListener(v -> go(t));
+            if (!AppMode.shows(appMode, i)) item.setVisibility(View.GONE);   // Simple: no Routine, no Insights (the others share the bar)
             tabIcons[i] = g;
             tabLabels[i] = label;
             tabPills[i] = pill;
@@ -770,17 +935,17 @@ public class MainActivity extends LangActivity {
         undoBar = new LinearLayout(this);
         undoBar.setOrientation(LinearLayout.HORIZONTAL);
         undoBar.setGravity(Gravity.CENTER_VERTICAL);
-        undoBar.setBackground(Ui.box(this, 0xF0232328, 0, 14));
+        undoBar.setBackground(Ui.box(this, Ui.INK, 0, 14));   // the ink of the theme with its page colour on it, so it stands out on both
         undoBar.setElevation(dp(10));
         undoBar.setPadding(dp(16), dp(6), dp(6), dp(6));
-        undoText = Ui.label(this, "", 14, 0xFFFFFFFF, false);
+        undoText = Ui.label(this, "", 14, Ui.T.bg, false);
         undoText.setMaxLines(3);
         undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView undoBtn = Ui.label(this, "UNDO", 14, Ui.fluid ? 0xFF2DD4BF : 0xFFFFC66B, true);
+        TextView undoBtn = Ui.label(this, "UNDO", 14, Looks.tok(Ui.look, !Ui.night).accent, true);
         undoBtn.setLetterSpacing(0.08f);
         undoBtn.setGravity(Gravity.CENTER);
         undoBtn.setPadding(dp(14), dp(12), dp(14), dp(12));
-        undoBtn.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 10, 0x40FFFFFF));
+        undoBtn.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 10, DaySky.alpha(Ui.T.bg, 0.25f)));
         undoBtn.setOnClickListener(v -> {
             Runnable r = barAction;
             if (r != null) r.run();
@@ -791,7 +956,7 @@ public class MainActivity extends LangActivity {
                 Gravity.BOTTOM);
         ulp.leftMargin = dp(12);
         ulp.rightMargin = dp(12);
-        ulp.bottomMargin = dp(84);
+        ulp.bottomMargin = dp(96);
         undoBar.setVisibility(View.GONE);
         root.addView(undoBar, ulp);
 
@@ -803,12 +968,8 @@ public class MainActivity extends LangActivity {
             room[3] = b;
             if (guide != null) guide.roomChanged();
             content.setPadding(l, t, r, 0);
-            if (HAIRLINE_BAR) {
-                navWrap.setPadding(l, 0, r, 0);
-                nav.setPadding(dp(4), dp(6), dp(4), dp(4) + b);
-            }
-            else navWrap.setPadding(dp(12) + l, dp(4), dp(12) + r, dp(6) + b);
-            undoLp.bottomMargin = dp(84) + b;
+            nav.setPadding(dp(8) + l, dp(12), dp(8) + r, dp(8) + b);
+            undoLp.bottomMargin = dp(96) + b;
             undoBar.setLayoutParams(undoLp);
         });
         setContentView(root);
@@ -884,6 +1045,10 @@ public class MainActivity extends LangActivity {
                     return true;
                 case MotionEvent.ACTION_UP: {
                     int next = swipe.release(e.getX(), e.getY(), e.getEventTime(), tab, pages.length, getWidth());
+                    if (next != TabSwipe.STAY) {   // a swipe skips the tabs this style does not have
+                        next = AppMode.step(appMode, tab, next > tab ? 1 : -1);
+                        if (next < 0) next = TabSwipe.STAY;
+                    }
                     if (dragging) endDrag(next, e.getX() - grabX);
                     else if (next != TabSwipe.STAY) go(next);
                     return true;
@@ -910,7 +1075,7 @@ public class MainActivity extends LangActivity {
             View cur = pages[tab].view();
             int w = Math.max(1, cur.getWidth());
             int dir = offset < 0 ? 1 : offset > 0 ? -1 : 0;
-            int want = dir == 0 ? -1 : tab + dir;
+            int want = dir == 0 ? -1 : AppMode.step(appMode, tab, dir);   // the next tab this style has, on that side
             if (want < 0 || want >= pages.length) want = -1;
             if (want != neighbour) {
                 retire(neighbour);
@@ -1055,6 +1220,7 @@ public class MainActivity extends LangActivity {
     /** Shows a tab. */
     void go(int t) {
         if (t < 0 || t >= pages.length) t = TAB_HOME;
+        t = AppMode.landing(appMode, t);   // a tab this style does not have opens Home
         if (t == tab) {
             showed(t);
             return;
@@ -1096,28 +1262,13 @@ public class MainActivity extends LangActivity {
 
     /** Lights the tab on the bottom bar. */
     private void markTab(int t) {
-        for (int i = 0; i < 5; i++) {
+        t = AppMode.lit(appMode, t);
+        for (int i = 0; i < pages.length; i++) {
             boolean on = i == t;
-            if (HAIRLINE_BAR) {   // the tab that is on is teal, with a small dot under its name; the others are quiet
-                tabIcons[i].setColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-                tabLabels[i].setTextColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-                tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                tabPills[i].setBackground(null);
-                if (tabDots[i] != null) tabDots[i].setVisibility(on ? View.VISIBLE : View.INVISIBLE);
-                continue;
-            }
-            if (Ui.lemon && !Ui.night) {   // Lemon & Black: a black bar, the tab that is on is a white pill with black words
-                int off = 0xB3FFFFFF;
-                tabIcons[i].setColor(on ? 0xFF0E0E10 : off);
-                tabLabels[i].setTextColor(on ? 0xFFFFFFFF : off);
-                tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                tabPills[i].setBackground(on ? Ui.box(this, 0xFFFFFFFF, 0, 16) : null);
-                continue;
-            }
-            tabIcons[i].setColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-            tabLabels[i].setTextColor(on ? Ui.TEAL_DARK : Ui.MUTED);
-            tabLabels[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            tabPills[i].setBackground(on ? Ui.box(this, Ui.TONAL, Ui.EDGE, 16) : null);
+            tabIcons[i].setColor(on ? Ui.T.onTab : Ui.MUTED);
+            tabLabels[i].setTextColor(on ? Ui.INK : Ui.MUTED);
+            tabLabels[i].setTypeface(Kit.sunrise() ? on ? LookStore.strong(Ui.look) : Ui.words(false) : Ui.words(true));
+            tabPills[i].setBackground(on ? tabGround() : null);
         }
     }
 
@@ -1346,7 +1497,7 @@ public class MainActivity extends LangActivity {
         content.removeAllViews();
         previews.clear();
         extras = new ExtraSections(this);
-        pages[TAB_HOME] = new HomePage(this);
+        pages[TAB_HOME] = homePage();
         pages[TAB_ROUTINE] = new RoutinePage(this);
         pages[TAB_INSIGHTS] = new InsightsPage(this);
         pages[TAB_SETTINGS] = new SettingsPage(this);

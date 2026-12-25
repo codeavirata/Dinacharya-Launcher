@@ -49,7 +49,7 @@ final class ZenViews {
 
     /** What every picture knows: the time it shows, and when to draw again. */
     abstract static class Base extends View {
-        long startMs, endMs;
+        long startMs, endMs, ahead;
         /** 0 to 1 to show one moment only; below 0 to follow the clock. */
         float fixed = -1f;
         boolean animate = true;
@@ -64,6 +64,7 @@ final class ZenViews {
         void setSpan(long start, long end) {
             startMs = start;
             endMs = end;
+            ahead = ZenClock.now(getContext()) - System.currentTimeMillis();   // the clock the run ends by, should the phone's be set wrong
             invalidate();
         }
 
@@ -75,7 +76,7 @@ final class ZenViews {
         }
 
         float progress() {
-            return fixed >= 0f ? fixed : ZenRules.progress(startMs, endMs, System.currentTimeMillis());
+            return fixed >= 0f ? fixed : ZenRules.progress(startMs, endMs, System.currentTimeMillis() + ahead);
         }
 
         /**
@@ -99,7 +100,7 @@ final class ZenViews {
 
         @Override
         protected void onDraw(Canvas canvas) {
-            draw2(canvas, getWidth(), getHeight(), System.currentTimeMillis());
+            draw2(canvas, getWidth(), getHeight(), System.currentTimeMillis() + ahead);
             if (animate && isShown()) postInvalidateOnAnimation();
         }
 
@@ -141,55 +142,36 @@ final class ZenViews {
 
         @Override
         void draw2(Canvas canvas, int w, int h, long now) {
-            float prog = progress();
-            int accent = accent(ZenRules.VIS_TIMER);
-            float cx = w / 2f, cy = h / 2f;
-            float r = Math.min(w, h) / 2f - dp(numbers ? 16 : 4);
-            // the ticks: those that stand for time to come are lit, those that passed are dim
-            int ticks = 60;
-            int lit = ZenRules.litTicks(prog, ticks);
+            float left01 = 1f - progress();
+            float cx = w / 2f, cy = h / 2f, thick = dp(numbers ? 12 : 4);
+            float r = Math.min(Math.min(w, h) / 2f - thick, dp(150));
+            rect.set(cx - r, cy - r, cx + r, cy + r);
+            p.setShader(null);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeCap(Paint.Cap.ROUND);
-            float outer = r;
-            for (int i = 0; i < ticks; i++) {
-                boolean big = i % 5 == 0;
-                float len = dp(numbers ? (big ? 12 : 7) : (big ? 5 : 3));
-                double a = Math.toRadians(-90 + i * 6.0);
-                boolean on = i >= ticks - lit;
-                p.setStrokeWidth(dp(numbers ? (big ? 2.4f : 1.6f) : 1f));
-                p.setColor(on ? alpha(accent, big ? 0.95f : 0.6f) : alpha(0xFFFFFFFF, 0.14f));
-                float x1 = (float) (cx + Math.cos(a) * outer), y1 = (float) (cy + Math.sin(a) * outer);
-                float x2 = (float) (cx + Math.cos(a) * (outer - len)), y2 = (float) (cy + Math.sin(a) * (outer - len));
-                canvas.drawLine(x1, y1, x2, y2, p);
-            }
-            // the ring: a faint track, and a glowing arc for the time that has gone, with a dot at its head
-            float rr = r - dp(numbers ? 28 : 9);
-            rect.set(cx - rr, cy - rr, cx + rr, cy + rr);
-            p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(dp(numbers ? 5 : 2));
-            p.setColor(alpha(0xFFFFFFFF, 0.10f));
-            canvas.drawArc(rect, 0f, 360f, false, p);
-            float sweep = 360f * prog;
-            if (sweep > 0.5f) glowArc(canvas, rect, -90f, sweep, accent, dp(numbers ? 5 : 2), 1f);
-            double ha = Math.toRadians(-90 + sweep);
-            dot(canvas, (float) (cx + Math.cos(ha) * rr), (float) (cy + Math.sin(ha) * rr), dp(numbers ? 6 : 2.5f), accent);
+            p.setStrokeWidth(thick);
+            p.setColor(Ui.look == Looks.TWILIGHT ? (Ui.night ? 0xFF343A38 : 0xFFE1E5E3) : Ui.LINE);
+            canvas.drawCircle(cx, cy, r, p);
+            p.setColor(Ui.TEAL_DARK);   // the time that is left: the ring empties as it goes
+            if (left01 > 0.002f) canvas.drawArc(rect, -90f, 360f * left01, false, p);
             if (!numbers) return;
             long left = fixed >= 0f ? Math.round((1f - fixed) * Math.max(1L, endMs - startMs)) : ZenRules.remainingMs(endMs, now);
             p.setStyle(Paint.Style.FILL);
-            p.setShader(null);
             p.setTextAlign(Paint.Align.CENTER);
-            p.setColor(0xFFFFFFFF);
-            p.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+            p.setColor(Ui.INK);
+            p.setTypeface(Ui.head());
             p.setFontFeatureSettings("tnum");
-            p.setTextSize(rr * 0.40f);
-            canvas.drawText(ZenRules.clock(left), cx, cy + rr * 0.10f, p);
+            String words = ZenRules.clock(left);
+            float size = r * 0.56f;
+            p.setTextSize(size);
+            float most = r * 1.62f, wide = p.measureText(words);
+            if (wide > most) p.setTextSize(size * most / wide);
+            canvas.drawText(words, cx, cy + p.getTextSize() * 0.30f, p);
             p.setFontFeatureSettings(null);
-            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            p.setTextSize(rr * 0.11f);
-            p.setLetterSpacing(0.25f);
-            p.setColor(alpha(0xFFFFFFFF, 0.55f));
-            canvas.drawText(Tr.t("Remaining").toUpperCase(java.util.Locale.ROOT), cx, cy + rr * 0.36f, p);
-            p.setLetterSpacing(0f);
+            p.setTypeface(Ui.words(false));
+            p.setTextSize(dp(15));
+            p.setColor(Ui.MUTED);
+            canvas.drawText(Tr.t("Remaining"), cx, cy + size * 0.30f + dp(28), p);
         }
     }
 

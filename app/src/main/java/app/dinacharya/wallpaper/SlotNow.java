@@ -19,6 +19,8 @@ final class SlotNow {
     /** When the run of back-to-back slots of this very type ends (the slot's own end when the next one is another type). */
     long runEndMs;
     boolean onBreak;
+    /** The slot's start was put off: it counts as the slot for the locks, but nobody has begun it. */
+    boolean waiting;
     /** The slot is strict (nothing about it or the locks can be changed until it ends) and whether it is held by Zen Space too. */
     boolean strict;
     boolean zen;
@@ -69,6 +71,14 @@ final class SlotNow {
     }
 
     static SlotNow read(Context c) {
+        // Simple has no schedule: no slot is going on, so no slot lock, no quiet rule and no strict slot holds. (Switching to Simple
+        // is refused while a strict slot or Monk mode holds, so this can never be a way out of one.)
+        if (Modes.simple(c)) return empty();
+        return readRaw(c);
+    }
+
+    /** The slot going on in the saved routine, whichever way the app is used (to tell whether a strict slot still holds). */
+    static SlotNow readRaw(Context c) {
         SlotNow n = new SlotNow();
         try {
             Routine base = Store.load(c);
@@ -90,6 +100,7 @@ final class SlotNow {
                     // a start that was put off still counts as that slot, so its locks do not open while waiting
                     int owner = SlotPlay.indexOfPart(saved, cur.owner, saved.tt);
                     b = owner < 0 ? null : saved.sc.slots.get(owner).block;
+                    n.waiting = true;
                 }
                 for (int j = 0; j < p.sc.slots.size(); j++) {
                     Routine.Block nb = p.sc.slots.get(j).block;

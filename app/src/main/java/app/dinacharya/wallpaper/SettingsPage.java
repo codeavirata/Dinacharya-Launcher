@@ -4,7 +4,6 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.Configuration;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -20,14 +19,32 @@ import android.widget.TextView;
 
 /** The Settings tab: a menu, and one page per group of settings. */
 final class SettingsPage extends Page {
-    static final int MENU = -1, LOOK = 0, ALARMS = 1, PERMISSIONS = 2, HELP = 3, ABOUT = 4, GUIDE = 5, COLOURS = 6;
+    static final int MENU = -1, LOOK = 0, ALARMS = 1, PERMISSIONS = 2, HELP = 3, ABOUT = 4, GUIDE = 5, SKY = 6, COLOUR = 7;
     /** The page to come back to when the screen is rebuilt in the other colours (the person is still on it). */
     private static int reopen = MENU;
+    /** How far down that page the person was. */
+    private static int reopenDown;
     private int open = takeReopen();
+
+    /** Says which page a new Settings opens on, once (the screen was rebuilt while the person was on it). */
+    static void reopenAt(int page, int down) {
+        reopenDown = down;
+        reopen = page >= LOOK && page <= GUIDE ? page : MENU;
+    }
+
+    int openPage() {
+        return open;
+    }
+
+    int down() {
+        return scroll == null ? 0 : scroll.getScrollY();
+    }
+
     private PosterView preview;
-    /** The choice of background on the "Home screen look" page; its previews are drawn again when the colours change. */
     private BackgroundPicker bgPicker;
     private LinearLayout swatchBox;
+    /** The part of the look page that belongs to the looks of their own: their colours. */
+    private LinearLayout colourBox;
     private Button accessBtn;
     private TextView accessNote;
 
@@ -48,6 +65,18 @@ final class SettingsPage extends Page {
 
     @Override
     void build(LinearLayout body) {
+        final int down = open == MENU ? 0 : reopenDown;
+        reopenDown = 0;
+        if (down > 0) {   // back where the person was, once the page has its height
+            scroll.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
+                public void onGlobalLayout() {
+                    if (scroll.getHeight() == 0) return;
+                    scroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                    scroll.scrollTo(0, down);
+                }
+            });
+        }
         show(open);
     }
 
@@ -56,9 +85,12 @@ final class SettingsPage extends Page {
         if (!built()) return;
         if (open == ALARMS || open == PERMISSIONS) a.extras.refresh();
         if (open == PERMISSIONS) show(PERMISSIONS);
+        if (skyCard != null && (open == LOOK || open == SKY)) skyCard.fill();
         if (open == LOOK) {
             refreshAccess();
-            if (liveCaption != null) liveCaption.setText(lookCaption());   // the background may have been changed
+            if (liveCaption != null) liveCaption.setText(lookCaption());   // the theme may have been changed
+            if (preview != null) preview.invalidate();
+            lookChanged();
         }
     }
 
@@ -82,12 +114,13 @@ final class SettingsPage extends Page {
         try {
             switch (which) {
                 case LOOK: look(); break;
+                case SKY: skyPage(); break;
+                case COLOUR: colourPage(); break;
                 case ALARMS: alarms(); break;
                 case PERMISSIONS: permissions(); break;
                 case HELP: help(); break;
                 case GUIDE: guide(); break;
                 case ABOUT: about(); break;
-                case COLOURS: colours(); break;
                 default: menu(); break;
             }
         } catch (RuntimeException e) {
@@ -117,70 +150,36 @@ final class SettingsPage extends Page {
     // ------------------------------------------------------------------ menu
 
     private void menu() {
-        title("Settings", null);
+        Kit.Head h = Kit.head(a, Glyph.GEAR, "Settings", null, helpAction("Settings"));
+        if (Kit.clean()) h.title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 36);
+        body.addView(h.view, Ui.wide(a, Kit.clean() ? 20 : 0));
         try {
             proCard();
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings pro card", e);
         }
-        if (Ui.modern) {
-            menuFluid();
-            return;
-        }
-        LinearLayout home = Ui.section(a, body, "Home screen", null);
-        a.mark("homeapp", home);   // for the guided walkthrough
-        homeValue(home, Glyph.HOME, "Home app", "Make it your home app, and the wallpaper. You can switch back to your old one any time",
-                homeAppValue(), LauncherSettingsActivity.SEC_HOME, "home");
-        itemValue(home, Glyph.PALETTE, "Home screen look", "Colours, clock, phone use, spacing", lookValue(), () -> show(LOOK));
-        homeItem(home, Glyph.GEAR, "Shortcut", "What swiping left and right opens", LauncherSettingsActivity.SEC_HOME, "swipes");
-        homeItem(home, Glyph.CHART, "App list", "Colours, text size and the keyboard in the list of all apps", LauncherSettingsActivity.SEC_HOME, "list");
-        homeItem(home, Glyph.PERSON, "Hidden apps", "Apps kept out of the list of all apps", LauncherSettingsActivity.SEC_HOME, "hidden");
-        LinearLayout focus = Ui.section(a, body, "Focus and locks", null);
-        homeItem(focus, Glyph.TARGET, "App pauses", "A short wait before apps open", LauncherSettingsActivity.SEC_FOCUS, "pauses");
-        homeItem(focus, Glyph.SHIELD, "Locked apps", "Lock apps for a time", LauncherSettingsActivity.SEC_FOCUS, "locks");
-        homeItem(focus, Glyph.BELL, "Library and Quiet mode", "Library mode, and quiet rules for the ringer", LauncherSettingsActivity.SEC_FOCUS, "quiet");
-        homeItem(focus, Glyph.ROUTINE, "Phone use in slots", "See when you pick up the phone during a slot", LauncherSettingsActivity.SEC_FOCUS, "use");
-        LinearLayout card2 = Ui.section(a, body, "Alarms and phone", null);
-        item(card2, Glyph.BELL, "Alarms", "On or off, test alarm, phone checklist", ALARMS);
-        item(card2, Glyph.SHIELD, "Permissions", "What the app may do, and why", PERMISSIONS);
-        LinearLayout general = Ui.section(a, body, "General", null);
-        itemAction(general, Glyph.GLOBE, "Language", languageSummary(),
-                () -> LanguageDialog.show(a, Ui.dialogTheme()));
-        item(general, Glyph.PALETTE, "App theme", coloursName(Ui.chosenColours(a)), COLOURS);
-        itemAction(general, Glyph.HELP, "Take the tour", "A short walk through what the app does",
-                () -> a.startActivity(new Intent(a, TourActivity.class)));
-        itemAction(general, Glyph.TARGET, "Guided walkthrough", "Step by step, on your own screens", a::startWalkthrough);
-        a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
-        itemAction(general, Glyph.SHIELD, "Features", "Choose what Dinacharya does. It asks your phone only for what each feature needs",
-                () -> a.startActivity(new Intent(a, SetupActivity.class).putExtra(SetupActivity.EXTRA_REVIEW, true)));
-        itemAction(general, Glyph.PERSON, "Invite friends", "Share your code. You and your friend get free Pro days", () -> a.startActivity(new Intent(a, InviteActivity.class)));
-        LinearLayout card3 = Ui.section(a, body, "Support", null);
-        item(card3, Glyph.INFO, "Feature guide", "Every feature, and how to set it up", GUIDE);
-        item(card3, Glyph.HELP, "Help and problem report", "How things work, send or copy a report", HELP);
-        try {
-            if (Ads.wanted(a) && Ads.get().privacyOptionsRequired()) {
-                itemAction(card3, Glyph.SHIELD, "Ad privacy choices", "Change what you agreed to for ads",
-                        () -> Ads.get().showPrivacyOptions(a));
-            }
-        } catch (RuntimeException e) {
-            CrashLog.note(a, "settings ad privacy row", e);
-        }
-        itemAction(card3, Glyph.MAIL, "Send feedback", "Ideas, problems or questions, to the developer by email", this::feedback);
-        itemAction(card3, Glyph.STAR, "Rate Dinacharya", "Give it a rating on Google Play", () -> RateApp.open(a));
-        itemAction(card3, Glyph.UPLOAD, "App updates", "Look for a new version on Google Play", () -> AppUpdate.checkNow(a));
-        item(card3, Glyph.INFO, "About", "Version and developer", ABOUT);
-        a.addFooter(body);
+        menuFluid();
     }
 
-    // ------------------------------------------------------------------ the menu of Fluid Horizon
+    // ------------------------------------------------------------------ the rows of the menu
 
     private static final int V_NONE = 0, V_PLAIN = 1, V_TEAL = 2, V_GREEN = 3, V_AMBER = 4;
 
-    /** A group of the menu: its small label above and a card with a hairline under each row. */
+    /** The groups of the menu that are being filled, dressed once all their rows are in. */
+    private final java.util.List<LinearLayout> groups = new java.util.ArrayList<>();
+    private int turn;
+
+    /** A group of the menu, with its small label above it (Sunrise lets the first ones run on from the Pro card, with none). */
     private LinearLayout group(String label) {
-        LinearLayout card = Ui.section(a, body, label, null);
-        card.setPadding(0, a.dp(2), 0, a.dp(2));
-        return card;
+        if (label != null) {
+            TextView t = Ui.eyebrow(a, label);
+            t.setPaddingRelative(a.dp(Kit.sunrise() ? 0 : Kit.clean() ? 8 : 6), 0, 0, 0);
+            body.addView(t, Ui.wide(a, Kit.sunrise() ? 18 : Kit.clean() ? 26 : 22));
+        }
+        LinearLayout box = Kit.column(a);
+        body.addView(box, Ui.wide(a, label == null ? (Kit.sunrise() ? 0 : 12) : Kit.sunrise() ? 4 : 8));
+        groups.add(box);
+        return box;
     }
 
     private Runnable openHome(final int section, final String card) {
@@ -217,11 +216,27 @@ final class SettingsPage extends Page {
     }
 
     /**
-     * The Settings menu in Fluid Horizon: four groups, a row for each place, and the rows that only led to one more page folded into the
-     * page they belong to (App colours in the look picker, Hidden apps in the shortcuts, Features in Permissions, the tour in the guide).
+     * The Settings menu: a few groups, a row for each place, and the rows that only led to one more page folded into the page they belong to
+     * (Hidden apps in the shortcuts, Features in Permissions, the tour in the guide).
      */
     private void menuFluid() {
-        LinearLayout home = group("Home screen");
+        final boolean simple = a.simpleMode();
+        final boolean plain = Kit.sunrise();
+        int mode = simple ? AppMode.SIMPLE : AppMode.ROUTINE;
+        groups.clear();
+        turn = 0;
+        LinearLayout style = group(plain ? null : "Style");
+        style.setTag(0);
+        row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A calm wallpaper and a quiet home screen" : "Your day in slots, with alarms that ask"), null, this::chooseStyle);
+        if (simple) row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);   // Minimalist only has a wallpaper, and no look of the day to choose
+        if (simple && Looks.colourful(LookStore.design(a))) row(style, Glyph.PALETTE, "Theme colour", null, Looks.COLOUR_NAMES[Math.max(0, LookStore.colour(a, LookStore.design(a)))], () -> show(COLOUR));
+        if (simple) row(style, Glyph.PALETTE, "Sun and weather", "A wallpaper that follows the sky outside", null, () -> show(SKY));
+        else row(style, Glyph.PALETTE, "Appearance", "Theme, light or dark, and your home screen", themeValue(), () -> show(LOOK));
+        if (!simple) {
+            LinearLayout safe = group(plain ? null : "Backup");
+            row(safe, Glyph.CLOUD, "Backup", "Your days, safe in Google Drive", backupValue(), () -> a.go(MainActivity.TAB_BACKUP));
+        }
+        LinearLayout home = group(plain ? null : "Home screen");
         a.mark("homeapp", home);   // for the guided walkthrough
         boolean def = false;
         try {
@@ -229,39 +244,91 @@ final class SettingsPage extends Page {
         } catch (RuntimeException ignored) {
             // not known: shown as not set
         }
-        row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya" : "Not set", def ? V_TEAL : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
-        row(home, Glyph.PALETTE, "Home screen look", null, lookValue(), V_PLAIN, () -> show(LOOK));
-        row(home, Glyph.GRID, "Shortcuts & app list", null, null, V_NONE, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
+        row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya: Focus Launcher" : "Not set", def ? V_PLAIN : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
+        if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), this::openCalm);
+        if (simple) row(home, Glyph.PERSON, "Home screen apps", "The apps you name on your home screen", null, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
+        row(home, Glyph.SWAP, "Shortcut", "What swiping left and right opens", null, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
+        row(home, Glyph.ROWS, "App list", "Colours, text size and the keyboard in the list of all apps", null, openHome(LauncherSettingsActivity.SEC_HOME, "list"));
 
         LinearLayout focus = group("Focus and locks");
         String held = groupsValue();
-        row(focus, Glyph.LOCK, "Focus and locks", null, held, held.isEmpty() ? V_NONE : V_TEAL,
-                openHome(LauncherSettingsActivity.SEC_FOCUS, null));
+        row(focus, Glyph.LOCK, "Focus and locks", "Pauses, locked apps, Library and Quiet mode", held, V_GREEN, openHome(LauncherSettingsActivity.SEC_FOCUS, null));
 
         LinearLayout phone = group("Alarms and phone");
         String[] al = alarmsValue();
-        row(phone, Glyph.ALARM, "Alarms", null, al[0], Integer.parseInt(al[1]), () -> show(ALARMS));
-        row(phone, Glyph.SHIELD, "Permissions & features", null, null, V_NONE, () -> show(PERMISSIONS));
+        if (!simple) row(phone, Glyph.ALARM, "Alarms", null, al[0], Integer.parseInt(al[1]), () -> show(ALARMS));
+        row(phone, Glyph.SHIELD, "Permissions", "What the app may do, and why", null, () -> show(PERMISSIONS));
 
         LinearLayout general = group("General");
-        row(general, Glyph.GLOBE, "Language", null, languageSummary(), V_PLAIN, () -> LanguageDialog.show(a, Ui.dialogTheme()));
-        row(general, Glyph.WAND, "Guided walkthrough", null, null, V_NONE, a::startWalkthrough);
-        a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
-        row(general, Glyph.GIFT, "Invite friends", null, "Earn Pro", V_AMBER, () -> a.startActivity(new Intent(a, InviteActivity.class)));
-        row(general, Glyph.INFO, "Feature guide", null, null, V_NONE, () -> show(GUIDE));
-        row(general, Glyph.HELP, "Help and problem report", null, null, V_NONE, () -> show(HELP));
+        row(general, Glyph.GLOBE, "Language", null, languageSummary(), () -> LanguageDialog.show(a, Ui.dialogTheme()));
+        if (!simple) {
+            row(general, Glyph.WAND, "Guided walkthrough", "A short tour with your own screens", null, a::startWalkthrough);
+            a.mark("walkrow", general.getChildAt(general.getChildCount() - 1));   // for the guided walkthrough
+        }
+        row(general, Glyph.GIFT, "Invite friends", "Share your code. You and your friend get free Pro days", null, () -> a.startActivity(new Intent(a, InviteActivity.class)));
+        row(general, Glyph.INFO, "Feature guide", "Every feature in a few words", null, () -> show(GUIDE));
+        row(general, Glyph.HELP, "Help and problem report", "When something does not work", null, () -> show(HELP));
         try {
             if (Ads.wanted(a) && Ads.get().privacyOptionsRequired()) {
-                row(general, Glyph.SHIELD, "Ad privacy choices", null, null, V_NONE, () -> Ads.get().showPrivacyOptions(a));
+                row(general, Glyph.SHIELD, "Ad privacy choices", null, null, () -> Ads.get().showPrivacyOptions(a));
             }
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings ad privacy row", e);
         }
-        row(general, Glyph.MAIL, "Send feedback", null, null, V_NONE, this::feedback);
-        row(general, Glyph.STAR, "Rate Dinacharya", null, null, V_NONE, () -> RateApp.open(a));
-        row(general, Glyph.UPLOAD, "App updates", null, AppUpdate.label(a), V_PLAIN, () -> AppUpdate.checkNow(a));
-        row(general, Glyph.INFO, "About", null, null, V_NONE, () -> show(ABOUT));
+        row(general, Glyph.MAIL, "Send feedback", "By email, straight to the developer", null, this::feedback);
+        row(general, Glyph.STAR, "Rate Dinacharya", "On Google Play", null, () -> RateApp.open(a));
+        row(general, Glyph.UPLOAD, "App updates", null, AppUpdate.label(a), () -> AppUpdate.checkNow(a));
+        row(general, Glyph.INFO, "About", "Version, privacy and credits", null, () -> show(ABOUT));
+        for (LinearLayout g : groups) Kit.dressRows(g);
         a.addFooter(body);
+    }
+
+    /** When the last backup was, or null when there is none yet. */
+    private String backupValue() {
+        AccountStore acc = new AccountStore(a);
+        long at = acc.lastOk();
+        if (!acc.signedIn() || at <= 0) return null;
+        java.time.ZonedDateTime t = java.time.Instant.ofEpochMilli(at).atZone(Store.zone());
+        return Lang.tr("Last backup") + ": " + t.format(java.time.format.DateTimeFormatter.ofPattern("d MMM", Lang.locale()));
+    }
+
+    /** The name of the wallpaper in use (Simple). */
+    private String calmName() {
+        try {
+            String id = CalmStore.chosen(a);
+            CalmCatalog.Scene sc = CalmCatalog.builtIn(id);
+            if (sc != null) return sc.name;
+            CalmCatalog.Entry en = CalmStore.entry(a, id);
+            return en != null ? en.name : "";
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
+    private void openCalm() {
+        a.startActivity(new Intent(a, CalmGalleryActivity.class));
+    }
+
+    /** Asks before switching between Simple and Routine, and says what changes (and that nothing is deleted). */
+    private void chooseStyle() {
+        final boolean toSimple = !a.simpleMode();
+        final int target = toSimple ? AppMode.SIMPLE : AppMode.ROUTINE;
+        try {
+            new DBuilder(a)
+                    .setTitle(toSimple ? "Switch to Minimalist only?" : "Switch to Minimalist with routine?")
+                    .setMessage(toSimple
+                            ? "A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine "
+                            + "is as you left it."
+                            : Modes.firstRoutine(a) ? "Your day in slots, with alarms that ask and a report on how it went. A short setup comes next. "
+                            + "It asks only for what you choose."
+                            : "Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. "
+                            + "Alarms ring only if you have switched them on.")
+                    .setPositiveButton("Switch", (d, w) -> a.switchMode(target))
+                    .setNegativeButton("Cancel", null)
+                    .show();
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "settings style", e);
+        }
     }
 
     /** "Dinacharya" when it is the home app, "Not set" when it is not. */
@@ -273,16 +340,17 @@ final class SettingsPage extends Page {
         }
     }
 
-    /** The look of the home screen in two words: its background and whether it is light, night or auto. */
-    private String lookValue() {
+    /** "Sunrise · Auto": the theme in use, and whether it is light, dark or follows the phone. */
+    private String themeValue() {
         try {
-            int look = DayBackground.effective(a);
-            Routine r = a.routine();
-            String mode = r.theme == Routine.THEME_NIGHT ? "Night" : r.theme == Routine.THEME_LIGHT ? "Light" : "Auto";
-            return DaySky.NAMES[look] + " \u00B7 " + mode;
+            return Lang.tr(Looks.NAMES[LookStore.design(a)]) + " \u00B7 " + Lang.tr(Looks.MODES[LookStore.mode(a)]);
         } catch (RuntimeException e) {
             return "";
         }
+    }
+
+    private void openThemes() {
+        a.startActivity(new Intent(a, ThemeActivity.class));
     }
 
     private void homeValue(LinearLayout parent, int icon, String title, String sub, String value, final int section, final String card) {
@@ -325,81 +393,37 @@ final class SettingsPage extends Page {
     }
 
     /**
-     * One line of a settings card: an icon, the title, a line under it (not in Fluid Horizon, where a row is one line of at least 48dp
-     * and the long explanation is on the page it opens) or a short value on the right, and a chevron.
+     * One row of the menu: its icon in the shape of the theme, the name, and under it what is set now or what it is for.
      */
     private void row(LinearLayout parent, int icon, String title, String sub, String value, final Runnable action) {
-        row(parent, icon, title, sub, value, -1, action);
+        row(parent, icon, title, sub, value, V_PLAIN, action);
     }
 
-    /** The same with the look of the value chosen: V_PLAIN words, or a teal, green or amber pill. */
+    /** The same with the look of the value chosen: quiet words, or green or amber ones. */
     private void row(LinearLayout parent, int icon, String title, String sub, String value, int kind, final Runnable action) {
-        boolean compact = Ui.modern;
-        if (compact && parent.getChildCount() > 0) {   // a hairline between two rows of a card
-            parent.addView(Ui.rule(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        boolean set = value != null && !value.isEmpty();
+        LinearLayout row = Kit.row(a, Kit.badge(a, icon, turn++), title, set ? value : sub, Kit.twilight() ? Kit.chevron(a) : null);
+        if (set && (kind == V_AMBER || kind == V_GREEN)) {
+            LinearLayout words = (LinearLayout) row.getChildAt(1);
+            ((TextView) words.getChildAt(1)).setTextColor(kind == V_AMBER ? Ui.AMBER : Ui.night ? 0xFF7ADB99 : 0xFF146C2E);
         }
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(a.dp(compact ? 52 : 0));
-        row.setPadding(a.dp(compact ? 16 : 4), a.dp(compact ? 6 : 10), a.dp(compact ? 12 : 4), a.dp(compact ? 6 : 10));
-        row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, compact ? 0 : 14, Ui.RIPPLE));
-        Glyph g = new Glyph(a, icon, compact ? Ui.MUTED : Ui.TEAL_DARK);
-        if (!compact) {
-            g.setBackground(Ui.box(a, Ui.TONAL, 0, 14));
-            g.setPadding(a.dp(8), a.dp(8), a.dp(8), a.dp(8));
-        }
-        row.addView(g, new LinearLayout.LayoutParams(a.dp(compact ? 26 : 42), a.dp(compact ? 26 : 42)));
-        LinearLayout words = new LinearLayout(a);
-        words.setOrientation(LinearLayout.VERTICAL);
-        words.setPadding(a.dp(compact ? 16 : 14), 0, a.dp(6), 0);
-        words.addView(Ui.label(a, title, compact ? 16.5f : 16, Ui.INK, !compact));
-        if (sub != null && !sub.isEmpty() && !compact) words.addView(Ui.label(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
-        else if (sub != null && !sub.isEmpty() && value == null) words.addView(Ui.label(a, sub, 12.5f, Ui.MUTED, false), Ui.wide(a, 1));
-        row.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (value != null && !value.isEmpty()) {
-            if (kind < 0) kind = value.indexOf('\u00B7') < 0 && value.length() < 18 ? V_TEAL : V_PLAIN;
-            boolean pill = kind >= V_TEAL;
-            int ink = Ui.MUTED, fill = 0;
-            if (kind == V_TEAL) {
-                ink = Ui.TEAL_DARK;
-                fill = Ui.ACCENT_SOFT;
-            } else if (kind == V_GREEN) {
-                ink = Ui.night ? 0xFF5BC57F : 0xFF15803D;
-                fill = Ui.night ? 0xFF1D322B : 0xFFDCFCE7;
-            } else if (kind == V_AMBER) {
-                ink = Ui.night ? 0xFFF0B048 : 0xFFB45309;
-                fill = Ui.night ? 0xFF37301E : 0xFFFEF3C7;
-            }
-            TextView v = Ui.label(a, value, compact ? 14 : 13, ink, false);
-            if (pill) {
-                v.setPadding(a.dp(12), a.dp(5), a.dp(12), a.dp(5));
-                v.setBackground(Ui.box(a, fill, 0, 999));
-            }
-            LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            vl.rightMargin = a.dp(6);
-            row.addView(v, vl);
-        }
-        row.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
+        row.setClickable(true);
+        row.setFocusable(true);
         row.setOnClickListener(v -> run(action, title));
-        parent.addView(row, Ui.wide(a, compact ? 0 : 2));
+        parent.addView(row, Ui.wide(a, 0));
     }
 
     /** "‹ Settings" and the page title. */
     private void header(String title) {
-        if (Ui.modern) {   // Fluid Horizon: a back arrow and the title on one line
-            LinearLayout bar = new LinearLayout(a);
-            bar.setOrientation(LinearLayout.HORIZONTAL);
-            bar.setGravity(Gravity.CENTER_VERTICAL);
-            TextView arrow = Ui.label(a, "\u2190", 26, Ui.INK, false);
-            arrow.setGravity(Gravity.CENTER);
-            arrow.setContentDescription(Lang.tr("Settings"));
-            arrow.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 24, Ui.RIPPLE));
-            arrow.setOnClickListener(v -> show(MENU));
-            bar.addView(arrow, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
-            TextView t = Ui.label(a, title, 26, Ui.INK, true);
-            t.setPadding(a.dp(6), 0, 0, 0);
-            bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (Ui.modern) {   // a back arrow and the title on one line
+            LinearLayout bar = Kit.line(a);
+            bar.setMinimumHeight(a.dp(56));
+            LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(a.dp(48), a.dp(48));
+            al.setMarginStart(a.dp(-10));
+            bar.addView(Ui.back(a, "Settings", v -> show(MENU)), al);
+            TextView t = Ui.display(a, title, 24, Ui.INK);
+            t.setPaddingRelative(a.dp(4), 0, 0, 0);
+            bar.addView(t, Kit.grow());
             body.addView(bar, Ui.wide(a, 0));
             return;
         }
@@ -411,174 +435,17 @@ final class SettingsPage extends Page {
         body.addView(Ui.display(a, title, 30, Ui.INK), Ui.wide(a, 6));
     }
 
-    // ------------------------------------------------------------------ app colours
-
-    private static String coloursName(int which) {
-        return which == Ui.COLOURS_SYSTEM ? "System default" : which == Ui.COLOURS_PAPER ? "Light" : which == Ui.COLOURS_LEMON ? "Lemon"
-                : which == Ui.COLOURS_FLUID ? "Fluid Horizon" : "Dark";
-    }
-
-    /** Four tiles, each a small picture of the app in its colours: Dark (Graphite & Amber), Light (White & Black), Lemon (Lemon & Black) and System default. */
-    private void colours() {
-        header("App theme");
-        body.addView(a.note("Choose how the whole app looks. System default follows your phone's dark mode. "
-                + "The wallpaper has its own Light, Night and Auto look, under Home screen look."), Ui.wide(a, 4));
-        int[] order = {Ui.COLOURS_FLUID, Ui.COLOURS_GRAPHITE, Ui.COLOURS_PAPER, Ui.COLOURS_LEMON, Ui.COLOURS_SYSTEM};
-        for (int r = 0; r < 3; r++) {   // two by two, the last one alone
-            LinearLayout row = new LinearLayout(a);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            for (int c = 0; c < 2; c++) {
-                int at = r * 2 + c;
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                if (c == 0) lp.rightMargin = a.dp(5); else lp.leftMargin = a.dp(5);
-                if (at < order.length) row.addView(coloursTile(order[at]), lp);
-                else row.addView(new View(a), lp);
-            }
-            body.addView(row, Ui.wide(a, r == 0 ? 12 : 10));
-        }
-    }
-
-    /** The small picture of the app in one look: the ground, a card that stands out, a glass card, and two chips. */
-    private View coloursMini(boolean paper) {
-        return coloursMini(paper ? 1 : 0);
-    }
-
-    /** {@code look}: 0 Graphite & Amber, 1 White & Black, 2 Lemon & Black. */
-    private View coloursMini(int look) {
-        boolean paper = look == 1;
-        if (look == 3 || look == 4) {   // Fluid Horizon, night (3) and day (4): a flat canvas, a card with a hairline, a teal pill
-            boolean day = look == 4;
-            LinearLayout mini = new LinearLayout(a);
-            mini.setOrientation(LinearLayout.VERTICAL);
-            mini.setPadding(a.dp(7), a.dp(7), a.dp(7), a.dp(7));
-            mini.setBackground(Ui.box(a, day ? 0xFFF5F6F8 : 0xFF0B0C0E, day ? 0xFFE5E7EB : 0xFF22252A, 12));
-            View hero = new View(a);
-            hero.setBackground(Ui.box(a, day ? 0xFFFFFFFF : 0xFF14171A, day ? 0xFFE5E7EB : 0xFF22252A, 8));
-            mini.addView(hero, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(30)));
-            View card = new View(a);
-            card.setBackground(Ui.box(a, day ? 0xFFFFFFFF : 0xFF14171A, day ? 0xFFE5E7EB : 0xFF22252A, 8));
-            mini.addView(card, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(20), 6));
-            View bar = new View(a);
-            bar.setBackground(Ui.box(a, day ? 0xFF0F766E : 0xFF2DD4BF, 0, 8));
-            mini.addView(bar, Ui.lp(a, a.dp(46), a.dp(12), 7));
-            return mini;
-        }
-        if (look == 2) {
-            LinearLayout mini = new LinearLayout(a);
-            mini.setOrientation(LinearLayout.VERTICAL);
-            mini.setPadding(a.dp(7), a.dp(7), a.dp(7), a.dp(7));
-            mini.setBackground(Ui.box(a, 0xFFFFFFFF, 0xFFECECEF, 12));
-            View hero = new View(a);
-            hero.setBackground(Ui.box(a, 0xFFF5F27E, 0, 8));
-            mini.addView(hero, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(30)));
-            View card = new View(a);
-            card.setBackground(Ui.box(a, 0xFFDDE6FC, 0, 8));
-            mini.addView(card, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(20), 6));
-            View bar = new View(a);
-            bar.setBackground(Ui.box(a, 0xFF0E0E10, 0, 8));
-            mini.addView(bar, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(14), 7));
-            return mini;
-        }
-        LinearLayout mini = new LinearLayout(a);
-        mini.setOrientation(LinearLayout.VERTICAL);
-        mini.setPadding(a.dp(7), a.dp(7), a.dp(7), a.dp(7));
-        GradientDrawable ground = new GradientDrawable(GradientDrawable.Orientation.TL_BR, paper
-                ? new int[]{0xFFF8F8F6, 0xFFEDEDEA, 0xFFDEDEDA} : new int[]{0xFF2E2D33, 0xFF1B1B20, 0xFF0C0C0F});
-        ground.setCornerRadius(a.dp(12));
-        mini.setBackground(ground);
-        View hero = new View(a);
-        hero.setBackground(paper ? Ui.box(a, 0xFF111111, 0, 8) : Ui.box(a, 0x38FFFFFF, 0x40FFFFFF, 8));
-        mini.addView(hero, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(30)));
-        View card = new View(a);
-        card.setBackground(paper ? Ui.box(a, 0xFFFFFFFF, 0x1A000000, 8) : Ui.box(a, 0x1FFFFFFF, 0x2BFFFFFF, 8));
-        mini.addView(card, Ui.lp(a, ViewGroup.LayoutParams.MATCH_PARENT, a.dp(20), 6));
-        LinearLayout chips = new LinearLayout(a);
-        chips.setOrientation(LinearLayout.HORIZONTAL);
-        View on = new View(a);
-        on.setBackground(Ui.box(a, paper ? 0xFF111111 : 0xFFFFB84D, 0, 6));
-        chips.addView(on, new LinearLayout.LayoutParams(a.dp(24), a.dp(12)));
-        View off = new View(a);
-        off.setBackground(Ui.box(a, paper ? 0x1F000000 : 0x33FFFFFF, 0, 6));
-        LinearLayout.LayoutParams offLp = new LinearLayout.LayoutParams(a.dp(24), a.dp(12));
-        offLp.leftMargin = a.dp(5);
-        chips.addView(off, offLp);
-        mini.addView(chips, Ui.wrap(a, 7));
-        return mini;
-    }
-
-    private View coloursTile(final int which) {
-        boolean sel = Ui.chosenColours(a) == which;
-        LinearLayout tile = new LinearLayout(a);
-        tile.setOrientation(LinearLayout.VERTICAL);
-        tile.setPadding(a.dp(8), a.dp(8), a.dp(8), a.dp(10));
-        tile.setBackground(ring(Ui.SURFACE, sel ? Ui.TEAL : Ui.LINE, 18, sel ? 2.5f : 1));
-        tile.setClickable(true);
-        if (which == Ui.COLOURS_SYSTEM) {   // half dark, half light
-            LinearLayout split = new LinearLayout(a);
-            split.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            split.addView(coloursMini(false), half);
-            LinearLayout.LayoutParams half2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            half2.leftMargin = a.dp(3);
-            split.addView(coloursMini(true), half2);
-            tile.addView(split, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(100)));
-        } else {
-            if (which == Ui.COLOURS_FLUID) {   // night and day side by side
-                LinearLayout split = new LinearLayout(a);
-                split.setOrientation(LinearLayout.HORIZONTAL);
-                split.addView(coloursMini(3), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-                LinearLayout.LayoutParams h2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-                h2.leftMargin = a.dp(3);
-                split.addView(coloursMini(4), h2);
-                tile.addView(split, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(100)));
-            } else tile.addView(coloursMini(which == Ui.COLOURS_LEMON ? 2 : which == Ui.COLOURS_PAPER ? 1 : 0),
-                    new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(100)));
-        }
-        String name = coloursName(which);
-        LinearLayout title = new LinearLayout(a);
-        title.setOrientation(LinearLayout.HORIZONTAL);
-        title.setGravity(Gravity.CENTER_VERTICAL);
-        title.addView(Ui.label(a, name, 14, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (sel) title.addView(Ui.label(a, "✓", 14, Ui.TEAL_DARK, true));
-        tile.addView(title, Ui.wide(a, 9));
-        tile.addView(Ui.label(a, which == Ui.COLOURS_SYSTEM ? "Follows your phone" : which == Ui.COLOURS_PAPER ? "White & Black"
-                : which == Ui.COLOURS_LEMON ? "Lemon & Black" : which == Ui.COLOURS_FLUID ? "Midnight teal, follows your phone" : "Charcoal & Amber",
-                12, Ui.MUTED, false), Ui.wide(a, 2));
-        tile.setContentDescription(sel ? name + ", selected" : name);
-        tile.setOnClickListener(v -> {
-            if (Ui.chosenColours(a) == which) return;
-            applyColours(which);
-        });
-        return tile;
-    }
-
-    /** Saves the pick and dresses the app in it: the screen is rebuilt when the colours flip, and comes back to this page. */
-    private void applyColours(int which) {
-        Ui.chooseColours(a, which);
-        reopen = COLOURS;
-        if (a.restyle()) return;
-        reopen = MENU;
-        show(COLOURS);
-    }
-
     // ------------------------------------------------------------------ look
-
-    private boolean nightNow() {
-        Routine r = a.routine();
-        if (r.theme == Routine.THEME_NIGHT) return true;
-        if (r.theme == Routine.THEME_LIGHT) return false;
-        return (a.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-    }
 
     /** The part of the look page that is showing: 0 Look, 1 Display, 2 Sleep screen. It is kept while the app is open. */
     private static int lookTab;
 
     /**
-     * Home screen look, in three parts picked with the switch at the top, none of them folded away: Look (the live preview, the
-     * theme, the colours and the background), Display (what the home screen shows, and its spacing) and Sleep screen.
+     * Appearance, in three parts picked with the switch at the top, none of them folded away: Look (the live preview and
+     * the theme), Display (what the home screen shows, and its spacing) and Sleep screen.
      */
     private void look() {
-        header("Home screen look");
+        header("Appearance");
         final Routine r = a.routine();
 
         Segmented tabs = new Segmented(a, new String[]{Lang.tr("Look"), Lang.tr("Display"), Lang.tr("Sleep screen")}, Ui.modern ? 32 : 40);
@@ -602,36 +469,7 @@ final class SettingsPage extends Page {
             a.registerPreview(preview);
         }
         if (preview.getParent() != null) ((ViewGroup) preview.getParent()).removeView(preview);
-        if (Ui.modern) {
-            lookFluid(lookBox, r);
-        } else {
-            preview.setElevation(a.dp(3));
-            preview.setClipToOutline(false);
-            preview.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
-            DisplayMetrics dm = a.getResources().getDisplayMetrics();
-            int pw = Math.min((int) (dm.widthPixels * 0.42f), a.dp(190));
-            int ph = (int) (pw * (dm.heightPixels / (float) dm.widthPixels));
-            LinearLayout.LayoutParams plp = Ui.lp(a, pw, ph, 14);
-            plp.gravity = Gravity.CENTER_HORIZONTAL;
-            lookBox.addView(preview, plp);
-            LinearLayout.LayoutParams cap = Ui.wrap(a, 6);
-            cap.gravity = Gravity.CENTER_HORIZONTAL;
-            lookBox.addView(Ui.label(a, "Live preview", 12, Ui.MUTED, false), cap);
-
-            LinearLayout card = Ui.section(a, lookBox, "Theme", null);
-            Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"});
-            themeSeg.pick(r.theme, false);
-            themeSeg.setListener(i -> themeChosen(r, i));
-            card.addView(themeSeg, Ui.wide(a, 10));
-            card.addView(Ui.label(a, "Colours", 13, Ui.MUTED, true), Ui.wrap(a, 16));
-            swatchBox = new LinearLayout(a);
-            swatchBox.setOrientation(LinearLayout.HORIZONTAL);
-            card.addView(swatchBox, Ui.wide(a, 6));
-            rebuildSwatches();
-
-            // The background behind the schedule: Simple and the two Fluid Horizon looks (free), Day sky and Scenic (Pro)
-            bgPicker = new BackgroundPicker(a, Ui.section(a, lookBox, "Background", null));
-        }
+        lookFluid(lookBox, r);
 
         // ---- Display: what the home screen shows, and its spacing
         LinearLayout show = Ui.modern ? quiet(displayBox, "On the home screen", 8) : Ui.section(a, displayBox, "On the home screen", null);
@@ -666,8 +504,10 @@ final class SettingsPage extends Page {
         LinearLayout space = Ui.modern ? quiet(displayBox, "Spacing", 28) : Ui.section(a, displayBox, "Spacing", null);
         addSlider(space, "Space at top", r.topPct, true);
         addSlider(space, "Space at bottom", r.bottomPct, false);
-        space.addView(Ui.label(a, "Add top space if your lock screen shows a big clock, and bottom space for the app dock.",
+        space.addView(Ui.label(a, "Top space moves the clock and your day down. Bottom space leaves room for the app dock.",
                 12, Ui.MUTED, false), Ui.wide(a, 4));
+
+        lockPart(Ui.modern ? quiet(displayBox, "On the lock screen", 28) : Ui.section(a, displayBox, "On the lock screen", null), r);
 
         // ---- Sleep screen
         new SleepPicker(a, Ui.modern ? quiet(sleepBox, null, 8) : Ui.section(a, sleepBox, "Sleep screen", null));
@@ -676,13 +516,6 @@ final class SettingsPage extends Page {
         tabs.pick(lookTab, false);
         showLookTab(lookTab, lookBox, displayBox, sleepBox);
         a.addFooter(body);
-    }
-
-    private void themeChosen(Routine r, int i) {
-        r.theme = i;
-        a.persist();
-        rebuildSwatches();
-        a.previewChanged();
     }
 
     /**
@@ -697,10 +530,40 @@ final class SettingsPage extends Page {
         return box;
     }
 
+    private SkyCard skyCard;
+
+    /** The location was allowed or not: the part says so, and the pictures are drawn again. */
+    void skyChanged() {
+        if (skyCard != null && (open == LOOK || open == SKY)) skyCard.fill();
+        a.previewChanged();
+    }
+
+    /** Minimalist only has no Appearance page: the colour of its theme is a page of its own there. */
+    private void colourPage() {
+        header("Theme colour");
+        LinearLayout box = Kit.column(a);
+        body.addView(box, Ui.wide(a, 12));
+        new ColourCard(a, box, this::colourChosen);
+    }
+
+    /** Another colour: the screen is built again in it, on this page. */
+    private void colourChosen() {
+        a.previewChanged();
+        if (!a.restyle()) show(open);
+    }
+
+    /** Minimalist only has no Appearance page: "Sun and weather" is a page of its own there. */
+    private void skyPage() {
+        header("Sun and weather");
+        LinearLayout box = Kit.column(a);
+        body.addView(box, Ui.wide(a, 12));
+        skyCard = new SkyCard(a, box);
+    }
+
     /**
-     * The Look part of Home screen look in Fluid Horizon, top to bottom: the live preview (a band across the screen, the top of your
-     * home screen in a frame with its name under it), Theme, Background (the looks in a row that slides sideways), Colours (one big
-     * swatch for each, across the screen) and the App theme row.
+     * The Look part of Home screen look, top to bottom: the live preview (a band across the screen, the top of your home screen in a frame with
+     * its name under it), Background (the looks in a row that slides sideways: the one of the theme, Simple, both Fluid Horizon looks, Day sky
+     * and Scenic), and what belongs to the chosen one: the theme, or Light and Night and the four sets of colours.
      */
     private void lookFluid(LinearLayout lookBox, final Routine r) {
         final int edge = a.dp(BackgroundPicker.PAGE_EDGE_DP);
@@ -771,46 +634,86 @@ final class SettingsPage extends Page {
         pillLp.gravity = Gravity.CENTER_HORIZONTAL;
         inner.addView(pill, pillLp);
 
-        // ---- Theme
+        // ---- the theme of the app, which comes first
         lookBox.addView(Ui.eyebrow(a, "Theme"), Ui.wide(a, 19));
-        Segmented themeSeg = new Segmented(a, new String[]{"Light", "Night", "Auto"}, 32);
-        themeSeg.pick(r.theme, false);
-        themeSeg.setListener(i -> themeChosen(r, i));
-        lookBox.addView(themeSeg, Ui.wide(a, 12));
+        LinearLayout themeBox = Kit.column(a);
+        lookBox.addView(themeBox, Ui.wide(a, 12));
+        String name = Looks.NAMES[LookStore.design(a)];
+        LinearLayout themeRow = Kit.row(a, Kit.badge(a, Glyph.LAYERS, 0), name, Looks.ABOUT[LookStore.design(a)], Kit.chevron(a));
+        themeRow.setContentDescription(Lang.tr("Theme") + ": " + Lang.tr(name));
+        themeRow.setClickable(true);
+        themeRow.setOnClickListener(v -> run(this::openThemes, "Theme"));
+        themeBox.addView(themeRow, Ui.wide(a, 0));
+        Kit.dressRows(themeBox);
 
-        // ---- Background
-        lookBox.addView(Ui.eyebrow(a, "Background"), Ui.wide(a, 19));
+        // ---- the colour of the theme, for the two that can take one
+        if (Looks.colourful(LookStore.design(a))) {
+            lookBox.addView(Ui.eyebrow(a, "Theme colour"), Ui.wide(a, 24));
+            LinearLayout colours = Kit.column(a);
+            lookBox.addView(colours, Ui.wide(a, 8));
+            new ColourCard(a, colours, this::colourChosen);
+        }
+
+        // ---- light or dark: one choice, for the app and for the home screen whatever its look
+        lookBox.addView(Ui.eyebrow(a, "Light or dark"), Ui.wide(a, 24));
+        Segmented modeSeg = new Segmented(a, Looks.MODES, 40);
+        modeSeg.pick(LookStore.mode(a), false);
+        final TextView modeNote = Ui.label(a, modeWords(), 13, Ui.MUTED, false);
+        modeSeg.setListener(i -> {
+            LookStore.setMode(a, i);
+            modeNote.setText(Lang.tr(modeWords()));
+            modeChosen();
+        });
+        lookBox.addView(modeSeg, Ui.wide(a, 12));
+        lookBox.addView(modeNote, Ui.wide(a, 8));
+
+        // ---- the home screen: as the theme has it, or one of the looks of its own
+        lookBox.addView(Ui.eyebrow(a, "Home screen look"), Ui.wide(a, 24));
         bgPicker = new BackgroundPicker(a, lookBox);
+        bgPicker.onChanged(this::lookChanged);
 
-        // ---- Colours: the swatches use the whole width, so the four are spread evenly
-        lookBox.addView(Ui.eyebrow(a, "Colours"), Ui.wide(a, 26));
+        // ---- the sky of the home screen
+        lookBox.addView(Ui.eyebrow(a, "Sun and weather"), Ui.wide(a, 24));
+        LinearLayout skyBox = Kit.column(a);
+        lookBox.addView(skyBox, Ui.wide(a, 8));
+        skyCard = new SkyCard(a, skyBox);
+
+        // ---- the looks of their own have four sets of colours
+        colourBox = Kit.column(a);
+        colourBox.setClipChildren(false);
+        lookBox.addView(colourBox, Ui.wide(a, 0));
+        colourBox.addView(Ui.eyebrow(a, "Colours"), Ui.wide(a, 24));
         swatchBox = new LinearLayout(a);
         swatchBox.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams sbl = Ui.wide(a, 8);
         sbl.leftMargin = -edge;
         sbl.rightMargin = -edge;
-        lookBox.addView(swatchBox, sbl);
+        colourBox.addView(swatchBox, sbl);
         rebuildSwatches();
+        lookChanged();
+    }
 
-        // ---- App theme: one row, the whole app's colours are chosen on its own page
-        lookBox.addView(Ui.eyebrow(a, "App theme"), Ui.wide(a, 28));
-        LinearLayout appRow = new LinearLayout(a);
-        appRow.setOrientation(LinearLayout.HORIZONTAL);
-        appRow.setGravity(Gravity.CENTER_VERTICAL);
-        appRow.setMinimumHeight(a.dp(44));
-        appRow.setPadding(a.dp(14), 0, a.dp(10), 0);
-        appRow.setBackground(Ui.pressable(a, Ui.SURFACE, Ui.LINE, 14, Ui.RIPPLE));
-        appRow.addView(new Glyph(a, Glyph.PALETTE, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
-        TextView appName = Ui.label(a, "App theme", 15, Ui.INK, false);
-        appName.setPadding(a.dp(12), 0, 0, 0);
-        appRow.addView(appName, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        appRow.addView(Ui.label(a, coloursName(Ui.chosenColours(a)), 14, Ui.MUTED, false), Ui.wrap(a, 0));
-        LinearLayout.LayoutParams chev = new LinearLayout.LayoutParams(a.dp(22), a.dp(22));
-        chev.leftMargin = a.dp(4);
-        appRow.addView(new Glyph(a, Glyph.CHEVRON, Ui.MUTED), chev);
-        appRow.setContentDescription(Lang.tr("App theme"));
-        appRow.setOnClickListener(v -> run(() -> show(COLOURS), "App theme"));
-        lookBox.addView(appRow, Ui.wide(a, 12));
+    /** Shows the parts of the page that belong to the look in use. */
+    private void lookChanged() {
+        if (colourBox == null) return;
+        colourBox.setVisibility(DayBackground.effective(a) == DaySky.THEME ? View.GONE : View.VISIBLE);   // the theme has its own colours
+        if (liveCaption != null) liveCaption.setText(lookCaption());
+    }
+
+    /** What the choice of light or dark means, in a line under it. */
+    private String modeWords() {
+        switch (LookStore.mode(a)) {
+            case Looks.LIGHT: return "The app and the home screen stay light, day and night.";
+            case Looks.DARK: return "The app and the home screen stay dark, day and night.";
+            default: return "Dark when your phone is dark, and from one hour before bedtime until you wake up. Light the rest of the day.";
+        }
+    }
+
+    /** Light or dark was picked: the screen is built again in the other colours, on this page, or only its pictures are drawn again. */
+    private void modeChosen() {
+        if (a.restyle()) return;
+        rebuildSwatches();
+        a.previewChanged();
     }
 
     /** The frame of the preview: a bezel around the top of the home screen, open at the foot (where the caption is). */
@@ -845,12 +748,12 @@ final class SettingsPage extends Page {
 
     private TextView liveCaption;
 
-    /** "Fluid Horizon · Teal · Auto": the background, the colours and the theme the preview shows. */
+    /** "Fluid Horizon \u00B7 Teal \u00B7 Auto": the look, its colours, and light, dark or automatic, as the preview shows it. */
     private String lookCaption() {
         try {
-            Routine r = a.routine();
-            String mode = r.theme == Routine.THEME_NIGHT ? "Night" : r.theme == Routine.THEME_LIGHT ? "Light" : "Auto";
-            return Lang.tr(DaySky.NAMES[DayBackground.effective(a)]) + " \u00B7 " + Lang.tr(Routine.PALETTE_NAMES[r.palette]) + " \u00B7 " + Lang.tr(mode);
+            if (DayBackground.effective(a) == DaySky.THEME) return themeValue();
+            return Lang.tr(DaySky.NAMES[DayBackground.effective(a)]) + " \u00B7 " + Lang.tr(Routine.PALETTE_NAMES[a.routine().palette]) + " \u00B7 "
+                    + Lang.tr(Looks.MODES[LookStore.mode(a)]);
         } catch (RuntimeException e) {
             return "";
         }
@@ -864,7 +767,7 @@ final class SettingsPage extends Page {
         return g;
     }
 
-    /** Applies a colour look: saves it and redraws the swatches and everything that shows the day. */
+    /** Applies a set of colours: saves it and redraws the swatches and everything that shows the day. */
     private void choosePalette(Routine r, int id) {
         r.palette = id;
         a.persist();
@@ -877,9 +780,9 @@ final class SettingsPage extends Page {
         if (bgPicker != null) bgPicker.reload();   // Day sky and Scenic take the colours and the Light or Night setting
         swatchBox.removeAllViews();
         final Routine r = a.routine();
-        boolean night = nightNow();
+        boolean night = LookStore.dark(a);
         if (liveCaption != null) liveCaption.setText(lookCaption());
-        if (Ui.modern) {   // round swatches of 44dp: the picked one ringed in teal, "PRO" under the ones that need it
+        // round swatches of 44dp: the picked one ringed in teal, "PRO" under the ones that need it
             for (int i = 0; i < Routine.PALETTE_NAMES.length; i++) {
                 final int id = i;
                 int[] c = PosterRenderer.swatch(i, night);
@@ -912,41 +815,70 @@ final class SettingsPage extends Page {
                 });
                 swatchBox.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             }
-            return;
-        }
-        for (int i = 0; i < Routine.PALETTE_NAMES.length; i++) {
-            final int id = i;
-            int[] c = PosterRenderer.swatch(i, night);
-            boolean sel = r.palette == i;
-            LinearLayout tile = new LinearLayout(a);
-            tile.setOrientation(LinearLayout.VERTICAL);
-            tile.setGravity(Gravity.CENTER_HORIZONTAL);
-            tile.setPadding(a.dp(4), a.dp(12), a.dp(4), a.dp(10));
-            tile.setBackground(sel ? ring(c[0], c[2], 16, 2.5f) : ring(c[0], Ui.LINE, 16, 1));
-            LinearLayout dots = new LinearLayout(a);
-            dots.setOrientation(LinearLayout.HORIZONTAL);
-            dots.setGravity(Gravity.CENTER);
-            for (int k : new int[]{2, 4, 5, 6}) {
-                View dot = new View(a);
-                dot.setBackground(Ui.box(a, c[k], 0, 6));
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(a.dp(11), a.dp(11));
-                p.leftMargin = a.dp(2);
-                p.rightMargin = a.dp(2);
-                dots.addView(dot, p);
+    }
+
+    private PosterView lockView;
+
+    /** The lock screen: whether the poster makes room for the clock of the phone there, how much, and a small picture of it. */
+    private void lockPart(LinearLayout box, final Routine r) {
+        final LinearLayout more = new LinearLayout(a);
+        more.setOrientation(LinearLayout.VERTICAL);
+        box.addView(Ui.toggle(a, "Make room for the phone's clock", r.lockPct > 0, (b, on) -> {
+            r.lockPct = on ? Routine.LOCK_PCT : 0;
+            a.persist();
+            more.setVisibility(on ? View.VISIBLE : View.GONE);
+            if (on) fillLock(more, r);
+            a.previewChanged();
+        }), Ui.wide(a, 4));
+        box.addView(Ui.label(a, "While your phone is locked, its own clock stands over your day. The clock and date of Dinacharya are then left out, and your day begins lower.",
+                12, Ui.MUTED, false), Ui.wide(a, 2));
+        box.addView(more, Ui.wide(a, 0));
+        more.setVisibility(r.lockPct > 0 ? View.VISIBLE : View.GONE);
+        if (r.lockPct > 0) fillLock(more, r);
+    }
+
+    private void fillLock(LinearLayout more, final Routine r) {
+        more.removeAllViews();
+        final String name = "Where your day begins";
+        final TextView t = Ui.label(a, Lang.tr(name) + ": " + r.lockPct + "%", 14, Ui.INK, false);
+        more.addView(t, Ui.wrap(a, 12));
+        SeekBar sb = new SeekBar(a);
+        sb.setMax(Routine.LOCK_MAX - Routine.LOCK_MIN);
+        sb.setProgress(r.lockPct - Routine.LOCK_MIN);
+        sb.setContentDescription(Lang.tr(name));
+        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (!fromUser) return;
+                a.routine().lockPct = Routine.LOCK_MIN + progress;
+                t.setText(Lang.tr(name) + ": " + (Routine.LOCK_MIN + progress) + "%");
+                a.persistSoon();
+                a.previewChanged();
             }
-            tile.addView(dots, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            boolean locked = !Pro.hasLook(a, id) && !sel;
-            tile.addView(Ui.label(a, Routine.PALETTE_NAMES[i] + (sel ? " ✓" : locked ? " 🔒" : ""), 12, c[1], sel), Ui.wrap(a, 7));
-            tile.setContentDescription(sel ? Routine.PALETTE_NAMES[i] + " colours, selected" : Routine.PALETTE_NAMES[i] + " colours");
-            tile.setOnClickListener(v -> {
-                if (r.palette == id) return;
-                if (id > 0 && !a.requirePro(DayPass.lookItem(id), "The " + Routine.PALETTE_NAMES[id] + " colours", () -> choosePalette(r, id))) return;
-                choosePalette(r, id);
-            });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) p.leftMargin = a.dp(8);
-            swatchBox.addView(tile, p);
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+        more.addView(sb, Ui.wide(a, 2));
+        if (lockView == null) {
+            lockView = new PosterView(a);
+            lockView.setLockPicture(true);
+            lockView.setContentDescription(Lang.tr("Your lock screen"));
+            a.registerPreview(lockView);
         }
+        if (lockView.getParent() != null) ((ViewGroup) lockView.getParent()).removeView(lockView);
+        DisplayMetrics dm = a.getResources().getDisplayMetrics();
+        int w = Math.min((int) (dm.widthPixels * 0.42f), a.dp(200));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(w, Math.round(w * Math.min(2.25f, dm.heightPixels / (float) dm.widthPixels)));
+        lp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+        lp.topMargin = a.dp(14);
+        lp.bottomMargin = a.dp(6);
+        more.addView(lockView, lp);
     }
 
     private void addSlider(LinearLayout card, final String name, int value, final boolean top) {
@@ -989,7 +921,7 @@ final class SettingsPage extends Page {
         accessBtn.setVisibility(ok || !on ? View.GONE : View.VISIBLE);
         accessNote.setVisibility(on ? View.VISIBLE : View.GONE);
         accessNote.setText(ok ? "Phone use is read on this phone only. Nothing is sent anywhere."
-                : "To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.");
+                : "To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.");
     }
 
     private void openUsageAccess() {
@@ -1001,38 +933,61 @@ final class SettingsPage extends Page {
     /** The card at the top of the Settings menu. */
     private void proCard() {
         boolean owned = Pro.isPro(a);
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(a.dp(18), a.dp(16), a.dp(14), a.dp(16));
-        card.setBackground(owned ? Ui.box(a, Ui.SURFACE, 0, Ui.cardRadius()) : Ui.accent(a, Ui.cardRadius()));
-        LinearLayout words = new LinearLayout(a);
-        words.setOrientation(LinearLayout.VERTICAL);
-        int ink = owned ? Ui.INK : Ui.onAccent();
-        int soft = owned ? Ui.MUTED : (Ui.onAccent() & 0x00FFFFFF) | 0xE6000000;
-        words.addView(Ui.label(a, owned ? "Dinacharya Pro \u2713" : "Dinacharya Pro", 18, ink, true));
         String pass = owned ? "" : VideoPass.line(a);
-        words.addView(Ui.label(a, owned ? "Thank you for supporting the app."
-                : Ui.modern && pass.isEmpty() ? "Goals, unlimited locks, themes & no ads"
-                : !pass.isEmpty() ? pass
-                : VideoPass.offered(a)
-                ? "No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, colours. Or watch " + VideoProgress.NEED + " short videos for a free day of Pro"
-                : "No ads, every saved day and deeper analysis, goals, more pauses and locks, routines, colours", 13, soft, false), Ui.wide(a, 3));
-        card.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (Ui.modern && !owned) {   // Fluid Horizon: the star, and a white "See Pro" pill
-            Glyph star = new Glyph(a, Glyph.CROWN, 0xFFF59E0B);
-            card.addView(star, 0, new LinearLayout.LayoutParams(a.dp(34), a.dp(34)));
-            words.setPadding(a.dp(14), 0, a.dp(8), 0);
-            TextView see = Ui.label(a, "See Pro \u203A", 14, 0xFF111827, true);
-            see.setGravity(Gravity.CENTER);
-            see.setPadding(a.dp(14), a.dp(9), a.dp(14), a.dp(9));
-            see.setBackground(Ui.box(a, 0xFFFFFFFF, 0, 20));
-            card.addView(see, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        } else {
-            card.addView(new Glyph(a, Glyph.CHEVRON, owned ? Ui.MUTED : Ui.onAccent()), new LinearLayout.LayoutParams(a.dp(22), a.dp(22)));
+        String line = owned ? "Thank you for supporting the app." : pass.isEmpty() ? "Goals, unlimited locks, themes & no ads" : pass;
+        View card;
+        if (Kit.clean()) {   // a row like the others, with a blue star
+            LinearLayout box = Kit.column(a);
+            LinearLayout r = Kit.row(a, Kit.badge(a, Glyph.STAR, Ui.T.fill, Ui.T.onFill), "Dinacharya Pro", line, null);
+            box.addView(r, Ui.wide(a, 0));
+            Kit.dressRows(box);
+            r.setOnClickListener(v -> a.openPro());
+            body.addView(box, Ui.wide(a, 20));
+            return;
         }
+        if (Kit.sunrise()) {   // a card with a sun coming up in its corner
+            android.widget.FrameLayout sun = new android.widget.FrameLayout(a);
+            sun.setBackground(Kit.corners(a, Looks.sunOf(Ui.look).card, 28, 28, 28, 28));
+            sun.setClipToOutline(true);
+            sun.setMinimumHeight(a.dp(124));
+            View disc = new View(a);
+            disc.setBackground(Ui.box(a, Looks.sunOf(Ui.look).cardSun, 0, 75));
+            android.widget.FrameLayout.LayoutParams dl = new android.widget.FrameLayout.LayoutParams(a.dp(150), a.dp(150), Gravity.BOTTOM | Gravity.END);
+            dl.setMarginEnd(a.dp(-24));
+            dl.bottomMargin = a.dp(-54);
+            sun.addView(disc, dl);
+            LinearLayout words = Kit.column(a);
+            words.setPaddingRelative(a.dp(20), a.dp(20), a.dp(132), a.dp(20));
+            TextView t = Ui.label(a, "Dinacharya Pro", 20, Looks.sunOf(Ui.look).cardInk, true);
+            t.setTypeface(LookStore.strong(Ui.look));
+            words.addView(t, Ui.wide(a, 0));
+            words.addView(Ui.label(a, line, 15, Looks.sunOf(Ui.look).cardInk, false), Ui.wide(a, 0));
+            sun.addView(words, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            card = sun;
+        } else {   // an amber card with a round star
+            int fill = Ui.night ? 0xFF5F4100 : 0xFFFFDEA6, ink = Ui.night ? 0xFFFFDEA6 : 0xFF281900, star = Ui.night ? 0xFFF2BF5B : 0xFF805600;
+            LinearLayout h = Kit.hero(a, fill);
+            LinearLayout top = Kit.line(a);
+            View orb = Kit.orb(a, Glyph.SPARK, star, fill, 56);
+            LinearLayout.LayoutParams ol = (LinearLayout.LayoutParams) orb.getLayoutParams();
+            ol.setMargins(a.dp(-6), a.dp(-6), a.dp(-6), a.dp(-6));
+            top.addView(orb, ol);
+            LinearLayout words = Kit.column(a);
+            words.addView(Ui.label(a, "Dinacharya Pro", 16, ink, true), Ui.wide(a, 0));
+            words.addView(Ui.label(a, line, 14, ink, false), Ui.wide(a, 0));
+            LinearLayout.LayoutParams wl = Kit.grow();
+            wl.setMarginStart(a.dp(22));
+            top.addView(words, wl);
+            top.addView(new Glyph(a, owned ? Glyph.CHECK : Glyph.CHEVRON, ink), Kit.start(a, a.dp(24), a.dp(24), 8));
+            h.addView(top, Ui.wide(a, 0));
+            card = h;
+        }
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setContentDescription(Lang.tr("Dinacharya Pro"));
         card.setOnClickListener(v -> a.openPro());
-        body.addView(card, Ui.wide(a, 16));
+        body.addView(card, Ui.wide(a, Kit.sunrise() ? 16 : 12));
+        if (Kit.sunrise()) body.addView(new View(a), Ui.lp(a, 1, a.dp(14), 0));
     }
 
     // ------------------------------------------------------------------ alarms
@@ -1078,6 +1033,7 @@ final class SettingsPage extends Page {
         }
         LinearLayout card = Ui.section(a, body, "This phone", null);
         perm(card, "Usage access", "Phone use on the home screen and in reports.", usage, () -> openUsageAccess());
+        perm(card, "Approximate location", "The weather on your wallpaper.", SkyStore.allowed(a), () -> SkyStore.ask(a));
         perm(card, "Notifications", "The alarm question, also on the lock screen.", notif, () -> {
             Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
             i.putExtra(Settings.EXTRA_APP_PACKAGE, a.getPackageName());
@@ -1130,7 +1086,7 @@ final class SettingsPage extends Page {
             try {
                 a.startActivity(new Intent(Settings.ACTION_SETTINGS));
             } catch (RuntimeException e2) {
-                a.toastText("Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher");
+                a.toastText("Open the phone's Settings, then Apps, Dinacharya: Focus Launcher");
             }
         }
     }
@@ -1143,7 +1099,7 @@ final class SettingsPage extends Page {
         int tipNo = 0;
         final Accordion helpParts = new Accordion();   // only one tip, or the problem report, is open at a time
         String[][] tips = {
-            {"Home screen", "Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. "
+            {"Home screen", "Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. "
                     + "Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all."},
             {"Routine", "Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. "
                     + "Tap ⋮ on a slot for notes, duplicating and more."},
@@ -1153,7 +1109,7 @@ final class SettingsPage extends Page {
                     + "If one does not ring, open Settings > Alarms: the checklist shows what is missing, and Ring a test alarm tries it in 10 seconds."},
             {"Goals", "On Insights, set a daily goal for a type such as Study. Kept slots of that type fill it up; days in a row make a streak."},
             {"Undo", "After deleting, moving or adding, a bar with Undo appears for a few seconds."},
-            {"Backup", "On Backup, sign in with Google and choose Daily, Weekly or Monthly. Restore on a new phone from the same tab."},
+            {"Backup", "On Backup, sign in with Google and choose Daily, Weekly or Monthly. Restore on a new phone from the same page."},
         };
         for (String[] t : tips) {
             Expander.Part tip = helpParts.add(Expander.more(a, card, t[0], "help_tip_" + (tipNo++), false));
@@ -1166,7 +1122,7 @@ final class SettingsPage extends Page {
         rep.addView(a.note(crash == null && notes.isEmpty()
                 ? "No problems have been written down. If something goes wrong, the details are kept here so you can send them."
                 : "Some problems were written down. Email them to the developer, or copy them."), Ui.wide(a, 4));
-        rep.addView(Ui.button(a, "Email problem report", true, v -> mail("Dinacharya Minimalist Launcher problem report",
+        rep.addView(Ui.button(a, "Email problem report", true, v -> mail("Dinacharya: Focus Launcher problem report",
                 "What went wrong (optional):\n\n\n" + reportText(crash, notes))), Ui.wide(a, 10));
         rep.addView(Ui.button(a, "Copy problem report", false, v -> {
             String text = reportText(crash, notes);
@@ -1204,15 +1160,15 @@ final class SettingsPage extends Page {
     /** Where feedback and problem reports go. */
     static final String SUPPORT_EMAIL = "codeavirata.support@gmail.com";
 
-    /** "Dinacharya Minimalist Launcher 1.0 (build 86) on Android 14 (Google Pixel 6), language hi": what the developer needs to know first. */
+    /** "Dinacharya: Focus Launcher 1.0 (build 86) on Android 14 (Google Pixel 6), language hi": what the developer needs to know first. */
     private String deviceLine() {
-        return "Dinacharya Minimalist Launcher " + buildName(a) + " on Android " + Build.VERSION.RELEASE + " (" + Build.MANUFACTURER + " " + Build.MODEL + ")"
+        return "Dinacharya: Focus Launcher " + buildName(a) + " on Android " + Build.VERSION.RELEASE + " (" + Build.MANUFACTURER + " " + Build.MODEL + ")"
                 + ", language " + Lang.current();
     }
 
     /** The feedback message, ready in the phone's email app: the words are the person's, the line at the end says which phone and version. */
     private void feedback() {
-        mail("Dinacharya Minimalist Launcher feedback", "\n\n\n---\n" + deviceLine());
+        mail("Dinacharya: Focus Launcher feedback", "\n\n\n---\n" + deviceLine());
     }
 
     /**
@@ -1304,20 +1260,15 @@ final class SettingsPage extends Page {
                 "Open", () -> a.go(MainActivity.TAB_INSIGHTS));
         no = topic(card, parts, no, "Backup and restore",
                 "Sign in with Google to back up your routines, settings, to-dos and reports to a private space in your own Google Drive. Choose Daily, Weekly or Monthly; a change is also backed up a few minutes later. On a new phone, sign in and tap Restore. "
-                        + "Set it up: open the Backup tab.",
+                        + "Set it up: open Backup in Settings.",
                 "Open", () -> a.go(MainActivity.TAB_BACKUP));
         no = topic(card, parts, no, "Look, theme and language",
-                "Choose Light, Night or Auto for your day wallpaper, and a colour look: Teal is free and Pro adds the rest. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "
-                        + "Set it up: Settings > Home screen > Home screen look, and Settings > Language.",
-                "Home screen look", () -> show(LOOK),
+                "Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. "
+                        + "Set it up: Settings > Appearance, and Settings > Language.",
+                "Appearance", () -> show(LOOK),
                 "Language", () -> LanguageDialog.show(a, Ui.dialogTheme()));
-        no = topic(card, parts, no, "App theme",
-                "Choose how the whole app looks: Dark, glass with warm amber; Light, white with black; or System default, which follows your phone's dark mode. "
-                        + "All three are free. The wallpaper keeps its own Light, Night and Auto look. "
-                        + "Set it up: Settings > App theme.",
-                "App theme", () -> show(COLOURS));
         no = topic(card, parts, no, "Free and Pro",
-                "Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all colour looks. "
+                "Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. "
                         + "When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.",
                 "Pro", a::openPro);
         no = topic(card, parts, no, "Permissions and problem report",
@@ -1363,7 +1314,7 @@ final class SettingsPage extends Page {
 
     private void about() {
         header("About");
-        LinearLayout card = Ui.section(a, body, "Dinacharya Minimalist Launcher", null);
+        LinearLayout card = Ui.section(a, body, "Dinacharya: Focus Launcher", null);
         card.addView(Ui.label(a, "Version " + buildName(a), 15, Ui.INK, true), Ui.wide(a, 6));
         card.addView(a.note("A minimal home screen that is your daily routine, with alarms for every slot, weekday and weekend routines, "
                 + "daily goals and reports, and a Google Drive backup. Dinacharya means “daily routine”."), Ui.wide(a, 6));

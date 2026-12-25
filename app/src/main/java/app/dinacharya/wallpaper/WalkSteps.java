@@ -9,7 +9,7 @@ package app.dinacharya.wallpaper;
  */
 final class WalkSteps {
     /** The tabs of the dashboard, in the numbers {@link MainActivity} uses. */
-    static final int HOME = 0, ROUTINE = 1, INSIGHTS = 2, BACKUP = 3, SETTINGS = 4;
+    static final int HOME = 0, ROUTINE = 1, INSIGHTS = 3, BACKUP = 4, SETTINGS = 5;
 
     /** Where a step is shown: on the dashboard, on the home screen, or on the list of all apps (the last two belong to the launcher). */
     static final int ON_DASHBOARD = 0, ON_HOME = 1, ON_DRAWER = 2;
@@ -56,11 +56,11 @@ final class WalkSteps {
             new Step(ON_DASHBOARD, ROUTINE, "routines", GestureMotion.TAP, "A routine for each kind of day",
                     "Make a Weekend routine for days you choose, or a One-time routine for an exam or a trip."),
             new Step(ON_DASHBOARD, ROUTINE, "firstslot", GestureMotion.SWIPE_RIGHT, "Swipe right to add a slot",
-                    "Swipe a slot to the right to add one below it. Swipe left to delete it, tap its name to rename it."),
+                    "Swipe a slot to the right to add one below it. Swipe left to delete it, tap it to rename it."),
             new Step(ON_DASHBOARD, ROUTINE, "grip", GestureMotion.HOLD_AND_DRAG, "Hold and drag to reorder",
-                    "Press and hold the grip, then drag the slot up or down to move it. The times follow."),
+                    "Press and hold a slot, then drag it up or down to move it. The times follow."),
             new Step(ON_DASHBOARD, ROUTINE, "alarm", GestureMotion.TAP, "Alarms that ask",
-                    "Each slot has an alarm switch: ring, vibrate, a silent notification or nothing. The first one wakes you."),
+                    "Tap a slot to set its alarm: ring, vibrate, a silent notification or nothing. The first one wakes you."),
             new Step(ON_DASHBOARD, INSIGHTS, "today", GestureMotion.TAP, "See how the day went",
                     "Your score, time by activity type and goals. Free shows today; Pro keeps every day."),
             new Step(ON_DASHBOARD, BACKUP, "backup", GestureMotion.TAP, "Keep it safe",

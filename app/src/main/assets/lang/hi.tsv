@@ -58,9 +58,9 @@ No battery limits	बैटरी पर कोई पाबंदी नही�
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	फ़ोन को ऐप सुला देने से रोकता है। ऐप की जानकारी वाले पेज पर बैटरी को “बिना पाबंदी” पर सेट करें।
 Allow background activity	बैकग्राउंड गतिविधि की अनुमति दें
 Some phones stop apps unless you allow this in their own settings.	कुछ फ़ोन ऐप्स को तब तक रोक देते हैं जब तक आप उनकी अपनी सेटिंग में इसकी अनुमति न दें।
-Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Dinacharya Minimalist Launcher ढूँढें और ऑटो-स्टार्ट या बैकग्राउंड गतिविधि की अनुमति दें।
+Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Dinacharya: Focus Launcher ढूँढें और ऑटो-स्टार्ट या बैकग्राउंड गतिविधि की अनुमति दें।
 Open Battery, and choose Unrestricted or Allow background activity.	बैटरी खोलें, और “बिना पाबंदी” या “बैकग्राउंड गतिविधि की अनुमति दें” चुनें।
-Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	सेटिंग्स, ऐप्स, Dinacharya Minimalist Launcher, बैटरी खोलें
+Open Settings, Apps, Dinacharya: Focus Launcher, Battery	सेटिंग्स, ऐप्स, Dinacharya: Focus Launcher, बैटरी खोलें
 Alarms	अलार्म
 Rings when a slot of your day starts	आपके दिन का स्लॉट शुरू होने पर बजता है
 Missed alarms	छूटे हुए अलार्म
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	बैकअप फ़ाइल �
 The backup file has too many entries.	बैकअप फ़ाइल में बहुत ज़्यादा प्रविष्टियाँ हैं।
 The backup file is too large.	बैकअप फ़ाइल बहुत बड़ी है।
 The backup file is damaged.	बैकअप फ़ाइल खराब है।
-This is not a Dinacharya Minimalist Launcher backup.	यह Dinacharya Minimalist Launcher का बैकअप नहीं है।
+This is not a Dinacharya backup.	यह Dinacharya का बैकअप नहीं है।
 This backup was made by a newer version of the app. Update the app first.	यह बैकअप ऐप के नए संस्करण से बना है। पहले ऐप अपडेट करें।
 The backup has no readable routine.	बैकअप में पढ़ने लायक दिनचर्या नहीं है।
 Could not make a folder for the backup.	बैकअप के लिए फ़ोल्डर नहीं बन सका।
@@ -175,11 +175,11 @@ Only when I tap “Back up”	केवल “बैकअप लें” ट�
 Daily	रोज़
 Weekly	हर हफ़्ते
 Monthly	हर महीने
-Let Dinacharya Minimalist Launcher run in the background	Dinacharya Minimalist Launcher को बैकग्राउंड में चलने दें
-So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	अलार्म कभी देर से न बजें, इसके लिए Dinacharya Minimalist Launcher की बैटरी खपत को “बिना पाबंदी” पर सेट करें (कुछ फ़ोन में “ऑप्टिमाइज़ न करें” या “कोई पाबंदी नहीं” लिखा होता है)।\n\n1. नीचे “ऐप की जानकारी खोलें” पर टैप करें।\n2. बैटरी (या “ऐप की बैटरी खपत”) पर टैप करें।\n3. “बिना पाबंदी” चुनें।\n\nAndroid की आम बैटरी सूची में Dinacharya Minimalist Launcher तब तक नहीं दिखता जब तक आप उसका फ़िल्टर “सभी ऐप्स” पर न कर लें।
+Let Dinacharya run in the background	Dinacharya को बैकग्राउंड में चलने दें
+So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	अलार्म कभी देर से न बजें, इसके लिए Dinacharya: Focus Launcher की बैटरी खपत को “बिना पाबंदी” पर सेट करें (कुछ फ़ोन में “ऑप्टिमाइज़ न करें” या “कोई पाबंदी नहीं” लिखा होता है)।\n\n1. नीचे “ऐप की जानकारी खोलें” पर टैप करें।\n2. बैटरी (या “ऐप की बैटरी खपत”) पर टैप करें।\n3. “बिना पाबंदी” चुनें।\n\nAndroid की आम बैटरी सूची में Dinacharya: Focus Launcher तब तक नहीं दिखता जब तक आप उसका फ़िल्टर “सभी ऐप्स” पर न कर लें।
 Open app info	ऐप की जानकारी खोलें
 Battery list	बैटरी सूची
-Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	फ़िल्टर को “सभी ऐप्स” पर करें, फिर Dinacharya Minimalist Launcher ढूँढें।
+Switch the filter to All apps, then find Dinacharya: Focus Launcher.	फ़िल्टर को “सभी ऐप्स” पर करें, फिर Dinacharya: Focus Launcher ढूँढें।
 Not signed in to Google.	Google में साइन इन नहीं है।
 Could not reach Google Drive{1}	Google ड्राइव तक नहीं पहुँच सके{1}
 Backup failed: {1}	बैकअप विफल: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	\n\nAndroid 
 Test alarm set	टेस्ट अलार्म सेट हो गया
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	यह 10 सेकंड में बजेगा। इसे असली रूप में आज़माने के लिए अभी पावर बटन दबाकर फ़ोन लॉक कर लें।{1}
 Could not open that screen	वह स्क्रीन नहीं खुल सकी
-Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	सेटिंग्स, ऐप्स, Dinacharya Minimalist Launcher, अलार्म और रिमाइंडर खोलें
-Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	सेटिंग्स, ऐप्स, Dinacharya Minimalist Launcher, सूचनाएँ खोलें
-Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	सेटिंग्स, ऐप्स, Dinacharya Minimalist Launcher खोलें, और फ़ुल-स्क्रीन सूचनाओं की अनुमति दें
+Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	सेटिंग्स, ऐप्स, Dinacharya: Focus Launcher, अलार्म और रिमाइंडर खोलें
+Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	सेटिंग्स, ऐप्स, Dinacharya: Focus Launcher, सूचनाएँ खोलें
+Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	सेटिंग्स, ऐप्स, Dinacharya: Focus Launcher खोलें, और फ़ुल-स्क्रीन सूचनाओं की अनुमति दें
 Choose Alerting, and allow pop-up on screen.	“अलर्ट” चुनें, और स्क्रीन पर पॉप-अप की अनुमति दें।
 Alarms are off, so nothing is set in Android.	अलार्म बंद हैं, इसलिए Android में कुछ भी सेट नहीं है।
 Set in Android for {1}	Android में {1} के लिए सेट है
@@ -388,7 +388,7 @@ Go back	वापस जाएँ
 Open anyway	फिर भी खोलें
 Opening the lock screen…	लॉक स्क्रीन खुल रही है…
 This lock is strict. There is no way past it until it ends.	यह लॉक सख़्त है। खत्म होने तक इससे आगे जाने का कोई रास्ता नहीं।
-To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	इस लॉक को तोड़ने के लिए ऐप को Dinacharya Minimalist Launcher की होम स्क्रीन से खोलें।
+To break this lock, open the app from the Dinacharya home screen.	इस लॉक को तोड़ने के लिए ऐप को Dinacharya की होम स्क्रीन से खोलें।
 You can open it in {1} s	आप इसे {1} सेकंड में खोल सकते हैं
 You can open it now.	अब आप इसे खोल सकते हैं।
 Your home screen	आपकी होम स्क्रीन
@@ -422,14 +422,14 @@ Every slot has its alarm off.	हर स्लॉट की घंटी बं�
 Test	टेस्ट
 Tip: allow background use so alarms are never late. Tap to open.	सुझाव: बैकग्राउंड इस्तेमाल की अनुमति दें ताकि अलार्म कभी देर से न बजें। खोलने के लिए टैप करें।
 Today's goals	आज के लक्ष्य
-Dinacharya Minimalist Launcher closed unexpectedly last time	पिछली बार Dinacharya Minimalist Launcher अचानक बंद हो गया था
+Dinacharya closed unexpectedly last time	पिछली बार Dinacharya अचानक बंद हो गया था
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	इसके लिए खेद है। “विवरण कॉपी करें” पर टैप करें और डेवलपर को भेजें ताकि इसे ठीक किया जा सके।
 Copy details	विवरण कॉपी करें
 Dismiss	खारिज करें
 Dinacharya problem report	Dinacharya समस्या रिपोर्ट
 Details copied	विवरण कॉपी हो गया
-Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher अब आपका होम ऐप नहीं है
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	अब होम बटन किसी दूसरे लॉन्चर को खोलता है। ऐसा अपडेट या दोबारा इंस्टॉल के बाद होता है, या जब कोई दूसरा होम ऐप चुना जाए। Dinacharya Minimalist Launcher को फिर से अपना होम ऐप बनाएँ?
+Dinacharya is not your home app any more	Dinacharya अब आपका होम ऐप नहीं है
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya your home app again?	अब होम बटन किसी दूसरे लॉन्चर को खोलता है। ऐसा अपडेट या दोबारा इंस्टॉल के बाद होता है, या जब कोई दूसरा होम ऐप चुना जाए। Dinacharya को फिर से अपना होम ऐप बनाएँ?
 Make it my home app	इसे मेरा होम ऐप बनाएँ
 Stop asking	दोबारा न पूछें
 Open Settings, then Apps, Default apps, Home app	सेटिंग्स, फिर ऐप्स, डिफ़ॉल्ट ऐप्स, होम ऐप खोलें
@@ -473,7 +473,7 @@ Could not open the app info.	ऐप की जानकारी नहीं �
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	होम स्क्रीन शुरू नहीं हो सकी।\nआपके ऐप्स ठीक हैं। फिर कोशिश करें, या कोई दूसरा होम ऐप चुनें।
 Try again	फिर कोशिश करें
 Change home app	होम ऐप बदलें
-Open Dinacharya Minimalist Launcher	Dinacharya Minimalist Launcher खोलें
+Open Dinacharya	Dinacharya खोलें
 Auto	ऑटो
 Dark	डार्क
 Light	लाइट
@@ -487,12 +487,12 @@ Nothing	कुछ नहीं
 Change	बदलें
 Home app	होम ऐप
 A calmer home screen	ज़्यादा शांत होम स्क्रीन
-Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher आपका होम ऐप है
+Dinacharya is your home app	Dinacharya आपका होम ऐप है
 Not your home app yet	अभी आपका होम ऐप नहीं है
 Pressing Home shows this screen.	होम दबाने पर यही स्क्रीन दिखती है।
 Press Try it to look first.	पहले देखने के लिए “अभी आज़माएँ” दबाएँ।
 Set	सेट करें
-The Dinacharya Minimalist Launcher wallpaper is on	Dinacharya Minimalist Launcher वॉलपेपर चालू है
+The Dinacharya wallpaper is on	Dinacharya वॉलपेपर चालू है
 Only the lock screen has it	सिर्फ़ लॉक स्क्रीन पर है
 Wallpaper not in place yet	वॉलपेपर अभी लगा नहीं है
 Your day shows on the home screen, lock screen and recent apps.	आपका दिन होम स्क्रीन, लॉक स्क्रीन और हाल के ऐप्स में दिखता है।
@@ -543,7 +543,7 @@ Lock apps for a time	ऐप्स को कुछ समय के लिए �
 Add a locked group	लॉक किया समूह जोड़ें
 More than one lock	एक से ज़्यादा लॉक
 Hold locks and pauses everywhere	लॉक और विराम हर जगह लागू रखें
-Lets Dinacharya Minimalist Launcher see which app is in front	Dinacharya Minimalist Launcher को देखने देता है कि कौन सा ऐप सामने है
+Lets Dinacharya see which app is in front	Dinacharya को देखने देता है कि कौन सा ऐप सामने है
 Display over other apps	दूसरे ऐप्स के ऊपर दिखाएँ
 Lets the lock screen appear over an app	लॉक स्क्रीन को किसी ऐप के ऊपर आने देता है
 Hidden apps	छिपाए गए ऐप्स
@@ -583,7 +583,7 @@ Home	होम
 Routine	दिनचर्या
 You’re all set	सब तैयार है
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	अपना दिन देखने के लिए होम बटन दबाएँ। बाकी सब कुछ यहाँ डैशबोर्ड में है: आपकी दिनचर्या, इनसाइट्स, बैकअप और सेटिंग्स।
-One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	एक कदम और: Dinacharya Minimalist Launcher को अपना होम ऐप बनाएँ, ताकि होम दबाने पर आपका दिन ही दिखे। बाकी सब कुछ यहाँ डैशबोर्ड में है: आपकी दिनचर्या, इनसाइट्स, बैकअप और सेटिंग्स।
+One more step: make Dinacharya your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	एक कदम और: Dinacharya को अपना होम ऐप बनाएँ, ताकि होम दबाने पर आपका दिन ही दिखे। बाकी सब कुछ यहाँ डैशबोर्ड में है: आपकी दिनचर्या, इनसाइट्स, बैकअप और सेटिंग्स।
 Stay here	यहीं रहें
 Go to my home screen	मेरी होम स्क्रीन पर जाएँ
 Your video pass has ended	आपका वीडियो पास खत्म हो गया है
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	धूसर दिख रहा है 
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	फ़ोन को ऐप सुला देने से रोकता है। ऐप की जानकारी वाले पेज पर बैटरी को “अप्रतिबंधित” करें।
 Open Android’s battery list	Android की बैटरी सूची खोलें
 Your phone's maker stops apps in the background unless you allow it.	आपके फ़ोन का निर्माता, जब तक आप अनुमति न दें, बैकग्राउंड में ऐप्स रोक देता है।
-Make Dinacharya Minimalist Launcher your home app	Dinacharya Minimalist Launcher को अपना होम ऐप बनाएँ
+Make Dinacharya your home app	Dinacharya को अपना होम ऐप बनाएँ
 Pressing Home shows your day.	होम दबाने पर आपका दिन दिखता है।
-Put the Dinacharya Minimalist Launcher wallpaper in place	Dinacharya Minimalist Launcher वॉलपेपर लगाएँ
+Put the Dinacharya wallpaper in place	Dinacharya वॉलपेपर लगाएँ
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	अभी सिर्फ़ लॉक स्क्रीन पर है। Android के प्रीव्यू में होम स्क्रीन (या दोनों) चुनें।
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	आपका दिन लॉक स्क्रीन और हाल के ऐप्स में दिखाता है। Android एक बार पुष्टि करने को कहता है।
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	Google की साइन-इन स्क्रीन बिना खाते के बंद हो गई। अगर आपने इसे खुद बंद नहीं किया, तो Google अभी इस ऐप को स्वीकार नहीं कर रहा। इस ऐप को अपनी Google Cloud सेटिंग्स से मिलाने के लिए “सेटअप जाँचें” दबाएँ।
@@ -764,7 +764,7 @@ That report is no longer on the phone	वह रिपोर्ट अब फ़
 In your Google Drive backup.	आपके Google Drive बैकअप में।
 Goes into your Google Drive backup next time it runs.	अगली बार बैकअप चलने पर आपके Google Drive बैकअप में जाएगी।
 Tip: sign in under Backup to keep every day in your Google Drive.	सुझाव: हर दिन को अपने Google Drive में रखने के लिए बैकअप में साइन इन करें।
-Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	आपके फ़ोन पर Dinacharya Minimalist Launcher द्वारा बनाया गया  ·  पृष्ठ {1}/{2}
+Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	आपके फ़ोन पर Dinacharya: Focus Launcher द्वारा बनाया गया  ·  पृष्ठ {1}/{2}
 Time by activity type, so far	अब तक गतिविधि के प्रकार के अनुसार समय
 Time by activity type	गतिविधि के प्रकार के अनुसार समय
 Suggestions for tomorrow	कल के लिए सुझाव
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	ध्यान चाहिए: {1
 Days with a score of 70 or more: {1} of {2}.	70 या उससे ज़्यादा स्कोर वाले दिन: {2} में से {1}।
 Habits appear after a few answered days.	कुछ दिन जवाब देने के बाद आदतें दिखने लगती हैं।
 Suggestions	सुझाव
-Open Settings, Apps, Dinacharya Minimalist Launcher	सेटिंग्स, फिर ऐप्स, फिर Dinacharya Minimalist Launcher खोलें
+Open Settings, Apps, Dinacharya: Focus Launcher	सेटिंग्स, फिर ऐप्स, फिर Dinacharya: Focus Launcher खोलें
 Android is holding this setting back	Android यह सेटिंग रोके हुए है
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	जो ऐप Google Play की जगह किसी फ़ाइल से इंस्टॉल हुआ हो, उसके कुछ स्विच Android लॉक कर देता है। यह एक बार का अनलॉक है:\n\n1. नीचे “ऐप की जानकारी खोलें” दबाएँ।\n2. ऊपर दाईं ओर ⋮ मेन्यू दबाएँ।\n3. “प्रतिबंधित सेटिंग की अनुमति दें” चुनें और अपने PIN या फ़िंगरप्रिंट से पुष्टि करें।\n4. वापस जाएँ और उपयोग की पहुँच चालू करें।\n\nअगर ⋮ में अभी यह विकल्प नहीं दिखता, तो पहले उपयोग की पहुँच एक बार चालू करने की कोशिश करें: तब Android इसे दिखाता है।
 Teal	टील
@@ -1009,7 +1009,7 @@ Space at bottom	नीचे की जगह
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	अगर आपकी लॉक स्क्रीन पर बड़ी घड़ी दिखती है तो ऊपर की जगह बढ़ाएँ, और ऐप डॉक के लिए नीचे की जगह।
 The {1} colours	{1} रंग
 Phone use is read on this phone only. Nothing is sent anywhere.	स्क्रीन टाइम केवल इसी फ़ोन पर पढ़ा जाता है। कुछ भी कहीं नहीं भेजा जाता।
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	स्क्रीन टाइम दिखाने के लिए Android को आपकी अनुमति चाहिए। बटन दबाएँ, सूची में Dinacharya Minimalist Launcher खोजें और उसे चालू करें।
+To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	स्क्रीन टाइम दिखाने के लिए Android को आपकी अनुमति चाहिए। बटन दबाएँ, सूची में Dinacharya: Focus Launcher खोजें और उसे चालू करें।
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	ऐप का साथ देने के लिए धन्यवाद।
 This phone	यह फ़ोन
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	अलार्म वाला स
 Rings at the exact minute a slot starts.	स्लॉट शुरू होने के ठीक उसी मिनट पर बजता है।
 Keeps alarms and backups on time on phones that stop apps.	जो फ़ोन ऐप्स को रोक देते हैं उन पर अलार्म और बैकअप समय पर रखता है।
 {1} Not allowed yet.	{1} अभी अनुमति नहीं है।
-Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	फ़ोन की सेटिंग्स खोलें, फिर ऐप्स, Dinacharya Minimalist Launcher
+Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	फ़ोन की सेटिंग्स खोलें, फिर ऐप्स, Dinacharya: Focus Launcher
 Help	मदद
 Quick guide	त्वरित गाइड
-Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher आपकी होम स्क्रीन है: उस पर कोई ऐप नहीं, बस आपका दिन, और जिस स्लॉट में आप हैं वह हाइलाइट रहता है। डैशबोर्ड खोलने के लिए अपने दिन पर टैप करें, सभी ऐप्स के लिए ऊपर स्वाइप करें, सूचनाओं के लिए नीचे, और इसकी सेटिंग्स के लिए दबाकर रखें। सेटिंग्स > होम स्क्रीन में बाकी सब है, और टूर देखें में सब कुछ दिखता है।
+Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya आपकी होम स्क्रीन है: उस पर कोई ऐप नहीं, बस आपका दिन, और जिस स्लॉट में आप हैं वह हाइलाइट रहता है। डैशबोर्ड खोलने के लिए अपने दिन पर टैप करें, सभी ऐप्स के लिए ऊपर स्वाइप करें, सूचनाओं के लिए नीचे, और इसकी सेटिंग्स के लिए दबाकर रखें। सेटिंग्स > होम स्क्रीन में बाकी सब है, और टूर देखें में सब कुछ दिखता है।
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	शुरू होने का समय चुनें; हर स्लॉट उसके साथ चलता है। स्लॉट को हिलाने के लिए ≡ खींचें, हटाने के लिए बाईं ओर स्वाइप करें, और नीचे नया जोड़ने के लिए दाईं ओर स्वाइप करें। नोट, डुप्लिकेट और अन्य विकल्पों के लिए स्लॉट पर ⋮ दबाएँ।
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	दिनचर्या टैब पर एक और दिनचर्या जोड़ें और उन दिनों पर टैप करें जिन पर वह चलेगी। अलार्म, होम स्क्रीन और रिपोर्ट हर दिन सही दिनचर्या का पालन करते हैं।
 Weekdays and weekends	कार्यदिवस और सप्ताहांत
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	मुफ़्त, और ज़्यादा 
 Your day is the wallpaper	आपका दिन ही वॉलपेपर है
 Last check	आख़िरी जाँच
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	कोई आइकन नहीं, कोई अव्यवस्था नहीं। आपकी पूरी होम स्क्रीन आपका दिन है: समय, तारीख़ और हर स्लॉट, और जिसमें आप हैं वह हाइलाइट है।
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	हर ऐप, आपके दिन की हल्की धुँधली पृष्ठभूमि पर एक सादी सूची में। खोजने के लिए टाइप करें। किसी अक्षर पर जाने के लिए A से Z की पट्टी पर सरकाएँ। किसी ऐप को दबाकर रखें तो आप विराम जोड़ सकते हैं, उसे छिपा सकते हैं, या उसकी जानकारी खोल सकते हैं। Dinacharya Minimalist Launcher भी सूची में है: डैशबोर्ड के लिए उस पर टैप करें।
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	हर ऐप, आपके दिन की हल्की धुँधली पृष्ठभूमि पर एक सादी सूची में। खोजने के लिए टाइप करें। किसी अक्षर पर जाने के लिए A से Z की पट्टी पर सरकाएँ। किसी ऐप को दबाकर रखें तो आप विराम जोड़ सकते हैं, उसे छिपा सकते हैं, या उसकी जानकारी खोल सकते हैं। Dinacharya: Focus Launcher भी सूची में है: डैशबोर्ड के लिए उस पर टैप करें।
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	डैशबोर्ड खोलने के लिए अपने दिन पर टैप करें। सूचनाओं के लिए नीचे स्वाइप करें। कैमरे के लिए बाएँ और फ़ोन के लिए दाएँ स्वाइप करें: दोनों को आप किसी भी ऐप में बदल सकते हैं। सेटिंग्स के लिए कहीं भी दबाकर रखें।
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	अपने जागने का समय तय करें और दिन को स्लॉट में ढालें: पढ़ाई, विश्राम, भोजन और बहुत कुछ। कार्यदिवसों के लिए एक दिनचर्या रखें और सप्ताहांत या परीक्षा के दिनों के लिए दूसरी। उन्हें बदलने के लिए डैशबोर्ड खोलें।
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	हर स्लॉट शुरू होने पर बज सकता है और एक सवाल पूछ सकता है: जारी रखें, या योजना बदलें? सोने के समय यह पूछता है कि आप कब सोए, और अगर आपको और समय चाहिए तो बताता है कि नींद में इसकी क्या कीमत लगेगी। सवाल अपने आप आता है, और फ़ोन जगाने या होम स्क्रीन पर लौटने पर फिर आता है।
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	जो ऐप्स आपका समय खाते हैं उन्हें अपने चुने हुए घंटों के लिए बंद करें: हर दिन या कुछ दिन, या बस अगले एक घंटे के लिए। लॉक किया हुआ ऐप सूची में धूसर दिखता है, और लॉक स्क्रीन बताती है कि वह कब फिर खुलेगा। आप आधे मिनट रुककर और एक वाक्य टाइप करके लॉक तोड़ सकते हैं। मुफ़्त: दो ऐप्स लॉक करें। Pro: ऐप्स के समूह, जितने चाहें उतने लॉक, और सख़्त लॉक जो तोड़े नहीं जा सकते। इसे होम सेटिंग्स में सेट करें।
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	हर दिन का स्कोर, घंटे और ऐप के हिसाब से फ़ोन का समय, स्ट्रीक वाले लक्ष्य, और सीधे-सादे सुझाव। आज और पिछले तीन दिन मुफ़्त हैं, और हर एक को PDF के रूप में सहेजा जा सकता है। Pro में हर सहेजा हुआ दिन और साप्ताहिक दृश्य जुड़ता है।
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	अपने Drive में निजी जगह पर बैकअप लेने के लिए Google से साइन इन करें, और नए फ़ोन पर रीस्टोर करें। होम सेटिंग्स, आपकी दिनचर्याएँ और आपकी रिपोर्ट सब उसमें हैं।
-The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Dinacharya Minimalist Launcher का लाइव वॉलपेपर समय, तारीख़ और आपके दिन का हर स्लॉट दिखाता है, जिसमें आप जिस स्लॉट में हैं वह हाइलाइट होता है, और खुद को अपडेट रखता है। यह होम स्क्रीन के साथ आता है: Dinacharya Minimalist Launcher Android से इसे लगाने को कहता है और आप एक बार पुष्टि करते हैं, इसलिए यह आपकी लॉक स्क्रीन और हाल के ऐप्स में भी दिखता है।
+The Dinacharya live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Dinacharya का लाइव वॉलपेपर समय, तारीख़ और आपके दिन का हर स्लॉट दिखाता है, जिसमें आप जिस स्लॉट में हैं वह हाइलाइट होता है, और खुद को अपडेट रखता है। यह होम स्क्रीन के साथ आता है: Dinacharya Android से इसे लगाने को कहता है और आप एक बार पुष्टि करते हैं, इसलिए यह आपकी लॉक स्क्रीन और हाल के ऐप्स में भी दिखता है।
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	सेटअप में जो कुछ अभी बाकी है वह यहाँ सूचीबद्ध है। आप अभी इसे छोड़ सकते हैं और सेटिंग्स से लौट सकते हैं।
 Skip	छोड़ें
 Next	आगे
@@ -1190,7 +1190,7 @@ Stop here	यहीं रुकें
 It could not be opened. Please try again.	यह खोला नहीं जा सका। कृपया फिर कोशिश करें।
 Thank you for watching.\n{1}	देखने के लिए धन्यवाद।\n{1}
 This phone has no live wallpaper screen	इस फ़ोन में लाइव वॉलपेपर की स्क्रीन नहीं है
-Welcome to Dinacharya Minimalist Launcher	Dinacharya Minimalist Launcher में आपका स्वागत है
+Welcome to Dinacharya	Dinacharya में आपका स्वागत है
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	आपकी रोज़ की दिनचर्या से बनी एक शांत होम स्क्रीन: आपका पूरा दिन, लाइव, और कुछ और नहीं। अलार्म जो पूछते हैं, भटकाने वाले ऐप्स के लिए विराम या लॉक, और हर दिन कैसा गया इसकी रिपोर्ट।
 Get started	शुरू करें
 It takes about a minute. Every step can be skipped.	इसमें करीब एक मिनट लगता है। हर कदम छोड़ा जा सकता है।
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	या कुछ समय के लिए इनमें से कुछ खोलने के लिए छोटे वीडियो देखें: 1 वीडियो इनमें से सिर्फ़ एक को एक दिन के लिए खोलता है, 2 वीडियो 3 दिन के लिए, 3 वीडियो उस पूरे समूह को जिसमें वह है।
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	जहाँ भी “Pro का हिस्सा” दिखे या Pro स्क्रीन पर, “वीडियो देखें” पर टैप करें।
 What you set up with it goes back to the free version when the time is up.	इससे आपने जो सेट किया है, समय पूरा होने पर वह मुफ़्त संस्करण में लौट जाता है।
-Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher देखता है कि आपने कौन-से ऐप्स कितनी देर इस्तेमाल किए, ताकि वह होम स्क्रीन और आपकी रिपोर्ट में फ़ोन का समय दिखा सके, और होम स्क्रीन पर आपकी तय की हुई किसी भी दैनिक ऐप सीमा के मिनट गिन सके।
+Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya देखता है कि आपने कौन-से ऐप्स कितनी देर इस्तेमाल किए, ताकि वह होम स्क्रीन और आपकी रिपोर्ट में फ़ोन का समय दिखा सके, और होम स्क्रीन पर आपकी तय की हुई किसी भी दैनिक ऐप सीमा के मिनट गिन सके।
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	यह केवल इसी फ़ोन पर पढ़ा जाता है। यह डेवलपर या किसी और को नहीं भेजा जाता। अगर आप Google Drive बैकअप चालू करते हैं, तो आपकी सहेजी गई रिपोर्ट (सबसे ज़्यादा इस्तेमाल हुए ऐप्स के नामों सहित) आपके अपने Drive की निजी जगह में जाती हैं, और कहीं नहीं।
-Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	इसके बाद Android की सेटिंग्स खुलेंगी। सूची में Dinacharya Minimalist Launcher खोजें और उसे चालू करें। आप उसे वहाँ कभी भी बंद कर सकते हैं।
+Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	इसके बाद Android की सेटिंग्स खुलेंगी। सूची में Dinacharya: Focus Launcher खोजें और उसे चालू करें। आप उसे वहाँ कभी भी बंद कर सकते हैं।
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	अगर स्विच धूसर है (“Restricted setting”), तो एक बार की अनुमति के लिए “धूसर दिख रहा है?” पर टैप करें।
 {1} is open now.	{1} अब खुला है।
 Watch one more video to keep {1} open for 3 days.	{1} को 3 दिन खुला रखने के लिए एक और वीडियो देखें।
@@ -1588,7 +1588,6 @@ This evening, {1}	आज शाम, {1}
 Take the rest of today off?	आज का बाकी दिन छुट्टी लें?
 Take it off	छुट्टी लें
 Could not take the rest of today off	छुट्टी नहीं ली जा सकी
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	आज की छुट्टी है, इसलिए जब तक आप दिन फिर से प्लान नहीं करते, कोई अलार्म नहीं बजेगा। अभी प्लान करें, बाद में करें या रहने दें?
 In 1 hour	1 घंटे में
 Ask me again	मुझसे फिर पूछें
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” {2} पर खत्म होना था। इसे अभी पूरा करें तो “{3}” जल्दी शुरू हो जाएगा। वह फिर भी {4} पर ही खत्म होगा, इसलिए उसे बचा हुआ समय मिलेगा।
@@ -2027,18 +2026,18 @@ An app can still be opened from Recents or App info.	ऐप अब भी हा
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Android जो अनुमति माँगता है, उसे दें, तो ऐप चाहे जहाँ से खोला जाए, लॉक लागू रहेगा।
 Hold them everywhere	इन्हें हर जगह लागू करें
 Allow display over other apps?	दूसरे ऐप्स के ऊपर दिखाने की अनुमति दें?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	हाल के ऐप्स, ऐप की जानकारी या किसी सूचना से ऐप खुलने पर भी लॉक लागू रखने के लिए उस ऐप के सामने Dinacharya Minimalist Launcher की लॉक स्क्रीन दिखाई जाती है।
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app.	हाल के ऐप्स, ऐप की जानकारी या किसी सूचना से ऐप खुलने पर भी लॉक लागू रखने के लिए उस ऐप के सामने Dinacharya की लॉक स्क्रीन दिखाई जाती है।
 Android asks you to allow this.	Android इसके लिए आपसे अनुमति माँगता है।
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	हाल के ऐप्स, ऐप की जानकारी या किसी सूचना से ऐप खुलने पर भी लॉक लागू रखने के लिए यह देखना भी ज़रूरी है कि कौन-सा ऐप सामने है।
 Only the name of that app is compared with your own list of locked apps.	सिर्फ़ उस ऐप के नाम का मिलान आपकी अपनी लॉक किए ऐप्स की सूची से किया जाता है।
 Nothing is saved or sent.	कुछ भी सहेजा या भेजा नहीं जाता।
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	जो लॉक सिर्फ़ इसी होम स्क्रीन से ऐप खोलने पर काम करता है, उसे चकमा देना आसान है: बस ऐप को हाल के ऐप्स या ऐप की जानकारी से खोल लें।
-With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	स्ट्रॉन्ग लॉक चालू होने पर Dinacharya Minimalist Launcher हाल के ऐप्स, ऐप की जानकारी, सूचना, विजेट या किसी दूसरे होम ऐप से खुले ऐप को भी रोकता है, और उस ऐप को भी जो लॉक शुरू होते समय पहले से खुला हो।
+With the strong lock on, Dinacharya also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	स्ट्रॉन्ग लॉक चालू होने पर Dinacharya हाल के ऐप्स, ऐप की जानकारी, सूचना, विजेट या किसी दूसरे होम ऐप से खुले ऐप को भी रोकता है, और उस ऐप को भी जो लॉक शुरू होते समय पहले से खुला हो।
 It starts by itself as soon as something is locked or paused.	कुछ भी लॉक या विराम पर होते ही यह अपने-आप शुरू हो जाता है।
 The phone, Settings, the keyboard and system screens are never blocked.	फ़ोन, सेटिंग्स, कीबोर्ड और सिस्टम स्क्रीन को कभी नहीं रोका जाता।
 It shows a small notification while it runs.	चलते समय यह एक छोटी सूचना दिखाता है।
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	यह इसी फ़ोन पर सिर्फ़ सामने वाले ऐप का नाम देखता है, और कुछ भी सहेजता या भेजता नहीं।
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	अगर आपका फ़ोन बैटरी बचाने के लिए बैकग्राउंड ऐप्स रोक देता है और लॉक लागू होना बंद हो जाता है, तो फ़ोन की बैटरी सेटिंग्स में Dinacharya Minimalist Launcher को बैकग्राउंड में चलने दें।
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya to run in the background in the phone's battery settings.	अगर आपका फ़ोन बैटरी बचाने के लिए बैकग्राउंड ऐप्स रोक देता है और लॉक लागू होना बंद हो जाता है, तो फ़ोन की बैटरी सेटिंग्स में Dinacharya को बैकग्राउंड में चलने दें।
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	स्ट्रॉन्ग लॉक चालू है, इसलिए लॉक हाल के ऐप्स, ऐप की जानकारी, सूचना, विजेट या किसी दूसरे होम ऐप से खुले ऐप को भी रोकता है, और उस ऐप को भी जो लॉक शुरू होते समय खुला हो।
 For now a lock holds only when you open an app from this home screen.	अभी लॉक तभी लागू होता है जब आप ऐप को इसी होम स्क्रीन से खोलते हैं।
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	नीचे स्ट्रॉन्ग लॉक कार्ड में दोनों चीज़ों की अनुमति दें, तो यह हाल के ऐप्स, ऐप की जानकारी, सूचना, विजेट या किसी दूसरे होम ऐप से खुले ऐप को भी रोकेगा, और उस ऐप को भी जो लॉक शुरू होते समय खुला हो।
@@ -2146,7 +2145,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	जब भ
 Holds only when a slot of the types you pick is going on inside the hours you set.	तब ही लागू होता है जब चुने गए प्रकार का स्लॉट आपके तय घंटों के भीतर चल रहा हो।
 Holds at the hours you set, whatever you are doing.	आपके तय घंटों में लागू रहता है, आप कुछ भी कर रहे हों।
 A break, a slot you took off and the time between slots do not count.	ब्रेक, हटाया गया स्लॉट और स्लॉटों के बीच का समय गिना नहीं जाता।
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	पूरी तरह साइलेंट करने या ‘परेशान न करें’ इस्तेमाल करने के लिए Android को इसे बदलने की आपकी अनुमति चाहिए। Dinacharya Minimalist Launcher इसे सिर्फ़ इसी काम के लिए इस्तेमाल करता है और आपकी सूचनाएँ कभी नहीं पढ़ता। अनुमति मिलने तक फ़ोन सिर्फ़ वाइब्रेट करेगा।
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	पूरी तरह साइलेंट करने या ‘परेशान न करें’ इस्तेमाल करने के लिए Android को इसे बदलने की आपकी अनुमति चाहिए। Dinacharya इसे सिर्फ़ इसी काम के लिए इस्तेमाल करता है और आपकी सूचनाएँ कभी नहीं पढ़ता। अनुमति मिलने तक फ़ोन सिर्फ़ वाइब्रेट करेगा।
 During	के दौरान
 or	या
 library mode	लाइब्रेरी मोड
@@ -2377,7 +2376,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	अलार्म जारी है
 Dinacharya is not your home app	Dinacharya अब आपका होम ऐप नहीं है
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	अब होम बटन किसी दूसरे लॉन्चर को खोलता है। ऐसा अपडेट के बाद होता है, या कुछ फ़ोन पर तब, जब ऐप को ऐप जानकारी (Force stop) से बंद किया जाए। एक टैप से Dinacharya वापस आ जाता है।
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	अब होम बटन किसी दूसरे लॉन्चर को खोलता है। ऐसा अपडेट या दोबारा इंस्टॉल के बाद होता है, जब कोई दूसरा होम ऐप चुना जाए, या कुछ फ़ोन पर तब जब ऐप को ऐप जानकारी (Force stop) से बंद किया जाए। Dinacharya Minimalist Launcher को फिर से अपना होम ऐप बनाएँ?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya your home app again?	अब होम बटन किसी दूसरे लॉन्चर को खोलता है। ऐसा अपडेट या दोबारा इंस्टॉल के बाद होता है, जब कोई दूसरा होम ऐप चुना जाए, या कुछ फ़ोन पर तब जब ऐप को ऐप जानकारी (Force stop) से बंद किया जाए। Dinacharya को फिर से अपना होम ऐप बनाएँ?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	कुछ फ़ोन पर ऐप को ऐप जानकारी (Force stop) से बंद करने पर होम बटन फिर से फ़ोन के अपने लॉन्चर पर चला जाता है। Dinacharya को उसके आइकन से खोलें और वापस लाने के लिए Set पर टैप करें।
 +5 min	+5 मिनट
 Stop	रोकें
@@ -2477,7 +2476,7 @@ Free Pro days left: {1}	बचे हुए मुफ़्त Pro दिन: {1
 Could not reach the invite server. Please try again later.	आमंत्रण सर्वर तक नहीं पहुँचा जा सका। कृपया बाद में फिर कोशिश करें।
 That did not work. Please try again.	यह काम नहीं हुआ। कृपया फिर कोशिश करें।
 A friend joined: you earned {1} free Pro days	एक दोस्त जुड़ा: आपको {1} दिन का मुफ़्त Pro मिला
-I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	मेरा दिन Dinacharya Minimalist Launcher से तय होता है। इसे डाउनलोड करें और मेरा कोड {1} डालकर 7 दिन मुफ़्त Pro पाएँ: {2}
+I plan my day with Dinacharya. Get it and use my code {1} for 7 days of free Pro: {2}	मेरा दिन Dinacharya से तय होता है। इसे डाउनलोड करें और मेरा कोड {1} डालकर 7 दिन मुफ़्त Pro पाएँ: {2}
 Share your code. You and your friend get free Pro days	अपना कोड शेयर करें। आपको और आपके दोस्त को मुफ़्त Pro दिन मिलेंगे
 Start from a template	टेम्पलेट से शुरू करें
 Share this routine	यह दिनचर्या शेयर करें
@@ -2488,7 +2487,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	इस्तेमाल करें
 This routine could not be shared	यह दिनचर्या शेयर नहीं हो सकी
 Copy a shared routine message (or your routine from the web app) first	पहले शेयर किया गया दिनचर्या संदेश (या वेब ऐप से अपनी दिनचर्या) कॉपी करें
-My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	मेरी रोज़ की दिनचर्या “{1}”, Dinacharya Minimalist Launcher पर।\nइस्तेमाल करने के लिए: यह पूरा संदेश कॉपी करें, Dinacharya > दिनचर्या > और टूल > दिनचर्या पेस्ट करें खोलें।\n\n{2}\n\nऐप यहाँ से लें: {3}
+My daily routine “{1}” on Dinacharya.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	मेरी रोज़ की दिनचर्या “{1}”, Dinacharya पर।\nइस्तेमाल करने के लिए: यह पूरा संदेश कॉपी करें, Dinacharya > दिनचर्या > और टूल > दिनचर्या पेस्ट करें खोलें।\n\n{2}\n\nऐप यहाँ से लें: {3}
 MY DAY	मेरा दिन
 Plan your day. Free on Google Play.	अपना दिन प्लान करें। Google Play पर मुफ़्त।
 + {1} more	+ {1} और
@@ -2743,3 +2742,928 @@ Check now	अभी जाँचें
 Updates come from Google Play on this phone	इस फ़ोन पर अपडेट Google Play से आते हैं
 You have the latest version	आपके पास नवीनतम संस्करण है
 Update ready. The app restarts to finish it.	अपडेट तैयार है। पूरा करने के लिए ऐप फिर से शुरू होगा।
+Your style	आपकी शैली
+How do you want to use Dinacharya?	आप Dinacharya का उपयोग कैसे करना चाहते हैं?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	एक चुनें। आप कभी भी सेटिंग्स में बदल सकते हैं, और बदलने पर कुछ भी मिटता नहीं है।
+Simple	सरल
+A calm wallpaper and a quiet home screen.	एक शांत वॉलपेपर और शांत होम स्क्रीन।
+Calm wallpapers, free	शांत वॉलपेपर, मुफ़्त
+No schedule, no alarms, no reports	कोई शेड्यूल नहीं, कोई अलार्म नहीं, कोई रिपोर्ट नहीं
+Your day in slots, with alarms that ask.	आपका दिन स्लॉट में, ऐसे अलार्म के साथ जो पूछते हैं।
+Your whole day, live on the home screen	आपका पूरा दिन, होम स्क्रीन पर लाइव
+Alarms that ask what you are doing	अलार्म जो पूछते हैं कि आप क्या कर रहे हैं
+A report on how each day went	हर दिन कैसा रहा, इसकी रिपोर्ट
+Every alarm starts off. Nothing rings until you switch it on.	हर अलार्म बंद से शुरू होता है। जब तक आप चालू न करें, कुछ नहीं बजता।
+Choose a style	शैली चुनें
+Choose a calm wallpaper	एक शांत वॉलपेपर चुनें
+You can change it any time in Settings.	आप इसे कभी भी सेटिंग्स में बदल सकते हैं।
+Use this wallpaper	यह वॉलपेपर इस्तेमाल करें
+Wallpaper changed	वॉलपेपर बदल गया
+Downloading…	डाउनलोड हो रहा है…
+Could not download it. Check your connection and try again.	डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।
+Looking for more wallpapers…	और वॉलपेपर खोजे जा रहे हैं…
+More wallpapers need a connection. These work without one.	और वॉलपेपर के लिए कनेक्शन चाहिए। ये बिना कनेक्शन के भी चलते हैं।
+Soft dawn	हल्की भोर
+Still lake	शांत झील
+Warm dunes	गर्म रेत के टीले
+Misty hills	धुंध भरी पहाड़ियाँ
+Quiet sage	शांत हरा रंग
+Still night	शांत रात
+Your calm home	आपका शांत घर
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	शांत वॉलपेपर वाला एक शांत लॉन्चर। कोई शेड्यूल नहीं, कोई अलार्म नहीं।
+Your day in slots, with alarms that ask and a report on how it went.	आपका दिन स्लॉट में, पूछने वाले अलार्म और दिन कैसा रहा उसकी रिपोर्ट के साथ।
+Change wallpaper	वॉलपेपर बदलें
+Swipe up for all your apps.	सभी ऐप के लिए ऊपर स्वाइप करें।
+Swipe down for your notifications.	सूचनाओं के लिए नीचे स्वाइप करें।
+Tap the time to come back here.	यहाँ वापस आने के लिए समय पर टैप करें।
+The Home button opens another launcher now. One tap puts Dinacharya back.	होम बटन अब दूसरा लॉन्चर खोलता है। एक टैप से Dinacharya वापस आ जाता है।
+One more setting	एक और सेटिंग
+Style	शैली
+Calm wallpapers for your home screen	आपकी होम स्क्रीन के लिए शांत वॉलपेपर
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	एक शांत वॉलपेपर और शांत होम स्क्रीन। अलार्म, स्लॉट और दिन की रिपोर्ट अलग रख दी जाती हैं, मिटाई नहीं जातीं: वापस जाने पर आपकी दिनचर्या वैसी ही मिलेगी जैसी आपने छोड़ी थी।
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	आपका दिन स्लॉट में, पूछने वाले अलार्म और दिन कैसा रहा उसकी रिपोर्ट के साथ। आपकी दिनचर्या वैसी ही है जैसी आपने छोड़ी थी। अलार्म तभी बजते हैं जब आपने उन्हें चालू किया हो।
+Bring back your wallpaper	अपना वॉलपेपर वापस लाएँ
+Set your wallpaper	अपना वॉलपेपर सेट करें
+Minimalist only	सिर्फ़ मिनिमलिस्ट
+Minimalist with routine	दिनचर्या के साथ मिनिमलिस्ट
+Your apps as plain names, no icons	आपके ऐप सादे नामों में, बिना आइकन
+Switch to Minimalist only?	सिर्फ़ मिनिमलिस्ट पर जाएँ?
+Switch to Minimalist with routine?	दिनचर्या के साथ मिनिमलिस्ट पर जाएँ?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	एक सख़्त स्लॉट या मॉन्क मोड चालू है। उसके खत्म होने पर आप “सिर्फ़ मिनिमलिस्ट” पर जा सकते हैं।
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	जब तक आप दिन की योजना फिर से नहीं बनाते, कोई अलार्म नहीं बजेगा और होम स्क्रीन मिनिमलिस्ट रहेगी। योजना अभी बनाएँ, बाद में, या रहने दें?
+Enjoy your day off. Your routine and alarms are back tomorrow.	छुट्टी का आनंद लें। आपकी दिनचर्या और अलार्म कल लौट आएँगे।
+Tap a name to open the app. Hold it to change or rename it.	ऐप खोलने के लिए नाम पर टैप करें। बदलने या नाम बदलने के लिए उसे दबाकर रखें।
+Hold an empty place for the launcher settings.	लॉन्चर सेटिंग्स के लिए खाली जगह को दबाकर रखें।
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	आपके ऐप शांत वॉलपेपर पर सादे नामों में हैं। हर ऐप के लिए ऊपर स्वाइप करें।
+Home screen apps	होम स्क्रीन के ऐप
+The names on your home screen	आपकी होम स्क्रीन पर दिखने वाले नाम
+Shown on your home screen on a day off	छुट्टी के दिन आपकी होम स्क्रीन पर दिखते हैं
+Number of apps	ऐप की संख्या
+Position	स्थिति
+Left	बाएँ
+Centre	बीच में
+Right	दाएँ
+On the home screen, hold a name to change or rename it.	होम स्क्रीन पर, बदलने या नाम बदलने के लिए नाम को दबाकर रखें।
+Choose an app	ऐप चुनें
+Change app	ऐप बदलें
+Leave it empty to use the app’s own name.	ऐप का अपना नाम रखने के लिए इसे खाली छोड़ दें।
+Choose your look	अपना रूप चुनें
+Sunrise	सूर्योदय
+Clean	सादा
+Twilight	गोधूलि
+Your day as a sun crossing the sky	आपका दिन, आसमान पार करते सूरज जैसा
+Plain and clear, like a calendar	सीधा और साफ़, कैलेंडर जैसा
+Quiet teal light with a large clock	शांत हरी-नीली रोशनी और बड़ी घड़ी
+The next theme	अगली थीम
+The theme before	पिछली थीम
+New themes	नई थीम
+See the themes	थीम देखें
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya का नया डिज़ाइन तीन थीम में आया है: सूर्योदय, सादा और गोधूलि। ये पुराने रंगों और पृष्ठभूमियों की जगह लेती हैं। आप गोधूलि पर हैं, और यह आपके लिए मुफ़्त रहेगी।
+Text size and the keyboard in the list of all apps	सभी ऐप की सूची में अक्षरों का आकार और कीबोर्ड
+Live preview	लाइव झलक
+Day score	दिन का स्कोर
+Wake {1}	जागना {1}
+Bed {1}	सोना {1}
+End {1}	समाप्त {1}
+Bed	सोना
+End	समाप्त
+Use Sunrise	सूर्योदय इस्तेमाल करें
+The Sunrise theme	सूर्योदय थीम
+Use Clean	सादा इस्तेमाल करें
+The Clean theme	सादा थीम
+Get Pro to use Clean	सादा के लिए Pro लें
+Use Twilight	गोधूलि इस्तेमाल करें
+The Twilight theme	गोधूलि थीम
+Get Pro to use Twilight	गोधूलि के लिए Pro लें
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	मुफ़्त: होम स्क्रीन, अलार्म, करने की सूचियाँ, आज की रिपोर्ट, विराम वाला एक ऐप और लॉक वाला एक ऐप। {1}इसमें अपनी करने की सूची वाले लक्ष्य, हर सहेजा गया दिन और गहरा विश्लेषण, ज़्यादा विराम और लॉक, ज़्यादा दिनचर्याएँ, हर थीम और कोई विज्ञापन नहीं जुड़ते हैं।{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	तीन थीम में से एक चुनें, हर एक लाइट, डार्क या ऑटो: सूर्योदय मुफ़्त है, और Pro में सादा और गोधूलि भी मिलती हैं। आप घड़ी, फ़ोन का समय और दूरी भी बदल सकते हैं। ऐप अंग्रेज़ी, हिन्दी, मराठी, गुजराती, बांग्ला, तमिल, तेलुगु, फ़्रेंच, इतालवी, रूसी, जर्मन, स्पेनिश, इंडोनेशियाई, पुर्तगाली और अरबी में चलता है। इसे सेट करें: सेटिंग्स > थीम, और सेटिंग्स > भाषा।
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	मुफ़्त में होम स्क्रीन, अलार्म, करने की सूचियाँ, आज की रिपोर्ट, एक रोका हुआ ऐप और एक लॉक किया ऐप मिलता है, और डैशबोर्ड की कुछ स्क्रीन पर एक छोटा विज्ञापन होता है। Pro विज्ञापन हटाता है और लक्ष्य, हर सहेजा हुआ दिन, ज़्यादा विराम और लॉक, अतिरिक्त दिनचर्याएँ और सभी थीम खोल देता है। जब यह उपलब्ध हो, तो पहले Pro आज़मा सकते हैं: कुछ छोटे वीडियो देखें और एक दिन के लिए Pro की हर चीज़ खुल जाती है। सेट करने के लिए: सेटिंग्स के ऊपर का Pro कार्ड।
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	तीन थीम में से एक चुनें, हर एक लाइट, डार्क या ऑटो: सूर्योदय मुफ़्त है, और Pro में सादा और गोधूलि भी मिलती हैं। ऐप अंग्रेज़ी, हिन्दी, मराठी, गुजराती, बांग्ला, तमिल, तेलुगु, फ़्रेंच, इतालवी, रूसी, जर्मन, स्पेनिश, इंडोनेशियाई, पुर्तगाली और अरबी में चलता है। लाइब्रेरी मोड और शांत नियम आपके चुने स्लॉट में फ़ोन को चुप रखते हैं। सेटिंग्स > फ़ीचर गाइड हर फ़ीचर और उसे सेट करने का तरीका समझाती है।
+Phone use {1}	फ़ोन का इस्तेमाल {1}
+Strict lock	सख़्त लॉक
+Lock	लॉक
+Mindful pause	सजग विराम
+Phone so far: {1}	अब तक फ़ोन: {1}
+in {1}	{1} में
+{1} total	कुल {1}
+{1} group active	{1} समूह सक्रिय
+{1} groups active	{1} समूह सक्रिय
+Before opening {1}	{1} खोलने से पहले
+Before opening {1} during {2}	{2} के दौरान {1} खोलने से पहले
+Focus and locks	फ़ोकस और लॉक
+Alarms and phone	अलार्म और फ़ोन
+General	सामान्य
+Not set	सेट नहीं है
+Earn Pro	Pro पाएँ
+See Pro ›	Pro देखें ›
+Goals, unlimited locks, themes & no ads	लक्ष्य, असीमित लॉक, थीम और कोई विज्ञापन नहीं
+Shortcuts & app list	शॉर्टकट और ऐप सूची
+Permissions & features	अनुमतियाँ और सुविधाएँ
+Guided walkthrough	चरण-दर-चरण परिचय
+Background	पृष्ठभूमि
+Display	डिस्प्ले
+Sleep screen	नींद स्क्रीन
+Day sky	दिन का आसमान
+Scenic	प्राकृतिक दृश्य
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	शांत गोधूलि, धुंधले काँच पर आपका दिन, और किनारे पर 24 घंटे की रेखा जो दिखाती है कि आप दिन में कहाँ हैं।
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	शांत गोधूलि, जिसमें सूरज दिन भर एक चाप पर चलता है, और उसके नीचे एक रेखा पर आपके स्लॉट।
+A calm sky and hills that follow the sun through your day.	शांत आसमान और पहाड़ियाँ, जो दिन भर सूरज के साथ बदलती हैं।
+Mountains, forest and a lake, with your slots on frosted cards.	पहाड़, जंगल और एक झील, और धुंधले कार्डों पर आपके स्लॉट।
+Your day on a clean, flat design.	साफ़ और सादे डिज़ाइन में आपका दिन।
+Daily Score	दिन का स्कोर
+Silence notifications and lock distracting apps	सूचनाएँ शांत करें और ध्यान भटकाने वाले ऐप लॉक करें
+Silence alerts & lock distracting apps	सूचनाएँ शांत करें और ध्यान भटकाने वाले ऐप लॉक करें
+Change plan for today	आज के लिए योजना बदलें
++ Add task	+ काम जोड़ें
+Swap with which slot?	किस स्लॉट से बदलना है?
+Dashboard	डैशबोर्ड
+Paused	विराम पर
+Search apps...	ऐप खोजें...
+Uninstall	अनइंस्टॉल करें
+App pauses	ऐप विराम
+App list	ऐप सूची
+Shortcut	शॉर्टकट
+Library & Quiet	लाइब्रेरी और शांत
+Library on	लाइब्रेरी चालू
+Active	सक्रिय
+Strict	सख़्त
+None set	कोई सेट नहीं
+None yet	अभी कोई नहीं
+Today's summary	आज का सारांश
+No pauses so far today	आज अब तक कोई विराम नहीं
+Manage boundaries, app limits, and quiet hours	सीमाएँ, ऐप की समय-सीमा और शांत घंटे तय करें
+Went back	वापस लौटे
+Opened anyway	फिर भी खोला
+What is this?	यह क्या है?
++ Lock apps	+ ऐप लॉक करें
+Take a slow breath	एक धीमी साँस लें
+Solve a quick sum	एक छोटा जोड़ हल करें
+Type it to open	खोलने के लिए इसे लिखें
+Say why you are opening it	बताएँ कि इसे क्यों खोल रहे हैं
+Go back to your day	अपने दिन पर लौटें
+Strict locks cannot be broken until the slot ends.	सख़्त लॉक स्लॉट खत्म होने तक नहीं तोड़े जा सकते।
+Google Drive Backup	Google Drive बैकअप
+Back up now	अभी बैकअप लें
+Backup settings	बैकअप सेटिंग्स
+Private app space	ऐप की निजी जगह
+Connected	जुड़ा है
+Last backup	पिछला बैकअप
+Recover your routine, goals, and history	अपनी दिनचर्या, लक्ष्य और इतिहास वापस पाएँ
+Automatic backups run in the background when the phone is online and the battery is not low.	फ़ोन ऑनलाइन हो और बैटरी कम न हो, तो बैकअप अपने आप पृष्ठभूमि में होता है।
+Tap Back up now to make the first one.	पहला बैकअप बनाने के लिए “अभी बैकअप लें” पर टैप करें।
+Unlock your full routine	अपनी पूरी दिनचर्या खोलें
+Zero ads, unlimited routines, strict locks, goals & themes.	कोई विज्ञापन नहीं, असीमित दिनचर्याएँ, सख़्त लॉक, लक्ष्य और थीम।
+Lifetime	आजीवन
+Best value	सबसे अच्छा मूल्य
+Billed monthly · Cancel anytime	हर महीने भुगतान · कभी भी रद्द करें
+One-time payment · Own forever	एक बार भुगतान · हमेशा के लिए आपका
+once	एक बार
+Try Pro free for 24 hours	24 घंटे Pro मुफ़्त आज़माएँ
+Compare Free & Pro	मुफ़्त और Pro की तुलना
+Feature	सुविधा
+Some	कुछ
+See every feature ›	हर सुविधा देखें ›
+Pro feature	Pro सुविधा
+Weekly, monthly and custom trends	साप्ताहिक, मासिक और मनचाही अवधि के रुझान
+No days in this period yet	इस अवधि में अभी कोई दिन नहीं
+The saved days	सहेजे गए दिन
+Kept slots, and slots without an alarm, count as done.	निभाए गए स्लॉट और बिना अलार्म वाले स्लॉट पूरे माने जाते हैं।
+Nothing is counted yet. Time counts as the slots of your plan pass.	अभी कुछ नहीं गिना गया। योजना के स्लॉट बीतने पर समय गिना जाता है।
+No app was used in this slot.	इस स्लॉट में कोई ऐप इस्तेमाल नहीं हुआ।
+Weekday, weekend and one-time routines	कार्यदिवस, सप्ताहांत और एक बार की दिनचर्याएँ
+Based on	किस पर आधारित
+Create routine	दिनचर्या बनाएँ
+Empty day	खाली दिन
+First task	पहला काम
+Repeat on	दोहराने के दिन
+Recurring	बार-बार
+One-time	एक बार
+Schedule	समय-सारणी
+Start of day settings	दिन की शुरुआत की सेटिंग्स
+Wake-up	जागना
+No alert	कोई सूचना नहीं
++ New routine	+ नई दिनचर्या
+Add slots in Routine to plan this day	इस दिन की योजना के लिए दिनचर्या में स्लॉट जोड़ें
+Rest well, the day is done	आराम करें, दिन पूरा हुआ
+Your day has just begun	आपका दिन अभी शुरू हुआ है
+All your apps stay safe — swipe up anytime	आपके सभी ऐप सुरक्षित रहते हैं — कभी भी ऊपर स्वाइप करें
+Your routine stays private on your phone.	आपकी दिनचर्या आपके फ़ोन पर निजी रहती है।
+Switch back to your old home screen anytime.	कभी भी अपनी पुरानी होम स्क्रीन पर लौटें।
+No app clutter. Just your day.	ऐप की भीड़ नहीं। सिर्फ़ आपका दिन।
+Choose what you want	जो चाहिए वह चुनें
+Home screen & wallpaper	होम स्क्रीन और वॉलपेपर
+Pause & lock apps	ऐप पर विराम और लॉक
+Phone use & app limits	फ़ोन का इस्तेमाल और ऐप सीमाएँ
+in {1} min	{1} मिनट में
+Sign in with Google first. Then your backup can be restored here.	पहले Google से साइन इन करें। फिर आपका बैकअप यहाँ रीस्टोर किया जा सकता है।
+Calm wallpapers	शांत वॉलपेपर
+Everything the app does, Free and Pro side by side.	ऐप जो कुछ करता है, Free और Pro साथ-साथ।
+Goes with the theme of the app: Sunrise, Clean or Twilight.	ऐप की थीम के साथ बदलता है: सूर्योदय, सादा या गोधूलि।
+Keeps every alarm silent	हर अलार्म को शांत रखता है
+Keeps every alarm silent, with vibration only	हर अलार्म को शांत रखता है, सिर्फ़ वाइब्रेशन के साथ
+1 activity	1 गतिविधि
+{1} activities	{1} गतिविधियाँ
+Mark the phone use that is not part of a slot's activity	फ़ोन का वह इस्तेमाल चिह्नित करें जो स्लॉट की गतिविधि का हिस्सा नहीं है
+Decide which apps can interrupt your day	तय करें कि कौन-से ऐप आपके दिन में दखल दे सकते हैं
+One tap makes it the screen the Home button opens.	एक टैप से होम बटन यही स्क्रीन खोलेगा।
+The wallpaper is on	वॉलपेपर चालू है
+Try it, change it, or go back to your old one	इसे आज़माएँ, बदलें या अपनी पुरानी स्क्रीन पर लौटें
+What swiping left and right opens	बाएँ और दाएँ स्वाइप करने पर क्या खुलता है
+Apps kept out of the list of all apps	सभी ऐप्स की सूची से बाहर रखे गए ऐप
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	Dinacharya का नया डिज़ाइन तीन थीम में है: सूर्योदय, सादा और गोधूलि। आप गोधूलि पर हैं और यह आपके लिए मुफ़्त रहेगी। आपकी होम स्क्रीन आपका चुना हुआ रूप रखती है; वह थीम के साथ भी चल सकती है।
+Right now	अभी
+Is this the best use of the next few minutes?	क्या अगले कुछ मिनटों का यही सबसे अच्छा इस्तेमाल है?
+Tap a slot for its name, type, length and alarm. Hold it to move it.	नाम, प्रकार, अवधि और अलार्म के लिए स्लॉट पर टैप करें। उसे हिलाने के लिए दबाए रखें।
+Add slot	स्लॉट जोड़ें
+Days of this routine	इस दिनचर्या के दिन
+Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. The day keeps its length: minutes only move from one slot to another.	नाम, प्रकार, अवधि, अलार्म और बाकी चीज़ों के लिए स्लॉट पर टैप करें। हिलाने के लिए दबाए रखकर खींचें। मिटाने के लिए बाएँ और नीचे नया जोड़ने के लिए दाएँ स्वाइप करें। दिन की लंबाई वही रहती है: मिनट सिर्फ़ एक स्लॉट से दूसरे में जाते हैं।
+The alarms on the slots do not ring until you turn them on.	स्लॉट के अलार्म तब तक नहीं बजेंगे जब तक आप उन्हें चालू नहीं करते।
+Alarm when this slot starts	यह स्लॉट शुरू होने पर अलार्म
+A calm wallpaper and a quiet home screen	शांत वॉलपेपर और सादी होम स्क्रीन
+Your day in slots, with alarms that ask	स्लॉट में बँटा आपका दिन, पूछने वाले अलार्म के साथ
+The apps you name on your home screen	वे ऐप जिनके नाम आप होम स्क्रीन पर रखते हैं
+Pauses, locked apps, Library and Quiet mode	पॉज़, लॉक किए ऐप, लाइब्रेरी और शांत मोड
+A short tour with your own screens	आपकी अपनी स्क्रीन के साथ छोटा टूर
+Every feature in a few words	हर सुविधा कुछ शब्दों में
+When something does not work	जब कुछ काम न करे
+By email, straight to the developer	ईमेल से, सीधे डेवलपर को
+On Google Play	Google Play पर
+Version, privacy and credits	वर्शन, गोपनीयता और श्रेय
+Light or night	लाइट या नाइट
+Use its home screen too	इसकी होम स्क्रीन भी इस्तेमाल करें
+Swipe a slot to the right to add one below it. Swipe left to delete it, tap it to rename it.	नीचे नया स्लॉट जोड़ने के लिए स्लॉट को दाएँ स्वाइप करें। मिटाने के लिए बाएँ स्वाइप करें, नाम बदलने के लिए टैप करें।
+Press and hold a slot, then drag it up or down to move it. The times follow.	स्लॉट को दबाए रखें, फिर उसे ऊपर या नीचे खींचकर हिलाएँ। समय अपने-आप बदल जाते हैं।
+Tap a slot to set its alarm: ring, vibrate, a silent notification or nothing. The first one wakes you.	अलार्म सेट करने के लिए स्लॉट पर टैप करें: घंटी, वाइब्रेशन, मौन सूचना या कुछ नहीं। पहला वाला आपको जगाता है।
+All your apps stay safe. Swipe up anytime.	आपके सभी ऐप सुरक्षित रहते हैं। कभी भी ऊपर स्वाइप करें।
+Well done.	बहुत बढ़िया।
+Enter Monk mode	मॉन्क मोड में जाएँ
+so far	अब तक
+1 group	1 समूह
+{1} groups	{1} समूह
+First task {1}	पहला काम {1}
+Wake-up {1} · First task {2} · {3}. {4}	जागना {1} · पहला काम {2} · {3}. {4}
+Appearance	दिखावट
+Theme, light or dark, and your home screen	थीम, लाइट या डार्क, और आपकी होम स्क्रीन
+Light or dark	लाइट या डार्क
+Match my theme	मेरी थीम जैसी
+Recommended	सुझाया गया
+The app and the home screen stay light, day and night.	ऐप और होम स्क्रीन दिन-रात लाइट रहते हैं।
+The app and the home screen stay dark, day and night.	ऐप और होम स्क्रीन दिन-रात डार्क रहते हैं।
+Dark when your phone is dark, and from one hour before bedtime until you wake up. Light the rest of the day.	जब आपका फ़ोन डार्क हो, और सोने के समय से एक घंटा पहले से जागने तक डार्क। बाकी दिन लाइट।
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	तीन थीम में से एक चुनें, हर एक लाइट, डार्क या ऑटो: सूर्योदय मुफ़्त है, और Pro में सादा और गोधूलि भी मिलती हैं। आप घड़ी, फ़ोन का समय और दूरी भी बदल सकते हैं। ऐप अंग्रेज़ी, हिन्दी, मराठी, गुजराती, बांग्ला, तमिल, तेलुगु, फ़्रेंच, इतालवी, रूसी, जर्मन, स्पेनिश, इंडोनेशियाई, पुर्तगाली और अरबी में चलता है। इसे सेट करें: सेटिंग्स > दिखावट, और सेटिंग्स > भाषा।
+On the lock screen	लॉक स्क्रीन पर
+Make room for the phone's clock	फ़ोन की घड़ी के लिए जगह बनाएँ
+While your phone is locked, its own clock stands over your day. The clock and date of Dinacharya are then left out, and your day begins lower.	फ़ोन लॉक होने पर उसकी अपनी घड़ी आपके दिन के ऊपर दिखती है। तब दिनचर्या की घड़ी और तारीख़ छिप जाती हैं और आपका दिन नीचे से शुरू होता है।
+Where your day begins	आपका दिन कहाँ से शुरू हो
+Your lock screen	आपकी लॉक स्क्रीन
+Top space moves the clock and your day down. Bottom space leaves room for the app dock.	ऊपर की जगह घड़ी और आपके दिन को नीचे करती है। नीचे की जगह ऐप डॉक के लिए है।
+Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	आपका दिन सूरज के रास्ते जैसा: चाप पर हर स्लॉट, सूरज वहाँ जहाँ आप अभी हैं, और नीचे आगे क्या है।
+Focused {1}	फ़ोकस {1}
+Day line	दिन की रेखा
+Sun and weather	सूरज और मौसम
+Follow the sun and weather	सूरज और मौसम के साथ चलें
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	आपका वॉलपेपर सूर्योदय से सूर्यास्त और रात तक बदलता है, बाहर के बादलों और बारिश के साथ।
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	मौसम के लिए दिनचर्या को आपकी अनुमानित लोकेशन चाहिए। फ़ोन से बाहर जाने से पहले इसे लगभग 11 किमी तक गोल किया जाता है, सिर्फ़ मौसम जानने के लिए इस्तेमाल होती है और हमारे सर्वर पर नहीं रखी जाती। इसके बिना सूर्योदय और सूर्यास्त अनुमान से होते हैं और मौसम नहीं दिखता।
+Use my approximate location	मेरी अनुमानित लोकेशन इस्तेमाल करें
+Location is switched off on your phone, so there is no weather yet.	आपके फ़ोन पर लोकेशन बंद है, इसलिए अभी मौसम नहीं है।
+Open location settings	लोकेशन सेटिंग खोलें
+The weather has not been fetched yet. It needs the internet.	मौसम अभी नहीं मिला है। इसके लिए इंटरनेट चाहिए।
+Show the weather on the home screen	होम स्क्रीन पर मौसम दिखाएँ
+Weather data: MET Norway, CC BY 4.0, simplified	मौसम डेटा: MET Norway, CC BY 4.0, सरल किया हुआ
+A wallpaper that follows the sky outside	बाहर के आसमान जैसा वॉलपेपर
+Clear sky	साफ़ आसमान
+Partly cloudy	थोड़े बादल
+Cloudy	बादल
+Rain	बारिश
+Heavy rain	तेज़ बारिश
+Thunderstorm	आँधी-तूफ़ान
+Fog	कोहरा
+Snow	बर्फ़
+Looking for your approximate location. This can take a minute.	आपकी अनुमानित लोकेशन ढूँढी जा रही है। इसमें एक मिनट लग सकता है।
+See the weather on your wallpaper	अपने वॉलपेपर पर मौसम देखें
+show the weather	मौसम दिखाना
+Android shows a small box. Tap While using the app.	Android एक छोटा बॉक्स दिखाता है। "ऐप इस्तेमाल करते समय" पर टैप करें।
+The wallpaper you use now stays as it is. Choose another look or a wallpaper that comes with the app to see the sky.	अभी का वॉलपेपर वैसा ही रहता है। आसमान देखने के लिए दूसरा लुक या ऐप के साथ आने वाला वॉलपेपर चुनें।
+It can show the clouds and the rain outside. For that, Dinacharya needs your approximate location, rounded to about 11 km.	यह बाहर के बादल और बारिश दिखा सकता है। इसके लिए दिनचर्या को आपकी अनुमानित लोकेशन चाहिए, लगभग 11 किमी तक गोल की हुई।
+Approximate location	अनुमानित लोकेशन
+The weather on your wallpaper.	आपके वॉलपेपर पर मौसम।
+Your day in slots, with alarms that ask and a report on how it went. A short setup comes next. It asks only for what you choose.	आपका दिन स्लॉट में, पूछने वाले अलार्म और दिन की रिपोर्ट के साथ। आगे एक छोटा सेटअप आएगा। वह सिर्फ़ वही माँगता है जो आप चुनते हैं।
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya का नया डिज़ाइन चार थीम में है: सादा, सूर्योदय, शिखर और गोधूलि। ये पुराने रंगों और पृष्ठभूमियों की जगह लेती हैं। आप गोधूलि पर हैं, और यह आपके लिए मुफ़्त रहेगी।
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	चार थीम में से एक चुनें, हर एक लाइट, डार्क या ऑटो: सादा मुफ़्त है, और Pro में सूर्योदय, शिखर और गोधूलि भी मिलती हैं। आप घड़ी, फ़ोन का समय और दूरी भी बदल सकते हैं। ऐप अंग्रेज़ी, हिन्दी, मराठी, गुजराती, बांग्ला, तमिल, तेलुगु, फ़्रेंच, इतालवी, रूसी, जर्मन, स्पेनिश, इंडोनेशियाई, पुर्तगाली और अरबी में चलता है। इसे सेट करें: सेटिंग्स > थीम, और सेटिंग्स > भाषा।
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	चार थीम में से एक चुनें, हर एक लाइट, डार्क या ऑटो: सादा मुफ़्त है, और Pro में सूर्योदय, शिखर और गोधूलि भी मिलती हैं। ऐप अंग्रेज़ी, हिन्दी, मराठी, गुजराती, बांग्ला, तमिल, तेलुगु, फ़्रेंच, इतालवी, रूसी, जर्मन, स्पेनिश, इंडोनेशियाई, पुर्तगाली और अरबी में चलता है। लाइब्रेरी मोड और शांत नियम आपके चुने स्लॉट में फ़ोन को चुप रखते हैं। सेटिंग्स > फ़ीचर गाइड हर फ़ीचर और उसे सेट करने का तरीका समझाती है।
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	Dinacharya का नया डिज़ाइन चार थीम में है: सादा, सूर्योदय, शिखर और गोधूलि। आप गोधूलि पर हैं और यह आपके लिए मुफ़्त रहेगी। आपकी होम स्क्रीन आपका चुना हुआ रूप रखती है; वह थीम के साथ भी चल सकती है।
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	चार थीम में से एक चुनें, हर एक लाइट, डार्क या ऑटो: सादा मुफ़्त है, और Pro में सूर्योदय, शिखर और गोधूलि भी मिलती हैं। आप घड़ी, फ़ोन का समय और दूरी भी बदल सकते हैं। ऐप अंग्रेज़ी, हिन्दी, मराठी, गुजराती, बांग्ला, तमिल, तेलुगु, फ़्रेंच, इतालवी, रूसी, जर्मन, स्पेनिश, इंडोनेशियाई, पुर्तगाली और अरबी में चलता है। इसे सेट करें: सेटिंग्स > दिखावट, और सेटिंग्स > भाषा।
+Goes with the theme of the app: Clean, Sunrise, Summit or Twilight.	ऐप की थीम के साथ बदलता है: सादा, सूर्योदय, शिखर या गोधूलि।
+Use Summit	शिखर इस्तेमाल करें
+The Summit theme	शिखर थीम
+Get Pro to use Summit	शिखर के लिए Pro लें
+Summit	शिखर
+Navy hills under a golden sun	सुनहरे सूरज के नीचे गहरी नीली पहाड़ियाँ
+Get Pro to use Sunrise	सूर्योदय के लिए Pro लें
+Theme colour	थीम का रंग
+Colours the buttons, the tabs and the slot you are in, in the app and on the home screen of your theme.	ऐप में और आपकी थीम की होम स्क्रीन पर बटन, टैब और चल रहे स्लॉट का रंग बदलता है।
+This colour	यह रंग
+Blue	नीला
+Green	हरा
+Purple	बैंगनी
+Maroon	मरून
+Orange	नारंगी
+Slate	स्लेटी
+Navy	गहरा नीला
+Colours the buttons and the tabs of the app.	ऐप के बटन और टैब का रंग बदलता है।
+Circle	सर्कल
+Study with people you know	अपने जानने वालों के साथ पढ़ें
+A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	सर्कल आपके जानने वाले लोगों का एक छोटा समूह है। यह सबके दैनिक स्कोर से हफ़्ते की रैंक बनाता है, और हर सोमवार नई शुरुआत होती है। कोड के बिना कोई सर्कल को नहीं ढूँढ सकता।
+See who used the week best	देखें कि हफ़्ते का सबसे अच्छा इस्तेमाल किसने किया
+Everyone is ranked by their daily score, and each Monday starts fresh.	सबकी रैंक उनके दैनिक स्कोर से बनती है, और हर सोमवार नई शुरुआत होती है।
+You choose what others see	दूसरे क्या देखें, यह आप चुनते हैं
+Your name, your daily score and your study hours. You can switch each one off.	आपका नाम, आपका दैनिक स्कोर और पढ़ाई के घंटे। हर एक को आप बंद कर सकते हैं।
+Never shared	कभी साझा नहीं होता
+Your apps, messages, location, email or phone number.	आपके ऐप, संदेश, लोकेशन, ईमेल या फ़ोन नंबर।
+Your name in circles	सर्कल में आपका नाम
+Continue with Google	Google के साथ जारी रखें
+By continuing you agree to the terms and the privacy policy.	जारी रखने पर आप शर्तों और गोपनीयता नीति से सहमत होते हैं।
+Terms	शर्तें
+Privacy policy	गोपनीयता नीति
+Type your name first.	पहले अपना नाम लिखें।
+You are not in a circle yet	आप अभी किसी सर्कल में नहीं हैं
+Make one and send its code to your friends, or type the code a friend sent you.	एक सर्कल बनाएँ और उसका कोड दोस्तों को भेजें, या दोस्त का भेजा कोड लिखें।
+Create a circle	सर्कल बनाएँ
+Join with a code	कोड से जुड़ें
+Your Circle account	आपका सर्कल खाता
+Sharing is paused for today	आज के लिए साझा करना रुका है
+You do not share your score here	आप यहाँ अपना स्कोर साझा नहीं करते
+No score yet this week	इस हफ़्ते अभी कोई स्कोर नहीं
+Name of the circle	सर्कल का नाम
+A code has 8 letters and numbers	कोड में 8 अक्षर और अंक होते हैं
+Sign in first. Then you can join.	पहले साइन इन करें। फिर आप जुड़ सकते हैं।
+Owner	मालिक
+People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	इसके लोग आपका नाम, प्लान और फ़ोकस के साथ दैनिक स्कोर, और पढ़ाई के घंटे देखेंगे। आप इसे कभी भी बदल सकते हैं।
+Join this circle?	इस सर्कल से जुड़ें?
+Join	जुड़ें
+Change your name	अपना नाम बदलें
+Blocked people	ब्लॉक किए गए लोग
+Sign out of Circle	सर्कल से साइन आउट करें
+Sign out of Circle?	सर्कल से साइन आउट करें?
+You stay in your circles, but this phone sends nothing until you sign in again.	आप अपने सर्कल में बने रहेंगे, लेकिन दोबारा साइन इन करने तक यह फ़ोन कुछ नहीं भेजेगा।
+Delete my Circle account	मेरा सर्कल खाता मिटाएँ
+Delete your Circle account?	अपना सर्कल खाता मिटाएँ?
+You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	आप हर सर्कल से हट जाएँगे, और आपका नाम व सभी अंक सर्वर से मिट जाएँगे। इसे वापस नहीं लाया जा सकता। इस फ़ोन की आपकी दिनचर्या बनी रहेगी।
+Your Circle account is deleted	आपका सर्कल खाता मिटा दिया गया
+You have not blocked anyone	आपने किसी को ब्लॉक नहीं किया है
+You and a blocked person do not see each other in any circle. Tap a name to unblock.	आप और ब्लॉक किया गया व्यक्ति किसी भी सर्कल में एक-दूसरे को नहीं देखते। अनब्लॉक करने के लिए नाम पर टैप करें।
+Ranking	रैंकिंग
+Members	सदस्य
+What I share	मैं क्या साझा करता/करती हूँ
+You can change this at any time	आप इसे कभी भी बदल सकते हैं
+This week · ends Sunday night	यह हफ़्ता · रविवार रात को पूरा होगा
+You	आप
+Only you are here so far	अभी यहाँ केवल आप हैं
+Send the code to your friends. You find it under Members.	दोस्तों को कोड भेजें। यह सदस्य वाले टैब में है।
+Your best climb	आपका अगला कदम
+1 point behind the next place.	अगले स्थान से 1 अंक पीछे।
+{1} points behind the next place.	अगले स्थान से {1} अंक पीछे।
+Keep your next slots to catch up.	बराबरी के लिए अपने अगले स्लॉट पूरे करें।
+You lead this week	इस हफ़्ते आप सबसे आगे हैं
+Keep your next slots to stay ahead.	आगे बने रहने के लिए अपने अगले स्लॉट पूरे करें।
+How the ranking works	रैंकिंग कैसे बनती है
+Does not share the score	स्कोर साझा नहीं करते
+Up {1} from last week	पिछले हफ़्ते से {1} ऊपर
+Plan {1}%	प्लान {1}%
+Focus {1}%	फ़ोकस {1}%
+Code of this circle	इस सर्कल का कोड
+Anyone with this code can join, so send it only to people you know.	इस कोड से कोई भी जुड़ सकता है, इसलिए इसे केवल जानने वालों को भेजें।
+room for {1}	{1} की जगह
+{1}h {2}m of study this week	इस हफ़्ते {1} घंटे {2} मिनट पढ़ाई
+Your daily score and study hours	आपका दैनिक स्कोर और पढ़ाई के घंटे
+Change the name of the circle	सर्कल का नाम बदलें
+Make a new code	नया कोड बनाएँ
+The old code stops working	पुराना कोड काम करना बंद कर देगा
+Make a new code?	नया कोड बनाएँ?
+The old code and its links stop working. Everyone who has joined stays.	पुराना कोड और उसके लिंक काम करना बंद कर देंगे। जो जुड़ चुके हैं, वे बने रहेंगे।
+Report this circle	इस सर्कल की शिकायत करें
+Join my circle in Dinacharya with the code {1}	Dinacharya में इस कोड से मेरे सर्कल से जुड़ें {1}
+Remove from the circle	सर्कल से हटाएँ
+Remove this person?	इस व्यक्ति को हटाएँ?
+They cannot join this circle again, even with a new code.	वे इस सर्कल से फिर नहीं जुड़ पाएँगे, नए कोड से भी नहीं।
+Block	ब्लॉक करें
+Block this person?	इस व्यक्ति को ब्लॉक करें?
+You will not see each other in any circle. They are not told.	आप किसी भी सर्कल में एक-दूसरे को नहीं देखेंगे। उन्हें बताया नहीं जाएगा।
+Report	शिकायत करें
+What is wrong?	क्या गलत है?
+The name is not acceptable	नाम ठीक नहीं है
+Rude or unkind	असभ्य या बुरा व्यवहार
+Pretends to be someone else	किसी और के होने का दिखावा
+Something else	कुछ और
+Thank you. Your report was sent.	धन्यवाद। आपकी शिकायत भेज दी गई।
+Everyone in the circle sees it, with plan and focus	सर्कल में सब इसे प्लान और फ़ोकस के साथ देखते हैं
+Study hours	पढ़ाई के घंटे
+Everyone in the circle sees them	सर्कल में सब इन्हें देखते हैं
+Share again today	आज फिर से साझा करें
+Pause sharing for today	आज के लिए साझा करना रोकें
+Leave the circle	सर्कल छोड़ें
+Leave this circle?	यह सर्कल छोड़ें?
+Its people stop seeing your name and numbers at once. You can join again with the code.	इसके लोगों को आपका नाम और अंक तुरंत दिखना बंद हो जाएँगे। कोड से आप फिर जुड़ सकते हैं।
+Leave	छोड़ें
+Could not reach the server. Check your connection and try again.	सर्वर तक नहीं पहुँच सके। अपना कनेक्शन देखें और फिर कोशिश करें।
+You are 1st this week	इस हफ़्ते आप पहले स्थान पर हैं
+You are 2nd this week	इस हफ़्ते आप दूसरे स्थान पर हैं
+You are 3rd this week	इस हफ़्ते आप तीसरे स्थान पर हैं
+You are {1}th this week	इस हफ़्ते आप {1}वें स्थान पर हैं
+You are number {1} this week	इस हफ़्ते आप स्थान {1} पर हैं
+1 member	1 सदस्य
+{1} members	{1} सदस्य
+Circle is not open yet.	सर्कल अभी शुरू नहीं हुआ है।
+Please sign in to Circle again.	कृपया सर्कल में फिर से साइन इन करें।
+You can be in one circle without Pro.	Pro के बिना आप एक ही सर्कल में रह सकते हैं।
+No circle has this code. Check it and try again.	इस कोड का कोई सर्कल नहीं है। कोड जाँचें और फिर कोशिश करें।
+This circle is full.	यह सर्कल भर चुका है।
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	आपका स्थान सोमवार से, या जिस दिन आप जुड़े तब से, आपके दैनिक स्कोर का औसत है। जिस दिन कोई स्कोर नहीं भेजा गया वह 0 गिना जाता है। छुट्टी का दिन और जिस दिन आपने साझा करना रोका, वे नहीं गिने जाते।\n\nहर स्कोर उस व्यक्ति के अपने फ़ोन से आता है, इसलिए सर्कल उन लोगों के साथ सबसे अच्छा है जिन पर आप भरोसा करते हैं।
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Pro के बिना आप एक सर्कल में रह सकते हैं, और आपके बनाए सर्कल में 10 लोग आते हैं। Pro के साथ आप 10 सर्कल में रह सकते हैं, और आपके बनाए सर्कल में 50 लोग आते हैं।
+Type a name for the circle.	सर्कल का नाम लिखें।
+Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	सर्कल दिनचर्या वाले मिनिमलिस्ट में चलता है, क्योंकि यह आपके प्लान किए दिनों की रैंक बनाता है। आप सेटिंग्स में स्टाइल बदल सकते हैं।
+Circle does not know this app yet. Tell the developer this number: {1}	सर्कल इस ऐप को अभी नहीं पहचानता। डेवलपर को यह नंबर बताएँ: {1}
+Live	लाइव
+Studying now	अभी पढ़ रहे हैं
+Nobody is studying now	अभी कोई नहीं पढ़ रहा
+{1} studying now	अभी {1} पढ़ रहे हैं
+no camera, no microphone	न कैमरा, न माइक्रोफ़ोन
+1 friend is studying now	1 दोस्त अभी पढ़ रहा है
+{1} friends are studying now	{1} दोस्त अभी पढ़ रहे हैं
+Together today	आज मिलकर
+The study of everyone who shares it here	यहाँ साझा करने वाले सभी की पढ़ाई
+Join live study	लाइव पढ़ाई शुरू करें
+Back to study	वापस पढ़ाई पर
+Not studying	नहीं पढ़ रहे
+Show when you study?	दिखाएँ कि आप कब पढ़ते हैं?
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	इस सर्कल के लोग देखेंगे कि आप पढ़ रहे हैं, और कितनी देर से। आप क्या पढ़ते हैं, यह वे नहीं देखते। इसे सदस्य > मैं क्या साझा करता/करती हूँ में बंद कर सकते हैं।
+Show it	दिखाएँ
+Until my slot ends	मेरा स्लॉट खत्म होने तक
+How long will you study?	आप कितनी देर पढ़ेंगे?
+{1} minutes	{1} मिनट
+Plan a session for later	बाद के लिए सत्र तय करें
+Study together	साथ में पढ़ाई
+Begins at	शुरुआत:
+Round {1} of {2}	राउंड {1} / {2}
+1 minute left	1 मिनट बाकी
+{1} minutes left	{1} मिनट बाकी
+You will be reminded when it begins	शुरू होने पर आपको याद दिलाया जाएगा
+Join this session	इस सत्र से जुड़ें
+Call it off	रद्द करें
+Call this session off?	यह सत्र रद्द करें?
+It ends for everyone in the circle.	यह सर्कल में सबके लिए खत्म हो जाएगा।
+{1} min study	{1} मिनट पढ़ाई
+{1} min break	{1} मिनट ब्रेक
+1 round	1 राउंड
+{1} rounds	{1} राउंड
+When does it begin?	यह कब शुरू हो?
+In 10 minutes	10 मिनट में
+In 30 minutes	30 मिनट में
+At a time	तय समय पर
+Everyone in the circle sees when you study live	आप लाइव पढ़ते हैं तो सर्कल में सब देखते हैं
+Start live study by itself	लाइव पढ़ाई अपने आप शुरू करें
+When you tap Start now on a study slot, until the slot ends. For all your circles.	जब आप पढ़ाई के स्लॉट पर "अभी शुरू करें" दबाते हैं, तब से स्लॉट खत्म होने तक। आपके सभी सर्कल के लिए।
+Live study	लाइव पढ़ाई
+Studying live	लाइव पढ़ रहे हैं
+Your circle sees this until	आपके सर्कल को दिखेगा, इस समय तक:
+Study together begins now	साथ में पढ़ाई अब शुरू हो रही है
+The session is over	सत्र पूरा हुआ
+Well done. You studied together.	शाबाश। आपने साथ में पढ़ाई की।
+Time for a break	ब्रेक का समय
+This session is over.	यह सत्र पूरा हो चुका है।
+This session has not begun yet.	यह सत्र अभी शुरू नहीं हुआ है।
+A session is already planned in this circle.	इस सर्कल में एक सत्र पहले से तय है।
+Invite	बुलाएँ
+Notices	सूचनाएँ
+Challenges	चुनौतियाँ
+You are the mentor of {1}	आप {1} लोगों के मेंटर हैं
+{1} hours today	आज {1} घंटे
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	घेरे का हर हिस्सा एक व्यक्ति का दिन है, और योजना जितनी निभी उतना भरा है। चमकते हिस्से अभी पढ़ रहे हैं।
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	घेरे का हर हिस्सा एक व्यक्ति का दिन है, और योजना जितनी निभी उतना भरा है। गहरे हिस्से अभी पढ़ रहे हैं।
+My timer	मेरा टाइमर
+Study now	अभी पढ़ें
+Study rooms	पढ़ाई के कमरे
+Find a common time	साझा समय खोजें
+Send the code to your friends with the button at the top.	ऊपर के बटन से अपने दोस्तों को कोड भेजें।
+studying	पढ़ रहे हैं
+on a break	ब्रेक पर
+studied earlier	पहले पढ़ चुके
+not started	शुरू नहीं किया
+Friends first	पहले दोस्त
+My team first	पहले मेरी टीम
+Nobody is studying now. Be the first.	अभी कोई नहीं पढ़ रहा। आप शुरुआत करें।
+See all	सभी देखें
+Your place	आपका स्थान
+of {1}	{1} में से
+of {1} teams	{1} टीमों में से
+Up {1} points from last week	पिछले हफ़्ते से {1} अंक ऊपर
+Down {1} points from last week	पिछले हफ़्ते से {1} अंक नीचे
+The week ends on Sunday night	हफ़्ता रविवार रात को पूरा होता है
+Your team, {1} on average	आपकी टीम, औसत {1}
+Team	टीम
+{1} of {2} have done it	{2} में से {1} ने कर लिया
+Notice from	सूचना, भेजने वाले:
+Read	पढ़ें
+Open now	अभी खुला है
+{1} studying in it	इसमें {1} पढ़ रहे हैं
+I cannot come	नहीं आ पाऊँगा/गी
+I am coming	मैं आऊँगा/गी
+Coming up	आगे
+Set a goal for everyone	सबके लिए लक्ष्य रखें
+Our goal	हमारा लक्ष्य
+This week’s goal	इस हफ़्ते का लक्ष्य
+{1} of {2} hours	{2} में से {1} घंटे
+You made it together.	आप सबने मिलकर कर दिखाया।
+{1} hours to go by Sunday.	रविवार तक {1} घंटे बाकी।
+That is {1} hours each.	यानी हर एक के {1} घंटे।
+Goal for this circle	इस सर्कल का लक्ष्य
+Hours of study each week, everyone together. 0 takes the goal away.	हर हफ़्ते सबकी पढ़ाई के कुल घंटे। 0 लिखने से लक्ष्य हट जाता है।
+Type a number.	एक संख्या लिखें।
+{1} days in a row	लगातार {1} दिन
+Worth a cheer	शाबाशी के लायक
+Cheered	शाबाशी दी
+Cheer	शाबाशी
+People	लोग
+Teams	टीमें
+{1} teams	{1} टीमें
+Ends on Sunday night	रविवार रात को पूरा
+Last week	पिछला हफ़्ता
+Top 3	पहले 3
+Around you	आपके आसपास
+Everyone	सभी
+See all {1}	सभी {1} देखें
+Shares hours, not the score	घंटे दिखाते हैं, स्कोर नहीं
+up {1}	{1} ऊपर
+down {1}	{1} नीचे
+no change	कोई बदलाव नहीं
+Score	स्कोर
+Your score is {1}	आपका स्कोर {1} है
+1 point behind	1 अंक पीछे, आगे:
+{1} points behind	{1} अंक पीछे, आगे:
+Every study slot you keep today closes the gap.	आज निभाया हर पढ़ाई का स्लॉट यह दूरी घटाता है।
+your team	आपकी टीम
+Level with	बराबरी पर:
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	टीमें मेंटर बनाते हैं। ऐप उन्हें ऐसे मिला सकता है कि हर टीम को बराबर मौका मिले।
+No challenge is running	कोई चुनौती नहीं चल रही
+Start one: get up early together, study without the phone, or measure yourself with one person.	एक शुरू करें: साथ में जल्दी उठें, बिना फ़ोन के पढ़ें, या किसी एक से मुकाबला करें।
+Start a challenge	चुनौती शुरू करें
+Finished	पूरी हुईं
+Up before	इससे पहले उठना:
+No phone in study slots	पढ़ाई के स्लॉट में फ़ोन नहीं
+Our circle and	हमारा सर्कल और
+Day {1} of 7	7 में से दिन {1}
+Until Sunday	रविवार तक
+Waiting for the owner of the other circle	दूसरे सर्कल के मालिक के जवाब का इंतज़ार
+They ask your circle for a challenge	वे आपके सर्कल को चुनौती देते हैं
+Average score of everyone who shares it	स्कोर दिखाने वाले सबका औसत
+Our circle	हमारा सर्कल
+Who studies more hours this week	इस हफ़्ते कौन ज़्यादा घंटे पढ़ता है
+You are asked: who studies more hours this week?	आपसे पूछा गया है: इस हफ़्ते कौन ज़्यादा घंटे पढ़ेगा?
+Waiting for an answer	जवाब का इंतज़ार
+{1} of {2} have not missed a day	{2} में से {1} ने एक भी दिन नहीं छोड़ा
+Leave this challenge	यह चुनौती छोड़ें
+Join in	शामिल हों
+Accept	मंज़ूर
+End this challenge	यह चुनौती खत्म करें
+End this challenge?	यह चुनौती खत्म करें?
+It ends for both sides.	यह दोनों तरफ़ खत्म हो जाएगी।
+End it	खत्म करें
+First	पहला स्थान
+{1} of 7 days	7 में से {1} दिन
+Up early, for 7 days	7 दिन जल्दी उठना
+Before	इससे पहले:
+When does the first slot begin?	पहला स्लॉट कब शुरू हो?
+No phone in study slots, for 7 days	7 दिन पढ़ाई के स्लॉट में फ़ोन नहीं
+You and one person: hours this week	आप और एक व्यक्ति: इस हफ़्ते के घंटे
+Against another circle	दूसरे सर्कल से मुकाबला
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	उसका कोड लिखें। उसके मालिक को मंज़ूर करना होगा। हर तरफ़ दूसरे का सिर्फ़ नाम और औसत स्कोर दिखता है।
+Ask them	उनसे पूछें
+Nobody else shares study hours here.	यहाँ और कोई पढ़ाई के घंटे नहीं दिखाता।
+With whom?	किसके साथ?
+Search {1} members	{1} सदस्यों में खोजें
+Studying {1}	पढ़ रहे {1}
+Friends {1}	दोस्त {1}
+1 person asks to join	1 व्यक्ति जुड़ना चाहता है
+{1} people ask to join	{1} लोग जुड़ना चाहते हैं
+Only mentors and the owner see this	यह सिर्फ़ मेंटर और मालिक देखते हैं
+Mentors	मेंटर
+Mentor, owner of the circle	मेंटर, सर्कल के मालिक
+Mentor	मेंटर
+mentor	मेंटर
+Nobody here	यहाँ कोई नहीं
+A to Z	नाम के क्रम से
+Studying	पढ़ रहे हैं
+Friend	दोस्त
+Mark as a friend	दोस्त चुनें
+behind	पीछे
+Nobody has joined yet	अभी कोई नहीं जुड़ा
+Send the code to your students. You find it under Who can join.	अपने विद्यार्थियों को कोड भेजें। यह “कौन जुड़ सकता है” में मिलेगा।
+Who can join	कौन जुड़ सकता है
+Today, person by person	आज, एक-एक व्यक्ति
+on plan	योजना पर
+away 3 days	3 दिन से गायब
+do not share it	नहीं दिखाते
+Make teams	टीमें बनाएँ
+No team	बिना टीम
+Tap a team to open it.	टीम खोलने के लिए उस पर टैप करें।
+Give a task	काम दें
+Report as PDF	PDF रिपोर्ट
+1 team	1 टीम
+Add a mentor	मेंटर जोड़ें
+{1} of {2} on plan	{2} में से {1} योजना पर
+They need you today	आज इन्हें आपकी ज़रूरत है
+1 is behind	1 पीछे है
+{1} are behind	{1} पीछे हैं
+Nudge them together	सबको एक साथ याद दिलाएँ
+Nudge	याद दिलाएँ
+1 has not started	1 ने शुरू नहीं किया
+{1} have not started	{1} ने शुरू नहीं किया
+1 is away	1 गायब है
+{1} are away	{1} गायब हैं
+Nothing from them for 3 days	3 दिन से कुछ नहीं आया
+Nothing for {1} days	{1} दिन से कुछ नहीं
+Score fell from {1} to {2}	स्कोर {1} से गिरकर {2} हुआ
+Missed {1} slots today	आज {1} स्लॉट छूटे
+Nudged	याद दिलाया
+Show {1} more	{1} और दिखाएँ
+Sent. They see it when they open the app, or within about an hour.	भेज दिया। ऐप खोलने पर, या करीब एक घंटे में उन्हें दिखेगा।
+Remind the other {1}	बाकी {1} को याद दिलाएँ
+Take back	वापस लें
+Take this task back?	यह काम वापस लें?
+It goes away for everyone.	यह सबके लिए हट जाएगा।
+Which teams?	कौन-सी टीमें?
+Who helps you as a mentor?	मेंटर के रूप में कौन मदद करेगा?
+{1} teams of about {2}	करीब {2} लोगों की {1} टीमें
+No teams	कोई टीम नहीं
+There are too few people for teams.	टीमों के लिए लोग कम हैं।
+Mix everyone into equal teams	सबको बराबर टीमों में बाँटें
+A date to work for	तैयारी की तारीख
+For me in this circle	इस सर्कल में मेरे लिए
+Everyone sees how many days are left. Leave it empty to take it away.	सबको दिखेगा कि कितने दिन बचे हैं। हटाने के लिए खाली छोड़ें।
+Mock test, exam…	मॉक टेस्ट, परीक्षा…
+Works until	इस तारीख तक चलेगा:
+What the rings mean	घेरों का मतलब
+updated every minute	हर मिनट ताज़ा
+My team	मेरी टीम
+Friends	दोस्त
+In a room	कमरे में
+My team and friends	मेरी टीम और दोस्त
+Others	बाकी
+Longest first	सबसे लंबे पहले
+1 person	1 व्यक्ति
+{1} people	{1} लोग
+Nobody is studying here now	अभी यहाँ कोई नहीं पढ़ रहा
+Be the first. The others see it in the ring.	आप शुरुआत करें। बाकी लोग इसे घेरे में देखेंगे।
+and 1 more, without a name	और 1, बिना नाम के
+and {1} more, without a name	और {1}, बिना नाम के
+The time under the name is this sitting, without breaks.	नाम के नीचे इस बैठक का समय है, ब्रेक के बिना।
+Studying in a room	कमरे में पढ़ रहे हैं
+Two rings. Tap the person to go to the same room.	दो घेरे। उसी कमरे में जाने के लिए व्यक्ति पर टैप करें।
+Ends by itself after 30 minutes.	30 मिनट बाद अपने आप खत्म।
+No ring. Shows how much it was today.	कोई घेरा नहीं। आज कितना पढ़ा, यह दिखता है।
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	आप सिर्फ़ लाइव पढ़ते समय दिखते हैं, और तभी जब आप इजाज़त दें। विषय या ऐप कोई नहीं देखता।
+Until	तब तक:
+Well done	शाबाश
+This sitting is over. Your circle sees the study of today.	यह बैठक पूरी हुई। आपका सर्कल आज की पढ़ाई देखता है।
+Study again	फिर से पढ़ें
+Back to the circle	सर्कल पर वापस
+You are the first one today	आज आप सबसे पहले हैं
+1 other is studying with you	आपके साथ 1 और पढ़ रहा है
+{1} others are studying with you	आपके साथ {1} और पढ़ रहे हैं
+Your circle sees you with a ring and the time. Cheers wait until you finish.	आपका सर्कल आपको घेरे और समय के साथ देखता है। शाबाशी आपके पूरा करने तक रुकती है।
+This circle does not see that you study. You can change it under What I share.	यह सर्कल नहीं देखता कि आप पढ़ रहे हैं। इसे “मैं क्या दिखाता/ती हूँ” में बदल सकते हैं।
+No room is open	कोई कमरा खुला नहीं
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	कमरे में पढ़ाई के दौर होते हैं और बीच में ब्रेक। सब एक ही समय पर पढ़ते और आराम करते हैं।
+Open a room	कमरा खोलें
+There is no talking and no chat in a room.	कमरे में न बातचीत होती है, न चैट।
+1 person is in it	इसमें 1 व्यक्ति है
+{1} people are in it	इसमें {1} लोग हैं
+Study in {1} min	{1} मिनट में पढ़ाई
+Ends in {1} min	{1} मिनट में खत्म
+Break in {1} min	{1} मिनट में ब्रेक
+1 person came last time	पिछली बार 1 व्यक्ति आया
+{1} people came last time	पिछली बार {1} लोग आए
+Nobody yet	अभी कोई नहीं
+Close this room?	यह कमरा बंद करें?
+Close it	बंद करें
+Name of the room	कमरे का नाम
+Silent hall	शांत कमरा
+When?	कब?
+Once, at a time I choose	एक बार, मेरे चुने समय पर
+Every week on this day	हर हफ़्ते इसी दिन
+Every week	हर हफ़्ते
+The room is planned. Everyone in the circle sees it.	कमरा तय हो गया। सर्कल में सब इसे देखते हैं।
+See when the others study	देखें कि बाकी कब पढ़ते हैं
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	ऐप सबके घंटे मिलाकर साथ पढ़ने का सबसे अच्छा समय खोजता है। सिर्फ़ घंटे दिखते हैं, स्लॉट का नाम कभी नहीं। दूसरों के घंटे तभी दिखते हैं जब आप अपने दिखाएँ।
+Share my study hours	मेरे पढ़ाई के घंटे दिखाएँ
+When each of you studies	कौन कब पढ़ता है
+{1} of {2} share their hours	{2} में से {1} अपने घंटे दिखाते हैं
+Best times	सबसे अच्छे समय
+{1} of {2} study then	तब {2} में से {1} पढ़ते हैं
+Plan it	तय करें
+No time on this day suits two of you. Try another day.	इस दिन कोई समय दो लोगों को भी ठीक नहीं बैठता। दूसरा दिन देखें।
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	यहाँ सिर्फ़ घंटे दिखते हैं, स्लॉट का नाम कभी नहीं। हर कोई इसे बंद कर सकता है।
+Plan a room?	कमरा तय करें?
+Everyone in the circle sees it and can say that they are coming.	सर्कल में सब इसे देखेंगे और बता सकेंगे कि वे आ रहे हैं।
+Shares the kept slots with you	निभाए स्लॉट आपको दिखाते हैं
+Does not share the kept slots	निभाए स्लॉट नहीं दिखाते
+Studying for	पढ़ रहे हैं:
+Not studying now	अभी नहीं पढ़ रहे
+Has not studied yet today	आज अभी तक नहीं पढ़ा
+In the room	कमरे में:
+of study	की पढ़ाई
+days in a row	लगातार दिन
+usual start	आम तौर पर शुरू
+Challenge	चुनौती दें:
+Who studies more hours this week?	इस हफ़्ते कौन ज़्यादा घंटे पढ़ता है?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	दोनों एक-दूसरे के घंटे देखते हैं। यह सामने वाले के मानने पर शुरू होती है और रविवार को खत्म।
+Ask	पूछें
+Sent. It begins when the other accepts.	भेज दिया। सामने वाले के मानने पर शुरू होगी।
+Ask to study together	साथ पढ़ने के लिए पूछें
+It is asked. Open a room so that you can meet.	पूछ लिया। मिलने के लिए एक कमरा खोलें।
+Send a cheer	शाबाशी भेजें
+Already sent today	आज पहले ही भेज चुके हैं
+Sent	भेज दिया
+sees it after the slot, so it never interrupts study.	स्लॉट के बाद दिखता है, ताकि पढ़ाई में रुकावट न हो।
+{1} on average	औसत {1}
+Down {1} points	{1} अंक नीचे
+Up {1} points	{1} अंक ऊपर
+Missed	छूटा
+Today’s study slots	आज के पढ़ाई के स्लॉट
+{1} of {2} kept	{2} में से {1} निभाए
+Note to	नोट, इनके लिए:
+What helps now?	अभी क्या मदद करेगा?
+Send the note	नोट भेजें
+Suggest a lighter day	हल्का दिन सुझाएँ
+Suggest a lighter day?	हल्का दिन सुझाएँ?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	ऐप कल के लिए कम पढ़ाई के स्लॉट सुझाएगा। अपनाना है या नहीं, यह सिर्फ़ विद्यार्थी तय करते हैं।
+Suggest it	सुझाएँ
+Not a friend any more	दोस्त से हटाएँ
+Move to another team	दूसरी टीम में भेजें
+Which team?	कौन-सी टीम?
+Not a mentor any more	मेंटर से हटाएँ
+Make a mentor	मेंटर बनाएँ
+Nothing to show yet	अभी दिखाने को कुछ नहीं
+The result of a week is here from Monday on.	हफ़्ते का नतीजा सोमवार से यहाँ मिलेगा।
+{1}h of study	{1} घंटे पढ़ाई
+everyone together	सब मिलकर
+Together you studied {1} hours	आप सबने मिलकर {1} घंटे पढ़ा
+Together you reached {1} of {2} hours	आप सबने मिलकर {2} में से {1} घंटे पूरे किए
+Together: {1} of {2} hours	मिलकर: {2} में से {1} घंटे
+Most improved	सबसे ज़्यादा सुधार
+Longest run	सबसे लंबा सिलसिला
+Earliest start	सबसे जल्दी शुरुआत
+My place	मेरा स्थान
+Share the result	नतीजा साझा करें
+Set the next goal: {1} hours	अगला लक्ष्य रखें: {1} घंटे
+on most days at	ज़्यादातर दिन
+What should they do?	उन्हें क्या करना है?
+Write 2 answers…	2 उत्तर लिखें…
+How they see it	उन्हें ऐसा दिखेगा
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	यह उनके अगले पढ़ाई के स्लॉट की काम-सूची में जाता है। वहाँ टिक करते ही आपको दिखता है।
+Due	कब तक
+due	तारीख
+Tonight	आज रात
+Sunday	रविवार
+Choose a day	दिन चुनें
+For	किसके लिए
+All {1}	सभी {1}
+Only those behind	सिर्फ़ पीछे वाले
+Choose people	लोग चुनें
+Give the task	काम दें
+Write the task first.	पहले काम लिखें।
+The task is given	काम दे दिया
+Who gets it?	किसे मिले?
+{1} min ago	{1} मिनट पहले
+{1}h ago	{1} घंटे पहले
+yesterday	कल
+{1} days ago	{1} दिन पहले
+Write a notice	सूचना लिखें
+No notices yet	अभी कोई सूचना नहीं
+A mentor can tell everyone something here, or ask for a vote.	मेंटर यहाँ सबको कुछ बता सकते हैं या वोट करा सकते हैं।
+Stays on top	सबसे ऊपर रहेगी
+Seen by {1} of {2}	{2} में से {1} ने देखा
+I have read it	मैंने पढ़ लिया
+Do not keep on top	ऊपर न रखें
+Keep on top	ऊपर रखें
+Delete this notice?	यह सूचना मिटाएँ?
+Only mentors and the owner write here, so your phone is never full of messages.	यहाँ सिर्फ़ मेंटर और मालिक लिखते हैं, इसलिए आपका फ़ोन संदेशों से नहीं भरता।
+The vote is closed	वोट बंद हो गया
+Open until	तब तक खुला:
+1 has voted	1 ने वोट दिया
+{1} have voted	{1} ने वोट दिया
+your vote	आपका वोट
+In one line	एक पंक्ति में
+More about it, if needed	ज़रूरत हो तो और लिखें
+For a vote: one answer on each line	वोट के लिए: हर पंक्ति में एक जवाब
+Send	भेजें
+Asked	पूछा:
+Decline	मना करें
+Rules	नियम
+Ask me first	पहले मुझसे पूछें
+A mentor or you accept each new person	हर नए व्यक्ति को आप या मेंटर मंज़ूर करते हैं
+Members may invite	सदस्य बुला सकते हैं
+They see the code and can share it	वे कोड देखते हैं और भेज सकते हैं
+Size limit	लोगों की सीमा
+now	अभी
+Works until you make a new one	नया बनाने तक चलेगा
+New code	नया कोड
+It works for 7 days	यह 7 दिन चले
+It works until I change it	यह मेरे बदलने तक चले
+A new code stops the old one and its links. People you removed cannot come back with it.	नया कोड पुराने कोड और लिंक को बंद कर देता है। हटाए गए लोग इससे वापस नहीं आ सकते।
+Who sees me studying	मुझे पढ़ते हुए कौन देखता है
+Best for a big circle. Friends are the people you marked.	बड़े सर्कल के लिए सबसे अच्छा। दोस्त वे हैं जिन्हें आपने चुना है।
+All members of this circle	इस सर्कल के सभी सदस्य
+Nobody	कोई नहीं
+You still count as one who studies, without a name	पढ़ने वालों की गिनती में रहेंगे, बिना नाम के
+Studying now is switched off for this circle under What I share.	इस सर्कल के लिए “अभी पढ़ रहे हैं” बंद है।
+Alerts	सूचना कब मिले
+Important only	सिर्फ़ ज़रूरी
+Notices, tasks, notes and rooms I joined	सूचनाएँ, काम, नोट और मेरे चुने कमरे
+Also cheers and challenges	शाबाशी और चुनौतियाँ भी
+I look in the app myself	मैं खुद ऐप में देखूँगा/गी
+One summary a day	दिन में एक सारांश
+At 9 in the evening, for everything else. For all your circles.	बाकी सबके लिए, रात 9 बजे। आपके सभी सर्कलों के लिए।
+Quiet while I study	पढ़ते समय शांति
+Everything waits until the slot ends. For all your circles.	स्लॉट खत्म होने तक सब रुकता है। आपके सभी सर्कलों के लिए।
+With everyone here	यहाँ सबके साथ
+Used for the ranking, with plan and focus	रैंकिंग के लिए, योजना और फ़ोकस के साथ
+Counts towards our goal	हमारे लक्ष्य में जुड़ते हैं
+Shows you in the ring while you study live	लाइव पढ़ते समय आपको घेरे में दिखाता है
+When I study	मैं कब पढ़ता/ती हूँ
+Only the hours, to find a common time, and when your day begins	सिर्फ़ घंटे, साझा समय खोजने के लिए, और आपका दिन कब शुरू होता है
+With the mentors only	सिर्फ़ मेंटरों के साथ
+Only with	सिर्फ़ इनके साथ:
+Which slots I kept	मैंने कौन-से स्लॉट निभाए
+The times of your study slots, so that a mentor can help	आपके पढ़ाई के स्लॉट के समय, ताकि मेंटर मदद कर सकें
+What your slots are called, your notes, apps, messages, location, email or phone number.	आपके स्लॉट के नाम, नोट, ऐप, संदेश, जगह, ईमेल या फ़ोन नंबर।
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	इस सर्कल के लोग देखेंगे कि आप पढ़ रहे हैं और कितनी देर से। वे यह नहीं देखते कि आप क्या पढ़ते हैं। इसे “मैं क्या दिखाता/ती हूँ” में बंद कर सकते हैं।
+You are not coming any more	अब आप नहीं आ रहे
+1 person is going	1 व्यक्ति आ रहा है
+{1} people are going	{1} लोग आ रहे हैं
+Not yet today	आज अभी नहीं
+today	आज
+Next at	अगला:
+Everyone is on the way	सब सही चल रहे हैं
+1 person needs you today	आज 1 व्यक्ति को आपकी ज़रूरत है
+{1} people need you today	आज {1} लोगों को आपकी ज़रूरत है
+For you	आपके लिए
+Rooms	कमरे
+Thank	धन्यवाद दें
+We study together	हम साथ पढ़ते हैं
+You are in the ranking like everyone else	बाकी सबकी तरह आप भी रैंकिंग में हैं
+I am the mentor	मैं मेंटर हूँ
+You guide the others, give tasks and are in no ranking	आप दूसरों को राह दिखाते हैं, काम देते हैं और रैंकिंग में नहीं होते
+You have asked already. A mentor has to accept you.	आप पहले ही पूछ चुके हैं। मेंटर को मंज़ूर करना होगा।
+A mentor has to accept you first.	पहले मेंटर को आपको मंज़ूर करना होगा।
+Ask to join	जुड़ने के लिए पूछें
+Your request was sent. You are in when a mentor accepts it.	आपका अनुरोध भेज दिया। मेंटर के मानते ही आप जुड़ जाएँगे।
+due tonight	आज रात तक
+due tomorrow	कल तक
+Task from	काम, देने वाले:
+a challenge for you	आपके लिए एक चुनौती
+a note for you	आपके लिए एक नोट
+Your mentor is thinking of you	आपके मेंटर को आपका ध्यान है
+Fewer study slots for tomorrow	कल के लिए कम पढ़ाई के स्लॉट
+Open a room and begin	कमरा खोलें और शुरू करें
+A cheer from your circle	आपके सर्कल से शाबाशी
+News from your circles	आपके सर्कलों की खबर
+1 cheer	1 शाबाशी
+{1} cheers	{1} शाबाशी
+1 challenge	1 चुनौती
+{1} challenges	{1} चुनौतियाँ
+Your circles today	आज आपके सर्कल
+Tomorrow is light already.	कल पहले से हल्का है।
+take tomorrow a little easier. These slots would be free:	कल थोड़ा हल्का रखें। ये स्लॉट खाली रहेंगे:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	सिर्फ़ कल बदलेगा। आपकी दिनचर्या वैसी ही रहेगी, और रूटीन टैब में स्लॉट वापस ला सकते हैं।
+A lighter day?	हल्का दिन?
+No, thank you	नहीं, धन्यवाद
+Use it tomorrow	कल अपनाएँ
+Tomorrow is lighter now.	अब कल हल्का है।
+Good start	अच्छी शुरुआत
+Take some rest	थोड़ा आराम करें
+Thank you	धन्यवाद
+Time to study	पढ़ने का समय
+Suggests a lighter day	हल्का दिन सुझाते हैं
+Wants to study with you	आपके साथ पढ़ना चाहते हैं
+Week until	हफ़्ता, इस तारीख तक:
+Made on your phone by Dinacharya: Focus Launcher	आपके फ़ोन पर Dinacharya: Focus Launcher ने बनाया
+Could not make the PDF.	PDF नहीं बन सका।
+studying now	अभी पढ़ रहे हैं
+The room is open now	कमरा अब खुला है
+The room is closed	कमरा बंद हो गया
+{1}st	{1}ला
+{1}nd	{1}रा
+{1}rd	{1}रा
+{1}th	{1}वाँ
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Pro के बिना आप एक सर्कल में रह सकते हैं, और आपके बनाए सर्कल में 10 लोग आते हैं। Pro के साथ आप 10 सर्कल में रह सकते हैं, और आपके बनाए सर्कल में 150 लोग आते हैं।
+On plan	योजना पर
+Behind	पीछे
+Not started	शुरू नहीं किया
+Not started or not shared	शुरू नहीं किया या साझा नहीं
+nobody yet	अभी कोई नहीं
+It is seen after the slot, so it never interrupts study.	यह स्लॉट के बाद दिखता है, इसलिए पढ़ाई में रुकावट नहीं आती।
+See	देखें
+{1} days	{1} दिन
+{1} hours	{1} घंटे
+{1} people now, mentors too	अभी {1} लोग, मेंटर मिलाकर

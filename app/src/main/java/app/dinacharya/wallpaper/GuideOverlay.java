@@ -82,19 +82,15 @@ final class GuideOverlay extends FrameLayout {
             this.glassEdge = glassEdge;
         }
 
-        /** Fluid Horizon: teal on a dark glass card, or deep teal on a light one. */
-        static Look fluid(boolean dark) {
-            return dark
-                    ? new Look(true, 0xFF2DD4BF, 0xFF04201C, 0xFF2DD4BF, 0xFFF1F5F9, 0xFF94A3B8, 0xE6141E24, 0x26FFFFFF)
-                    : new Look(false, 0xFF0F766E, 0xFFFFFFFF, 0xFF2DD4BF, 0xFF111827, 0xFF6B7280, 0xF5FFFFFF, 0xFFE5E7EB);
+        /** The colours of a theme on a solid card; the finger's rings are always light, since they sit on the dimmed screen. */
+        static Look of(int design, boolean dark) {
+            Looks.Tok t = Looks.tok(design, dark);
+            return new Look(dark, t.fill, t.onFill, Looks.tok(design, true).accent, t.ink, t.muted, t.surface, t.edge);
         }
 
-        /** The look for the app's own colours (the dashboard): Fluid Horizon's, or the accent of the colours in use. */
+        /** The look of the dashboard. */
         static Look app() {
-            if (Ui.fluid) return fluid(Ui.night);
-            return Ui.night
-                    ? new Look(true, Ui.AMBER, Ui.ON_FILL, Ui.AMBER, Ui.INK, Ui.MUTED, 0xF21B1B20, 0x2BFFFFFF)
-                    : new Look(false, Ui.TEAL, Ui.ON_FILL, Ui.TEAL, Ui.INK, Ui.MUTED, 0xF5FFFFFF, 0x1A000000);
+            return of(Ui.look, Ui.night);
         }
     }
 
@@ -144,8 +140,7 @@ final class GuideOverlay extends FrameLayout {
         addView(coach, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         card = new TipCard(activity, look);
-        eyebrow = text(12, look.accent, true);
-        eyebrow.setLetterSpacing(0.1f);
+        eyebrow = text(13, look.accent, true);
         eyebrow.setFontFeatureSettings("tnum");
         card.addView(eyebrow);
         title = text(18, look.ink, true);
@@ -279,7 +274,7 @@ final class GuideOverlay extends FrameLayout {
         }
         step = at;
         final int mine = ++gen;
-        eyebrow.setText(Lang.tr("Step " + (step + 1) + " of " + WalkSteps.count()).toUpperCase(Locale.ROOT));
+        eyebrow.setText(Lang.tr("Step " + (step + 1) + " of " + WalkSteps.count()));
         title.setText(Lang.tr(s.title));
         body.setText(Lang.tr(s.body));
         back.setVisibility(WalkSteps.first(step) ? GONE : VISIBLE);

@@ -35,7 +35,7 @@ final class DBuilder extends AlertDialog.Builder {
     DBuilder(Context context, int theme) {
         super(context, theme);
         // the sheet is dark or light as the theme given says, otherwise as the screen is
-        dark = theme == R.style.GlassDialogNight ? true : theme == R.style.GlassDialogDay ? false : Ui.night;
+        dark = Ui.dialogDark(theme);
     }
 
     @Override

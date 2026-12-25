@@ -10,3 +10,7 @@
 
 /assets/*
   Cache-Control: public, max-age=86400
+
+# The calm wallpapers of Simple mode (README, "Simple mode"): the app fetches the list and the pictures from here.
+/calm/*
+  Cache-Control: public, max-age=3600

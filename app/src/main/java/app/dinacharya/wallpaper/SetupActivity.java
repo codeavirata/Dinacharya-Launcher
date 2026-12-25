@@ -60,7 +60,7 @@ public class SetupActivity extends LangActivity {
 
     private final boolean[] picked = new boolean[FeaturePlan.FEATURES];
     private final View[] cards = new View[FeaturePlan.FEATURES];
-    private final CheckView[] checks = new CheckView[FeaturePlan.FEATURES];
+    private final Kit.Dot[] checks = new Kit.Dot[FeaturePlan.FEATURES];
 
     /** The things still to ask, in order, and who asked for each. */
     private final List<Integer> queue = new ArrayList<>();
@@ -74,6 +74,9 @@ public class SetupActivity extends LangActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {   // newer phones do not call onBackPressed for the back gesture
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackPressed);
+        }
         review = getIntent().getBooleanExtra(EXTRA_REVIEW, false);
         direct = getIntent().getIntExtra(EXTRA_FEATURE, -1);
         if (direct >= FeaturePlan.FEATURES) direct = -1;
@@ -82,8 +85,7 @@ public class SetupActivity extends LangActivity {
         live = new java.lang.ref.WeakReference<>(this);
         boolean resume = getIntent().getBooleanExtra(EXTRA_RESUME, false);
         if (!review && direct < 0) Store.prefs(this).edit().putBoolean(PREF_SETUP_BEGUN, true).apply();
-        boolean phoneDark = Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
-        Ui.screen(this, !Ui.fluid);   // Fluid Horizon: the setup is always on the light, white-card look
+        Ui.screen(this, Ui.nightNow(this));
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -123,8 +125,7 @@ public class SetupActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Ui.nightNow(this);   // also tells whether Fluid Horizon is in use
-        Ui.mode(!Ui.fluid);
+        Ui.mode(Ui.nightNow(this));
         checkReturn();
     }
 
@@ -135,6 +136,7 @@ public class SetupActivity extends LangActivity {
         if (Permissions.isOk(this, step)) {
             launched = -1;
             tried = false;
+            if (step == Permissions.WEATHER) SkyStore.onScreen(this);   // fetched now, so it is there when the setup is done
             advance();
         } else {
             tried = true;
@@ -210,10 +212,7 @@ public class SetupActivity extends LangActivity {
     /** The big pill at the bottom, in the colour of what is being asked. */
     private Button cta(String text, int accent, View.OnClickListener click) {
         if (Ui.fluid) {   // Fluid Horizon: one teal pill for every step
-            Button t = Ui.cta(this, text, click);
-            t.setMinHeight(dp(52));
-            t.setMinimumHeight(dp(52));
-            return t;
+            return Ui.cta(this, text, click);
         }
         Button b = Ui.button(this, text, true, click);
         if (accent != 0) {
@@ -259,112 +258,68 @@ public class SetupActivity extends LangActivity {
         launched = -1;
         tried = false;
         LinearLayout body = body();
-        if (Ui.fluid) {   // Fluid Horizon: a "Step 1 of 2" pill, "Choose what you want", the five features in the order of the design
-            TextView step = Ui.label(this, "Step 1 of 2", 12, Ui.TEAL_DARK, true);
-            step.setPadding(dp(12), dp(5), dp(12), dp(5));
-            step.setBackground(Ui.box(this, 0xFFE6F4F1, 0, 999));
-            body.addView(step, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            body.addView(Ui.display(this, "Choose what you want", 30, Ui.INK), Ui.wide(this, 12));
-            body.addView(words(review
-                    ? "Turn on a feature and Dinacharya asks only for what that feature needs."
-                    : "Choose only what you want. Dinacharya asks your phone for a permission only when a feature you choose needs it, and tells you why first.",
-                    15, Ui.MUTED), Ui.wide(this, 8));
-            int[] order = {FeaturePlan.F_ALARMS, FeaturePlan.F_HOME, FeaturePlan.F_FOCUS, FeaturePlan.F_USAGE, FeaturePlan.F_QUIET};
-            for (int f : order) body.addView(featureCard(f), Ui.wide(this, 12));
-            setPage(body);
-            updatePickerFoot();
-            return;
-        }
-        body.addView(Ui.eyebrow(this, review ? "Features" : "Set up"));
-        body.addView(Ui.display(this, review ? "Add or fix a feature" : "What would you like Dinacharya to do?", 30, Ui.INK), Ui.wide(this, 6));
-        body.addView(words(review
+        LinearLayout top = Kit.line(this);
+        LinearLayout where = Kit.pill(this, Glyph.LAYERS, review ? "Features" : "Step 1 of 2");
+        top.addView(where);
+        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        if (!review) top.addView(Kit.link(this, "Skip", v -> finishSetup()));
+        body.addView(top, Ui.wide(this, 0));
+        TextView title = Ui.display(this, review ? "Add or fix a feature" : "What would you like Dinacharya to do?", Kit.twilight() ? 32 : 28, Ui.INK);
+        title.setPaddingRelative(dp(4), 0, 0, 0);
+        body.addView(title, Ui.wide(this, 12));
+        TextView lead = words(review
                 ? "Turn on a feature and Dinacharya asks only for what that feature needs."
                 : "Choose only what you want. Dinacharya asks your phone for a permission only when a feature you choose needs it, and tells you why first.",
-                15, Ui.MUTED), Ui.wide(this, 10));
-        for (int f = 0; f < FeaturePlan.FEATURES; f++) body.addView(featureCard(f), Ui.wide(this, 14));
+                15, Ui.INK);
+        lead.setPaddingRelative(dp(4), 0, dp(4), 0);
+        body.addView(lead, Ui.wide(this, 8));
+        int[] order = {FeaturePlan.F_ALARMS, FeaturePlan.F_USAGE, FeaturePlan.F_FOCUS, FeaturePlan.F_HOME, FeaturePlan.F_QUIET};
+        for (int i = 0; i < order.length; i++) body.addView(featureCard(order[i]), Ui.wide(this, i == 0 ? 18 : 10));
         setPage(body);
         updatePickerFoot();
     }
 
     private View featureCard(final int f) {
         final boolean ready = Features.ready(this, f);
-        final int accent = tint(Features.accent(f));
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(2), dp(2), dp(2), dp(2));
-        card.setClipToOutline(true);
-        card.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View v, Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(24));
-            }
-        });
-
-        FrameLayout top = new FrameLayout(this);
-        top.addView(new FeatureArt(this, Features.scene(f), true), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        if (!Ui.fluid) card.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));   // Fluid Horizon: plain cards, no picture
-
-        LinearLayout info = new LinearLayout(this);
-        info.setOrientation(LinearLayout.HORIZONTAL);
-        info.setGravity(Gravity.CENTER_VERTICAL);
-        info.setPadding(dp(14), dp(12), dp(12), dp(14));
-        LinearLayout text = new LinearLayout(this);
-        text.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout titleRow = new LinearLayout(this);
-        titleRow.setOrientation(LinearLayout.HORIZONTAL);
-        titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        titleRow.addView(Ui.label(this, Ui.fluid ? Features.titleFluid(f) : Features.title(f), 17, Ui.INK, true));
+        final int[] icons = {Glyph.ALARM, Glyph.CHART, Glyph.LOCK, Glyph.HOME, Glyph.MOON};   // in the order of the F_ numbers
+        final int[] tints = {Looks.STUDY, Looks.AFFAIRS, Looks.NIGHT, Looks.OWN, Looks.REST};
+        LinearLayout card = Kit.line(this);
+        card.setGravity(Gravity.TOP);
+        card.setPadding(dp(14), dp(16), dp(16), dp(16));
+        card.addView(Kit.twilight() ? Kit.orb(this, icons[f], Looks.strong(Ui.look, Ui.night, tints[f]), Ui.SURFACE, 44)
+                : Kit.badge(this, icons[f], Looks.ground(Ui.look, Ui.night, tints[f]), Looks.words(Ui.look, Ui.night, tints[f])));
+        LinearLayout text = Kit.column(this);
+        LinearLayout titleRow = Kit.line(this);
+        titleRow.addView(Ui.label(this, Features.title(f), 17, Ui.INK, true), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         String badge = ready ? "On" : (f == FeaturePlan.F_ALARMS ? "Start here" : null);
-        if (badge != null) {
-            // a small tag beside the name, so it never sits on the picture
-            TextView chip = Ui.label(this, ready ? "✓  " + Lang.tr(badge) : badge, 11, accent, true);
-            chip.setPadding(dp(9), dp(3), dp(9), dp(3));
-            chip.setBackground(Ui.box(this, (accent & 0x00FFFFFF) | 0x2E000000, 0, 11));
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            clp.leftMargin = dp(8);
-            titleRow.addView(chip, clp);
-        }
-        text.addView(titleRow);
-        TextView tag = words(Features.tagline(f), 13.5f, Ui.MUTED);
-        text.addView(tag, Ui.wide(this, 3));
+        if (badge != null) titleRow.addView(Ui.label(this, badge, 13, Ui.TEAL_DARK, true), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12));
+        text.addView(titleRow, Ui.wide(this, 0));
+        text.addView(words(Features.tagline(f), 15, DaySky.alpha(Ui.INK, 0.86f)), Ui.wide(this, 3));
         String asks = Features.asks(f);
-        if (!asks.isEmpty() && !ready) {
-            TextView ask = Ui.label(this, Lang.tr("Asks for") + ": " + asks, 11.5f, accent, false);
-            ask.setAlpha(0.9f);
-            text.addView(ask, Ui.wide(this, 7));
-        }
-        info.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (!ready) {
-            CheckView check = new CheckView(this, accent);
-            checks[f] = check;
-            info.addView(check, Ui.lp(this, dp(30), dp(30), 0));
-        }
-        card.addView(info, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
+        if (!asks.isEmpty() && !ready) text.addView(Ui.label(this, Lang.tr("Asks for") + ": " + asks, 13, DaySky.alpha(Ui.INK, 0.8f), false), Ui.wide(this, 8));
+        LinearLayout.LayoutParams tl = Kit.grow();
+        tl.setMarginStart(dp(12));
+        tl.setMarginEnd(dp(10));
+        card.addView(text, tl);
+        Kit.Dot check = new Kit.Dot(this);
+        check.set(ready);
+        card.addView(check);
+        checks[f] = check;
         cards[f] = card;
         paintCard(f);
         if (!ready) {
+            card.setFocusable(true);
             card.setOnClickListener(v -> toggle(f));
         }
         return card;
     }
 
     private void paintCard(int f) {
-        View card = cards[f];
-        if (card == null) return;
-        int accent = tint(Features.accent(f));
-        GradientDrawable g = new GradientDrawable();
-        g.setCornerRadius(dp(24));
-        if (picked[f]) {
-            g.setColor(Ui.fluid ? Ui.SURFACE : (accent & 0x00FFFFFF) | 0x26000000);
-            g.setStroke(dp(2), accent);
-        } else {
-            g.setColor(Ui.fluid ? Ui.SURFACE : 0x14FFFFFF);
-            g.setStroke(dp(1), Ui.fluid ? Ui.EDGE : 0x2BFFFFFF);
-        }
-        if (Ui.fluid) g.setCornerRadius(dp(20));
-        card.setBackground(g);
-        if (checks[f] != null) checks[f].set(picked[f], true);
+        if (cards[f] == null) return;
+        boolean ready = Features.ready(this, f);
+        cards[f].setBackground(ready ? Kit.corners(this, Ui.SURFACE, Kit.cardR(), Kit.cardR(), Kit.cardR(), Kit.cardR()) : Kit.pickable(this, picked[f]));
+        cards[f].setSelected(picked[f]);
+        if (checks[f] != null) checks[f].set(ready || picked[f]);
     }
 
     private void toggle(int f) {
@@ -386,7 +341,7 @@ public class SetupActivity extends LangActivity {
             if (pickedCount() == 0) finishSetup();
             else begin();
         });
-        TextView note = Ui.label(this, "You can add or change any feature later in Settings.", 12.5f, Ui.MUTED, false);
+        TextView note = Ui.label(this, "You can add or change any feature later in Settings.", 13, Ui.MUTED, false);
         note.setGravity(Gravity.CENTER);
         note.setPadding(0, dp(10), 0, 0);
         setFoot(main, note);
@@ -447,50 +402,46 @@ public class SetupActivity extends LangActivity {
         final int accent = tint(Features.stepAccent(step));
         LinearLayout body = body();
 
-        // where we are: one small bar for each thing still to ask
-        LinearLayout bars = new LinearLayout(this);
-        bars.setOrientation(LinearLayout.HORIZONTAL);
-        for (int i = 0; i < queue.size(); i++) {
-            View bar = new View(this);
-            bar.setBackground(Ui.box(this, i <= at ? accent : (Ui.fluid ? Ui.LINE : 0x26FFFFFF), 0, 2));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(4), 1f);
-            if (i > 0) lp.leftMargin = dp(5);
-            bars.addView(bar, lp);
-        }
-        body.addView(bars, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // where we are, then one thing: what it is, why, and what happens next
+        LinearLayout where = Kit.pill(this, stepGlyph(step), "");
+        TextView whereWords = (TextView) where.getTag();
+        Lang.keep(whereWords);
+        whereWords.setText(Lang.tr("Setup") + " \u00B7 " + Lang.tr((at + 1) + " of " + queue.size()));
+        LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wl.gravity = Gravity.CENTER_HORIZONTAL;
+        body.addView(where, wl);
 
-        LinearLayout head = new LinearLayout(this);
-        head.setOrientation(LinearLayout.HORIZONTAL);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView eye = Ui.eyebrow(this, Features.title(f));
-        eye.setTextColor(accent);
-        head.addView(eye, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        head.addView(Ui.label(this, (at + 1) + " / " + queue.size(), 12, Ui.MUTED, false));
-        body.addView(head, Ui.wide(this, 16));
-
-        // the picture and the words sit in the middle of the room between the bars and the buttons
         LinearLayout mid = middle(body);
-        mid.addView(new FeatureArt(this, Features.stepScene(step), false), Ui.wide(this, 12));
-        mid.addView(Ui.display(this, Features.stepTitle(step), 27, Ui.INK), Ui.wide(this, 18));
-        mid.addView(words(Features.stepWhy(step), 15.5f, Ui.MUTED), Ui.wide(this, 8));
+        mid.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
+        View mark = Kit.mark(this, stepGlyph(step), Looks.STUDY, Ui.T.bg);
+        ((LinearLayout.LayoutParams) mark.getLayoutParams()).topMargin = dp(20);
+        mid.addView(mark);
+        TextView title = Ui.display(this, Features.stepTitle(step), Kit.twilight() ? 32 : 28, Ui.INK);
+        title.setGravity(Gravity.CENTER);
+        mid.addView(title, Ui.wide(this, 24));
+        TextView why = words(Features.stepWhy(step), 16, Ui.INK);
+        why.setGravity(Gravity.CENTER);
+        mid.addView(why, Ui.wide(this, 12));
         // what Android will show next, so the page that opens after the button is no surprise
-        LinearLayout next = new LinearLayout(this);
-        next.setOrientation(LinearLayout.VERTICAL);
-        next.setPadding(dp(14), dp(10), dp(14), dp(11));
-        next.setBackground(Ui.box(this, Ui.SURFACE, 0, 16));
-        next.addView(Ui.eyebrow(this, "What happens next"));
-        next.addView(words(Features.stepNext(step), 14f, Ui.INK), Ui.wide(this, 3));
-        mid.addView(next, Ui.wide(this, 14));
+        LinearLayout next = Kit.line(this);
+        next.setPadding(dp(16), dp(14), dp(16), dp(14));
+        next.setBackground(Ui.box(this, Ui.SURFACE, 0, Kit.cardR() - 4));
+        next.addView(new Glyph(this, Glyph.INFO, Ui.TEAL_DARK), new LinearLayout.LayoutParams(dp(24), dp(24)));
+        LinearLayout.LayoutParams nl = Kit.grow();
+        nl.setMarginStart(dp(14));
+        next.addView(words(Features.stepNext(step), 14.5f, Ui.INK), nl);
+        mid.addView(next, Ui.wide(this, 24));
         if (tried) {
-            TextView hint = words("Not allowed yet. You can try again, or skip this for now.", 13.5f, Ui.AMBER);
+            TextView hint = words("Not allowed yet. You can try again, or skip this for now.", 14, Ui.AMBER);
             hint.setPadding(dp(12), dp(9), dp(12), dp(9));
             hint.setBackground(Ui.box(this, Ui.AMBER_SOFT, 0, 14));
             mid.addView(hint, Ui.wide(this, 14));
         }
         final String extra = Features.stepExtra(this, step);
         if (extra != null) {
-            TextView more = Ui.label(this, extra, 13.5f, accent, true);
-            more.setPadding(0, dp(10), 0, dp(4));
+            TextView more = Ui.label(this, extra, 14, accent, true);
+            more.setGravity(Gravity.CENTER);
+            more.setMinHeight(dp(48));
             more.setOnClickListener(v -> Permissions.requestExtra(this, step));
             mid.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
@@ -502,11 +453,29 @@ public class SetupActivity extends LangActivity {
             // asked for something that needs no Android page (it is already on): carry on
             if (Permissions.isOk(this, step) && step != Permissions.WALLPAPER) checkReturn();
         });
-        TextView skip = link(FeaturePlan.optional(step) ? "Skip this one" : "Not now", Ui.MUTED, v -> {
+        TextView skip = link(FeaturePlan.optional(step) ? "Skip this one" : "Not now", Ui.TEAL_DARK, v -> {
             launched = -1;
             advanceSkipping();
         });
         setFoot(main, skip);
+    }
+
+    /** The picture of a step. */
+    private static int stepGlyph(int step) {
+        switch (step) {
+            case FeaturePlan.S_NOTIF: return Glyph.BELL;
+            case FeaturePlan.S_ALARMS_ON:
+            case FeaturePlan.S_EXACT: return Glyph.ALARM;
+            case FeaturePlan.S_FULLSCREEN: return Glyph.LOCK;
+            case FeaturePlan.S_USAGE: return Glyph.CHART;
+            case FeaturePlan.S_BATTERY:
+            case FeaturePlan.S_MAKER: return Glyph.SHIELD;
+            case FeaturePlan.S_HOME: return Glyph.HOME;
+            case FeaturePlan.S_WALLPAPER: return Glyph.WALL;
+            case FeaturePlan.S_WEATHER: return Glyph.SUN;
+            case FeaturePlan.S_OVERLAY: return Glyph.LAYERS;
+            default: return Glyph.MOON;
+        }
     }
 
     private void advanceSkipping() {
@@ -520,18 +489,24 @@ public class SetupActivity extends LangActivity {
         mode = DONE;
         LinearLayout body = body();
         int n = pickedCount();
-        body.addView(Ui.eyebrow(this, n == 0 ? "Setup" : "All set"));
         LinearLayout mid = middle(body);
-        mid.addView(new FeatureArt(this, FeatureScenes.DONE, false), Ui.wide(this, 14));
-        mid.addView(Ui.display(this, n == 0 ? "Nothing to set up yet" : "Your features are ready", 28, Ui.INK), Ui.wide(this, 18));
-        mid.addView(words(n == 0
+        mid.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
+        View mark = Kit.mark(this, n == 0 ? Glyph.SUN : Glyph.CHECK, Looks.STUDY, Ui.T.bg);
+        ((LinearLayout.LayoutParams) mark.getLayoutParams()).topMargin = dp(36);
+        mid.addView(mark);
+        TextView title = Ui.display(this, n == 0 ? "Nothing to set up yet" : "Your features are ready", Kit.twilight() ? 32 : 28, Ui.INK);
+        title.setGravity(Gravity.CENTER);
+        mid.addView(title, Ui.wide(this, 24));
+        TextView said = words(n == 0
                 ? "That is fine. Add any feature later from Settings, and Dinacharya asks only for what it needs then."
-                : "Here is what you chose. Anything that still needs a setting can be finished now or later.", 15.5f, Ui.MUTED), Ui.wide(this, 8));
+                : "Here is what you chose. Anything that still needs a setting can be finished now or later.", 16, Ui.INK);
+        said.setGravity(Gravity.CENTER);
+        mid.addView(said, Ui.wide(this, 10));
         if (n > 0) {
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.VERTICAL);
             card.setPadding(dp(16), dp(6), dp(16), dp(6));
-            card.setBackground(Ui.box(this, Ui.SURFACE, 0, 22));
+            card.setBackground(Ui.box(this, Ui.SURFACE, 0, Kit.cardR()));
             boolean first = true;
             for (int f = 0; f < FeaturePlan.FEATURES; f++) {
                 if (!picked[f]) continue;
@@ -567,60 +542,5 @@ public class SetupActivity extends LangActivity {
             }
         }
         finish();
-    }
-
-    // ------------------------------------------------------------------ the tick
-
-    /** The round mark at the end of a feature card: an empty ring, or a filled circle with a tick that pops in. */
-    private static final class CheckView extends View {
-        private final int accent;
-        private boolean on;
-        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path path = new Path();
-
-        CheckView(android.content.Context c, int accent) {
-            super(c);
-            this.accent = accent;
-        }
-
-        void set(boolean on, boolean animate) {
-            boolean changed = this.on != on;
-            this.on = on;
-            invalidate();
-            if (changed && animate) {
-                animate().cancel();
-                setScaleX(0.8f);
-                setScaleY(0.8f);
-                animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(new android.view.animation.OvershootInterpolator(2.2f)).start();
-            }
-        }
-
-        @Override
-        protected void onDraw(Canvas c) {
-            float w = getWidth(), h = getHeight(), r = Math.min(w, h) / 2f - 2f;
-            float cx = w / 2f, cy = h / 2f;
-            if (on) {
-                p.setStyle(Paint.Style.FILL);
-                p.setColor(accent);
-                if (Ui.fluid) c.drawRoundRect(cx - r, cy - r, cx + r, cy + r, r * 0.42f, r * 0.42f, p);
-                else c.drawCircle(cx, cy, r, p);
-                path.reset();
-                path.moveTo(cx - r * 0.42f, cy + r * 0.02f);
-                path.lineTo(cx - r * 0.1f, cy + r * 0.34f);
-                path.lineTo(cx + r * 0.46f, cy - r * 0.3f);
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(r * 0.22f);
-                p.setStrokeCap(Paint.Cap.ROUND);
-                p.setStrokeJoin(Paint.Join.ROUND);
-                p.setColor(Ui.fluid ? Ui.ON_FILL : 0xFF1B1405);
-                c.drawPath(path, p);
-            } else {
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(2f * getResources().getDisplayMetrics().density);
-                p.setColor(Ui.fluid ? Ui.MUTED : 0x66FFFFFF);
-                if (Ui.fluid) c.drawRoundRect(cx - r, cy - r, cx + r, cy + r, r * 0.42f, r * 0.42f, p);
-                else c.drawCircle(cx, cy, r, p);
-            }
-        }
     }
 }

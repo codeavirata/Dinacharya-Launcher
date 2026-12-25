@@ -1,7 +1,6 @@
 package app.dinacharya.wallpaper;
 
 import android.app.Activity;
-import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -95,31 +94,30 @@ final class SlotCard {
         final boolean waiting = b.live == Routine.LIVE_WAIT;
         final boolean off = b.live == Routine.LIVE_OFF;
         if (off) return null;
-        boolean systemNight = (a.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        final boolean dark = PosterRenderer.isNight(base, systemNight);
-        final int ink = dark ? FluidRules.DARK_INK : FluidRules.LIGHT_INK;
-        final int ink2 = dark ? FluidRules.DARK_INK2 : FluidRules.LIGHT_INK2;
-        final int acc = dark ? FluidRules.KIND_DARK[0] : FluidRules.KIND_LIGHT[0];
-        final int hair = dark ? 0x26FFFFFF : 0x1F111827;
+        final Looks.Tok k = LookStore.tok(a);
+        final boolean dark = k.dark;
+        final int ink = k.ink;
+        final int ink2 = k.muted;
+        final int acc = k.accent;
+        final int hair = k.line;
         final Typeface semi = Typeface.create("sans-serif-medium", Typeface.BOLD);
         final Typeface med = Typeface.create("sans-serif-medium", Typeface.NORMAL);
         final Typeface reg = Typeface.create("sans-serif", Typeface.NORMAL);
 
         FrameLayout overlay = new FrameLayout(a);
         overlay.setClickable(true);
-        overlay.setBackgroundColor(dark ? (blur ? 0x66081014 : 0xB3081014) : (blur ? 0x66EDF3F5 : 0xB3EDF3F5));
+        overlay.setBackgroundColor(DaySky.alpha(k.bg, blur ? 0.4f : 0.7f));
         overlay.setOnClickListener(v -> host.close());
 
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(a, 16), dp(a, 18), dp(a, 16), dp(a, 12));
-        int glass = dark ? (blur ? FluidRules.DARK_GLASS : 0xF2121E24) : (blur ? FluidRules.LIGHT_GLASS : 0xF5FFFFFF);
-        card.setBackground(box(glass, hair, 24, a));
+        card.setBackground(box(k.surface, hair, 28, a));
         card.setClickable(true);   // a tap on the card itself does not close it
 
         // the header: the slot, its time and how far through it you are
         String title = b.title.isEmpty() ? Routine.KIND_NAMES[b.kind] : b.title;
-        card.addView(text(a, title, 20f, ink, semi, false));
+        card.addView(text(a, title, 22f, ink, LookStore.head(LookStore.design(a)), false));
         String sub;
         if (onBreak) {
             sub = "On a break  ·  back at " + Routine.formatTime(sl.end, base.fmt24);
@@ -136,7 +134,7 @@ final class SlotCard {
 
         float frac = FluidRules.progress(p.tt, sl.start, sl.end);
         FrameLayout bar = new FrameLayout(a);
-        bar.setBackground(box(dark ? 0x33FFFFFF : 0x1A111827, 0, 2, a));
+        bar.setBackground(box(DaySky.alpha(ink, 0.18f), 0, 2, a));
         View fill = new View(a);
         fill.setBackground(box(acc, 0, 2, a));
         bar.addView(fill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -240,9 +238,7 @@ final class SlotCard {
         sw.setChecked(lib);
         sw.setClickable(false);
         sw.setFocusable(false);
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        sw.setThumbTintList(new ColorStateList(states, new int[]{0xFFFFFFFF, dark ? 0xFFD2D2D6 : 0xFFFFFFFF}));
-        sw.setTrackTintList(new ColorStateList(states, new int[]{acc, dark ? 0x55FFFFFF : 0x33000000}));
+        Ui.dressSwitch(sw, acc, dark ? 0xFF04201C : 0xFFFFFFFF, ink2);
         libRow.addView(sw);
         libRow.setOnClickListener(v -> {
             host.close();
@@ -257,13 +253,6 @@ final class SlotCard {
         cp.leftMargin = dp(a, 24);
         cp.rightMargin = dp(a, 24);
         cp.bottomMargin = dp(a, 40);
-        if (DayBackground.effective(a) == DaySky.FLUID_SUN) {
-            // The sun arc picture: the card sits to the right (99 from the left, 20 from the right) so the rail stays in view beside it;
-            // on a narrow screen it keeps at least 250 across.
-            float wDp = a.getResources().getDisplayMetrics().widthPixels / a.getResources().getDisplayMetrics().density;
-            cp.leftMargin = dp(a, Math.max(24f, Math.min(99f, wDp - 20f - 250f)));
-            cp.rightMargin = dp(a, 20);
-        }
         overlay.addView(card, cp);
         Insets.pad(overlay);
         overlay.setContentDescription(title + ". Quick actions.");

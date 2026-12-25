@@ -84,7 +84,7 @@ final class AdSlot extends LinearLayout {
             box.addView(adView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.CENTER));
             addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 50)));
-            status = Ui.label(a, "Loading an ad…", 11, Ui.MUTED, false);
+            status = Ui.label(a, "Loading an ad…", 12, Ui.MUTED, false);
             status.setGravity(Gravity.CENTER);
             addView(status, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             TextView remove = Ui.label(a, "Remove ads with Pro", 12, Ui.TEAL_DARK, true);

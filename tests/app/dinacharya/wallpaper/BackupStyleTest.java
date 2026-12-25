@@ -49,10 +49,12 @@ public class BackupStyleTest {
 
         // The code that collects and applies it.
         String data = read("BackupData.java");
-        ok("a backup collects the look the person chose (only when one was chosen)",
-                data.contains("if (p.contains(DaySky.K_STYLE)) out.put(DaySky.BACKUP_FILE, DaySky.backupText(DayBackground.saved(c)));"));
-        ok("a restore puts the look back, and leaves this phone's choice when the backup has none",
-                data.contains("int style = DaySky.fromBackup(b.files.get(DaySky.BACKUP_FILE));") && data.contains("if (style >= 0) ed.putInt(DaySky.K_STYLE, style);"));
+        ok("a backup collects the theme the person chose, and its colours",
+                data.contains("out.put(LookStore.BACKUP_FILE, Looks.backup(LookStore.saved(c), LookStore.mode(c), LookStore.kept(c),")
+                        && data.contains("LookStore.savedColour(c, Looks.CLEAN), LookStore.savedColour(c, Looks.TWILIGHT))"));
+        ok("a restore puts the colours back", data.contains("LookStore.K_COLOUR + Looks.CLEAN, look[3]") && data.contains("LookStore.K_COLOUR + Looks.TWILIGHT, look[4]"));
+        ok("a restore puts the theme back, and leaves this phone's choice when the backup has none",
+                data.contains("Looks.fromBackup(") && data.contains("if (look != null) {") && data.contains("putInt(LookStore.K_DESIGN, look[0])"));
 
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
         if (fails != 0) System.exit(1);

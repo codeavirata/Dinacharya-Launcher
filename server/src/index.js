@@ -4,6 +4,8 @@
 // No names, emails or phone numbers are stored. A person is recognised by three keys (see who() below), so that deleting and installing
 // the app again gives the same code, and a new install cannot be used to redeem a second code.
 
+import { circle } from './circle.js';
+
 export const FRIEND_DAYS = 7;
 export const INVITER_DAYS = 7;          // days for each of the first TIER_ONE_COUNT friends
 export const TIER_ONE_COUNT = 4;
@@ -71,10 +73,10 @@ function newCode() {
   return s;
 }
 
-async function body(req) {
+async function body(req, most = 2000) {
   try {
     const t = await req.text();
-    if (t.length > 2000) return null;
+    if (t.length > most) return null;
     const j = JSON.parse(t);
     return j && typeof j === 'object' ? j : null;
   } catch (e) { return null; }
@@ -133,6 +135,67 @@ async function openLink(req, env, code, now) {
   return new Response(null, { status: 302, headers: { location: playUrl(code), 'cache-control': 'no-store' } });
 }
 
+// ---- the weather for the wallpapers
+// The app sends its approximate place, already rounded to a tenth of a degree. It is asked from the Norwegian Meteorological Institute
+// (api.met.no, CC BY 4.0) by this server, so the phone's address never reaches them, and it is not written down anywhere here. Their terms ask
+// for a name and a contact in the User-Agent, and for answers to be kept for a while: Cloudflare keeps each place for half an hour.
+const MET = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
+const MET_AGENT = 'DinacharyaLauncher/1.0 https://dinacharya.codeavirata.in codeavirata.support@gmail.com';
+
+// The word the app knows for a symbol of theirs ("lightrainshowers_day" and the like), or null.
+export function skyWord(symbol) {
+  const s = typeof symbol === 'string' ? symbol.split('_')[0] : '';
+  if (!s) return null;
+  if (s.includes('thunder')) return 'thunder';
+  if (s.includes('snow') || s.includes('sleet')) return 'snow';
+  if (s.includes('rain')) return s.startsWith('heavy') ? 'heavyrain' : 'rain';
+  return { clearsky: 'clear', fair: 'fair', partlycloudy: 'fair', cloudy: 'cloudy', fog: 'fog' }[s] || null;
+}
+
+// "seconds,word,degrees;..." for the hours from the one going on to a day from now.
+export function skyHours(doc, now) {
+  const out = [];
+  const list = doc && doc.properties && Array.isArray(doc.properties.timeseries) ? doc.properties.timeseries : [];
+  for (const h of list) {
+    const at = Date.parse(h && h.time);
+    if (!(at > now - 3600e3) || at > now + 26 * 3600e3) continue;
+    const d = h.data || {};
+    const span = d.next_1_hours || d.next_6_hours;
+    const word = skyWord(span && span.summary && span.summary.symbol_code);
+    const deg = d.instant && d.instant.details ? d.instant.details.air_temperature : NaN;
+    if (word && Number.isFinite(deg)) out.push(Math.round(at / 1000) + ',' + word + ',' + deg);
+  }
+  return out.join(';');
+}
+
+async function weather(b, now) {
+  const lat = b && b.lat, lon = b && b.lon;
+  if (typeof lat !== 'number' || typeof lon !== 'number' || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) return bad('bad request');
+  try {
+    const r = await fetch(MET + '?lat=' + lat.toFixed(1) + '&lon=' + lon.toFixed(1), {
+      headers: { 'user-agent': MET_AGENT, accept: 'application/json' },
+      cf: { cacheTtlByStatus: { '200-203': 1800, '204-599': 0 }, cacheEverything: true },
+      signal: AbortSignal.timeout(8000),
+    });
+    const hours = r.ok ? skyHours(await r.json(), now) : '';
+    if (hours) return json({ ok: true, hours });
+  } catch (e) { /* they are down or slow: the app keeps the forecast it has */ }
+  return bad('The weather is not available right now.', 503);
+}
+
+// ---- the link of a circle
+// Opens the app on the circle's code; a phone without the app gets the way to it. Nothing is looked up, so the page says the same for any code.
+function circlePage(code) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Join a circle in Dinacharya</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,Roboto,sans-serif;background:#f8f9fe;color:#191c20}
+main{max-width:400px;padding:32px 24px;text-align:center}h1{font-weight:500;font-size:28px;line-height:1.25;margin:0 0 8px}p{margin:0 0 20px;color:#44474e}b{display:block;font-size:34px;letter-spacing:.12em;margin:20px 0;font-weight:500}
+a{display:block;border-radius:28px;padding:15px;margin-top:12px;text-decoration:none;background:#d6e3ff;color:#00315f;font-weight:500}a.m{background:#0b57d0;color:#fff}@media(prefers-color-scheme:dark){body{background:#111318;color:#e2e2e9}p{color:#c4c6d0}}</style></head>
+<body><main><h1>You are invited to a circle</h1><p>Study with people you know, and see who used the week best.</p><b>${code}</b><a class="m" href="dinacharya://circle/${code}">Open in Dinacharya</a><a href="${PLAY}">Get the app</a>
+<p style="margin-top:20px">Already have it? Open the Circle tab and type the code.</p></main></body></html>`;
+  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
+    'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
+}
+
 export async function handle(req, env) {
   const url = new URL(req.url);
   const now = typeof env.NOW === 'function' ? env.NOW() : Date.now();
@@ -140,11 +203,19 @@ export async function handle(req, env) {
   if (req.method === 'GET' && (url.pathname === '/health' || (url.pathname === '/' && !env.ASSETS))) return json({ ok: true, service: 'dinacharya-invites' });
   const land = req.method === 'GET' ? url.pathname.match(/^\/i\/([A-Za-z0-9-]{1,16})$/) : null;
   if (land) return openLink(req, env, normaliseCode(land[1]), now);
+  const join = req.method === 'GET' ? url.pathname.match(/^\/c\/([A-Z0-9]{8})$/) : null;
+  if (join) return circlePage(join[1]);
   // Anything else that is only looked at is a page of the site (the Worker runs first only for the routes in wrangler.toml, so this is a safety net).
   if ((req.method === 'GET' || req.method === 'HEAD') && env.ASSETS && typeof env.ASSETS.fetch === 'function') return env.ASSETS.fetch(req);
   if (req.method !== 'POST') return bad('not found', 404);
-  const strict = url.pathname === '/v1/redeem' || url.pathname === '/v1/check';   // the two that tell whether a code exists
+  const strict = url.pathname === '/v1/redeem' || url.pathname === '/v1/check'   // those that tell whether a code exists
+    || url.pathname === '/v1/circle/look' || url.pathname === '/v1/circle/join' || url.pathname === '/v1/circle/signin';
   if (await limited(req, env, strict ? 'STRICT' : 'LIMITER', url.pathname)) return bad('Too many tries. Please wait a minute and try again.', 429);
+  if (url.pathname === '/v1/weather') return weather(await body(req), now);   // knows nothing about the person: no device, and nothing is stored
+  if (url.pathname.startsWith('/v1/circle/')) {
+    const cb = await body(req, 8000);   // a Google token alone can be 2000 letters
+    return cb ? circle(url.pathname.slice(11), cb, req, env, now) : bad('bad request');
+  }
   const db = env.DB;
   const b = await body(req);
   if (!b || !validDevice(b.device)) return bad('bad request');

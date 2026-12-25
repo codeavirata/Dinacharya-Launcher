@@ -27,6 +27,14 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Only used for Google sign-in and the Drive backup. Nothing is sent unless you sign in. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The weather on the wallpaper: only the approximate place, only when the person allows it, and only read while a screen of the app is open. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false" />
     <!-- Lets the automatic backup wait for Wi-Fi when you choose "Wi-Fi only", and lets ads load. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- The "Pro" plans (monthly and lifetime) through Google Play. -->
@@ -145,6 +153,24 @@
             android:label="Home screen"
             android:windowSoftInputMode="stateHidden|adjustResize" />
 
+        <!-- "Choose your style": Simple or Routine, right after the welcome. -->
+        <activity
+            android:name=".ChooseActivity"
+            android:exported="false"
+            android:label="Choose your style" />
+
+        <!-- Choose your look: the three themes, as a step of the setup and from Settings, Theme. -->
+        <activity
+            android:name=".ThemeActivity"
+            android:exported="false"
+            android:label="Theme" />
+
+        <!-- The calm wallpapers of Simple mode: the last step of the Simple start, and Settings, Wallpaper. -->
+        <activity
+            android:name=".CalmGalleryActivity"
+            android:exported="false"
+            android:label="Wallpaper" />
+
         <!-- The first-start setup: every permission and setting, one list. -->
         <activity
             android:name=".SetupActivity"
@@ -173,6 +199,33 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="dinacharya" android:host="invite" />
+            </intent-filter>
+        </activity>
+
+        <!-- One circle: the day, the week, its challenges and its members; and the pages behind them. -->
+        <activity
+            android:name=".CircleMoreActivity"
+            android:exported="false"
+            android:label="Circle"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".CircleActivity"
+            android:exported="false"
+            android:label="Circle"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <!-- A circle's link, dinacharya://circle/CODE: opens the Circle tab, which asks before anything is joined. -->
+        <activity
+            android:name=".CircleLinkActivity"
+            android:exported="true"
+            android:label="Circle"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dinacharya" android:host="circle" />
             </intent-filter>
         </activity>
 
@@ -287,6 +340,21 @@
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- Live study: the buttons of its notification, and the turns between study and break in a session. -->
+        <receiver
+            android:name=".CircleLive$Buttons"
+            android:exported="false" />
+
+        <receiver
+            android:name=".CircleAlerts$Evening"
+            android:exported="false" />
+
+        <!-- Circle: sends the day's numbers and reads the circles about once an hour. Runs only while signed in to Circle. -->
+        <service
+            android:name=".CircleStore$CircleJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Every few hours: looks at the alarms and the wallpaper and puts back what the phone dropped. -->
         <service
             android:name=".HealthJob"
@@ -300,7 +368,7 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
-        <!-- Dinacharya Minimalist Launcher's live wallpaper: your day on the home screen, the lock screen and in recent apps. The launcher asks
+        <!-- Dinacharya: Focus Launcher's live wallpaper: your day on the home screen, the lock screen and in recent apps. The launcher asks
              Android to put it in place; the person confirms once on Android's own preview screen. -->
         <service
             android:name=".PosterWallpaperService"

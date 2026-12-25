@@ -24,7 +24,7 @@ final class FluidDefault {
             int change = FluidDefaultRules.plan(p.getBoolean(K_DONE, false), p.contains(K_COLOURS) ? p.getInt(K_COLOURS, -1) : -1,
                     p.contains(DaySky.K_STYLE) ? p.getInt(DaySky.K_STYLE, -1) : -1);
             SharedPreferences.Editor e = p.edit().putBoolean(K_DONE, true);
-            if ((change & FluidDefaultRules.CHANGE_COLOURS) != 0) e.putInt(K_COLOURS, Ui.COLOURS_FLUID);
+            if ((change & FluidDefaultRules.CHANGE_COLOURS) != 0) e.putInt(K_COLOURS, FluidDefaultRules.FLUID_COLOURS);
             if ((change & FluidDefaultRules.CHANGE_STYLE) != 0) e.putInt(DaySky.K_STYLE, DaySky.FLUID);
             // builds 109 and 110 had the sun arc as a layout setting; it is a look of its own now, so a phone that chose it keeps it
             if (p.contains(SunRules.OLD_LAYOUT_KEY)) {

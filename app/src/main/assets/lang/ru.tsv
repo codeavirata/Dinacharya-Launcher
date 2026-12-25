@@ -58,9 +58,9 @@ No battery limits	Без ограничений батареи
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	Не даёт телефону усыплять приложение. Выберите для батареи значение «Без ограничений» на странице сведений о приложении.
 Allow background activity	Разрешить фоновую работу
 Some phones stop apps unless you allow this in their own settings.	Некоторые телефоны останавливают приложения, если это не разрешено в их собственных настройках.
-Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Найдите Dinacharya Minimalist Launcher и разрешите автозапуск или фоновую работу.
+Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Найдите Dinacharya: Focus Launcher и разрешите автозапуск или фоновую работу.
 Open Battery, and choose Unrestricted or Allow background activity.	Откройте «Батарея» и выберите «Без ограничений» или «Разрешить фоновую работу».
-Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher, «Батарея»
+Open Settings, Apps, Dinacharya: Focus Launcher, Battery	Откройте «Настройки», «Приложения», Dinacharya: Focus Launcher, «Батарея»
 Alarms	Будильники
 Rings when a slot of your day starts	Звонит, когда начинается слот вашего дня
 Missed alarms	Пропущенные будильники
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	В файле резервной �
 The backup file has too many entries.	В файле резервной копии слишком много записей.
 The backup file is too large.	Файл резервной копии слишком большой.
 The backup file is damaged.	Файл резервной копии повреждён.
-This is not a Dinacharya Minimalist Launcher backup.	Это не резервная копия Dinacharya Minimalist Launcher.
+This is not a Dinacharya backup.	Это не резервная копия Dinacharya.
 This backup was made by a newer version of the app. Update the app first.	Эта резервная копия создана более новой версией приложения. Сначала обновите приложение.
 The backup has no readable routine.	В резервной копии нет читаемого распорядка.
 Could not make a folder for the backup.	Не удалось создать папку для резервной копии.
@@ -175,11 +175,11 @@ Only when I tap “Back up”	Только когда я нажму «Созда
 Daily	Ежедневно
 Weekly	Еженедельно
 Monthly	Ежемесячно
-Let Dinacharya Minimalist Launcher run in the background	Разрешить Dinacharya Minimalist Launcher работать в фоне
-So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	Чтобы будильники никогда не опаздывали, выберите для Dinacharya Minimalist Launcher расход батареи «Без ограничений» (на некоторых телефонах это «Не оптимизировать» или «Без ограничений»).\n\n1. Нажмите «Открыть сведения о приложении» ниже.\n2. Нажмите «Батарея» (или «Расход заряда приложением»).\n3. Выберите «Без ограничений».\n\nОбщий список батареи в Android скрывает Dinacharya Minimalist Launcher, пока вы не переключите фильтр на «Все приложения».
+Let Dinacharya run in the background	Разрешить Dinacharya работать в фоне
+So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	Чтобы будильники никогда не опаздывали, выберите для Dinacharya: Focus Launcher расход батареи «Без ограничений» (на некоторых телефонах это «Не оптимизировать» или «Без ограничений»).\n\n1. Нажмите «Открыть сведения о приложении» ниже.\n2. Нажмите «Батарея» (или «Расход заряда приложением»).\n3. Выберите «Без ограничений».\n\nОбщий список батареи в Android скрывает Dinacharya: Focus Launcher, пока вы не переключите фильтр на «Все приложения».
 Open app info	Открыть сведения о приложении
 Battery list	Список батареи
-Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	Переключите фильтр на «Все приложения» и найдите Dinacharya Minimalist Launcher.
+Switch the filter to All apps, then find Dinacharya: Focus Launcher.	Переключите фильтр на «Все приложения» и найдите Dinacharya: Focus Launcher.
 Not signed in to Google.	Вход в Google не выполнен.
 Could not reach Google Drive{1}	Не удалось связаться с Google Диском{1}
 Backup failed: {1}	Не удалось создать копию: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	Android не
 Test alarm set	Тестовый будильник установлен
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	Он прозвонит через 10 секунд. Чтобы проверить всё как в жизни, сейчас нажмите кнопку питания и заблокируйте телефон.{1}
 Could not open that screen	Не удалось открыть этот экран
-Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher, «Будильники и напоминания»
-Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher, «Уведомления»
-Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher и разрешите полноэкранные уведомления
+Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	Откройте «Настройки», «Приложения», Dinacharya: Focus Launcher, «Будильники и напоминания»
+Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	Откройте «Настройки», «Приложения», Dinacharya: Focus Launcher, «Уведомления»
+Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	Откройте «Настройки», «Приложения», Dinacharya: Focus Launcher и разрешите полноэкранные уведомления
 Choose Alerting, and allow pop-up on screen.	Выберите «Со звуком» и разрешите всплывающие окна на экране.
 Alarms are off, so nothing is set in Android.	Будильники отключены, поэтому в Android ничего не установлено.
 Set in Android for {1}	Установлен в Android на {1}
@@ -388,7 +388,7 @@ Go back	Назад
 Open anyway	Всё равно открыть
 Opening the lock screen…	Открывается экран блокировки…
 This lock is strict. There is no way past it until it ends.	Эта блокировка строгая. Обойти её нельзя, пока она не закончится.
-To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	Чтобы снять эту блокировку, откройте приложение с главного экрана Dinacharya Minimalist Launcher.
+To break this lock, open the app from the Dinacharya home screen.	Чтобы снять эту блокировку, откройте приложение с главного экрана Dinacharya.
 You can open it in {1} s	Вы сможете открыть его через {1} с
 You can open it now.	Теперь вы можете его открыть.
 Your home screen	Ваш главный экран
@@ -422,14 +422,14 @@ Every slot has its alarm off.	У каждого слота отключён ко
 Test	Тест
 Tip: allow background use so alarms are never late. Tap to open.	Совет: разрешите работу в фоновом режиме, чтобы будильники никогда не опаздывали. Нажмите, чтобы открыть.
 Today's goals	Цели на сегодня
-Dinacharya Minimalist Launcher closed unexpectedly last time	В прошлый раз Dinacharya Minimalist Launcher неожиданно закрылся
+Dinacharya closed unexpectedly last time	В прошлый раз Dinacharya неожиданно закрылся
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	Приносим извинения. Нажмите «Копировать сведения» и отправьте их разработчику, чтобы это исправили.
 Copy details	Копировать сведения
 Dismiss	Закрыть
 Dinacharya problem report	Отчёт о проблеме Dinacharya
 Details copied	Сведения скопированы
-Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher больше не ваше главное приложение
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, а также когда выбрано другое главное приложение. Снова сделать Dinacharya Minimalist Launcher главным приложением?
+Dinacharya is not your home app any more	Dinacharya больше не ваше главное приложение
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, а также когда выбрано другое главное приложение. Снова сделать Dinacharya главным приложением?
 Make it my home app	Сделать главным приложением
 Stop asking	Больше не спрашивать
 Open Settings, then Apps, Default apps, Home app	Откройте «Настройки», затем «Приложения», «Приложения по умолчанию», «Главное приложение»
@@ -473,7 +473,7 @@ Could not open the app info.	Не удалось открыть сведения
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	Не удалось запустить главный экран.\nВаши приложения в порядке. Повторите попытку или выберите другое главное приложение.
 Try again	Повторить
 Change home app	Сменить главное приложение
-Open Dinacharya Minimalist Launcher	Открыть Dinacharya Minimalist Launcher
+Open Dinacharya	Открыть Dinacharya
 Auto	Авто
 Dark	Тёмная
 Light	Светлая
@@ -487,12 +487,12 @@ Nothing	Ничего
 Change	Изменить
 Home app	Главное приложение
 A calmer home screen	Более спокойный главный экран
-Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher — ваше главное приложение
+Dinacharya is your home app	Dinacharya — ваше главное приложение
 Not your home app yet	Пока не ваше главное приложение
 Pressing Home shows this screen.	Кнопка «Домой» показывает этот экран.
 Press Try it to look first.	Сначала нажмите «Попробовать», чтобы посмотреть.
 Set	Задать
-The Dinacharya Minimalist Launcher wallpaper is on	Обои Dinacharya Minimalist Launcher включены
+The Dinacharya wallpaper is on	Обои Dinacharya включены
 Only the lock screen has it	Они только на экране блокировки
 Wallpaper not in place yet	Обои ещё не установлены
 Your day shows on the home screen, lock screen and recent apps.	Ваш день показывается на главном экране, экране блокировки и в недавних приложениях.
@@ -543,7 +543,7 @@ Lock apps for a time	Заблокировать приложения на вре
 Add a locked group	Добавить заблокированную группу
 More than one lock	Больше одной блокировки
 Hold locks and pauses everywhere	Удерживать блокировки и паузы везде
-Lets Dinacharya Minimalist Launcher see which app is in front	Позволяет Dinacharya Minimalist Launcher видеть, какое приложение открыто на переднем плане
+Lets Dinacharya see which app is in front	Позволяет Dinacharya видеть, какое приложение открыто на переднем плане
 Display over other apps	Поверх других приложений
 Lets the lock screen appear over an app	Позволяет экрану блокировки появляться поверх приложения
 Hidden apps	Скрытые приложения
@@ -583,7 +583,7 @@ Home	Главная
 Routine	Распорядок
 You’re all set	Всё готово
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	Нажмите кнопку «Домой», чтобы увидеть свой день. Всё остальное здесь, на панели: ваш распорядок, аналитика, резервное копирование и настройки.
-One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Остался один шаг: сделайте Dinacharya Minimalist Launcher главным приложением, чтобы при нажатии «Домой» вы видели свой день. Всё остальное здесь, на панели: ваш распорядок, аналитика, резервное копирование и настройки.
+One more step: make Dinacharya your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Остался один шаг: сделайте Dinacharya главным приложением, чтобы при нажатии «Домой» вы видели свой день. Всё остальное здесь, на панели: ваш распорядок, аналитика, резервное копирование и настройки.
 Stay here	Остаться здесь
 Go to my home screen	Перейти на мой главный экран
 Your video pass has ended	Доступ за просмотр видео закончился
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	Недоступно или «Огран
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	Не даёт телефону усыпить приложение. Установите для батареи значение «Без ограничений» на странице сведений о приложении.
 Open Android’s battery list	Открыть список батареи Android
 Your phone's maker stops apps in the background unless you allow it.	Производитель вашего телефона останавливает приложения в фоне, если вы не разрешите это.
-Make Dinacharya Minimalist Launcher your home app	Сделайте Dinacharya Minimalist Launcher главным приложением
+Make Dinacharya your home app	Сделайте Dinacharya главным приложением
 Pressing Home shows your day.	Нажатие «Домой» показывает ваш день.
-Put the Dinacharya Minimalist Launcher wallpaper in place	Установить обои Dinacharya Minimalist Launcher
+Put the Dinacharya wallpaper in place	Установить обои Dinacharya
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	Они только на экране блокировки. В предпросмотре Android выберите «Главный экран» (или оба).
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	Показывает ваш день на экране блокировки и в недавних приложениях. Android попросит подтвердить один раз.
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	Экран входа Google закрылся без выбора аккаунта. Если вы не закрывали его сами, Google пока не принимает это приложение. Нажмите «Проверить настройку», чтобы сравнить это приложение с настройками Google Cloud.
@@ -764,7 +764,7 @@ That report is no longer on the phone	Этого отчёта больше не�
 In your Google Drive backup.	В вашей резервной копии на Google Диске.
 Goes into your Google Drive backup next time it runs.	Попадёт в резервную копию на Google Диске при следующем запуске.
 Tip: sign in under Backup to keep every day in your Google Drive.	Совет: войдите в «Резервное копирование», чтобы сохранять каждый день на Google Диске.
-Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	Создано на вашем телефоне приложением Dinacharya Minimalist Launcher  ·  страница {1} из {2}
+Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	Создано на вашем телефоне приложением Dinacharya: Focus Launcher  ·  страница {1} из {2}
 Time by activity type, so far	Время по видам занятий, на данный момент
 Time by activity type	Время по видам занятий
 Suggestions for tomorrow	Предложения на завтра
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	Требует внимания: {1
 Days with a score of 70 or more: {1} of {2}.	Дней с баллом 70 и выше: {1} из {2}.
 Habits appear after a few answered days.	Привычки появляются после нескольких дней с ответами.
 Suggestions	Предложения
-Open Settings, Apps, Dinacharya Minimalist Launcher	Откройте «Настройки», «Приложения», Dinacharya Minimalist Launcher
+Open Settings, Apps, Dinacharya: Focus Launcher	Откройте «Настройки», «Приложения», Dinacharya: Focus Launcher
 Android is holding this setting back	Android сдерживает эту настройку
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Android блокирует некоторые переключатели у приложения, установленного из файла, а не из Google Play. Это разовая разблокировка:\n\n1. Нажмите «Открыть сведения о приложении» ниже.\n2. Нажмите меню ⋮ вверху справа.\n3. Выберите «Разрешить ограниченные настройки» и подтвердите PIN-кодом или отпечатком.\n4. Вернитесь назад и включите доступ к статистике использования.\n\nЕсли в меню ⋮ этого пункта пока нет, сначала один раз попробуйте включить доступ к статистике использования: после этого Android его покажет.
 Teal	Бирюзовый
@@ -1009,7 +1009,7 @@ Space at bottom	Отступ снизу
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Добавьте отступ сверху, если на экране блокировки большие часы, и снизу — для панели приложений.
 The {1} colours	Цвета «{1}»
 Phone use is read on this phone only. Nothing is sent anywhere.	Экранное время считывается только на этом телефоне. Ничего никуда не отправляется.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	Чтобы показывать экранное время, Android нужно ваше согласие. Нажмите кнопку, найдите Dinacharya Minimalist Launcher в списке и включите его.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	Чтобы показывать экранное время, Android нужно ваше согласие. Нажмите кнопку, найдите Dinacharya: Focus Launcher в списке и включите его.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Спасибо, что поддерживаете приложение.
 This phone	Этот телефон
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	Вопрос будильника, 
 Rings at the exact minute a slot starts.	Звонит в точную минуту начала слота.
 Keeps alarms and backups on time on phones that stop apps.	Сохраняет точность будильников и резервных копий на телефонах, которые останавливают приложения.
 {1} Not allowed yet.	{1} Пока не разрешено.
-Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	Откройте «Настройки» телефона, затем «Приложения», Dinacharya Minimalist Launcher
+Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	Откройте «Настройки» телефона, затем «Приложения», Dinacharya: Focus Launcher
 Help	Справка
 Quick guide	Краткое руководство
-Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher — ваш главный экран: на нём нет приложений, только ваш день, где текущий слот выделен. Нажмите на день, чтобы открыть панель, смахните вверх — все приложения, вниз — уведомления, удерживайте — настройки. Остальное в разделе «Настройки» > «Главный экран», а «Пройти обзор» покажет всё.
+Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya — ваш главный экран: на нём нет приложений, только ваш день, где текущий слот выделен. Нажмите на день, чтобы открыть панель, смахните вверх — все приложения, вниз — уведомления, удерживайте — настройки. Остальное в разделе «Настройки» > «Главный экран», а «Пройти обзор» покажет всё.
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	Выберите время начала; каждый слот следует за ним. Перетащите ≡, чтобы переместить слот, смахните влево, чтобы удалить, вправо — чтобы добавить ниже. Нажмите ⋮ на слоте для заметок, дублирования и другого.
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	На вкладке «Распорядок» добавьте ещё один распорядок и нажмите на дни, в которые он используется. Будильники, главный экран и отчёты каждый день следуют нужному распорядку.
 Weekdays and weekends	Будни и выходные
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	Бесплатно, а Pro — если нужн�
 Your day is the wallpaper	Ваш день — это обои
 Last check	Последняя проверка
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	Никаких значков и лишнего. Весь ваш главный экран — это ваш день: время, дата и каждый слот, где текущий выделен.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	Все приложения простым списком на мягком размытии вашего дня. Вводите текст для поиска. Проведите пальцем по полосе от А до Я, чтобы перейти к букве. Удерживайте приложение, чтобы добавить паузу, скрыть его или открыть сведения. Dinacharya Minimalist Launcher тоже есть в списке: нажмите на него, чтобы открыть панель.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	Все приложения простым списком на мягком размытии вашего дня. Вводите текст для поиска. Проведите пальцем по полосе от А до Я, чтобы перейти к букве. Удерживайте приложение, чтобы добавить паузу, скрыть его или открыть сведения. Dinacharya: Focus Launcher тоже есть в списке: нажмите на него, чтобы открыть панель.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	Нажмите на свой день, чтобы открыть панель. Смахните вниз — уведомления. Смахните влево — камера, вправо — телефон: оба можно заменить любым приложением. Удерживайте в любом месте для настроек.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	Задайте время подъёма и разбейте день на слоты: «Учёба», «Отдых», «Приём пищи» и другие. Держите один распорядок для будней и другие для выходных или дней экзаменов. Откройте панель, чтобы изменить их.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Каждый слот может зазвонить при начале и задать один вопрос: продолжать или изменить план? Перед сном он спрашивает, когда вы легли, а если вам нужно больше времени, говорит, чего это стоит в часах сна. Вопрос появляется сам и снова, когда вы будите телефон или возвращаетесь на главный экран.
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Закройте приложения, которые съедают ваше время, на выбранные часы: каждый день или в некоторые дни, либо только на ближайший час. Заблокированное приложение серое в списке, а экран блокировки показывает, когда оно откроется снова. Блокировку можно снять, подождав полминуты и введя предложение. Бесплатно: блокировка двух приложений. Pro: группы приложений, сколько угодно блокировок и строгие блокировки, которые нельзя снять. Настраивается в настройках главного экрана.
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Балл за каждый день, время в телефоне по часам и по приложениям, цели с сериями и понятные предложения. Сегодня и последние три дня бесплатны, и каждый можно сохранить как PDF. Pro добавляет все сохранённые дни и обзор недели.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Войдите через Google, чтобы делать резервные копии в приватное пространство вашего Диска и восстанавливать их на новом телефоне. В них входят настройки главного экрана, ваши распорядки и отчёты.
-The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Живые обои Dinacharya Minimalist Launcher показывают время, дату и каждый слот вашего дня, где текущий выделен, и обновляются сами. Они идут вместе с главным экраном: Dinacharya Minimalist Launcher просит Android установить их, и вы подтверждаете один раз, чтобы они были и на экране блокировки, и в недавних приложениях.
+The Dinacharya live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Живые обои Dinacharya показывают время, дату и каждый слот вашего дня, где текущий выделен, и обновляются сами. Они идут вместе с главным экраном: Dinacharya просит Android установить их, и вы подтверждаете один раз, чтобы они были и на экране блокировки, и в недавних приложениях.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Всё, чего ещё не хватает в настройке, перечислено здесь. Можно пропустить это сейчас и вернуться из «Настроек».
 Skip	Пропустить
 Next	Далее
@@ -1190,7 +1190,7 @@ Stop here	Остановиться
 It could not be opened. Please try again.	Не удалось открыть. Повторите попытку.
 Thank you for watching.\n{1}	Спасибо за просмотр.\n{1}
 This phone has no live wallpaper screen	На этом телефоне нет экрана живых обоев
-Welcome to Dinacharya Minimalist Launcher	Добро пожаловать в Dinacharya Minimalist Launcher
+Welcome to Dinacharya	Добро пожаловать в Dinacharya
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	Спокойный главный экран, созданный из вашего ежедневного распорядка: весь ваш день, в реальном времени, и ничего лишнего. Будильники, которые спрашивают, пауза или блокировка для отвлекающих приложений и отчёт о том, как прошёл каждый день.
 Get started	Начать
 It takes about a minute. Every step can be skipped.	Это займёт около минуты. Любой шаг можно пропустить.
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	Или смотрите короткие видео, чтобы на время открыть некоторые из них: 1 видео открывает только ОДНУ на день, 2 видео — на 3 дня, 3 видео — всю группу, к которой она относится.
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	Нажмите «Смотреть видео» везде, где видите «Входит в Pro», или на экране Pro.
 What you set up with it goes back to the free version when the time is up.	То, что вы с ним настроили, возвращается к бесплатной версии, когда время истекает.
-Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher считывает, какими приложениями и сколько вы пользовались, чтобы показывать время в телефоне на главном экране и в отчётах и считать минуты для любого дневного лимита приложения, который вы задали на главном экране.
+Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya считывает, какими приложениями и сколько вы пользовались, чтобы показывать время в телефоне на главном экране и в отчётах и считать минуты для любого дневного лимита приложения, который вы задали на главном экране.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	Это считывается только на этом телефоне. Ничего не отправляется ни разработчику, ни кому-либо ещё. Если вы включите резервное копирование на Google Диск, ваши сохранённые отчёты (включая названия самых используемых приложений) попадут в ваше собственное приватное пространство на вашем Диске и больше никуда.
-Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	Далее откроются настройки Android. Найдите Dinacharya Minimalist Launcher в списке и включите его. Там же его можно выключить в любой момент.
+Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	Далее откроются настройки Android. Найдите Dinacharya: Focus Launcher в списке и включите его. Там же его можно выключить в любой момент.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	Если переключатель неактивен («Ограниченная настройка»), нажмите «Недоступно?» для разовой разблокировки.
 {1} is open now.	«{1}» открыто сейчас.
 Watch one more video to keep {1} open for 3 days.	Посмотрите ещё одно видео, чтобы «{1}» оставалось открытым 3 дня.
@@ -1588,7 +1588,6 @@ This evening, {1}	Сегодня вечером, {1}
 Take the rest of today off?	Взять отгул на остаток сегодняшнего дня?
 Take it off	Взять отгул
 Could not take the rest of today off	Не удалось сделать день выходным
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	У вас выходной, поэтому будильник не прозвенит, пока вы снова не спланируете день. Спланировать сейчас, позже или оставить как есть?
 In 1 hour	Через 1 час
 Ask me again	Спросить ещё раз
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	«{1}» должен был закончиться в {2}. Закончите его сейчас, и «{3}» начнётся раньше. Он всё равно закончится в {4}, поэтому получит оставшееся время.
@@ -2027,18 +2026,18 @@ An app can still be opened from Recents or App info.	Приложение всё
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Разрешите то, что просит Android, и блокировка будет действовать, откуда бы ни открывалось приложение.
 Hold them everywhere	Включить везде
 Allow display over other apps?	Разрешить «Поверх других приложений»?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	Чтобы блокировка действовала, когда приложение открывают из «Недавних», «О приложении» или уведомления, Dinacharya Minimalist Launcher показывает свой экран блокировки поверх этого приложения.
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app.	Чтобы блокировка действовала, когда приложение открывают из «Недавних», «О приложении» или уведомления, Dinacharya показывает свой экран блокировки поверх этого приложения.
 Android asks you to allow this.	Android просит вас это разрешить.
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	Чтобы блокировка действовала, когда приложение открывают из «Недавних», «О приложении» или уведомления, ему также нужно видеть, какое приложение сейчас на переднем плане.
 Only the name of that app is compared with your own list of locked apps.	Только название этого приложения сверяется с вашим собственным списком заблокированных приложений.
 Nothing is saved or sent.	Ничего не сохраняется и не отправляется.
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	Блокировку, которая работает только при открытии приложения с этого главного экрана, легко обойти: откройте приложение из «Недавних» или «О приложении».
-With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	При включённой усиленной блокировке Dinacharya Minimalist Launcher также удерживает приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, а также приложение, уже открытое к началу блокировки.
+With the strong lock on, Dinacharya also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	При включённой усиленной блокировке Dinacharya также удерживает приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, а также приложение, уже открытое к началу блокировки.
 It starts by itself as soon as something is locked or paused.	Она запускается сама, как только что-то блокируется или ставится на паузу.
 The phone, Settings, the keyboard and system screens are never blocked.	Телефон, «Настройки», клавиатура и системные экраны никогда не блокируются.
 It shows a small notification while it runs.	Во время работы она показывает небольшое уведомление.
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	Она смотрит только на название приложения на переднем плане, на этом телефоне, и ничего не хранит и не отправляет.
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	Если ваш телефон останавливает фоновые приложения для экономии заряда и блокировка перестаёт действовать, разрешите Dinacharya Minimalist Launcher работать в фоне в настройках батареи телефона.
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya to run in the background in the phone's battery settings.	Если ваш телефон останавливает фоновые приложения для экономии заряда и блокировка перестаёт действовать, разрешите Dinacharya работать в фоне в настройках батареи телефона.
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Усиленная блокировка включена, поэтому блокировка также удерживает приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, и то, что открыто к началу блокировки.
 For now a lock holds only when you open an app from this home screen.	Пока блокировка действует, только когда вы открываете приложение с этого главного экрана.
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Разрешите два пункта в карточке «Усиленная блокировка» ниже, и она будет удерживать также приложение, открытое из «Недавних», «О приложении», уведомления, виджета или другого домашнего приложения, и то, что открыто к началу блокировки.
@@ -2111,7 +2110,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	Дейст
 Holds only when a slot of the types you pick is going on inside the hours you set.	Действует только когда идёт слот выбранных типов в заданные вами часы.
 Holds at the hours you set, whatever you are doing.	Действует в заданные вами часы, что бы вы ни делали.
 A break, a slot you took off and the time between slots do not count.	Перерыв, слот, взятый как отгул, и время между слотами не учитываются.
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Чтобы полностью отключить звук или использовать «Не беспокоить», Android нужно ваше разрешение на их изменение. Dinacharya Minimalist Launcher использует его только для этого и никогда не читает ваши уведомления. Пока вы его не разрешили, телефон только вибрирует.
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Чтобы полностью отключить звук или использовать «Не беспокоить», Android нужно ваше разрешение на их изменение. Dinacharya использует его только для этого и никогда не читает ваши уведомления. Пока вы его не разрешили, телефон только вибрирует.
 During	Во время
 or	или
 library mode	режим библиотеки
@@ -2342,7 +2341,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	Будильник идёт
 Dinacharya is not your home app	Dinacharya не является вашим главным приложением
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или на некоторых телефонах, когда приложение закрыто через «О приложении» (Остановить). Одно нажатие вернёт Dinacharya на место.
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, при выборе другого главного приложения или на некоторых телефонах, когда приложение закрыто через «О приложении» (Остановить). Снова сделать Dinacharya Minimalist Launcher главным приложением?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya your home app again?	Кнопка «Домой» теперь открывает другой лаунчер. Так бывает после обновления или переустановки, при выборе другого главного приложения или на некоторых телефонах, когда приложение закрыто через «О приложении» (Остановить). Снова сделать Dinacharya главным приложением?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	На некоторых телефонах закрытие приложения через «О приложении» (Остановить) возвращает кнопку «Домой» к лаунчеру телефона. Откройте Dinacharya по значку и нажмите «Установить», чтобы вернуть его.
 +5 min	+5 мин
 Stop	Остановить
@@ -2441,7 +2440,7 @@ Free Pro days left: {1}	Осталось бесплатных дней Pro: {1}
 Could not reach the invite server. Please try again later.	Не удалось связаться с сервером приглашений. Повторите попытку позже.
 That did not work. Please try again.	Не получилось. Повторите попытку.
 A friend joined: you earned {1} free Pro days	Друг присоединился: вы получили {1} дн. Pro бесплатно
-I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Я планирую день с Dinacharya Minimalist Launcher. Установите его и используйте мой код {1}, чтобы получить 7 дней Pro бесплатно: {2}
+I plan my day with Dinacharya. Get it and use my code {1} for 7 days of free Pro: {2}	Я планирую день с Dinacharya. Установите его и используйте мой код {1}, чтобы получить 7 дней Pro бесплатно: {2}
 Share your code. You and your friend get free Pro days	Поделитесь своим кодом. Вы и ваш друг получите бесплатные дни Pro
 Start from a template	Начать с шаблона
 Share this routine	Поделиться этим распорядком
@@ -2452,7 +2451,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	Использовать
 This routine could not be shared	Не удалось поделиться этим распорядком
 Copy a shared routine message (or your routine from the web app) first	Сначала скопируйте сообщение с общим распорядком (или свой распорядок из веб-приложения)
-My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Мой ежедневный распорядок «{1}» в Dinacharya Minimalist Launcher.\nЧтобы использовать его: скопируйте всё это сообщение, откройте Dinacharya > Распорядок > Другие инструменты > Вставить распорядок.\n\n{2}\n\nСкачать приложение: {3}
+My daily routine “{1}” on Dinacharya.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Мой ежедневный распорядок «{1}» в Dinacharya.\nЧтобы использовать его: скопируйте всё это сообщение, откройте Dinacharya > Распорядок > Другие инструменты > Вставить распорядок.\n\n{2}\n\nСкачать приложение: {3}
 MY DAY	МОЙ ДЕНЬ
 Plan your day. Free on Google Play.	Планируйте свой день. Бесплатно в Google Play.
 + {1} more	+ ещё {1}
@@ -2739,3 +2738,928 @@ Check now	Проверить сейчас
 Updates come from Google Play on this phone	На этом телефоне обновления приходят из Google Play
 You have the latest version	У вас последняя версия
 Update ready. The app restarts to finish it.	Обновление готово. Приложение перезапустится, чтобы завершить его.
+Your style	Ваш стиль
+How do you want to use Dinacharya?	Как вы хотите пользоваться Dinacharya?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Выберите один. Сменить его можно в любой момент в Настройках, и ничего не удаляется.
+Simple	Простой
+A calm wallpaper and a quiet home screen.	Спокойные обои и тихий главный экран.
+Calm wallpapers, free	Спокойные обои, бесплатно
+No schedule, no alarms, no reports	Без расписания, без будильников, без отчётов
+Your day in slots, with alarms that ask.	Ваш день по слотам, с будильниками, которые спрашивают.
+Your whole day, live on the home screen	Весь ваш день в реальном времени на главном экране
+Alarms that ask what you are doing	Будильники, которые спрашивают, чем вы заняты
+A report on how each day went	Отчёт о том, как прошёл каждый день
+Every alarm starts off. Nothing rings until you switch it on.	Все будильники сначала выключены. Ничего не зазвонит, пока вы не включите.
+Choose a style	Выберите стиль
+Choose a calm wallpaper	Выберите спокойные обои
+You can change it any time in Settings.	Их можно сменить в любой момент в Настройках.
+Use this wallpaper	Использовать эти обои
+Wallpaper changed	Обои изменены
+Downloading…	Загрузка…
+Could not download it. Check your connection and try again.	Не удалось загрузить. Проверьте подключение и повторите попытку.
+Looking for more wallpapers…	Ищем другие обои…
+More wallpapers need a connection. These work without one.	Для других обоев нужно подключение. Эти работают и без него.
+Soft dawn	Мягкий рассвет
+Still lake	Тихое озеро
+Warm dunes	Тёплые дюны
+Misty hills	Холмы в дымке
+Quiet sage	Тихий шалфей
+Still night	Тихая ночь
+Your calm home	Ваш спокойный дом
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Тихий лаунчер со спокойными обоями. Без расписания, без будильников.
+Your day in slots, with alarms that ask and a report on how it went.	Ваш день по слотам, с будильниками, которые спрашивают, и отчётом о том, как он прошёл.
+Change wallpaper	Сменить обои
+Swipe up for all your apps.	Смахните вверх, чтобы увидеть все приложения.
+Swipe down for your notifications.	Смахните вниз, чтобы увидеть уведомления.
+Tap the time to come back here.	Нажмите на время, чтобы вернуться сюда.
+The Home button opens another launcher now. One tap puts Dinacharya back.	Кнопка «Домой» теперь открывает другой лаунчер. Одно касание возвращает Dinacharya.
+One more setting	Ещё одна настройка
+Style	Стиль
+Calm wallpapers for your home screen	Спокойные обои для вашего главного экрана
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Спокойные обои и тихий главный экран. Будильники, слоты и отчёты за день откладываются, а не удаляются: если вернётесь, ваш распорядок будет таким, каким вы его оставили.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Ваш день по слотам, с будильниками, которые спрашивают, и отчётом о том, как он прошёл. Ваш распорядок такой, каким вы его оставили. Будильники звонят, только если вы их включили.
+Bring back your wallpaper	Вернуть обои
+Set your wallpaper	Установить обои
+Minimalist only	Только минимализм
+Minimalist with routine	Минимализм с распорядком
+Your apps as plain names, no icons	Ваши приложения простыми названиями, без значков
+Switch to Minimalist only?	Перейти на «Только минимализм»?
+Switch to Minimalist with routine?	Перейти на «Минимализм с распорядком»?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Идёт строгий слот или режим монаха. Перейти на “Только минимализм” можно будет, когда он закончится.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Будильники не будут звонить, а главный экран останется минималистичным, пока вы снова не спланируете день. Спланировать сейчас, позже или оставить так?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Хорошего выходного. Распорядок и будильники вернутся завтра.
+Tap a name to open the app. Hold it to change or rename it.	Нажмите на название, чтобы открыть приложение. Удерживайте, чтобы сменить или переименовать его.
+Hold an empty place for the launcher settings.	Удерживайте пустое место, чтобы открыть настройки лаунчера.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Ваши приложения показаны простыми названиями на спокойных обоях. Проведите вверх, чтобы увидеть все приложения.
+Home screen apps	Приложения на главном экране
+The names on your home screen	Названия на вашем главном экране
+Shown on your home screen on a day off	Показываются на главном экране в выходной
+Number of apps	Число приложений
+Position	Положение
+Left	Слева
+Centre	По центру
+Right	Справа
+On the home screen, hold a name to change or rename it.	На главном экране удерживайте название, чтобы сменить или переименовать его.
+Choose an app	Выберите приложение
+Change app	Сменить приложение
+Leave it empty to use the app’s own name.	Оставьте пустым, чтобы вернуть исходное название приложения.
+Choose your look	Выберите оформление
+Sunrise	Рассвет
+Clean	Чистая
+Twilight	Сумерки
+Your day as a sun crossing the sky	Ваш день как солнце, идущее по небу
+Plain and clear, like a calendar	Просто и ясно, как в календаре
+Quiet teal light with a large clock	Спокойный бирюзовый свет и большие часы
+The next theme	Следующая тема
+The theme before	Предыдущая тема
+New themes	Новые темы
+See the themes	Посмотреть темы
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	У Dinacharya новый дизайн в трёх темах: «Рассвет», «Чистая» и «Сумерки». Они заменяют прежние цвета и фоны. У вас включены «Сумерки», и для вас эта тема остаётся бесплатной.
+Text size and the keyboard in the list of all apps	Размер текста и клавиатура в списке всех приложений
+Live preview	Живой просмотр
+Day score	Оценка дня
+Wake {1}	Подъём {1}
+Bed {1}	Отбой {1}
+End {1}	Конец {1}
+Bed	Отбой
+End	Конец
+Use Sunrise	Включить «Рассвет»
+The Sunrise theme	Тема «Рассвет»
+Use Clean	Включить «Чистая»
+The Clean theme	Тема «Чистая»
+Get Pro to use Clean	Получить Pro для темы «Чистая»
+Use Twilight	Включить «Сумерки»
+The Twilight theme	Тема «Сумерки»
+Get Pro to use Twilight	Получить Pro для темы «Сумерки»
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	Бесплатно: главный экран, будильники, дела, отчёт за сегодня, одно приложение на паузе и одно заблокированное. {1}Pro добавляет цели с собственными делами, каждый сохранённый день и углублённый анализ, больше пауз и блокировок, больше распорядков, все темы и убирает рекламу.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Выберите одну из трёх тем, каждая бывает светлой, тёмной или автоматической: «Рассвет» бесплатна, а Pro добавляет «Чистую» и «Сумерки». Можно также изменить часы, время в телефоне и интервалы. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Как настроить: Настройки > Тема и Настройки > Язык.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	В бесплатной версии есть главный экран, будильники, дела, отчёт за сегодня, одно приложение на паузе и одно заблокированное, с небольшой рекламой на некоторых экранах панели. Pro убирает рекламу и открывает цели, каждый сохранённый день, больше пауз и блокировок, дополнительные распорядки и все темы. Когда это предлагается, вы можете сначала попробовать Pro: посмотрите несколько коротких видео, и весь Pro откроется на день. Настройка: карточка Pro вверху «Настроек».
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Выберите одну из трёх тем, каждая бывает светлой, тёмной или автоматической: «Рассвет» бесплатна, а Pro добавляет «Чистую» и «Сумерки». Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Режим библиотеки и правила тишины делают телефон беззвучным в выбранных вами слотах. «Настройки» > «Справочник функций» объясняет каждую функцию и как её настроить.
+Phone use {1}	Использование телефона {1}
+Strict lock	Строгая блокировка
+Lock	Блокировка
+Mindful pause	Осознанная пауза
+Phone so far: {1}	Телефон за сегодня: {1}
+in {1}	через {1}
+{1} total	всего {1}
+{1} group active	Активных групп: {1}
+{1} groups active	Активных групп: {1}
+Before opening {1}	Перед открытием {1}
+Before opening {1} during {2}	Перед открытием {1} во время «{2}»
+Focus and locks	Концентрация и блокировки
+Alarms and phone	Будильники и телефон
+General	Общие
+Not set	Не задано
+Earn Pro	Получить Pro
+See Pro ›	Pro ›
+Goals, unlimited locks, themes & no ads	Цели, блокировки без ограничений, темы и без рекламы
+Shortcuts & app list	Ярлыки и список приложений
+Permissions & features	Разрешения и функции
+Guided walkthrough	Пошаговое знакомство
+Background	Фон
+Display	Экран
+Sleep screen	Экран сна
+Day sky	Дневное небо
+Scenic	Пейзаж
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Тихие сумерки, ваш день на матовом стекле и линия 24 часов у края, которая показывает, где вы сейчас.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Тихие сумерки с солнцем, которое движется по дуге в течение дня, а под ним — ваши слоты на линии.
+A calm sky and hills that follow the sun through your day.	Спокойное небо и холмы, которые следуют за солнцем весь день.
+Mountains, forest and a lake, with your slots on frosted cards.	Горы, лес и озеро, а ваши слоты — на матовых карточках.
+Your day on a clean, flat design.	Ваш день в простом и чистом стиле.
+Daily Score	Оценка дня
+Silence notifications and lock distracting apps	Отключает уведомления и блокирует отвлекающие приложения
+Silence alerts & lock distracting apps	Отключает оповещения и блокирует отвлекающие приложения
+Change plan for today	Изменить план на сегодня
++ Add task	+ Добавить задачу
+Swap with which slot?	С каким слотом поменять?
+Dashboard	Панель
+Paused	Пауза
+Search apps...	Поиск приложений...
+Uninstall	Удалить
+App pauses	Паузы приложений
+App list	Список приложений
+Shortcut	Ярлык
+Library & Quiet	Библиотека и тишина
+Library on	Библиотека включена
+Active	Активно
+Strict	Строго
+None set	Не задано
+None yet	Пока нет
+Today's summary	Итоги дня
+No pauses so far today	Сегодня пауз пока не было
+Manage boundaries, app limits, and quiet hours	Границы, лимиты приложений и тихие часы
+Went back	Вернулись
+Opened anyway	Всё равно открыли
+What is this?	Что это?
++ Lock apps	+ Заблокировать приложения
+Take a slow breath	Сделайте медленный вдох
+Solve a quick sum	Решите простой пример
+Type it to open	Введите это, чтобы открыть
+Say why you are opening it	Скажите, зачем вы это открываете
+Go back to your day	Вернуться к своему дню
+Strict locks cannot be broken until the slot ends.	Строгую блокировку нельзя снять до конца слота.
+Google Drive Backup	Копия в Google Drive
+Back up now	Создать копию
+Backup settings	Настройки копирования
+Private app space	Личное место приложения
+Connected	Подключено
+Last backup	Последняя копия
+Recover your routine, goals, and history	Верните свой распорядок, цели и историю
+Automatic backups run in the background when the phone is online and the battery is not low.	Копии создаются в фоне, когда телефон в сети и батарея не разряжена.
+Tap Back up now to make the first one.	Нажмите «Создать копию», чтобы сделать первую.
+Unlock your full routine	Откройте весь свой распорядок
+Zero ads, unlimited routines, strict locks, goals & themes.	Без рекламы, распорядки без ограничений, строгие блокировки, цели и темы.
+Lifetime	Навсегда
+Best value	Выгоднее всего
+Billed monthly · Cancel anytime	Оплата раз в месяц · Отмена в любой момент
+One-time payment · Own forever	Один платёж · Ваше навсегда
+once	один раз
+Try Pro free for 24 hours	Попробуйте Pro бесплатно 24 часа
+Compare Free & Pro	Сравнить Бесплатно и Pro
+Feature	Функция
+Some	Частично
+See every feature ›	Все функции ›
+Pro feature	Функция Pro
+Weekly, monthly and custom trends	Динамика за неделю, месяц и свой период
+No days in this period yet	За этот период дней пока нет
+The saved days	Сохранённые дни
+Kept slots, and slots without an alarm, count as done.	Выполненные слоты и слоты без будильника считаются сделанными.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Пока ничего не посчитано. Время считается по мере прохождения слотов плана.
+No app was used in this slot.	В этом слоте приложения не использовались.
+Weekday, weekend and one-time routines	Распорядки для будней, выходных и разовые
+Based on	На основе
+Create routine	Создать распорядок
+Empty day	Пустой день
+First task	Первая задача
+Repeat on	Повторять по
+Recurring	Повторяется
+One-time	Разовый
+Schedule	Расписание
+Start of day settings	Настройки начала дня
+Wake-up	Подъём
+No alert	Без сигнала
++ New routine	+ Новый распорядок
+Add slots in Routine to plan this day	Добавьте слоты в «Распорядок», чтобы спланировать этот день
+Rest well, the day is done	Отдыхайте, день окончен
+Your day has just begun	Ваш день только начался
+All your apps stay safe — swipe up anytime	Все ваши приложения на месте — смахните вверх в любой момент
+Your routine stays private on your phone.	Ваш распорядок остаётся только на вашем телефоне.
+Switch back to your old home screen anytime.	Вернитесь к старому главному экрану когда угодно.
+No app clutter. Just your day.	Без лишних приложений. Только ваш день.
+Choose what you want	Выберите, что вам нужно
+Home screen & wallpaper	Главный экран и обои
+Pause & lock apps	Пауза и блокировка приложений
+Phone use & app limits	Время в телефоне и лимиты
+in {1} min	через {1} мин
+Sign in with Google first. Then your backup can be restored here.	Сначала войдите через Google. Затем резервную копию можно будет восстановить здесь.
+Calm wallpapers	Спокойные обои
+Everything the app does, Free and Pro side by side.	Всё, что умеет приложение: Free и Pro рядом.
+Goes with the theme of the app: Sunrise, Clean or Twilight.	Следует теме приложения: Рассвет, Чистая или Сумерки.
+Keeps every alarm silent	Отключает звук всех будильников
+Keeps every alarm silent, with vibration only	Отключает звук всех будильников, остаётся только вибрация
+1 activity	1 занятие
+{1} activities	Занятий: {1}
+Mark the phone use that is not part of a slot's activity	Отмечайте использование телефона, не связанное с занятием слота
+Decide which apps can interrupt your day	Решите, какие приложения могут прерывать ваш день
+One tap makes it the screen the Home button opens.	Одно касание, и кнопка «Домой» будет открывать этот экран.
+The wallpaper is on	Обои включены
+Try it, change it, or go back to your old one	Попробовать, сменить или вернуться к прежнему
+What swiping left and right opens	Что открывают свайпы влево и вправо
+Apps kept out of the list of all apps	Приложения, скрытые из общего списка
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	У Dinacharya новый дизайн в трёх темах: Рассвет, Чистая и Сумерки. У вас Сумерки, и для вас она остаётся бесплатной. Главный экран сохраняет выбранный вами вид; он также может следовать теме.
+Right now	Прямо сейчас
+Is this the best use of the next few minutes?	Это лучшее применение ближайших минут?
+Tap a slot for its name, type, length and alarm. Hold it to move it.	Коснитесь слота, чтобы изменить название, тип, длительность и будильник. Удерживайте, чтобы переместить.
+Add slot	Добавить слот
+Days of this routine	Дни этого распорядка
+Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. The day keeps its length: minutes only move from one slot to another.	Коснитесь слота, чтобы изменить название, тип, длительность, будильник и другое. Удерживайте и перетащите, чтобы переместить. Свайп влево удаляет слот, вправо добавляет новый ниже. Длина дня не меняется: минуты лишь переходят из одного слота в другой.
+The alarms on the slots do not ring until you turn them on.	Будильники слотов не звонят, пока вы их не включите.
+Alarm when this slot starts	Будильник в начале этого слота
+A calm wallpaper and a quiet home screen	Спокойные обои и тихий главный экран
+Your day in slots, with alarms that ask	Ваш день по слотам, с будильниками, которые спрашивают
+The apps you name on your home screen	Приложения, названия которых стоят на главном экране
+Pauses, locked apps, Library and Quiet mode	Паузы, заблокированные приложения, режим библиотеки и тихий режим
+A short tour with your own screens	Короткий обзор на ваших экранах
+Every feature in a few words	Каждая функция в двух словах
+When something does not work	Когда что-то не работает
+By email, straight to the developer	По почте, прямо разработчику
+On Google Play	В Google Play
+Version, privacy and credits	Версия, конфиденциальность и благодарности
+Light or night	Светлый или ночной
+Use its home screen too	Использовать и её главный экран
+Swipe a slot to the right to add one below it. Swipe left to delete it, tap it to rename it.	Смахните слот вправо, чтобы добавить новый ниже. Влево — чтобы удалить, коснитесь — чтобы переименовать.
+Press and hold a slot, then drag it up or down to move it. The times follow.	Удерживайте слот и перетащите его вверх или вниз. Время изменится само.
+Tap a slot to set its alarm: ring, vibrate, a silent notification or nothing. The first one wakes you.	Коснитесь слота, чтобы настроить будильник: звонок, вибрация, тихое уведомление или ничего. Первый вас будит.
+All your apps stay safe. Swipe up anytime.	Все приложения на месте. Смахните вверх в любой момент.
+Well done.	Отлично.
+Enter Monk mode	Войти в режим монаха
+so far	пока
+1 group	1 группа
+{1} groups	Групп: {1}
+First task {1}	Первая задача {1}
+Wake-up {1} · First task {2} · {3}. {4}	Подъём {1} · Первая задача {2} · {3}. {4}
+Appearance	Оформление
+Theme, light or dark, and your home screen	Тема, светлый или тёмный вид и главный экран
+Light or dark	Светлый или тёмный
+Match my theme	Как моя тема
+Recommended	Рекомендуется
+The app and the home screen stay light, day and night.	Приложение и главный экран светлые днём и ночью.
+The app and the home screen stay dark, day and night.	Приложение и главный экран тёмные днём и ночью.
+Dark when your phone is dark, and from one hour before bedtime until you wake up. Light the rest of the day.	Тёмный, когда телефон в тёмном режиме, и за час до сна до пробуждения. В остальное время светлый.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	Выберите одну из трёх тем, каждая бывает светлой, тёмной или автоматической: «Рассвет» бесплатна, а Pro добавляет «Чистую» и «Сумерки». Можно также изменить часы, время в телефоне и интервалы. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Как настроить: Настройки > Оформление и Настройки > Язык.
+On the lock screen	На экране блокировки
+Make room for the phone's clock	Оставить место для часов телефона
+While your phone is locked, its own clock stands over your day. The clock and date of Dinacharya are then left out, and your day begins lower.	Когда телефон заблокирован, поверх вашего дня стоят его собственные часы. Время и дата Dinacharya тогда скрываются, а день начинается ниже.
+Where your day begins	Где начинается ваш день
+Your lock screen	Ваш экран блокировки
+Top space moves the clock and your day down. Bottom space leaves room for the app dock.	Отступ сверху сдвигает часы и ваш день вниз. Отступ снизу оставляет место для панели приложений.
+Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	Ваш день как путь солнца: каждый слот на дуге, солнце там, где вы сейчас, а ниже то, что будет дальше.
+Focused {1}	В фокусе {1}
+Day line	Линия дня
+Sun and weather	Солнце и погода
+Follow the sun and weather	Следовать за солнцем и погодой
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	Обои меняются от рассвета до заката и ночи, с облаками и дождём за окном.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	Для погоды Dinacharya нужно ваше примерное местоположение. Перед отправкой с телефона оно округляется примерно до 11 км, используется только для погоды и не хранится на нашем сервере. Без него рассвет и закат рассчитываются приблизительно, а погода не показывается.
+Use my approximate location	Использовать примерное местоположение
+Location is switched off on your phone, so there is no weather yet.	Геолокация на телефоне выключена, поэтому погоды пока нет.
+Open location settings	Открыть настройки геолокации
+The weather has not been fetched yet. It needs the internet.	Погода ещё не загружена. Нужен интернет.
+Show the weather on the home screen	Показывать погоду на главном экране
+Weather data: MET Norway, CC BY 4.0, simplified	Данные о погоде: MET Norway, CC BY 4.0, упрощены
+A wallpaper that follows the sky outside	Обои, которые следуют за небом за окном
+Clear sky	Ясно
+Partly cloudy	Переменная облачность
+Cloudy	Облачно
+Rain	Дождь
+Heavy rain	Сильный дождь
+Thunderstorm	Гроза
+Fog	Туман
+Snow	Снег
+Looking for your approximate location. This can take a minute.	Определяем ваше примерное местоположение. Это может занять минуту.
+See the weather on your wallpaper	Погода на ваших обоях
+show the weather	показывать погоду
+Android shows a small box. Tap While using the app.	Android покажет небольшое окно. Нажмите «При использовании приложения».
+The wallpaper you use now stays as it is. Choose another look or a wallpaper that comes with the app to see the sky.	Текущие обои остаются как есть. Чтобы видеть небо, выберите другой вид или обои из приложения.
+It can show the clouds and the rain outside. For that, Dinacharya needs your approximate location, rounded to about 11 km.	Они могут показывать облака и дождь за окном. Для этого Dinacharya нужно ваше примерное местоположение, округлённое примерно до 11 км.
+Approximate location	Примерное местоположение
+The weather on your wallpaper.	Погода на ваших обоях.
+Your day in slots, with alarms that ask and a report on how it went. A short setup comes next. It asks only for what you choose.	Ваш день по частям, с будильниками-вопросами и отчётом. Дальше будет короткая настройка. Она спрашивает только о том, что вы выберете.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	У Dinacharya новый дизайн в четырёх темах: Чистая, Рассвет, Вершина и Сумерки. Они заменяют прежние цвета и фоны. У вас включены «Сумерки», и для вас эта тема остаётся бесплатной.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Выберите одну из четырёх тем, каждая светлая, тёмная или автоматическая: Чистая бесплатна, а Pro добавляет темы Рассвет, Вершина и Сумерки. Можно также изменить часы, время в телефоне и интервалы. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Как настроить: Настройки > Тема и Настройки > Язык.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Выберите одну из четырёх тем, каждая светлая, тёмная или автоматическая: Чистая бесплатна, а Pro добавляет темы Рассвет, Вершина и Сумерки. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Режим библиотеки и правила тишины делают телефон беззвучным в выбранных вами слотах. «Настройки» > «Справочник функций» объясняет каждую функцию и как её настроить.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	У Dinacharya новый дизайн в четырёх темах: Чистая, Рассвет, Вершина и Сумерки. У вас Сумерки, и для вас она остаётся бесплатной. Главный экран сохраняет выбранный вами вид; он также может следовать теме.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	Выберите одну из четырёх тем, каждая светлая, тёмная или автоматическая: Чистая бесплатна, а Pro добавляет темы Рассвет, Вершина и Сумерки. Можно также изменить часы, время в телефоне и интервалы. Приложение говорит на английском, хинди, маратхи, гуджарати, бенгальском, тамильском, телугу, французском, итальянском, русском, немецком, испанском, индонезийском, португальском и арабском. Как настроить: Настройки > Оформление и Настройки > Язык.
+Goes with the theme of the app: Clean, Sunrise, Summit or Twilight.	Следует теме приложения: Чистая, Рассвет, Вершина или Сумерки.
+Use Summit	Включить «Вершина»
+The Summit theme	Тема «Вершина»
+Get Pro to use Summit	Получить Pro для темы «Вершина»
+Summit	Вершина
+Navy hills under a golden sun	Тёмно-синие холмы под золотым солнцем
+Get Pro to use Sunrise	Получить Pro для темы «Рассвет»
+Theme colour	Цвет темы
+Colours the buttons, the tabs and the slot you are in, in the app and on the home screen of your theme.	Окрашивает кнопки, вкладки и текущий отрезок дня в приложении и на главном экране вашей темы.
+This colour	Этот цвет
+Blue	Синий
+Green	Зелёный
+Purple	Фиолетовый
+Maroon	Бордовый
+Orange	Оранжевый
+Slate	Серый
+Navy	Тёмно-синий
+Colours the buttons and the tabs of the app.	Окрашивает кнопки и вкладки приложения.
+Circle	Круг
+Study with people you know	Учитесь с теми, кого знаете
+A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	Круг — это небольшая группа знакомых людей. Он составляет рейтинг недели по дневным баллам каждого, а в понедельник всё начинается заново. Без кода круг найти нельзя.
+See who used the week best	Узнайте, кто лучше всех провёл неделю
+Everyone is ranked by their daily score, and each Monday starts fresh.	Рейтинг строится по дневным баллам, а в понедельник всё начинается заново.
+You choose what others see	Вы решаете, что видят другие
+Your name, your daily score and your study hours. You can switch each one off.	Ваше имя, балл за день и часы учёбы. Каждое можно отключить.
+Never shared	Никогда не передаётся
+Your apps, messages, location, email or phone number.	Ваши приложения, сообщения, местоположение, почта и номер телефона.
+Your name in circles	Ваше имя в кругах
+Continue with Google	Продолжить с Google
+By continuing you agree to the terms and the privacy policy.	Продолжая, вы принимаете условия и политику конфиденциальности.
+Terms	Условия
+Privacy policy	Политика конфиденциальности
+Type your name first.	Сначала введите имя.
+You are not in a circle yet	Вы пока не состоите в круге
+Make one and send its code to your friends, or type the code a friend sent you.	Создайте круг и отправьте код друзьям или введите код, который прислал друг.
+Create a circle	Создать круг
+Join with a code	Вступить по коду
+Your Circle account	Ваш аккаунт Круга
+Sharing is paused for today	Сегодня показ данных приостановлен
+You do not share your score here	Здесь вы не показываете свой балл
+No score yet this week	На этой неделе балла ещё нет
+Name of the circle	Название круга
+A code has 8 letters and numbers	В коде 8 букв и цифр
+Sign in first. Then you can join.	Сначала войдите. Потом сможете вступить.
+Owner	Владелец
+People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	Участники увидят ваше имя, балл за день с планом и концентрацией и часы учёбы. Это можно изменить в любое время.
+Join this circle?	Вступить в этот круг?
+Join	Вступить
+Change your name	Изменить имя
+Blocked people	Заблокированные
+Sign out of Circle	Выйти из аккаунта Круга
+Sign out of Circle?	Выйти из аккаунта Круга?
+You stay in your circles, but this phone sends nothing until you sign in again.	Вы остаётесь в своих кругах, но этот телефон ничего не отправляет, пока вы снова не войдёте.
+Delete my Circle account	Удалить мой аккаунт Круга
+Delete your Circle account?	Удалить ваш аккаунт Круга?
+You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Вы покинете все круги, а ваше имя и все ваши данные будут удалены с сервера. Отменить это нельзя. Распорядок на этом телефоне останется.
+Your Circle account is deleted	Ваш аккаунт Круга удалён
+You have not blocked anyone	Вы никого не заблокировали
+You and a blocked person do not see each other in any circle. Tap a name to unblock.	Вы и заблокированный человек не видите друг друга ни в одном круге. Нажмите на имя, чтобы разблокировать.
+Ranking	Рейтинг
+Members	Участники
+What I share	Что я показываю
+You can change this at any time	Это можно изменить в любое время
+This week · ends Sunday night	Эта неделя · до вечера воскресенья
+You	Вы
+Only you are here so far	Пока здесь только вы
+Send the code to your friends. You find it under Members.	Отправьте код друзьям. Он в разделе «Участники».
+Your best climb	Ваш лучший рывок
+1 point behind the next place.	До следующего места 1 балл.
+{1} points behind the next place.	До следующего места баллов: {1}.
+Keep your next slots to catch up.	Выполните следующие слоты, чтобы догнать.
+You lead this week	На этой неделе вы впереди
+Keep your next slots to stay ahead.	Выполните следующие слоты, чтобы остаться впереди.
+How the ranking works	Как считается рейтинг
+Does not share the score	Не показывает балл
+Up {1} from last week	На {1} больше, чем на прошлой неделе
+Plan {1}%	План {1}%
+Focus {1}%	Концентрация {1}%
+Code of this circle	Код этого круга
+Anyone with this code can join, so send it only to people you know.	Вступить может любой, у кого есть код, поэтому отправляйте его только знакомым.
+room for {1}	мест всего: {1}
+{1}h {2}m of study this week	{1} ч {2} мин учёбы за неделю
+Your daily score and study hours	Ваш балл за день и часы учёбы
+Change the name of the circle	Изменить название круга
+Make a new code	Создать новый код
+The old code stops working	Старый код перестанет работать
+Make a new code?	Создать новый код?
+The old code and its links stop working. Everyone who has joined stays.	Старый код и ссылки с ним перестанут работать. Все, кто уже вступил, останутся.
+Report this circle	Пожаловаться на круг
+Join my circle in Dinacharya with the code {1}	Вступайте в мой круг в Dinacharya, код {1}
+Remove from the circle	Убрать из круга
+Remove this person?	Убрать этого человека?
+They cannot join this circle again, even with a new code.	Он больше не сможет вступить в этот круг, даже с новым кодом.
+Block	Заблокировать
+Block this person?	Заблокировать этого человека?
+You will not see each other in any circle. They are not told.	Вы не будете видеть друг друга ни в одном круге. Ему об этом не сообщат.
+Report	Пожаловаться
+What is wrong?	Что не так?
+The name is not acceptable	Недопустимое имя
+Rude or unkind	Грубость или травля
+Pretends to be someone else	Выдаёт себя за другого
+Something else	Другое
+Thank you. Your report was sent.	Спасибо. Жалоба отправлена.
+Everyone in the circle sees it, with plan and focus	Видят все в круге, вместе с планом и концентрацией
+Study hours	Часы учёбы
+Everyone in the circle sees them	Видят все в круге
+Share again today	Снова показывать сегодня
+Pause sharing for today	Не показывать сегодня
+Leave the circle	Покинуть круг
+Leave this circle?	Покинуть этот круг?
+Its people stop seeing your name and numbers at once. You can join again with the code.	Участники сразу перестанут видеть ваше имя и данные. Вернуться можно по коду.
+Leave	Покинуть
+Could not reach the server. Check your connection and try again.	Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.
+You are 1st this week	На этой неделе вы на 1-м месте
+You are 2nd this week	На этой неделе вы на 2-м месте
+You are 3rd this week	На этой неделе вы на 3-м месте
+You are {1}th this week	На этой неделе вы на {1}-м месте
+You are number {1} this week	Ваше место на этой неделе: {1}
+1 member	1 участник
+{1} members	Участников: {1}
+Circle is not open yet.	Круг пока не открыт.
+Please sign in to Circle again.	Войдите в Круг ещё раз.
+You can be in one circle without Pro.	Без Pro можно состоять в одном круге.
+No circle has this code. Check it and try again.	Круга с таким кодом нет. Проверьте код и попробуйте ещё раз.
+This circle is full.	В этом круге нет мест.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	Ваше место — это среднее дневных баллов с понедельника или со дня вступления. День, за который балл не пришёл, считается за 0. Выходной и день, когда вы приостановили показ, не считаются.\n\nКаждый балл приходит с телефона самого человека, поэтому круг лучше всего подходит для тех, кому вы доверяете.
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Без Pro можно состоять в одном круге, а в созданный вами круг помещается 10 человек. С Pro — в 10 кругах, а в созданный вами круг помещается 50 человек.
+Type a name for the circle.	Введите название круга.
+Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	Круг работает в стиле «Минимализм с распорядком», потому что оценивает дни, которые вы планируете. Стиль можно сменить в настройках.
+Circle does not know this app yet. Tell the developer this number: {1}	Круг пока не знает это приложение. Сообщите разработчику этот номер: {1}
+Live	Сейчас
+Studying now	Учится сейчас
+Nobody is studying now	Сейчас никто не учится
+{1} studying now	Учатся сейчас: {1}
+no camera, no microphone	без камеры и микрофона
+1 friend is studying now	Сейчас учится 1 друг
+{1} friends are studying now	Друзей учится сейчас: {1}
+Together today	Вместе за сегодня
+The study of everyone who shares it here	Учёба всех, кто показывает её здесь
+Join live study	Учиться вживую
+Back to study	Вернуться к учёбе
+Not studying	Не учится
+Show when you study?	Показывать, когда вы учитесь?
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	Участники круга увидят, что вы учитесь и как давно. Что именно вы изучаете, они не видят. Отключить можно в разделе «Участники», «Что я показываю».
+Show it	Показывать
+Until my slot ends	До конца моего слота
+How long will you study?	Сколько вы будете учиться?
+{1} minutes	{1} мин
+Plan a session for later	Запланировать занятие
+Study together	Учёба вместе
+Begins at	Начало:
+Round {1} of {2}	Раунд {1} из {2}
+1 minute left	Осталась 1 минута
+{1} minutes left	Осталось минут: {1}
+You will be reminded when it begins	Вам напомнят о начале
+Join this session	Присоединиться
+Call it off	Отменить занятие
+Call this session off?	Отменить это занятие?
+It ends for everyone in the circle.	Оно закончится для всего круга.
+{1} min study	{1} мин учёбы
+{1} min break	{1} мин перерыва
+1 round	1 раунд
+{1} rounds	раундов: {1}
+When does it begin?	Когда начать?
+In 10 minutes	Через 10 минут
+In 30 minutes	Через 30 минут
+At a time	В заданное время
+Everyone in the circle sees when you study live	Весь круг видит, когда вы учитесь вживую
+Start live study by itself	Начинать учёбу вживую автоматически
+When you tap Start now on a study slot, until the slot ends. For all your circles.	Когда вы нажимаете «Начать сейчас» в учебном слоте, до его конца. Для всех ваших кругов.
+Live study	Учёба вживую
+Studying live	Вы учитесь вживую
+Your circle sees this until	Ваш круг видит это до:
+Study together begins now	Учёба вместе начинается
+The session is over	Занятие окончено
+Well done. You studied together.	Отлично. Вы позанимались вместе.
+Time for a break	Время перерыва
+This session is over.	Это занятие окончено.
+This session has not begun yet.	Это занятие ещё не началось.
+A session is already planned in this circle.	В этом круге уже запланировано занятие.
+Invite	Пригласить
+Notices	Объявления
+Challenges	Вызовы
+You are the mentor of {1}	Вы наставник, участников: {1}
+{1} hours today	Сегодня часов: {1}
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	Каждая часть кольца — день одного человека, заполненный настолько, насколько выполнен план. Яркие части учатся сейчас.
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	Каждая часть кольца — день одного человека, заполненный настолько, насколько выполнен план. Тёмные части учатся сейчас.
+My timer	Мой таймер
+Study now	Учиться сейчас
+Study rooms	Комнаты для учёбы
+Find a common time	Найти общее время
+Send the code to your friends with the button at the top.	Отправьте код друзьям кнопкой вверху.
+studying	учатся
+on a break	на перерыве
+studied earlier	учились раньше
+not started	не начали
+Friends first	Сначала друзья
+My team first	Сначала моя команда
+Nobody is studying now. Be the first.	Сейчас никто не учится. Начните первым.
+See all	Показать всё
+Your place	Ваше место
+of {1}	из {1}
+of {1} teams	из {1} команд
+Up {1} points from last week	На {1} баллов больше, чем на прошлой неделе
+Down {1} points from last week	На {1} баллов меньше, чем на прошлой неделе
+The week ends on Sunday night	Неделя заканчивается в воскресенье вечером
+Your team, {1} on average	Ваша команда, в среднем {1}
+Team	Команда
+{1} of {2} have done it	Сделали {1} из {2}
+Notice from	Объявление от:
+Read	Прочитать
+Open now	Сейчас открыта
+{1} studying in it	Учатся в ней: {1}
+I cannot come	Не смогу прийти
+I am coming	Я приду
+Coming up	Скоро
+Set a goal for everyone	Поставить общую цель
+Our goal	Наша цель
+This week’s goal	Цель этой недели
+{1} of {2} hours	{1} из {2} часов
+You made it together.	Вы справились вместе.
+{1} hours to go by Sunday.	До воскресенья осталось часов: {1}.
+That is {1} hours each.	Это по {1} ч на каждого.
+Goal for this circle	Цель этого круга
+Hours of study each week, everyone together. 0 takes the goal away.	Часы учёбы в неделю, все вместе. 0 убирает цель.
+Type a number.	Введите число.
+{1} days in a row	Дней подряд: {1}
+Worth a cheer	Стоит поддержать
+Cheered	Поддержано
+Cheer	Поддержать
+People	Люди
+Teams	Команды
+{1} teams	Команд: {1}
+Ends on Sunday night	Заканчивается в воскресенье вечером
+Last week	Прошлая неделя
+Top 3	Первые 3
+Around you	Рядом с вами
+Everyone	Все
+See all {1}	Показать всех: {1}
+Shares hours, not the score	Показывает часы, но не баллы
+up {1}	на {1} больше
+down {1}	на {1} меньше
+no change	без изменений
+Score	Балл
+Your score is {1}	Ваш балл: {1}
+1 point behind	Отставание 1 балл, впереди:
+{1} points behind	Отставание в баллах: {1}, впереди:
+Every study slot you keep today closes the gap.	Каждый выполненный сегодня слот учёбы сокращает разрыв.
+your team	ваша команда
+Level with	Наравне с:
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	Команды составляет наставник. Приложение может перемешать всех так, чтобы шансы были равны.
+No challenge is running	Сейчас нет вызовов
+Start one: get up early together, study without the phone, or measure yourself with one person.	Начните один: вставайте рано вместе, учитесь без телефона или соревнуйтесь с одним человеком.
+Start a challenge	Начать вызов
+Finished	Завершённые
+Up before	Подъём до
+No phone in study slots	Без телефона в слотах учёбы
+Our circle and	Наш круг и
+Day {1} of 7	День {1} из 7
+Until Sunday	До воскресенья
+Waiting for the owner of the other circle	Ждём владельца другого круга
+They ask your circle for a challenge	Они бросают вызов вашему кругу
+Average score of everyone who shares it	Средний балл всех, кто его показывает
+Our circle	Наш круг
+Who studies more hours this week	Кто на этой неделе учится больше часов
+You are asked: who studies more hours this week?	Вас спрашивают: кто на этой неделе учится больше часов?
+Waiting for an answer	Ждём ответа
+{1} of {2} have not missed a day	{1} из {2} не пропустили ни дня
+Leave this challenge	Выйти из вызова
+Join in	Участвовать
+Accept	Принять
+End this challenge	Завершить вызов
+End this challenge?	Завершить этот вызов?
+It ends for both sides.	Он закончится для обеих сторон.
+End it	Завершить
+First	Первое место
+{1} of 7 days	{1} из 7 дней
+Up early, for 7 days	Ранний подъём, 7 дней
+Before	До
+When does the first slot begin?	Когда начинается первый слот?
+No phone in study slots, for 7 days	Без телефона в слотах учёбы, 7 дней
+You and one person: hours this week	Вы и один человек: часы этой недели
+Against another circle	Против другого круга
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	Введите его код. Владелец должен принять. Каждая сторона видит только название и средний балл другой.
+Ask them	Спросить
+Nobody else shares study hours here.	Больше никто здесь не показывает часы учёбы.
+With whom?	С кем?
+Search {1} members	Поиск, участников: {1}
+Studying {1}	Учатся {1}
+Friends {1}	Друзья {1}
+1 person asks to join	1 человек просит вступить
+{1} people ask to join	Просят вступить: {1}
+Only mentors and the owner see this	Это видят только наставники и владелец
+Mentors	Наставники
+Mentor, owner of the circle	Наставник, владелец круга
+Mentor	Наставник
+mentor	наставник
+Nobody here	Здесь никого нет
+A to Z	От А до Я
+Studying	Учится
+Friend	Друг
+Mark as a friend	Отметить как друга
+behind	отстают
+Nobody has joined yet	Пока никто не вступил
+Send the code to your students. You find it under Who can join.	Отправьте код ученикам. Он находится в разделе «Кто может вступить».
+Who can join	Кто может вступить
+Today, person by person	Сегодня, по каждому человеку
+on plan	по плану
+away 3 days	нет 3 дня
+do not share it	не показывают
+Make teams	Составить команды
+No team	Без команды
+Tap a team to open it.	Нажмите на команду, чтобы открыть её.
+Give a task	Дать задание
+Report as PDF	Отчёт в PDF
+1 team	1 команда
+Add a mentor	Добавить наставника
+{1} of {2} on plan	{1} из {2} по плану
+They need you today	Сегодня вы им нужны
+1 is behind	1 отстаёт
+{1} are behind	Отстают: {1}
+Nudge them together	Напомнить всем сразу
+Nudge	Напомнить
+1 has not started	1 не начал
+{1} have not started	Не начали: {1}
+1 is away	1 отсутствует
+{1} are away	Отсутствуют: {1}
+Nothing from them for 3 days	От них ничего нет 3 дня
+Nothing for {1} days	Ничего уже дней: {1}
+Score fell from {1} to {2}	Балл упал с {1} до {2}
+Missed {1} slots today	Сегодня пропущено слотов: {1}
+Nudged	Напомнили
+Show {1} more	Показать ещё {1}
+Sent. They see it when they open the app, or within about an hour.	Отправлено. Они увидят это, когда откроют приложение, или примерно в течение часа.
+Remind the other {1}	Напомнить остальным: {1}
+Take back	Отозвать
+Take this task back?	Отозвать это задание?
+It goes away for everyone.	Оно исчезнет у всех.
+Which teams?	Какие команды?
+Who helps you as a mentor?	Кто помогает вам как наставник?
+{1} teams of about {2}	Команд: {1}, примерно по {2}
+No teams	Без команд
+There are too few people for teams.	Для команд слишком мало людей.
+Mix everyone into equal teams	Разделить всех на равные команды
+A date to work for	Дата, к которой готовимся
+For me in this circle	Для меня в этом круге
+Everyone sees how many days are left. Leave it empty to take it away.	Все видят, сколько дней осталось. Оставьте пустым, чтобы убрать.
+Mock test, exam…	Пробный тест, экзамен…
+Works until	Действует до
+What the rings mean	Что означают кольца
+updated every minute	обновляется каждую минуту
+My team	Моя команда
+Friends	Друзья
+In a room	В комнате
+My team and friends	Моя команда и друзья
+Others	Остальные
+Longest first	Сначала самые долгие
+1 person	1 человек
+{1} people	Человек: {1}
+Nobody is studying here now	Сейчас здесь никто не учится
+Be the first. The others see it in the ring.	Начните первым. Другие увидят это в кольце.
+and 1 more, without a name	и ещё 1, без имени
+and {1} more, without a name	и ещё {1}, без имени
+The time under the name is this sitting, without breaks.	Время под именем — это текущее занятие, без перерывов.
+Studying in a room	Учится в комнате
+Two rings. Tap the person to go to the same room.	Два кольца. Нажмите на человека, чтобы перейти в ту же комнату.
+Ends by itself after 30 minutes.	Заканчивается сам через 30 минут.
+No ring. Shows how much it was today.	Кольца нет. Показывает, сколько было сегодня.
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	Вас видно только во время учёбы вживую и только если вы разрешили. Предмет и приложение не видит никто.
+Until	До
+Well done	Отлично
+This sitting is over. Your circle sees the study of today.	Занятие окончено. Ваш круг видит сегодняшнюю учёбу.
+Study again	Учиться ещё
+Back to the circle	Назад к кругу
+You are the first one today	Сегодня вы первый
+1 other is studying with you	С вами учится ещё 1 человек
+{1} others are studying with you	С вами учатся ещё {1}
+Your circle sees you with a ring and the time. Cheers wait until you finish.	Круг видит вас с кольцом и временем. Поддержка подождёт, пока вы закончите.
+This circle does not see that you study. You can change it under What I share.	Этот круг не видит, что вы учитесь. Это можно изменить в разделе «Что я показываю».
+No room is open	Открытых комнат нет
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	В комнате идут раунды учёбы с перерывами. Все учатся и отдыхают одновременно.
+Open a room	Открыть комнату
+There is no talking and no chat in a room.	В комнате нет разговоров и чата.
+1 person is in it	В ней 1 человек
+{1} people are in it	В ней человек: {1}
+Study in {1} min	Учёба через {1} мин
+Ends in {1} min	Конец через {1} мин
+Break in {1} min	Перерыв через {1} мин
+1 person came last time	В прошлый раз пришёл 1 человек
+{1} people came last time	В прошлый раз пришло: {1}
+Nobody yet	Пока никого
+Close this room?	Закрыть эту комнату?
+Close it	Закрыть
+Name of the room	Название комнаты
+Silent hall	Тихий зал
+When?	Когда?
+Once, at a time I choose	Один раз, в выбранное время
+Every week on this day	Каждую неделю в этот день
+Every week	Каждую неделю
+The room is planned. Everyone in the circle sees it.	Комната запланирована. Её видят все в круге.
+See when the others study	Посмотреть, когда учатся другие
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	Приложение сравнивает ваше время и находит лучшее общее. Передаётся только время, но никогда не название слота. Вы видите время других, когда показываете своё.
+Share my study hours	Показывать моё время учёбы
+When each of you studies	Когда учится каждый из вас
+{1} of {2} share their hours	{1} из {2} показывают своё время
+Best times	Лучшее время
+{1} of {2} study then	В это время учатся {1} из {2}
+Plan it	Запланировать
+No time on this day suits two of you. Try another day.	В этот день нет времени, удобного двоим из вас. Попробуйте другой день.
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	Здесь видно только время, но никогда не название слота. Каждый может это отключить.
+Plan a room?	Запланировать комнату?
+Everyone in the circle sees it and can say that they are coming.	Её видят все в круге и могут сказать, что придут.
+Shares the kept slots with you	Показывает вам выполненные слоты
+Does not share the kept slots	Не показывает выполненные слоты
+Studying for	Учится уже
+Not studying now	Сейчас не учится
+Has not studied yet today	Сегодня ещё не учился
+In the room	В комнате
+of study	учёбы
+days in a row	дней подряд
+usual start	обычное начало
+Challenge	Бросить вызов:
+Who studies more hours this week?	Кто на этой неделе учится больше часов?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	Оба видят часы друг друга. Начинается, когда другой примет, и заканчивается в воскресенье.
+Ask	Спросить
+Sent. It begins when the other accepts.	Отправлено. Начнётся, когда другой примет.
+Ask to study together	Предложить учиться вместе
+It is asked. Open a room so that you can meet.	Предложение отправлено. Откройте комнату, чтобы встретиться.
+Send a cheer	Поддержать
+Already sent today	Сегодня уже отправлено
+Sent	Отправлено
+sees it after the slot, so it never interrupts study.	увидит это после слота, поэтому учёба не прерывается.
+{1} on average	в среднем {1}
+Down {1} points	На {1} баллов меньше
+Up {1} points	На {1} баллов больше
+Missed	Пропущен
+Today’s study slots	Слоты учёбы на сегодня
+{1} of {2} kept	Выполнено {1} из {2}
+Note to	Заметка для:
+What helps now?	Что поможет сейчас?
+Send the note	Отправить заметку
+Suggest a lighter day	Предложить день полегче
+Suggest a lighter day?	Предложить день полегче?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	Приложение предложит на завтра меньше слотов учёбы. Решает только сам ученик.
+Suggest it	Предложить
+Not a friend any more	Больше не друг
+Move to another team	Перевести в другую команду
+Which team?	Какая команда?
+Not a mentor any more	Больше не наставник
+Make a mentor	Сделать наставником
+Nothing to show yet	Пока нечего показать
+The result of a week is here from Monday on.	Итог недели появляется здесь с понедельника.
+{1}h of study	{1} ч учёбы
+everyone together	все вместе
+Together you studied {1} hours	Вместе вы учились часов: {1}
+Together you reached {1} of {2} hours	Вместе вы достигли {1} из {2} часов
+Together: {1} of {2} hours	Вместе: {1} из {2} часов
+Most improved	Больше всех улучшил результат
+Longest run	Самая длинная серия
+Earliest start	Самое раннее начало
+My place	Моё место
+Share the result	Поделиться итогом
+Set the next goal: {1} hours	Поставить следующую цель, часов: {1}
+on most days at	чаще всего в
+What should they do?	Что им нужно сделать?
+Write 2 answers…	Написать 2 ответа…
+How they see it	Как они это видят
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	Задание попадёт в список дел их следующего слота учёбы. Когда они отметят его, вы увидите.
+Due	Срок
+due	срок:
+Tonight	Сегодня вечером
+Sunday	Воскресенье
+Choose a day	Выбрать день
+For	Для кого
+All {1}	Все {1}
+Only those behind	Только отстающие
+Choose people	Выбрать людей
+Give the task	Дать задание
+Write the task first.	Сначала напишите задание.
+The task is given	Задание дано
+Who gets it?	Кто его получит?
+{1} min ago	{1} мин назад
+{1}h ago	{1} ч назад
+yesterday	вчера
+{1} days ago	{1} дн. назад
+Write a notice	Написать объявление
+No notices yet	Пока нет объявлений
+A mentor can tell everyone something here, or ask for a vote.	Здесь наставник может сообщить что-то всем или провести голосование.
+Stays on top	Остаётся вверху
+Seen by {1} of {2}	Просмотрели {1} из {2}
+I have read it	Я прочитал
+Do not keep on top	Не держать вверху
+Keep on top	Держать вверху
+Delete this notice?	Удалить это объявление?
+Only mentors and the owner write here, so your phone is never full of messages.	Здесь пишут только наставники и владелец, поэтому телефон не заполняется сообщениями.
+The vote is closed	Голосование закрыто
+Open until	Открыто до:
+1 has voted	1 проголосовал
+{1} have voted	Проголосовали: {1}
+your vote	ваш голос
+In one line	Одной строкой
+More about it, if needed	Подробнее, если нужно
+For a vote: one answer on each line	Для голосования: по одному ответу в строке
+Send	Отправить
+Asked	Запрос:
+Decline	Отклонить
+Rules	Правила
+Ask me first	Сначала спросить меня
+A mentor or you accept each new person	Каждого нового человека принимает наставник или вы
+Members may invite	Участники могут приглашать
+They see the code and can share it	Они видят код и могут им поделиться
+Size limit	Максимум людей
+now	сейчас
+Works until you make a new one	Действует, пока вы не создадите новый
+New code	Новый код
+It works for 7 days	Действует 7 дней
+It works until I change it	Действует, пока я его не изменю
+A new code stops the old one and its links. People you removed cannot come back with it.	Новый код отключает старый и его ссылки. Удалённые вами люди не смогут по нему вернуться.
+Who sees me studying	Кто видит, что я учусь
+Best for a big circle. Friends are the people you marked.	Лучше для большого круга. Друзья — это люди, которых вы отметили.
+All members of this circle	Все участники этого круга
+Nobody	Никто
+You still count as one who studies, without a name	Вас всё равно считают среди тех, кто учится, без имени
+Studying now is switched off for this circle under What I share.	«Учится сейчас» отключено для этого круга в разделе «Что я показываю».
+Alerts	Оповещения
+Important only	Только важное
+Notices, tasks, notes and rooms I joined	Объявления, задания, заметки и комнаты, куда я иду
+Also cheers and challenges	Также поддержка и вызовы
+I look in the app myself	Я смотрю в приложении сам
+One summary a day	Одна сводка в день
+At 9 in the evening, for everything else. For all your circles.	В 9 вечера, обо всём остальном. Для всех ваших кругов.
+Quiet while I study	Тишина, пока я учусь
+Everything waits until the slot ends. For all your circles.	Всё ждёт до конца слота. Для всех ваших кругов.
+With everyone here	Со всеми здесь
+Used for the ranking, with plan and focus	Для рейтинга, вместе с планом и концентрацией
+Counts towards our goal	Идёт в нашу общую цель
+Shows you in the ring while you study live	Показывает вас в кольце, пока вы учитесь вживую
+When I study	Когда я учусь
+Only the hours, to find a common time, and when your day begins	Только время, чтобы найти общее, и когда начинается ваш день
+With the mentors only	Только с наставниками
+Only with	Только с:
+Which slots I kept	Какие слоты я выполнил
+The times of your study slots, so that a mentor can help	Время ваших слотов учёбы, чтобы наставник мог помочь
+What your slots are called, your notes, apps, messages, location, email or phone number.	Названия слотов, заметки, приложения, сообщения, местоположение, почта или номер телефона.
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Люди в этом круге увидят, что вы учитесь и как долго. Что вы изучаете, они не видят. Это можно отключить в разделе «Что я показываю».
+You are not coming any more	Вы больше не идёте
+1 person is going	Придёт 1 человек
+{1} people are going	Придут: {1}
+Not yet today	Сегодня ещё нет
+today	сегодня
+Next at	Следующий в
+Everyone is on the way	Все идут по плану
+1 person needs you today	Сегодня вы нужны 1 человеку
+{1} people need you today	Сегодня вы нужны людям: {1}
+For you	Для вас
+Rooms	Комнаты
+Thank	Поблагодарить
+We study together	Мы учимся вместе
+You are in the ranking like everyone else	Вы в рейтинге, как и все остальные
+I am the mentor	Я наставник
+You guide the others, give tasks and are in no ranking	Вы направляете других, даёте задания и не участвуете в рейтинге
+You have asked already. A mentor has to accept you.	Вы уже отправили запрос. Вас должен принять наставник.
+A mentor has to accept you first.	Сначала вас должен принять наставник.
+Ask to join	Попроситься в круг
+Your request was sent. You are in when a mentor accepts it.	Запрос отправлен. Вы вступите, когда наставник его примет.
+due tonight	до сегодняшнего вечера
+due tomorrow	до завтра
+Task from	Задание от:
+a challenge for you	вызов для вас
+a note for you	заметка для вас
+Your mentor is thinking of you	Ваш наставник думает о вас
+Fewer study slots for tomorrow	Меньше слотов учёбы на завтра
+Open a room and begin	Откройте комнату и начинайте
+A cheer from your circle	Поддержка от вашего круга
+News from your circles	Новости ваших кругов
+1 cheer	1 поддержка
+{1} cheers	Поддержали: {1}
+1 challenge	1 вызов
+{1} challenges	Вызовов: {1}
+Your circles today	Ваши круги сегодня
+Tomorrow is light already.	Завтра и так лёгкий день.
+take tomorrow a little easier. These slots would be free:	завтра можно сделать день полегче. Эти слоты освободятся:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	Меняется только завтра. Распорядок остаётся прежним, и слот можно вернуть на вкладке «Распорядок».
+A lighter day?	День полегче?
+No, thank you	Нет, спасибо
+Use it tomorrow	Использовать завтра
+Tomorrow is lighter now.	Завтра теперь полегче.
+Good start	Хорошее начало
+Take some rest	Отдохните немного
+Thank you	Спасибо
+Time to study	Пора учиться
+Suggests a lighter day	Предлагает день полегче
+Wants to study with you	Хочет учиться с вами
+Week until	Неделя до
+Made on your phone by Dinacharya: Focus Launcher	Создано на вашем телефоне в Dinacharya: Focus Launcher
+Could not make the PDF.	Не удалось создать PDF.
+studying now	учатся сейчас
+The room is open now	Комната открыта
+The room is closed	Комната закрыта
+{1}st	{1}-е
+{1}nd	{1}-е
+{1}rd	{1}-е
+{1}th	{1}-е
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Без Pro вы можете быть в одном круге, а созданный вами круг вмещает 10 человек. С Pro вы можете быть в 10 кругах, а созданный вами круг вмещает 150.
+On plan	По плану
+Behind	Отстают
+Not started	Не начали
+Not started or not shared	Не начали или не показывают
+nobody yet	пока никто
+It is seen after the slot, so it never interrupts study.	Это видно после слота, поэтому учёба не прерывается.
+See	Открыть
+{1} days	{1} дн.
+{1} hours	{1} ч
+{1} people now, mentors too	Сейчас человек: {1}, вместе с наставниками

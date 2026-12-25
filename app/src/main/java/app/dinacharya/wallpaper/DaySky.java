@@ -2,7 +2,7 @@ package app.dinacharya.wallpaper;
 
 /**
  * The rules of the two live backgrounds that can sit behind the schedule: Day sky (a quiet sky and hills above a clean sheet) and Scenic
- * (mountains, forest and a lake under frosted cards). The third choice, Simple, is today's flat poster and stays the free default.
+ * (mountains, forest and a lake under frosted cards). The third choice, Timeline (once called Simple), is the flat poster and is free.
  *
  * Only rules and numbers are here, with no drawing and nothing from Android, so they can be tested on their own: which choice is allowed,
  * where the sun is at a given time, the colours of the sky at that time, the colours of the schedule on top of it, and the size of the rows.
@@ -11,22 +11,22 @@ package app.dinacharya.wallpaper;
  * Everything is measured in the units of the approved design (a screen 390 wide); the renderer scales it to the real screen.
  */
 final class DaySky {
-    static final int SIMPLE = 0, DAY = 1, SCENIC = 2, FLUID = 3, FLUID_SUN = 4;
-    static final int COUNT = 5;
-    /** What a new install, and everyone who has never chosen, gets: Fluid Horizon (free). Simple stays for anyone who chose it. */
-    static final int DEFAULT = FLUID;
+    static final int SIMPLE = 0, DAY = 1, SCENIC = 2, FLUID = 3, FLUID_SUN = 4, THEME = 5;
+    static final int COUNT = 6;
+    /** What a new install, and everyone who has never chosen, gets: the home screen of the theme in use (free with every theme). */
+    static final int DEFAULT = THEME;
     /**
-     * The order the choices are shown in (the numbers above are what is kept, so they never change): Simple, Fluid Horizon (your day as a
+     * The order the choices are shown in (the numbers above are what is kept, so they never change): the one of the theme, Timeline, Fluid Horizon (your day as a
      * timeline), Fluid Horizon with the sun arc, Day sky, Scenic. The two Fluid Horizon looks are two looks of their own.
      */
-    static final int[] ORDER = {SIMPLE, FLUID, FLUID_SUN, DAY, SCENIC};
+    static final int[] ORDER = {THEME, SIMPLE, FLUID, FLUID_SUN, DAY, SCENIC};
     /** Where the choice is kept: with the other settings of the phone, not in the routine (so a backup of a routine is unchanged). */
     static final String K_STYLE = "day_style";
     /** The file of a backup that holds the choice, so a restore or a new phone brings the look back (it is no part of the routine). */
     static final String BACKUP_FILE = "prefs/day_style.txt";
-    static final String[] NAMES = {"Simple", "Day sky", "Scenic", "Fluid Horizon", "Fluid Horizon \u00B7 Sun arc"};
+    static final String[] NAMES = {"Timeline", "Day sky", "Scenic", "Fluid Horizon", "Fluid Horizon \u00B7 Sun arc", "Theme"};
     /** The second line under the picture of a look: the two Fluid Horizon looks share their name and say how they differ ("" for the others). */
-    static final String[] SUB = {"", "", "", "Timeline", "Sun arc"};
+    static final String[] SUB = {"", "", "", "Day line", "Sun arc", ""};
 
     /** The name under the picture of a look (the two Fluid Horizon looks are both "Fluid Horizon", with {@link #SUB} under it). */
     static String tileName(int style) {
@@ -37,7 +37,8 @@ final class DaySky {
             "A calm sky and hills that follow the sun through your day.",
             "Mountains, forest and a lake, with your slots on frosted cards.",
             "A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.",
-            "A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.",
+            "Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.",
+            "Goes with the theme of the app: Clean, Sunrise, Summit or Twilight.",
     };
 
     /** The width of the design, and the scale every size in this class is in. */
@@ -80,9 +81,9 @@ final class DaySky {
         return DayPass.NONE;
     }
 
-    /** True when a style may be used: Simple and Fluid Horizon always, the others with Pro or a pass for that one. */
+    /** True when a style may be used: the one of the theme, Simple and Fluid Horizon always, the others with Pro or a pass for that one. */
     static boolean allowed(int style, boolean dayOk, boolean scenicOk) {
-        if (style == SIMPLE || isFluid(style)) return true;
+        if (style == THEME || style == SIMPLE || isFluid(style)) return true;
         if (style == DAY) return dayOk;
         if (style == SCENIC) return scenicOk;
         return false;

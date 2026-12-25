@@ -58,9 +58,9 @@ No battery limits	Tanpa batasan baterai
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
 Allow background activity	Izinkan aktivitas latar belakang
 Some phones stop apps unless you allow this in their own settings.	Beberapa ponsel menghentikan aplikasi kecuali Anda mengizinkannya di pengaturan mereka sendiri.
-Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Cari Dinacharya Minimalist Launcher dan izinkan mulai otomatis atau aktivitas latar belakang.
+Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Cari Dinacharya: Focus Launcher dan izinkan mulai otomatis atau aktivitas latar belakang.
 Open Battery, and choose Unrestricted or Allow background activity.	Buka Baterai, lalu pilih Tidak dibatasi atau Izinkan aktivitas latar belakang.
-Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Baterai
+Open Settings, Apps, Dinacharya: Focus Launcher, Battery	Buka Pengaturan, Aplikasi, Dinacharya: Focus Launcher, Baterai
 Alarms	Alarm
 Rings when a slot of your day starts	Berbunyi saat sebuah slot dalam hari Anda dimulai
 Missed alarms	Alarm terlewat
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	File cadangan berisi entri yang ti
 The backup file has too many entries.	File cadangan memiliki terlalu banyak entri.
 The backup file is too large.	File cadangan terlalu besar.
 The backup file is damaged.	File cadangan rusak.
-This is not a Dinacharya Minimalist Launcher backup.	Ini bukan cadangan Dinacharya Minimalist Launcher.
+This is not a Dinacharya backup.	Ini bukan cadangan Dinacharya.
 This backup was made by a newer version of the app. Update the app first.	Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi terlebih dahulu.
 The backup has no readable routine.	Cadangan tidak memiliki rutinitas yang bisa dibaca.
 Could not make a folder for the backup.	Tidak dapat membuat folder untuk cadangan.
@@ -175,11 +175,11 @@ Only when I tap “Back up”	Hanya saat saya mengetuk “Cadangkan”
 Daily	Harian
 Weekly	Mingguan
 Monthly	Bulanan
-Let Dinacharya Minimalist Launcher run in the background	Biarkan Dinacharya Minimalist Launcher berjalan di latar belakang
-So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	Agar alarm tidak pernah terlambat, atur penggunaan baterai Dinacharya Minimalist Launcher ke “Tidak dibatasi” (beberapa ponsel menyebutnya “Jangan optimalkan” atau “Tanpa batasan”).\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk Baterai (atau “Penggunaan baterai aplikasi”).\n3. Pilih Tidak dibatasi.\n\nDaftar baterai umum Android menyembunyikan Dinacharya Minimalist Launcher sampai Anda mengubah filternya ke “Semua aplikasi”.
+Let Dinacharya run in the background	Biarkan Dinacharya berjalan di latar belakang
+So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	Agar alarm tidak pernah terlambat, atur penggunaan baterai Dinacharya: Focus Launcher ke “Tidak dibatasi” (beberapa ponsel menyebutnya “Jangan optimalkan” atau “Tanpa batasan”).\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk Baterai (atau “Penggunaan baterai aplikasi”).\n3. Pilih Tidak dibatasi.\n\nDaftar baterai umum Android menyembunyikan Dinacharya: Focus Launcher sampai Anda mengubah filternya ke “Semua aplikasi”.
 Open app info	Buka info aplikasi
 Battery list	Daftar baterai
-Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	Ubah filter ke Semua aplikasi, lalu cari Dinacharya Minimalist Launcher.
+Switch the filter to All apps, then find Dinacharya: Focus Launcher.	Ubah filter ke Semua aplikasi, lalu cari Dinacharya: Focus Launcher.
 Not signed in to Google.	Belum masuk ke Google.
 Could not reach Google Drive{1}	Tidak dapat menjangkau Google Drive{1}
 Backup failed: {1}	Pencadangan gagal: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	Android tida
 Test alarm set	Alarm uji coba diatur
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	Alarm berbunyi dalam 10 detik. Untuk mencobanya seperti yang sebenarnya, tekan tombol daya sekarang untuk mengunci ponsel.{1}
 Could not open that screen	Tidak dapat membuka layar itu
-Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Alarm dan pengingat
-Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, Notifikasi
-Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher, dan izinkan notifikasi layar penuh
+Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	Buka Pengaturan, Aplikasi, Dinacharya: Focus Launcher, Alarm dan pengingat
+Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	Buka Pengaturan, Aplikasi, Dinacharya: Focus Launcher, Notifikasi
+Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	Buka Pengaturan, Aplikasi, Dinacharya: Focus Launcher, dan izinkan notifikasi layar penuh
 Choose Alerting, and allow pop-up on screen.	Pilih Berbunyi dan izinkan pop-up di layar.
 Alarms are off, so nothing is set in Android.	Alarm mati, jadi tidak ada yang diatur di Android.
 Set in Android for {1}	Diatur di Android untuk {1}
@@ -388,7 +388,7 @@ Go back	Kembali
 Open anyway	Tetap buka
 Opening the lock screen…	Membuka layar kunci…
 This lock is strict. There is no way past it until it ends.	Kunci ini ketat. Tidak ada jalan melewatinya sampai berakhir.
-To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	Untuk membuka kunci ini, buka aplikasi dari layar utama Dinacharya Minimalist Launcher.
+To break this lock, open the app from the Dinacharya home screen.	Untuk membuka kunci ini, buka aplikasi dari layar utama Dinacharya.
 You can open it in {1} s	Anda dapat membukanya dalam {1} dtk
 You can open it now.	Anda dapat membukanya sekarang.
 Your home screen	Layar utama Anda
@@ -422,14 +422,14 @@ Every slot has its alarm off.	Setiap slot dimatikan lonceng-nya.
 Test	Uji coba
 Tip: allow background use so alarms are never late. Tap to open.	Tips: izinkan penggunaan di latar belakang agar alarm tidak pernah terlambat. Ketuk untuk membuka.
 Today's goals	Target hari ini
-Dinacharya Minimalist Launcher closed unexpectedly last time	Dinacharya Minimalist Launcher tertutup tiba-tiba terakhir kali
+Dinacharya closed unexpectedly last time	Dinacharya tertutup tiba-tiba terakhir kali
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	Mohon maaf. Ketuk Salin detail dan kirimkan ke pengembang agar bisa diperbaiki.
 Copy details	Salin detail
 Dismiss	Tutup
 Dinacharya problem report	Laporan masalah Dinacharya
 Details copied	Detail disalin
-Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher bukan lagi aplikasi layar utama Anda
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	Tombol Beranda sekarang membuka launcher lain. Ini terjadi setelah pembaruan atau pemasangan ulang, atau saat aplikasi layar utama lain dipilih. Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda lagi?
+Dinacharya is not your home app any more	Dinacharya bukan lagi aplikasi layar utama Anda
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya your home app again?	Tombol Beranda sekarang membuka launcher lain. Ini terjadi setelah pembaruan atau pemasangan ulang, atau saat aplikasi layar utama lain dipilih. Jadikan Dinacharya aplikasi layar utama Anda lagi?
 Make it my home app	Jadikan aplikasi layar utama saya
 Stop asking	Jangan tanya lagi
 Open Settings, then Apps, Default apps, Home app	Buka Pengaturan, lalu Aplikasi, Aplikasi default, Aplikasi layar utama
@@ -473,7 +473,7 @@ Could not open the app info.	Info aplikasi tidak dapat dibuka.
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	Layar utama tidak dapat dimulai.\nAplikasi Anda baik-baik saja. Coba lagi, atau pilih aplikasi layar utama lain.
 Try again	Coba lagi
 Change home app	Ganti aplikasi layar utama
-Open Dinacharya Minimalist Launcher	Buka Dinacharya Minimalist Launcher
+Open Dinacharya	Buka Dinacharya
 Auto	Otomatis
 Dark	Gelap
 Light	Terang
@@ -487,12 +487,12 @@ Nothing	Tidak ada
 Change	Ubah
 Home app	Aplikasi layar utama
 A calmer home screen	Layar utama yang lebih tenang
-Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher adalah aplikasi layar utama Anda
+Dinacharya is your home app	Dinacharya adalah aplikasi layar utama Anda
 Not your home app yet	Belum menjadi aplikasi layar utama Anda
 Pressing Home shows this screen.	Menekan Beranda menampilkan layar ini.
 Press Try it to look first.	Tekan Coba dulu untuk melihat.
 Set	Atur
-The Dinacharya Minimalist Launcher wallpaper is on	Wallpaper Dinacharya Minimalist Launcher aktif
+The Dinacharya wallpaper is on	Wallpaper Dinacharya aktif
 Only the lock screen has it	Hanya layar kunci yang memilikinya
 Wallpaper not in place yet	Wallpaper belum terpasang
 Your day shows on the home screen, lock screen and recent apps.	Hari Anda tampil di layar utama, layar kunci, dan aplikasi terbaru.
@@ -543,7 +543,7 @@ Lock apps for a time	Kunci aplikasi untuk sementara waktu
 Add a locked group	Tambah grup terkunci
 More than one lock	Lebih dari satu kunci
 Hold locks and pauses everywhere	Pertahankan kunci dan jeda di mana saja
-Lets Dinacharya Minimalist Launcher see which app is in front	Memungkinkan Dinacharya Minimalist Launcher melihat aplikasi mana yang ada di depan
+Lets Dinacharya see which app is in front	Memungkinkan Dinacharya melihat aplikasi mana yang ada di depan
 Display over other apps	Tampilkan di atas aplikasi lain
 Lets the lock screen appear over an app	Memungkinkan layar kunci muncul di atas aplikasi
 Hidden apps	Aplikasi tersembunyi
@@ -583,7 +583,7 @@ Home	Beranda
 Routine	Rutinitas
 You’re all set	Semua sudah siap
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	Tekan tombol Beranda untuk melihat hari Anda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
-One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Satu langkah lagi: jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda, agar hari Anda yang Anda lihat saat menekan Beranda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
+One more step: make Dinacharya your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Satu langkah lagi: jadikan Dinacharya aplikasi layar utama Anda, agar hari Anda yang Anda lihat saat menekan Beranda. Semua yang lain ada di sini di dasbor: rutinitas, wawasan, cadangan, dan pengaturan Anda.
 Stay here	Tetap di sini
 Go to my home screen	Ke layar utama saya
 Your video pass has ended	Pass video Anda telah berakhir
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	Berwarna abu-abu atau “Pengaturan terb
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	Mencegah ponsel menidurkan aplikasi. Atur Baterai ke Tidak dibatasi di halaman info aplikasi.
 Open Android’s battery list	Buka daftar baterai Android
 Your phone's maker stops apps in the background unless you allow it.	Pembuat ponsel Anda menghentikan aplikasi di latar belakang kecuali Anda mengizinkannya.
-Make Dinacharya Minimalist Launcher your home app	Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda
+Make Dinacharya your home app	Jadikan Dinacharya aplikasi layar utama Anda
 Pressing Home shows your day.	Menekan Beranda menampilkan hari Anda.
-Put the Dinacharya Minimalist Launcher wallpaper in place	Pasang wallpaper Dinacharya Minimalist Launcher
+Put the Dinacharya wallpaper in place	Pasang wallpaper Dinacharya
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	Hanya layar kunci yang memilikinya. Pada pratinjau Android, pilih Layar utama (atau keduanya).
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	Menampilkan hari Anda di layar kunci dan di aplikasi terbaru. Android meminta Anda mengonfirmasi satu kali.
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	Layar masuk Google tertutup tanpa akun. Jika Anda tidak menutupnya sendiri, Google belum menerima aplikasi ini. Ketuk “Periksa penyiapan” untuk membandingkan aplikasi ini dengan pengaturan Google Cloud Anda.
@@ -764,7 +764,7 @@ That report is no longer on the phone	Laporan itu tidak lagi ada di ponsel
 In your Google Drive backup.	Di cadangan Google Drive Anda.
 Goes into your Google Drive backup next time it runs.	Masuk ke cadangan Google Drive Anda saat dijalankan berikutnya.
 Tip: sign in under Backup to keep every day in your Google Drive.	Tips: masuk di Cadangan untuk menyimpan setiap hari di Google Drive Anda.
-Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	Dibuat di ponsel Anda oleh Dinacharya Minimalist Launcher  ·  halaman {1} dari {2}
+Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	Dibuat di ponsel Anda oleh Dinacharya: Focus Launcher  ·  halaman {1} dari {2}
 Time by activity type, so far	Waktu menurut jenis aktivitas, sejauh ini
 Time by activity type	Waktu menurut jenis aktivitas
 Suggestions for tomorrow	Saran untuk besok
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	Perlu perhatian: {1}, dipertahankan
 Days with a score of 70 or more: {1} of {2}.	Hari dengan skor 70 atau lebih: {1} dari {2}.
 Habits appear after a few answered days.	Kebiasaan muncul setelah beberapa hari yang dijawab.
 Suggestions	Saran
-Open Settings, Apps, Dinacharya Minimalist Launcher	Buka Pengaturan, Aplikasi, Dinacharya Minimalist Launcher
+Open Settings, Apps, Dinacharya: Focus Launcher	Buka Pengaturan, Aplikasi, Dinacharya: Focus Launcher
 Android is holding this setting back	Android menahan pengaturan ini
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Android mengunci beberapa tombol untuk aplikasi yang dipasang dari berkas, bukan dari Google Play. Ini pembukaan kunci satu kali:\n\n1. Ketuk “Buka info aplikasi” di bawah.\n2. Ketuk menu ⋮ di kanan atas.\n3. Pilih “Izinkan pengaturan terbatas” dan konfirmasi dengan PIN atau sidik jari Anda.\n4. Kembali dan nyalakan Akses penggunaan.\n\nJika ⋮ belum menampilkan pilihan itu, coba nyalakan Akses penggunaan satu kali dahulu: Android lalu menampilkannya.
 Teal	Hijau kebiruan
@@ -1009,7 +1009,7 @@ Space at bottom	Ruang di bawah
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Tambahkan ruang di atas jika layar kunci Anda menampilkan jam besar, dan ruang di bawah untuk dock aplikasi.
 The {1} colours	Warna {1}
 Phone use is read on this phone only. Nothing is sent anywhere.	Waktu layar hanya dibaca di ponsel ini. Tidak ada yang dikirim ke mana pun.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya Minimalist Launcher di daftar, lalu nyalakan.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	Untuk menampilkan waktu layar, Android perlu persetujuan Anda. Ketuk tombol, temukan Dinacharya: Focus Launcher di daftar, lalu nyalakan.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Terima kasih telah mendukung aplikasi ini.
 This phone	Ponsel ini
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	Pertanyaan alarm, juga di layar kun
 Rings at the exact minute a slot starts.	Berbunyi tepat pada menit sebuah slot dimulai.
 Keeps alarms and backups on time on phones that stop apps.	Menjaga alarm dan cadangan tepat waktu di ponsel yang menghentikan aplikasi.
 {1} Not allowed yet.	{1} Belum diizinkan.
-Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	Buka Pengaturan ponsel, lalu Aplikasi, Dinacharya Minimalist Launcher
+Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	Buka Pengaturan ponsel, lalu Aplikasi, Dinacharya: Focus Launcher
 Help	Bantuan
 Quick guide	Panduan singkat
-Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher adalah layar utama Anda: tanpa aplikasi di atasnya, hanya hari Anda, dengan slot yang sedang berjalan disorot. Ketuk hari Anda untuk membuka dasbor, geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, tekan dan tahan untuk pengaturannya. Pengaturan > Layar utama memuat sisanya, dan Ikuti tur menunjukkan semuanya.
+Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya adalah layar utama Anda: tanpa aplikasi di atasnya, hanya hari Anda, dengan slot yang sedang berjalan disorot. Ketuk hari Anda untuk membuka dasbor, geser ke atas untuk semua aplikasi, ke bawah untuk notifikasi, tekan dan tahan untuk pengaturannya. Pengaturan > Layar utama memuat sisanya, dan Ikuti tur menunjukkan semuanya.
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	Pilih waktu mulai; setiap slot mengikutinya. Seret ≡ untuk memindahkan slot, geser ke kiri untuk menghapus, geser ke kanan untuk menambah satu di bawahnya. Ketuk ⋮ pada slot untuk catatan, duplikat, dan lainnya.
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	Di tab Rutinitas, tambahkan rutinitas lain dan ketuk hari-hari penggunaannya. Alarm, layar utama, dan laporan mengikuti yang tepat setiap hari.
 Weekdays and weekends	Hari kerja dan akhir pekan
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	Gratis, dan Pro jika Anda ingin lebih
 Your day is the wallpaper	Hari Anda adalah wallpaper
 Last check	Pemeriksaan terakhir
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	Tanpa ikon dan tanpa kekacauan. Seluruh layar utama Anda adalah hari Anda: waktu, tanggal, dan setiap slot, dengan slot yang sedang berjalan disorot.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	Semua aplikasi, sebagai daftar sederhana di atas keburaman lembut hari Anda. Ketik untuk mencari. Geser di sepanjang strip A sampai Z untuk melompat ke sebuah huruf. Tekan dan tahan aplikasi untuk menambah jeda, menyembunyikannya, atau membuka infonya. Dinacharya Minimalist Launcher juga ada di daftar: ketuk untuk membuka dasbor.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	Semua aplikasi, sebagai daftar sederhana di atas keburaman lembut hari Anda. Ketik untuk mencari. Geser di sepanjang strip A sampai Z untuk melompat ke sebuah huruf. Tekan dan tahan aplikasi untuk menambah jeda, menyembunyikannya, atau membuka infonya. Dinacharya: Focus Launcher juga ada di daftar: ketuk untuk membuka dasbor.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	Ketuk hari Anda untuk membuka dasbor. Geser ke bawah untuk notifikasi. Geser ke kiri untuk kamera dan ke kanan untuk telepon: keduanya dapat diubah ke aplikasi mana pun. Tekan dan tahan di mana saja untuk pengaturan.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	Atur waktu bangun Anda dan bentuk hari menjadi slot: Belajar, Istirahat, Makan, dan lainnya. Simpan satu rutinitas untuk hari kerja dan yang lain untuk akhir pekan atau hari ujian. Buka dasbor untuk mengeditnya.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Setiap slot dapat berbunyi saat dimulai dan mengajukan satu pertanyaan: lanjutkan, atau ubah rencana? Pada waktu tidur, alarm menanyakan kapan Anda tidur, dan jika Anda butuh waktu lebih, alarm memberi tahu berapa harganya dalam tidur. Pertanyaan muncul sendiri, dan lagi saat Anda membangunkan ponsel atau kembali ke layar utama.
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Tutup aplikasi yang memakan waktu Anda pada jam yang Anda pilih: setiap hari atau pada beberapa hari, atau hanya untuk satu jam berikutnya. Aplikasi terkunci berwarna abu-abu di daftar, dan layar kunci menunjukkan kapan aplikasi terbuka lagi. Anda dapat membuka kunci paksa dengan menunggu setengah menit dan mengetik sebuah kalimat. Gratis: kunci dua aplikasi. Pro: grup aplikasi, kunci sebanyak yang Anda mau, dan kunci ketat yang tidak dapat dibuka paksa. Atur di pengaturan layar utama.
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Skor untuk setiap hari, waktu ponsel per jam dan per aplikasi, target dengan rangkaian hari, dan saran yang jelas. Hari ini dan tiga hari terakhir gratis, dan masing-masing dapat disimpan sebagai PDF. Pro menambahkan setiap hari tersimpan dan tampilan minggu.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Masuk dengan Google untuk mencadangkan ke ruang pribadi di Drive Anda sendiri, dan memulihkan di ponsel baru. Pengaturan layar utama, rutinitas, dan laporan Anda semuanya ada di dalamnya.
-The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Wallpaper hidup Dinacharya Minimalist Launcher menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya Minimalist Launcher meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
+The Dinacharya live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Wallpaper hidup Dinacharya menampilkan waktu, tanggal, dan setiap slot hari Anda, dengan slot yang sedang berjalan disorot, serta memperbarui dirinya sendiri. Wallpaper ini hadir bersama layar utama: Dinacharya meminta Android memasangnya dan Anda mengonfirmasi satu kali, sehingga juga tampil di layar kunci dan di aplikasi terbaru Anda.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Apa pun yang masih kurang dari penyiapan tercantum di sini. Anda dapat melewatinya sekarang dan kembali dari Pengaturan.
 Skip	Lewati
 Next	Berikutnya
@@ -1190,7 +1190,7 @@ Stop here	Berhenti di sini
 It could not be opened. Please try again.	Tidak dapat dibuka. Silakan coba lagi.
 Thank you for watching.\n{1}	Terima kasih telah menonton.\n{1}
 This phone has no live wallpaper screen	Ponsel ini tidak memiliki layar wallpaper hidup
-Welcome to Dinacharya Minimalist Launcher	Selamat datang di Dinacharya Minimalist Launcher
+Welcome to Dinacharya	Selamat datang di Dinacharya
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	Layar utama yang tenang yang dibuat dari rutinitas harian Anda: seluruh hari Anda, langsung, tanpa yang lain di atasnya. Alarm yang bertanya, jeda atau kunci untuk aplikasi yang menarik Anda menjauh, dan laporan tentang bagaimana setiap hari berjalan.
 Get started	Mulai
 It takes about a minute. Every step can be skipped.	Butuh sekitar satu menit. Setiap langkah dapat dilewati.
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	Atau tonton video pendek untuk membuka beberapa di antaranya untuk sementara: 1 video membuka SATU saja selama sehari, 2 video selama 3 hari, 3 video seluruh grup tempat fitur itu berada.
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	Ketuk “Tonton video” di mana pun Anda melihat “Bagian dari Pro”, atau di layar Pro.
 What you set up with it goes back to the free version when the time is up.	Apa yang Anda atur dengannya kembali ke versi gratis saat waktunya habis.
-Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher membaca aplikasi apa yang Anda pakai dan berapa lama, agar dapat menampilkan waktu ponsel Anda di layar utama dan di laporan, serta menghitung menit untuk batas harian aplikasi yang Anda atur di layar utama.
+Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya membaca aplikasi apa yang Anda pakai dan berapa lama, agar dapat menampilkan waktu ponsel Anda di layar utama dan di laporan, serta menghitung menit untuk batas harian aplikasi yang Anda atur di layar utama.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	Dibaca hanya di ponsel ini. Tidak dikirim ke pengembang atau siapa pun. Jika Anda menyalakan cadangan Google Drive, laporan tersimpan Anda (termasuk nama aplikasi yang paling sering Anda pakai) masuk ke ruang pribadi Anda sendiri di Drive Anda sendiri, dan tidak ke tempat lain.
-Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	Selanjutnya, pengaturan Android terbuka. Temukan Dinacharya Minimalist Launcher di daftar dan nyalakan. Anda dapat mematikannya di sana kapan saja.
+Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	Selanjutnya, pengaturan Android terbuka. Temukan Dinacharya: Focus Launcher di daftar dan nyalakan. Anda dapat mematikannya di sana kapan saja.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	Jika tombolnya berwarna abu-abu (“Pengaturan terbatas”), ketuk “Berwarna abu-abu?” untuk pembukaan kunci satu kali.
 {1} is open now.	{1} terbuka sekarang.
 Watch one more video to keep {1} open for 3 days.	Tonton satu video lagi untuk menjaga {1} tetap terbuka selama 3 hari.
@@ -1588,7 +1588,6 @@ This evening, {1}	Malam ini, {1}
 Take the rest of today off?	Libur sepanjang sisa hari ini?
 Take it off	Ambil libur
 Could not take the rest of today off	Hari tidak dapat diliburkan
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	Hari Anda libur, jadi tidak ada alarm yang akan berbunyi sampai Anda merencanakannya lagi. Rencanakan sekarang, nanti, atau biarkan?
 In 1 hour	Dalam 1 jam
 Ask me again	Tanya saya lagi
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	“{1}” seharusnya berakhir pukul {2}. Selesaikan sekarang, dan “{3}” dimulai lebih awal. Slot itu tetap berakhir pukul {4}, jadi mendapat waktu yang tersisa.
@@ -2027,18 +2026,18 @@ An app can still be opened from Recents or App info.	Aplikasi masih bisa dibuka 
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Izinkan apa yang diminta Android, dan kunci berlaku dari mana pun aplikasi dibuka.
 Hold them everywhere	Berlakukan di mana saja
 Allow display over other apps?	Izinkan tampil di atas aplikasi lain?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, Dinacharya Minimalist Launcher menampilkan layar kuncinya di depan aplikasi itu.
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app.	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, Dinacharya menampilkan layar kuncinya di depan aplikasi itu.
 Android asks you to allow this.	Android meminta Anda mengizinkannya.
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	Agar kunci berlaku saat aplikasi dibuka dari Terbaru, Info aplikasi, atau notifikasi, ia juga perlu melihat aplikasi mana yang ada di depan.
 Only the name of that app is compared with your own list of locked apps.	Hanya nama aplikasi itu yang dibandingkan dengan daftar aplikasi terkunci milik Anda sendiri.
 Nothing is saved or sent.	Tidak ada yang disimpan atau dikirim.
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	Kunci yang hanya bekerja saat Anda membuka aplikasi dari layar utama ini mudah dihindari: buka saja aplikasi dari Terbaru atau Info aplikasi.
-With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Dengan kunci kuat menyala, Dinacharya Minimalist Launcher juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, serta aplikasi yang sudah terbuka saat kunci dimulai.
+With the strong lock on, Dinacharya also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Dengan kunci kuat menyala, Dinacharya juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, serta aplikasi yang sudah terbuka saat kunci dimulai.
 It starts by itself as soon as something is locked or paused.	Ia mulai sendiri begitu ada yang dikunci atau dijeda.
 The phone, Settings, the keyboard and system screens are never blocked.	Telepon, Pengaturan, papan ketik, dan layar sistem tidak pernah diblokir.
 It shows a small notification while it runs.	Ia menampilkan notifikasi kecil selama berjalan.
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	Ia hanya melihat nama aplikasi di depan, di ponsel ini, dan tidak menyimpan atau mengirim apa pun.
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	Jika ponsel Anda menghentikan aplikasi latar belakang untuk menghemat baterai dan kunci berhenti berlaku, izinkan Dinacharya Minimalist Launcher berjalan di latar belakang pada pengaturan baterai ponsel.
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya to run in the background in the phone's battery settings.	Jika ponsel Anda menghentikan aplikasi latar belakang untuk menghemat baterai dan kunci berhenti berlaku, izinkan Dinacharya berjalan di latar belakang pada pengaturan baterai ponsel.
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Kunci kuat menyala, sehingga kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
 For now a lock holds only when you open an app from this home screen.	Untuk saat ini kunci hanya berlaku saat Anda membuka aplikasi dari layar utama ini.
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Izinkan dua hal di kartu Kunci kuat di bawah dan kunci juga menahan aplikasi yang dibuka dari Terbaru, Info aplikasi, notifikasi, widget, atau aplikasi layar utama lain, dan yang sudah terbuka saat kunci dimulai.
@@ -2111,7 +2110,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	Berlaku ka
 Holds only when a slot of the types you pick is going on inside the hours you set.	Berlaku hanya bila slot dengan jenis yang Anda pilih sedang berlangsung dalam jam yang Anda atur.
 Holds at the hours you set, whatever you are doing.	Berlaku pada jam yang Anda atur, apa pun yang sedang Anda lakukan.
 A break, a slot you took off and the time between slots do not count.	Istirahat, slot yang Anda liburkan, dan waktu di antara slot tidak dihitung.
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Untuk benar-benar senyap, atau memakai Jangan Ganggu, Android memerlukan izin Anda untuk mengubahnya. Dinacharya Minimalist Launcher hanya memakainya untuk ini dan tidak pernah membaca notifikasi Anda. Sampai Anda mengizinkannya, ponsel hanya bergetar.
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Untuk benar-benar senyap, atau memakai Jangan Ganggu, Android memerlukan izin Anda untuk mengubahnya. Dinacharya hanya memakainya untuk ini dan tidak pernah membaca notifikasi Anda. Sampai Anda mengizinkannya, ponsel hanya bergetar.
 During	Selama
 or	atau
 library mode	mode perpustakaan
@@ -2342,7 +2341,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	Alarm sedang berjalan
 Dinacharya is not your home app	Dinacharya bukan aplikasi layar utama Anda
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Satu ketukan mengembalikan Dinacharya.
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan atau pemasangan ulang, saat aplikasi layar utama lain dipilih, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Jadikan Dinacharya Minimalist Launcher aplikasi layar utama Anda lagi?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya your home app again?	Tombol Beranda kini membuka peluncur lain. Ini terjadi setelah pembaruan atau pemasangan ulang, saat aplikasi layar utama lain dipilih, atau di beberapa ponsel saat aplikasi ditutup dari Info aplikasi (Paksa berhenti). Jadikan Dinacharya aplikasi layar utama Anda lagi?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	Di beberapa ponsel, menutup aplikasi dari Info aplikasi (Paksa berhenti) mengembalikan tombol Beranda ke peluncur bawaan ponsel. Buka Dinacharya dari ikonnya dan ketuk Atur untuk mengembalikannya.
 +5 min	+5 mnt
 Stop	Berhenti
@@ -2441,7 +2440,7 @@ Free Pro days left: {1}	Sisa hari Pro gratis: {1}
 Could not reach the invite server. Please try again later.	Tidak dapat menjangkau server undangan. Coba lagi nanti.
 That did not work. Please try again.	Tidak berhasil. Silakan coba lagi.
 A friend joined: you earned {1} free Pro days	Seorang teman bergabung: Anda mendapat {1} hari Pro gratis
-I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Saya merencanakan hari dengan Dinacharya Minimalist Launcher. Unduh dan pakai kode saya {1} untuk 7 hari Pro gratis: {2}
+I plan my day with Dinacharya. Get it and use my code {1} for 7 days of free Pro: {2}	Saya merencanakan hari dengan Dinacharya. Unduh dan pakai kode saya {1} untuk 7 hari Pro gratis: {2}
 Share your code. You and your friend get free Pro days	Bagikan kode Anda. Anda dan teman Anda mendapat hari Pro gratis
 Start from a template	Mulai dari templat
 Share this routine	Bagikan rutinitas ini
@@ -2452,7 +2451,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	Pakai
 This routine could not be shared	Rutinitas ini tidak dapat dibagikan
 Copy a shared routine message (or your routine from the web app) first	Salin dulu pesan rutinitas yang dibagikan (atau rutinitas Anda dari aplikasi web)
-My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Rutinitas harian saya “{1}” di Dinacharya Minimalist Launcher.\nUntuk memakainya: salin seluruh pesan ini, buka Dinacharya > Rutinitas > Alat lainnya > Tempel rutinitas.\n\n{2}\n\nUnduh aplikasinya: {3}
+My daily routine “{1}” on Dinacharya.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	Rutinitas harian saya “{1}” di Dinacharya.\nUntuk memakainya: salin seluruh pesan ini, buka Dinacharya > Rutinitas > Alat lainnya > Tempel rutinitas.\n\n{2}\n\nUnduh aplikasinya: {3}
 MY DAY	HARI SAYA
 Plan your day. Free on Google Play.	Rencanakan hari Anda. Gratis di Google Play.
 + {1} more	+ {1} lagi
@@ -2739,3 +2738,928 @@ Check now	Periksa sekarang
 Updates come from Google Play on this phone	Di ponsel ini pembaruan datang dari Google Play
 You have the latest version	Anda memiliki versi terbaru
 Update ready. The app restarts to finish it.	Pembaruan siap. Aplikasi dimulai ulang untuk menyelesaikannya.
+Your style	Gaya Anda
+How do you want to use Dinacharya?	Bagaimana Anda ingin memakai Dinacharya?
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	Pilih satu. Anda bisa menggantinya kapan saja di Pengaturan, dan tidak ada yang terhapus saat Anda melakukannya.
+Simple	Sederhana
+A calm wallpaper and a quiet home screen.	Wallpaper yang tenang dan layar utama yang sepi.
+Calm wallpapers, free	Wallpaper tenang, gratis
+No schedule, no alarms, no reports	Tanpa jadwal, tanpa alarm, tanpa laporan
+Your day in slots, with alarms that ask.	Hari Anda dalam slot, dengan alarm yang bertanya.
+Your whole day, live on the home screen	Seluruh hari Anda, langsung di layar utama
+Alarms that ask what you are doing	Alarm yang bertanya sedang apa Anda
+A report on how each day went	Laporan tentang bagaimana setiap hari berjalan
+Every alarm starts off. Nothing rings until you switch it on.	Setiap alarm mulai dalam keadaan mati. Tidak ada yang berbunyi sampai Anda menyalakannya.
+Choose a style	Pilih gaya
+Choose a calm wallpaper	Pilih wallpaper yang tenang
+You can change it any time in Settings.	Anda bisa mengubahnya kapan saja di Pengaturan.
+Use this wallpaper	Pakai wallpaper ini
+Wallpaper changed	Wallpaper diubah
+Downloading…	Mengunduh…
+Could not download it. Check your connection and try again.	Tidak bisa mengunduh. Periksa koneksi Anda dan coba lagi.
+Looking for more wallpapers…	Mencari wallpaper lainnya…
+More wallpapers need a connection. These work without one.	Wallpaper lainnya butuh koneksi. Yang ini bisa dipakai tanpa koneksi.
+Soft dawn	Fajar lembut
+Still lake	Danau tenang
+Warm dunes	Bukit pasir hangat
+Misty hills	Bukit berkabut
+Quiet sage	Sage tenang
+Still night	Malam tenang
+Your calm home	Rumah tenang Anda
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	Launcher yang sepi dengan wallpaper yang tenang. Tanpa jadwal, tanpa alarm.
+Your day in slots, with alarms that ask and a report on how it went.	Hari Anda dalam slot, dengan alarm yang bertanya dan laporan tentang bagaimana harinya berjalan.
+Change wallpaper	Ganti wallpaper
+Swipe up for all your apps.	Gesek ke atas untuk semua aplikasi.
+Swipe down for your notifications.	Gesek ke bawah untuk notifikasi Anda.
+Tap the time to come back here.	Ketuk jam untuk kembali ke sini.
+The Home button opens another launcher now. One tap puts Dinacharya back.	Tombol Beranda sekarang membuka launcher lain. Satu ketukan mengembalikan Dinacharya.
+One more setting	Satu pengaturan lagi
+Style	Gaya
+Calm wallpapers for your home screen	Wallpaper tenang untuk layar utama Anda
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	Wallpaper yang tenang dan layar utama yang sepi. Alarm, slot, dan laporan harian disisihkan, tidak dihapus: jika Anda kembali, rutinitas Anda seperti saat Anda tinggalkan.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	Hari Anda dalam slot, dengan alarm yang bertanya dan laporan tentang bagaimana harinya berjalan. Rutinitas Anda seperti saat Anda tinggalkan. Alarm hanya berbunyi jika Anda sudah menyalakannya.
+Bring back your wallpaper	Kembalikan wallpaper Anda
+Set your wallpaper	Atur wallpaper Anda
+Minimalist only	Hanya minimalis
+Minimalist with routine	Minimalis dengan rutinitas
+Your apps as plain names, no icons	Aplikasi Anda berupa nama sederhana, tanpa ikon
+Switch to Minimalist only?	Beralih ke Hanya minimalis?
+Switch to Minimalist with routine?	Beralih ke Minimalis dengan rutinitas?
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	Slot ketat atau mode biksu sedang aktif. Anda bisa beralih ke “Hanya minimalis” setelah selesai.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	Tidak ada alarm yang berbunyi dan layar utama tetap minimalis sampai Anda merencanakan hari ini lagi. Rencanakan sekarang, nanti, atau biarkan saja?
+Enjoy your day off. Your routine and alarms are back tomorrow.	Nikmati hari libur Anda. Rutinitas dan alarm kembali besok.
+Tap a name to open the app. Hold it to change or rename it.	Ketuk nama untuk membuka aplikasi. Tahan untuk mengganti atau mengubah namanya.
+Hold an empty place for the launcher settings.	Tahan tempat kosong untuk membuka setelan peluncur.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	Aplikasi Anda berupa nama sederhana di atas wallpaper yang tenang. Usap ke atas untuk semua aplikasi.
+Home screen apps	Aplikasi layar utama
+The names on your home screen	Nama-nama di layar utama Anda
+Shown on your home screen on a day off	Ditampilkan di layar utama pada hari libur
+Number of apps	Jumlah aplikasi
+Position	Posisi
+Left	Kiri
+Centre	Tengah
+Right	Kanan
+On the home screen, hold a name to change or rename it.	Di layar utama, tahan nama untuk mengganti atau mengubahnya.
+Choose an app	Pilih aplikasi
+Change app	Ganti aplikasi
+Leave it empty to use the app’s own name.	Kosongkan untuk memakai nama asli aplikasi.
+Choose your look	Pilih tampilan Anda
+Sunrise	Matahari Terbit
+Clean	Bersih
+Twilight	Senja
+Your day as a sun crossing the sky	Hari Anda bagai matahari yang melintasi langit
+Plain and clear, like a calendar	Sederhana dan jelas, seperti kalender
+Quiet teal light with a large clock	Cahaya hijau kebiruan yang tenang dengan jam besar
+The next theme	Tema berikutnya
+The theme before	Tema sebelumnya
+New themes	Tema baru
+See the themes	Lihat tema
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya punya desain baru dalam tiga tema: Matahari Terbit, Bersih, dan Senja. Ketiganya menggantikan warna dan latar yang lama. Anda memakai Senja, dan tema ini tetap gratis untuk Anda.
+Text size and the keyboard in the list of all apps	Ukuran teks dan keyboard di daftar semua aplikasi
+Live preview	Pratinjau langsung
+Day score	Skor hari ini
+Wake {1}	Bangun {1}
+Bed {1}	Tidur {1}
+End {1}	Selesai {1}
+Bed	Tidur
+End	Selesai
+Use Sunrise	Pakai Matahari Terbit
+The Sunrise theme	Tema Matahari Terbit
+Use Clean	Pakai Bersih
+The Clean theme	Tema Bersih
+Get Pro to use Clean	Dapatkan Pro untuk memakai Bersih
+Use Twilight	Pakai Senja
+The Twilight theme	Tema Senja
+Get Pro to use Twilight	Dapatkan Pro untuk memakai Senja
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	Gratis: layar utama, alarm, tugas, laporan hari ini, satu aplikasi dijeda, dan satu aplikasi terkunci. {1}Pro menambahkan target dengan tugasnya sendiri, setiap hari tersimpan dan analisis lebih dalam, lebih banyak jeda dan kunci, lebih banyak rutinitas, setiap tema, dan tanpa iklan.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Pilih satu dari tiga tema, masing-masing terang, gelap, atau otomatis: Matahari Terbit gratis, dan Pro menambahkan Bersih dan Senja. Anda juga dapat mengubah jam, waktu ponsel, dan jarak. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Cara mengaturnya: Pengaturan > Tema, dan Pengaturan > Bahasa.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	Gratis mencakup layar utama, alarm, tugas, laporan hari ini, satu aplikasi dijeda, dan satu aplikasi terkunci, dengan iklan kecil di beberapa layar dasbor. Pro menghapus iklan dan membuka target, setiap hari tersimpan, lebih banyak jeda dan kunci, rutinitas tambahan, dan semua tema. Bila ditawarkan, Anda dapat mencoba Pro dahulu: tonton beberapa video pendek dan semua di Pro terbuka selama sehari. Pengaturan: kartu Pro di bagian atas Pengaturan.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Pilih satu dari tiga tema, masing-masing terang, gelap, atau otomatis: Matahari Terbit gratis, dan Pro menambahkan Bersih dan Senja. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Mode perpustakaan dan aturan senyap menjaga ponsel Anda senyap pada slot yang Anda pilih. Pengaturan > Panduan fitur menjelaskan setiap fitur dan cara mengaturnya.
+Phone use {1}	Penggunaan ponsel {1}
+Strict lock	Kunci ketat
+Lock	Kunci
+Mindful pause	Jeda sadar
+Phone so far: {1}	Ponsel sejauh ini: {1}
+in {1}	dalam {1}
+{1} total	total {1}
+{1} group active	{1} grup aktif
+{1} groups active	{1} grup aktif
+Before opening {1}	Sebelum membuka {1}
+Before opening {1} during {2}	Sebelum membuka {1} saat {2}
+Focus and locks	Fokus dan kunci
+Alarms and phone	Alarm dan ponsel
+General	Umum
+Not set	Belum diatur
+Earn Pro	Dapatkan Pro
+See Pro ›	Lihat Pro ›
+Goals, unlimited locks, themes & no ads	Target, kunci tanpa batas, tema, dan tanpa iklan
+Shortcuts & app list	Pintasan dan daftar aplikasi
+Permissions & features	Izin dan fitur
+Guided walkthrough	Panduan langkah demi langkah
+Background	Latar
+Display	Tampilan
+Sleep screen	Layar tidur
+Day sky	Langit siang
+Scenic	Pemandangan
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	Senja yang tenang, hari Anda di atas kaca buram, dan garis 24 jam di tepi yang menunjukkan posisi Anda.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	Senja yang tenang dengan matahari yang bergerak melengkung sepanjang hari, dan slot Anda pada garis di bawahnya.
+A calm sky and hills that follow the sun through your day.	Langit dan bukit tenang yang mengikuti matahari sepanjang hari Anda.
+Mountains, forest and a lake, with your slots on frosted cards.	Gunung, hutan, dan danau, dengan slot Anda di kartu buram.
+Your day on a clean, flat design.	Hari Anda dalam desain yang bersih dan sederhana.
+Daily Score	Skor harian
+Silence notifications and lock distracting apps	Senyapkan notifikasi dan kunci aplikasi pengganggu
+Silence alerts & lock distracting apps	Senyapkan peringatan dan kunci aplikasi pengganggu
+Change plan for today	Ubah rencana hari ini
++ Add task	+ Tambah tugas
+Swap with which slot?	Tukar dengan slot mana?
+Dashboard	Dasbor
+Paused	Dijeda
+Search apps...	Cari aplikasi...
+Uninstall	Copot pemasangan
+App pauses	Jeda aplikasi
+App list	Daftar aplikasi
+Shortcut	Pintasan
+Library & Quiet	Perpustakaan dan hening
+Library on	Perpustakaan aktif
+Active	Aktif
+Strict	Ketat
+None set	Belum ada yang diatur
+None yet	Belum ada
+Today's summary	Ringkasan hari ini
+No pauses so far today	Belum ada jeda hari ini
+Manage boundaries, app limits, and quiet hours	Atur batas, batas aplikasi, dan jam hening
+Went back	Kembali
+Opened anyway	Tetap dibuka
+What is this?	Apa ini?
++ Lock apps	+ Kunci aplikasi
+Take a slow breath	Tarik napas perlahan
+Solve a quick sum	Selesaikan penjumlahan singkat
+Type it to open	Ketik ini untuk membuka
+Say why you are opening it	Katakan mengapa Anda membukanya
+Go back to your day	Kembali ke hari Anda
+Strict locks cannot be broken until the slot ends.	Kunci ketat tidak bisa dibuka sampai slot berakhir.
+Google Drive Backup	Cadangan Google Drive
+Back up now	Cadangkan sekarang
+Backup settings	Pengaturan cadangan
+Private app space	Ruang pribadi aplikasi
+Connected	Terhubung
+Last backup	Cadangan terakhir
+Recover your routine, goals, and history	Pulihkan rutinitas, target, dan riwayat Anda
+Automatic backups run in the background when the phone is online and the battery is not low.	Pencadangan otomatis berjalan di latar belakang saat ponsel online dan baterai tidak lemah.
+Tap Back up now to make the first one.	Ketuk Cadangkan sekarang untuk membuat yang pertama.
+Unlock your full routine	Buka seluruh rutinitas Anda
+Zero ads, unlimited routines, strict locks, goals & themes.	Tanpa iklan, rutinitas tanpa batas, kunci ketat, target, dan tema.
+Lifetime	Seumur hidup
+Best value	Paling hemat
+Billed monthly · Cancel anytime	Bayar bulanan · Batalkan kapan saja
+One-time payment · Own forever	Sekali bayar · Milik Anda selamanya
+once	sekali
+Try Pro free for 24 hours	Coba Pro gratis 24 jam
+Compare Free & Pro	Bandingkan Gratis dan Pro
+Feature	Fitur
+Some	Sebagian
+See every feature ›	Lihat semua fitur ›
+Pro feature	Fitur Pro
+Weekly, monthly and custom trends	Tren mingguan, bulanan, dan khusus
+No days in this period yet	Belum ada hari dalam periode ini
+The saved days	Hari yang tersimpan
+Kept slots, and slots without an alarm, count as done.	Slot yang dijalani, dan slot tanpa alarm, dihitung selesai.
+Nothing is counted yet. Time counts as the slots of your plan pass.	Belum ada yang dihitung. Waktu dihitung saat slot rencana Anda berlalu.
+No app was used in this slot.	Tidak ada aplikasi yang dipakai di slot ini.
+Weekday, weekend and one-time routines	Rutinitas hari kerja, akhir pekan, dan sekali saja
+Based on	Berdasarkan
+Create routine	Buat rutinitas
+Empty day	Hari kosong
+First task	Tugas pertama
+Repeat on	Ulangi pada
+Recurring	Berulang
+One-time	Sekali saja
+Schedule	Jadwal
+Start of day settings	Pengaturan awal hari
+Wake-up	Bangun
+No alert	Tanpa peringatan
++ New routine	+ Rutinitas baru
+Add slots in Routine to plan this day	Tambahkan slot di Rutinitas untuk merencanakan hari ini
+Rest well, the day is done	Selamat beristirahat, hari ini selesai
+Your day has just begun	Hari Anda baru saja dimulai
+All your apps stay safe — swipe up anytime	Semua aplikasi Anda tetap aman — geser ke atas kapan saja
+Your routine stays private on your phone.	Rutinitas Anda tetap pribadi di ponsel Anda.
+Switch back to your old home screen anytime.	Kembali ke layar utama lama Anda kapan saja.
+No app clutter. Just your day.	Tanpa tumpukan aplikasi. Hanya hari Anda.
+Choose what you want	Pilih yang Anda inginkan
+Home screen & wallpaper	Layar utama dan wallpaper
+Pause & lock apps	Jeda dan kunci aplikasi
+Phone use & app limits	Pemakaian ponsel dan batas aplikasi
+in {1} min	dalam {1} mnt
+Sign in with Google first. Then your backup can be restored here.	Masuk dengan Google dulu. Setelah itu cadangan Anda bisa dipulihkan di sini.
+Calm wallpapers	Wallpaper tenang
+Everything the app does, Free and Pro side by side.	Semua yang dilakukan aplikasi, Free dan Pro berdampingan.
+Goes with the theme of the app: Sunrise, Clean or Twilight.	Mengikuti tema aplikasi: Matahari Terbit, Bersih, atau Senja.
+Keeps every alarm silent	Membuat semua alarm senyap
+Keeps every alarm silent, with vibration only	Membuat semua alarm senyap, hanya bergetar
+1 activity	1 aktivitas
+{1} activities	{1} aktivitas
+Mark the phone use that is not part of a slot's activity	Tandai penggunaan ponsel yang bukan bagian dari aktivitas slot
+Decide which apps can interrupt your day	Tentukan aplikasi mana yang boleh mengganggu hari Anda
+One tap makes it the screen the Home button opens.	Sekali ketuk, tombol Beranda membuka layar ini.
+The wallpaper is on	Wallpaper aktif
+Try it, change it, or go back to your old one	Coba, ganti, atau kembali ke yang lama
+What swiping left and right opens	Yang dibuka dengan usap kiri dan kanan
+Apps kept out of the list of all apps	Aplikasi yang tidak ada di daftar semua aplikasi
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	Dinacharya punya desain baru dalam tiga tema: Matahari Terbit, Bersih, dan Senja. Anda memakai Senja, dan tetap gratis untuk Anda. Layar utama Anda tetap memakai tampilan pilihan Anda; bisa juga mengikuti tema.
+Right now	Saat ini
+Is this the best use of the next few minutes?	Apakah ini cara terbaik memakai beberapa menit ke depan?
+Tap a slot for its name, type, length and alarm. Hold it to move it.	Ketuk slot untuk nama, jenis, durasi, dan alarmnya. Tahan untuk memindahkannya.
+Add slot	Tambah slot
+Days of this routine	Hari untuk rutinitas ini
+Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. The day keeps its length: minutes only move from one slot to another.	Ketuk slot untuk nama, jenis, durasi, alarm, dan lainnya. Tahan lalu seret untuk memindahkannya. Usap ke kiri untuk menghapus, ke kanan untuk menambah slot di bawahnya. Panjang hari tetap sama: menit hanya berpindah dari satu slot ke slot lain.
+The alarms on the slots do not ring until you turn them on.	Alarm slot tidak berbunyi sampai Anda mengaktifkannya.
+Alarm when this slot starts	Alarm saat slot ini mulai
+A calm wallpaper and a quiet home screen	Wallpaper tenang dan layar utama yang sederhana
+Your day in slots, with alarms that ask	Hari Anda dalam slot, dengan alarm yang bertanya
+The apps you name on your home screen	Aplikasi yang Anda beri nama di layar utama
+Pauses, locked apps, Library and Quiet mode	Jeda, aplikasi terkunci, mode Perpustakaan dan Senyap
+A short tour with your own screens	Tur singkat dengan layar Anda sendiri
+Every feature in a few words	Setiap fitur dalam beberapa kata
+When something does not work	Saat ada yang tidak berfungsi
+By email, straight to the developer	Lewat email, langsung ke pengembang
+On Google Play	Di Google Play
+Version, privacy and credits	Versi, privasi, dan kredit
+Light or night	Terang atau malam
+Use its home screen too	Pakai juga layar utamanya
+Swipe a slot to the right to add one below it. Swipe left to delete it, tap it to rename it.	Usap slot ke kanan untuk menambah slot di bawahnya. Usap ke kiri untuk menghapus, ketuk untuk mengganti nama.
+Press and hold a slot, then drag it up or down to move it. The times follow.	Tekan dan tahan slot, lalu seret ke atas atau bawah. Waktunya ikut menyesuaikan.
+Tap a slot to set its alarm: ring, vibrate, a silent notification or nothing. The first one wakes you.	Ketuk slot untuk mengatur alarmnya: dering, getar, notifikasi senyap, atau tidak ada. Yang pertama membangunkan Anda.
+All your apps stay safe. Swipe up anytime.	Semua aplikasi Anda tetap aman. Usap ke atas kapan saja.
+Well done.	Kerja bagus.
+Enter Monk mode	Masuk ke mode biksu
+so far	sejauh ini
+1 group	1 grup
+{1} groups	{1} grup
+First task {1}	Tugas pertama {1}
+Wake-up {1} · First task {2} · {3}. {4}	Bangun {1} · Tugas pertama {2} · {3}. {4}
+Appearance	Tampilan
+Theme, light or dark, and your home screen	Tema, terang atau gelap, dan layar utama Anda
+Light or dark	Terang atau gelap
+Match my theme	Ikuti tema saya
+Recommended	Disarankan
+The app and the home screen stay light, day and night.	Aplikasi dan layar utama tetap terang, siang dan malam.
+The app and the home screen stay dark, day and night.	Aplikasi dan layar utama tetap gelap, siang dan malam.
+Dark when your phone is dark, and from one hour before bedtime until you wake up. Light the rest of the day.	Gelap saat ponsel Anda gelap, dan dari satu jam sebelum waktu tidur sampai Anda bangun. Selebihnya terang.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	Pilih satu dari tiga tema, masing-masing terang, gelap, atau otomatis: Matahari Terbit gratis, dan Pro menambahkan Bersih dan Senja. Anda juga dapat mengubah jam, waktu ponsel, dan jarak. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Cara mengaturnya: Pengaturan > Tampilan, dan Pengaturan > Bahasa.
+On the lock screen	Di layar kunci
+Make room for the phone's clock	Beri ruang untuk jam ponsel
+While your phone is locked, its own clock stands over your day. The clock and date of Dinacharya are then left out, and your day begins lower.	Saat ponsel terkunci, jamnya sendiri tampil di atas hari Anda. Jam dan tanggal Dinacharya lalu disembunyikan, dan hari Anda dimulai lebih bawah.
+Where your day begins	Tempat hari Anda dimulai
+Your lock screen	Layar kunci Anda
+Top space moves the clock and your day down. Bottom space leaves room for the app dock.	Ruang atas menurunkan jam dan hari Anda. Ruang bawah menyisakan tempat untuk dock aplikasi.
+Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	Hari Anda sebagai jalur matahari: setiap slot di sepanjang busur, matahari di tempat Anda sekarang, dan yang berikutnya di bawahnya.
+Focused {1}	Fokus {1}
+Day line	Garis hari
+Sun and weather	Matahari dan cuaca
+Follow the sun and weather	Ikuti matahari dan cuaca
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	Wallpaper Anda berubah dari matahari terbit, terbenam, hingga malam, dengan awan dan hujan di luar.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	Untuk cuaca, Dinacharya memerlukan perkiraan lokasi Anda. Lokasi dibulatkan ke sekitar 11 km sebelum meninggalkan ponsel, hanya dipakai untuk mengambil cuaca, dan tidak disimpan di server kami. Tanpa itu, matahari terbit dan terbenam diperkirakan dan cuaca tidak ditampilkan.
+Use my approximate location	Gunakan perkiraan lokasi saya
+Location is switched off on your phone, so there is no weather yet.	Lokasi di ponsel Anda mati, jadi belum ada cuaca.
+Open location settings	Buka setelan lokasi
+The weather has not been fetched yet. It needs the internet.	Cuaca belum diambil. Perlu internet.
+Show the weather on the home screen	Tampilkan cuaca di layar utama
+Weather data: MET Norway, CC BY 4.0, simplified	Data cuaca: MET Norway, CC BY 4.0, disederhanakan
+A wallpaper that follows the sky outside	Wallpaper yang mengikuti langit di luar
+Clear sky	Cerah
+Partly cloudy	Cerah berawan
+Cloudy	Berawan
+Rain	Hujan
+Heavy rain	Hujan lebat
+Thunderstorm	Badai petir
+Fog	Kabut
+Snow	Salju
+Looking for your approximate location. This can take a minute.	Mencari perkiraan lokasi Anda. Ini bisa memakan waktu satu menit.
+See the weather on your wallpaper	Lihat cuaca di wallpaper Anda
+show the weather	menampilkan cuaca
+Android shows a small box. Tap While using the app.	Android menampilkan kotak kecil. Ketuk Saat aplikasi digunakan.
+The wallpaper you use now stays as it is. Choose another look or a wallpaper that comes with the app to see the sky.	Wallpaper yang Anda pakai sekarang tetap sama. Pilih tampilan lain atau wallpaper bawaan aplikasi untuk melihat langit.
+It can show the clouds and the rain outside. For that, Dinacharya needs your approximate location, rounded to about 11 km.	Wallpaper bisa menampilkan awan dan hujan di luar. Untuk itu, Dinacharya memerlukan perkiraan lokasi Anda, dibulatkan ke sekitar 11 km.
+Approximate location	Perkiraan lokasi
+The weather on your wallpaper.	Cuaca di wallpaper Anda.
+Your day in slots, with alarms that ask and a report on how it went. A short setup comes next. It asks only for what you choose.	Hari Anda dalam slot, dengan alarm yang bertanya dan laporan harian. Berikutnya ada penyiapan singkat. Hanya meminta yang diperlukan pilihan Anda.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	Dinacharya punya desain baru dalam empat tema: Bersih, Matahari Terbit, Puncak, dan Senja. Ketiganya menggantikan warna dan latar yang lama. Anda memakai Senja, dan tema ini tetap gratis untuk Anda.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	Pilih satu dari empat tema, masing-masing terang, gelap, atau otomatis: Bersih gratis, dan Pro menambahkan Matahari Terbit, Puncak, dan Senja. Anda juga dapat mengubah jam, waktu ponsel, dan jarak. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Cara mengaturnya: Pengaturan > Tema, dan Pengaturan > Bahasa.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	Pilih satu dari empat tema, masing-masing terang, gelap, atau otomatis: Bersih gratis, dan Pro menambahkan Matahari Terbit, Puncak, dan Senja. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Mode perpustakaan dan aturan senyap menjaga ponsel Anda senyap pada slot yang Anda pilih. Pengaturan > Panduan fitur menjelaskan setiap fitur dan cara mengaturnya.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	Dinacharya punya desain baru dalam empat tema: Bersih, Matahari Terbit, Puncak, dan Senja. Anda memakai Senja, dan tetap gratis untuk Anda. Layar utama Anda tetap memakai tampilan pilihan Anda; bisa juga mengikuti tema.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	Pilih satu dari empat tema, masing-masing terang, gelap, atau otomatis: Bersih gratis, dan Pro menambahkan Matahari Terbit, Puncak, dan Senja. Anda juga dapat mengubah jam, waktu ponsel, dan jarak. Aplikasi berbahasa Inggris, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Prancis, Italia, Rusia, Jerman, Spanyol, Indonesia, Portugis, dan Arab. Cara mengaturnya: Pengaturan > Tampilan, dan Pengaturan > Bahasa.
+Goes with the theme of the app: Clean, Sunrise, Summit or Twilight.	Mengikuti tema aplikasi: Bersih, Matahari Terbit, Puncak, atau Senja.
+Use Summit	Pakai Puncak
+The Summit theme	Tema Puncak
+Get Pro to use Summit	Dapatkan Pro untuk memakai Puncak
+Summit	Puncak
+Navy hills under a golden sun	Bukit biru tua di bawah matahari keemasan
+Get Pro to use Sunrise	Dapatkan Pro untuk memakai Matahari Terbit
+Theme colour	Warna tema
+Colours the buttons, the tabs and the slot you are in, in the app and on the home screen of your theme.	Mewarnai tombol, tab, dan slot yang sedang berjalan, di aplikasi dan di layar utama tema Anda.
+This colour	Warna ini
+Blue	Biru
+Green	Hijau
+Purple	Ungu
+Maroon	Marun
+Orange	Oranye
+Slate	Abu-abu
+Navy	Biru tua
+Colours the buttons and the tabs of the app.	Mewarnai tombol dan tab aplikasi.
+Circle	Lingkaran
+Study with people you know	Belajar bersama orang yang Anda kenal
+A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	Lingkaran adalah grup kecil berisi orang yang Anda kenal. Peringkat mingguan dibuat dari skor harian semua orang, dan setiap Senin dimulai dari awal. Tidak ada yang bisa menemukan lingkaran tanpa kodenya.
+See who used the week best	Lihat siapa yang paling baik memakai minggu ini
+Everyone is ranked by their daily score, and each Monday starts fresh.	Semua orang diperingkat menurut skor harian, dan setiap Senin dimulai dari awal.
+You choose what others see	Anda memilih yang dilihat orang lain
+Your name, your daily score and your study hours. You can switch each one off.	Nama, skor harian, dan jam belajar Anda. Masing-masing bisa dimatikan.
+Never shared	Tidak pernah dibagikan
+Your apps, messages, location, email or phone number.	Aplikasi, pesan, lokasi, email, atau nomor telepon Anda.
+Your name in circles	Nama Anda di lingkaran
+Continue with Google	Lanjutkan dengan Google
+By continuing you agree to the terms and the privacy policy.	Dengan melanjutkan, Anda menyetujui ketentuan dan kebijakan privasi.
+Terms	Ketentuan
+Privacy policy	Kebijakan privasi
+Type your name first.	Tulis nama Anda dulu.
+You are not in a circle yet	Anda belum berada di lingkaran mana pun
+Make one and send its code to your friends, or type the code a friend sent you.	Buat satu dan kirim kodenya ke teman, atau tulis kode yang dikirim teman.
+Create a circle	Buat lingkaran
+Join with a code	Gabung dengan kode
+Your Circle account	Akun Lingkaran Anda
+Sharing is paused for today	Berbagi dijeda untuk hari ini
+You do not share your score here	Anda tidak membagikan skor di sini
+No score yet this week	Belum ada skor minggu ini
+Name of the circle	Nama lingkaran
+A code has 8 letters and numbers	Kode terdiri dari 8 huruf dan angka
+Sign in first. Then you can join.	Masuk dulu. Setelah itu Anda bisa bergabung.
+Owner	Pemilik
+People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	Anggotanya akan melihat nama Anda, skor harian dengan rencana dan fokus, serta jam belajar Anda. Anda bisa mengubahnya kapan saja.
+Join this circle?	Gabung ke lingkaran ini?
+Join	Gabung
+Change your name	Ubah nama Anda
+Blocked people	Orang yang diblokir
+Sign out of Circle	Keluar dari akun Lingkaran
+Sign out of Circle?	Keluar dari akun Lingkaran?
+You stay in your circles, but this phone sends nothing until you sign in again.	Anda tetap di lingkaran Anda, tetapi ponsel ini tidak mengirim apa pun sampai Anda masuk lagi.
+Delete my Circle account	Hapus akun Lingkaran saya
+Delete your Circle account?	Hapus akun Lingkaran Anda?
+You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Anda keluar dari semua lingkaran, dan nama serta semua angka Anda dihapus dari server. Ini tidak bisa dibatalkan. Rutinitas di ponsel ini tetap ada.
+Your Circle account is deleted	Akun Lingkaran Anda telah dihapus
+You have not blocked anyone	Anda belum memblokir siapa pun
+You and a blocked person do not see each other in any circle. Tap a name to unblock.	Anda dan orang yang diblokir tidak saling melihat di lingkaran mana pun. Ketuk nama untuk membuka blokir.
+Ranking	Peringkat
+Members	Anggota
+What I share	Yang saya bagikan
+You can change this at any time	Anda bisa mengubahnya kapan saja
+This week · ends Sunday night	Minggu ini · berakhir Minggu malam
+You	Anda
+Only you are here so far	Baru Anda yang ada di sini
+Send the code to your friends. You find it under Members.	Kirim kodenya ke teman. Kode ada di bagian Anggota.
+Your best climb	Peluang naik Anda
+1 point behind the next place.	1 poin di belakang posisi berikutnya.
+{1} points behind the next place.	{1} poin di belakang posisi berikutnya.
+Keep your next slots to catch up.	Jalankan slot berikutnya untuk mengejar.
+You lead this week	Anda memimpin minggu ini
+Keep your next slots to stay ahead.	Jalankan slot berikutnya agar tetap di depan.
+How the ranking works	Cara kerja peringkat
+Does not share the score	Tidak membagikan skor
+Up {1} from last week	Naik {1} dari minggu lalu
+Plan {1}%	Rencana {1}%
+Focus {1}%	Fokus {1}%
+Code of this circle	Kode lingkaran ini
+Anyone with this code can join, so send it only to people you know.	Siapa pun yang punya kode ini bisa bergabung, jadi kirim hanya ke orang yang Anda kenal.
+room for {1}	muat {1} orang
+{1}h {2}m of study this week	{1} jam {2} menit belajar minggu ini
+Your daily score and study hours	Skor harian dan jam belajar Anda
+Change the name of the circle	Ubah nama lingkaran
+Make a new code	Buat kode baru
+The old code stops working	Kode lama tidak berlaku lagi
+Make a new code?	Buat kode baru?
+The old code and its links stop working. Everyone who has joined stays.	Kode lama dan tautannya tidak berlaku lagi. Yang sudah bergabung tetap di sini.
+Report this circle	Laporkan lingkaran ini
+Join my circle in Dinacharya with the code {1}	Gabung ke lingkaran saya di Dinacharya dengan kode {1}
+Remove from the circle	Keluarkan dari lingkaran
+Remove this person?	Keluarkan orang ini?
+They cannot join this circle again, even with a new code.	Dia tidak bisa bergabung lagi ke lingkaran ini, juga dengan kode baru.
+Block	Blokir
+Block this person?	Blokir orang ini?
+You will not see each other in any circle. They are not told.	Kalian tidak akan saling melihat di lingkaran mana pun. Dia tidak diberi tahu.
+Report	Laporkan
+What is wrong?	Apa yang salah?
+The name is not acceptable	Namanya tidak pantas
+Rude or unkind	Kasar atau tidak baik
+Pretends to be someone else	Berpura-pura menjadi orang lain
+Something else	Hal lain
+Thank you. Your report was sent.	Terima kasih. Laporan Anda terkirim.
+Everyone in the circle sees it, with plan and focus	Semua anggota melihatnya, dengan rencana dan fokus
+Study hours	Jam belajar
+Everyone in the circle sees them	Semua anggota melihatnya
+Share again today	Bagikan lagi hari ini
+Pause sharing for today	Jeda berbagi untuk hari ini
+Leave the circle	Tinggalkan lingkaran
+Leave this circle?	Tinggalkan lingkaran ini?
+Its people stop seeing your name and numbers at once. You can join again with the code.	Anggotanya langsung tidak melihat nama dan angka Anda. Anda bisa bergabung lagi dengan kodenya.
+Leave	Tinggalkan
+Could not reach the server. Check your connection and try again.	Server tidak bisa dihubungi. Periksa koneksi Anda lalu coba lagi.
+You are 1st this week	Anda di posisi ke-1 minggu ini
+You are 2nd this week	Anda di posisi ke-2 minggu ini
+You are 3rd this week	Anda di posisi ke-3 minggu ini
+You are {1}th this week	Anda di posisi ke-{1} minggu ini
+You are number {1} this week	Minggu ini Anda di posisi ke-{1}
+1 member	1 anggota
+{1} members	{1} anggota
+Circle is not open yet.	Lingkaran belum dibuka.
+Please sign in to Circle again.	Silakan masuk ke Lingkaran lagi.
+You can be in one circle without Pro.	Tanpa Pro Anda bisa berada di satu lingkaran.
+No circle has this code. Check it and try again.	Tidak ada lingkaran dengan kode ini. Periksa lalu coba lagi.
+This circle is full.	Lingkaran ini sudah penuh.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	Posisi Anda adalah rata-rata skor harian sejak Senin, atau sejak hari Anda bergabung. Hari tanpa skor terkirim dihitung 0. Hari libur, dan hari saat Anda menjeda berbagi, tidak dihitung.\n\nSetiap skor berasal dari ponsel orang itu sendiri, jadi lingkaran paling cocok dengan orang yang Anda percaya.
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Tanpa Pro Anda bisa berada di satu lingkaran, dan lingkaran yang Anda buat memuat 10 orang. Dengan Pro Anda bisa berada di 10 lingkaran, dan lingkaran yang Anda buat memuat 50 orang.
+Type a name for the circle.	Tulis nama untuk lingkaran.
+Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	Lingkaran berjalan di Minimalis dengan rutinitas, karena memeringkat hari yang Anda rencanakan. Gaya bisa diganti di Pengaturan.
+Circle does not know this app yet. Tell the developer this number: {1}	Lingkaran belum mengenal aplikasi ini. Beri tahu pengembang nomor ini: {1}
+Live	Langsung
+Studying now	Sedang belajar
+Nobody is studying now	Tidak ada yang sedang belajar
+{1} studying now	{1} sedang belajar
+no camera, no microphone	tanpa kamera, tanpa mikrofon
+1 friend is studying now	1 teman sedang belajar
+{1} friends are studying now	{1} teman sedang belajar
+Together today	Bersama hari ini
+The study of everyone who shares it here	Belajar semua orang yang membagikannya di sini
+Join live study	Ikut belajar langsung
+Back to study	Kembali belajar
+Not studying	Tidak sedang belajar
+Show when you study?	Tampilkan saat Anda belajar?
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	Orang di lingkaran ini akan melihat bahwa Anda sedang belajar dan sudah berapa lama. Mereka tidak melihat apa yang Anda pelajari. Anda bisa mematikannya di Anggota, Yang saya bagikan.
+Show it	Tampilkan
+Until my slot ends	Sampai slot saya selesai
+How long will you study?	Berapa lama Anda akan belajar?
+{1} minutes	{1} menit
+Plan a session for later	Rencanakan sesi untuk nanti
+Study together	Belajar bersama
+Begins at	Mulai:
+Round {1} of {2}	Putaran {1} dari {2}
+1 minute left	Sisa 1 menit
+{1} minutes left	Sisa {1} menit
+You will be reminded when it begins	Anda akan diingatkan saat dimulai
+Join this session	Ikuti sesi ini
+Call it off	Batalkan sesi
+Call this session off?	Batalkan sesi ini?
+It ends for everyone in the circle.	Sesi berakhir untuk semua orang di lingkaran.
+{1} min study	{1} mnt belajar
+{1} min break	{1} mnt istirahat
+1 round	1 putaran
+{1} rounds	{1} putaran
+When does it begin?	Kapan dimulai?
+In 10 minutes	10 menit lagi
+In 30 minutes	30 menit lagi
+At a time	Pada jam tertentu
+Everyone in the circle sees when you study live	Semua anggota melihat saat Anda belajar langsung
+Start live study by itself	Mulai belajar langsung otomatis
+When you tap Start now on a study slot, until the slot ends. For all your circles.	Saat Anda mengetuk Mulai sekarang pada slot belajar, sampai slot selesai. Untuk semua lingkaran Anda.
+Live study	Belajar langsung
+Studying live	Sedang belajar langsung
+Your circle sees this until	Lingkaran Anda melihat ini sampai:
+Study together begins now	Belajar bersama dimulai sekarang
+The session is over	Sesi selesai
+Well done. You studied together.	Bagus. Kalian belajar bersama.
+Time for a break	Waktunya istirahat
+This session is over.	Sesi ini sudah selesai.
+This session has not begun yet.	Sesi ini belum dimulai.
+A session is already planned in this circle.	Sudah ada sesi yang direncanakan di lingkaran ini.
+Invite	Undang
+Notices	Pengumuman
+Challenges	Tantangan
+You are the mentor of {1}	Anda mentor untuk {1} orang
+{1} hours today	{1} jam hari ini
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	Setiap bagian cincin adalah hari satu orang, terisi sejauh rencananya dijalankan. Bagian yang terang sedang belajar.
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	Setiap bagian cincin adalah hari satu orang, terisi sejauh rencananya dijalankan. Bagian yang gelap sedang belajar.
+My timer	Timer saya
+Study now	Belajar sekarang
+Study rooms	Ruang belajar
+Find a common time	Cari waktu bersama
+Send the code to your friends with the button at the top.	Kirim kode ke teman Anda dengan tombol di atas.
+studying	belajar
+on a break	istirahat
+studied earlier	sudah belajar tadi
+not started	belum mulai
+Friends first	Teman dulu
+My team first	Tim saya dulu
+Nobody is studying now. Be the first.	Belum ada yang belajar sekarang. Mulailah lebih dulu.
+See all	Lihat semua
+Your place	Posisi Anda
+of {1}	dari {1}
+of {1} teams	dari {1} tim
+Up {1} points from last week	Naik {1} poin dari minggu lalu
+Down {1} points from last week	Turun {1} poin dari minggu lalu
+The week ends on Sunday night	Minggu ini berakhir Minggu malam
+Your team, {1} on average	Tim Anda, rata-rata {1}
+Team	Tim
+{1} of {2} have done it	{1} dari {2} sudah mengerjakan
+Notice from	Pengumuman dari
+Read	Baca
+Open now	Buka sekarang
+{1} studying in it	{1} belajar di dalamnya
+I cannot come	Saya tidak bisa datang
+I am coming	Saya datang
+Coming up	Akan datang
+Set a goal for everyone	Tetapkan target untuk semua
+Our goal	Target kita
+This week’s goal	Target minggu ini
+{1} of {2} hours	{1} dari {2} jam
+You made it together.	Kalian berhasil bersama.
+{1} hours to go by Sunday.	{1} jam lagi sampai Minggu.
+That is {1} hours each.	Itu {1} jam per orang.
+Goal for this circle	Target untuk lingkaran ini
+Hours of study each week, everyone together. 0 takes the goal away.	Jam belajar per minggu, semua digabung. 0 menghapus target.
+Type a number.	Ketik angka.
+{1} days in a row	{1} hari berturut-turut
+Worth a cheer	Layak disemangati
+Cheered	Sudah disemangati
+Cheer	Semangati
+People	Orang
+Teams	Tim
+{1} teams	{1} tim
+Ends on Sunday night	Berakhir Minggu malam
+Last week	Minggu lalu
+Top 3	3 teratas
+Around you	Di sekitar Anda
+Everyone	Semua orang
+See all {1}	Lihat semua {1}
+Shares hours, not the score	Membagikan jam, bukan skor
+up {1}	naik {1}
+down {1}	turun {1}
+no change	tidak berubah
+Score	Skor
+Your score is {1}	Skor Anda {1}
+1 point behind	1 poin di belakang
+{1} points behind	{1} poin di belakang
+Every study slot you keep today closes the gap.	Setiap slot belajar yang Anda jalankan hari ini memperkecil selisih.
+your team	tim Anda
+Level with	Seri dengan
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	Mentor yang membuat tim. Aplikasi bisa mengacaknya agar setiap tim punya peluang yang adil.
+No challenge is running	Tidak ada tantangan berjalan
+Start one: get up early together, study without the phone, or measure yourself with one person.	Mulai satu: bangun pagi bersama, belajar tanpa ponsel, atau adu dengan satu orang.
+Start a challenge	Mulai tantangan
+Finished	Selesai
+Up before	Bangun sebelum
+No phone in study slots	Tanpa ponsel di slot belajar
+Our circle and	Lingkaran kita dan
+Day {1} of 7	Hari {1} dari 7
+Until Sunday	Sampai Minggu
+Waiting for the owner of the other circle	Menunggu pemilik lingkaran lain
+They ask your circle for a challenge	Mereka menantang lingkaran Anda
+Average score of everyone who shares it	Skor rata-rata semua yang membagikannya
+Our circle	Lingkaran kita
+Who studies more hours this week	Siapa belajar lebih lama minggu ini
+You are asked: who studies more hours this week?	Anda ditanya: siapa belajar lebih lama minggu ini?
+Waiting for an answer	Menunggu jawaban
+{1} of {2} have not missed a day	{1} dari {2} tidak pernah absen
+Leave this challenge	Tinggalkan tantangan ini
+Join in	Ikut
+Accept	Terima
+End this challenge	Akhiri tantangan ini
+End this challenge?	Akhiri tantangan ini?
+It ends for both sides.	Ini berakhir untuk kedua pihak.
+End it	Akhiri
+First	Posisi pertama
+{1} of 7 days	{1} dari 7 hari
+Up early, for 7 days	Bangun pagi, selama 7 hari
+Before	Sebelum
+When does the first slot begin?	Kapan slot pertama dimulai?
+No phone in study slots, for 7 days	Tanpa ponsel di slot belajar, selama 7 hari
+You and one person: hours this week	Anda dan satu orang: jam minggu ini
+Against another circle	Melawan lingkaran lain
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	Ketik kodenya. Pemiliknya harus menerima. Setiap pihak hanya melihat nama dan skor rata-rata pihak lain.
+Ask them	Tanya mereka
+Nobody else shares study hours here.	Belum ada orang lain yang membagikan jam belajar di sini.
+With whom?	Dengan siapa?
+Search {1} members	Cari di {1} anggota
+Studying {1}	Belajar {1}
+Friends {1}	Teman {1}
+1 person asks to join	1 orang minta bergabung
+{1} people ask to join	{1} orang minta bergabung
+Only mentors and the owner see this	Hanya mentor dan pemilik yang melihat ini
+Mentors	Mentor
+Mentor, owner of the circle	Mentor, pemilik lingkaran
+Mentor	Mentor
+mentor	mentor
+Nobody here	Tidak ada siapa pun di sini
+A to Z	A sampai Z
+Studying	Belajar
+Friend	Teman
+Mark as a friend	Tandai sebagai teman
+behind	tertinggal
+Nobody has joined yet	Belum ada yang bergabung
+Send the code to your students. You find it under Who can join.	Kirim kode ke siswa Anda. Kode ada di “Siapa yang bisa bergabung”.
+Who can join	Siapa yang bisa bergabung
+Today, person by person	Hari ini, orang per orang
+on plan	sesuai rencana
+away 3 days	absen 3 hari
+do not share it	tidak membagikannya
+Make teams	Buat tim
+No team	Tanpa tim
+Tap a team to open it.	Ketuk tim untuk membukanya.
+Give a task	Beri tugas
+Report as PDF	Laporan PDF
+1 team	1 tim
+Add a mentor	Tambah mentor
+{1} of {2} on plan	{1} dari {2} sesuai rencana
+They need you today	Mereka butuh Anda hari ini
+1 is behind	1 tertinggal
+{1} are behind	{1} tertinggal
+Nudge them together	Ingatkan mereka sekaligus
+Nudge	Ingatkan
+1 has not started	1 belum mulai
+{1} have not started	{1} belum mulai
+1 is away	1 absen
+{1} are away	{1} absen
+Nothing from them for 3 days	Tidak ada kabar dari mereka selama 3 hari
+Nothing for {1} days	Tidak ada apa-apa selama {1} hari
+Score fell from {1} to {2}	Skor turun dari {1} ke {2}
+Missed {1} slots today	Melewatkan {1} slot hari ini
+Nudged	Sudah diingatkan
+Show {1} more	Tampilkan {1} lagi
+Sent. They see it when they open the app, or within about an hour.	Terkirim. Mereka melihatnya saat membuka aplikasi, atau dalam sekitar satu jam.
+Remind the other {1}	Ingatkan {1} lainnya
+Take back	Tarik kembali
+Take this task back?	Tarik tugas ini?
+It goes away for everyone.	Tugas ini hilang untuk semua orang.
+Which teams?	Tim yang mana?
+Who helps you as a mentor?	Siapa yang membantu Anda sebagai mentor?
+{1} teams of about {2}	{1} tim berisi sekitar {2} orang
+No teams	Tanpa tim
+There are too few people for teams.	Orangnya terlalu sedikit untuk dibuat tim.
+Mix everyone into equal teams	Acak semua ke tim yang seimbang
+A date to work for	Tanggal yang dituju
+For me in this circle	Untuk saya di lingkaran ini
+Everyone sees how many days are left. Leave it empty to take it away.	Semua orang melihat sisa harinya. Kosongkan untuk menghapusnya.
+Mock test, exam…	Tryout, ujian…
+Works until	Berlaku sampai
+What the rings mean	Arti cincin-cincin ini
+updated every minute	diperbarui setiap menit
+My team	Tim saya
+Friends	Teman
+In a room	Di ruang
+My team and friends	Tim dan teman saya
+Others	Lainnya
+Longest first	Paling lama dulu
+1 person	1 orang
+{1} people	{1} orang
+Nobody is studying here now	Tidak ada yang belajar di sini sekarang
+Be the first. The others see it in the ring.	Mulailah lebih dulu. Yang lain melihatnya di cincin.
+and 1 more, without a name	dan 1 lagi, tanpa nama
+and {1} more, without a name	dan {1} lagi, tanpa nama
+The time under the name is this sitting, without breaks.	Waktu di bawah nama adalah sesi ini, tanpa istirahat.
+Studying in a room	Belajar di ruang
+Two rings. Tap the person to go to the same room.	Dua cincin. Ketuk orangnya untuk masuk ke ruang yang sama.
+Ends by itself after 30 minutes.	Berakhir sendiri setelah 30 menit.
+No ring. Shows how much it was today.	Tanpa cincin. Menunjukkan berapa lama hari ini.
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	Anda hanya terlihat saat belajar langsung, dan hanya jika Anda mengizinkan. Tidak ada yang melihat mata pelajaran atau aplikasinya.
+Until	Sampai
+Well done	Bagus sekali
+This sitting is over. Your circle sees the study of today.	Sesi ini selesai. Lingkaran Anda melihat belajar hari ini.
+Study again	Belajar lagi
+Back to the circle	Kembali ke lingkaran
+You are the first one today	Anda yang pertama hari ini
+1 other is studying with you	1 orang lain belajar bersama Anda
+{1} others are studying with you	{1} orang lain belajar bersama Anda
+Your circle sees you with a ring and the time. Cheers wait until you finish.	Lingkaran Anda melihat Anda dengan cincin dan waktu. Semangat menunggu sampai Anda selesai.
+This circle does not see that you study. You can change it under What I share.	Lingkaran ini tidak melihat bahwa Anda belajar. Anda bisa mengubahnya di “Yang saya bagikan”.
+No room is open	Tidak ada ruang yang buka
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	Ruang berisi ronde belajar dengan istirahat di antaranya. Semua orang belajar dan istirahat pada waktu yang sama.
+Open a room	Buka ruang
+There is no talking and no chat in a room.	Di ruang tidak ada obrolan atau chat.
+1 person is in it	Ada 1 orang di dalamnya
+{1} people are in it	Ada {1} orang di dalamnya
+Study in {1} min	Belajar dalam {1} mnt
+Ends in {1} min	Berakhir dalam {1} mnt
+Break in {1} min	Istirahat dalam {1} mnt
+1 person came last time	1 orang datang terakhir kali
+{1} people came last time	{1} orang datang terakhir kali
+Nobody yet	Belum ada
+Close this room?	Tutup ruang ini?
+Close it	Tutup
+Name of the room	Nama ruang
+Silent hall	Ruang hening
+When?	Kapan?
+Once, at a time I choose	Sekali, pada waktu yang saya pilih
+Every week on this day	Setiap minggu di hari ini
+Every week	Setiap minggu
+The room is planned. Everyone in the circle sees it.	Ruang sudah dijadwalkan. Semua orang di lingkaran melihatnya.
+See when the others study	Lihat kapan yang lain belajar
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	Aplikasi membandingkan waktu kalian dan mencari waktu bersama terbaik. Hanya waktunya yang dibagikan, tidak pernah nama slotnya. Anda melihat waktu orang lain jika membagikan waktu Anda.
+Share my study hours	Bagikan waktu belajar saya
+When each of you studies	Kapan masing-masing belajar
+{1} of {2} share their hours	{1} dari {2} membagikan waktunya
+Best times	Waktu terbaik
+{1} of {2} study then	{1} dari {2} belajar saat itu
+Plan it	Jadwalkan
+No time on this day suits two of you. Try another day.	Tidak ada waktu di hari ini yang cocok untuk dua dari kalian. Coba hari lain.
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	Di sini hanya waktunya yang tampil, tidak pernah nama slotnya. Setiap orang bisa mematikannya.
+Plan a room?	Jadwalkan ruang?
+Everyone in the circle sees it and can say that they are coming.	Semua orang di lingkaran melihatnya dan bisa bilang akan datang.
+Shares the kept slots with you	Membagikan slot yang dijalankan kepada Anda
+Does not share the kept slots	Tidak membagikan slot yang dijalankan
+Studying for	Sudah belajar
+Not studying now	Sedang tidak belajar
+Has not studied yet today	Belum belajar hari ini
+In the room	Di dalam ruang
+of study	belajar
+days in a row	hari berturut-turut
+usual start	mulai biasanya
+Challenge	Tantang
+Who studies more hours this week?	Siapa belajar lebih lama minggu ini?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	Keduanya melihat jam satu sama lain. Dimulai saat yang lain menerima, dan berakhir hari Minggu.
+Ask	Tanya
+Sent. It begins when the other accepts.	Terkirim. Dimulai saat yang lain menerima.
+Ask to study together	Ajak belajar bersama
+It is asked. Open a room so that you can meet.	Ajakan terkirim. Buka ruang agar kalian bisa bertemu.
+Send a cheer	Kirim semangat
+Already sent today	Sudah dikirim hari ini
+Sent	Terkirim
+sees it after the slot, so it never interrupts study.	melihatnya setelah slot, jadi tidak pernah mengganggu belajar.
+{1} on average	rata-rata {1}
+Down {1} points	Turun {1} poin
+Up {1} points	Naik {1} poin
+Missed	Terlewat
+Today’s study slots	Slot belajar hari ini
+{1} of {2} kept	{1} dari {2} dijalankan
+Note to	Catatan untuk
+What helps now?	Apa yang membantu sekarang?
+Send the note	Kirim catatan
+Suggest a lighter day	Sarankan hari yang lebih ringan
+Suggest a lighter day?	Sarankan hari yang lebih ringan?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	Aplikasi menyarankan slot belajar lebih sedikit untuk besok. Hanya siswa yang memutuskan memakainya atau tidak.
+Suggest it	Sarankan
+Not a friend any more	Bukan teman lagi
+Move to another team	Pindahkan ke tim lain
+Which team?	Tim yang mana?
+Not a mentor any more	Bukan mentor lagi
+Make a mentor	Jadikan mentor
+Nothing to show yet	Belum ada yang bisa ditampilkan
+The result of a week is here from Monday on.	Hasil satu minggu ada di sini mulai Senin.
+{1}h of study	{1} j belajar
+everyone together	semua bersama
+Together you studied {1} hours	Bersama kalian belajar {1} jam
+Together you reached {1} of {2} hours	Bersama kalian mencapai {1} dari {2} jam
+Together: {1} of {2} hours	Bersama: {1} dari {2} jam
+Most improved	Paling meningkat
+Longest run	Rangkaian terpanjang
+Earliest start	Mulai paling pagi
+My place	Posisi saya
+Share the result	Bagikan hasilnya
+Set the next goal: {1} hours	Tetapkan target berikutnya: {1} jam
+on most days at	hampir setiap hari pukul
+What should they do?	Apa yang harus mereka lakukan?
+Write 2 answers…	Tulis 2 jawaban…
+How they see it	Tampilannya bagi mereka
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	Ini masuk ke daftar tugas slot belajar mereka berikutnya. Saat mereka mencentangnya, Anda melihatnya.
+Due	Batas waktu
+due	batas waktu
+Tonight	Malam ini
+Sunday	Minggu
+Choose a day	Pilih hari
+For	Untuk
+All {1}	Semua {1}
+Only those behind	Hanya yang tertinggal
+Choose people	Pilih orang
+Give the task	Beri tugas
+Write the task first.	Tulis tugasnya dulu.
+The task is given	Tugas sudah diberikan
+Who gets it?	Siapa yang mendapatkannya?
+{1} min ago	{1} mnt lalu
+{1}h ago	{1} j lalu
+yesterday	kemarin
+{1} days ago	{1} hari lalu
+Write a notice	Tulis pengumuman
+No notices yet	Belum ada pengumuman
+A mentor can tell everyone something here, or ask for a vote.	Di sini mentor bisa memberi tahu semua orang sesuatu, atau meminta pemungutan suara.
+Stays on top	Tetap di atas
+Seen by {1} of {2}	Dilihat {1} dari {2}
+I have read it	Sudah saya baca
+Do not keep on top	Jangan simpan di atas
+Keep on top	Simpan di atas
+Delete this notice?	Hapus pengumuman ini?
+Only mentors and the owner write here, so your phone is never full of messages.	Hanya mentor dan pemilik yang menulis di sini, jadi ponsel Anda tidak pernah penuh pesan.
+The vote is closed	Pemungutan suara ditutup
+Open until	Buka sampai
+1 has voted	1 sudah memilih
+{1} have voted	{1} sudah memilih
+your vote	pilihan Anda
+In one line	Dalam satu baris
+More about it, if needed	Penjelasan lebih lanjut, jika perlu
+For a vote: one answer on each line	Untuk pemungutan suara: satu jawaban per baris
+Send	Kirim
+Asked	Diminta
+Decline	Tolak
+Rules	Aturan
+Ask me first	Tanya saya dulu
+A mentor or you accept each new person	Mentor atau Anda menerima setiap orang baru
+Members may invite	Anggota boleh mengundang
+They see the code and can share it	Mereka melihat kode dan bisa membagikannya
+Size limit	Batas jumlah orang
+now	sekarang
+Works until you make a new one	Berlaku sampai Anda membuat yang baru
+New code	Kode baru
+It works for 7 days	Berlaku 7 hari
+It works until I change it	Berlaku sampai saya mengubahnya
+A new code stops the old one and its links. People you removed cannot come back with it.	Kode baru menghentikan kode lama dan tautannya. Orang yang Anda keluarkan tidak bisa kembali dengan kode itu.
+Who sees me studying	Siapa yang melihat saya belajar
+Best for a big circle. Friends are the people you marked.	Paling cocok untuk lingkaran besar. Teman adalah orang yang Anda tandai.
+All members of this circle	Semua anggota lingkaran ini
+Nobody	Tidak ada
+You still count as one who studies, without a name	Anda tetap dihitung sebagai yang belajar, tanpa nama
+Studying now is switched off for this circle under What I share.	“Sedang belajar” dimatikan untuk lingkaran ini di “Yang saya bagikan”.
+Alerts	Pemberitahuan
+Important only	Hanya yang penting
+Notices, tasks, notes and rooms I joined	Pengumuman, tugas, catatan, dan ruang yang saya ikuti
+Also cheers and challenges	Juga semangat dan tantangan
+I look in the app myself	Saya melihat sendiri di aplikasi
+One summary a day	Satu ringkasan sehari
+At 9 in the evening, for everything else. For all your circles.	Pukul 9 malam, untuk semua yang lain. Untuk semua lingkaran Anda.
+Quiet while I study	Hening saat saya belajar
+Everything waits until the slot ends. For all your circles.	Semuanya menunggu sampai slot berakhir. Untuk semua lingkaran Anda.
+With everyone here	Dengan semua orang di sini
+Used for the ranking, with plan and focus	Dipakai untuk peringkat, dengan rencana dan fokus
+Counts towards our goal	Dihitung untuk target kita
+Shows you in the ring while you study live	Menampilkan Anda di cincin saat belajar langsung
+When I study	Kapan saya belajar
+Only the hours, to find a common time, and when your day begins	Hanya waktunya, untuk mencari waktu bersama, dan kapan hari Anda dimulai
+With the mentors only	Hanya dengan mentor
+Only with	Hanya dengan
+Which slots I kept	Slot mana yang saya jalankan
+The times of your study slots, so that a mentor can help	Waktu slot belajar Anda, agar mentor bisa membantu
+What your slots are called, your notes, apps, messages, location, email or phone number.	Nama slot, catatan, aplikasi, pesan, lokasi, email, atau nomor telepon Anda.
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Orang di lingkaran ini akan melihat bahwa Anda belajar, dan berapa lama. Mereka tidak melihat apa yang Anda pelajari. Anda bisa mematikannya di “Yang saya bagikan”.
+You are not coming any more	Anda tidak jadi datang
+1 person is going	1 orang datang
+{1} people are going	{1} orang datang
+Not yet today	Belum hari ini
+today	hari ini
+Next at	Berikutnya pukul
+Everyone is on the way	Semua berjalan baik
+1 person needs you today	1 orang butuh Anda hari ini
+{1} people need you today	{1} orang butuh Anda hari ini
+For you	Untuk Anda
+Rooms	Ruang
+Thank	Berterima kasih
+We study together	Kami belajar bersama
+You are in the ranking like everyone else	Anda masuk peringkat seperti yang lain
+I am the mentor	Saya mentornya
+You guide the others, give tasks and are in no ranking	Anda membimbing yang lain, memberi tugas, dan tidak masuk peringkat
+You have asked already. A mentor has to accept you.	Anda sudah meminta. Mentor harus menerima Anda.
+A mentor has to accept you first.	Mentor harus menerima Anda dulu.
+Ask to join	Minta bergabung
+Your request was sent. You are in when a mentor accepts it.	Permintaan Anda terkirim. Anda masuk setelah mentor menerimanya.
+due tonight	paling lambat malam ini
+due tomorrow	paling lambat besok
+Task from	Tugas dari
+a challenge for you	tantangan untuk Anda
+a note for you	catatan untuk Anda
+Your mentor is thinking of you	Mentor Anda memikirkan Anda
+Fewer study slots for tomorrow	Slot belajar lebih sedikit untuk besok
+Open a room and begin	Buka ruang dan mulai
+A cheer from your circle	Semangat dari lingkaran Anda
+News from your circles	Kabar dari lingkaran Anda
+1 cheer	1 semangat
+{1} cheers	{1} semangat
+1 challenge	1 tantangan
+{1} challenges	{1} tantangan
+Your circles today	Lingkaran Anda hari ini
+Tomorrow is light already.	Besok sudah ringan.
+take tomorrow a little easier. These slots would be free:	besok santai sedikit. Slot berikut akan kosong:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	Hanya besok yang berubah. Rutinitas Anda tetap sama, dan Anda bisa mengembalikan slot di tab Rutinitas.
+A lighter day?	Hari yang lebih ringan?
+No, thank you	Tidak, terima kasih
+Use it tomorrow	Pakai untuk besok
+Tomorrow is lighter now.	Besok kini lebih ringan.
+Good start	Awal yang bagus
+Take some rest	Istirahatlah sebentar
+Thank you	Terima kasih
+Time to study	Waktunya belajar
+Suggests a lighter day	Menyarankan hari yang lebih ringan
+Wants to study with you	Ingin belajar bersama Anda
+Week until	Minggu sampai
+Made on your phone by Dinacharya: Focus Launcher	Dibuat di ponsel Anda oleh Dinacharya: Focus Launcher
+Could not make the PDF.	Tidak bisa membuat PDF.
+studying now	sedang belajar
+The room is open now	Ruang sekarang buka
+The room is closed	Ruang ditutup
+{1}st	Ke-{1}
+{1}nd	Ke-{1}
+{1}rd	Ke-{1}
+{1}th	Ke-{1}
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Tanpa Pro Anda bisa berada di satu lingkaran, dan lingkaran yang Anda buat memuat 10 orang. Dengan Pro Anda bisa berada di 10 lingkaran, dan lingkaran yang Anda buat memuat 150.
+On plan	Sesuai rencana
+Behind	Tertinggal
+Not started	Belum mulai
+Not started or not shared	Belum mulai atau tidak dibagikan
+nobody yet	belum ada
+It is seen after the slot, so it never interrupts study.	Ini terlihat setelah slot, jadi tidak pernah mengganggu belajar.
+See	Lihat
+{1} days	{1} hari
+{1} hours	{1} jam
+{1} people now, mentors too	{1} orang sekarang, termasuk mentor

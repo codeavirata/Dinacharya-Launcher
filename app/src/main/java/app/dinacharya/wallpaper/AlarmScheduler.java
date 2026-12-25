@@ -296,6 +296,11 @@ final class AlarmScheduler {
     private static void doReschedule(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
+        if (!Modes.schedules(c)) {   // Simple: nothing is set, whatever the saved routine says (it is kept, and comes back in Routine)
+            am.cancel(operation(c, null));
+            noteArmed(c, 0, false, "");
+            return;
+        }
         Keeper.readExit(c);   // how the app last ended, so a missed alarm can be explained
         noteIfMissed(c);
         noteIfLost(c);

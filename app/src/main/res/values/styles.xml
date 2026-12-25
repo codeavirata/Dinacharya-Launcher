@@ -1,54 +1,185 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Every screen is frosted glass over a ground. "Night" is Graphite & Amber, the default (and what shows while a screen opens);
-         "Day" is White & Black, a Pro choice made in Settings. The ground itself and the colours are set in Ui. -->
-    <style name="AppNight" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:colorPrimary">#FFFFB84D</item>
-        <item name="android:colorAccent">#FFFFC66B</item>
-        <item name="android:windowBackground">@drawable/ground_night</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:alertDialogTheme">@style/GlassDialogNight</item>
-        <item name="android:timePickerDialogTheme">@style/GlassDialogNight</item>
-        <item name="android:datePickerDialogTheme">@style/GlassDialogNight</item>
-        <item name="android:spinnerStyle">@style/GlassSpinnerNight</item>
+    <!-- The three themes, light and dark (the same colours as in Looks): the accent of the phone's own parts (text cursors, tick boxes), what
+         shows while a screen opens, and the dialogs. Everything else is set in code (Ui). -->
+    <style name="DialogSunriseLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_sunriselight</item>
+        <item name="android:colorAccent">#FFA83E18</item>
     </style>
 
-    <style name="AppDay" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:colorPrimary">#FF111111</item>
-        <item name="android:colorAccent">#FF111111</item>
-        <item name="android:windowBackground">@drawable/ground_day</item>
+    <style name="SpinnerSunriseLight" parent="@android:style/Widget.Material.Light.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_sunriselight</item>
+    </style>
+
+    <style name="AppSunriseLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF3A1D33</item>
+        <item name="android:colorAccent">#FFA83E18</item>
+        <item name="android:windowBackground">@color/ground_sunriselight</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:alertDialogTheme">@style/GlassDialogDay</item>
-        <item name="android:timePickerDialogTheme">@style/GlassDialogDay</item>
-        <item name="android:datePickerDialogTheme">@style/GlassDialogDay</item>
-        <item name="android:spinnerStyle">@style/GlassSpinnerDay</item>
+        <item name="android:alertDialogTheme">@style/DialogSunriseLight</item>
+        <item name="android:timePickerDialogTheme">@style/DialogSunriseLight</item>
+        <item name="android:datePickerDialogTheme">@style/DialogSunriseLight</item>
+        <item name="android:spinnerStyle">@style/SpinnerSunriseLight</item>
     </style>
 
-    <style name="AppTheme" parent="AppNight" />
-
-    <!-- Dialogs: frosted glass, graphite on Graphite & Amber and white on White & Black. -->
-    <style name="GlassDialogNight" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/glass_dialog_night</item>
-        <item name="android:colorAccent">#FFFFC66B</item>
+    <style name="DialogSunriseDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_sunrisedark</item>
+        <item name="android:colorAccent">#FFFFB37A</item>
     </style>
 
-    <style name="GlassDialogDay" parent="@android:style/Theme.Material.Light.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/glass_dialog_day</item>
-        <item name="android:colorAccent">#FF111111</item>
+    <style name="SpinnerSunriseDark" parent="@android:style/Widget.Material.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_sunrisedark</item>
     </style>
 
-    <!-- The drop-down list of a choice box. -->
-    <style name="GlassSpinnerNight" parent="@android:style/Widget.Material.Spinner">
-        <item name="android:popupBackground">@drawable/glass_dialog_night</item>
+    <style name="AppSunriseDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#FFFFB37A</item>
+        <item name="android:colorAccent">#FFFFB37A</item>
+        <item name="android:windowBackground">@color/ground_sunrisedark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/DialogSunriseDark</item>
+        <item name="android:timePickerDialogTheme">@style/DialogSunriseDark</item>
+        <item name="android:datePickerDialogTheme">@style/DialogSunriseDark</item>
+        <item name="android:spinnerStyle">@style/SpinnerSunriseDark</item>
     </style>
 
-    <style name="GlassSpinnerDay" parent="@android:style/Widget.Material.Light.Spinner">
-        <item name="android:popupBackground">@drawable/glass_dialog_day</item>
+    <style name="DialogCleanLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_cleanlight</item>
+        <item name="android:colorAccent">#FF0B57D0</item>
     </style>
+
+    <style name="SpinnerCleanLight" parent="@android:style/Widget.Material.Light.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_cleanlight</item>
+    </style>
+
+    <style name="AppCleanLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF0B57D0</item>
+        <item name="android:colorAccent">#FF0B57D0</item>
+        <item name="android:windowBackground">@color/ground_cleanlight</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanLight</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanLight</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanLight</item>
+        <item name="android:spinnerStyle">@style/SpinnerCleanLight</item>
+    </style>
+
+    <style name="DialogCleanDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_cleandark</item>
+        <item name="android:colorAccent">#FFA9C7FF</item>
+    </style>
+
+    <style name="SpinnerCleanDark" parent="@android:style/Widget.Material.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_cleandark</item>
+    </style>
+
+    <style name="AppCleanDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#FFA9C7FF</item>
+        <item name="android:colorAccent">#FFA9C7FF</item>
+        <item name="android:windowBackground">@color/ground_cleandark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/DialogCleanDark</item>
+        <item name="android:timePickerDialogTheme">@style/DialogCleanDark</item>
+        <item name="android:datePickerDialogTheme">@style/DialogCleanDark</item>
+        <item name="android:spinnerStyle">@style/SpinnerCleanDark</item>
+    </style>
+
+    <style name="DialogTwilightLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_twilightlight</item>
+        <item name="android:colorAccent">#FF005F56</item>
+    </style>
+
+    <style name="SpinnerTwilightLight" parent="@android:style/Widget.Material.Light.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_twilightlight</item>
+    </style>
+
+    <style name="AppTwilightLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF006A60</item>
+        <item name="android:colorAccent">#FF005F56</item>
+        <item name="android:windowBackground">@color/ground_twilightlight</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightLight</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightLight</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightLight</item>
+        <item name="android:spinnerStyle">@style/SpinnerTwilightLight</item>
+    </style>
+
+    <style name="DialogTwilightDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_twilightdark</item>
+        <item name="android:colorAccent">#FF82D5C8</item>
+    </style>
+
+    <style name="SpinnerTwilightDark" parent="@android:style/Widget.Material.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_twilightdark</item>
+    </style>
+
+    <style name="AppTwilightDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#FF82D5C8</item>
+        <item name="android:colorAccent">#FF82D5C8</item>
+        <item name="android:windowBackground">@color/ground_twilightdark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/DialogTwilightDark</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTwilightDark</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTwilightDark</item>
+        <item name="android:spinnerStyle">@style/SpinnerTwilightDark</item>
+    </style>
+
+    <style name="DialogSummitLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_summitlight</item>
+        <item name="android:colorAccent">#FF7A5410</item>
+    </style>
+
+    <style name="SpinnerSummitLight" parent="@android:style/Widget.Material.Light.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_summitlight</item>
+    </style>
+
+    <style name="AppSummitLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF1F3050</item>
+        <item name="android:colorAccent">#FF7A5410</item>
+        <item name="android:windowBackground">@color/ground_summitlight</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:alertDialogTheme">@style/DialogSummitLight</item>
+        <item name="android:timePickerDialogTheme">@style/DialogSummitLight</item>
+        <item name="android:datePickerDialogTheme">@style/DialogSummitLight</item>
+        <item name="android:spinnerStyle">@style/SpinnerSummitLight</item>
+    </style>
+
+    <style name="DialogSummitDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_summitdark</item>
+        <item name="android:colorAccent">#FFE3C27E</item>
+    </style>
+
+    <style name="SpinnerSummitDark" parent="@android:style/Widget.Material.Spinner">
+        <item name="android:popupBackground">@drawable/dialog_summitdark</item>
+    </style>
+
+    <style name="AppSummitDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#FFE3C27E</item>
+        <item name="android:colorAccent">#FFE3C27E</item>
+        <item name="android:windowBackground">@color/ground_summitdark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/DialogSummitDark</item>
+        <item name="android:timePickerDialogTheme">@style/DialogSummitDark</item>
+        <item name="android:datePickerDialogTheme">@style/DialogSummitDark</item>
+        <item name="android:spinnerStyle">@style/SpinnerSummitDark</item>
+    </style>
+
+    <!-- What a screen opens in before the app has read which theme is chosen: it follows the phone (values-night has the dark one). -->
+    <style name="AppTheme" parent="AppCleanLight" />
 
     <!-- The home screen: the phone's wallpaper shows through, behind transparent system bars. -->
     <style name="LauncherTheme" parent="@android:style/Theme.Material.Wallpaper.NoTitleBar">
@@ -56,9 +187,9 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:alertDialogTheme">@style/GlassDialogNight</item>
-        <item name="android:timePickerDialogTheme">@style/GlassDialogNight</item>
-        <item name="android:datePickerDialogTheme">@style/GlassDialogNight</item>
+        <item name="android:alertDialogTheme">@style/DialogSunriseDark</item>
+        <item name="android:timePickerDialogTheme">@style/DialogSunriseDark</item>
+        <item name="android:datePickerDialogTheme">@style/DialogSunriseDark</item>
     </style>
 
     <!-- The lock and pause screen that comes up over an app when the strong lock is on (the colours are set in code). -->
@@ -70,9 +201,9 @@
 
     <!-- The tour: dark from the first frame, so it does not flash light. -->
     <style name="TourTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@drawable/ground_night</item>
+        <item name="android:windowBackground">@color/ground_sunrisedark</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:alertDialogTheme">@style/GlassDialogNight</item>
+        <item name="android:alertDialogTheme">@style/DialogSunriseDark</item>
     </style>
 </resources>

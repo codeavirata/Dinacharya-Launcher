@@ -33,7 +33,6 @@ final class BackupPage extends Page {
     private Button backupBtn;
     private ProgressBar progress;
     private TextView accountLine;
-    private TextView avatar;
     private TextView status;
     private LinearLayout accountButtons;
     private TextView freqValue;
@@ -61,7 +60,7 @@ final class BackupPage extends Page {
     @Override
     String helpText() {
         return hint() + "\n\nBack up your routines, settings, alarm answers and every day report to Google Drive. "
-                + "When you reinstall Dinacharya Minimalist Launcher or move to a new phone, sign in with the same account and restore them. "
+                + "When you reinstall Dinacharya or move to a new phone, sign in with the same account and restore them. "
                 + "The backup sits in a private space in your Drive: it does not show among your files and only this app can open it.";
     }
 
@@ -93,7 +92,7 @@ final class BackupPage extends Page {
         top.addView(head, Ui.wide(a, 12));
         Expander.Part about = Expander.more(a, top, "About this backup", "backup_about", false);
         about.body.addView(a.note("Back up your routines, settings, alarm answers and every day report to Google Drive. "
-                + "When you reinstall Dinacharya Minimalist Launcher or move to a new phone, sign in with the same account and restore them. "
+                + "When you reinstall Dinacharya or move to a new phone, sign in with the same account and restore them. "
                 + "The backup sits in a private space in your Drive: it does not show among your files and only this app can open it."),
                 Ui.wide(a, 4));
         errorLine = Ui.label(a, "", 13, Ui.RED, false);
@@ -138,111 +137,97 @@ final class BackupPage extends Page {
         a.addFooter(body);
     }
 
-    /** The Backup tab of Fluid Horizon: the backup, the account, the settings and the restore, each in its own card. */
+    /**
+     * Status first: a card with the state of the backup and its one action, then the account, then a list with how it is done, the way back and the
+     * other ways to sign in.
+     */
     private void buildFluid(LinearLayout body) {
-        title("Backup", null);
-        int r = 20;
+        if (!a.simpleMode()) {   // a page of Settings, which is the way back; Minimalist only has it on the bar
+            LinearLayout.LayoutParams back = Ui.lp(a, a.dp(48), a.dp(48), 0);
+            back.setMarginStart(a.dp(-10));
+            body.addView(Ui.back(a, "Settings", v -> a.go(MainActivity.TAB_SETTINGS)), back);
+        }
+        body.addView(Kit.head(a, Glyph.CLOUD, "Backup", "Your days, safe in Google Drive", helpAction("Backup")).view, Ui.wide(a, 0));
 
-        // 1. Google Drive Backup: the cloud with a tick, when the last one was made, and the button.
-        LinearLayout hero = new LinearLayout(a);
-        hero.setOrientation(LinearLayout.VERTICAL);
-        hero.setPadding(a.dp(18), a.dp(18), a.dp(18), a.dp(18));
-        hero.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, r));
+        LinearLayout hero = Kit.twilight() ? Kit.hero(a, Ui.SURFACE) : Kit.card(a);
         a.mark("backup", hero);   // for the guided walkthrough
-        LinearLayout head = new LinearLayout(a);
-        head.setOrientation(LinearLayout.HORIZONTAL);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-        Glyph cloud = new Glyph(a, Glyph.CLOUD_CHECK, Ui.TEAL_DARK);
-        cloud.setBackground(Ui.box(a, Ui.ACCENT_SOFT, 0, 24));
-        cloud.setPadding(a.dp(11), a.dp(11), a.dp(11), a.dp(11));
-        head.addView(cloud, new LinearLayout.LayoutParams(a.dp(48), a.dp(48)));
-        LinearLayout lines = new LinearLayout(a);
-        lines.setOrientation(LinearLayout.VERTICAL);
-        lines.setPadding(a.dp(14), 0, 0, 0);
-        lastLine = Ui.label(a, "Google Drive Backup", 18, Ui.INK, true);
-        sizeLine = Ui.label(a, "", 13, Ui.MUTED, false);
-        sizeLine.setFontFeatureSettings("tnum");
-        lines.addView(lastLine);
-        lines.addView(sizeLine, Ui.wide(a, 2));
-        head.addView(lines, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        hero.addView(head);
-        errorLine = Ui.label(a, "", 13, Ui.RED, false);
+        LinearLayout top = Kit.line(a);
+        LinearLayout lines = Kit.column(a);
+        LinearLayout.LayoutParams ll = Kit.grow();
+        if (Kit.twilight()) {
+            View orb = Kit.orb(a, Glyph.CLOUD, Ui.TEAL_DARK, Ui.T.bg, 56);
+            LinearLayout.LayoutParams ol = (LinearLayout.LayoutParams) orb.getLayoutParams();
+            ol.setMargins(a.dp(-6), a.dp(-6), a.dp(-6), a.dp(-6));
+            top.addView(orb, ol);
+            ll.setMarginStart(a.dp(22));
+        } else {
+            top.addView(Kit.badge(a, Glyph.CLOUD, 1));
+            ll.setMarginStart(a.dp(16));
+        }
+        lastLine = Ui.label(a, "", 16, Ui.INK, true);
+        sizeLine = Ui.label(a, "", 14, Ui.MUTED, false);
+        lines.addView(lastLine, Ui.wide(a, 0));
+        lines.addView(sizeLine, Ui.wide(a, 0));
+        top.addView(lines, ll);
+        hero.addView(top, Ui.wide(a, 0));
+        errorLine = Ui.label(a, "", 14, Ui.RED, false);
         hero.addView(errorLine, Ui.wide(a, 8));
         progress = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
         progress.setIndeterminate(true);
         progress.setVisibility(View.GONE);
         hero.addView(progress, Ui.wide(a, 8));
         backupBtn = Ui.cta(a, "Back up now", v -> backUpNow());
-        backupBtn.setCompoundDrawablePadding(a.dp(8));
-        backupBtn.setCompoundDrawablesWithIntrinsicBounds(Glyph.drawable(a, Glyph.UPLOAD, Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL, a.dp(20)), null, null, null);
         hero.addView(backupBtn, Ui.wide(a, 14));
-        body.addView(hero, Ui.wide(a, 16));
+        body.addView(hero, Ui.wide(a, 12));
 
-        // 2. Google Account: who is signed in. Tapping it gives Switch account, Sign out and the code sign-in.
-        LinearLayout account = new LinearLayout(a);
-        account.setOrientation(LinearLayout.VERTICAL);
-        account.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
-        account.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, r));
-        account.addView(Ui.eyebrow(a, "Google Account"));
-        LinearLayout who = new LinearLayout(a);
-        who.setOrientation(LinearLayout.HORIZONTAL);
-        who.setGravity(Gravity.CENTER_VERTICAL);
-        who.setMinimumHeight(a.dp(52));
-        who.setBackground(Ui.pressable(a, 0x00000000, 0, 12, Ui.RIPPLE));
-        who.setOnClickListener(v -> accountOptions());
-        avatar = Ui.label(a, "", 18, Ui.INK, false);
-        avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(Ui.box(a, Ui.TONAL, Ui.EDGE, 24));
-        who.addView(avatar, new LinearLayout.LayoutParams(a.dp(46), a.dp(46)));
-        LinearLayout words = new LinearLayout(a);
-        words.setOrientation(LinearLayout.VERTICAL);
-        words.setPadding(a.dp(12), 0, a.dp(8), 0);
-        accountLine = Ui.label(a, "", 16, Ui.INK, true);
+        // who is signed in; a tap gives Switch account, Sign out and the code sign-in
+        LinearLayout account = Kit.card(a);
+        LinearLayout who = Kit.line(a);
+        LinearLayout words = Kit.column(a);
+        words.addView(Ui.label(a, "Google Account", 16, Ui.INK, true), Ui.wide(a, 0));
+        accountLine = Ui.label(a, "", 14, Ui.MUTED, false);
         accountLine.setSingleLine(true);
         accountLine.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        words.addView(accountLine);
-        LinearLayout priv = new LinearLayout(a);
-        priv.setOrientation(LinearLayout.HORIZONTAL);
-        priv.setGravity(Gravity.CENTER_VERTICAL);
-        priv.addView(new Glyph(a, Glyph.LOCK, Ui.MUTED), new LinearLayout.LayoutParams(a.dp(14), a.dp(14)));
-        TextView privText = Ui.label(a, "Private app space", 13, Ui.MUTED, false);
-        privText.setPadding(a.dp(5), 0, 0, 0);
-        priv.addView(privText);
-        words.addView(priv, Ui.wide(a, 2));
-        who.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        status = Ui.label(a, "Connected", 13, Ui.night ? 0xFF4ADE80 : 0xFF15803D, true);
+        words.addView(accountLine, Ui.wide(a, 0));
+        who.addView(words, Kit.grow());
+        status = Ui.label(a, "Connected", 13, Ui.night ? 0xFF4ADE80 : 0xFF146C2E, true);
         status.setPadding(a.dp(12), a.dp(5), a.dp(12), a.dp(5));
         who.addView(status);
-        account.addView(who, Ui.wide(a, 6));
-        accountButtons = new LinearLayout(a);
-        accountButtons.setOrientation(LinearLayout.VERTICAL);
+        account.addView(who, Ui.wide(a, 0));
+        accountButtons = Kit.column(a);
         account.addView(accountButtons, Ui.wide(a, 0));
-        body.addView(account, Ui.wide(a, 14));
+        account.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
+        account.setOnClickListener(v -> accountOptions());
+        body.addView(account, Ui.wide(a, 12));
 
-        // 3. Backup settings: how often and over which network.
-        settingsBox = Expander.card(a, body, null, "Backup settings", "How often, and over which network", "backup_settings_f", true).body;
+        // how it is done, the way back, and the other ways in
+        LinearLayout list = Kit.column(a);
+        LinearLayout how = Kit.row(a, Kit.badge(a, Glyph.CLOCK, 0), "Settings", "How often, and over which network", Kit.twilight() ? Kit.chevron(a) : null);
+        list.addView(how, Ui.wide(a, 0));
+        settingsBox = Kit.column(a);
+        settingsBox.setPadding(a.dp(18), 0, a.dp(12), a.dp(12));
         freqValue = fluidRow(settingsBox, "Back up to Google Drive", v -> pickFrequency(), true);
         netValue = fluidRow(settingsBox, "Back up using", v -> pickNetwork(), false);
-        settingsBox.addView(a.note("Automatic backups run in the background when the phone is online and the battery is not low."),
-                Ui.wide(a, 8));
-
-        // 4. Restore.
-        LinearLayout restore = new LinearLayout(a);
-        restore.setOrientation(LinearLayout.VERTICAL);
-        restore.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(18));
-        restore.setBackground(Ui.box(a, Ui.SURFACE, Ui.EDGE, r));
-        restore.addView(Ui.label(a, "Restore", 18, Ui.INK, true));
-        restore.addView(Ui.label(a, "Recover your routine, goals, and history", 14, Ui.MUTED, false), Ui.wide(a, 4));
-        restoreBtn = Ui.button(a, "Restore from Google Drive", false, v -> lookForRestore(true));
-        restoreBtn.setTextColor(Ui.TEAL_DARK);
-        restoreBtn.setTextSize(16);
-        restoreBtn.setMinHeight(a.dp(50));
-        restoreBtn.setMinimumHeight(a.dp(50));
-        restoreBtn.setBackground(Ui.pressable(a, Ui.TONAL, Ui.EDGE, 25, Ui.RIPPLE));
-        restore.addView(restoreBtn, Ui.wide(a, 14));
-        body.addView(restore, Ui.wide(a, 14));
+        settingsBox.addView(a.note("Automatic backups run in the background when the phone is online and the battery is not low."), Ui.wide(a, 8));
+        list.addView(settingsBox, Ui.wide(a, 0));
+        restoreRow = Kit.row(a, Kit.badge(a, Glyph.DOWNLOAD, 3), "Restore", "For a new phone, or after reinstalling", Kit.twilight() ? Kit.chevron(a) : null);
+        restoreRow.setOnClickListener(v -> {
+            if (acc().signedIn()) lookForRestore(true);
+            else a.toastText("Sign in with Google first. Then your backup can be restored here.");
+        });
+        list.addView(restoreRow, Ui.wide(a, 0));
+        LinearLayout other = Kit.row(a, Kit.badge(a, Glyph.QR, 2), "Other ways to sign in", "A short code, if the account list does not open", Kit.twilight() ? Kit.chevron(a) : null);
+        other.setOnClickListener(v -> accountOptions());
+        list.addView(other, Ui.wide(a, 0));
+        restoreBtn = new Button(a);   // the row above does its work
+        Kit.dressRows(list);
+        settingsBox.setVisibility(View.GONE);
+        how.setOnClickListener(v -> settingsBox.setVisibility(settingsBox.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
+        body.addView(list, Ui.wide(a, 12));
         a.addFooter(body);
     }
+
+    private View restoreRow;
 
     /** A row of the settings card: its name, the value in teal and a chevron, with a hairline under it unless it is the last. */
     private TextView fluidRow(LinearLayout parent, String name, View.OnClickListener click, boolean rule) {
@@ -325,9 +310,8 @@ final class BackupPage extends Page {
         AccountStore s = acc();
         boolean in = s.signedIn();
         if (Ui.modern) {   // "Last backup: Today, 08:15 AM · 142 KB"
-            lastLine.setText("Google Drive Backup");
-            sizeLine.setText(s.lastOk() > 0 ? Lang.tr("Last backup") + ": " + Lang.tr(when(s.lastOk())) + "  \u00B7  " + BackupPolicy.size(s.lastSize())
-                    : Lang.tr(in ? "Tap Back up now to make the first one." : "Sign in to start backing up."));
+            lastLine.setText(Lang.tr("Last backup") + ": " + Lang.tr(when(s.lastOk())));
+            sizeLine.setText(s.lastOk() > 0 ? "Size: " + BackupPolicy.size(s.lastSize()) : in ? "Tap Back up now to make the first one." : "Sign in to start backing up.");
         } else {
             lastLine.setText("Last backup: " + when(s.lastOk()));
             sizeLine.setText(s.lastOk() > 0 ? "Size: " + BackupPolicy.size(s.lastSize()) : (in ? "Tap Back up to make the first one." : "Sign in to start backing up."));
@@ -345,12 +329,9 @@ final class BackupPage extends Page {
         accountButtons.removeAllViews();
         if (Ui.modern) {
             String email = s.email().isEmpty() ? s.name() : s.email();
-            avatar.setText(in && !email.isEmpty() ? email.substring(0, 1).toUpperCase(Lang.locale()) : "?");
             accountLine.setText(in ? (email.isEmpty() ? Lang.tr("Signed in") : email) : Lang.tr("Not signed in"));
-            accountLine.setTextColor(in ? Ui.INK : Ui.MUTED);
-            status.setText(in ? "Connected" : "Sign in");
-            status.setTextColor(in ? (Ui.night ? 0xFF4ADE80 : 0xFF15803D) : Ui.fluid ? 0xFFFFFFFF : Ui.ON_FILL);
-            status.setBackground(Ui.box(a, in ? (Ui.night ? 0xFF14301F : 0xFFDCFCE7) : (Ui.TEAL_DARK == 0xFF2DD4BF ? 0xFF0F766E : Ui.TEAL_DARK), 0, 999));
+            status.setVisibility(in ? View.VISIBLE : View.GONE);   // signed out, the one way in is the button under this line
+            status.setBackground(Ui.box(a, Ui.night ? 0xFF14301F : 0xFFDCFCE7, 0, 999));
             if (in && AccountStore.CODE.equals(s.method())) accountButtons.addView(a.note("Signed in with a code."), Ui.wide(a, 6));
             if (!in) accountButtons.addView(Ui.cta(a, "Sign in with Google", v -> pickerSignIn()), Ui.wide(a, 12));
         } else if (in) {

@@ -18,15 +18,14 @@ see "Firebase Analytics" below).
 **Is all of the user data encrypted in transit?** Yes (Google AdMob, Google sign-in, Google Drive, Google Play
 and the invite server, which is `https://dinacharya-invites.codeavirata.workers.dev`, use HTTPS).
 
-**Do you provide a way for users to request that their data is deleted?** Leave unanswered (the question is
-optional, and the app has no account creation). The policy's "Invites" section offers removal by email with the
-invite code. Ad data is held by Google (users can reset the advertising ID in Android settings); everything else
+**Do you provide a way for users to request that their data is deleted?** **Yes**, with
+`https://dinacharya.codeavirata.in/circle-delete.html` (this version has Circle, and Circle has accounts). The policy's "Invites" section
+also offers removal by email with the invite code. Ad data is held by Google (users can reset the advertising ID in Android settings); everything else
 stays on the phone or in the user's own Drive.
 
-**Account creation (same step of the form):** tick "My app does not allow users to create an account"; to "Can
-users login with accounts created outside of the app?" answer **Yes**, then tick **Other** and write "Optional
-sign-in with the user's existing Google account, for backup to their own Google Drive and for invites." (The sign-in
-is optional and creates no account with the developer.)
+**Account creation (same step of the form):** this version has Circle, so the app **does** let people make an account. Tick **OAuth**
+(Google sign-in), and give `https://dinacharya.codeavirata.in/circle-delete.html` as the address where an account can be deleted. The
+account can also be deleted inside the app: Circle > Your Circle account > Delete my Circle account.
 
 ### Data the Google Mobile Ads (AdMob) SDK handles in the free version
 
@@ -89,6 +88,49 @@ npx wrangler d1 execute dinacharya-invites --remote --command "DELETE FROM ident
 Deleting the person's own row as a friend lets them use an invite code again; that is the cost of deleting. Free Pro
 days already added to the phone stay on the phone. Reply to the person when it is done.
 
+### The weather on the wallpaper (optional feature, 24 December 2026)
+
+Only when the person taps "Use my approximate location" and allows it. The app asks for `ACCESS_COARSE_LOCATION` alone (never the precise or
+the background location), rounds the place to a tenth of a degree (about 11 km) and sends it to the developer's server, which asks MET Norway
+for the weather there. The server code does not store it (`server/src/index.js`, `weather`); Cloudflare caches the weather of an area for half an hour.
+
+| Play Console category | Collected | Shared | Purpose to tick | Required or optional |
+| --- | --- | --- | --- | --- |
+| Location > Approximate location | Yes (cautious) | No | **App functionality** | Optional |
+
+- In the form, answer "processed ephemerally" with **Yes** for this row: the place is only used to answer the request. Google then may not show it on
+  the store page. Read the form's own words on "ephemeral" before you tick it; without that tick the row is still right.
+- "Shared" is **No**: MET Norway gets a rounded place with no ID or network address. Check it against the form's definition of sharing.
+- **Ads:** the location is not given to AdMob. The app uses `play-services-ads` 25.5.0. Google's other library ("GMA Next-Gen SDK") collects the
+  approximate location by default from version 1.7.0 when the app has the permission: do not move to it without turning that off first, and read the
+  release notes before every update of the ad library. Also check in AdMob that no setting uses location data for this app.
+- The privacy policy with "Sun and weather" (24 December 2026) must be live before a version with this permission is sent for review.
+
+### Circle (optional feature, in the version of December 2026 for the first time: all of this belongs to that release)
+
+Only for people who sign in to Circle (`server/src/circle.js`). **With Circle in the app, several older answers in this file are no longer right:**
+
+- **Deletion:** "Do you provide a way for users to request that their data is deleted?" becomes **Yes**, with
+  `https://dinacharya.codeavirata.in/circle-delete.html`.
+- **Account creation:** the app now lets people make an account. Tick **OAuth** (Google sign-in) instead of "My app does not allow users to create an
+  account", and give the same page as the account deletion address.
+- **Content rating:** answer the questionnaire again. Users **do** interact and **do** share information with other users (names, daily numbers, ready-made cheers; mentors and owners
+  write short notices, tasks and notes; no open chat, no pictures).
+- **Target audience:** look at the section below again. Circle itself has no age limit in the app, by the owner's decision of 24 December 2026.
+
+| Play Console category | Collected | Shared | Purpose to tick | Required or optional |
+| --- | --- | --- | --- | --- |
+| Personal info > Name (the name typed for Circle) | Yes | No | **App functionality** | Optional |
+| Personal info > User IDs (hashed Google account ID) | Yes | No | add **Account management** | Optional |
+| App activity > Other actions (daily score, plan, focus, minutes of study, studying now, rooms, challenges, and, if switched on, the hours of study and which slots were kept) | Yes | No | **App functionality** | Optional |
+| App activity > Other user-generated content (notices, votes, tasks and notes that mentors and owners write) | Yes | No | **App functionality** | Optional |
+
+- "Shared" is No because the person chooses to show the numbers to the members of a circle. Read the form's definition again when you fill it.
+- The policy with "Circle", `terms.html` and `circle-delete.html` must be live first.
+- **Reports:** read them with
+  `npx wrangler d1 execute dinacharya-invites --remote --command "SELECT * FROM reports ORDER BY created DESC LIMIT 50"` (from `server/`). Play expects
+  them to be looked at. To close an account, delete its row in `people`, `sessions`, `members`, `days`, `notices` and `tasks` by the person's id.
+
 ### The Drive backup (optional feature)
 
 The backup file goes to the user's own Google Drive, in the app's hidden space, and the developer
@@ -148,8 +190,9 @@ If you build a version without ads (`ads_enabled` = false and the ads library re
 ## 4. Content rating (App content > Content rating)
 
 Category: **Utility, Productivity, Communication or Other**. Answer **No** to violence, sexual content,
-language, controlled substances, gambling, and user-to-user interaction. Answer **Yes** to
-"digital purchases" and "ads" if asked. The expected result is Everyone / 3+.
+language, controlled substances and gambling. Answer **Yes** to "users can interact or share information" (Circle: a name, daily
+numbers, ready-made cheers, and short notices, tasks and notes written by mentors and owners; people and circles can be reported and
+blocked), and to "digital purchases" and "ads" if asked. The questionnaire has to be answered again for this version.
 
 ## 5. Target audience and content (App content > Target audience)
 
@@ -162,7 +205,7 @@ to suit them (child-directed or under-age-of-consent ad settings).
 
 | Form | Suggested answer |
 | --- | --- |
-| App access | All functions are available without login. Sign-in with Google is optional (only for backup). |
+| App access | **Some functions need a sign-in.** Add an instruction: "Everything works without an account except two optional parts: Circle (study groups) and the Drive backup. Both use Sign in with Google: open the Circle tab, type any name and tap Continue with Google. Any Google account works, there is no user name or password of our own." |
 | Government apps | No |
 | Financial features | None. (Buying Pro through Google Play is not a financial feature.) |
 | Health apps | The app plans sleep and rest times but does not track or give health advice. Read Google's current list of health features and tick **None** only if none apply. |
@@ -211,7 +254,7 @@ message first (right after the user saves a lock or a pause, or from the Strong 
 `specialUse`, with a notification that says "Strong lock is on") looks at which app is in front, using the same Usage access the
 daily limits use, and, only when that app is one the user locked or paused, covers it with the same lock or pause screen the
 home screen shows. It reads nothing but the name of the app in front, compares it with the user's own list on the phone, keeps
-nothing and sends nothing. The phone and dialer, Settings, system screens, the keyboard, home apps and Dinacharya Minimalist Launcher itself are
+nothing and sends nothing. The phone and dialer, Settings, system screens, the keyboard, home apps and Dinacharya: Focus Launcher itself are
 never covered, so the user can always call, undo the setting or uninstall.
 
 What Play Console may ask, and a ready answer:
@@ -240,14 +283,15 @@ battery list, where the user chooses Unrestricted.
 
 ### Home screen (the `HOME` intent filter)
 
-The main activity declares the `HOME` category so the user can choose Dinacharya Minimalist Launcher as the phone's home app
+The main activity declares the `HOME` category so the user can choose Dinacharya: Focus Launcher as the phone's home app
 in Android's own setting (the app asks through Android's role request, which shows the system's question).
 No Play Console form is specific to this. If review asks how the "pause" works, the answer is: "The pause is a
 screen inside the app's own home screen, shown before the app opens an app the user chose to slow down. The
 user can always tap Open anyway after a few seconds. By default the app does not draw over other apps, does not use an
 accessibility service, and does not block or close any app. Only if the user switches on the optional Strong lock, the lock or
 pause screen can also appear in front of an app they chose, using the permissions explained in the next section." The app does
-not use accessibility services, `QUERY_ALL_PACKAGES` or `REQUEST_DELETE_PACKAGES`.
+not use accessibility services or `QUERY_ALL_PACKAGES`. It has `REQUEST_DELETE_PACKAGES` only so that "Uninstall" in the menu of an
+app opens Android's own question; nothing is removed without it.
 
 ### The live wallpaper (`BIND_WALLPAPER` service)
 

@@ -48,10 +48,10 @@ final class LockScreen {
 
     private final FrameLayout root;
     private final LinearLayout col;
-    private final TextView left;
-    private final TextView breakBtn;
-    private final FrameLayout stage;
-    private final TextView goBack;
+    private TextView left;
+    private TextView breakBtn;
+    private FrameLayout stage;
+    private TextView goBack;
     private EditText input;
     private boolean released;
     private boolean breaking;
@@ -79,8 +79,8 @@ final class LockScreen {
         this.exit = exit;
 
         root = new FrameLayout(a);
-        fluidUi = DaySky.isFluid(DayBackground.effective(a));
-        if (fluidUi) root.setBackground(new FluidBackdrop(th.dark));
+        fluidUi = true;
+        if (fluidUi) root.setBackground(new LookBackdrop(th.design, th.dark));
         else root.setBackgroundColor(th.scrim(0xF2));
         root.setClickable(true);
 
@@ -89,101 +89,23 @@ final class LockScreen {
         sv.setVerticalScrollBarEnabled(false);
         col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setGravity(Gravity.CENTER);
-        col.setPadding(dp(32), dp(24), dp(32), dp(24));
+        col.setPadding(dp(16), dp(36), dp(16), dp(16));
         sv.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(sv);
 
         if (fluidUi) {
-            // "DINACHARYA LAUNCHER", then one glass card: a lock, what holds it, how long is left; the way back under it.
-            TextView brand = text("DINACHARYA LAUNCHER", 12, th.muted, false);
-            brand.setLetterSpacing(0.2f);
-            brand.setGravity(Gravity.CENTER);
-            col.addView(brand, wide(0));
-            LinearLayout card = new LinearLayout(a);
-            card.setOrientation(LinearLayout.VERTICAL);
-            card.setGravity(Gravity.CENTER_HORIZONTAL);
-            card.setPadding(dp(24), dp(24), dp(24), dp(24));
-            GradientDrawable glass = new GradientDrawable();
-            glass.setCornerRadius(dp(24));
-            glass.setColor(th.dark ? 0xB8121E24 : 0xD9FFFFFF);
-            glass.setStroke(dp(1), th.dark ? 0x26FFFFFF : 0xFFE5E7EB);
-            card.setBackground(glass);
-            card.setClipToOutline(true);
-            col.addView(card, wide(28));
-            Glyph lock = new Glyph(a, Glyph.LOCK, th.accent);
-            lock.setPadding(dp(15), dp(15), dp(15), dp(15));
-            GradientDrawable ring = new GradientDrawable();
-            ring.setShape(GradientDrawable.OVAL);
-            ring.setColor(th.dark ? 0x262DD4BF : 0xFFE6F4F1);
-            ring.setStroke(dp(1), (th.accent & 0x00FFFFFF) | 0x66000000);
-            lock.setBackground(ring);
-            card.addView(lock, new LinearLayout.LayoutParams(dp(56), dp(56)));
-            String group0 = hit.group.name.isEmpty() ? "locked group" : hit.group.name;
-            TextView kindPill = text((hit.strict ? "STRICT LOCK \u00B7 " : "LOCK \u00B7 ") + group0.toUpperCase(java.util.Locale.ROOT), 12, th.accent, false);
-            kindPill.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            kindPill.setLetterSpacing(0.06f);
-            kindPill.setPadding(dp(12), dp(5), dp(12), dp(5));
-            GradientDrawable kp = new GradientDrawable();
-            kp.setCornerRadius(dp(14));
-            kp.setColor(th.dark ? 0x262DD4BF : 0xFFE6F4F1);
-            card.addView(kindPill, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            kindPill.setBackground(kp);
-            ((LinearLayout.LayoutParams) kindPill.getLayoutParams()).topMargin = dp(14);
-            TextView name0 = text(app.shown() + " is locked", 22, th.text, false);
-            name0.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-            name0.setGravity(Gravity.CENTER);
-            card.addView(name0, wide(14));
-            if (!hit.during.isEmpty() || hit.library) {
-                TextView w0 = text(hit.during.isEmpty() ? "Library mode is on" : "While you are on:  \u25CF " + hit.during, 15, th.muted, false);
-                w0.setGravity(Gravity.CENTER);
-                card.addView(w0, wide(8));
+            // the parts are made in the colours of this screen, which may be darker or lighter than the app's own pages
+            final boolean was = Ui.night;
+            final int wasLook = Ui.look;
+            Ui.look = th.design;
+            Ui.mode(th.dark);
+            try {
+                buildLock(h24);
+            } finally {
+                Ui.look = wasLook;
+                Ui.mode(was);
             }
-            View rule = new View(a);
-            rule.setBackgroundColor(th.dark ? 0x26FFFFFF : 0xFFE5E7EB);
-            card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(1))));
-            ((LinearLayout.LayoutParams) rule.getLayoutParams()).topMargin = dp(18);
-            left = text("", 32, th.text, false);
-            left.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-            left.setFontFeatureSettings("tnum");
-            left.setGravity(Gravity.CENTER);
-            card.addView(left, wide(18));
-            long now0 = System.currentTimeMillis();
-            String untilWords = hit.untilOpen ? "Until library mode is switched off" : LockRules.untilText(hit.untilMs, now0, Store.zone(), h24);
-            if (untilWords.startsWith("Until ")) untilWords = "Ends at " + untilWords.substring(6);
-            TextView ends = text(untilWords, 15, th.muted, false);
-            ends.setGravity(Gravity.CENTER);
-            card.addView(ends, wide(4));
-            if (hit.startMs > 0 && hit.untilMs > hit.startMs && !hit.untilOpen) {   // how much of the lock has passed
-                bar = new Bar(a);
-                card.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(8)));
-                ((LinearLayout.LayoutParams) bar.getLayoutParams()).topMargin = dp(18);
-            }
-            stage = new FrameLayout(a);
-            goBack = pill("Go back to your day", true);
-            goBack.setOnClickListener(x -> exit.goBack());
-            if (th.dark) {
-                GradientDrawable pb = new GradientDrawable();
-                pb.setCornerRadius(dp(30));
-                pb.setColor(0xFFEAE7DF);
-                goBack.setBackground(pb);
-                goBack.setTextColor(0xFF111827);
-            }
-            col.addView(goBack, wide(30));
-            breakBtn = pill("Break the lock", false);
-            if (hit.strict) {
-                TextView note = text("Strict locks cannot be broken until the slot ends.", 14, th.muted, false);
-                note.setGravity(Gravity.CENTER);
-                col.addView(note, wide(16));
-            } else {
-                breakBtn.setOnClickListener(x -> beginBreak());
-                col.addView(breakBtn, wide(12));
-                col.addView(stage, wide(16));
-            }
-            BrandMark mark = new BrandMark(a);
-            mark.setColors(th.accent, th.muted);
-            col.addView(mark, wide(8));
             update();
             return;
         }
@@ -236,6 +158,57 @@ final class LockScreen {
         update();
     }
 
+    /** Why it is locked in a small label, the app's name, the lock on one card with when it ends, and at the foot the way back and the way through. */
+    private void buildLock(boolean h24) {
+        String group = hit.group.name.isEmpty() ? "a locked group" : hit.group.name;
+        LinearLayout pill = Kit.pill(a, Glyph.LOCK, Tr.t(hit.strict ? "Strictly locked" : "Locked") + " \u00B7 " + Tr.t(group));
+        LinearLayout.LayoutParams pl = Ui.wrap(a, 0);
+        pl.gravity = Gravity.CENTER_HORIZONTAL;
+        col.addView(pill, pl);
+        TextView name = Ui.display(a, app.shown(), 32, Ui.INK);
+        name.setGravity(Gravity.CENTER);
+        col.addView(name, wide(12));
+        LinearLayout hero = Kit.hero(a, Ui.SURFACE);
+        hero.setGravity(Gravity.CENTER_HORIZONTAL);
+        hero.setPadding(dp(20), dp(20), dp(20), dp(24));
+        hero.addView(Kit.mark(a, Glyph.LOCK, Looks.STUDY, Ui.SURFACE));
+        String until = hit.untilOpen ? "Until library mode is switched off" : "Until " + LockRules.untilText(hit.untilMs, System.currentTimeMillis(), Store.zone(), h24);
+        TextView ends = Ui.display(a, until, hit.untilOpen || until.length() > 16 ? 28 : 44, Ui.INK);
+        ends.setGravity(Gravity.CENTER);
+        hero.addView(ends, wide(4));
+        left = Ui.label(a, "", 16, Ui.MUTED, false);
+        left.setGravity(Gravity.CENTER);
+        hero.addView(left, wide(2));
+        if (!hit.during.isEmpty() || hit.library) {
+            TextView why = Ui.label(a, hit.during.isEmpty() ? "Library mode is on" : "While you are on: " + hit.during, 14, Ui.MUTED, false);
+            why.setGravity(Gravity.CENTER);
+            hero.addView(why, wide(10));
+        }
+        if (hit.startMs > 0 && hit.untilMs > hit.startMs && !hit.untilOpen) {   // how much of the lock has passed
+            bar = new Bar(a);
+            LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(4));
+            bl.topMargin = dp(18);
+            hero.addView(bar, bl);
+        }
+        col.addView(hero, wide(22));
+        stage = new FrameLayout(a);
+        if (hit.strict) {
+            TextView note = Ui.label(a, "This lock is strict. There is no way past it until it ends.", 14, Ui.MUTED, false);
+            note.setGravity(Gravity.CENTER);
+            col.addView(note, wide(16));
+        } else {
+            col.addView(stage, wide(16));
+        }
+        col.addView(new View(a), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(16), 1f));
+        goBack = Kit.words(a, Glyph.BACK, "Go back", Ui.BTN, Ui.BTN_INK, 0, x -> exit.goBack());
+        col.addView(goBack, wide(0));
+        breakBtn = Kit.words(a, Glyph.LOCK, "Break the lock", 0, Ui.TEAL_DARK, Ui.MUTED, x -> beginBreak());
+        if (!hit.strict) col.addView(breakBtn, wide(8));
+        BrandMark mark = new BrandMark(a);
+        mark.setColors(th.accent, th.muted);
+        col.addView(mark, wide(8));
+    }
+
     /** The slim rounded bar of the lock card: how much of the lock has passed, in the accent. */
     private final class Bar extends View {
         private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
@@ -256,7 +229,7 @@ final class LockScreen {
         @Override
         protected void onDraw(android.graphics.Canvas c) {
             float r = getHeight() / 2f;
-            paint.setColor(th.dark ? 0x26FFFFFF : 0xFFE5E7EB);
+            paint.setColor(th.tok.line);
             box.set(0, 0, getWidth(), getHeight());
             c.drawRoundRect(box, r, r, paint);
             paint.setColor(th.accent);
@@ -301,7 +274,7 @@ final class LockScreen {
             if (!ended) showEnded();
             return;
         }
-        left.setText(hit.untilOpen ? "" : LockRules.left(hit.untilMs, now) + (fluidUi ? " remaining" : " left"));
+        left.setText(hit.untilOpen ? "" : LockRules.left(hit.untilMs, now) + " left");
         if (bar != null) bar.set((now - hit.startMs) / (float) (hit.untilMs - hit.startMs));
         if (breaking && !phraseShown) {
             if (root.getWindowVisibility() != View.VISIBLE) {
@@ -418,17 +391,17 @@ final class LockScreen {
     }
 
     private TextView pill(String label, boolean filled) {
-        TextView b = text(label, 17, filled ? (th.dark ? 0xFF17171B : 0xFFFFFFFF) : th.text, false);
+        TextView b = text(label, 17, filled ? (th.tok.onFill) : th.text, false);
         b.setGravity(Gravity.CENTER);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setMinHeight(dp(54));
         b.setPadding(dp(24), dp(14), dp(24), dp(14));
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(30));
-        if (filled) bg.setColor(th.accent);
+        if (filled) bg.setColor(th.tok.fill);
         else {
-            bg.setColor(th.dark ? 0x1FFFFFFF : 0x14000000);
-            bg.setStroke(dp(1), th.dark ? 0x40FFFFFF : 0x33000000);
+            bg.setColor(DaySky.alpha(th.tok.surface, 0.8f));
+            bg.setStroke(dp(1), DaySky.alpha(th.text, 0.35f));
         }
         b.setBackground(bg);
         return b;
@@ -446,8 +419,8 @@ final class LockScreen {
         e.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(18));
-        bg.setColor(th.dark ? 0x1FFFFFFF : 0x14000000);
-        bg.setStroke(dp(1), th.dark ? 0x33FFFFFF : 0x26000000);
+        bg.setColor(DaySky.alpha(th.tok.surface, 0.8f));
+        bg.setStroke(dp(1), DaySky.alpha(th.text, 0.35f));
         e.setBackground(bg);
         e.setPadding(dp(16), dp(12), dp(16), dp(12));
         return e;

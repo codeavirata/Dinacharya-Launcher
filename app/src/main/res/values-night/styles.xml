@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- While the phone is in its dark mode a screen opens dark (see values/styles.xml). -->
+    <style name="AppTheme" parent="AppCleanDark" />
+</resources>

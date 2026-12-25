@@ -41,7 +41,7 @@ public class LangActivity extends Activity {
         if (look() != LOOK_OWN) {
             night = wantsNight();
             palette = Ui.paletteKey(this);
-            setTheme(night ? R.style.AppNight : R.style.AppDay);
+            setTheme(Ui.screenTheme(night));
             Ui.mode(night);
         }
         super.onCreate(b);

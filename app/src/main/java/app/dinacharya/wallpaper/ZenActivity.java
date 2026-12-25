@@ -72,6 +72,20 @@ public class ZenActivity extends Activity {
     private long awayAt;
     private boolean askedAccess;
 
+    /** The colours of the page now: the theme's, or, while the hourglass or the candle runs, light words on the dark scene they stand in. */
+    private int ink, soft, panel, edge, accent, onAccent;
+
+    private void colours(boolean scene) {
+        Ui.mode(Ui.nightNow(this));
+        ink = scene ? 0xFFFFFFFF : Ui.INK;
+        soft = scene ? 0xCCFFFFFF : Ui.MUTED;
+        panel = scene ? 0x1AFFFFFF : Ui.TONAL;
+        edge = scene ? 0x40FFFFFF : 0;
+        accent = scene ? ZenViews.accent(visual) : Ui.BTN;
+        onAccent = scene ? 0xFF0B1424 : Ui.BTN_INK;
+        root.setBackground(scene ? background(visual) : Ui.ground(this, Ui.night));
+    }
+
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
@@ -105,6 +119,17 @@ public class ZenActivity extends Activity {
     // ------------------------------------------------------------------ life
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Lang.wrap(base));   // the system words and the direction of the language chosen in the app
+    }
+
+    /** "1h", "1h 30m", in the language of the app. */
+    private static String length(long ms) {
+        String s = ZenRules.span(ms);
+        return Tr.t(s.endsWith("h 0m") ? s.substring(0, s.length() - 3) : s);
+    }
+
+    @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
@@ -113,10 +138,11 @@ public class ZenActivity extends Activity {
             // Back (and the back swipe) does nothing while Zen Space runs: the callback takes the press
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackPressed);
         }
+        Ui.screen(this, Ui.nightNow(this));
         root = new FrameLayout(this);
         setContentView(root);
         try {
-            h24 = Store.load(this).fmt24;
+            h24 = Modes.h24(this);
         } catch (RuntimeException e) {
             h24 = false;
         }
@@ -288,7 +314,7 @@ public class ZenActivity extends Activity {
         t.setText(Lang.tr(text));
         t.setTextSize(sp);
         t.setTextColor(color);
-        t.setTypeface(Typeface.create("sans-serif", bold ? Typeface.BOLD : Typeface.NORMAL));
+        t.setTypeface(Ui.words(bold));
         t.setIncludeFontPadding(false);
         return t;
     }
@@ -321,20 +347,14 @@ public class ZenActivity extends Activity {
         return kind >= 0 && kind < Routine.KIND_NAMES.length ? Lang.tr(Routine.KIND_NAMES[kind]) : Lang.tr("Focus session");
     }
 
-    private TextView pillTag(String text, int accent) {
-        TextView t = tv(text, 11f, accent, true);
-        t.setText(t.getText().toString().toUpperCase(java.util.Locale.ROOT));
-        t.setLetterSpacing(0.18f);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(14), dp(7), dp(14), dp(7));
-        t.setBackground(shape((accent & 0x00FFFFFF) | 0x22000000, (accent & 0x00FFFFFF) | 0x55000000, 18));
-        t.setCompoundDrawablePadding(dp(8));
-        GradientDrawable dot = new GradientDrawable();
-        dot.setShape(GradientDrawable.OVAL);
-        dot.setColor(accent);
-        dot.setSize(dp(7), dp(7));
-        t.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
-        return t;
+    /** The small label at the top: a lock and the words. */
+    private LinearLayout pillTag(String text) {
+        LinearLayout p = Kit.line(this);
+        p.setPaddingRelative(dp(12), dp(6), dp(16), dp(6));
+        p.setBackground(shape(panel, edge, 18));
+        p.addView(new Glyph(this, Glyph.LOCK, ink), new LinearLayout.LayoutParams(dp(18), dp(18)));
+        p.addView(tv(text, 14f, ink, true), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
+        return p;
     }
 
     // ------------------------------------------------------------------ 1. the question
@@ -343,85 +363,75 @@ public class ZenActivity extends Activity {
         phase = SETUP;
         slot = n;
         final long now = now();
-        final int accent = ZenViews.accent(visual);
+        colours(false);
         root.removeAllViews();
-        root.setBackground(background(visual));
-
-        ScrollView sv = new ScrollView(this);
-        sv.setFillViewport(true);
-        sv.setVerticalScrollBarEnabled(false);
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(20), dp(16), dp(20), dp(24));
-        sv.addView(col, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        Insets.pad(sv);
-
-        // the top: back ("not now"), the name, a question mark
-        LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView back = tv("‹", 28f, 0xFFFFFFFF, false);
-        back.setGravity(Gravity.CENTER);
-        back.setBackground(shape(0x1AFFFFFF, 0, 22));
-        back.setContentDescription(Lang.tr("Not now"));
-        back.setOnClickListener(v -> notNow());
-        top.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
-        TextView name = tv("Monk mode", 20f, 0xFFFFFFFF, true);
-        name.setGravity(Gravity.CENTER);
-        top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView help = tv("?", 18f, 0xFFFFFFFF, true);
-        help.setGravity(Gravity.CENTER);
-        help.setBackground(shape(0x1AFFFFFF, 0, 22));
-        help.setContentDescription(Lang.tr("What is Monk mode?"));
-        help.setOnClickListener(v -> new DBuilder(this).setTitle("Monk mode")
+        Kit.Frame f = Kit.frame(this, "Monk mode", this::notNow, Kit.action(this, Glyph.INFO, "What is Monk mode?", v -> new DBuilder(this).setTitle("Monk mode")
                 .setMessage("Monk mode holds the whole phone: one calm screen with a timer, an hourglass or a candle, and a soft sound. "
                         + "It lasts until the slot ends, or for the time you choose when you start it yourself from the Home tab, 3 hours at most. "
                         + "There is no way out before then, and Back does nothing. Phone calls and emergency calls always work. "
                         + "A slot asks before every Monk mode starts. A new one can start 10 minutes after the last one ends.")
-                .setPositiveButton("OK", null).show());
-        top.addView(help, new LinearLayout.LayoutParams(dp(44), dp(44)));
-        col.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                .setPositiveButton("OK", null).show()));
+        f.bar.getChildAt(0).setContentDescription(Lang.tr("Not now"));
+        LinearLayout col = f.body;
+        root.addView(f.root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        Insets.pad(f.root);
 
         // what it is for: the slot (or a time of the person's own), and how long it holds
         final long end = n != null ? ZenRules.endMs(now, n.endMs) : MonkPlan.endOf(now, manualMs);
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(18), dp(16), dp(18), dp(16));
-        card.setBackground(shape(0x14FFFFFF, 0x22FFFFFF, 18));
-        TextView slotT = tv(n != null ? slotName(n.title, n.kind) : "Focus session", 19f, 0xFFFFFFFF, true);
-        card.addView(slotT);
-        TextView lasts = tv(Tr.t("Holds your phone for") + " " + ZenRules.span(end - now) + "  ·  " + Tr.t("until") + " " + clock(end), 14f, 0xB3FFFFFF, false);
-        card.addView(lasts, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
+        LinearLayout card = Kit.twilight() ? Kit.hero(this, Ui.SURFACE) : Kit.card(this);
+        LinearLayout line = Kit.line(this);
+        line.addView(Kit.twilight() ? Kit.orb(this, Glyph.LOCK, Looks.strong(Ui.look, Ui.night, Looks.NIGHT), Ui.SURFACE, 48) : Kit.badge(this, Glyph.LOCK, 3));
+        LinearLayout says = Kit.column(this);
+        TextView slotT = Ui.display(this, n != null ? slotName(n.title, n.kind) : "Focus session", 22, ink);
+        says.addView(slotT, Ui.wide(this, 0));
+        TextView lasts = Ui.label(this, Tr.t("Holds your phone for") + " " + length(end - now) + " \u00B7 " + Tr.t("until") + " " + clock(end), 14, soft, false);
+        Lang.keep(lasts);
+        says.addView(lasts, Ui.wide(this, 2));
+        LinearLayout.LayoutParams sl = Kit.grow();
+        sl.setMarginStart(dp(14));
+        line.addView(says, sl);
+        card.addView(line, Ui.wide(this, 0));
         if (n != null && ZenRules.cut(now, n.endMs)) {
-            TextView cut = tv("Monk mode lasts 3 hours at most. The slot goes on after it.", 12.5f, 0x99FFFFFF, false);
-            card.addView(cut, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
+            card.addView(Ui.label(this, "Monk mode lasts 3 hours at most. The slot goes on after it.", 13, soft, false), Ui.wide(this, 12));
         }
-        col.addView(card, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 18));
+        col.addView(card, Ui.wide(this, 4));
 
-        // HOW LONG (only when the person starts it themselves): quick lengths, until the next slot starts, or any minute from 1 to 180
+        // what else it needs, once: to hold the other apps too
+        if (!StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
+            LinearLayout need = Kit.column(this);
+            need.setPadding(dp(18), dp(18), dp(18), dp(18));
+            need.setBackground(Ui.box(this, Kit.twilight() ? (Ui.night ? 0xFF5A3F00 : 0xFFFFDDA3) : Ui.AMBER_SOFT, 0, Kit.cardR()));
+            LinearLayout nl = Kit.line(this);
+            nl.setGravity(Gravity.TOP);
+            nl.addView(new Glyph(this, Glyph.INFO, ink), new LinearLayout.LayoutParams(dp(24), dp(24)));
+            LinearLayout nw = Kit.column(this);
+            nw.addView(Ui.label(this, "To hold other apps too", 16, ink, true), Ui.wide(this, 0));
+            nw.addView(Ui.label(this, "Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.",
+                    14.5f, ink, false), Ui.wide(this, 2));
+            LinearLayout.LayoutParams ml = Kit.grow();
+            ml.setMarginStart(dp(12));
+            nl.addView(nw, ml);
+            need.addView(nl, Ui.wide(this, 0));
+            if (!StrongMode.hasUsage(this)) need.addView(Kit.answer(this, false, -1, "Allow Usage access", v -> UsageAccess.ask(this, true)), Ui.wide(this, 14));
+            if (!StrongMode.hasOverlay(this)) need.addView(Kit.answer(this, false, -1, "Allow Display over other apps", v -> StrongMode.askOverlayExplained(this)), Ui.wide(this, 8));
+            col.addView(need, Ui.wide(this, 12));
+        }
+
+        // how long (only when the person starts it themselves): quick lengths, until the next slot starts, or any minute from 1 to 180
         if (n == null) {
             manualLasts = lasts;
-            col.addView(eyebrow("How long?"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
+            col.addView(eyebrow("How long?"), Ui.wide(this, 20));
             long next = ZenClock.slotNow(this).nextStartMs;
             long[] choices = MonkPlan.choices(now, next);
-            LinearLayout lengths = new LinearLayout(this);
-            lengths.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout rowL = null;
+            Glass.Flow lengths = new Glass.Flow(this, 8, Kit.sunrise() ? 8 : 0);
             for (int i = 0; i <= choices.length; i++) {   // the last one is "Custom"
-                if (i % 3 == 0) {
-                    rowL = new LinearLayout(this);
-                    lengths.addView(rowL, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, i == 0 ? 0 : 10));
-                }
                 final boolean isCustom = i == choices.length;
                 final long len = isCustom ? 0L : choices[i];
                 boolean untilNext = !isCustom && next > 0 && Math.abs(len - (next - now)) < 60000L && len != 15 * 60000L && len != 30 * 60000L
                         && len != 3600000L && len != 7200000L && len != ZenRules.MAX_MS;
-                String label = isCustom ? "Custom" : untilNext ? cap(Tr.t("until")) + " " + clock(next) : ZenRules.span(len);
+                String label = isCustom ? Lang.tr("Custom") : untilNext ? cap(Tr.t("until")) + " " + clock(next) : length(len);
                 boolean on = isCustom ? customOn : !customOn && Math.abs(len - manualMs) < 1000L;
-                TextView chip = tv(label, 14f, on ? 0xFF0B1424 : 0xFFFFFFFF, true);
-                chip.setGravity(Gravity.CENTER);
-                chip.setBackground(shape(on ? accent : 0x14FFFFFF, on ? accent : 0x2AFFFFFF, 22));
-                chip.setOnClickListener(v -> {
+                lengths.addView(Kit.choice(this, label, on, -1, v -> {
                     if (isCustom) {
                         customOn = true;
                         customMin = (int) Math.max(MonkPlan.RUN_MIN, Math.min(MonkPlan.RUN_MAX, Math.round(manualMs / 60000.0)));
@@ -431,63 +441,38 @@ public class ZenActivity extends Activity {
                         manualMs = len;
                     }
                     showSetup(null);
-                });
-                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1f);
-                if (i % 3 != 0) cp.leftMargin = dp(10);
-                rowL.addView(chip, cp);
+                }));
             }
-            col.addView(lengths, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
-            if (customOn) col.addView(customRow(accent), lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12));
+            col.addView(lengths, Ui.wide(this, 6));
+            if (customOn) col.addView(customRow(), Ui.wide(this, 12));
         }
 
-        // FOCUS VISUAL
-        col.addView(eyebrow("Focus visual"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
-        final LinearLayout cards = new LinearLayout(this);
-        final List<LinearLayout> cardViews = new ArrayList<>();
-        for (int i = 0; i < ZenRules.VIS_NAMES.length; i++) {
-            final int vis = i;
-            LinearLayout c = new LinearLayout(this);
-            c.setOrientation(LinearLayout.VERTICAL);
-            c.setGravity(Gravity.CENTER_HORIZONTAL);
-            c.setPadding(dp(8), dp(10), dp(8), dp(10));
-            ZenViews.Base prev = (ZenViews.Base) ZenViews.create(this, vis);
-            prev.setSpan(now - 40 * 60000L, now + 60 * 60000L);
-            prev.setFixed(0.4f);
-            if (prev instanceof ZenViews.Timer) ((ZenViews.Timer) prev).numbers = false;
-            c.addView(prev, new LinearLayout.LayoutParams(dp(78), dp(78)));
-            TextView label = tv(ZenRules.VIS_NAMES[i], 13.5f, 0xFFFFFFFF, true);
-            c.addView(label, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
-            c.setOnClickListener(v -> {
-                visual = vis;
-                ZenStore.choose(this, visual, soundId, volume, mute);
-                showSetup(n);   // draws the page again in the colours of the picture
-            });
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            cp.leftMargin = i == 0 ? 0 : dp(10);
-            cards.addView(c, cp);
-            cardViews.add(c);
-            boolean on = vis == visual;
-            c.setBackground(shape(on ? ((accent & 0x00FFFFFF) | 0x26000000) : 0x10FFFFFF, on ? accent : 0x22FFFFFF, 16));
-        }
-        col.addView(cards, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+        // the picture that shows the time
+        col.addView(eyebrow("Focus visual"), Ui.wide(this, 20));
+        Segmented pictures = new Segmented(this, ZenRules.VIS_NAMES);
+        pictures.pick(visual, false);
+        pictures.setListener(vis -> {
+            visual = vis;
+            ZenStore.choose(this, visual, soundId, volume, mute);
+        });
+        col.addView(pictures, Ui.wide(this, 8));
 
-        // AMBIENT SOUND
-        col.addView(eyebrow("Ambient sound"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
-        col.addView(soundControls(accent), lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+        // the sound
+        col.addView(eyebrow("Ambient sound"), Ui.wide(this, 20));
+        col.addView(soundControls(), Ui.wide(this, 6));
 
         // mute the notifications
-        LinearLayout muteRow = new LinearLayout(this);
-        muteRow.setGravity(Gravity.CENTER_VERTICAL);
-        muteRow.setPadding(dp(16), dp(14), dp(14), dp(14));
-        muteRow.setBackground(shape(0x10FFFFFF, 0x22FFFFFF, 16));
-        LinearLayout words = new LinearLayout(this);
-        words.setOrientation(LinearLayout.VERTICAL);
-        words.addView(tv("Mute all notifications during Monk mode", 15f, 0xFFFFFFFF, true));
-        words.addView(tv("Silence incoming calls, alerts, and distractions", 12.5f, 0x99FFFFFF, false), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 3));
-        muteRow.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        final Switch sw = new Switch(this);
-        sw.setChecked(mute && ZenMute.hasAccess(this));
-        tint(sw, accent);
+        LinearLayout muteRow = Kit.line(this);
+        muteRow.setPadding(dp(18), dp(14), dp(16), dp(14));
+        muteRow.setBackground(Ui.box(this, Ui.SURFACE, 0, Kit.cardR()));
+        LinearLayout words = Kit.column(this);
+        words.addView(Ui.label(this, "Mute all notifications during Monk mode", 16, ink, Kit.sunrise()), Ui.wide(this, 0));
+        words.addView(Ui.label(this, "Silence incoming calls, alerts, and distractions", 14, soft, false), Ui.wide(this, 1));
+        LinearLayout.LayoutParams ww = Kit.grow();
+        ww.setMarginEnd(dp(12));
+        muteRow.addView(words, ww);
+        final Switch sw = Ui.toggle(this, "", mute && ZenMute.hasAccess(this), null);
+        sw.setContentDescription(Lang.tr("Mute all notifications during Monk mode"));
         sw.setOnCheckedChangeListener((b, on) -> {
             if (on && !ZenMute.hasAccess(this)) {
                 b.setChecked(false);
@@ -500,43 +485,17 @@ public class ZenActivity extends Activity {
             ZenStore.choose(this, visual, soundId, volume, mute);
         });
         muteRow.addView(sw);
-        col.addView(muteRow, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
+        col.addView(muteRow, Ui.wide(this, 20));
 
-        // what else it needs, once: to hold the other apps too
-        if (!StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
-            LinearLayout need = new LinearLayout(this);
-            need.setOrientation(LinearLayout.VERTICAL);
-            need.setPadding(dp(16), dp(14), dp(16), dp(14));
-            need.setBackground(shape(0x14FFB454, 0x44FFB454, 16));
-            need.addView(tv("To hold other apps too", 14.5f, 0xFFFFFFFF, true));
-            need.addView(tv("Without Usage access and Display over other apps, Monk mode still holds the home screen and Back, but another app can be opened from Recents.",
-                    12.5f, 0xB3FFFFFF, false), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 4));
-            LinearLayout btns = new LinearLayout(this);
-            if (!StrongMode.hasUsage(this)) btns.addView(smallButton("Allow Usage access", v -> UsageAccess.ask(this, true)));
-            if (!StrongMode.hasOverlay(this)) btns.addView(smallButton("Allow Display over other apps", v -> StrongMode.askOverlayExplained(this)));
-            need.addView(btns, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
-            col.addView(need, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
-        }
-
-        TextView info = tv("Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.", 12.5f, 0x99FFFFFF, false);
-        info.setLineSpacing(dp(2), 1f);
-        col.addView(info, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
-        TextView gap = tv("A new Monk mode can start 10 minutes after the last one ends.", 12.5f, 0x99FFFFFF, false);
-        col.addView(gap, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
-
-        TextView enter = tv("Enter Monk mode  →", 17f, 0xFF0B1424, true);
-        enter.setGravity(Gravity.CENTER);
-        enter.setBackground(shape(accent, 0, 28));
-        enter.setOnClickListener(v -> enter(n));   // n is null when the person started it from the Home tab
-        col.addView(enter, lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(56), 18));
-        TextView later = tv("Not now", 14.5f, 0xB3FFFFFF, true);
-        later.setGravity(Gravity.CENTER);
-        later.setOnClickListener(v -> notNow());
-        col.addView(later, lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(48), 4));
-
-        BrandMark mark = new BrandMark(this);
-        mark.setColors(accent, 0x99FFFFFF);
-        col.addView(mark, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+        // what is agreed to, said before the one filled button
+        f.foot.setVisibility(View.VISIBLE);
+        TextView info = Ui.label(this, Lang.tr("Monk mode keeps your timer visible in full-screen focus mode. There is no way out until it ends.") + " "
+                + Lang.tr("A new Monk mode can start 10 minutes after the last one ends."), 13, soft, false);
+        Lang.keep(info);
+        info.setGravity(Gravity.CENTER);
+        f.foot.addView(info, Ui.wide(this, 0));
+        f.foot.addView(Kit.answer(this, true, Glyph.SEND, "Enter Monk mode", v -> enter(n)), Ui.wide(this, 10));   // n is null when the person started it from the Home tab
+        f.foot.addView(Kit.link(this, "Not now", v -> notNow()), Ui.wide(this, 2));
         hideBars();
     }
 
@@ -545,11 +504,11 @@ public class ZenActivity extends Activity {
         if (manualLasts == null) return;
         long now = now();
         long end = MonkPlan.endOf(now, manualMs);
-        manualLasts.setText(Tr.t("Holds your phone for") + " " + ZenRules.span(end - now) + "  \u00b7  " + Tr.t("until") + " " + clock(end));
+        manualLasts.setText(Tr.t("Holds your phone for") + " " + length(end - now) + " \u00B7 " + Tr.t("until") + " " + clock(end));
     }
 
     /** The custom length: minus, a number to type (1 to 180), plus, and a slider under them. */
-    private LinearLayout customRow(final int accent) {
+    private LinearLayout customRow() {
         final LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         LinearLayout line = new LinearLayout(this);
@@ -580,16 +539,16 @@ public class ZenActivity extends Activity {
             apply.run();
         });
         field.setText(String.valueOf(value[0]));
-        field.setTextColor(0xFFFFFFFF);
+        field.setTextColor(ink);
         field.setTextSize(22f);
-        field.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        field.setTypeface(Ui.words(true));
         field.setGravity(Gravity.CENTER);
         field.setSingleLine(true);
         field.setSelectAllOnFocus(true);
         field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(3)});
-        field.setBackground(shape(0x14FFFFFF, 0x2AFFFFFF, 14));
+        field.setBackground(shape(Ui.SURFACE, Ui.MUTED, 12));
         field.setContentDescription(Lang.tr("Minutes"));
         field.addTextChangedListener(new android.text.TextWatcher() {
             @Override
@@ -627,7 +586,7 @@ public class ZenActivity extends Activity {
         fp.rightMargin = dp(10);
         line.addView(field, fp);
         line.addView(plus, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        TextView unit = tv("Minutes", 13f, 0xB3FFFFFF, true);
+        TextView unit = tv("Minutes", 14f, soft, true);
         LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         up.leftMargin = dp(12);
         line.addView(unit, up);
@@ -675,9 +634,9 @@ public class ZenActivity extends Activity {
     }
 
     private TextView stepButton(String sign) {
-        TextView t = tv(sign, 24f, 0xFFFFFFFF, true);
+        TextView t = tv(sign, 24f, ink, true);
         t.setGravity(Gravity.CENTER);
-        t.setBackground(shape(0x1AFFFFFF, 0x2AFFFFFF, 24));
+        t.setBackground(shape(panel, edge, 24));
         t.setContentDescription(sign.equals("+") ? Lang.tr("More") : Lang.tr("Less"));
         return t;
     }
@@ -687,69 +646,46 @@ public class ZenActivity extends Activity {
     }
 
     private TextView eyebrow(String text) {
-        TextView t = tv(text, 11.5f, 0x99FFFFFF, true);
-        t.setText(t.getText().toString().toUpperCase(java.util.Locale.ROOT));
-        t.setLetterSpacing(0.16f);
+        TextView t = tv(text, 14f, soft, true);
+        t.setPaddingRelative(dp(4), 0, 0, 0);
         return t;
     }
 
-    private TextView smallButton(String text, View.OnClickListener l) {
-        TextView t = tv(text, 12.5f, 0xFFFFFFFF, true);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(12), dp(8), dp(12), dp(8));
-        t.setBackground(shape(0x22FFFFFF, 0x33FFFFFF, 18));
-        t.setOnClickListener(l);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        p.rightMargin = dp(8);
-        t.setLayoutParams(p);
-        return t;
-    }
-
-    private void tint(Switch s, int accent) {
-        try {
-            s.setThumbTintList(ColorStateList.valueOf(0xFFFFFFFF));
-            s.setTrackTintList(new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{accent, 0x55FFFFFF}));
-        } catch (RuntimeException ignored) {
-            // the default look
-        }
-    }
-
-    /** The four sounds as chips, two by two, and a volume slider under them. Choosing one plays it at once, so it can be heard before entering. */
-    private LinearLayout soundControls(final int accent) {
-        final LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        final List<TextView> chips = new ArrayList<>();
+    /** The four sounds as chips, and a volume slider under them. Choosing one plays it at once, so it can be heard before entering. */
+    private LinearLayout soundControls() {
+        final LinearLayout box = Kit.column(this);
+        final Glass.Flow chips = new Glass.Flow(this, 8, Kit.sunrise() ? 8 : 0);
+        final boolean scene = phase == LIVE && visual != ZenRules.VIS_TIMER;
         final Runnable[] paint = new Runnable[1];
         paint[0] = () -> {
-            for (int i = 0; i < chips.size(); i++) {
-                boolean on = i == soundId;
-                chips.get(i).setTextColor(on ? 0xFF0B1424 : 0xFFFFFFFF);
-                chips.get(i).setBackground(shape(on ? accent : 0x14FFFFFF, on ? accent : 0x2AFFFFFF, 22));
-            }
-        };
-        for (int row = 0; row < 2; row++) {
-            LinearLayout r = new LinearLayout(this);
-            for (int col = 0; col < 2; col++) {
-                final int id = row * 2 + col;
-                TextView c = tv(ZenRules.SND_NAMES[id], 14f, 0xFFFFFFFF, true);
-                c.setGravity(Gravity.CENTER);
-                c.setOnClickListener(v -> {
+            chips.removeAllViews();
+            for (int i = 0; i < ZenRules.SND_NAMES.length; i++) {
+                final int id = i;
+                final boolean on = i == soundId;
+                View.OnClickListener click = v -> {
                     soundId = id;
                     ZenStore.choose(this, visual, soundId, volume, mute);
                     sound.play(soundId, volume);
                     paint[0].run();
-                });
-                chips.add(c);
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(44), 1f);
-                if (col == 1) p.leftMargin = dp(10);
-                r.addView(c, p);
+                };
+                if (!scene) {
+                    chips.addView(Kit.choice(this, Lang.tr(ZenRules.SND_NAMES[i]), on, -1, click));
+                    continue;
+                }
+                TextView c = tv(ZenRules.SND_NAMES[i], 14f, on ? onAccent : ink, true);   // over a dark scene
+                c.setGravity(Gravity.CENTER);
+                c.setMinHeight(dp(48));
+                c.setPadding(dp(16), 0, dp(16), 0);
+                c.setBackground(shape(on ? accent : panel, on ? accent : edge, 24));
+                c.setOnClickListener(click);
+                chips.addView(c);
             }
-            box.addView(r, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, row == 0 ? 0 : 10));
-        }
+        };
         paint[0].run();
+        box.addView(chips, Ui.wide(this, 0));
         LinearLayout vol = new LinearLayout(this);
         vol.setGravity(Gravity.CENTER_VERTICAL);
-        vol.addView(tv("Volume", 13f, 0xB3FFFFFF, true));
+        vol.addView(tv("Volume", 14f, soft, true));
         SeekBar bar = new SeekBar(this);
         bar.setMax(100);
         bar.setProgress(volume);
@@ -843,9 +779,8 @@ public class ZenActivity extends Activity {
     }
 
     private void buildLive() {
-        final int accent = ZenViews.accent(visual);
+        colours(visual != ZenRules.VIS_TIMER);
         root.removeAllViews();
-        root.setBackground(background(visual));
         visualTabs.clear();
 
         LinearLayout col = new LinearLayout(this);
@@ -855,12 +790,13 @@ public class ZenActivity extends Activity {
         root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(col);
 
-        col.addView(pillTag("Monk mode", accent), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        titleText = tv(slotName(st.title, st.kind), 26f, 0xFFFFFFFF, true);
+        col.addView(pillTag("Monk mode"), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        titleText = tv(slotName(st.title, st.kind), 26f, ink, false);
+        titleText.setTypeface(Ui.head());
         titleText.setGravity(Gravity.CENTER);
         titleText.setMaxLines(2);
         col.addView(titleText, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
-        subText = tv("", 14.5f, 0xB3FFFFFF, false);
+        subText = tv("", 14.5f, soft, false);
         subText.setGravity(Gravity.CENTER);
         col.addView(subText, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6));
         leftText = subText;
@@ -871,11 +807,11 @@ public class ZenActivity extends Activity {
 
         // the three pictures, and the sound
         LinearLayout seg = new LinearLayout(this);
-        seg.setBackground(shape(0x1AFFFFFF, 0x22FFFFFF, 22));
+        seg.setBackground(shape(visual == ZenRules.VIS_TIMER ? Ui.SURFACE : panel, edge, 28));
         seg.setPadding(dp(4), dp(4), dp(4), dp(4));
         for (int i = 0; i < ZenRules.VIS_NAMES.length; i++) {
             final int vis = i;
-            TextView t = tv(ZenRules.VIS_NAMES[i], 14f, 0xFFFFFFFF, true);
+            TextView t = tv(ZenRules.VIS_NAMES[i], 14f, ink, true);
             t.setGravity(Gravity.CENTER);
             t.setOnClickListener(v -> {
                 if (visual == vis) return;
@@ -887,35 +823,43 @@ public class ZenActivity extends Activity {
                 refreshLive(now());
             });
             visualTabs.add(t);
-            seg.addView(t, new LinearLayout.LayoutParams(0, dp(40), 1f));
+            seg.addView(t, new LinearLayout.LayoutParams(0, dp(48), 1f));
             boolean on = vis == visual;
-            t.setTextColor(on ? 0xFF0B1424 : 0xFFFFFFFF);
-            t.setBackground(on ? shape(accent, 0, 18) : null);
+            boolean own = visual == ZenRules.VIS_TIMER;   // in the theme the picked one has its tint; over a dark scene the light of the scene
+            t.setTextColor(on && !own ? onAccent : ink);
+            t.setBackground(on ? shape(own ? Ui.TONAL : accent, 0, 24) : null);
         }
         col.addView(seg, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
 
-        soundChip = tv("", 13.5f, 0xFFFFFFFF, true);
+        soundChip = tv("", 14f, ink, true);
         soundChip.setGravity(Gravity.CENTER);
-        soundChip.setPadding(dp(16), dp(9), dp(16), dp(9));
-        soundChip.setBackground(shape(0x14FFFFFF, 0x2AFFFFFF, 20));
+        soundChip.setMinHeight(dp(48));
+        soundChip.setPadding(dp(18), 0, dp(18), 0);
+        soundChip.setBackground(shape(panel, edge, 24));
         soundChip.setOnClickListener(v -> soundPanel.setVisibility(soundPanel.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
         col.addView(soundChip, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12));
         drawSoundChip();
         soundPanel = new LinearLayout(this);
         soundPanel.setOrientation(LinearLayout.VERTICAL);
         soundPanel.setVisibility(View.GONE);
-        soundPanel.addView(liveSoundControls(accent));
+        soundPanel.addView(soundControls());
         col.addView(soundPanel, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
 
         // no exit: what holds, and the one thing that is always open
-        TextView lock = tv(Tr.t("Locked until") + " " + clock(st.endMs) + "  ·  " + Tr.t("calls always work"), 13f, 0x99FFFFFF, false);
+        TextView lock = tv(Tr.t("Locked until") + " " + clock(st.endMs) + " \u00B7 " + Tr.t("calls always work"), 14f, soft, false);
         lock.setGravity(Gravity.CENTER);
         col.addView(lock, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
-        TextView emergency = tv("Emergency call", 13.5f, accent, true);
+        LinearLayout emergency = Kit.line(this);
         emergency.setGravity(Gravity.CENTER);
-        emergency.setPadding(dp(16), dp(10), dp(16), dp(10));
+        emergency.setMinimumHeight(dp(48));
+        emergency.setPadding(dp(20), 0, dp(20), 0);
+        int call = visual == ZenRules.VIS_TIMER ? Ui.TEAL_DARK : ink;
+        emergency.setBackground(shape(0x00FFFFFF, soft, 24));
+        emergency.addView(new Glyph(this, Glyph.CALL, call), new LinearLayout.LayoutParams(dp(18), dp(18)));
+        emergency.addView(tv("Emergency call", 15f, call, true), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+        emergency.setContentDescription(Lang.tr("Emergency call"));
         emergency.setOnClickListener(v -> emergencyCall());
-        col.addView(emergency, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 2));
+        col.addView(emergency, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12));
         hideBars();
     }
 
@@ -927,14 +871,8 @@ public class ZenActivity extends Activity {
         stage.addView(v, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
-    /** The sound choices of the running screen: the same chips and slider as before. */
-    private LinearLayout liveSoundControls(int accent) {
-        LinearLayout c = soundControls(accent);
-        return c;
-    }
-
     private void drawSoundChip() {
-        soundChip.setText("♪  " + Lang.tr(ZenRules.SND_NAMES[ZenRules.sound(soundId)]));
+        soundChip.setText("♪ " + Lang.tr(ZenRules.SND_NAMES[ZenRules.sound(soundId)]));
     }
 
     /** Called often: the words under the title, and the sound chip when it changed. */
@@ -985,64 +923,60 @@ public class ZenActivity extends Activity {
         phase = DONE;
         StatusBar.unpin(this);
         st = s;
-        final int accent = ZenViews.accent(s.visual);
+        colours(false);
         root.removeAllViews();
-        root.setBackground(background(s.visual));
         h.removeCallbacks(tick);
         sound.stop();
         ZenMute.off(this, s.prevFilter);
 
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
+        Kit.Frame f = Kit.frame(this, null, null);
+        LinearLayout col = f.body;
         col.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.setPadding(dp(24), dp(24), dp(24), dp(24));
-        root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        Insets.pad(col);
+        root.addView(f.root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        Insets.pad(f.root);
         col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
-
-        TextView tag = tv("Monk mode complete", 12f, accent, true);
-        tag.setText(tag.getText().toString().toUpperCase(java.util.Locale.ROOT));
-        tag.setLetterSpacing(0.2f);
-        col.addView(tag);
-        TextView title = tv(slotName(s.title, s.kind), 30f, 0xFFFFFFFF, true);
-        title.setGravity(Gravity.CENTER);
-        col.addView(title, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
+        col.addView(Kit.mark(this, Glyph.CHECK, Looks.STUDY, Ui.T.bg));
+        col.addView(pillTag("Monk mode complete"), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 18));
+        TextView well = Ui.display(this, "Well done.", Kit.twilight() ? 34 : 30, ink);
+        well.setGravity(Gravity.CENTER);
+        col.addView(well, Ui.wide(this, 14));
         long total = s.totalMs();
-        TextView sub = tv(clock(s.startMs) + " – " + clock(s.endMs) + "  ·  " + ZenRules.focused(Math.max(0L, total - s.awayMs)), 14.5f, 0xB3FFFFFF, false);
+        TextView sub = Ui.label(this, slotName(s.title, s.kind) + " \u00B7 " + clock(s.startMs) + " \u2013 " + clock(s.endMs) + "\n" + ZenRules.focused(Math.max(0L, total - s.awayMs)), 15, soft, false);
+        Lang.keep(sub);
         sub.setGravity(Gravity.CENTER);
-        col.addView(sub, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
+        col.addView(sub, Ui.wide(this, 6));
 
-        LinearLayout chips = new LinearLayout(this);
-        chips.addView(statChip(s.distractions + " " + Tr.t(s.distractions == 1 ? "distraction" : "distractions"), accent));
-        chips.addView(statChip(ZenRules.focusPercent(total, s.awayMs) + "% " + Tr.t("focus"), accent));
-        col.addView(chips, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 22));
+        LinearLayout chips = Kit.line(this);
+        chips.addView(statChip(Glyph.PHONE, s.distractions + " " + Tr.t(s.distractions == 1 ? "distraction" : "distractions")));
+        chips.addView(statChip(Glyph.TARGET, ZenRules.focusPercent(total, s.awayMs) + "% " + Tr.t("focus")));
+        col.addView(chips, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 18));
 
         int[] todo = s.manual() ? null : todoCounts(s);
         if (todo != null && todo[1] > 0) {
-            TextView t = tv(Tr.t("Slot to-dos completed") + ": " + todo[0] + " " + Tr.t("of") + " " + todo[1], 14f, 0xCCFFFFFF, false);
+            TextView t = tv(Tr.t("Slot to-dos completed") + ": " + todo[0] + " " + Tr.t("of") + " " + todo[1], 15f, ink, false);
             col.addView(t, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 20));
         }
         col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
 
-        TextView back = tv("Return to your day", 17f, 0xFF0B1424, true);
-        back.setGravity(Gravity.CENTER);
-        back.setBackground(shape(accent, 0, 28));
-        back.setOnClickListener(v -> returnToDay());
-        col.addView(back, lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(56), 0));
+        f.foot.setVisibility(View.VISIBLE);
+        f.foot.addView(Kit.answer(this, true, Glyph.SEND, "Return to your day", v -> returnToDay()), Ui.wide(this, 0));
         BrandMark mark = new BrandMark(this);
-        mark.setColors(accent, 0x99FFFFFF);
-        col.addView(mark, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
+        mark.setColors(Ui.MUTED, Ui.MUTED);
+        f.foot.addView(mark, Ui.wide(this, 4));
         hideBars();
     }
 
-    private TextView statChip(String text, int accent) {
-        TextView t = tv(text, 13.5f, 0xFFFFFFFF, true);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(16), dp(9), dp(16), dp(9));
-        t.setBackground(shape((accent & 0x00FFFFFF) | 0x22000000, (accent & 0x00FFFFFF) | 0x55000000, 20));
+    /** One number of the run, in an outlined chip with an icon. */
+    private View statChip(int glyph, String text) {
+        LinearLayout t = Kit.line(this);
+        t.setMinimumHeight(dp(40));
+        t.setPadding(dp(14), dp(6), dp(16), dp(6));
+        t.setBackground(shape(0x00FFFFFF, soft, 12));
+        t.addView(new Glyph(this, glyph, ink), new LinearLayout.LayoutParams(dp(18), dp(18)));
+        t.addView(tv(text, 14f, ink, true), Kit.start(this, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        p.leftMargin = dp(5);
-        p.rightMargin = dp(5);
+        p.leftMargin = dp(4);
+        p.rightMargin = dp(4);
         t.setLayoutParams(p);
         return t;
     }

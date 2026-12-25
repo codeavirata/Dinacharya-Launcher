@@ -1,7 +1,7 @@
 package app.dinacharya.wallpaper;
 
 /**
- * Decides whether the Dinacharya Minimalist Launcher wallpaper is really in place, from the facts the phone can give, and when the launcher
+ * Decides whether the Dinacharya: Focus Launcher wallpaper is really in place, from the facts the phone can give, and when the launcher
  * should ask Android to put it back. The wallpaper is part of the launcher, so it is looked at every time the home screen comes up,
  * not trusted from an old note: closing the app from App info makes Android drop the live wallpaper, and nothing is told to the app.
  * Uses no Android classes.

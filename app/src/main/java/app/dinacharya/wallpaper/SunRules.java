@@ -1,11 +1,10 @@
 package app.dinacharya.wallpaper;
 
 /**
- * The numbers of the "Sun arc" home layout of the Fluid Horizon look: a phone-use pill at the top right, the clock and the date on the left,
- * a shallow arc with a sun that travels along it from sunrise to sunset, and under it a rail with one entry for each slot of the day (the one
- * going on bright, with a small knob that says "swipe right"). The numbers are measured from the design's picture (787 wide, which is 390
- * units: one unit is about one dp) and the type sizes are the written spec's. Only rules are here, with no drawing and nothing from Android,
- * so they can be tested on their own; {@link PosterRenderer} draws with them.
+ * The numbers of the "Sun arc" home layout of the Fluid Horizon look: the whole day, from waking up to bedtime, as the path of the sun. Every
+ * slot is a part of the arc as long as it lasts, the sun stands at this minute, the time and the date are under it, and below the arc are the
+ * slot going on and what comes after it. Only rules are here, with no drawing and nothing from Android, so they can be tested on their own;
+ * {@link PosterRenderer} draws with them. The sizes are in units of a screen {@link DaySky#W} wide.
  */
 final class SunRules {
     private SunRules() {
@@ -29,102 +28,75 @@ final class SunRules {
         return style == DaySky.FLUID && oldLayout == SUN_ARC ? DaySky.FLUID_SUN : style;
     }
 
-    // ------------------------------------------------------------------ the header
-
-    /** The pill of the phone use: its top (as a share of the height of the screen), its height, its right gap, and the padding inside it. */
-    static final float PILL_TOP = 0.0807f, PILL_H = 44f, PILL_RIGHT_GAP = 24f, PILL_PAD = 13f;
-    /** The 24 hours of the pill: the gap between two, the width of a bar, and the height of the track every bar grows in. */
-    static final float BAR_STEP = 2f, BAR_W = 1.2f, BAR_TRACK = 24.7f;
-    /** The clock's and the date's baselines, as a share of the height of the screen. */
-    static final float CLOCK_BASE = 0.1429f, DATE_BASE = 0.1771f;
-
     // ------------------------------------------------------------------ the arc and the sun
 
-    /** The arc: its centre line, half of its chord, how high it rises over its ends, and where its ends are (a share of the height of the screen). */
-    static final float ARC_CX = DaySky.W / 2f, ARC_HALF = 171f, ARC_SAG = 51f, ARC_END = 0.2897f;
-    /** The sun is at the left end of the arc at 06:00 and at the right end at 18:00. */
-    static final int SUNRISE = 6 * 60, SUNSET = 18 * 60;
+    /** The arc: its middle, half of its width, and, as shares of the height of the screen, where its ends stand and how high it rises over them. */
+    static final float ARC_CX = DaySky.W / 2f, ARC_HALF = 165f, ARC_END = 0.3715f, ARC_RISE = 0.2365f, ARC_RISE_MAX = 210f;
+    /** How thick the line of the day is, the room between two slots, and the size of the sun. */
+    static final float ARC_WIDE = 9f, ARC_GAP = 1.6f, SUN_R = 12.5f;
 
-    /** The radius of the circle the arc is part of. */
-    static float radius() {
-        return (ARC_HALF * ARC_HALF + ARC_SAG * ARC_SAG) / (2f * ARC_SAG);
+    /** How high the arc rises on a screen {@code hh} high. */
+    static float rise(float hh) {
+        return Math.min(ARC_RISE_MAX, hh * ARC_RISE);
     }
 
-    /** How far along the arc the sun is, 0 (sunrise) to 1 (sunset): it waits at an end before and after. */
-    static float dayFraction(int nowMin) {
-        return DaySky.clamp((nowMin - SUNRISE) / (float) (SUNSET - SUNRISE), 0f, 1f);
+    /** How far along its day the sun is at {@code now}, 0 (waking up) to 1 (bedtime): it waits at an end before and after. */
+    static float dayFraction(int now, int wake, int bed) {
+        return bed <= wake ? 0f : DaySky.clamp((now - wake) / (float) (bed - wake), 0f, 1f);
     }
 
-    /** True while the sun is between its two ends (06:00 to 18:00); outside it the sun is drawn dimmer, waiting at an end. */
-    static boolean sunUp(int nowMin) {
-        return nowMin >= SUNRISE && nowMin <= SUNSET;
-    }
-
-    /** The angle (in radians) from straight up of the end of the arc. */
-    private static double reach() {
-        return Math.asin(ARC_HALF / radius());
+    /** True from waking up to bedtime; outside it the sun is drawn dimmer, waiting at an end. */
+    static boolean sunUp(int now, int wake, int bed) {
+        return now >= wake && now <= bed;
     }
 
     /** The x of the point at {@code t} (0 to 1) along the arc. */
     static float arcX(float t) {
-        double phi = (2.0 * t - 1.0) * reach();
-        return (float) (ARC_CX + radius() * Math.sin(phi));
+        return (float) (ARC_CX - ARC_HALF * Math.cos(Math.PI * t));
     }
 
-    /** The y of the point at {@code t} along the arc, when its ends are at {@code endY}. */
-    static float arcY(float t, float endY) {
-        double phi = (2.0 * t - 1.0) * reach();
-        return (float) (endY - radius() * (Math.cos(phi) - Math.cos(reach())));
+    /** The y of the point at {@code t} along the arc, when its ends are at {@code endY} and it rises {@code rise} over them. */
+    static float arcY(float t, float endY, float rise) {
+        return (float) (endY - rise * Math.sin(Math.PI * t));
     }
 
-    // ------------------------------------------------------------------ the rail
+    // ------------------------------------------------------------------ the day under the arc
 
-    /** The line of the rail and where the time and the name of an entry start. */
-    static final float RAIL_X = 27.2f, TEXT_X = 43.6f;
-    /** The first node is this far under the ends of the arc; a node is this far from the next one (never closer than the least). */
-    static final float FIRST_GAP = 34.7f, PITCH = 58.3f, MIN_PITCH = 36f;
-    /** The time sits 4.6 under its node's middle and the name 22.7 (the time is 13 and the name 15). */
-    static final float TIME_DROP = 4.6f, TITLE_DROP = 22.7f;
-    /** The dot of an entry and of the one going on (radius), and how much room the line leaves round them. */
-    static final float NODE_R = 3.5f, NODE_NOW_R = 6f, SEG_GAP = 3f;
-    /** The knob that says "swipe right": it starts this far after the name and is this long, and its radius. */
-    static final float KNOB_GAP = 15f, KNOB_LEN = 43f, KNOB_R = 5.5f;
-    /** The sizes of the text: the clock, the date, the pill's label and value, a time, a name. */
-    static final float CLOCK_SIZE = 62f, DATE_SIZE = 14f, PILL_LABEL = 11f, PILL_VALUE = 15f, TIME_SIZE = 13f, TITLE_SIZE = 15f;
+    /** Where the names of the ends of the arc are written under it, and where the day begins. */
+    static final float ENDS_DROP = 24f, DAY_DROP = 42f;
+    /** The card of the slot going on: its height, the room under it, and what its lines of to-dos and phone use add to it. */
+    static final float CARD_H = 96f, CARD_GAP = 8f, LINES_PAD = 10f;
+    /** A row: as high as this when there is room, and never less than that. */
+    static final float ROW = 47f, MIN_ROW = 38f;
+    /** How many slots are shown after the one going on, at most. */
+    static final int AHEAD = 6;
 
-    /** The distance between two nodes when {@code count} entries share {@code avail} (from the first node to the last one). */
-    static float pitch(int count, float avail) {
-        if (count <= 1) return PITCH;
-        return DaySky.clamp(avail / (count - 1), MIN_PITCH, PITCH);
+    static float cardH(int lines) {
+        return CARD_H + (lines > 0 ? lines * FluidRules.LINE + LINES_PAD : 0f) + CARD_GAP;
     }
 
-    /** How many entries fit in {@code avail} (from the first node to the last one) at the least distance. */
-    static int maxRows(float avail) {
-        return Math.max(1, (int) Math.floor(Math.max(0f, avail) / MIN_PITCH) + 1);
+    /** What the card (or none) and {@code rows} rows need. */
+    static float need(boolean card, int lines, int rows, float row) {
+        return (card ? cardH(lines) : 0f) + rows * row;
     }
 
     /**
-     * Which of {@code n} slots are shown when only {@code max} fit: the finished ones from long ago go first, then the ones late in the day
-     * (just before the last one when {@code keepLast}, which is the night), and the slot before the one going on ({@code focus}) and the
-     * ones after it stay as long as they can. The numbers come back in the order of the day.
+     * What is shown in {@code avail}: {rows, lines}. The rows go first, down to two, then the lines of the card, and the last rows only when even
+     * the bare card needs their room.
      */
-    static int[] visible(int n, int focus, boolean keepLast, int max) {
-        java.util.ArrayList<Integer> rows = new java.util.ArrayList<>();
-        for (int i = 0; i < n; i++) rows.add(i);
-        final int limit = Math.max(1, max);
-        while (rows.size() > limit) {
-            if (rows.get(0) < focus - 1) {
-                rows.remove(0);
-                continue;
-            }
-            int last = rows.size() - 1;
-            int drop = keepLast && rows.size() > 2 ? last - 1 : last;
-            if (drop >= 0 && rows.get(drop) > focus) rows.remove(drop);
-            else if (rows.get(0) < focus) rows.remove(0);
-            else rows.remove(last);
+    static int[] fit(float avail, boolean card, int lines, int rows) {
+        rows = Math.min(rows, card ? AHEAD : AHEAD + 1);
+        while (need(card, lines, rows, MIN_ROW) > avail) {
+            if (rows > 2) rows--;
+            else if (lines > 0) lines--;
+            else if (rows > (card ? 0 : 1)) rows--;
+            else break;
         }
-        int[] out = new int[rows.size()];
-        for (int i = 0; i < out.length; i++) out[i] = rows.get(i);
-        return out;
+        return new int[]{rows, lines};
+    }
+
+    /** The height of a row when {@code rows} of them share what the card leaves. */
+    static float row(float avail, boolean card, int lines, int rows) {
+        return rows <= 0 ? ROW : DaySky.clamp((avail - need(card, lines, 0, 0f)) / rows, MIN_ROW, ROW);
     }
 }

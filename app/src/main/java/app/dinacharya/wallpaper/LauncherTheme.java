@@ -1,46 +1,44 @@
 package app.dinacharya.wallpaper;
 
 import android.content.Context;
-import android.content.res.Configuration;
 
-/** The colours of the list of all apps, the pause screen and the dialogs (Auto, Dark or Light). The home screen is the day poster. */
+/** The colours of the list of all apps, the lock and pause screens and the dialogs over the home screen: those of the theme in use. */
 final class LauncherTheme {
     /** True when the screen is dark (so its text is light and the dialogs are dark). */
     final boolean dark;
+    /** The theme it belongs to (one of {@link Looks}), and all its colours. */
+    final int design;
+    final Looks.Tok tok;
     final int bg;
     final int text;
     final int muted;
     final int accent;
 
-    private LauncherTheme(boolean dark, int bg, int text, int muted, int accent) {
+    private LauncherTheme(int design, boolean dark) {
+        this.design = design;
         this.dark = dark;
-        this.bg = bg;
-        this.text = text;
-        this.muted = muted;
-        this.accent = accent;
+        tok = Looks.tok(design, dark);
+        bg = tok.bg;
+        text = tok.ink;
+        muted = tok.muted;
+        accent = tok.accent;
     }
 
     static LauncherTheme of(Context c, LauncherConfig cfg) {
-        int t = cfg.theme;
-        if (t == LauncherConfig.THEME_AUTO) {
-            boolean night = (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                    == Configuration.UI_MODE_NIGHT_YES;
-            t = night ? LauncherConfig.THEME_DARK : LauncherConfig.THEME_LIGHT;
-        }
-        boolean fluid = false;
-        try {
-            fluid = DaySky.isFluid(DayBackground.effective(c));
-        } catch (RuntimeException ignored) {
-            // the usual colours
-        }
-        if (fluid) {   // Fluid Horizon: midnight teal with a teal accent, or dawn mist with a deep teal one
-            return t == LauncherConfig.THEME_DARK ? new LauncherTheme(true, 0xFF081014, 0xFFF1F5F9, 0xFF94A3B8, 0xFF2DD4BF)
-                    : new LauncherTheme(false, 0xFFEDF3F5, 0xFF111827, 0xFF6B7280, 0xFF0F766E);
-        }
-        if (t == LauncherConfig.THEME_DARK) {
-            return new LauncherTheme(true, 0xFF0C0C0F, 0xFFF3F3F1, 0xFFA3A3A8, 0xFFFFC66B);
-        }
-        return new LauncherTheme(false, 0xFFF6F6F4, 0xFF111111, 0xFF666666, 0xFF111111);
+        // Auto follows the light or dark of the app; Dark and Light are the choice made for the list of apps and the pause screen alone
+        int pick = pick(c, cfg);
+        boolean dark = pick == LauncherConfig.THEME_DARK || pick != LauncherConfig.THEME_LIGHT && LookStore.dark(c);
+        return new LauncherTheme(LookStore.design(c), dark);
+    }
+
+    /** Set once the person has chosen the colours of the list themselves. */
+    static final String PREF_PICKED = "list_theme_picked";
+
+    /** Auto, Dark or Light. Dark is what every phone began with; under a home screen that goes with the theme it counts as Auto until it is chosen. */
+    static int pick(Context c, LauncherConfig cfg) {
+        if (cfg == null) return LauncherConfig.THEME_AUTO;
+        if (cfg.theme == LauncherConfig.THEME_DARK && DayBackground.effective(c) == DaySky.THEME && !Store.prefs(c).getBoolean(PREF_PICKED, false)) return LauncherConfig.THEME_AUTO;
+        return cfg.theme;
     }
 
     /** The background colour with the given opacity (0 to 255), for the see-through screens over the poster. */
@@ -50,6 +48,6 @@ final class LauncherTheme {
 
     /** The dialog theme to use so dialogs match the screen. */
     int dialog() {
-        return dark ? R.style.GlassDialogNight : R.style.GlassDialogDay;
+        return Ui.dialogTheme(design, dark);
     }
 }

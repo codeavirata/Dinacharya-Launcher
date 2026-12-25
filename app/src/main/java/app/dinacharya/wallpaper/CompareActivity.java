@@ -2,10 +2,9 @@ package app.dinacharya.wallpaper;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.List;
@@ -19,22 +18,23 @@ public class CompareActivity extends LangActivity {
     /** Set when this is the last step of the first-run tour, so that closing it opens the dashboard. */
     static final String EXTRA_FIRST_RUN = TourActivity.EXTRA_FIRST_RUN;
 
-    private LinearLayout body;
+    private LinearLayout body, foot;
     private int openGroup = -1;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {   // newer phones do not call onBackPressed for the back gesture
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::close);
+        }
         if (b != null) openGroup = b.getInt("open", -1);
-        ScrollView sv = new ScrollView(this);
-        sv.setFillViewport(true);
-        body = new LinearLayout(this);
-        body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 24));
-        sv.addView(body, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        Insets.pad(sv);
-        setContentView(sv);
+        Kit.Frame f = Kit.frame(this, "Compare Free and Pro", this::close);
+        body = f.body;
+        foot = f.foot;
+        foot.setVisibility(View.VISIBLE);
+        Insets.pad(f.root);
+        setContentView(f.root);
         Pro.get(this).start();
         render();
     }
@@ -74,101 +74,74 @@ public class CompareActivity extends LangActivity {
             body.removeAllViews();
             final Pro p = Pro.get(this);
             final boolean owned = p.owned();
-            body.addView(Ui.eyebrow(this, "Dinacharya"));
-            body.addView(Ui.label(this, "Free and Pro", 28, Ui.INK, true), Ui.wide(this, 4));
-            TextView sub = Ui.label(this, "Everything the app does, side by side. Open a group to see what each one gives.", 15, Ui.MUTED, false);
-            sub.setLineSpacing(Ui.dp(this, 2), 1f);
-            body.addView(sub, Ui.wide(this, 6));
+            foot.removeAllViews();
+            TextView sub = Ui.label(this, "Everything the app does, Free and Pro side by side.", 15, Ui.MUTED, false);
+            sub.setPaddingRelative(Ui.dp(this, 4), 0, 0, 0);
+            body.addView(sub, Ui.wide(this, 0));
 
-            // the two columns, named
-            LinearLayout heads = new LinearLayout(this);
-            heads.setOrientation(LinearLayout.HORIZONTAL);
-            heads.addView(head("Free", "Your whole day, and today's report", false), column());
-            heads.addView(head("Pro", owned ? "You have Pro. Thank you!" : "Everything, and no ads", true), columnRight());
-            body.addView(heads, Ui.wide(this, 18));
+            // the groups in one list, one open at a time
+            final LinearLayout list = Kit.column(this);
+            final List<PlanTable.Group> groups = PlanTable.groups();
+            for (int i = 0; i < groups.size(); i++) list.addView(group(groups.get(i), i), Ui.wide(this, 0));
+            Kit.dressRows(list);
+            body.addView(list, Ui.wide(this, 14));
 
-            // the groups, one open at a time
-            final Accordion acc = new Accordion();
-            List<PlanTable.Group> groups = PlanTable.groups();
-            for (PlanTable.Group g : groups) {
-                Expander.Part part = Expander.card(this, body, "", g.name, g.summary, null, false);
-                acc.add(part);
-                fillGroup(part.body, g);
-            }
-            acc.onChanged(() -> openGroup = acc.open());
-            acc.show(openGroup);
-
-            // the way to Pro
-            LinearLayout card = Ui.section(this, body, owned ? "Pro" : "Try it, or keep it", owned ? "You have Pro" : "Try Pro free for a day");
             if (owned) {
-                card.addView(small("Everything in this list is open for you, and there are no ads."), Ui.wide(this, 6));
+                body.addView(small("Everything in this list is open for you, and there are no ads."), Ui.wide(this, 14));
             } else {
+                LinearLayout card = Kit.card(this);
+                card.addView(Ui.label(this, "Try Pro free for a day", 17, Ui.INK, true), Ui.wide(this, 0));
                 card.addView(small("Watch " + VideoProgress.NEED + " short videos and everything in Pro is open for 24 hours. Nothing is charged. "
-                        + "When the day is up, what you set up with it goes back to the free version."), Ui.wide(this, 6));
+                        + "When the day is up, what you set up with it goes back to the free version."), Ui.wide(this, 4));
                 ProPrompt.addOffer(this, card, 12, this::render);
-                card.addView(Ui.button(this, "See Pro plans", true, v -> ProPrompt.open(this)), Ui.wide(this, 10));
+                body.addView(card, Ui.wide(this, 14));
+                foot.addView(Kit.answer(this, true, -1, "See Pro", v -> ProPrompt.open(this)), Ui.wide(this, 0));
             }
-            body.addView(Ui.button(this, getIntent().getBooleanExtra(EXTRA_FIRST_RUN, false) ? "Done" : "Close", false, v -> close()),
-                    Ui.wide(this, 16));
+            if (getIntent().getBooleanExtra(EXTRA_FIRST_RUN, false)) foot.addView(Kit.link(this, "Done", v -> close()), Ui.wide(this, 2));
+            foot.setVisibility(foot.getChildCount() == 0 ? View.GONE : View.VISIBLE);
         } catch (RuntimeException e) {
             CrashLog.note(this, "free and pro screen", e);
         }
     }
 
-    private LinearLayout.LayoutParams column() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-        lp.rightMargin = Ui.dp(this, 5);
-        return lp;
-    }
-
-    private LinearLayout.LayoutParams columnRight() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-        lp.leftMargin = Ui.dp(this, 5);
-        return lp;
-    }
-
-    /** The heading of one column: its name large, and one line under it. Pro is the filled one. */
-    private LinearLayout head(String name, String line, boolean pro) {
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
-        c.setBackground(pro ? Ui.accent(this, 22) : Ui.box(this, Ui.SURFACE, Ui.LINE, 22));
-        c.addView(Ui.label(this, name, 24, pro ? Ui.onAccent() : Ui.INK, true));
-        TextView t = Ui.label(this, line, 13, pro ? (Ui.onAccent() & 0x00FFFFFF) | 0xE6000000 : Ui.MUTED, false);
-        t.setLineSpacing(Ui.dp(this, 2), 1f);
-        c.addView(t, Ui.wide(this, 4));
-        return c;
-    }
-
-    /** The rows of one group: the feature, and under it what Free gives next to what Pro gives. */
-    private void fillGroup(LinearLayout into, PlanTable.Group g) {
+    /** One group: its name and what it says in short; a tap opens its rows under it and closes the one that was open. */
+    private View group(PlanTable.Group g, final int at) {
+        final boolean open = at == openGroup;
+        LinearLayout box = Kit.column(this);
+        Glyph turn = new Glyph(this, Glyph.CHEVRON_DOWN, open ? Ui.TEAL_DARK : Ui.MUTED);
+        turn.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
+        if (open) turn.setRotation(180f);
+        LinearLayout head = Kit.row(this, null, g.name, g.summary, turn);
+        head.setContentDescription(Lang.tr(g.name) + ", " + Lang.tr(g.summary) + ", " + Lang.tr(open ? "expanded" : "collapsed"));
+        box.addView(head, Ui.wide(this, 0));
+        box.setOnClickListener(v -> {
+            openGroup = open ? -1 : at;
+            render();
+        });
+        if (!open) return box;
+        LinearLayout in = Kit.column(this);
+        int side = Ui.dp(this, Kit.sunrise() ? 0 : Kit.clean() ? 16 : 18);
+        in.setPadding(side, 0, side, Ui.dp(this, 16));
         for (int i = 0; i < g.rows.size(); i++) {
             PlanTable.Row r = g.rows.get(i);
-            TextView what = Ui.label(this, r.what, 14, Ui.INK, true);
-            what.setLineSpacing(Ui.dp(this, 2), 1f);
-            into.addView(what, Ui.wide(this, i == 0 ? 4 : 14));
-            LinearLayout cells = new LinearLayout(this);
-            cells.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            l.rightMargin = Ui.dp(this, 4);
-            LinearLayout.LayoutParams rt = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            rt.leftMargin = Ui.dp(this, 4);
-            cells.addView(cell(r.free, false, r.inFree()), l);
-            cells.addView(cell(r.pro, true, true), rt);
-            into.addView(cells, Ui.wide(this, 6));
+            in.addView(Ui.label(this, r.what, 15, Ui.INK, true), Ui.wide(this, i == 0 ? 4 : 16));
+            LinearLayout cells = Kit.line(this);
+            cells.setGravity(android.view.Gravity.TOP);
+            cells.addView(cell("Free", r.free, r.inFree()), Kit.grow());
+            cells.addView(cell("Pro", r.pro, true), Kit.grow());
+            in.addView(cells, Ui.wide(this, 4));
         }
+        box.addView(in, Ui.wide(this, 0));
+        return box;
     }
 
-    /** One cell: a tick and the words, on a soft ground (tonal for Pro). A thing the plan does not have is muted, with no tick. */
-    private TextView cell(String text, boolean pro, boolean has) {
-        TextView t = Ui.label(this, has ? "✓  " + Lang.tr(text) : text, 13, has ? (pro ? Ui.TEAL_DARK : Ui.INK) : Ui.MUTED, has);
-        if (has) Lang.keep(t);   // the tick and the words are put together here, already in the language
-        t.setGravity(Gravity.CENTER_VERTICAL);
-        t.setMinHeight(Ui.dp(this, 40));
-        t.setLineSpacing(Ui.dp(this, 2), 1f);
-        t.setPadding(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 12), Ui.dp(this, 8));
-        t.setBackground(Ui.box(this, pro ? Ui.TONAL : Ui.SOFT, 0, 12));
-        return t;
+    /** What one plan gives for a feature, in words under the name of the plan: nothing depends on a colour or a tick. */
+    private View cell(String plan, String text, boolean has) {
+        LinearLayout c = Kit.column(this);
+        c.setPaddingRelative(0, 0, Ui.dp(this, 12), 0);
+        c.addView(Ui.label(this, plan, 13, "Pro".equals(plan) ? Ui.TEAL_DARK : Ui.MUTED, true), Ui.wide(this, 0));
+        c.addView(Ui.label(this, text, 15, has ? Ui.INK : Ui.MUTED, false), Ui.wide(this, 1));
+        return c;
     }
 
     private TextView small(String s) {

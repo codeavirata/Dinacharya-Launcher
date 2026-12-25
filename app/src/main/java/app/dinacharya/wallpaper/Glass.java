@@ -59,45 +59,33 @@ final class Glass {
     /** The fill of a main pill (white on graphite, black on white; warm paper or charcoal in Fluid Horizon). */
     static int MAIN = 0xFFFFFFFF;
 
-    /** Sets the colours for the dark (Graphite & Amber) or the light (White & Black) look. {@link Ui#mode} calls it. */
+    /** Sets the colours from the theme in use. {@link Ui#mode} calls it. */
     static void paint(boolean dark) {
-        if (dark) {
-            NAVY = 0xFF17171B; DEEP = 0xFF222227; WHITE = 0xFFFFFFFF; SOFT = 0xE6FFFFFF; MUTE = 0xB3FFFFFF; FAINT = 0x73FFFFFF;
-            FILL = 0x1FFFFFFF; FILL_HI = 0x33FFFFFF; EDGE = 0x33FFFFFF; GREEN = 0xFFFFC66B; AMBER = 0xFFFFC66B;
-            RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xCCFFFFFF; SCRIM = 0xB3050508;
-            PANEL_TOP = 0xFA2A2A31; PANEL_BOT = 0xFA131317; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x55FFC66B; MAIN = 0xFFFFFFFF;
-        } else {
-            NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F1EF; WHITE = 0xFF111111; SOFT = 0xE6111111; MUTE = 0xA6111111; FAINT = 0x66111111;
-            FILL = 0x0F000000; FILL_HI = 0x1F000000; EDGE = 0x1F000000; GREEN = 0xFF111111; AMBER = 0xFFA86F00;
-            RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xCC111111; SCRIM = 0x66000000;
-            PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF1F1EF; GRIP = 0x33000000; HIGHLIGHT = 0x33000000;
-            MAIN = 0xFF111111;
-            if (Ui.lemon) {
-                MAIN = 0xFF0E0E10;
-                NAVY = 0xFFFFFFFF; DEEP = 0xFFF6F6F7; WHITE = 0xFF0E0E10; SOFT = 0xE60E0E10; MUTE = 0xFF7B7B82; FAINT = 0xFF9A9AA1;
-                FILL = 0xFFF3F3F5; FILL_HI = 0xFFF5F27E; EDGE = 0xFFECECEF; GREEN = 0xFF0E0E10; AMBER = 0xFFA86F00;
-                RIPPLE = 0x1F000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0E0E10; SCRIM = 0x59000000;
-                PANEL_TOP = 0xFFFFFFFF; PANEL_BOT = 0xFFFFFFFF; GRIP = 0x33000000; HIGHLIGHT = 0x80F5F27E;
-            }
-        }
-        if (Ui.fluid) {   // Fluid Horizon: teal is the accent, the picked answer has a teal ring, the main pill is warm paper or charcoal
-            if (dark) {
-                NAVY = 0xFF111827; DEEP = 0xFF1E2328; WHITE = 0xFFF1F5F9; SOFT = 0xE6F1F5F9; MUTE = 0xFF94A3B8; FAINT = 0xFF64748B;
-                FILL = 0xFF1E2328; FILL_HI = 0xFF262D33; EDGE = 0x26FFFFFF; GREEN = 0xFF2DD4BF; AMBER = 0xFFF59E0B;
-                RIPPLE = 0x33FFFFFF; RIPPLE_MAIN = 0x33000000; PICKED_EDGE = 0xFF2DD4BF; SCRIM = 0xB3050A0C;
-                PANEL_TOP = 0xFA181C20; PANEL_BOT = 0xFA0F1215; GRIP = 0x4DFFFFFF; HIGHLIGHT = 0x552DD4BF; MAIN = 0xFFEAE7DF;
-            } else {
-                NAVY = 0xFFFFFFFF; DEEP = 0xFFF1F3F5; WHITE = 0xFF111827; SOFT = 0xE6111827; MUTE = 0xFF6B7280; FAINT = 0xFF9CA3AF;
-                FILL = 0xFFF1F3F5; FILL_HI = 0xFFE6F4F1; EDGE = 0xFFE5E7EB; GREEN = 0xFF0F766E; AMBER = 0xFFB45309;
-                RIPPLE = 0x22000000; RIPPLE_MAIN = 0x33FFFFFF; PICKED_EDGE = 0xFF0F766E; SCRIM = 0x66000000;
-                PANEL_TOP = 0xFAFFFFFF; PANEL_BOT = 0xFAF7F8FA; GRIP = 0x33000000; HIGHLIGHT = 0x330F766E; MAIN = 0xFF111827;
-            }
-        }
+        Looks.Tok k = Ui.T;
+        int panel = Ui.look == Looks.TWILIGHT ? DaySky.mix(k.bg, k.surface, 0.3f) : k.surface;
+        NAVY = k.onFill;
+        MAIN = k.fill;
+        DEEP = k.tonal;
+        WHITE = k.ink;
+        SOFT = k.ink;
+        MUTE = k.muted;
+        FAINT = DaySky.mix(k.muted, panel, 0.25f);
+        FILL = DaySky.mix(panel, k.tonal, 0.42f);
+        FILL_HI = k.tonal;
+        EDGE = k.edge;
+        GREEN = k.accent;
+        AMBER = k.amber;
+        RIPPLE = DaySky.alpha(k.ink, 0.14f);
+        RIPPLE_MAIN = DaySky.alpha(k.onFill, 0.24f);
+        PICKED_EDGE = k.accent;
+        SCRIM = dark ? 0xB3000000 : 0x7A000000;
+        PANEL_TOP = panel;
+        PANEL_BOT = panel;
+        GRIP = DaySky.alpha(k.ink, 0.3f);
+        HIGHLIGHT = DaySky.alpha(k.accent, 0.3f);
     }
 
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-    private static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
-    private static final Typeface BOLD = Typeface.create("sans-serif-medium", Typeface.BOLD);
 
     private Glass() {
     }
@@ -113,7 +101,7 @@ final class Glass {
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
-        if (medium) t.setTypeface(MEDIUM);
+        t.setTypeface(Ui.words(medium));
         t.setIncludeFontPadding(false);
         t.setFontFeatureSettings("tnum");   // digits of one width: a clock, a countdown or a percentage does not jitter as it changes
         return t;
@@ -122,14 +110,19 @@ final class Glass {
     /** Big light numbers and titles. */
     static TextView display(Context c, String s, float sp, int color) {
         TextView t = text(c, s, sp, color, false);
-        t.setTypeface(!Ui.night && Ui.lemon ? BOLD : LIGHT);
+        t.setTypeface(Ui.head());
+        return t;
+    }
+
+    /** The title of a sheet or a dialog: in the typeface of the theme, like the titles of the pages it opens over. */
+    static TextView heading(Context c, String s) {
+        TextView t = text(c, s, 24, WHITE, false);
+        t.setTypeface(Ui.head());
         return t;
     }
 
     static TextView eyebrow(Context c, String s, int color) {
-        TextView t = text(c, s.toUpperCase(java.util.Locale.ROOT), 11, color, true);
-        t.setLetterSpacing(0.16f);
-        return t;
+        return text(c, s, 14, color, true);   // a quiet heading in plain sentence case
     }
 
     // ------------------------------------------------------------------ shapes
@@ -160,26 +153,12 @@ final class Glass {
      * White words sit on both (the card is built with the dark colours, see {@link #paint}).
      */
     static GradientDrawable hero(Context c, boolean night, float radiusDp) {
-        if (Ui.modern) return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // Fluid Horizon: a quiet card with a hairline
-        if (!night && Ui.lemon) return shape(c, 0xFFF5F27E, 0, radiusDp);   // Lemon & Black: the card of the running slot is lemon
-        if (!night) return ground(c, false, radiusDp);
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0x38FFFFFF, 0x14FFFFFF});
-        g.setCornerRadius(dp(c, radiusDp));
-        g.setStroke(Math.max(1, dp(c, 1)), 0x40FFFFFF);
-        return g;
-    }
-
-    /** True when the screens should look like night: the routine's theme says so, or it is automatic and the phone is in dark mode. */
-    static boolean night(Routine r) {
-        if (r == null) return true;
-        if (r.theme == Routine.THEME_NIGHT) return true;
-        if (r.theme == Routine.THEME_LIGHT) return false;
-        return Ui.systemNight();
+        return shape(c, Ui.SURFACE, Ui.EDGE, radiusDp);   // a quiet card with a hairline
     }
 
     // ------------------------------------------------------------------ buttons
 
-    private static TextView pill(Context c, String s, int textColor, int fill, int stroke, int ripple, float heightDp, float sp, View.OnClickListener click) {
+    static TextView pill(Context c, String s, int textColor, int fill, int stroke, int ripple, float heightDp, float sp, View.OnClickListener click) {
         TextView t = text(c, s, sp, textColor, true);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(dp(c, heightDp));
@@ -189,31 +168,37 @@ final class Glass {
         t.setFocusable(true);
         t.setContentDescription(s);
         t.setOnClickListener(click);
+        Ui.springy(t);
         return t;
     }
 
     /** A main answer: filled white with dark words. */
     static TextView main(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, Ui.modern ? 50 : 54, Ui.modern ? 15 : 16, click);
+        return pill(c, s, NAVY, MAIN, 0, RIPPLE_MAIN, 56, 16, click);
+    }
+
+    /** A main answer, or ({@code first} false) one of the others, with an icon before its words. */
+    static TextView answer(Context c, boolean first, int glyph, String s, View.OnClickListener click) {
+        return Kit.words(c, glyph, s, first ? MAIN : Ui.TONAL, first ? NAVY : Ui.INK, 0, click);
     }
 
     /** The other main answer, and the secondary ones that matter: glass with white words. */
     static TextView glass(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, Ui.modern ? 46 : 54, Ui.modern ? 15 : 16, click);
+        return pill(c, s, WHITE, FILL, EDGE, RIPPLE, 52, 15, click);
     }
 
-    /** A secondary answer: a smaller glass pill. */
+    /** A secondary answer: a glass pill as wide as its words, and as easy to hit as the others. */
     static TextView chip(Context c, String s, View.OnClickListener click) {
-        return pill(c, s, SOFT, FILL, EDGE, RIPPLE, 38, 13.5f, click);
+        return pill(c, s, SOFT, FILL, EDGE, RIPPLE, 48, 14, click);
     }
 
     /** The quietest answer: plain words (Cancel, Back). */
     static TextView quiet(Context c, String s, View.OnClickListener click) {
         TextView t = text(c, s, 15, MUTE, true);
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(dp(c, 44));
+        t.setMinHeight(dp(c, 48));
         t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
-        t.setBackground(press(c, 0, 0, 22, RIPPLE));
+        t.setBackground(press(c, 0, 0, 24, RIPPLE));
         t.setClickable(true);
         t.setFocusable(true);
         t.setContentDescription(s);
@@ -243,8 +228,8 @@ final class Glass {
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
         for (int i = 0; i < views.length; i++) {
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) p.leftMargin = dp(c, gapDp);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);   // all as tall as the tallest
+            if (i > 0) p.setMarginStart(dp(c, gapDp));
             r.addView(views[i], p);
         }
         return r;
@@ -252,11 +237,17 @@ final class Glass {
 
     /** Chips that wrap onto another line when they do not fit. */
     static final class Flow extends ViewGroup {
-        private final int gapPx;
+        private final int gapPx, lineGap;
 
         Flow(Context c, float gapDp) {
+            this(c, gapDp, gapDp);
+        }
+
+        /** {@code lineDp}: the room between two lines, where it is not that between two chips. */
+        Flow(Context c, float gapDp, float lineDp) {
             super(c);
             gapPx = dp(c, gapDp);
+            lineGap = dp(c, lineDp);
         }
 
         @Override
@@ -273,7 +264,7 @@ final class Glass {
                 int w = v.getMeasuredWidth();
                 if (x > 0 && x + w > maxW) {
                     x = 0;
-                    y += rowH + gapPx;
+                    y += rowH + lineGap;
                     rowH = 0;
                 }
                 x += w + gapPx;
@@ -296,10 +287,11 @@ final class Glass {
                 int w = v.getMeasuredWidth();
                 if (x > 0 && x + w > maxW) {
                     x = 0;
-                    y += rowH + gapPx;
+                    y += rowH + lineGap;
                     rowH = 0;
                 }
-                v.layout(getPaddingLeft() + x, getPaddingTop() + y, getPaddingLeft() + x + w, getPaddingTop() + y + v.getMeasuredHeight());
+                int from = getLayoutDirection() == LAYOUT_DIRECTION_RTL ? getPaddingLeft() + maxW - x - w : getPaddingLeft() + x;   // from the right in Arabic
+                v.layout(from, getPaddingTop() + y, from + w, getPaddingTop() + y + v.getMeasuredHeight());
                 x += w + gapPx;
                 rowH = Math.max(rowH, v.getMeasuredHeight());
             }
@@ -471,8 +463,8 @@ final class Glass {
         final int pad = dp(c, 3);
         track.addView(knob, new FrameLayout.LayoutParams(h - 2 * pad, h - 2 * pad, Gravity.CENTER_VERTICAL));
         final Runnable paint = () -> {
-            track.setBackground(shape(c, state[0] ? GREEN : FILL_HI, 0, 15));
-            knob.setBackground(shape(c, state[0] ? NAVY : 0xFFFFFFFF, 0, 15));
+            track.setBackground(shape(c, state[0] ? GREEN : 0, state[0] ? 0 : MUTE, 15));   // off is an outline, never a pale blank
+            knob.setBackground(shape(c, state[0] ? NAVY : MUTE, 0, 15));
             knob.animate().translationX(state[0] ? w - h + pad : pad).setDuration(140).start();
         };
         track.setClickable(true);
@@ -582,7 +574,7 @@ final class Glass {
                 final int k = i;
                 TextView t = text(c, names[i], 14.5f, SOFT, true);
                 t.setGravity(Gravity.CENTER);
-                t.setMinHeight(dp(c, 42));
+                t.setMinHeight(dp(c, 44));
                 t.setClickable(true);
                 t.setFocusable(true);
                 t.setContentDescription(names[i]);
@@ -602,7 +594,7 @@ final class Glass {
             for (int i = 0; i < items.size(); i++) {
                 TextView t = items.get(i);
                 boolean on = i == index;
-                t.setBackground(press(c, on ? WHITE : 0, 0, 22, RIPPLE));
+                t.setBackground(press(c, on ? MAIN : 0, 0, 22, RIPPLE));
                 t.setTextColor(on ? NAVY : SOFT);
             }
             if (notify && pick != null) pick.picked(index);
@@ -644,9 +636,9 @@ final class Glass {
                 final int k = i;
                 TextView t = text(c, names.get(i), 14, SOFT, true);
                 t.setGravity(Gravity.CENTER);
-                t.setMinHeight(dp(c, 38));
+                t.setSingleLine(true);   // before the height: it takes a height set earlier away
+                t.setMinHeight(dp(c, 44));
                 t.setPadding(dp(c, 16), 0, dp(c, 16), 0);
-                t.setSingleLine(true);
                 t.setClickable(true);
                 t.setFocusable(true);
                 t.setContentDescription(names.get(i));
@@ -666,7 +658,7 @@ final class Glass {
                 boolean on = k == i;
                 TextView t = chips.get(k);
                 t.setTextColor(on ? NAVY : SOFT);
-                t.setBackground(press(c, on ? WHITE : FILL, on ? 0 : EDGE, 19, RIPPLE));
+                t.setBackground(press(c, on ? MAIN : FILL, on ? 0 : EDGE, 22, RIPPLE));
             }
         }
 
@@ -693,9 +685,9 @@ final class Glass {
             List<String> names = new ArrayList<>();
             for (int k = 0; k < Routine.SLEEP; k++) names.add(Routine.KIND_NAMES[k]);
             kind = curKind >= 0 && curKind < Routine.SLEEP ? curKind : Routine.TASK;
-            view.addView(eyebrow(c, "Category", FAINT));
+            view.addView(eyebrow(c, "Category", MUTE));
             view.addView(kinds.view, wide(c, 8));
-            view.addView(eyebrow(c, "Activity type", FAINT), wide(c, 16));
+            view.addView(eyebrow(c, "Activity type", MUTE), wide(c, 16));
             view.addView(subs.view, wide(c, 8));
             kinds.set(names, kind, i -> {
                 kind = i;
@@ -806,6 +798,7 @@ final class Glass {
         private final View scrim;
         private final LinearLayout panel;
         private final LinearLayout content;
+        private final LinearLayout head;
         private final TextView title;
         private final TextView sub;
         private boolean shown;
@@ -827,16 +820,15 @@ final class Glass {
 
             panel = new LinearLayout(act);
             panel.setOrientation(LinearLayout.VERTICAL);
-            float r = dp(act, 30);
+            float r = dp(act, 32);
             GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{PANEL_TOP, PANEL_BOT});
             bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-            bg.setStroke(Math.max(1, dp(act, 1)), EDGE);
             panel.setBackground(bg);
             panel.setClickable(true);
 
             View grab = new View(act);
             grab.setBackground(shape(act, GRIP, 0, 2));
-            LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(act, 38), dp(act, 4));
+            LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(act, 34), dp(act, 4));
             gp.gravity = Gravity.CENTER_HORIZONTAL;
             gp.topMargin = dp(act, 10);
             panel.addView(grab, gp);
@@ -847,11 +839,13 @@ final class Glass {
             content = new LinearLayout(act);
             content.setOrientation(LinearLayout.VERTICAL);
             content.setPadding(dp(act, 22), dp(act, 14), dp(act, 22), dp(act, 22));
-            title = display(act, titleText, 27, WHITE);
+            title = heading(act, titleText);
             sub = text(act, subText == null ? "" : subText, 14, MUTE, false);
             sub.setLineSpacing(dp(act, 2), 1f);
-            content.addView(title);
-            content.addView(sub, wide(act, 8));
+            head = Kit.line(act);   // the icon of what is asked, and the title beside it
+            head.addView(title, Kit.grow());
+            content.addView(head, wide(act, 0));
+            content.addView(sub, wide(act, 10));
             sub.setVisibility(subText == null || subText.isEmpty() ? View.GONE : View.VISIBLE);
             body = new LinearLayout(act);
             body.setOrientation(LinearLayout.VERTICAL);
@@ -861,6 +855,14 @@ final class Glass {
             FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
             overlay.addView(panel, pp);
             Insets.watch(overlay, (l, t, rr, b) -> panel.setPadding(l, 0, rr, b));
+        }
+
+        /** The icon that stands before the title. */
+        Sheet icon(int glyph) {
+            View b = Kit.badge(act, glyph, 1);
+            ((LinearLayout.LayoutParams) b.getLayoutParams()).setMarginEnd(dp(act, 14));
+            head.addView(b, 0);
+            return this;
         }
 
         Sheet cancelable(boolean yes) {

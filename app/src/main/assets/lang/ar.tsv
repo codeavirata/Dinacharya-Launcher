@@ -58,9 +58,9 @@ No battery limits	بلا قيود على البطارية
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	يمنع الهاتف من وضع التطبيق في السكون. اضبط البطارية على «غير مقيّد» في صفحة معلومات التطبيق.
 Allow background activity	السماح بالنشاط في الخلفية
 Some phones stop apps unless you allow this in their own settings.	بعض الهواتف توقف التطبيقات ما لم تسمح بذلك في إعداداتها الخاصة.
-Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	ابحث عن Dinacharya Minimalist Launcher واسمح بالتشغيل التلقائي أو النشاط في الخلفية.
+Find Dinacharya: Focus Launcher and allow auto-start or background activity.	ابحث عن Dinacharya: Focus Launcher واسمح بالتشغيل التلقائي أو النشاط في الخلفية.
 Open Battery, and choose Unrestricted or Allow background activity.	افتح «البطارية» واختر «غير مقيّد» أو «السماح بالنشاط في الخلفية».
-Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya Minimalist Launcher، ثم البطارية
+Open Settings, Apps, Dinacharya: Focus Launcher, Battery	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya: Focus Launcher، ثم البطارية
 Alarms	المنبّهات
 Rings when a slot of your day starts	يرن عندما تبدأ إحدى فترات يومك
 Missed alarms	منبّهات فائتة
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	يحتوي ملف النسخة ا�
 The backup file has too many entries.	ملف النسخة الاحتياطية يحتوي على إدخالات كثيرة جدًا.
 The backup file is too large.	ملف النسخة الاحتياطية كبير جدًا.
 The backup file is damaged.	ملف النسخة الاحتياطية تالف.
-This is not a Dinacharya Minimalist Launcher backup.	هذه ليست نسخة احتياطية من Dinacharya Minimalist Launcher.
+This is not a Dinacharya backup.	هذه ليست نسخة احتياطية من Dinacharya.
 This backup was made by a newer version of the app. Update the app first.	أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من التطبيق. حدّث التطبيق أولًا.
 The backup has no readable routine.	لا تحتوي النسخة الاحتياطية على روتين يمكن قراءته.
 Could not make a folder for the backup.	تعذّر إنشاء مجلد للنسخة الاحتياطية.
@@ -175,11 +175,11 @@ Only when I tap “Back up”	فقط عندما أضغط «نسخ احتياطي
 Daily	يوميًا
 Weekly	أسبوعيًا
 Monthly	شهريًا
-Let Dinacharya Minimalist Launcher run in the background	السماح لـ Dinacharya Minimalist Launcher بالعمل في الخلفية
-So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	كي لا تتأخر المنبّهات أبدًا، اضبط استهلاك البطارية لـ Dinacharya Minimalist Launcher على «غير مقيّد» (تسميه بعض الهواتف «بدون تحسين» أو «بلا قيود»).\n\n1. المس «فتح معلومات التطبيق» أدناه.\n2. المس «البطارية» (أو «استخدام بطارية التطبيق»).\n3. اختر «غير مقيّد».\n\nتُخفي قائمة البطارية العامة في Android تطبيق Dinacharya Minimalist Launcher إلى أن تغيّر عامل التصفية إلى «جميع التطبيقات».
+Let Dinacharya run in the background	السماح لـ Dinacharya بالعمل في الخلفية
+So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	كي لا تتأخر المنبّهات أبدًا، اضبط استهلاك البطارية لـ Dinacharya: Focus Launcher على «غير مقيّد» (تسميه بعض الهواتف «بدون تحسين» أو «بلا قيود»).\n\n1. المس «فتح معلومات التطبيق» أدناه.\n2. المس «البطارية» (أو «استخدام بطارية التطبيق»).\n3. اختر «غير مقيّد».\n\nتُخفي قائمة البطارية العامة في Android تطبيق Dinacharya: Focus Launcher إلى أن تغيّر عامل التصفية إلى «جميع التطبيقات».
 Open app info	فتح معلومات التطبيق
 Battery list	قائمة البطارية
-Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	غيّر عامل التصفية إلى «جميع التطبيقات»، ثم ابحث عن Dinacharya Minimalist Launcher.
+Switch the filter to All apps, then find Dinacharya: Focus Launcher.	غيّر عامل التصفية إلى «جميع التطبيقات»، ثم ابحث عن Dinacharya: Focus Launcher.
 Not signed in to Google.	لم يتم تسجيل الدخول إلى Google.
 Could not reach Google Drive{1}	تعذّر الوصول إلى Google Drive{1}
 Backup failed: {1}	فشل النسخ الاحتياطي: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	لا يسم�
 Test alarm set	تم ضبط المنبّه التجريبي
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	يرن بعد 10 ثوانٍ. لتجربته كما سيكون فعلًا، اضغط زر التشغيل الآن لقفل الهاتف.{1}
 Could not open that screen	تعذّر فتح تلك الشاشة
-Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya Minimalist Launcher، ثم المنبّهات والتذكيرات
-Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya Minimalist Launcher، ثم الإشعارات
-Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya Minimalist Launcher، واسمح بالإشعارات بملء الشاشة
+Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya: Focus Launcher، ثم المنبّهات والتذكيرات
+Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya: Focus Launcher، ثم الإشعارات
+Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya: Focus Launcher، واسمح بالإشعارات بملء الشاشة
 Choose Alerting, and allow pop-up on screen.	اختر «تنبيه» واسمح بالنافذة المنبثقة على الشاشة.
 Alarms are off, so nothing is set in Android.	المنبّهات متوقفة، لذا لم يُضبط شيء في Android.
 Set in Android for {1}	تم ضبطه في Android على {1}
@@ -388,7 +388,7 @@ Go back	رجوع
 Open anyway	فتح على أي حال
 Opening the lock screen…	جارٍ فتح شاشة القفل…
 This lock is strict. There is no way past it until it ends.	هذا القفل صارم. لا سبيل لتجاوزه حتى ينتهي.
-To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	لكسر هذا القفل، افتح التطبيق من الشاشة الرئيسية لـ Dinacharya Minimalist Launcher.
+To break this lock, open the app from the Dinacharya home screen.	لكسر هذا القفل، افتح التطبيق من الشاشة الرئيسية لـ Dinacharya.
 You can open it in {1} s	يمكنك فتحه بعد {1} ث
 You can open it now.	يمكنك فتحه الآن.
 Your home screen	شاشتك الرئيسية
@@ -422,14 +422,14 @@ Every slot has its alarm off.	جرس كل فترة متوقف.
 Test	اختبار
 Tip: allow background use so alarms are never late. Tap to open.	نصيحة: اسمح بالاستخدام في الخلفية كي لا تتأخر المنبّهات أبدًا. المس للفتح.
 Today's goals	أهداف اليوم
-Dinacharya Minimalist Launcher closed unexpectedly last time	أُغلق Dinacharya Minimalist Launcher بشكل غير متوقع في المرة الماضية
+Dinacharya closed unexpectedly last time	أُغلق Dinacharya بشكل غير متوقع في المرة الماضية
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	نعتذر عن ذلك. المس «نسخ التفاصيل» وأرسلها إلى المطوّر ليتم إصلاح المشكلة.
 Copy details	نسخ التفاصيل
 Dismiss	تجاهل
 Dinacharya problem report	تقرير مشكلة Dinacharya
 Details copied	تم نسخ التفاصيل
-Dinacharya Minimalist Launcher is not your home app any more	لم يعد Dinacharya Minimalist Launcher تطبيق الشاشة الرئيسية لديك
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	يفتح زر الصفحة الرئيسية الآن مشغّلًا آخر. يحدث هذا بعد تحديث أو إعادة تثبيت، أو عند اختيار تطبيق رئيسي آخر. هل تريد جعل Dinacharya Minimalist Launcher تطبيق شاشتك الرئيسية مجددًا؟
+Dinacharya is not your home app any more	لم يعد Dinacharya تطبيق الشاشة الرئيسية لديك
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya your home app again?	يفتح زر الصفحة الرئيسية الآن مشغّلًا آخر. يحدث هذا بعد تحديث أو إعادة تثبيت، أو عند اختيار تطبيق رئيسي آخر. هل تريد جعل Dinacharya تطبيق شاشتك الرئيسية مجددًا؟
 Make it my home app	اجعله تطبيق شاشتي الرئيسية
 Stop asking	لا تسأل مرة أخرى
 Open Settings, then Apps, Default apps, Home app	افتح الإعدادات، ثم التطبيقات، ثم التطبيقات الافتراضية، ثم تطبيق الشاشة الرئيسية
@@ -473,7 +473,7 @@ Could not open the app info.	تعذّر فتح معلومات التطبيق.
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	تعذّر تشغيل الشاشة الرئيسية.\nتطبيقاتك بخير. حاول مرة أخرى، أو اختر تطبيقًا رئيسيًا آخر.
 Try again	حاول مرة أخرى
 Change home app	تغيير التطبيق الرئيسي
-Open Dinacharya Minimalist Launcher	فتح Dinacharya Minimalist Launcher
+Open Dinacharya	فتح Dinacharya
 Auto	تلقائي
 Dark	داكن
 Light	فاتح
@@ -487,12 +487,12 @@ Nothing	لا شيء
 Change	تغيير
 Home app	التطبيق الرئيسي
 A calmer home screen	شاشة رئيسية أكثر هدوءًا
-Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher هو تطبيق شاشتك الرئيسية
+Dinacharya is your home app	Dinacharya هو تطبيق شاشتك الرئيسية
 Not your home app yet	ليس تطبيق شاشتك الرئيسية بعد
 Pressing Home shows this screen.	عند الضغط على زر الرئيسية تظهر هذه الشاشة.
 Press Try it to look first.	اضغط «جرّب» لتلقي نظرة أولًا.
 Set	تعيين
-The Dinacharya Minimalist Launcher wallpaper is on	خلفية Dinacharya Minimalist Launcher مفعّلة
+The Dinacharya wallpaper is on	خلفية Dinacharya مفعّلة
 Only the lock screen has it	شاشة القفل فقط لديها الخلفية
 Wallpaper not in place yet	الخلفية ليست في مكانها بعد
 Your day shows on the home screen, lock screen and recent apps.	يظهر يومك على الشاشة الرئيسية وشاشة القفل والتطبيقات الأخيرة.
@@ -543,7 +543,7 @@ Lock apps for a time	قفل التطبيقات لفترة
 Add a locked group	إضافة مجموعة مقفلة
 More than one lock	أكثر من قفل واحد
 Hold locks and pauses everywhere	إبقاء الأقفال والإيقاف المؤقت في كل مكان
-Lets Dinacharya Minimalist Launcher see which app is in front	يتيح لـ Dinacharya Minimalist Launcher معرفة التطبيق الظاهر في المقدمة
+Lets Dinacharya see which app is in front	يتيح لـ Dinacharya معرفة التطبيق الظاهر في المقدمة
 Display over other apps	العرض فوق التطبيقات الأخرى
 Lets the lock screen appear over an app	يتيح لشاشة القفل الظهور فوق التطبيق
 Hidden apps	التطبيقات المخفية
@@ -583,7 +583,7 @@ Home	الرئيسية
 Routine	الروتين
 You’re all set	كل شيء جاهز
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	اضغط زر الرئيسية لترى يومك. كل ما عدا ذلك هنا في لوحة التحكم: روتينك والرؤى والنسخ الاحتياطي والإعدادات.
-One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	خطوة أخيرة: اجعل Dinacharya Minimalist Launcher تطبيق شاشتك الرئيسية، ليكون يومك هو ما تراه عند الضغط على زر الرئيسية. كل ما عدا ذلك هنا في لوحة التحكم: روتينك والرؤى والنسخ الاحتياطي والإعدادات.
+One more step: make Dinacharya your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	خطوة أخيرة: اجعل Dinacharya تطبيق شاشتك الرئيسية، ليكون يومك هو ما تراه عند الضغط على زر الرئيسية. كل ما عدا ذلك هنا في لوحة التحكم: روتينك والرؤى والنسخ الاحتياطي والإعدادات.
 Stay here	البقاء هنا
 Go to my home screen	الذهاب إلى شاشتي الرئيسية
 Your video pass has ended	انتهت تصريح الفيديو الخاص بك
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	معطّل أو «إعداد مقيَّ�
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	يمنع الهاتف من وضع التطبيق في السكون. اضبط البطارية على «غير مقيّد» في صفحة معلومات التطبيق.
 Open Android’s battery list	فتح قائمة بطارية Android
 Your phone's maker stops apps in the background unless you allow it.	تُوقف الشركة المصنّعة لهاتفك التطبيقات في الخلفية ما لم تسمح بذلك.
-Make Dinacharya Minimalist Launcher your home app	اجعل Dinacharya Minimalist Launcher تطبيق شاشتك الرئيسية
+Make Dinacharya your home app	اجعل Dinacharya تطبيق شاشتك الرئيسية
 Pressing Home shows your day.	الضغط على زر الرئيسية يعرض يومك.
-Put the Dinacharya Minimalist Launcher wallpaper in place	تثبيت خلفية Dinacharya Minimalist Launcher
+Put the Dinacharya wallpaper in place	تثبيت خلفية Dinacharya
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	شاشة القفل فقط لديها الخلفية. في معاينة Android، اختر الشاشة الرئيسية (أو كلتيهما).
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	يعرض يومك على شاشة القفل وفي التطبيقات الأخيرة. يطلب منك Android التأكيد مرة واحدة.
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	أُغلقت شاشة تسجيل الدخول في Google بدون حساب. إذا لم تغلقها بنفسك، فإن Google لا يقبل هذا التطبيق بعد. المس «فحص الإعداد» لمقارنة هذا التطبيق بإعدادات Google Cloud لديك.
@@ -764,7 +764,7 @@ That report is no longer on the phone	ذلك التقرير لم يعد على �
 In your Google Drive backup.	في نسختك الاحتياطية على Google Drive.
 Goes into your Google Drive backup next time it runs.	سيدخل في نسختك الاحتياطية على Google Drive في المرة القادمة التي تعمل فيها.
 Tip: sign in under Backup to keep every day in your Google Drive.	نصيحة: سجّل الدخول من النسخ الاحتياطي للاحتفاظ بكل يوم في Google Drive.
-Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	أُنشئ على هاتفك بواسطة Dinacharya Minimalist Launcher  ·  صفحة {1} من {2}
+Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	أُنشئ على هاتفك بواسطة Dinacharya: Focus Launcher  ·  صفحة {1} من {2}
 Time by activity type, so far	الوقت حسب نوع النشاط، حتى الآن
 Time by activity type	الوقت حسب نوع النشاط
 Suggestions for tomorrow	اقتراحات لغدٍ
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	يحتاج إلى انتباه: {1}
 Days with a score of 70 or more: {1} of {2}.	أيام بدرجة 70 أو أكثر: {1} من {2}.
 Habits appear after a few answered days.	تظهر العادات بعد بضعة أيام تمت الإجابة فيها.
 Suggestions	اقتراحات
-Open Settings, Apps, Dinacharya Minimalist Launcher	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya Minimalist Launcher
+Open Settings, Apps, Dinacharya: Focus Launcher	افتح الإعدادات، ثم التطبيقات، ثم Dinacharya: Focus Launcher
 Android is holding this setting back	Android يحجب هذا الإعداد
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	يقفل Android بعض المفاتيح لتطبيق ثُبّت من ملف بدلًا من Google Play. هذا فتح يتم لمرة واحدة:\n\n1. المس «فتح معلومات التطبيق» أدناه.\n2. المس قائمة ⋮ في أعلى اليمين.\n3. اختر «السماح بالإعدادات المقيّدة» وأكّد برمز PIN أو بصمتك.\n4. ارجع وفعّل «الوصول إلى الاستخدام».\n\nإذا لم تعرض ⋮ هذا الخيار بعد، فجرّب أولًا تفعيل «الوصول إلى الاستخدام» مرة واحدة: عندها يعرضه Android.
 Teal	أزرق مخضر
@@ -1009,7 +1009,7 @@ Space at bottom	مساحة في الأسفل
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	أضف مساحة في الأعلى إذا كانت شاشة القفل تعرض ساعة كبيرة، ومساحة في الأسفل لشريط التطبيقات.
 The {1} colours	ألوان {1}
 Phone use is read on this phone only. Nothing is sent anywhere.	يُقرأ وقت الشاشة على هذا الهاتف فقط. لا يُرسَل شيء إلى أي مكان.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	لعرض وقت الشاشة، يحتاج Android إلى موافقتك. المس الزر، وابحث عن Dinacharya Minimalist Launcher في القائمة وفعّله.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	لعرض وقت الشاشة، يحتاج Android إلى موافقتك. المس الزر، وابحث عن Dinacharya: Focus Launcher في القائمة وفعّله.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	شكرًا لدعمك التطبيق.
 This phone	هذا الهاتف
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	سؤال المنبّه، وعلى 
 Rings at the exact minute a slot starts.	يرن في الدقيقة المحددة التي تبدأ فيها الفترة.
 Keeps alarms and backups on time on phones that stop apps.	يُبقي المنبّهات والنسخ الاحتياطية في موعدها على الهواتف التي توقف التطبيقات.
 {1} Not allowed yet.	{1} غير مسموح به بعد.
-Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	افتح إعدادات الهاتف، ثم التطبيقات، ثم Dinacharya Minimalist Launcher
+Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	افتح إعدادات الهاتف، ثم التطبيقات، ثم Dinacharya: Focus Launcher
 Help	المساعدة
 Quick guide	دليل سريع
-Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher هو شاشتك الرئيسية: بلا تطبيقات عليها، فقط يومك، مع إبراز الفترة التي أنت فيها. المس يومك لفتح لوحة التحكم، واسحب لأعلى لكل التطبيقات، ولأسفل للإشعارات، واضغط مطولًا للإعدادات. تجد الباقي في الإعدادات > الشاشة الرئيسية، ويعرض لك «ابدأ الجولة» كل شيء.
+Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya هو شاشتك الرئيسية: بلا تطبيقات عليها، فقط يومك، مع إبراز الفترة التي أنت فيها. المس يومك لفتح لوحة التحكم، واسحب لأعلى لكل التطبيقات، ولأسفل للإشعارات، واضغط مطولًا للإعدادات. تجد الباقي في الإعدادات > الشاشة الرئيسية، ويعرض لك «ابدأ الجولة» كل شيء.
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	اختر وقت البداية؛ وتتبعه كل فترة. اسحب ≡ لنقل فترة، واسحب لليسار للحذف، ولليمين لإضافة فترة أسفلها. المس ⋮ على فترة للملاحظات والتكرار وغير ذلك.
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	في تبويب الروتين، أضف روتينًا آخر والمس الأيام التي يُستخدم فيها. تتبع المنبّهات والشاشة الرئيسية والتقارير الروتين الصحيح كل يوم.
 Weekdays and weekends	أيام الأسبوع وعطلات نهاية الأسبوع
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	مجاني، وPro إن أردت المزيد
 Your day is the wallpaper	يومك هو الخلفية
 Last check	الفحص الأخير
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	بلا أيقونات وبلا فوضى. شاشتك الرئيسية كلها هي يومك: الوقت والتاريخ وكل فترة، مع إبراز الفترة التي أنت فيها.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	كل التطبيقات، في قائمة بسيطة فوق ضبابية ناعمة ليومك. اكتب للبحث. مرّر على شريط الحروف من الألف إلى الياء للقفز إلى حرف. اضغط مطولًا على تطبيق لإضافة إيقاف مؤقت أو إخفائه أو فتح معلوماته. Dinacharya Minimalist Launcher في القائمة أيضًا: المسه لفتح لوحة التحكم.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	كل التطبيقات، في قائمة بسيطة فوق ضبابية ناعمة ليومك. اكتب للبحث. مرّر على شريط الحروف من الألف إلى الياء للقفز إلى حرف. اضغط مطولًا على تطبيق لإضافة إيقاف مؤقت أو إخفائه أو فتح معلوماته. Dinacharya: Focus Launcher في القائمة أيضًا: المسه لفتح لوحة التحكم.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	المس يومك لفتح لوحة التحكم. اسحب لأسفل للإشعارات. اسحب لليسار للكاميرا ولليمين للهاتف: يمكنك تغيير كليهما إلى أي تطبيق. اضغط مطولًا في أي مكان للإعدادات.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	حدّد وقت استيقاظك وقسّم اليوم إلى فترات: دراسة، راحة، وجبات وغيرها. احتفظ بروتين لأيام الأسبوع وبغيره لعطلات نهاية الأسبوع أو أيام الامتحان. افتح لوحة التحكم لتعديلها.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	يمكن لكل فترة أن ترن عند بدئها وتسأل سؤالًا واحدًا: هل تتابع أم تغيّر الخطة؟ وعند وقت النوم تسأل متى ذهبت إلى النوم، وإذا احتجت إلى مزيد من الوقت تخبرك بما يكلّفه ذلك من نومك. يظهر السؤال من تلقاء نفسه، ومرة أخرى عندما توقظ الهاتف أو تعود إلى الشاشة الرئيسية.
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	أغلق التطبيقات التي تلتهم وقتك في الساعات التي تختارها: كل يوم أو في بعض الأيام، أو للساعة القادمة فقط. يظهر التطبيق المقفل رماديًا في القائمة، وتعرض شاشة القفل متى يُفتح مجددًا. يمكنك كسر القفل بانتظار نصف دقيقة وكتابة جملة. مجانًا: قفل تطبيقين. Pro: مجموعات تطبيقات، وأي عدد من الأقفال، وأقفال صارمة لا يمكن كسرها. اضبط ذلك في إعدادات الشاشة الرئيسية.
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	درجة لكل يوم، ووقت الهاتف حسب الساعة وحسب التطبيق، وأهداف مع سلاسل التزام، واقتراحات واضحة. اليوم وآخر ثلاثة أيام مجانية، ويمكن حفظ كل منها بصيغة PDF. يضيف Pro كل يوم محفوظ وعرض الأسبوع.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	سجّل الدخول عبر Google للنسخ الاحتياطي إلى مساحة خاصة في Drive الخاص بك، والاستعادة على هاتف جديد. تحتوي النسخة على إعدادات الشاشة الرئيسية وروتينك وتقاريرك.
-The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	تعرض خلفية Dinacharya Minimalist Launcher الحية الوقت والتاريخ وكل فترة من يومك، مع إبراز الفترة التي أنت فيها، وتُحدّث نفسها تلقائيًا. تأتي مع الشاشة الرئيسية: يطلب Dinacharya Minimalist Launcher من Android تثبيتها وتؤكد مرة واحدة، فتظهر أيضًا على شاشة القفل وفي التطبيقات الأخيرة.
+The Dinacharya live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	تعرض خلفية Dinacharya الحية الوقت والتاريخ وكل فترة من يومك، مع إبراز الفترة التي أنت فيها، وتُحدّث نفسها تلقائيًا. تأتي مع الشاشة الرئيسية: يطلب Dinacharya من Android تثبيتها وتؤكد مرة واحدة، فتظهر أيضًا على شاشة القفل وفي التطبيقات الأخيرة.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	كل ما ينقص الإعداد مذكور هنا. يمكنك تخطيه الآن والعودة إليه من الإعدادات.
 Skip	تخطَّ
 Next	التالي
@@ -1190,7 +1190,7 @@ Stop here	التوقف هنا
 It could not be opened. Please try again.	تعذّر الفتح. حاول مرة أخرى.
 Thank you for watching.\n{1}	شكرًا على المشاهدة.\n{1}
 This phone has no live wallpaper screen	لا توجد في هذا الهاتف شاشة للخلفيات الحية
-Welcome to Dinacharya Minimalist Launcher	مرحبًا بك في Dinacharya Minimalist Launcher
+Welcome to Dinacharya	مرحبًا بك في Dinacharya
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	شاشة رئيسية هادئة مصنوعة من روتينك اليومي: يومك كله، مباشرة، بلا شيء آخر عليها. منبّهات تسأل، وإيقاف مؤقت أو قفل للتطبيقات التي تشدّك بعيدًا، وتقرير عن كيف مرّ كل يوم.
 Get started	ابدأ
 It takes about a minute. Every step can be skipped.	يستغرق نحو دقيقة. يمكن تخطي كل خطوة.
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	أو شاهد مقاطع فيديو قصيرة لفتح بعضها لفترة: فيديو واحد يفتح واحدة فقط ليوم، وفيديوهان لمدة 3 أيام، وثلاثة فيديوهات المجموعة كلها التي تنتمي إليها.
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	المس «شاهد مقاطع الفيديو» أينما رأيت «جزء من Pro»، أو في شاشة Pro.
 What you set up with it goes back to the free version when the time is up.	ما أعددتَه بها يعود إلى النسخة المجانية عند انتهاء الوقت.
-Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	يقرأ Dinacharya Minimalist Launcher أي التطبيقات استخدمتَ ولكم من الوقت، ليتمكن من عرض وقت هاتفك في الشاشة الرئيسية وفي تقاريرك، وليحسب دقائق أي حد يومي لتطبيق تضعه في الشاشة الرئيسية.
+Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	يقرأ Dinacharya أي التطبيقات استخدمتَ ولكم من الوقت، ليتمكن من عرض وقت هاتفك في الشاشة الرئيسية وفي تقاريرك، وليحسب دقائق أي حد يومي لتطبيق تضعه في الشاشة الرئيسية.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	يُقرأ على هذا الهاتف فقط. لا يُرسل إلى المطوّر ولا إلى أي أحد. إذا فعّلتَ النسخ الاحتياطي على Google Drive، تذهب تقاريرك المحفوظة (ومنها أسماء التطبيقات الأكثر استخدامًا) إلى مساحتك الخاصة في Drive الخاص بك، ولا تذهب إلى أي مكان آخر.
-Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	بعد ذلك تُفتح إعدادات Android. ابحث عن Dinacharya Minimalist Launcher في القائمة وفعّله. يمكنك إيقافه من هناك في أي وقت.
+Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	بعد ذلك تُفتح إعدادات Android. ابحث عن Dinacharya: Focus Launcher في القائمة وفعّله. يمكنك إيقافه من هناك في أي وقت.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	إذا ظهر المفتاح باهتًا («إعداد مقيّد»)، فالمس «باهت؟» لإلغاء القفل لمرة واحدة.
 {1} is open now.	{1} مفتوح الآن.
 Watch one more video to keep {1} open for 3 days.	شاهد فيديو واحدًا آخر لإبقاء {1} مفتوحًا 3 أيام.
@@ -1588,7 +1588,6 @@ This evening, {1}	هذا المساء، {1}
 Take the rest of today off?	أخذ بقية اليوم إجازة؟
 Take it off	خذ إجازة
 Could not take the rest of today off	تعذّر جعل اليوم إجازة
-Your day is off, so no alarm will ring until you plan it again. Plan it now, later, or leave it?	يومك إجازة، فلن يرنّ أي منبّه حتى تخطّط له مرة أخرى. هل تخطّط له الآن أم لاحقًا أم تتركه؟
 In 1 hour	بعد ساعة واحدة
 Ask me again	اسألني مرة أخرى
 “{1}” was to end at {2}. Finish it now, and “{3}” starts early. It still ends at {4}, so it gets the time that was left.	كان «{1}» سينتهي عند {2}. أنهِه الآن، فيبدأ «{3}» مبكرًا. وما زال ينتهي عند {4}، فيحصل على الوقت المتبقي.
@@ -2027,18 +2026,18 @@ An app can still be opened from Recents or App info.	لا يزال بالإمك�
 Allow what Android asks for, and a lock holds wherever the app is opened from.	اسمح بما يطلبه Android فيسري القفل أيًّا كان مكان فتح التطبيق.
 Hold them everywhere	اجعلها تسري في كل مكان
 Allow display over other apps?	السماح بالعرض فوق التطبيقات الأخرى؟
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	لكي يسري القفل عند فتح تطبيق من الأخيرة أو معلومات التطبيق أو إشعار، يعرض Dinacharya Minimalist Launcher شاشة القفل الخاصة به أمام ذلك التطبيق.
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app.	لكي يسري القفل عند فتح تطبيق من الأخيرة أو معلومات التطبيق أو إشعار، يعرض Dinacharya شاشة القفل الخاصة به أمام ذلك التطبيق.
 Android asks you to allow this.	يطلب منك Android السماح بذلك.
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	لكي يسري القفل عند فتح تطبيق من الأخيرة أو معلومات التطبيق أو إشعار، يحتاج أيضًا إلى معرفة أي تطبيق في المقدمة.
 Only the name of that app is compared with your own list of locked apps.	يُقارَن اسم ذلك التطبيق فقط بقائمتك الخاصة من التطبيقات المقفلة.
 Nothing is saved or sent.	لا يُحفظ شيء ولا يُرسل.
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	القفل الذي يعمل فقط عندما تفتح تطبيقًا من هذه الشاشة الرئيسية سهل التحايل عليه: افتح التطبيق من الأخيرة أو من معلومات التطبيق بدلًا من ذلك.
-With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	عند تفعيل القفل القوي، يُبقي Dinacharya Minimalist Launcher أيضًا مقفلًا التطبيق الذي يُفتح من الأخيرة أو معلومات التطبيق أو إشعار أو أداة أو تطبيق شاشة رئيسية آخر، والتطبيق المفتوح أصلًا عند بدء القفل.
+With the strong lock on, Dinacharya also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	عند تفعيل القفل القوي، يُبقي Dinacharya أيضًا مقفلًا التطبيق الذي يُفتح من الأخيرة أو معلومات التطبيق أو إشعار أو أداة أو تطبيق شاشة رئيسية آخر، والتطبيق المفتوح أصلًا عند بدء القفل.
 It starts by itself as soon as something is locked or paused.	يبدأ من تلقاء نفسه بمجرد قفل شيء أو إيقافه مؤقتًا.
 The phone, Settings, the keyboard and system screens are never blocked.	لا تُحظر أبدًا شاشة الهاتف والإعدادات ولوحة المفاتيح وشاشات النظام.
 It shows a small notification while it runs.	يعرض إشعارًا صغيرًا أثناء عمله.
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	ينظر فقط إلى اسم التطبيق في المقدمة، على هذا الهاتف، ولا يحتفظ بشيء ولا يرسل شيئًا.
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	إذا كان هاتفك يوقف التطبيقات في الخلفية لتوفير البطارية وتوقف القفل عن السريان، فاسمح لـ Dinacharya Minimalist Launcher بالعمل في الخلفية من إعدادات بطارية الهاتف.
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya to run in the background in the phone's battery settings.	إذا كان هاتفك يوقف التطبيقات في الخلفية لتوفير البطارية وتوقف القفل عن السريان، فاسمح لـ Dinacharya بالعمل في الخلفية من إعدادات بطارية الهاتف.
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	القفل القوي مفعّل، فيُبقي القفل مقفلًا أيضًا التطبيق الذي يُفتح من الأخيرة أو معلومات التطبيق أو إشعار أو أداة أو تطبيق شاشة رئيسية آخر، والتطبيق المفتوح عند بدء القفل.
 For now a lock holds only when you open an app from this home screen.	في الوقت الحالي يسري القفل فقط عندما تفتح تطبيقًا من هذه الشاشة الرئيسية.
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	اسمح بالأمرين في بطاقة القفل القوي أدناه فيُبقي أيضًا مقفلًا التطبيق الذي يُفتح من الأخيرة أو معلومات التطبيق أو إشعار أو أداة أو تطبيق شاشة رئيسية آخر، والتطبيق المفتوح عند بدء القفل.
@@ -2111,7 +2110,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	تسري �
 Holds only when a slot of the types you pick is going on inside the hours you set.	تسري فقط عندما تسري فترة من الأنواع التي تختارها داخل الساعات التي تحددها.
 Holds at the hours you set, whatever you are doing.	تسري في الساعات التي تحددها، مهما كنتَ تفعل.
 A break, a slot you took off and the time between slots do not count.	الاستراحة والفترة التي أخذتَها إجازة والوقت بين الفترات لا تُحتسب.
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	للصمت التام أو لاستخدام «عدم الإزعاج»، يحتاج Android إلى إذنك لتغييره. لا يستخدمه Dinacharya Minimalist Launcher إلا لهذا ولا يقرأ إشعاراتك أبدًا. وإلى أن تسمح به، يهتزّ الهاتف فقط.
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	للصمت التام أو لاستخدام «عدم الإزعاج»، يحتاج Android إلى إذنك لتغييره. لا يستخدمه Dinacharya إلا لهذا ولا يقرأ إشعاراتك أبدًا. وإلى أن تسمح به، يهتزّ الهاتف فقط.
 During	أثناء
 or	أو
 library mode	وضع المكتبة
@@ -2342,7 +2341,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	منبّه قيد التشغيل
 Dinacharya is not your home app	Dinacharya ليس تطبيق شاشتك الرئيسية
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	يفتح زر الشاشة الرئيسية الآن مشغّلًا آخر. يحدث هذا بعد تحديث، أو في بعض الهواتف عند إغلاق التطبيق من معلومات التطبيق (فرض الإيقاف). لمسة واحدة تعيد Dinacharya.
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	يفتح زر الشاشة الرئيسية الآن مشغّلًا آخر. يحدث هذا بعد تحديث أو إعادة تثبيت، أو عند اختيار تطبيق شاشة رئيسية آخر، أو في بعض الهواتف عند إغلاق التطبيق من معلومات التطبيق (فرض الإيقاف). هل تريد جعل Dinacharya Minimalist Launcher تطبيق شاشتك الرئيسية مجددًا؟
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya your home app again?	يفتح زر الشاشة الرئيسية الآن مشغّلًا آخر. يحدث هذا بعد تحديث أو إعادة تثبيت، أو عند اختيار تطبيق شاشة رئيسية آخر، أو في بعض الهواتف عند إغلاق التطبيق من معلومات التطبيق (فرض الإيقاف). هل تريد جعل Dinacharya تطبيق شاشتك الرئيسية مجددًا؟
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	في بعض الهواتف، يعيد إغلاق التطبيق من معلومات التطبيق (فرض الإيقاف) زر الشاشة الرئيسية إلى مشغّل الهاتف نفسه. افتح Dinacharya من أيقونته والمس «تعيين» لإعادته.
 +5 min	+5 د
 Stop	إيقاف
@@ -2441,7 +2440,7 @@ Free Pro days left: {1}	أيام Pro المجانية المتبقية: {1}
 Could not reach the invite server. Please try again later.	تعذّر الوصول إلى خادم الدعوات. حاول مرة أخرى لاحقًا.
 That did not work. Please try again.	لم ينجح ذلك. حاول مرة أخرى.
 A friend joined: you earned {1} free Pro days	انضمّ صديق: ربحت {1} أيام Pro مجانية
-I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	أخطط يومي باستخدام Dinacharya Minimalist Launcher. نزّله واستخدم رمزي {1} لتحصل على 7 أيام Pro مجانية: {2}
+I plan my day with Dinacharya. Get it and use my code {1} for 7 days of free Pro: {2}	أخطط يومي باستخدام Dinacharya. نزّله واستخدم رمزي {1} لتحصل على 7 أيام Pro مجانية: {2}
 Share your code. You and your friend get free Pro days	شارك رمزك. تحصل أنت وصديقك على أيام Pro مجانية
 Start from a template	ابدأ من قالب
 Share this routine	شارك هذا الروتين
@@ -2452,7 +2451,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	استخدمه
 This routine could not be shared	تعذّرت مشاركة هذا الروتين
 Copy a shared routine message (or your routine from the web app) first	انسخ أولًا رسالة روتين مشاركة (أو روتينك من تطبيق الويب)
-My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	روتيني اليومي «{1}» على Dinacharya Minimalist Launcher.\nلاستخدامه: انسخ هذه الرسالة كاملة، ثم افتح Dinacharya > الروتين > المزيد من الأدوات > لصق روتين.\n\n{2}\n\nنزّل التطبيق: {3}
+My daily routine “{1}” on Dinacharya.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	روتيني اليومي «{1}» على Dinacharya.\nلاستخدامه: انسخ هذه الرسالة كاملة، ثم افتح Dinacharya > الروتين > المزيد من الأدوات > لصق روتين.\n\n{2}\n\nنزّل التطبيق: {3}
 MY DAY	يومي
 Plan your day. Free on Google Play.	خطّط يومك. مجاني على Google Play.
 + {1} more	+ {1} أخرى
@@ -2739,3 +2738,928 @@ Check now	تحقق الآن
 Updates come from Google Play on this phone	التحديثات تأتي من Google Play على هذا الهاتف
 You have the latest version	لديك أحدث إصدار
 Update ready. The app restarts to finish it.	التحديث جاهز. سيُعاد تشغيل التطبيق لإكماله.
+Your style	أسلوبك
+How do you want to use Dinacharya?	كيف تريد استخدام Dinacharya؟
+Pick one. You can switch any time in Settings, and nothing is deleted when you do.	اختر واحدًا. يمكنك التبديل في أي وقت من الإعدادات، ولا يُحذف شيء عند ذلك.
+Simple	بسيط
+A calm wallpaper and a quiet home screen.	خلفية هادئة وشاشة رئيسية هادئة.
+Calm wallpapers, free	خلفيات هادئة، مجانًا
+No schedule, no alarms, no reports	بلا جدول، بلا منبّهات، بلا تقارير
+Your day in slots, with alarms that ask.	يومك في فترات، مع منبّهات تسأل.
+Your whole day, live on the home screen	يومك كله، مباشرة على الشاشة الرئيسية
+Alarms that ask what you are doing	منبّهات تسأل عمّا تفعله
+A report on how each day went	تقرير عن كيف مرّ كل يوم
+Every alarm starts off. Nothing rings until you switch it on.	كل منبّه يبدأ مطفأً. لن يرنّ شيء حتى تشغّله.
+Choose a style	اختر أسلوبًا
+Choose a calm wallpaper	اختر خلفية هادئة
+You can change it any time in Settings.	يمكنك تغييرها في أي وقت من الإعدادات.
+Use this wallpaper	استخدم هذه الخلفية
+Wallpaper changed	تم تغيير الخلفية
+Downloading…	جارٍ التنزيل…
+Could not download it. Check your connection and try again.	تعذّر التنزيل. تحقق من اتصالك وحاول مرة أخرى.
+Looking for more wallpapers…	جارٍ البحث عن مزيد من الخلفيات…
+More wallpapers need a connection. These work without one.	المزيد من الخلفيات يحتاج إلى اتصال. هذه تعمل من دونه.
+Soft dawn	فجر ناعم
+Still lake	بحيرة ساكنة
+Warm dunes	كثبان دافئة
+Misty hills	تلال ضبابية
+Quiet sage	مريمية هادئة
+Still night	ليل ساكن
+Your calm home	بيتك الهادئ
+A quiet launcher with a calm wallpaper. No schedule, no alarms.	مشغّل هادئ بخلفية هادئة. بلا جدول، بلا منبّهات.
+Your day in slots, with alarms that ask and a report on how it went.	يومك في فترات، مع منبّهات تسأل وتقرير عن كيف مرّ.
+Change wallpaper	تغيير الخلفية
+Swipe up for all your apps.	اسحب للأعلى لرؤية كل تطبيقاتك.
+Swipe down for your notifications.	اسحب للأسفل لرؤية إشعاراتك.
+Tap the time to come back here.	اضغط على الوقت للعودة إلى هنا.
+The Home button opens another launcher now. One tap puts Dinacharya back.	زر الشاشة الرئيسية يفتح الآن مشغّلًا آخر. لمسة واحدة تعيد Dinacharya.
+One more setting	إعداد آخر
+Style	الأسلوب
+Calm wallpapers for your home screen	خلفيات هادئة لشاشتك الرئيسية
+A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine is as you left it.	خلفية هادئة وشاشة رئيسية هادئة. تُوضع المنبّهات والفترات وتقارير اليوم جانبًا ولا تُحذف: إذا عدت، سيكون روتينك كما تركته.
+Your day in slots, with alarms that ask and a report on how it went. Your routine is as you left it. Alarms ring only if you have switched them on.	يومك في فترات، مع منبّهات تسأل وتقرير عن كيف مرّ. روتينك كما تركته. لا ترنّ المنبّهات إلا إذا شغّلتها.
+Bring back your wallpaper	استعادة خلفيتك
+Set your wallpaper	تعيين خلفيتك
+Minimalist only	بسيط فقط
+Minimalist with routine	بسيط مع الروتين
+Your apps as plain names, no icons	تطبيقاتك كأسماء بسيطة، بلا أيقونات
+Switch to Minimalist only?	هل تريد التبديل إلى بسيط فقط؟
+Switch to Minimalist with routine?	هل تريد التبديل إلى بسيط مع الروتين؟
+A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.	فترة صارمة أو وضع الراهب قيد التشغيل. يمكنك التبديل إلى “بسيط فقط” عند انتهائه.
+No alarm will ring, and your home screen stays minimalist, until you plan the day again. Plan it now, later, or leave it?	لن يرن أي منبه وستبقى شاشتك الرئيسية بسيطة حتى تخطط لليوم من جديد. هل تخطط له الآن أم لاحقًا أم تتركه؟
+Enjoy your day off. Your routine and alarms are back tomorrow.	استمتع بيوم إجازتك. سيعود روتينك ومنبهاتك غدًا.
+Tap a name to open the app. Hold it to change or rename it.	انقر على الاسم لفتح التطبيق. اضغط عليه مطولًا لتغييره أو إعادة تسميته.
+Hold an empty place for the launcher settings.	اضغط مطولًا على مكان فارغ لفتح إعدادات المشغّل.
+Your apps are plain names on a calm wallpaper. Swipe up for every app.	تطبيقاتك أسماء بسيطة على خلفية هادئة. اسحب للأعلى لرؤية كل التطبيقات.
+Home screen apps	تطبيقات الشاشة الرئيسية
+The names on your home screen	الأسماء على شاشتك الرئيسية
+Shown on your home screen on a day off	تظهر على شاشتك الرئيسية في يوم الإجازة
+Number of apps	عدد التطبيقات
+Position	الموضع
+Left	يسار
+Centre	وسط
+Right	يمين
+On the home screen, hold a name to change or rename it.	على الشاشة الرئيسية، اضغط مطولًا على الاسم لتغييره أو إعادة تسميته.
+Choose an app	اختر تطبيقًا
+Change app	تغيير التطبيق
+Leave it empty to use the app’s own name.	اتركه فارغًا لاستخدام اسم التطبيق الأصلي.
+Choose your look	اختر مظهرك
+Sunrise	شروق
+Clean	بسيط
+Twilight	شفق
+Your day as a sun crossing the sky	يومك كشمس تعبر السماء
+Plain and clear, like a calendar	بسيط وواضح، مثل التقويم
+Quiet teal light with a large clock	ضوء أزرق مخضر هادئ مع ساعة كبيرة
+The next theme	السمة التالية
+The theme before	السمة السابقة
+New themes	سمات جديدة
+See the themes	عرض السمات
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	لدى Dinacharya تصميم جديد بثلاث سمات: شروق وبسيط وشفق. تحل محل الألوان والخلفيات القديمة. أنت تستخدم شفق، وتبقى مجانية لك.
+Text size and the keyboard in the list of all apps	حجم النص ولوحة المفاتيح في قائمة كل التطبيقات
+Live preview	معاينة حية
+Day score	نتيجة اليوم
+Wake {1}	الاستيقاظ {1}
+Bed {1}	النوم {1}
+End {1}	النهاية {1}
+Bed	النوم
+End	النهاية
+Use Sunrise	استخدام شروق
+The Sunrise theme	سمة شروق
+Use Clean	استخدام بسيط
+The Clean theme	سمة بسيط
+Get Pro to use Clean	احصل على Pro لاستخدام بسيط
+Use Twilight	استخدام شفق
+The Twilight theme	سمة شفق
+Get Pro to use Twilight	احصل على Pro لاستخدام شفق
+Free: the home screen, alarms, to-dos, today's report, one paused app and one locked app. {1}It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, every theme, and no ads.{2}	مجانًا: الشاشة الرئيسية والمنبّهات والمهام وتقرير اليوم وتطبيق واحد في الإيقاف المؤقت وتطبيق واحد مقفل. {1}يضيف Pro أهدافًا بمهامها الخاصة، وكل يوم محفوظ والتحليل الأعمق، ومزيدًا من الإيقافات المؤقتة والأقفال، ومزيدًا من الروتين، وكل السمات، وبلا إعلانات.{2}
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	اختر واحدة من ثلاث سمات، كل منها فاتحة أو داكنة أو تلقائية: شروق مجانية، ويضيف Pro بسيط وشفق. ويمكنك أيضًا تغيير الساعة ووقت الهاتف والتباعد. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. الإعداد: الإعدادات > السمة، والإعدادات > اللغة.
+Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.	تتضمن النسخة المجانية الشاشة الرئيسية والمنبّهات والمهام وتقرير اليوم وتطبيقًا واحدًا في الإيقاف المؤقت وتطبيقًا واحدًا مقفلًا، مع إعلان صغير في بعض شاشات لوحة التحكم. يزيل Pro الإعلانات ويفتح الأهداف وكل يوم محفوظ ومزيدًا من الإيقافات المؤقتة والأقفال والروتين الإضافي وكل السمات. عند عرضه، يمكنك تجربة Pro أولًا: شاهد بضعة مقاطع فيديو قصيرة فيُفتح كل ما في Pro ليوم. الإعداد: بطاقة Pro في أعلى الإعدادات.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	اختر واحدة من ثلاث سمات، كل منها فاتحة أو داكنة أو تلقائية: شروق مجانية، ويضيف Pro بسيط وشفق. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. يُبقي وضع المكتبة وقواعد الهدوء هاتفك صامتًا في الفترات التي تختارها. وتشرح الإعدادات > دليل الميزات كل ميزة وكيف تُضبط.
+Phone use {1}	استخدام الهاتف {1}
+Strict lock	قفل صارم
+Lock	قفل
+Mindful pause	وقفة واعية
+Phone so far: {1}	الهاتف حتى الآن: {1}
+in {1}	بعد {1}
+{1} total	المجموع {1}
+{1} group active	المجموعات النشطة: {1}
+{1} groups active	المجموعات النشطة: {1}
+Before opening {1}	قبل فتح {1}
+Before opening {1} during {2}	قبل فتح {1} أثناء {2}
+Focus and locks	التركيز والأقفال
+Alarms and phone	المنبّهات والهاتف
+General	عام
+Not set	غير محدد
+Earn Pro	احصل على Pro
+See Pro ›	عرض Pro ›
+Goals, unlimited locks, themes & no ads	أهداف وأقفال بلا حدود وسمات وبلا إعلانات
+Shortcuts & app list	الاختصارات وقائمة التطبيقات
+Permissions & features	الأذونات والميزات
+Guided walkthrough	جولة إرشادية
+Background	الخلفية
+Display	العرض
+Sleep screen	شاشة النوم
+Day sky	سماء النهار
+Scenic	منظر طبيعي
+A quiet twilight with your day on frosted glass, and a 24-hour line down the edge that shows where you are in it.	شفق هادئ ويومك على زجاج ضبابي، وعلى الحافة خط من 24 ساعة يبيّن أين أنت من يومك.
+A quiet twilight with a sun that travels along an arc through the day, and your slots on a rail beneath it.	شفق هادئ مع شمس تتحرك على قوس طوال اليوم، وتحتها فتراتك على خط.
+A calm sky and hills that follow the sun through your day.	سماء هادئة وتلال تتبع الشمس طوال يومك.
+Mountains, forest and a lake, with your slots on frosted cards.	جبال وغابة وبحيرة، وفتراتك على بطاقات ضبابية.
+Your day on a clean, flat design.	يومك بتصميم بسيط ونظيف.
+Daily Score	نتيجة اليوم
+Silence notifications and lock distracting apps	كتم الإشعارات وقفل التطبيقات المشتتة
+Silence alerts & lock distracting apps	كتم التنبيهات وقفل التطبيقات المشتتة
+Change plan for today	تغيير خطة اليوم
++ Add task	+ إضافة مهمة
+Swap with which slot?	التبديل مع أي فترة؟
+Dashboard	لوحة التحكم
+Paused	متوقف مؤقتًا
+Search apps...	البحث عن التطبيقات...
+Uninstall	إلغاء التثبيت
+App pauses	الإيقاف المؤقت للتطبيقات
+App list	قائمة التطبيقات
+Shortcut	اختصار
+Library & Quiet	المكتبة والهدوء
+Library on	المكتبة مفعّلة
+Active	نشط
+Strict	صارم
+None set	لم يُحدد شيء
+None yet	لا شيء بعد
+Today's summary	ملخص اليوم
+No pauses so far today	لا توقفات اليوم حتى الآن
+Manage boundaries, app limits, and quiet hours	إدارة الحدود وحدود التطبيقات وساعات الهدوء
+Went back	عدت
+Opened anyway	فُتح رغم ذلك
+What is this?	ما هذا؟
++ Lock apps	+ قفل التطبيقات
+Take a slow breath	خذ نفسًا بطيئًا
+Solve a quick sum	حل عملية جمع سريعة
+Type it to open	اكتبها للفتح
+Say why you are opening it	قل لماذا تفتحه
+Go back to your day	العودة إلى يومك
+Strict locks cannot be broken until the slot ends.	لا يمكن كسر الأقفال الصارمة حتى تنتهي الفترة.
+Google Drive Backup	نسخة احتياطية على Google Drive
+Back up now	النسخ الاحتياطي الآن
+Backup settings	إعدادات النسخ الاحتياطي
+Private app space	مساحة خاصة بالتطبيق
+Connected	متصل
+Last backup	آخر نسخة احتياطية
+Recover your routine, goals, and history	استعد روتينك وأهدافك وسجلك
+Automatic backups run in the background when the phone is online and the battery is not low.	يعمل النسخ الاحتياطي التلقائي في الخلفية عندما يكون الهاتف متصلًا والبطارية غير منخفضة.
+Tap Back up now to make the first one.	اضغط على «النسخ الاحتياطي الآن» لإنشاء أول نسخة.
+Unlock your full routine	افتح روتينك بالكامل
+Zero ads, unlimited routines, strict locks, goals & themes.	بلا إعلانات، روتينات بلا حدود، أقفال صارمة، أهداف وسمات.
+Lifetime	مدى الحياة
+Best value	أفضل قيمة
+Billed monthly · Cancel anytime	دفع شهري · ألغِ في أي وقت
+One-time payment · Own forever	دفعة واحدة · لك إلى الأبد
+once	مرة واحدة
+Try Pro free for 24 hours	جرّب Pro مجانًا لمدة 24 ساعة
+Compare Free & Pro	مقارنة المجاني وPro
+Feature	الميزة
+Some	بعضها
+See every feature ›	عرض كل الميزات ›
+Pro feature	ميزة Pro
+Weekly, monthly and custom trends	اتجاهات أسبوعية وشهرية ومخصصة
+No days in this period yet	لا أيام في هذه المدة بعد
+The saved days	الأيام المحفوظة
+Kept slots, and slots without an alarm, count as done.	الفترات الملتزم بها والفترات بلا منبّه تُحسب منجزة.
+Nothing is counted yet. Time counts as the slots of your plan pass.	لم يُحسب شيء بعد. يُحسب الوقت مع مرور فترات خطتك.
+No app was used in this slot.	لم يُستخدم أي تطبيق في هذه الفترة.
+Weekday, weekend and one-time routines	روتينات أيام العمل ونهاية الأسبوع ولمرة واحدة
+Based on	بناءً على
+Create routine	إنشاء روتين
+Empty day	يوم فارغ
+First task	المهمة الأولى
+Repeat on	التكرار في
+Recurring	متكرر
+One-time	لمرة واحدة
+Schedule	الجدول
+Start of day settings	إعدادات بداية اليوم
+Wake-up	الاستيقاظ
+No alert	بلا تنبيه
++ New routine	+ روتين جديد
+Add slots in Routine to plan this day	أضف فترات في الروتين لتخطيط هذا اليوم
+Rest well, the day is done	استرح جيدًا، انتهى اليوم
+Your day has just begun	بدأ يومك للتو
+All your apps stay safe — swipe up anytime	كل تطبيقاتك تبقى آمنة — اسحب للأعلى في أي وقت
+Your routine stays private on your phone.	يبقى روتينك خاصًا على هاتفك.
+Switch back to your old home screen anytime.	عُد إلى شاشتك الرئيسية القديمة في أي وقت.
+No app clutter. Just your day.	بلا ازدحام تطبيقات. يومك فقط.
+Choose what you want	اختر ما تريد
+Home screen & wallpaper	الشاشة الرئيسية والخلفية
+Pause & lock apps	إيقاف التطبيقات وقفلها
+Phone use & app limits	استخدام الهاتف وحدود التطبيقات
+in {1} min	بعد {1} د
+Sign in with Google first. Then your backup can be restored here.	سجّل الدخول باستخدام Google أولاً. بعدها يمكن استعادة نسختك الاحتياطية هنا.
+Calm wallpapers	خلفيات هادئة
+Everything the app does, Free and Pro side by side.	كل ما يفعله التطبيق، Free وPro جنبًا إلى جنب.
+Goes with the theme of the app: Sunrise, Clean or Twilight.	يتبع سمة التطبيق: شروق أو بسيط أو شفق.
+Keeps every alarm silent	يُبقي كل المنبّهات صامتة
+Keeps every alarm silent, with vibration only	يُبقي كل المنبّهات صامتة، مع الاهتزاز فقط
+1 activity	نشاط واحد (1)
+{1} activities	الأنشطة: {1}
+Mark the phone use that is not part of a slot's activity	حدّد استخدام الهاتف الذي ليس جزءًا من نشاط الفترة
+Decide which apps can interrupt your day	قرّر أي التطبيقات يمكنها مقاطعة يومك
+One tap makes it the screen the Home button opens.	بنقرة واحدة يفتح زر الشاشة الرئيسية هذه الشاشة.
+The wallpaper is on	الخلفية مفعّلة
+Try it, change it, or go back to your old one	جرّبها أو غيّرها أو عد إلى شاشتك القديمة
+What swiping left and right opens	ما يفتحه التمرير يسارًا ويمينًا
+Apps kept out of the list of all apps	تطبيقات مستبعدة من قائمة كل التطبيقات
+Dinacharya has a new design in three themes: Sunrise, Clean and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	لدى Dinacharya تصميم جديد بثلاث سمات: شروق وبسيط وشفق. أنت تستخدم شفق، وستبقى مجانية لك. تحتفظ شاشتك الرئيسية بالمظهر الذي اخترته، ويمكنها أيضًا أن تتبع السمة.
+Right now	الآن
+Is this the best use of the next few minutes?	هل هذا أفضل استخدام للدقائق القليلة القادمة؟
+Tap a slot for its name, type, length and alarm. Hold it to move it.	انقر على فترة لتغيير اسمها ونوعها ومدتها ومنبّهها. اضغط عليها مطولاً لنقلها.
+Add slot	إضافة فترة
+Days of this routine	أيام هذا الروتين
+Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. The day keeps its length: minutes only move from one slot to another.	انقر على فترة لتغيير اسمها ونوعها ومدتها ومنبّهها والمزيد. اضغط عليها مطولاً واسحبها لنقلها. مرّر يسارًا لحذفها، ويمينًا لإضافة فترة تحتها. يحافظ اليوم على طوله: الدقائق تنتقل فقط من فترة إلى أخرى.
+The alarms on the slots do not ring until you turn them on.	لا ترنّ منبّهات الفترات حتى تفعّلها.
+Alarm when this slot starts	منبّه عند بدء هذه الفترة
+A calm wallpaper and a quiet home screen	خلفية هادئة وشاشة رئيسية بسيطة
+Your day in slots, with alarms that ask	يومك على شكل فترات، مع منبّهات تسألك
+The apps you name on your home screen	التطبيقات التي تسمّيها على شاشتك الرئيسية
+Pauses, locked apps, Library and Quiet mode	الإيقاف المؤقت والتطبيقات المقفلة ووضع المكتبة ووضع الهدوء
+A short tour with your own screens	جولة قصيرة مع شاشاتك أنت
+Every feature in a few words	كل ميزة في كلمات قليلة
+When something does not work	عندما لا يعمل شيء ما
+By email, straight to the developer	عبر البريد الإلكتروني، مباشرة إلى المطوّر
+On Google Play	على Google Play
+Version, privacy and credits	الإصدار والخصوصية والشكر
+Light or night	فاتح أو ليلي
+Use its home screen too	استخدام شاشتها الرئيسية أيضًا
+Swipe a slot to the right to add one below it. Swipe left to delete it, tap it to rename it.	مرّر فترة إلى اليمين لإضافة فترة تحتها. مرّر إلى اليسار لحذفها، وانقر عليها لإعادة تسميتها.
+Press and hold a slot, then drag it up or down to move it. The times follow.	اضغط مطولاً على فترة ثم اسحبها لأعلى أو لأسفل لنقلها. تتغيّر الأوقات تلقائيًا.
+Tap a slot to set its alarm: ring, vibrate, a silent notification or nothing. The first one wakes you.	انقر على فترة لضبط منبّهها: رنين أو اهتزاز أو إشعار صامت أو لا شيء. المنبّه الأول يوقظك.
+All your apps stay safe. Swipe up anytime.	تبقى كل تطبيقاتك في أمان. مرّر لأعلى في أي وقت.
+Well done.	أحسنت.
+Enter Monk mode	ادخل وضع الراهب
+so far	حتى الآن
+1 group	مجموعة واحدة
+{1} groups	المجموعات: {1}
+First task {1}	المهمة الأولى {1}
+Wake-up {1} · First task {2} · {3}. {4}	الاستيقاظ {1} · المهمة الأولى {2} · {3}. {4}
+Appearance	المظهر
+Theme, light or dark, and your home screen	السمة والفاتح أو الداكن وشاشتك الرئيسية
+Light or dark	فاتح أو داكن
+Match my theme	مثل سمتي
+Recommended	موصى به
+The app and the home screen stay light, day and night.	يبقى التطبيق والشاشة الرئيسية فاتحين ليلاً ونهارًا.
+The app and the home screen stay dark, day and night.	يبقى التطبيق والشاشة الرئيسية داكنين ليلاً ونهارًا.
+Dark when your phone is dark, and from one hour before bedtime until you wake up. Light the rest of the day.	داكن عندما يكون هاتفك داكنًا، ومن ساعة قبل موعد النوم حتى تستيقظ. وفاتح بقية اليوم.
+Choose one of three themes, each light, dark or automatic: Sunrise is free, and Pro adds Clean and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	اختر واحدة من ثلاث سمات، كل منها فاتحة أو داكنة أو تلقائية: شروق مجانية، ويضيف Pro بسيط وشفق. ويمكنك أيضًا تغيير الساعة ووقت الهاتف والتباعد. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. الإعداد: الإعدادات > المظهر، والإعدادات > اللغة.
+On the lock screen	على شاشة القفل
+Make room for the phone's clock	اترك مكانًا لساعة الهاتف
+While your phone is locked, its own clock stands over your day. The clock and date of Dinacharya are then left out, and your day begins lower.	عندما يكون الهاتف مقفلًا تظهر ساعته فوق يومك. عندها تختفي ساعة Dinacharya وتاريخه، ويبدأ يومك من موضع أسفل.
+Where your day begins	أين يبدأ يومك
+Your lock screen	شاشة القفل لديك
+Top space moves the clock and your day down. Bottom space leaves room for the app dock.	المساحة العلوية تنزل الساعة ويومك. والمساحة السفلية تترك مكانًا لشريط التطبيقات.
+Your day as the path of the sun: every slot along the arc, the sun where you are now, and what comes next beneath it.	يومك كمسار الشمس: كل فترة على القوس، والشمس حيث أنت الآن، وما يليها في الأسفل.
+Focused {1}	تركيز {1}
+Day line	خط اليوم
+Sun and weather	الشمس والطقس
+Follow the sun and weather	اتبع الشمس والطقس
+Your wallpaper goes from sunrise to sunset and night, with the clouds and rain outside.	تنتقل خلفيتك من الشروق إلى الغروب ثم الليل، مع الغيوم والمطر في الخارج.
+For the weather, Dinacharya needs your approximate location. It is rounded to about 11 km before it leaves your phone, used only to get the weather, and not kept on our server. Without it, sunrise and sunset are estimated and no weather is shown.	لعرض الطقس يحتاج Dinacharya إلى موقعك التقريبي. يُقرَّب إلى نحو 11 كم قبل أن يغادر هاتفك، ويُستخدم لمعرفة الطقس فقط، ولا يُحفظ على خادمنا. من دونه يُقدَّر الشروق والغروب ولا يظهر الطقس.
+Use my approximate location	استخدم موقعي التقريبي
+Location is switched off on your phone, so there is no weather yet.	الموقع مغلق على هاتفك، لذلك لا يوجد طقس بعد.
+Open location settings	افتح إعدادات الموقع
+The weather has not been fetched yet. It needs the internet.	لم يُجلب الطقس بعد. يلزم اتصال بالإنترنت.
+Show the weather on the home screen	أظهر الطقس على الشاشة الرئيسية
+Weather data: MET Norway, CC BY 4.0, simplified	بيانات الطقس: MET Norway، CC BY 4.0، مبسّطة
+A wallpaper that follows the sky outside	خلفية تتبع السماء في الخارج
+Clear sky	سماء صافية
+Partly cloudy	غائم جزئيًا
+Cloudy	غائم
+Rain	مطر
+Heavy rain	مطر غزير
+Thunderstorm	عاصفة رعدية
+Fog	ضباب
+Snow	ثلج
+Looking for your approximate location. This can take a minute.	جارٍ البحث عن موقعك التقريبي. قد يستغرق ذلك دقيقة.
+See the weather on your wallpaper	شاهد الطقس على خلفيتك
+show the weather	عرض الطقس
+Android shows a small box. Tap While using the app.	يعرض Android مربعًا صغيرًا. اضغط على "أثناء استخدام التطبيق".
+The wallpaper you use now stays as it is. Choose another look or a wallpaper that comes with the app to see the sky.	تبقى الخلفية الحالية كما هي. اختر مظهرًا آخر أو خلفية مرفقة مع التطبيق لترى السماء.
+It can show the clouds and the rain outside. For that, Dinacharya needs your approximate location, rounded to about 11 km.	يمكنها عرض الغيوم والمطر في الخارج. لذلك يحتاج Dinacharya إلى موقعك التقريبي، مقرَّبًا إلى نحو 11 كم.
+Approximate location	الموقع التقريبي
+The weather on your wallpaper.	الطقس على خلفيتك.
+Your day in slots, with alarms that ask and a report on how it went. A short setup comes next. It asks only for what you choose.	يومك في فترات، مع منبهات تسأل وتقرير عن يومك. يليها إعداد قصير. لا يطلب إلا ما يحتاجه اختيارك.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. They take the place of the older colours and backgrounds. You are on Twilight, and it stays free for you.	لدى Dinacharya تصميم جديد بأربع سمات: بسيط وشروق وقمة وشفق. تحل محل الألوان والخلفيات القديمة. أنت تستخدم شفق، وتبقى مجانية لك.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Theme, and Settings > Language.	اختر واحدة من أربع سمات، كل منها فاتحة أو داكنة أو تلقائية: بسيط مجانية، ويضيف Pro شروق وقمة وشفق. ويمكنك أيضًا تغيير الساعة ووقت الهاتف والتباعد. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. الإعداد: الإعدادات > السمة، والإعدادات > اللغة.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.	اختر واحدة من أربع سمات، كل منها فاتحة أو داكنة أو تلقائية: بسيط مجانية، ويضيف Pro شروق وقمة وشفق. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. يُبقي وضع المكتبة وقواعد الهدوء هاتفك صامتًا في الفترات التي تختارها. وتشرح الإعدادات > دليل الميزات كل ميزة وكيف تُضبط.
+Dinacharya has a new design in four themes: Clean, Sunrise, Summit and Twilight. You are on Twilight, and it stays free for you. Your home screen keeps the look you chose; it can also go with the theme.	لدى Dinacharya تصميم جديد بأربع سمات: بسيط وشروق وقمة وشفق. أنت تستخدم شفق، وستبقى مجانية لك. تحتفظ شاشتك الرئيسية بالمظهر الذي اخترته، ويمكنها أيضًا أن تتبع السمة.
+Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. You can also change the clock, the phone use and the spacing. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Set it up: Settings > Appearance, and Settings > Language.	اختر واحدة من أربع سمات، كل منها فاتحة أو داكنة أو تلقائية: بسيط مجانية، ويضيف Pro شروق وقمة وشفق. ويمكنك أيضًا تغيير الساعة ووقت الهاتف والتباعد. يتحدث التطبيق الإنجليزية والهندية والماراثية والغوجاراتية والبنغالية والتاميلية والتيلوغوية والفرنسية والإيطالية والروسية والألمانية والإسبانية والإندونيسية والبرتغالية والعربية. الإعداد: الإعدادات > المظهر، والإعدادات > اللغة.
+Goes with the theme of the app: Clean, Sunrise, Summit or Twilight.	يتبع سمة التطبيق: بسيط أو شروق أو قمة أو شفق.
+Use Summit	استخدام قمة
+The Summit theme	سمة قمة
+Get Pro to use Summit	احصل على Pro لاستخدام قمة
+Summit	قمة
+Navy hills under a golden sun	تلال كحلية تحت شمس ذهبية
+Get Pro to use Sunrise	احصل على Pro لاستخدام شروق
+Theme colour	لون السمة
+Colours the buttons, the tabs and the slot you are in, in the app and on the home screen of your theme.	يلوّن الأزرار وعلامات التبويب والفترة الحالية، في التطبيق وعلى الشاشة الرئيسية لسمتك.
+This colour	هذا اللون
+Blue	أزرق
+Green	أخضر
+Purple	بنفسجي
+Maroon	عنابي
+Orange	برتقالي
+Slate	رمادي
+Navy	كحلي
+Colours the buttons and the tabs of the app.	يلوّن أزرار التطبيق وعلامات التبويب.
+Circle	الدائرة
+Study with people you know	ادرس مع أشخاص تعرفهم
+A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	الدائرة مجموعة صغيرة من أشخاص تعرفهم. ترتّب الأسبوع حسب الدرجة اليومية لكل شخص، ويبدأ كل يوم إثنين من جديد. لا يمكن لأحد العثور على دائرة دون رمزها.
+See who used the week best	اعرف من استفاد من الأسبوع أكثر
+Everyone is ranked by their daily score, and each Monday starts fresh.	يُرتَّب الجميع حسب درجتهم اليومية، ويبدأ كل يوم إثنين من جديد.
+You choose what others see	أنت تختار ما يراه الآخرون
+Your name, your daily score and your study hours. You can switch each one off.	اسمك ودرجتك اليومية وساعات دراستك. يمكنك إيقاف كل منها.
+Never shared	لا تُشارَك أبدًا
+Your apps, messages, location, email or phone number.	تطبيقاتك أو رسائلك أو موقعك أو بريدك أو رقم هاتفك.
+Your name in circles	اسمك في الدوائر
+Continue with Google	المتابعة باستخدام Google
+By continuing you agree to the terms and the privacy policy.	بالمتابعة فإنك توافق على الشروط وسياسة الخصوصية.
+Terms	الشروط
+Privacy policy	سياسة الخصوصية
+Type your name first.	اكتب اسمك أولًا.
+You are not in a circle yet	لست في أي دائرة بعد
+Make one and send its code to your friends, or type the code a friend sent you.	أنشئ دائرة وأرسل رمزها إلى أصدقائك، أو اكتب الرمز الذي أرسله إليك صديق.
+Create a circle	إنشاء دائرة
+Join with a code	الانضمام برمز
+Your Circle account	حسابك في الدائرة
+Sharing is paused for today	المشاركة متوقفة لهذا اليوم
+You do not share your score here	أنت لا تشارك درجتك هنا
+No score yet this week	لا توجد درجة بعد هذا الأسبوع
+Name of the circle	اسم الدائرة
+A code has 8 letters and numbers	يتكون الرمز من 8 أحرف وأرقام
+Sign in first. Then you can join.	سجّل الدخول أولًا، ثم يمكنك الانضمام.
+Owner	المالك
+People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	سيرى أعضاؤها اسمك ودرجتك اليومية مع الخطة والتركيز وساعات دراستك. يمكنك تغيير ذلك في أي وقت.
+Join this circle?	الانضمام إلى هذه الدائرة؟
+Join	انضمام
+Change your name	تغيير اسمك
+Blocked people	الأشخاص المحظورون
+Sign out of Circle	تسجيل الخروج من الدائرة
+Sign out of Circle?	تسجيل الخروج من الدائرة؟
+You stay in your circles, but this phone sends nothing until you sign in again.	تبقى في دوائرك، لكن هذا الهاتف لا يرسل شيئًا حتى تسجّل الدخول من جديد.
+Delete my Circle account	حذف حسابي في الدائرة
+Delete your Circle account?	حذف حسابك في الدائرة؟
+You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	ستغادر كل الدوائر، ويُحذف اسمك وكل أرقامك من الخادم. لا يمكن التراجع عن ذلك. يبقى روتينك على هذا الهاتف.
+Your Circle account is deleted	تم حذف حسابك في الدائرة
+You have not blocked anyone	لم تحظر أحدًا
+You and a blocked person do not see each other in any circle. Tap a name to unblock.	أنت والشخص المحظور لا يرى أحدكما الآخر في أي دائرة. اضغط على اسم لإلغاء حظره.
+Ranking	الترتيب
+Members	الأعضاء
+What I share	ما أشاركه
+You can change this at any time	يمكنك تغيير ذلك في أي وقت
+This week · ends Sunday night	هذا الأسبوع · ينتهي ليلة الأحد
+You	أنت
+Only you are here so far	أنت وحدك هنا حتى الآن
+Send the code to your friends. You find it under Members.	أرسل الرمز إلى أصدقائك. تجده في الأعضاء.
+Your best climb	أقرب تقدم لك
+1 point behind the next place.	نقطة واحدة تفصلك عن المركز التالي.
+{1} points behind the next place.	الفارق عن المركز التالي بالنقاط: {1}.
+Keep your next slots to catch up.	التزم بفتراتك القادمة لتلحق به.
+You lead this week	أنت في الصدارة هذا الأسبوع
+Keep your next slots to stay ahead.	التزم بفتراتك القادمة لتبقى في الصدارة.
+How the ranking works	كيف يعمل الترتيب
+Does not share the score	لا يشارك الدرجة
+Up {1} from last week	أعلى من الأسبوع الماضي بمقدار {1}
+Plan {1}%	الخطة {1}%
+Focus {1}%	التركيز {1}%
+Code of this circle	رمز هذه الدائرة
+Anyone with this code can join, so send it only to people you know.	يمكن لأي شخص لديه هذا الرمز الانضمام، فأرسله فقط إلى من تعرفهم.
+room for {1}	تتسع لعدد {1}
+{1}h {2}m of study this week	{1} س {2} د من الدراسة هذا الأسبوع
+Your daily score and study hours	درجتك اليومية وساعات دراستك
+Change the name of the circle	تغيير اسم الدائرة
+Make a new code	إنشاء رمز جديد
+The old code stops working	يتوقف الرمز القديم عن العمل
+Make a new code?	إنشاء رمز جديد؟
+The old code and its links stop working. Everyone who has joined stays.	يتوقف الرمز القديم وروابطه عن العمل. يبقى كل من انضم.
+Report this circle	الإبلاغ عن هذه الدائرة
+Join my circle in Dinacharya with the code {1}	انضم إلى دائرتي في Dinacharya بالرمز {1}
+Remove from the circle	إزالة من الدائرة
+Remove this person?	إزالة هذا الشخص؟
+They cannot join this circle again, even with a new code.	لن يتمكن من الانضمام إلى هذه الدائرة مجددًا، حتى برمز جديد.
+Block	حظر
+Block this person?	حظر هذا الشخص؟
+You will not see each other in any circle. They are not told.	لن يرى أحدكما الآخر في أي دائرة. ولن يتم إخباره.
+Report	إبلاغ
+What is wrong?	ما المشكلة؟
+The name is not acceptable	الاسم غير مقبول
+Rude or unkind	فظ أو مسيء
+Pretends to be someone else	ينتحل شخصية غيره
+Something else	شيء آخر
+Thank you. Your report was sent.	شكرًا. تم إرسال بلاغك.
+Everyone in the circle sees it, with plan and focus	يراها كل من في الدائرة، مع الخطة والتركيز
+Study hours	ساعات الدراسة
+Everyone in the circle sees them	يراها كل من في الدائرة
+Share again today	المشاركة من جديد اليوم
+Pause sharing for today	إيقاف المشاركة لهذا اليوم
+Leave the circle	مغادرة الدائرة
+Leave this circle?	مغادرة هذه الدائرة؟
+Its people stop seeing your name and numbers at once. You can join again with the code.	يتوقف أعضاؤها فورًا عن رؤية اسمك وأرقامك. يمكنك الانضمام مجددًا بالرمز.
+Leave	مغادرة
+Could not reach the server. Check your connection and try again.	تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.
+You are 1st this week	أنت في المركز الأول هذا الأسبوع
+You are 2nd this week	أنت في المركز الثاني هذا الأسبوع
+You are 3rd this week	أنت في المركز الثالث هذا الأسبوع
+You are {1}th this week	أنت في المركز {1} هذا الأسبوع
+You are number {1} this week	مركزك هذا الأسبوع: {1}
+1 member	عضو واحد
+{1} members	عدد الأعضاء: {1}
+Circle is not open yet.	الدائرة غير متاحة بعد.
+Please sign in to Circle again.	يرجى تسجيل الدخول إلى الدائرة مجددًا.
+You can be in one circle without Pro.	يمكنك أن تكون في دائرة واحدة دون Pro.
+No circle has this code. Check it and try again.	لا توجد دائرة بهذا الرمز. تحقق منه وحاول مرة أخرى.
+This circle is full.	هذه الدائرة ممتلئة.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	مركزك هو متوسط درجاتك اليومية منذ يوم الإثنين، أو منذ يوم انضمامك. اليوم الذي لم تُرسل درجته يُحسب 0. يوم الإجازة، واليوم الذي أوقفت فيه المشاركة، لا يُحسبان.\n\nتأتي كل درجة من هاتف صاحبها، لذا تنجح الدائرة أكثر مع أشخاص تثق بهم.
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	دون Pro يمكنك أن تكون في دائرة واحدة، وتتسع الدائرة التي تنشئها لعشرة أشخاص (10). مع Pro يمكنك أن تكون في 10 دوائر، وتتسع الدائرة التي تنشئها لعدد 50.
+Type a name for the circle.	اكتب اسمًا للدائرة.
+Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	تعمل الدائرة في وضع بسيط مع الروتين، لأنها ترتّب الأيام التي تخطط لها. يمكنك تغيير النمط في الإعدادات.
+Circle does not know this app yet. Tell the developer this number: {1}	لا تتعرف الدائرة على هذا التطبيق بعد. أخبر المطوّر بهذا الرقم: {1}
+Live	مباشر
+Studying now	يدرس الآن
+Nobody is studying now	لا أحد يدرس الآن
+{1} studying now	يدرسون الآن: {1}
+no camera, no microphone	بلا كاميرا وبلا ميكروفون
+1 friend is studying now	صديق واحد يدرس الآن
+{1} friends are studying now	عدد الأصدقاء الذين يدرسون الآن: {1}
+Together today	معًا اليوم
+The study of everyone who shares it here	دراسة كل من يشاركها هنا
+Join live study	انضم إلى الدراسة المباشرة
+Back to study	العودة إلى الدراسة
+Not studying	لا يدرس الآن
+Show when you study?	إظهار وقت دراستك؟
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	سيرى أعضاء هذه الدائرة أنك تدرس ومنذ متى. لا يرون ماذا تدرس. يمكنك إيقاف ذلك من الأعضاء، ما أشاركه.
+Show it	إظهار
+Until my slot ends	حتى تنتهي فترتي
+How long will you study?	كم ستدرس؟
+{1} minutes	{1} دقيقة
+Plan a session for later	التخطيط لجلسة لاحقة
+Study together	الدراسة معًا
+Begins at	البداية:
+Round {1} of {2}	الجولة {1} من {2}
+1 minute left	بقيت دقيقة واحدة
+{1} minutes left	الدقائق المتبقية: {1}
+You will be reminded when it begins	سيتم تذكيرك عند البداية
+Join this session	الانضمام إلى هذه الجلسة
+Call it off	إلغاء الجلسة
+Call this session off?	إلغاء هذه الجلسة؟
+It ends for everyone in the circle.	ستنتهي للجميع في الدائرة.
+{1} min study	{1} د دراسة
+{1} min break	{1} د استراحة
+1 round	جولة واحدة
+{1} rounds	عدد الجولات: {1}
+When does it begin?	متى تبدأ؟
+In 10 minutes	بعد 10 دقائق
+In 30 minutes	بعد 30 دقيقة
+At a time	في وقت محدد
+Everyone in the circle sees when you study live	يرى كل من في الدائرة متى تدرس مباشرة
+Start live study by itself	بدء الدراسة المباشرة تلقائيًا
+When you tap Start now on a study slot, until the slot ends. For all your circles.	عندما تضغط على ابدأ الآن في فترة دراسة، حتى تنتهي الفترة. لكل دوائرك.
+Live study	الدراسة المباشرة
+Studying live	أنت تدرس مباشرة
+Your circle sees this until	ترى دائرتك هذا حتى:
+Study together begins now	تبدأ الدراسة معًا الآن
+The session is over	انتهت الجلسة
+Well done. You studied together.	أحسنتم. لقد درستم معًا.
+Time for a break	حان وقت الاستراحة
+This session is over.	انتهت هذه الجلسة.
+This session has not begun yet.	لم تبدأ هذه الجلسة بعد.
+A session is already planned in this circle.	توجد جلسة مخططة بالفعل في هذه الدائرة.
+Invite	دعوة
+Notices	إعلانات
+Challenges	تحديات
+You are the mentor of {1}	أنت مرشد لعدد {1}
+{1} hours today	{1} ساعة اليوم
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	كل جزء من الحلقة هو يوم شخص واحد، ممتلئ بقدر التزامه بالخطة. الأجزاء الفاتحة تدرس الآن.
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	كل جزء من الحلقة هو يوم شخص واحد، ممتلئ بقدر التزامه بالخطة. الأجزاء الداكنة تدرس الآن.
+My timer	مؤقّتي
+Study now	ادرس الآن
+Study rooms	غرف الدراسة
+Find a common time	ابحث عن وقت مشترك
+Send the code to your friends with the button at the top.	أرسل الرمز إلى أصدقائك بالزر في الأعلى.
+studying	يدرسون
+on a break	في استراحة
+studied earlier	درسوا سابقًا
+not started	لم يبدؤوا
+Friends first	الأصدقاء أولًا
+My team first	فريقي أولًا
+Nobody is studying now. Be the first.	لا أحد يدرس الآن. كن الأول.
+See all	عرض الكل
+Your place	مركزك
+of {1}	من {1}
+of {1} teams	من {1} فرق
+Up {1} points from last week	أعلى بمقدار {1} نقطة من الأسبوع الماضي
+Down {1} points from last week	أقل بمقدار {1} نقطة من الأسبوع الماضي
+The week ends on Sunday night	ينتهي الأسبوع مساء الأحد
+Your team, {1} on average	فريقك، المتوسط {1}
+Team	فريق
+{1} of {2} have done it	أنجزها {1} من {2}
+Notice from	إعلان من
+Read	قراءة
+Open now	مفتوحة الآن
+{1} studying in it	{1} يدرسون فيها
+I cannot come	لا أستطيع الحضور
+I am coming	سأحضر
+Coming up	القادم
+Set a goal for everyone	ضع هدفًا للجميع
+Our goal	هدفنا
+This week’s goal	هدف هذا الأسبوع
+{1} of {2} hours	{1} من {2} ساعة
+You made it together.	لقد حققتموه معًا.
+{1} hours to go by Sunday.	بقيت {1} ساعة حتى الأحد.
+That is {1} hours each.	أي {1} ساعة لكل شخص.
+Goal for this circle	هدف هذه الدائرة
+Hours of study each week, everyone together. 0 takes the goal away.	ساعات الدراسة كل أسبوع، للجميع معًا. الرقم 0 يزيل الهدف.
+Type a number.	اكتب رقمًا.
+{1} days in a row	{1} يوم على التوالي
+Worth a cheer	يستحقون التشجيع
+Cheered	تم التشجيع
+Cheer	شجّع
+People	الأشخاص
+Teams	الفرق
+{1} teams	عدد الفرق: {1}
+Ends on Sunday night	ينتهي مساء الأحد
+Last week	الأسبوع الماضي
+Top 3	أفضل 3
+Around you	من حولك
+Everyone	الجميع
+See all {1}	عرض الكل ({1})
+Shares hours, not the score	يشارك الساعات، لا الدرجة
+up {1}	أعلى بـ {1}
+down {1}	أقل بـ {1}
+no change	لا تغيير
+Score	الدرجة
+Your score is {1}	درجتك {1}
+1 point behind	خلفه بنقطة واحدة:
+{1} points behind	خلفه بفارق {1} نقطة:
+Every study slot you keep today closes the gap.	كل فترة دراسة تلتزم بها اليوم تقلّص الفارق.
+your team	فريقك
+Level with	متعادل مع
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	المرشد هو من يكوّن الفرق. يمكن للتطبيق توزيع الجميع بحيث ينال كل فريق فرصة عادلة.
+No challenge is running	لا يوجد تحدٍّ جارٍ
+Start one: get up early together, study without the phone, or measure yourself with one person.	ابدأ واحدًا: استيقظوا مبكرًا معًا، أو ادرسوا دون هاتف، أو نافس شخصًا واحدًا.
+Start a challenge	ابدأ تحديًا
+Finished	المنتهية
+Up before	الاستيقاظ قبل
+No phone in study slots	لا هاتف في فترات الدراسة
+Our circle and	دائرتنا و
+Day {1} of 7	اليوم {1} من 7
+Until Sunday	حتى الأحد
+Waiting for the owner of the other circle	في انتظار مالك الدائرة الأخرى
+They ask your circle for a challenge	يطلبون من دائرتك تحديًا
+Average score of everyone who shares it	متوسط درجة كل من يشاركها
+Our circle	دائرتنا
+Who studies more hours this week	من يدرس ساعات أكثر هذا الأسبوع
+You are asked: who studies more hours this week?	يسألونك: من يدرس ساعات أكثر هذا الأسبوع؟
+Waiting for an answer	في انتظار الرد
+{1} of {2} have not missed a day	{1} من {2} لم يفوّتوا أي يوم
+Leave this challenge	مغادرة هذا التحدي
+Join in	شارك
+Accept	قبول
+End this challenge	إنهاء هذا التحدي
+End this challenge?	إنهاء هذا التحدي؟
+It ends for both sides.	سينتهي للطرفين.
+End it	إنهاء
+First	المركز الأول
+{1} of 7 days	{1} من 7 أيام
+Up early, for 7 days	الاستيقاظ مبكرًا لمدة 7 أيام
+Before	قبل
+When does the first slot begin?	متى تبدأ الفترة الأولى؟
+No phone in study slots, for 7 days	لا هاتف في فترات الدراسة لمدة 7 أيام
+You and one person: hours this week	أنت وشخص آخر: ساعات هذا الأسبوع
+Against another circle	ضد دائرة أخرى
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	اكتب رمزها. يجب أن يقبل مالكها. يرى كل طرف اسم الآخر ومتوسط درجته فقط.
+Ask them	اسألهم
+Nobody else shares study hours here.	لا أحد غيرك يشارك ساعات الدراسة هنا.
+With whom?	مع من؟
+Search {1} members	ابحث بين الأعضاء ({1})
+Studying {1}	يدرسون {1}
+Friends {1}	الأصدقاء {1}
+1 person asks to join	شخص واحد يطلب الانضمام
+{1} people ask to join	{1} أشخاص يطلبون الانضمام
+Only mentors and the owner see this	لا يرى هذا إلا المرشدون والمالك
+Mentors	المرشدون
+Mentor, owner of the circle	مرشد، مالك الدائرة
+Mentor	مرشد
+mentor	المرشد
+Nobody here	لا أحد هنا
+A to Z	حسب الاسم
+Studying	يدرس
+Friend	صديق
+Mark as a friend	تمييز كصديق
+behind	متأخرون
+Nobody has joined yet	لم ينضم أحد بعد
+Send the code to your students. You find it under Who can join.	أرسل الرمز إلى طلابك. تجده في «من يمكنه الانضمام».
+Who can join	من يمكنه الانضمام
+Today, person by person	اليوم، شخصًا بشخص
+on plan	ضمن الخطة
+away 3 days	غائبون منذ 3 أيام
+do not share it	لا يشاركونها
+Make teams	كوّن فرقًا
+No team	بلا فريق
+Tap a team to open it.	اضغط على فريق لفتحه.
+Give a task	أعطِ مهمة
+Report as PDF	تقرير PDF
+1 team	فريق واحد
+Add a mentor	أضف مرشدًا
+{1} of {2} on plan	{1} من {2} ضمن الخطة
+They need you today	يحتاجون إليك اليوم
+1 is behind	1 متأخر
+{1} are behind	{1} متأخرون
+Nudge them together	ذكّرهم معًا
+Nudge	ذكّر
+1 has not started	1 لم يبدأ
+{1} have not started	{1} لم يبدؤوا
+1 is away	1 غائب
+{1} are away	{1} غائبون
+Nothing from them for 3 days	لا شيء منهم منذ 3 أيام
+Nothing for {1} days	لا شيء منذ {1} أيام
+Score fell from {1} to {2}	انخفضت الدرجة من {1} إلى {2}
+Missed {1} slots today	فاتته {1} فترات اليوم
+Nudged	تم التذكير
+Show {1} more	عرض {1} أخرى
+Sent. They see it when they open the app, or within about an hour.	تم الإرسال. سيرونه عند فتح التطبيق، أو خلال ساعة تقريبًا.
+Remind the other {1}	ذكّر الباقين ({1})
+Take back	سحب
+Take this task back?	سحب هذه المهمة؟
+It goes away for everyone.	ستختفي لدى الجميع.
+Which teams?	أي فرق؟
+Who helps you as a mentor?	من يساعدك كمرشد؟
+{1} teams of about {2}	{1} فرق، في كل منها نحو {2}
+No teams	بلا فرق
+There are too few people for teams.	عدد الأشخاص قليل جدًا لتكوين فرق.
+Mix everyone into equal teams	وزّع الجميع على فرق متساوية
+A date to work for	موعد نستعد له
+For me in this circle	ما يخصني في هذه الدائرة
+Everyone sees how many days are left. Leave it empty to take it away.	يرى الجميع كم يومًا بقي. اتركه فارغًا لإزالته.
+Mock test, exam…	اختبار تجريبي، امتحان…
+Works until	يعمل حتى
+What the rings mean	ماذا تعني الحلقات
+updated every minute	يُحدَّث كل دقيقة
+My team	فريقي
+Friends	الأصدقاء
+In a room	في غرفة
+My team and friends	فريقي وأصدقائي
+Others	آخرون
+Longest first	الأطول أولًا
+1 person	شخص واحد
+{1} people	{1} أشخاص
+Nobody is studying here now	لا أحد يدرس هنا الآن
+Be the first. The others see it in the ring.	كن الأول. سيرى الآخرون ذلك في الحلقة.
+and 1 more, without a name	و1 آخر، بلا اسم
+and {1} more, without a name	و{1} آخرون، بلا اسم
+The time under the name is this sitting, without breaks.	الوقت تحت الاسم هو وقت هذه الجلسة، دون الاستراحات.
+Studying in a room	يدرس في غرفة
+Two rings. Tap the person to go to the same room.	حلقتان. اضغط على الشخص للذهاب إلى الغرفة نفسها.
+Ends by itself after 30 minutes.	تنتهي تلقائيًا بعد 30 دقيقة.
+No ring. Shows how much it was today.	بلا حلقة. تُظهر مقدار دراسته اليوم.
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	لا تظهر إلا أثناء الدراسة المباشرة، وفقط إذا سمحت بذلك. لا أحد يرى المادة أو التطبيق.
+Until	حتى
+Well done	أحسنت
+This sitting is over. Your circle sees the study of today.	انتهت هذه الجلسة. ترى دائرتك دراسة اليوم.
+Study again	ادرس مرة أخرى
+Back to the circle	العودة إلى الدائرة
+You are the first one today	أنت الأول اليوم
+1 other is studying with you	1 آخر يدرس معك
+{1} others are studying with you	{1} آخرون يدرسون معك
+Your circle sees you with a ring and the time. Cheers wait until you finish.	تراك دائرتك مع حلقة ووقت. ينتظر التشجيع حتى تنتهي.
+This circle does not see that you study. You can change it under What I share.	هذه الدائرة لا ترى أنك تدرس. يمكنك تغيير ذلك في «ما أشاركه».
+No room is open	لا توجد غرفة مفتوحة
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	في الغرفة جولات دراسة بينها استراحات. يدرس الجميع فيها ويستريحون في الوقت نفسه.
+Open a room	افتح غرفة
+There is no talking and no chat in a room.	لا حديث ولا دردشة في الغرفة.
+1 person is in it	فيها شخص واحد
+{1} people are in it	فيها {1} أشخاص
+Study in {1} min	الدراسة بعد {1} د
+Ends in {1} min	تنتهي بعد {1} د
+Break in {1} min	استراحة بعد {1} د
+1 person came last time	حضر شخص واحد آخر مرة
+{1} people came last time	حضر {1} أشخاص آخر مرة
+Nobody yet	لا أحد بعد
+Close this room?	إغلاق هذه الغرفة؟
+Close it	إغلاق
+Name of the room	اسم الغرفة
+Silent hall	القاعة الهادئة
+When?	متى؟
+Once, at a time I choose	مرة واحدة، في وقت أختاره
+Every week on this day	كل أسبوع في هذا اليوم
+Every week	كل أسبوع
+The room is planned. Everyone in the circle sees it.	تم تحديد الغرفة. يراها كل من في الدائرة.
+See when the others study	اعرف متى يدرس الآخرون
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	يقارن التطبيق أوقاتكم ويجد أفضل وقت معًا. تُشارَك الأوقات فقط، ولا يُشارَك اسم الفترة أبدًا. ترى أوقات الآخرين عندما تشارك أوقاتك.
+Share my study hours	مشاركة أوقات دراستي
+When each of you studies	متى يدرس كل منكم
+{1} of {2} share their hours	{1} من {2} يشاركون أوقاتهم
+Best times	أفضل الأوقات
+{1} of {2} study then	{1} من {2} يدرسون حينها
+Plan it	حدّد الموعد
+No time on this day suits two of you. Try another day.	لا وقت في هذا اليوم يناسب اثنين منكم. جرّب يومًا آخر.
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	تظهر هنا الأوقات فقط، ولا يظهر اسم الفترة أبدًا. يمكن لكل شخص إيقاف ذلك.
+Plan a room?	تحديد موعد غرفة؟
+Everyone in the circle sees it and can say that they are coming.	يراها كل من في الدائرة ويمكنهم القول إنهم سيحضرون.
+Shares the kept slots with you	يشاركك الفترات التي التزم بها
+Does not share the kept slots	لا يشارك الفترات التي التزم بها
+Studying for	يدرس منذ
+Not studying now	لا يدرس الآن
+Has not studied yet today	لم يدرس اليوم بعد
+In the room	في الغرفة
+of study	من الدراسة
+days in a row	أيام متتالية
+usual start	البداية المعتادة
+Challenge	تحدَّ
+Who studies more hours this week?	من يدرس ساعات أكثر هذا الأسبوع؟
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	يرى كل منكما ساعات الآخر. يبدأ عندما يقبل الآخر، وينتهي يوم الأحد.
+Ask	اسأل
+Sent. It begins when the other accepts.	تم الإرسال. يبدأ عندما يقبل الآخر.
+Ask to study together	اطلب الدراسة معًا
+It is asked. Open a room so that you can meet.	تم الطلب. افتح غرفة لتلتقيا.
+Send a cheer	أرسل تشجيعًا
+Already sent today	أُرسل اليوم بالفعل
+Sent	تم الإرسال
+sees it after the slot, so it never interrupts study.	يراه بعد الفترة، فلا يقطع الدراسة أبدًا.
+{1} on average	المتوسط {1}
+Down {1} points	أقل بـ {1} نقطة
+Up {1} points	أعلى بـ {1} نقطة
+Missed	فائتة
+Today’s study slots	فترات دراسة اليوم
+{1} of {2} kept	الالتزام بـ {1} من {2}
+Note to	ملاحظة إلى
+What helps now?	ما الذي يساعد الآن؟
+Send the note	أرسل الملاحظة
+Suggest a lighter day	اقترح يومًا أخف
+Suggest a lighter day?	اقتراح يوم أخف؟
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	يقترح التطبيق للغد فترات دراسة أقل. الطالب وحده يقرر إن كان سيستخدمه.
+Suggest it	اقترح
+Not a friend any more	لم يعد صديقًا
+Move to another team	نقل إلى فريق آخر
+Which team?	أي فريق؟
+Not a mentor any more	لم يعد مرشدًا
+Make a mentor	اجعله مرشدًا
+Nothing to show yet	لا شيء لعرضه بعد
+The result of a week is here from Monday on.	تظهر نتيجة الأسبوع هنا ابتداءً من الإثنين.
+{1}h of study	{1} س من الدراسة
+everyone together	الجميع معًا
+Together you studied {1} hours	درستم معًا {1} ساعة
+Together you reached {1} of {2} hours	وصلتم معًا إلى {1} من {2} ساعة
+Together: {1} of {2} hours	معًا: {1} من {2} ساعة
+Most improved	الأكثر تحسنًا
+Longest run	أطول سلسلة
+Earliest start	أبكر بداية
+My place	مركزي
+Share the result	مشاركة النتيجة
+Set the next goal: {1} hours	ضع الهدف التالي: {1} ساعة
+on most days at	في معظم الأيام عند
+What should they do?	ماذا عليهم أن يفعلوا؟
+Write 2 answers…	كتابة إجابتين…
+How they see it	كيف يرونها
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	تصل إلى قائمة مهام فترة دراستهم التالية. عندما يؤشّرون عليها هناك، ترى ذلك.
+Due	الموعد
+due	الموعد
+Tonight	الليلة
+Sunday	الأحد
+Choose a day	اختر يومًا
+For	إلى
+All {1}	الكل ({1})
+Only those behind	المتأخرون فقط
+Choose people	اختر أشخاصًا
+Give the task	أعطِ المهمة
+Write the task first.	اكتب المهمة أولًا.
+The task is given	تم إعطاء المهمة
+Who gets it?	من يتلقاها؟
+{1} min ago	منذ {1} د
+{1}h ago	منذ {1} س
+yesterday	أمس
+{1} days ago	منذ {1} أيام
+Write a notice	اكتب إعلانًا
+No notices yet	لا إعلانات بعد
+A mentor can tell everyone something here, or ask for a vote.	يمكن للمرشد أن يخبر الجميع بشيء هنا، أو أن يطلب تصويتًا.
+Stays on top	يبقى في الأعلى
+Seen by {1} of {2}	شاهده {1} من {2}
+I have read it	قرأته
+Do not keep on top	لا تُبقِه في الأعلى
+Keep on top	أبقِه في الأعلى
+Delete this notice?	حذف هذا الإعلان؟
+Only mentors and the owner write here, so your phone is never full of messages.	لا يكتب هنا إلا المرشدون والمالك، فلا يمتلئ هاتفك بالرسائل أبدًا.
+The vote is closed	انتهى التصويت
+Open until	مفتوح حتى
+1 has voted	1 صوّت
+{1} have voted	{1} صوّتوا
+your vote	صوتك
+In one line	في سطر واحد
+More about it, if needed	تفاصيل أكثر عند الحاجة
+For a vote: one answer on each line	للتصويت: إجابة واحدة في كل سطر
+Send	إرسال
+Asked	الطلب:
+Decline	رفض
+Rules	القواعد
+Ask me first	اسألني أولًا
+A mentor or you accept each new person	يقبل المرشد أو أنت كل شخص جديد
+Members may invite	يمكن للأعضاء الدعوة
+They see the code and can share it	يرون الرمز ويمكنهم مشاركته
+Size limit	الحد الأقصى للعدد
+now	الآن
+Works until you make a new one	يعمل حتى تنشئ رمزًا جديدًا
+New code	رمز جديد
+It works for 7 days	يعمل لمدة 7 أيام
+It works until I change it	يعمل حتى أغيّره
+A new code stops the old one and its links. People you removed cannot come back with it.	الرمز الجديد يوقف القديم وروابطه. من أزلتهم لا يمكنهم العودة به.
+Who sees me studying	من يراني أدرس
+Best for a big circle. Friends are the people you marked.	الأفضل لدائرة كبيرة. الأصدقاء هم من ميّزتهم.
+All members of this circle	كل أعضاء هذه الدائرة
+Nobody	لا أحد
+You still count as one who studies, without a name	تظل محسوبًا بين من يدرسون، بلا اسم
+Studying now is switched off for this circle under What I share.	«يدرس الآن» متوقف لهذه الدائرة في «ما أشاركه».
+Alerts	التنبيهات
+Important only	المهم فقط
+Notices, tasks, notes and rooms I joined	الإعلانات والمهام والملاحظات والغرف التي انضممت إليها
+Also cheers and challenges	التشجيع والتحديات أيضًا
+I look in the app myself	أنظر في التطبيق بنفسي
+One summary a day	ملخص واحد يوميًا
+At 9 in the evening, for everything else. For all your circles.	عند 9 مساءً، لكل ما عدا ذلك. لكل دوائرك.
+Quiet while I study	هدوء أثناء دراستي
+Everything waits until the slot ends. For all your circles.	ينتظر كل شيء حتى تنتهي الفترة. لكل دوائرك.
+With everyone here	مع الجميع هنا
+Used for the ranking, with plan and focus	تُستخدم للترتيب، مع الخطة والتركيز
+Counts towards our goal	تُحسب ضمن هدفنا
+Shows you in the ring while you study live	يُظهرك في الحلقة أثناء الدراسة المباشرة
+When I study	متى أدرس
+Only the hours, to find a common time, and when your day begins	الأوقات فقط، لإيجاد وقت مشترك، ومتى يبدأ يومك
+With the mentors only	مع المرشدين فقط
+Only with	فقط مع
+Which slots I kept	الفترات التي التزمت بها
+The times of your study slots, so that a mentor can help	أوقات فترات دراستك، ليتمكن المرشد من المساعدة
+What your slots are called, your notes, apps, messages, location, email or phone number.	أسماء فتراتك وملاحظاتك وتطبيقاتك ورسائلك وموقعك وبريدك أو رقم هاتفك.
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	سيرى الأشخاص في هذه الدائرة أنك تدرس ومنذ متى. لا يرون ماذا تدرس. يمكنك إيقاف ذلك في «ما أشاركه».
+You are not coming any more	لن تحضر بعد الآن
+1 person is going	شخص واحد سيحضر
+{1} people are going	{1} أشخاص سيحضرون
+Not yet today	ليس بعد اليوم
+today	اليوم
+Next at	التالي عند
+Everyone is on the way	الجميع على الطريق الصحيح
+1 person needs you today	شخص واحد يحتاج إليك اليوم
+{1} people need you today	{1} أشخاص يحتاجون إليك اليوم
+For you	لك
+Rooms	الغرف
+Thank	اشكر
+We study together	ندرس معًا
+You are in the ranking like everyone else	أنت في الترتيب مثل الجميع
+I am the mentor	أنا المرشد
+You guide the others, give tasks and are in no ranking	ترشد الآخرين وتعطي المهام ولا تدخل في أي ترتيب
+You have asked already. A mentor has to accept you.	لقد طلبت بالفعل. يجب أن يقبلك مرشد.
+A mentor has to accept you first.	يجب أن يقبلك مرشد أولًا.
+Ask to join	طلب الانضمام
+Your request was sent. You are in when a mentor accepts it.	تم إرسال طلبك. ستنضم عندما يقبله مرشد.
+due tonight	الموعد الليلة
+due tomorrow	الموعد غدًا
+Task from	مهمة من
+a challenge for you	تحدٍّ لك
+a note for you	ملاحظة لك
+Your mentor is thinking of you	مرشدك يفكر فيك
+Fewer study slots for tomorrow	فترات دراسة أقل للغد
+Open a room and begin	افتح غرفة وابدأ
+A cheer from your circle	تشجيع من دائرتك
+News from your circles	أخبار من دوائرك
+1 cheer	تشجيع واحد
+{1} cheers	{1} تشجيعات
+1 challenge	تحدٍّ واحد
+{1} challenges	{1} تحديات
+Your circles today	دوائرك اليوم
+Tomorrow is light already.	الغد خفيف بالفعل.
+take tomorrow a little easier. These slots would be free:	خذ الغد بهدوء أكثر. ستصبح هذه الفترات خالية:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	يتغير الغد فقط. يبقى روتينك كما هو، ويمكنك إعادة فترة من تبويب الروتين.
+A lighter day?	يوم أخف؟
+No, thank you	لا، شكرًا
+Use it tomorrow	استخدمه غدًا
+Tomorrow is lighter now.	أصبح الغد أخف.
+Good start	بداية جيدة
+Take some rest	خذ قسطًا من الراحة
+Thank you	شكرًا
+Time to study	حان وقت الدراسة
+Suggests a lighter day	يقترح يومًا أخف
+Wants to study with you	يريد الدراسة معك
+Week until	الأسبوع حتى
+Made on your phone by Dinacharya: Focus Launcher	أُنشئ على هاتفك بواسطة Dinacharya: Focus Launcher
+Could not make the PDF.	تعذّر إنشاء ملف PDF.
+studying now	يدرسون الآن
+The room is open now	الغرفة مفتوحة الآن
+The room is closed	الغرفة مغلقة
+{1}st	المركز {1}
+{1}nd	المركز {1}
+{1}rd	المركز {1}
+{1}th	المركز {1}
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	بدون Pro يمكنك أن تكون في دائرة واحدة، والدائرة التي تنشئها تتسع إلى 10 أشخاص. مع Pro يمكنك أن تكون في 10 دوائر، والدائرة التي تنشئها تتسع إلى 150.
+On plan	ضمن الخطة
+Behind	متأخرون
+Not started	لم يبدؤوا
+Not started or not shared	لم يبدؤوا أو لم يشاركوا
+nobody yet	لا أحد بعد
+It is seen after the slot, so it never interrupts study.	يُرى بعد الفترة، فلا يقطع الدراسة أبدًا.
+See	عرض
+{1} days	{1} يومًا
+{1} hours	{1} ساعة
+{1} people now, mentors too	{1} شخصًا الآن، مع المرشدين

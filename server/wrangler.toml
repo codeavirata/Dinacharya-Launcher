@@ -14,7 +14,12 @@ database_id = "REPLACE_WITH_DATABASE_ID"
 directory = "./public"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/v1/*", "/i/*", "/health"]
+run_worker_first = ["/v1/*", "/i/*", "/c/*", "/health"]
+
+# Circle: the number of the Google Cloud project whose Android client signs people in (Google Cloud > Dashboard > Project number; more than one with
+# commas). Not a secret. A Google token made for any other project is refused.
+[vars]
+GOOGLE_PROJECT = "577670501709"
 
 # --- rate limits (optional: the deploy workflow leaves this part out if Cloudflare refuses it) ---
 # Counted per address and route in each Cloudflare location; nothing is stored. Needs wrangler 4.36 or later.

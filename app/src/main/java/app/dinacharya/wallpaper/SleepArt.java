@@ -85,6 +85,9 @@ final class SleepArt {
     private int[] scol = new int[0];
     private boolean[] sbig = new boolean[0];
 
+    /** More than 0 when the phone is locked: its own clock stands over the report, which leaves its clock out and begins this far down (a part of the height). */
+    float lockTop;
+
     // what the report is being drawn with (set for the length of one build)
     private Canvas cv;
     private int W, H;
@@ -106,7 +109,7 @@ final class SleepArt {
             bgKey = bk;
             fgKey = "";
         }
-        String fk = bk + "/" + (nowMs / 60000L) + "/" + System.identityHashCode(data) + "/" + window.clock + window.h24 + window.alarmOn + "/" + window.endMs;
+        String fk = bk + "/" + (nowMs / 60000L) + "/" + System.identityHashCode(data) + "/" + window.clock + window.h24 + window.alarmOn + "/" + window.endMs + "/" + lockTop;
         if (fgBmp == null || !fk.equals(fgKey)) {
             buildForeground(w, h, window, data, z, nowMs, look);
             fgKey = fk;
@@ -334,6 +337,11 @@ final class SleepArt {
         x0 = (w - 390 * u) / 2f;
         cv = null;
         float need = lay();
+        for (int i = 0; lockTop > 0f && need * u > h && i < 6; i++) {   // the clock of the phone keeps its room whatever size the report is
+            u *= Math.max(0.5f, h * (1f - lockTop) / (need * u - h * lockTop)) * 0.995f;
+            x0 = (w - 390 * u) / 2f;
+            need = lay();
+        }
         if (need * u > h) {
             // a short screen: everything a little smaller, so the footer still fits
             u = h / need * 0.995f;
@@ -491,8 +499,9 @@ final class SleepArt {
     /** The Day Summary of Fluid Horizon: the clock and the night on top, one glass card in the middle, the way to the full report below. */
     private float lay() {
         if (cv != null && win.choice == SleepReport.HILLS) hills();
-        header(52);
-        float top = 164;
+        final float down = lockTop > 0f ? lockTop * H / u : 52f;
+        header(down);
+        float top = lockTop > 0f ? down + 34f : 164f;
         Canvas keep = cv;
         cv = null;
         float end = summary(top);   // measured first, so the card can be drawn under what it holds
@@ -505,8 +514,10 @@ final class SleepArt {
         if (cv == null) return needed;
         float hd = H / u;
         float hintTop = hd - 24 - 14 - 12 - 14 - 12;
-        text(Lang.tr("Tap for the full report"), 195, hintTop, 14, 12, lk.muted, REG, Paint.Align.CENTER, 0f);
-        chevronDown(195, hintTop + 21);
+        if (lockTop <= 0f) {   // a locked phone has nothing to tap
+            text(Lang.tr("Tap for the full report"), 195, hintTop, 14, 12, lk.muted, REG, Paint.Align.CENTER, 0f);
+            chevronDown(195, hintTop + 21);
+        }
         text("© 2026  |  Developed by Code Avirata", 195, hintTop + 24, 14, 11, alpha(lk.muted, 0.8f), REG, Paint.Align.CENTER, 0f);
         return needed;
     }
@@ -543,6 +554,17 @@ final class SleepArt {
     private void header(float y) {
         ZonedDateTime t = Instant.ofEpochMilli(now).atZone(zone);
         String date = t.format(DateTimeFormatter.ofPattern("EEEE d MMM", Lang.locale()));
+        if (lockTop > 0f) {
+            // only the night, on one line: the phone writes the time and the date itself
+            String night = Lang.tr("Sleep") + " · " + compact(win.endMs - now) + " " + Lang.tr("left");
+            String wake = Lang.tr("Wake") + " " + clockText(win.endMs).toUpperCase(Locale.ROOT);
+            moon(X(28), Y(y + 6), 14 * u);
+            text(night, 48, y + 4, 18, 13, lk.ink, REG, Paint.Align.LEFT, 0f);
+            float room = measure(wake, 13, REG, 0f);
+            bell(362 - room - 6 - 16, y + 4);
+            text(wake, 362, y + 4, 18, 13, lk.muted, REG, Paint.Align.RIGHT, 0f);
+            return;
+        }
         if (win.clock) {
             String full = Routine.formatTime(t.getHour() * 60 + t.getMinute(), win.h24);
             int sp = full.indexOf(' ');

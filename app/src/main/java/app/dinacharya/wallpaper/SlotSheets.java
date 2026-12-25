@@ -62,9 +62,9 @@ final class SlotSheets {
         final Routine.Slot cs = saved.sc.slots.get(ch.index);
         final String cur = named(cs.block.title, cs.block.kind);
         final long endMs = saved.slotEndMs(ch.index);
-        final Glass.Sheet sheet = new Glass.Sheet(a, "Adjust time", "“" + cur + "” ends at " + clock(endMs, h24) + ". Today only.");
+        final Glass.Sheet sheet = new Glass.Sheet(a, "Adjust time", "“" + cur + "” ends at " + clock(endMs, h24) + ". Today only.").icon(Glyph.TIMER);
         final int[] mode = {ch.canGrow() ? 0 : 1};   // 0 more time, 1 less time
-        final TextView from = Glass.eyebrow(a, "Take the time from", Glass.FAINT);
+        final TextView from = Glass.eyebrow(a, "Take the time from", Glass.MUTE);
         final Glass.Choices[] list = new Glass.Choices[1];
         final Glass.Stepper[] st = new Glass.Stepper[1];
         final TextView preview = Glass.note(a, "");
@@ -99,7 +99,7 @@ final class SlotSheets {
                 int most = mode[0] == 0 ? ch.maxGrow(o) : ch.maxShrink(o);
                 list[0].side(i, most >= SlotAdjust.STEP ? "up to " + most + " min" : "none");
             }
-            from.setText(Lang.tr(mode[0] == 0 ? "Take the time from" : "Give the time to").toUpperCase(java.util.Locale.ROOT));
+            from.setText(Lang.tr(mode[0] == 0 ? "Take the time from" : "Give the time to"));
         };
         list[0] = new Glass.Choices(a, i -> redraw.run());
         for (SlotAdjust.Option o : ch.others) {
@@ -183,26 +183,26 @@ final class SlotSheets {
         final String cur = named(o.titleCur, Routine.TASK);
         final String next = o.titleNext.isEmpty() ? "the next slot" : o.titleNext;
         final FinishChoices fc = FinishChoices.of(o);
-        final Glass.Sheet sheet = new Glass.Sheet(a, o.curIsSleep ? "Wake up early?" : "Finish “" + cur + "”?", null);
+        final Glass.Sheet sheet = new Glass.Sheet(a, o.curIsSleep ? "Wake up early?" : "Finish “" + cur + "”?", null).icon(Glyph.CHECK_ROUND);
         final LinearLayout first = column(a);
         first.addView(Glass.note(a, "“" + cur + "” was to end at " + clock(o.plannedEndMs, h24) + ". “" + next + "” still ends at "
                 + clock(o.nextEndMs, h24) + ", so it gets the time that is left."));
         if (fc.confirmOnly()) {
-            first.addView(Glass.main(a, "Yes, finish", v -> {
+            first.addView(Glass.answer(a, true, Glyph.CHECK, "Yes, finish", v -> {
                 sheet.dismiss();
                 EarlyDialog.run(a, o, SlotActions.EARLY_NOW, 0, changed);
             }), Glass.wide(a, 22));
             first.addView(Glass.quiet(a, "Not yet", v -> sheet.dismiss()), Glass.wide(a, 4));
         } else {
-            first.addView(Glass.main(a, "Start “" + next + "”", v -> {
+            first.addView(Glass.answer(a, true, Glyph.PLAY, "Start “" + next + "”", v -> {
                 sheet.dismiss();
                 EarlyDialog.run(a, o, SlotActions.EARLY_NOW, 0, changed);
             }), Glass.wide(a, 22));
             if (fc.rest) {
-                first.addView(Glass.glass(a, "Take a break", v -> restStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
+                first.addView(Glass.answer(a, false, Glyph.COFFEE, "Take a break", v -> restStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
             }
             if (fc.newActivity) {
-                first.addView(Glass.glass(a, "New activity", v -> activityStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
+                first.addView(Glass.answer(a, false, Glyph.PLUS, "New activity", v -> activityStep(a, sheet, first, o, changed)), Glass.wide(a, 10));
             }
             first.addView(Glass.quiet(a, "Cancel", v -> sheet.dismiss()), Glass.wide(a, 4));
         }
@@ -246,7 +246,7 @@ final class SlotSheets {
         final Glass.Stepper fromLeft = new Glass.Stepper(a, Math.min(30, leftMax), 0, Math.max(SlotAdjust.STEP, leftMax), SlotAdjust.STEP, "min from the time left", null);
         final Glass.Stepper fromNext = new Glass.Stepper(a, 0, 0, Math.max(SlotAdjust.STEP, FinishChoices.maxFromNext(o, fromLeft.value())), SlotAdjust.STEP, "min taken from “" + next + "”", null);
         final TextView summary = Glass.note(a, "");
-        final TextView warn = Glass.text(a, "", 13.5f, Glass.AMBER, true);
+        final TextView warn = Glass.text(a, "", 14, Glass.AMBER, true);
         final TextView go = Glass.main(a, "Start", null);
 
         final Runnable draw = () -> {
@@ -284,7 +284,7 @@ final class SlotSheets {
         LinearLayout box = column(a);
         box.addView(name);
         box.addView(type.view, Glass.wide(a, 18));
-        box.addView(Glass.eyebrow(a, "How long", Glass.FAINT), Glass.wide(a, 22));
+        box.addView(Glass.eyebrow(a, "How long", Glass.MUTE), Glass.wide(a, 22));
         box.addView(fromLeft.view, Glass.wide(a, 8));
         box.addView(fromNext.view, Glass.wide(a, 10));
         box.addView(summary, Glass.wide(a, 14));
@@ -313,7 +313,7 @@ final class SlotSheets {
         final boolean h24 = Store.load(a).fmt24;
         final String cur = named(o.titleCur, Routine.TASK);
         final Glass.Sheet sheet = new Glass.Sheet(a, "Go to sleep early?", "Sleep was to begin at " + clock(o.plannedEndMs, h24) + ". If you go to sleep now, “"
-                + cur + "” ends here and your wake-up alarm stays as planned.");
+                + cur + "” ends here and your wake-up alarm stays as planned.").icon(Glyph.MOON);
         LinearLayout box = column(a);
         box.addView(Glass.main(a, "I am going to sleep", v -> {
             sheet.dismiss();
@@ -333,7 +333,7 @@ final class SlotSheets {
         final boolean h24 = Store.load(a).fmt24;
         final String next = o.titleNext.isEmpty() ? "the first slot" : o.titleNext;
         final Glass.Sheet sheet = new Glass.Sheet(a, "Wake up early?", "Your day was to start at " + clock(o.plannedEndMs, h24) + ". Start it now, and “" + next
-                + "” begins early. It still ends at " + clock(o.nextEndMs, h24) + ", so it gets the time that was left.");
+                + "” begins early. It still ends at " + clock(o.nextEndMs, h24) + ", so it gets the time that was left.").icon(Glyph.SUN);
         LinearLayout box = column(a);
         box.addView(Glass.main(a, "Start my day now", v -> {
             sheet.dismiss();
@@ -362,7 +362,7 @@ final class SlotSheets {
         final boolean h24 = Store.load(a).fmt24;
         final boolean canStep = room >= SlotPlay.STEP;
         final boolean[] untilEnd = {!canStep};   // a slot with under 5 minutes left can only be rested to its end
-        final Glass.Sheet sheet = new Glass.Sheet(a, "Take a break", "The slot goes on after it and keeps its end.");
+        final Glass.Sheet sheet = new Glass.Sheet(a, "Take a break", "The slot goes on after it and keeps its end.").icon(Glyph.COFFEE);
         final Glass.Stepper st = new Glass.Stepper(a, 10, SlotPlay.STEP, Math.max(room, SlotPlay.STEP), SlotPlay.STEP, "min", null);
         final TextView caption = Glass.note(a, "");
         final Runnable draw = () -> {
@@ -382,7 +382,7 @@ final class SlotSheets {
         st.setActive(!untilEnd[0]);
         st.onChange(v -> draw.run());
         draw.run();
-        box.addView(Glass.main(a, "Start the break", v -> {
+        box.addView(Glass.answer(a, true, Glyph.COFFEE, "Start the break", v -> {
             // "until the slot ends" asks for a minute more than is left; the break is cut at the end of the slot
             long end = SlotActions.takeBreak(a, untilEnd[0] ? room + 1 : st.value());
             if (end < 0) {
@@ -412,7 +412,7 @@ final class SlotSheets {
         final boolean h24 = Store.load(a).fmt24;
         final String prev = prevTitle == null || prevTitle.isEmpty() ? "The slot before" : prevTitle;
         final String next = nextTitle == null || nextTitle.isEmpty() ? "the next slot" : nextTitle;
-        final Glass.Sheet sheet = new Glass.Sheet(a, "Continue “" + prev + "”", "Keep it going until a time you choose. Then “" + next + "” starts.");
+        final Glass.Sheet sheet = new Glass.Sheet(a, "Continue “" + prev + "”", "Keep it going until a time you choose. Then “" + next + "” starts.").icon(Glyph.PLAY);
         final boolean canStep = room >= SlotPlay.STEP;
         final boolean[] whole = {!canStep};
         final Glass.Stepper st = new Glass.Stepper(a, Math.max(SlotPlay.STEP, initial), SlotPlay.STEP, Math.max(room, SlotPlay.STEP), SlotPlay.STEP, "", null);
@@ -454,7 +454,7 @@ final class SlotSheets {
         }
         final boolean h24 = Store.load(a).fmt24;
         final String title = slotTitle == null || slotTitle.isEmpty() ? "The slot" : slotTitle;
-        final Glass.Sheet sheet = new Glass.Sheet(a, "Break first", "Rest for a while, then “" + title + "” starts. I will ask again then.");
+        final Glass.Sheet sheet = new Glass.Sheet(a, "Break first", "Rest for a while, then “" + title + "” starts. I will ask again then.").icon(Glyph.COFFEE);
         final Glass.Stepper st = new Glass.Stepper(a, initial, SlotPlay.STEP, room, SlotPlay.STEP, "min", null);
         final TextView caption = Glass.note(a, "");
         final Runnable draw = () -> caption.setText("Rest until " + clock(System.currentTimeMillis() + st.value() * 60000L, h24) + ".");
@@ -486,7 +486,7 @@ final class SlotSheets {
         final String mt = missedTitle == null || missedTitle.isEmpty() ? "The slot" : missedTitle;
         final String ct = currentTitle == null || currentTitle.isEmpty() ? "the next slot" : currentTitle;
         final Glass.Sheet sheet = new Glass.Sheet(a, "Start “" + mt + "” now", "You did not answer its alarm. Start it now for as long as you choose; “" + ct
-                + "” carries on after it, and the rest of your day stays as it is.");
+                + "” carries on after it, and the rest of your day stays as it is.").icon(Glyph.PLAY);
         final Glass.Stepper st = new Glass.Stepper(a, Math.min(Math.max(initial, SlotPlay.STEP), room), SlotPlay.STEP, room, SlotPlay.STEP, "min", null);
         final TextView caption = Glass.note(a, "");
         final Runnable draw = () -> {
@@ -602,7 +602,7 @@ final class SlotSheets {
         final int baseKind = ck;
         final String baseSub = cs;
 
-        final Glass.Sheet sheet = new Glass.Sheet(a, "Change plan", "This changes today only. The rest of the slot goes back to your saved plan.");
+        final Glass.Sheet sheet = new Glass.Sheet(a, "Change plan", "This changes today only. The rest of the slot goes back to your saved plan.").icon(Glyph.SWAP);
         final EditText name = Glass.field(a, "What will you do instead?", title);
         final Glass.TypePick type = new Glass.TypePick(a, base, ck, cs);
         final LinearLayout[] panel = new LinearLayout[3];
@@ -656,7 +656,7 @@ final class SlotSheets {
             } else if (k == 1) {
                 p.addView(Glass.note(a, "“" + prev.title + "” goes on into this slot."));
             } else {
-                p.addView(Glass.eyebrow(a, "Swap with which slot?", Glass.FAINT));
+                p.addView(Glass.eyebrow(a, "Swap with which slot?", Glass.MUTE));
                 p.addView(target.view, Glass.wide(a, 8));
                 p.addView(swapMode.view, Glass.wide(a, 12));
                 if (late) {

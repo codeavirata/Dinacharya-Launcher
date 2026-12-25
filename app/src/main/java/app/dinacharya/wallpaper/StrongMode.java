@@ -95,7 +95,9 @@ final class StrongMode {
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
                 else c.startService(i);
             } else {
-                c.stopService(new Intent(c, GuardService.class));
+                // Stopped before it has shown its notification, Android would close the whole app. While it is still starting it is left
+                // alone: it looks at the settings itself and stops when there is nothing to hold.
+                if (GuardService.up()) c.stopService(new Intent(c, GuardService.class));
             }
         } catch (RuntimeException e) {
             // Android may refuse to start a service from where we are (the app is in the background): the next screen opens it.
@@ -225,9 +227,9 @@ final class StrongMode {
         try {
             new DBuilder(a)
                     .setTitle("Allow display over other apps?")
-                    .setMessage("To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows "
+                    .setMessage("To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows "
                             + "its lock screen in front of that app. Android asks you to allow this.\n\n"
-                            + "Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. "
+                            + "Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. "
                             + "You can switch it off there at any time.")
                     .setPositiveButton("Continue", (d, w) -> askOverlay(a))
                     .setNegativeButton("Not now", (d, w) -> declined(a))
