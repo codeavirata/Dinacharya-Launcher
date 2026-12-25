@@ -31,13 +31,12 @@ adb shell "cmd package query-activities --brief -a android.intent.action.MAIN -c
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null; adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION 2>/dev/null
 ms() { echo $(( $(TZ=Asia/Kolkata date -d "2026-11-27 $1" +%s) * 1000 )); }
 at 1012; sky none 0; lang en; adb shell "run-as $P rm -f shared_prefs/circle.xml"; hist
-adb shell settings put secure immersive_mode_confirmations confirmed
-w 0650 clear 14 1 1 4 sky_dawn; w 1035 fair 24 1 1 4 sky_morn; w 1735 clear 22 1 1 4 sky_dusk; w 1930 clear 16 1 0 4 sky_night
+w 1012 fair 24 1 1 4 h_arc; w 1012 fair 24 1 1 5 h_clean; w 0650 clear 14 1 1 4 sky_dawn; w 1600 rain 21 1 1 4 sky_rain; w 1735 clear 22 1 1 4 sky_dusk; w 2025 clear 16 1 0 4 sky_night
+at 1012; prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; find_tap Routine; sleep 3; shot app_routine 1
+at 0940; sky none 0; home 1 1 5; up 500; sleep 2; up 300; up 300; up 300; sleep 1; find_tap Videos; sleep 2; shot pause1 1; adb shell am force-stop $P
+at 2106; prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 2; find_tap Insights; sleep 4; shot ins1 1
 simple='<string name="app_mode">simple</string>'
 { sed '/^R/d' tools/cfg/n.txt; echo "homeReady=1"; i=0; for x in "com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity@0|Phone" "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity@0|Messages" "com.android.camera2/com.android.camera.CameraLauncher@0|Camera" "com.sample.music/com.sample.music.A@0|Music"; do printf 'H\t%s\t%s\t%s\t\n' $i "${x%|*}" "${x#*|}"; i=$((i+1)); done; } > tools/cfg/m.txt
 mbase=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml m | sed 's/[&|]/\\&/g')</string>|")
-at 0940; sky fair 21; prefs "$mbase$(T 1 1 "$(D 5)")$simple"; go MainActivity; sleep 5; adb shell input keyevent 4; go LauncherActivity; sleep 4; shot sm_1 1
-for s in lake dunes mist sage night; do prefs "$mbase$(T 1 1 "$(D 5)")$simple<string name=\"calm_scene\">$s</string>"; go LauncherActivity; sleep 4; shot sm_$s 1; done
-at 1930; sky clear 16; prefs "$mbase$(T 1 1 "$(D 5)")$simple"; go LauncherActivity; sleep 4; shot sm_eve 1
-adb shell "date 112807402026.00"; demo 0740; sky fair 16; go LauncherActivity; sleep 4; shot sm_next 1
-at 0925; sky none 0; prefs "$base$(T 1 2 "$(D 5)")"; go ZenActivity --ez manual true; sleep 5; shot monk_ask 1; find_tap Candle; sleep 1; find_tap "Enter Monk mode"; sleep 4; adb shell input tap 900 2243; sleep 8; shot monk_candle 1; find_tap Hourglass; sleep 6; shot monk_glass 1; find_tap Timer; sleep 5; shot monk_timer 1
+at 1930; sky clear 16; prefs "$mbase$(T 1 1 "$(D 5)")$simple"; go LauncherActivity; sleep 4; shot live_eve 1
+adb shell "date 112807402026.00"; demo 0740; sleep 70; shot live_next 1

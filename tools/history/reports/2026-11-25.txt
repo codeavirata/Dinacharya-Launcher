@@ -145,7 +145,7 @@ Z	B	3	40	Morning walk	1	Exercise
 Z	B	2	30	Breakfast	1	Meal	
 Z	B	0	120	Deep work	1	Work	
 Z	B	1	15	Short break	1	Other	
-Z	B	0	90	Study	1	Study	
+Z	B	0	90	Maths practice	1	Study	
 Z	B	0	45	Emails & calls	1	Work	
 Z	B	3	50	Learn a language	1	Reading	
 Z	B	2	60	Lunch	1	Meal	
