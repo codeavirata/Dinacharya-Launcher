@@ -793,6 +793,7 @@ public class LauncherActivity extends LangActivity {
     /** One button at a time (the home app, then the locks, then the wallpaper), and the day ends above it, so no slot is ever covered. */
     private void onePill() {
         if (defaultPill == null || lockPill == null || wallPill == null) return;
+        homeWanted = lockWanted = wallWanted = false;   // PHOTOS ONLY: the emulator loses its live wallpaper with every restart
         defaultPill.setVisibility(homeWanted ? View.VISIBLE : View.GONE);
         lockPill.setVisibility(!homeWanted && lockWanted ? View.VISIBLE : View.GONE);
         wallPill.setVisibility(!homeWanted && !lockWanted && wallWanted ? View.VISIBLE : View.GONE);
