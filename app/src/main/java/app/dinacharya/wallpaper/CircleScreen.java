@@ -236,12 +236,12 @@ abstract class CircleScreen extends LangActivity {
     }
 
     protected static String people(int n) {
-        return Lang.tr(n == 1 ? "1 person is going" : n + " people are going");
+        return Lang.tr(n == 0 ? "nobody yet" : n == 1 ? "1 person is going" : n + " people are going");
     }
 
     /** How long someone has studied, or why they do not: the line under a face. */
     protected String line(CircleClient.Person p, long gone) {
-        if ("study".equals(p.live)) return Lang.tr(CircleRules.span((p.secs + gone) / 60));
+        if ("study".equals(p.live)) return Lang.tr(CircleRules.span(Math.max(1, (p.secs + gone) / 60)));
         if ("break".equals(p.live)) return Lang.tr("On a break");
         if (p.me) {
             String next = next();

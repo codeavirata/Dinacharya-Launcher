@@ -18,7 +18,7 @@ public final class CircleRules {
     /** "25 min", "2h 05m": how long somebody studies. */
     public static String span(long minutes) {
         long m = Math.max(0, minutes);
-        return m < 60 ? m + " min" : m / 60 + "h " + (m % 60 < 10 ? "0" : "") + m % 60 + "m";
+        return m < 60 ? m + " min" : m % 60 == 0 ? m / 60 + "h" : m / 60 + "h " + (m % 60 < 10 ? "0" : "") + m % 60 + "m";
     }
 
     /** Whole hours, for a week. */

@@ -320,6 +320,7 @@ public final class CircleClient {
                 (p.mentor ? mentors : people).add(p);
                 if (p.me) me = p;
             }
+            mentors.sort((x, y) -> x.owner == y.owner ? 0 : x.owner ? -1 : 1);   // the owner speaks for the circle
             owner = a.yes("owner");
             boss = a.yes("boss");
             mentor = a.yes("mentor");
