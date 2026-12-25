@@ -1,0 +1,77 @@
+APP NAME
+Dinacharya: Focus Launcher
+
+SHORT DESCRIPTION
+Minimalistischer Launcher, Tagesplaner, App-Sperre, Fokusmodus.
+
+FULL DESCRIPTION
+Dinacharya ist ein minimalistischer Launcher und Tagesroutine-Planer in einem. Er macht Ihren Android-Startbildschirm zum Tagesplaner: was jetzt ansteht, wie viel Zeit bleibt und was danach kommt. Außerdem hält er ablenkende Apps auf Abstand, damit Sie weniger Bildschirmzeit haben und mehr schaffen.
+
+Die meisten Planer stecken in einer App, die man zu öffnen vergisst. Dieser Fokus-Launcher legt Ihren Plan dorthin, wo Sie ohnehin hinsehen: bei jedem Entsperren Ihres Handys.
+
+Minimalistischer Startbildschirm
+• Aufgeräumt und ablenkungsfrei, ohne Symbole und ohne Feed
+• Uhrzeit, Datum und jeder Zeitblock Ihres Tages, der aktuelle hervorgehoben
+• Alle Apps in einer schlichten Textliste mit Suche
+• Ihr Tag kann auch als Live-Hintergrund auf dem Sperrbildschirm erscheinen
+
+Planer für Ihre Tagesroutine
+• Planen Sie den Tag in Zeitblöcken: Lernen, Arbeit, Sport, Essen und Schlaf
+• Notizen und To-do-Listen hinzufügen, per Ziehen neu ordnen
+• Eigene Routinen für Wochenenden oder einen einzelnen Tag (Pro)
+
+Wecker, die nachfragen
+• Zum Start eines Blocks wählen Sie: jetzt starten, später starten, weitermachen oder Plan ändern
+• Ein Wecker zum Aufstehen und eine sanfte Frage vor dem Schlafen
+
+Fokusmodus und App-Sperre
+• Pause: kurze Wartezeit, bevor sich eine ablenkende App öffnet, damit Sie umkehren können
+• App-Sperre: eine App für die gewählten Stunden sperren, oder Gruppen von Apps beim Lernen und Arbeiten (Pro)
+• Tägliche Zeitlimits für Apps, die Ihre Zeit fressen (Pro)
+• Jüngermodus: kein Weg an den Sperren vorbei, bis der Block endet (Pro)
+• Mönchsmodus: ein Fokus-Timer hält das ganze Handy bis zu 3 Stunden für konzentriertes Arbeiten. Anrufe funktionieren weiter (Pro)
+
+Gemeinsam lernen
+• Bilden Sie einen Kreis mit Freunden, Mitschülern oder einer Lerngruppe
+• Sehen Sie, wer gerade lernt, und treten Sie einem Lernraum mit Zeitrunden und Pausen bei
+• Wochenrangliste, Teamziele und Challenges
+• Optional. Sie bestimmen, was jeder Kreis sieht, und es gibt keinen offenen Chat
+
+Bildschirmzeit und Gewohnheiten
+• Bildschirmzeit nach App und Zeit nach Aktivität
+• Ein Punktestand für jeden Tag und ein Bericht, den Sie als PDF speichern können
+• Wochentrends, Ziele und Serien für bessere Gewohnheiten (Pro)
+
+Nur ein schlichter Launcher?
+Wählen Sie „Nur minimalistisch“: eine Uhr, ein paar App-Namen und ein ruhiger Hintergrund. Kein Zeitplan, keine Wecker. Sie können jederzeit wechseln.
+
+Für wen
+• Lernende, die sich auf Prüfungen wie UPSC, SSC, JEE oder NEET vorbereiten und einen Lernplan brauchen, den sie wirklich einhalten
+• Menschen im Homeoffice, die besseres Zeitmanagement und mehr Fokus wollen
+• Alle, die einen digitalen Detox und einen einfachen Handy-Launcher möchten, ohne das Smartphone aufzugeben
+
+Ruhiges Aussehen
+Heller und dunkler Modus, vier Designs, Hintergründe passend zu Sonne und Wetter.
+
+15 Sprachen
+Deutsch, Englisch, Hindi, Französisch, Spanisch und zehn weitere.
+
+Kostenlos und Pro
+Startbildschirm, Planer, Wecker, To-dos und der Bericht von heute sind kostenlos, mit einer Pause und einer App-Sperre. Auf einigen Dashboard-Seiten gibt es kleine Anzeigen, nie auf dem Startbildschirm, bei Weckern oder auf Sperrbildschirmen. Pro, monatlich oder einmalig für immer, entfernt die Werbung und schaltet alles frei, was mit Pro markiert ist.
+
+Ihre Daten
+Ihre Routine und Berichte bleiben auf Ihrem Handy, außer Sie sichern sie in Ihrem eigenen Google Drive oder teilen Ihren Punktestand. Kreis, Wetter und Einladungen sind optional und senden nur, was nötig ist. Einige anonyme Nutzungszahlen (etwa „Einrichtung abgeschlossen“) gehen an Firebase Analytics, damit wir die App verbessern können; Sie können sie in den Einstellungen abschalten. Der Bedienungshilfen-Dienst wird nicht verwendet. Nutzungszugriff und „Über anderen Apps anzeigen“ dienen nur der App-Zeit und den Sperren.
+
+Sie können jederzeit zu Ihrem alten Startbildschirm zurückkehren.
+
+„Dinacharya“ ist das Sanskrit-Wort für tägliche Routine. Entwickelt von Code Avirata.
+
+WHAT'S NEW
+• Neuer Name: Dinacharya: Focus Launcher
+• Kreis: gemeinsam lernen mit Freunden oder einer Gruppe, mit Rangliste, Challenges, Lernräumen und Mentor
+• Neues Design und neuer Startbildschirm, hell und dunkel
+• Wählen Sie Ihren Stil: mit Routine oder nur minimalistisch
+• Hintergründe, die Sonne und Wetter folgen
+• Jüngermodus und Mönchsmodus für tiefen Fokus
+• Vier Designs, „Klar“ ist für alle kostenlos
+• 15 Sprachen

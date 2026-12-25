@@ -1,0 +1,81 @@
+APP NAME
+Dinacharya: Focus Launcher
+
+SHORT DESCRIPTION
+Launcher minimalista e agenda del giorno: blocco app, focus, tempo di utilizzo.
+
+FULL DESCRIPTION
+Dinacharya è insieme un launcher minimalista e un'agenda per la routine quotidiana. La schermata Home di Android diventa il tuo piano del giorno: cosa fare ora, quanto manca e cosa viene dopo. Le app che distraggono restano in attesa: meno tempo davanti allo schermo, più cose fatte.
+
+Molte agende stanno in un'app che ci si dimentica di aprire. Questo launcher mette il piano dove guardi già, ogni volta che sblocchi il telefono.
+
+Schermata Home minimalista
+• Pulita e senza distrazioni, senza icone e senza feed
+• Ora, data e ogni fascia della giornata, con quella attuale in evidenza
+• Tutte le app in un semplice elenco di testo con ricerca
+• Nascondi le app che non vuoi vedere
+• La giornata può apparire anche sulla schermata di blocco, come sfondo animato
+
+Agenda per la routine quotidiana
+• Pianifica la giornata a blocchi di tempo: studio, lavoro, sport, pasti e sonno
+• Aggiungi note e cose da fare, trascina per riordinare
+• Finisci prima, fai una pausa o cambia il piano
+• Routine separate per il fine settimana o un solo giorno (Pro)
+
+Sveglie che chiedono
+• Quando inizia una fascia scegli: inizia ora, più tardi, continua o cambia il piano
+• Ogni fascia può suonare, vibrare o restare in silenzio
+• Una sveglia al mattino e una domanda gentile prima di dormire
+
+Modalità focus e blocco app
+• Pausa: una breve attesa prima che si apra un'app che distrae, così puoi tornare indietro
+• Blocco app: blocca un'app nelle ore che scegli, o gruppi di app mentre studi o lavori (Pro)
+• Limiti di tempo giornalieri per le app che ti rubano tempo (Pro)
+• Modalità discepolo: nessun modo di aggirare i blocchi fino alla fine della fascia (Pro)
+• Modalità monaco: un timer blocca tutto il telefono per il lavoro profondo, fino a 3 ore. Le chiamate funzionano sempre (Pro)
+
+Studia con gli amici
+• Crea una cerchia con amici, compagni o un gruppo di studio
+• Guarda chi sta studiando ed entra in una stanza di studio con turni e pause a tempo
+• Classifica settimanale, obiettivi di squadra e sfide
+• Un mentore può dare compiti e vedere chi ha bisogno di aiuto
+• Facoltativo. Scegli tu cosa vede ogni cerchia, e non c'è chat aperta
+
+Tempo di utilizzo e abitudini
+• Tempo di utilizzo per app e tempo per attività
+• Un punteggio per ogni giorno e un report da salvare in PDF
+• Tendenze settimanali, obiettivi e serie per abitudini migliori (Pro)
+
+Vuoi solo un launcher minimalista?
+Scegli "Solo minimalista": un orologio, pochi nomi di app e uno sfondo calmo. Niente programma, niente sveglie. Puoi cambiare quando vuoi.
+
+Per chi
+• Studenti che preparano esami e vogliono un piano di studio da seguire davvero
+• Chi lavora da casa e vuole gestire meglio il tempo
+• Chi cerca un detox digitale e un launcher semplice senza rinunciare allo smartphone
+
+Un aspetto calmo
+Tema chiaro e scuro, quattro stili e sfondi che seguono il sole e il meteo. La posizione approssimativa è facoltativa.
+
+15 lingue
+Italiano, inglese, hindi, bengalese, gujarati, marathi, tamil, telugu, arabo, francese, tedesco, indonesiano, portoghese, russo e spagnolo.
+
+Gratis e Pro
+Schermata Home, agenda, sveglie, cose da fare e report di oggi sono gratis, con una pausa e un blocco app. Ci sono piccoli annunci in alcune pagine della dashboard, mai su Home, sveglie o schermate di blocco. Pro, mensile o una volta per sempre, toglie gli annunci e apre tutto ciò che è segnato Pro.
+
+I tuoi dati
+Routine e report restano sul telefono, a meno che tu non li salvi nel tuo Google Drive o condivida il punteggio. Cerchia, meteo e inviti sono facoltativi e inviano solo il necessario. Pochi numeri d'uso anonimi (come "configurazione completata") vanno a Firebase Analytics per aiutarci a migliorare l'app; puoi disattivarli nelle Impostazioni. Il servizio di accessibilità non è usato. Accesso all'utilizzo e "mostra sopra altre app" servono solo per il tempo delle app e i blocchi.
+
+Puoi tornare alla vecchia Home in qualsiasi momento.
+
+"Dinacharya" è la parola sanscrita per routine quotidiana. Sviluppata da Code Avirata.
+
+WHAT'S NEW
+• Un nuovo nome: Dinacharya: Focus Launcher
+• Cerchia: studia con amici o con un gruppo, con classifica, sfide, stanze di studio e un mentore
+• App e schermata Home ridisegnate, chiare e scure
+• Scegli il tuo stile: con routine o Solo minimalista
+• Sfondi che seguono il sole e il meteo
+• Modalità discepolo e Modalità monaco per la concentrazione
+• Quattro temi, Essenziale gratis per tutti
+• 15 lingue
