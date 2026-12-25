@@ -41,6 +41,8 @@ final class CalmPainter {
 
     /** True on the home screen and the wallpaper: the drawn pictures follow the sun and the weather there, and stay as they are in the gallery. */
     boolean live;
+    /** How dark the sky is when the words on a light drawn wallpaper turn light. */
+    static final float NIGHT = 0.45f;
     private final SkyPaint skyPaint = new SkyPaint();
     private SkyNow sky;
 
@@ -60,7 +62,7 @@ final class CalmPainter {
         CalmCatalog.Scene s = CalmCatalog.builtIn(id);
         if (s != null) {
             scene(c, w, h, s);
-            light = s.light || sky != null && sky.night > 0.45f;
+            light = s.light || sky != null && sky.night > NIGHT;
         } else {
             CalmCatalog.Entry e = CalmStore.entry(ctx, id);
             Bitmap b = e == null ? null : picture(ctx, e, w, h);
@@ -70,7 +72,7 @@ final class CalmPainter {
             } else {
                 s = CalmCatalog.builtIn(CalmCatalog.DEFAULT_ID);
                 scene(c, w, h, s);
-                light = s.light || sky != null && sky.night > 0.45f;
+                light = s.light || sky != null && sky.night > NIGHT;
             }
         }
         if (words) clock(c, w, h, ctx, now, light);
@@ -117,7 +119,7 @@ final class CalmPainter {
             c.scale(k, k);
             if (!s.stars) skyPaint.stars(c, 10f, hh * 0.5f, 30, sky.night * sky.through());
             int mid = lit(s.mid, s.light, 0.35f);
-            boolean dim = s.light || sky.night > 0.45f;
+            boolean dim = s.light || sky.night > NIGHT;
             int cloud = DaySky.alpha(DaySky.mix(mid, sky.wet() ? 0xFF5A6874 : 0xFFFFFFFF, dim ? 0.14f : sky.wet() ? 0.28f : 0.45f), 0.6f);
             int fall = sky.weather == SkyNow.SNOW ? DaySky.alpha(0xFFFFFFFF, 0.7f) : DaySky.alpha(dim ? 0xFFB9CBD8 : 0xFF4F6678, 0.3f);
             skyPaint.weather(c, sky, cloud, fall, hh * 0.36f, hh * 0.54f, hh * 0.80f, SkyPaint.WIDE);   // under the time and the date
