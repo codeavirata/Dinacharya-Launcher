@@ -48,20 +48,10 @@ fling() { adb shell input swipe ${1:-60} 1650 ${1:-60} 650 260; sleep 2; }
 rpg() { shot $1 1; cp s.png p0.png; j=2; while [ $j -le $2 ]; do fling $3; adb exec-out screencap -p > s.png; d=$(compare -metric AE -fuzz 4% s.png p0.png null: 2>&1 | cut -d. -f1 | cut -d' ' -f1); [ "${d:-0}" -lt 60000 ] 2>/dev/null && break; shot $1-$j 0; cp s.png p0.png; j=$((j+1)); done; }
 rseek() { for k in 1 2 3 4 5 6 7 8; do dump; if q=$(python3 tools/ui.py "$1"); then set -- "$1" $q; if [ $3 -gt 1700 ]; then adb shell input swipe 60 1500 60 1000 500; sleep 1; dump; q=$(python3 tools/ui.py "$1"); fi; adb shell input swipe $q $q 90; sleep 2; return 0; fi; fling; done; echo "@@NOTE MISS $1"; return 1; }
 case $PART in
-8) :
-at 1012; adb shell pm clear $P >/dev/null; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null
-go WelcomeActivity; sleep 5; ft "Get started" "" 4; ft "Minimalist with routine"; shot first-start-03 1; dump; for w in "Continue" "Use this style" "Choose a style"; do ft "$w" "" 4 && break; done
-for n in $(seq -w 4 20); do shot first-start-$n 1; dump; adb shell dumpsys activity activities | grep -m1 topResumed | grep -q "MainActivity" && break; hit=0; for w in "Use Clean" "Set up " "Skip for now" "Skip this one" "Continue" "Finish" "Done" "Next" "Not now" "Skip" "Allow" "While using" "OK"; do if q=$(python3 tools/ui.py "$w"); then echo "@@NOTE first $n $w"; tap $q; hit=1; break; fi; done; [ $hit = 0 ] && back; sleep 4; done
-;;
-9) :
-at 1012; bk() { main; ft Settings; ft Backup last; sleep 2; }
-bk; press "How often, and over which network"; shot backup-settings 1; bk; press "For a new phone, or after reinstalling"; shot backup-restore 1; bk; press "A short code"; shot backup-other-ways 1
-sed -i '/^R/d;/^G/d' tools/cfg/n.txt; printf 'G\tEntertainment\t540\t1200\t127\t0\t0\tcom.sample.music/com.sample.music.A@0\n' >> tools/cfg/n.txt
-base=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml n | sed 's/[&|]/\\&/g')</string>|")
-fl() { main; go LauncherSettingsActivity --ei section 1; sleep 3; }
-fl; seek "Locked groups"; press "Edit"; pg focus-lock-edit 2; ft "More options"; down; shot focus-lock-more-options 1
-main; press Routine; press "Maths practice"; adb shell input swipe 60 1500 60 1000 500; sleep 2; shot routine-slot-editor 1
-main; press Routine; adb shell input swipe 60 1650 60 650 260; sleep 1; for k in 1 2 3; do adb shell input swipe 60 1650 60 650 260; sleep 1; done; sleep 1; shot routine-end 1
+1) :
+at 1012; for l in en hi ar de; do lang $l; go WelcomeActivity; sleep 5; shot welcome-$l 1; adb shell am force-stop $P; done
+for l in en hi; do lang $l; prefs "$base$(T 1 1 "$(D 5)")"; go LauncherSettingsActivity --ei section 0; sleep 4; shot home-app-$l 1; go AlarmHealthNone 2>/dev/null; done
+lang en; home 1 1 5; up 500; sleep 1; shot apps 1; main; ft Settings; seek About; shot about 2; main; ft Settings; shot settings 1; adb shell input keyevent 3; adb shell am start -a android.settings.HOME_SETTINGS >/dev/null; sleep 3; shot android-home 1
 ;;
 esac
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
