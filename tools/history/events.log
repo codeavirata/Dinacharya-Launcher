@@ -856,7 +856,7 @@
 1795757130000	ack	2026-11-27	6	C		Emails & calls
 1795758300000	launch	2026-11-27	6	O	com.example.social	Social
 1795759800000	rang	2026-11-27	7			Learn a language
-1795759860000	ack	2026-11-27	7	C		Learn a language
+1795759860000	ack	2026-11-27	7	S		Learn a language
 1795762800000	rang	2026-11-27	8			Lunch
 1795762860000	ack	2026-11-27	8	C		Lunch
 1795766400000	rang	2026-11-27	9			Power nap

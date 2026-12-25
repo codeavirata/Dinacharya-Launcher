@@ -31,26 +31,27 @@ adb shell "cmd package query-activities --brief -a android.intent.action.MAIN -c
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null; adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION 2>/dev/null
 ms() { echo $(( $(TZ=Asia/Kolkata date -d "2026-11-27 $1" +%s) * 1000 )); }
 at 1012; sky none 0; lang en; adb shell "run-as $P rm -f shared_prefs/circle.xml"; hist
-# 1 home, light and dark, and the other looks
-home 1 1 5; shot h_clean 2; home 1 2 5; shot h_clean_dark 2; home 1 1 4; shot h_arc 2; home 1 1 3; shot h_line 2; home 1 1 0; shot h_time 2
+adb shell settings put secure immersive_mode_confirmations confirmed
+# the day wallpaper itself, so that no "Set your wallpaper" button stands on the home screen
+wall() { adb shell am start -a android.service.wallpaper.CHANGE_LIVE_WALLPAPER --ecn android.service.wallpaper.extra.LIVE_WALLPAPER_COMPONENT $P/$C.PosterWallpaperService >/dev/null; sleep 6; find_tap "Set wallpaper"; sleep 3; find_tap "Home screen and lock screen"; sleep 5; }
+prefs "$base$(T 1 1 "$(D 4)")"; go MainActivity; sleep 5; wall; adb shell dumpsys wallpaper | grep -m2 "mWallpaperComponent" | sed 's/^/@@NOTE /'
+home 1 1 5; shot h_clean 2; home 1 2 5; shot h_clean_dark 2; home 1 1 4; shot h_arc 2
 home 0 1 5; shot t_sunrise 2; home 2 2 5; shot t_twilight 2; home 3 1 5; shot t_summit 2
-# 2 the app: Home, Routine, Insights
-prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 3; shot app_home 1; find_tap Routine; sleep 3; shot app_routine 1; up 1000; shot app_routine2 1
-at 2106; prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 2; find_tap Insights; sleep 4; shot ins1 1; up 900; shot ins2 1; up 700; shot ins3 1; up 700; shot ins4 1
-# 3 alarms
-at 0710; prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 3; go AlarmActivity --ei kind 0 --ei src 3 --es title "Deep\ work" --ei blockKind 0 --es day 2026-11-27 --el slotStart $(ms 07:10) --el slotEnd $(ms 09:10) --el time $(ms 07:10); sleep 3; shot al_slot 1; adb shell am force-stop $P
-at 0530; go AlarmActivity --ei kind 0 --ez wake true --ei src 0 --es title "Wake\ up" --ei blockKind 3 --es day 2026-11-27 --el slotStart $(ms 05:30) --el slotEnd $(ms 06:00) --el time $(ms 05:30); sleep 3; shot al_wake 1; adb shell am force-stop $P
-# 4 the pause in front of an app
-at 0940; home 1 1 5; up 500; sleep 2; shot apps 1; find_tap Videos; sleep 2; shot pause1 0; adb shell input keyevent 4; adb shell input keyevent 4; sleep 1; up 500; sleep 1; find_tap Games; sleep 2; shot pause2 1; adb shell am force-stop $P
-home 1 2 5; up 500; sleep 2; find_tap Videos; sleep 2; shot pause1d 0
-# 5 Minimalist only
+w 0650 clear 14 1 1 4 sky_dawn; w 1035 fair 24 1 1 4 sky_morn; w 1600 rain 21 1 1 4 sky_rain; w 1735 clear 22 1 1 4 sky_dusk; w 1930 clear 16 1 0 4 sky_night
+# Insights
+at 2106; sky none 0; prefs "$base$(T 1 1 "$(D 5)")"; go MainActivity; sleep 6; adb shell input keyevent 4; sleep 1; go MainActivity; sleep 2; find_tap Insights; sleep 4; shot ins1 1; find_tap Analytics; sleep 4; shot an1 1; up 900; shot an2 1; up 900; shot an3 1; find_tap Reports; sleep 3; shot rp1 1; up 900; shot rp2 1
+# the pause
+at 0940; home 1 1 5; up 500; sleep 2; up 300; up 300; up 300; sleep 1; shot apps_end 1; find_tap Videos; sleep 1; shot pause1 1; adb shell am force-stop $P; home 1 2 5; up 500; sleep 2; up 300; up 300; up 300; sleep 1; find_tap Videos; sleep 1; shot pause1d 1
+# a lock on an app
+adb shell am force-stop $P
+# Minimalist only, with a browser called Browser
 simple='<string name="app_mode">simple</string>'
-sky fair 21; prefs "$base$(T 1 1 "$(D 5)")$simple"; go MainActivity; sleep 5; adb shell input keyevent 4; go MainActivity; sleep 2; shot sm_app 1; go LauncherActivity; sleep 3; shot sm_1 1
-go CalmGalleryActivity; sleep 4; shot sm_gal 1; find_tap "Sun and weather"; sleep 2; find_tap "Use this wallpaper"; sleep 2; go LauncherActivity; sleep 3; shot sm_2 1
-at 1822; sky fair 24; go LauncherActivity; sleep 4; shot sm_3 1; adb shell input keyevent 4; up 500; shot sm_apps 1
-# 6 the sky looks through the day
-w 0628 clear 14 1 1 4 sky_dawn; w 1230 fair 24 1 1 4 sky_noon; w 1545 rain 21 1 1 4 sky_rain; w 1800 fair 22 1 1 4 sky_dusk; w 2040 clear 16 1 0 4 sky_night
-w 0628 clear 14 1 1 2 sc_dawn; w 1230 fair 24 1 1 2 sc_noon; w 1800 fair 22 1 1 2 sc_dusk; w 1230 fair 24 1 1 1 ds_noon; w 1800 fair 22 1 1 1 ds_dusk
-# 7 Monk mode, last because it holds the phone
-at 0925; sky none 0; prefs "$base$(T 1 1 "$(D 5)")"; go ZenActivity --ez manual true; sleep 4; shot monk_ask 1; find_tap "Enter Monk mode"; sleep 4; shot monk_a 1; adb shell input tap 540 2100; sleep 2; shot monk_b 1; find_tap "Got it"; sleep 5; shot monk_c 1; adb shell am task lock stop; sleep 2; shot monk_d 1
+{ sed '/^R/d' tools/cfg/n.txt; echo "homeReady=1"; i=0; for x in "com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity@0|Phone" "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity@0|Messages" "com.android.camera2/com.android.camera.CameraLauncher@0|Camera" "com.sample.music/com.sample.music.A@0|Music"; do printf 'H\t%s\t%s\t%s\t\n' $i "${x%|*}" "${x#*|}"; i=$((i+1)); done; } > tools/cfg/m.txt
+mbase=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml m | sed 's/[&|]/\\&/g')</string>|")
+at 0940; sky fair 21; prefs "$mbase$(T 1 1 "$(D 5)")$simple"; go MainActivity; sleep 5; adb shell input keyevent 4; go LauncherActivity; sleep 4; shot sm_1 1
+for s in $(grep -o 'new Scene("[a-z_0-9]*"' app/src/main/java/$(echo $C | tr . /)/CalmCatalog.java | cut -d'"' -f2); do echo "@@NOTE scene $s"; prefs "$mbase$(T 1 1 "$(D 5)")$simple<string name=\"calm_scene\">$s</string>"; go LauncherActivity; sleep 4; shot sm_$s 1; done
+at 1930; sky clear 16; prefs "$mbase$(T 1 1 "$(D 5)")$simple"; go LauncherActivity; sleep 4; shot sm_night 1; at 0940; sleep 65; go LauncherActivity; sleep 3; shot sm_morning 1
+# Monk mode, last because it holds the phone
+at 0925; sky none 0
+for v in Candle Hourglass Timer; do m=2; [ $v = Timer ] && m=1; adb shell am task lock stop; adb shell am force-stop $P; prefs "$base$(T 1 $m "$(D 5)")"; go ZenActivity --ez manual true; sleep 4; shot monk_ask$m 0; find_tap $v; sleep 1; find_tap "Enter Monk mode"; sleep 4; find_tap "Got it"; sleep 5; shot monk_$v 1; done
 adb shell "run-as $P cat files/problems.log" | cut -c1-600 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
