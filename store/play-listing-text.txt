@@ -2,56 +2,72 @@ APP NAME (max 30)
 Dinacharya Minimalist Launcher
 
 SHORT DESCRIPTION (max 80)
-A home screen with no apps: just your day, live, and a pause for distractions.
+Daily routine planner on your home screen, with focus mode and app blocker.
 
 FULL DESCRIPTION (max 4000)
-Dinacharya Minimalist Launcher is a home screen with nothing on it but your day.
+Most planners wait inside an app until you remember to open them. Dinacharya puts your plan where you already look: the home screen. Unlock your phone and you see what to do now, how long is left and what comes next.
 
-A HOME SCREEN WITHOUT APPS
-No icons, no folders, no clutter. The whole screen is your day: the time, the date and every slot, with the one you are in highlighted, in four colour themes. It is the live wallpaper that comes with the home screen (Android asks you to confirm it once), so it also shows on your lock screen and in recent apps. 
+It is a minimalist launcher, a routine planner and a focus app in one.
 
-EVERY APP, ONE SWIPE AWAY
-Swipe up for every app, as a plain list with search and an A to Z strip. Swipe down for notifications. Swipe left for the camera, right for the phone.
+Your day on the home screen
+• The time, the date and every slot of your day, with the current one highlighted
+• No icons, no folders, no feed
+• Swipe up for all your apps in a plain list with search
+• Can show on your lock screen too, as a live wallpaper
 
-A PAUSE BEFORE DISTRACTIONS
-Choose the apps that pull you away. During focus time they wait a few seconds before they open, so you can go back or carry on. Open anyway is always there. One app is free. Pro adds strict pauses, daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths or saying why.
+A routine planner that keeps you on time
+• Plan the day in time blocks: study, work, exercise, meals, sleep
+• Drag to reorder, add notes and to-do lists, or start from a ready-made routine
+• Finish early, take a break or swap the plan when the day changes
+• Separate routines for weekends or a single day (Pro)
 
-LOCK APPS FOR A WHILE
-Put the apps that eat your time in a group, such as Social, and lock it for the hours you choose, or just for the next hour. A group can also lock while an activity type is on, such as Social during Study, and hide its apps while locked. You can break a lock by waiting half a minute and typing a sentence. One app is free; Pro adds groups, more locks and strict locks that cannot be broken.
+Alarms that ask, not just ring
+• When a slot begins, choose: start now, start a little later, carry on with the last one, or change the plan
+• Each slot can ring, vibrate, stay silent or do nothing
+• A wake-up alarm and a gentle question at bedtime
 
-STRONG LOCK (OPTIONAL)
-Off by default. Locks and pauses then also hold an app opened from recent apps, a notification or another launcher. Needs Usage access and Display over other apps. The phone and Settings are never blocked.
+A focus mode for study and work
+• Pause: a short wait before a distracting app opens, so you can turn back
+• App blocker: lock an app for the hours you choose, or groups of apps while you study or work (Pro)
+• Disciple mode: no way past the locks until the slot ends (Pro)
+• Monk mode: a timer, hourglass or candle holds the whole phone for deep focus, up to 3 hours. Phone calls still work (Pro)
 
-IN YOUR LANGUAGE
-English, Hindi, Marathi, Gujarati, Bengali, Tamil and Telugu.
+See where your time went
+• A score for every day, with time by activity and by app
+• Today's report is free, and can be saved as a PDF
+• Weekly trends, goals and streaks (Pro)
 
-ALARMS THAT ASK, NOT JUST RING
-When a slot starts it asks: start now, start after a few minutes, keep going with the last slot, make another plan or take it off. Each slot can ring, vibrate, be a silent notification or nothing. A start-of-day alarm rings until you start the day or put it off, after a line to read and an optional challenge. At bedtime it asks when you are really going to sleep. 
+Only want a simple launcher?
+Choose "Minimalist only": a clock, a few app names and a calm wallpaper. No schedule and no alarms. Switch between the two styles whenever you like.
 
-TAKE A BREAK, TICK YOUR TO-DOS
-Take a break with − and +, or until the slot ends. To-do lists for a slot, which can repeat, show on the wallpaper while it runs.
+Made to be looked at all day
+• Light and dark, in four themes: Clean is free, the others are part of Pro
+• Wallpapers that follow the sun and the weather through the day. Approximate location is optional
 
-EDIT YOUR DAY YOUR WAY
-Drag to reorder, swipe to delete or add, add notes and activity types (Study, Exercise...). The day always keeps its length. Add routines for weekends or exam days, or one just for tomorrow.
+Who it is for
+• Students preparing for exams who need a study timetable they will really follow
+• Anyone who works from home and wants structure and deep work
+• Anyone who wants less screen time and a calmer phone
 
-GOALS, SCORE AND REPORTS
-Set a daily goal for a slot of your day, with its own to-do list, and keep a streak. Every day gets a score. See today by type and the time in each app and without apps. Weekly trends, suggestions, any day as a PDF.
+15 languages
+English, Hindi, Bengali, Gujarati, Marathi, Tamil, Telugu, Arabic, French, German, Indonesian, Italian, Portuguese, Russian and Spanish.
 
-BACK UP LIKE WHATSAPP
-Sign in with Google and back up daily, weekly or monthly to a private space in your own Google Drive. Restore on a new phone in a tap. Nothing is sent to the developer.
+Free, with an optional upgrade
+The home screen, planner, alarms, to-dos and today's report are free, with one pause and one app lock. The free version has small ads on some dashboard pages, never on the home screen, alarms or lock screens. Dinacharya Pro, monthly or once for life, removes the ads and opens everything marked Pro above.
 
-FREE, WITH AN OPTIONAL UPGRADE
-Dinacharya Minimalist Launcher is free, with a small ad on three dashboard screens (never on the home screen, alarms, pause or lock screens). Free keeps the home screen, alarms, to-dos and today's report. Dinacharya Pro is Rs 49 a month, or Rs 499 once for life, and removes the ads and unlocks goals, every saved day, the weekly view, deeper analysis, any number of pauses and locks, locked groups, extra routines and all colour themes. Cancel monthly any time. 
+Your data
+Your routine and reports stay on your phone. Backup is optional and goes to your own Google Drive. Weather and invites are optional too, and send only what they need. A few anonymous usage numbers help us improve the app, and you can turn them off in Settings. Dinacharya does not use the accessibility service. It asks for usage access and "display over other apps" only for app time and for locks that also hold outside the launcher.
 
-PRIVACY
-Your routine, answers and reports stay on your phone. A few anonymous usage numbers (setup finished, Pro page opened, Pro bought) go to Firebase Analytics; you can turn them off in Settings. The list of your apps and phone-use time are read on the phone only. Backup is optional and goes to your own Drive. No accessibility service and no "see all apps" permission; "display over other apps" is used only if you turn on the strong lock.
+You can return to your old home screen at any time from Android's settings.
 
-You can go back to your old home screen any time in Android's Home app setting.
+"Dinacharya" is the Sanskrit word for daily routine.
 
 Developed by Code Avirata.
 
 WHAT'S NEW (max 500)
-- First release: your whole day on the home screen, with the slot you are in highlighted.
-- Alarms that ask, to-do lists for each slot, and breaks with − and +.
-- Pauses and locks for the apps that pull you away.
-- Daily goals and reports, and a backup to your own Google Drive.
+• A redesigned app and home screen, light and dark
+• Choose your style: Minimalist with routine, or Minimalist only
+• Wallpapers that follow the sun and the weather
+• Disciple mode and Monk mode for deep focus
+• Four themes, with Clean free for everyone
+• Now in 15 languages
