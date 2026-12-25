@@ -264,20 +264,21 @@ final class CalmPainter {
         boolean[] light = under[0] == null || under[1] == null ? new boolean[]{CalmStore.lightNow(ctx, now), CalmStore.lightNow(ctx, now)} : CalmInk.lines(under);
         text.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         text.setTextSize(size);
-        ink(light[0], w);
+        ink(light[0], under[0], w);
         c.drawText(time, x, y, text);
         text.setTypeface(dateFace);
         text.setTextSize(dateSize);
-        ink(light[1], w);
+        ink(light[1], under[1], w);
         c.drawText(date, x, dateY, text);
         text.clearShadowLayer();
         text.setAlpha(255);
     }
 
-    /** White words get a soft dark edge, for stars and clouds behind them; dark words stand as they are. */
-    private void ink(boolean light, int w) {
+    /** White words get a soft dark edge, for stars and clouds behind them; dark words have one only where the ground is uneven. */
+    private void ink(boolean light, int[] ground, int w) {
         text.setColor(CalmInk.ink(light));
-        if (light) text.setShadowLayer(w * 0.012f, 0, w * 0.003f, 0x59000000);
+        int edge = CalmInk.edge(light, CalmInk.rough(ground, light));
+        if (edge != 0) text.setShadowLayer(w * 0.011f, 0, light ? w * 0.002f : 0, edge);
         else text.clearShadowLayer();
     }
 

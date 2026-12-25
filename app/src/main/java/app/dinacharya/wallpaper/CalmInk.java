@@ -43,6 +43,23 @@ final class CalmInk {
         return all[all.length / 10];
     }
 
+    /**
+     * Whether some of the ground is too close to the ink, although most of it is not: a moon behind white words, a dark ridge behind dark
+     * ones. Such words get a stronger edge.
+     */
+    static boolean rough(int[] ground, boolean light) {
+        if (ground == null) return false;
+        float ink = bright(ink(light));
+        int bad = 0;
+        for (int p : ground) if (contrast(bright(p), ink) < 3f) bad++;
+        return bad * 50 > ground.length;   // more than one point in fifty: a few stars do not count
+    }
+
+    /** The colour of the edge: dark round white words, light round dark ones; 0 for none. */
+    static int edge(boolean light, boolean rough) {
+        return light ? rough ? 0xE6000000 : 0x59000000 : rough ? 0xD9FFFFFF : 0;
+    }
+
     /** Whether white reads better than near-black on this piece. */
     static boolean light(int[] ground) {
         return score(ground, true) > score(ground, false);

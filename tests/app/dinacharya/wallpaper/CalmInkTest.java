@@ -41,6 +41,10 @@ public final class CalmInkTest {
         int[] stars = flat(0x0B1220);
         stars[3] = 0xFFFFFFFF;
         check(CalmInk.light(stars), "a star does not turn the words dark");
+        check(!CalmInk.rough(flat(0x0B1220), true) && CalmInk.edge(false, false) == 0, "an even ground needs no strong edge");
+        int[] moon = flat(0x0B1220);
+        for (int i = 0; i < 3; i++) moon[i] = 0xFFF5F0DC;
+        check(CalmInk.light(moon) && CalmInk.rough(moon, true) && CalmInk.edge(true, true) != CalmInk.edge(true, false), "a moon behind white words gives them a strong edge");
         check(CalmInk.score(null, true) == 0f && CalmInk.lines(new int[0][]).length == 0, "nothing to look at is no failure");
         for (CalmCatalog.Scene s : CalmCatalog.BUILT_IN) {
             int[][] g = {flat(s.top), flat(s.mid), flat(s.bottom)};
