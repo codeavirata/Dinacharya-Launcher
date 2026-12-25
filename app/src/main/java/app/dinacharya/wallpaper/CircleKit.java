@@ -238,6 +238,10 @@ final class CircleKit {
             v.setEllipsize(android.text.TextUtils.TruncateAt.END);
             v.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         }
+        if (p.me) {   // "Next at 1:50 PM" needs two lines in a narrow place
+            s.setSingleLine(false);
+            s.setMaxLines(2);
+        }
         t.addView(n, Ui.wide(a, 2));
         t.addView(s, Ui.wide(a, 0));
         t.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 16, Ui.RIPPLE));

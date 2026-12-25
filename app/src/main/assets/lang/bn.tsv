@@ -3233,3 +3233,437 @@ Time for a break	বিরতির সময়
 This session is over.	এই সেশন শেষ হয়ে গেছে।
 This session has not begun yet.	এই সেশন এখনও শুরু হয়নি।
 A session is already planned in this circle.	এই সার্কেলে আগে থেকেই একটি সেশন ঠিক করা আছে।
+Invite	আমন্ত্রণ জানান
+Notices	নোটিশ
+Challenges	চ্যালেঞ্জ
+You are the mentor of {1}	আপনি {1} জনের মেন্টর
+{1} hours today	আজ {1} ঘণ্টা
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	রিংয়ের প্রতিটি অংশ একজনের দিন, পরিকল্পনা যতটা রাখা হয়েছে ততটা ভরা। উজ্জ্বল অংশগুলো এখন পড়ছেন।
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	রিংয়ের প্রতিটি অংশ একজনের দিন, পরিকল্পনা যতটা রাখা হয়েছে ততটা ভরা। গাঢ় অংশগুলো এখন পড়ছেন।
+My timer	আমার টাইমার
+Study now	এখন পড়ুন
+Study rooms	পড়ার ঘর
+Find a common time	সবার মিলিত সময় খুঁজুন
+Send the code to your friends with the button at the top.	উপরের বোতাম দিয়ে বন্ধুদের কোড পাঠান।
+studying	পড়ছেন
+on a break	ব্রেকে
+studied earlier	আগে পড়েছেন
+not started	শুরু করেননি
+Friends first	আগে বন্ধুরা
+My team first	আগে আমার দল
+Nobody is studying now. Be the first.	এখন কেউ পড়ছেন না। আপনিই প্রথম হোন।
+See all	সব দেখুন
+Your place	আপনার স্থান
+of {1}	{1} জনের মধ্যে
+of {1} teams	{1}টি দলের মধ্যে
+Up {1} points from last week	গত সপ্তাহের চেয়ে {1} পয়েন্ট বেশি
+Down {1} points from last week	গত সপ্তাহের চেয়ে {1} পয়েন্ট কম
+The week ends on Sunday night	সপ্তাহ রবিবার রাতে শেষ হয়
+Your team, {1} on average	আপনার দল, গড়ে {1}
+Team	দল
+{1} of {2} have done it	{2} জনের মধ্যে {1} জন করেছেন
+Notice from	নোটিশ পাঠিয়েছেন:
+Read	পড়ুন
+Open now	এখন খোলা
+{1} studying in it	এতে {1} জন পড়ছেন
+I cannot come	আমি আসতে পারব না
+I am coming	আমি আসছি
+Coming up	সামনে আছে
+Set a goal for everyone	সবার জন্য একটি লক্ষ্য ঠিক করুন
+Our goal	আমাদের লক্ষ্য
+This week’s goal	এই সপ্তাহের লক্ষ্য
+{1} of {2} hours	{2} ঘণ্টার মধ্যে {1}
+You made it together.	আপনারা একসাথে পেরেছেন।
+{1} hours to go by Sunday.	রবিবারের মধ্যে আরও {1} ঘণ্টা।
+That is {1} hours each.	অর্থাৎ প্রত্যেকের {1} ঘণ্টা।
+Goal for this circle	এই সার্কেলের লক্ষ্য
+Hours of study each week, everyone together. 0 takes the goal away.	সবাই মিলে প্রতি সপ্তাহে পড়ার ঘণ্টা। 0 দিলে লক্ষ্যটি উঠে যায়।
+Type a number.	একটি সংখ্যা লিখুন।
+{1} days in a row	টানা {1} দিন
+Worth a cheer	বাহবা পাওয়ার মতো
+Cheered	বাহবা দেওয়া হয়েছে
+Cheer	বাহবা দিন
+People	মানুষ
+Teams	দল
+{1} teams	{1}টি দল
+Ends on Sunday night	রবিবার রাতে শেষ
+Last week	গত সপ্তাহ
+Top 3	সেরা 3
+Around you	আপনার আশেপাশে
+Everyone	সবাই
+See all {1}	{1} জনের সবাইকে দেখুন
+Shares hours, not the score	ঘণ্টা শেয়ার করেন, স্কোর নয়
+up {1}	{1} বেশি
+down {1}	{1} কম
+no change	একই আছে
+Score	স্কোর
+Your score is {1}	আপনার স্কোর {1}
+1 point behind	1 পয়েন্ট পিছিয়ে, সামনে:
+{1} points behind	{1} পয়েন্ট পিছিয়ে, সামনে:
+Every study slot you keep today closes the gap.	আজ যে কটি পড়ার স্লট রাখবেন, ব্যবধান ততটাই কমবে।
+your team	আপনার দল
+Level with	সমানে সমান:
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	মেন্টর দল তৈরি করেন। অ্যাপ সবাইকে এমনভাবে মেশাতে পারে যাতে প্রতিটি দলের সমান সুযোগ থাকে।
+No challenge is running	কোনো চ্যালেঞ্জ চলছে না
+Start one: get up early together, study without the phone, or measure yourself with one person.	একটি শুরু করুন: একসাথে ভোরে উঠুন, ফোন ছাড়া পড়ুন, অথবা একজনের সাথে তুলনা করুন।
+Start a challenge	চ্যালেঞ্জ শুরু করুন
+Finished	শেষ হয়েছে
+Up before	এর আগে ওঠা:
+No phone in study slots	পড়ার স্লটে ফোন নয়
+Our circle and	আমাদের সার্কেল ও
+Day {1} of 7	7 দিনের {1} নম্বর দিন
+Until Sunday	রবিবার পর্যন্ত
+Waiting for the owner of the other circle	অন্য সার্কেলের মালিকের অপেক্ষায়
+They ask your circle for a challenge	তারা আপনার সার্কেলকে চ্যালেঞ্জ জানিয়েছেন
+Average score of everyone who shares it	যাঁরা শেয়ার করেন তাঁদের গড় স্কোর
+Our circle	আমাদের সার্কেল
+Who studies more hours this week	এই সপ্তাহে কে বেশি ঘণ্টা পড়েন
+You are asked: who studies more hours this week?	আপনাকে ডাকা হয়েছে: এই সপ্তাহে কে বেশি ঘণ্টা পড়েন?
+Waiting for an answer	উত্তরের অপেক্ষায়
+{1} of {2} have not missed a day	{2} জনের মধ্যে {1} জন একদিনও বাদ দেননি
+Leave this challenge	এই চ্যালেঞ্জ ছাড়ুন
+Join in	যোগ দিন
+Accept	গ্রহণ করুন
+End this challenge	এই চ্যালেঞ্জ শেষ করুন
+End this challenge?	এই চ্যালেঞ্জ শেষ করবেন?
+It ends for both sides.	এটি দুই পক্ষের জন্যই শেষ হবে।
+End it	শেষ করুন
+First	প্রথম
+{1} of 7 days	7 দিনের মধ্যে {1}
+Up early, for 7 days	7 দিন ভোরে ওঠা
+Before	এর আগে:
+When does the first slot begin?	প্রথম স্লট কখন শুরু হয়?
+No phone in study slots, for 7 days	7 দিন পড়ার স্লটে ফোন নয়
+You and one person: hours this week	আপনি ও আরেকজন: এই সপ্তাহের ঘণ্টা
+Against another circle	অন্য সার্কেলের বিরুদ্ধে
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	তার কোড লিখুন। তার মালিককে গ্রহণ করতে হবে। প্রতিটি পক্ষ অন্যের শুধু নাম ও গড় স্কোর দেখে।
+Ask them	তাঁদের ডাকুন
+Nobody else shares study hours here.	এখানে আর কেউ পড়ার ঘণ্টা শেয়ার করেন না।
+With whom?	কার সাথে?
+Search {1} members	{1} জন সদস্যের মধ্যে খুঁজুন
+Studying {1}	পড়ছেন {1}
+Friends {1}	বন্ধু {1}
+1 person asks to join	1 জন যোগ দিতে চান
+{1} people ask to join	{1} জন যোগ দিতে চান
+Only mentors and the owner see this	শুধু মেন্টর ও মালিক এটি দেখেন
+Mentors	মেন্টর
+Mentor, owner of the circle	মেন্টর, সার্কেলের মালিক
+Mentor	মেন্টর
+mentor	মেন্টর
+Nobody here	এখানে কেউ নেই
+A to Z	নামের ক্রমে
+Studying	পড়ছেন
+Friend	বন্ধু
+Mark as a friend	বন্ধু হিসেবে চিহ্নিত করুন
+behind	পিছিয়ে
+Nobody has joined yet	এখনও কেউ যোগ দেননি
+Send the code to your students. You find it under Who can join.	আপনার ছাত্রছাত্রীদের কোড পাঠান। এটি "কে যোগ দিতে পারে" পাতায় আছে।
+Who can join	কে যোগ দিতে পারে
+Today, person by person	আজ, জনে জনে
+on plan	পরিকল্পনামতো
+away 3 days	3 দিন নেই
+do not share it	শেয়ার করেন না
+Make teams	দল তৈরি করুন
+No team	কোনো দলে নেই
+Tap a team to open it.	দল খুলতে তাতে ট্যাপ করুন।
+Give a task	কাজ দিন
+Report as PDF	PDF রিপোর্ট
+1 team	1টি দল
+Add a mentor	মেন্টর যোগ করুন
+{1} of {2} on plan	{2} জনের মধ্যে {1} জন পরিকল্পনামতো
+They need you today	আজ এঁদের আপনাকে দরকার
+1 is behind	1 জন পিছিয়ে
+{1} are behind	{1} জন পিছিয়ে
+Nudge them together	সবাইকে একসাথে মনে করান
+Nudge	মনে করান
+1 has not started	1 জন শুরু করেননি
+{1} have not started	{1} জন শুরু করেননি
+1 is away	1 জন নেই
+{1} are away	{1} জন নেই
+Nothing from them for 3 days	3 দিন তাঁদের কোনো খবর নেই
+Nothing for {1} days	{1} দিন কিছু নেই
+Score fell from {1} to {2}	স্কোর {1} থেকে {2}-এ নেমেছে
+Missed {1} slots today	আজ {1}টি স্লট বাদ গেছে
+Nudged	মনে করানো হয়েছে
+Show {1} more	আরও {1}টি দেখান
+Sent. They see it when they open the app, or within about an hour.	পাঠানো হয়েছে। অ্যাপ খুললে বা প্রায় এক ঘণ্টার মধ্যে তাঁরা দেখবেন।
+Remind the other {1}	বাকি {1} জনকে মনে করান
+Take back	ফিরিয়ে নিন
+Take this task back?	এই কাজটি ফিরিয়ে নেবেন?
+It goes away for everyone.	এটি সবার কাছ থেকে চলে যাবে।
+Which teams?	কোন দলগুলো?
+Who helps you as a mentor?	মেন্টর হিসেবে কে আপনাকে সাহায্য করবেন?
+{1} teams of about {2}	{1}টি দল, প্রতিটিতে প্রায় {2} জন
+No teams	কোনো দল নেই
+There are too few people for teams.	দল করার মতো যথেষ্ট মানুষ নেই।
+Mix everyone into equal teams	সবাইকে সমান দলে মেশান
+A date to work for	যে তারিখের জন্য প্রস্তুতি
+For me in this circle	এই সার্কেলে আমার জন্য
+Everyone sees how many days are left. Leave it empty to take it away.	সবাই দেখেন আর কত দিন বাকি। সরাতে চাইলে খালি রাখুন।
+Mock test, exam…	মক টেস্ট, পরীক্ষা…
+Works until	এই তারিখ পর্যন্ত চলবে:
+What the rings mean	রিংগুলোর মানে কী
+updated every minute	প্রতি মিনিটে হালনাগাদ
+My team	আমার দল
+Friends	বন্ধুরা
+In a room	ঘরে
+My team and friends	আমার দল ও বন্ধুরা
+Others	অন্যরা
+Longest first	যাঁরা সবচেয়ে বেশিক্ষণ পড়ছেন আগে
+1 person	1 জন
+{1} people	{1} জন
+Nobody is studying here now	এখন এখানে কেউ পড়ছেন না
+Be the first. The others see it in the ring.	আপনিই প্রথম হোন। অন্যরা রিংয়ে দেখতে পান।
+and 1 more, without a name	আর 1 জন, নাম ছাড়া
+and {1} more, without a name	আর {1} জন, নাম ছাড়া
+The time under the name is this sitting, without breaks.	নামের নিচের সময়টি এবারের একটানা পড়া, ব্রেক বাদে।
+Studying in a room	ঘরে পড়ছেন
+Two rings. Tap the person to go to the same room.	দুটি রিং। একই ঘরে যেতে মানুষটির উপর ট্যাপ করুন।
+Ends by itself after 30 minutes.	30 মিনিট পর নিজেই শেষ হয়।
+No ring. Shows how much it was today.	রিং নেই। আজ কতটা পড়া হয়েছে তা দেখায়।
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	আপনাকে শুধু লাইভ পড়ার সময় দেখানো হয়, তাও আপনি অনুমতি দিলে। কোন বিষয় বা অ্যাপ তা কেউ দেখেন না।
+Until	এই পর্যন্ত:
+Well done	দারুণ
+This sitting is over. Your circle sees the study of today.	এবারের পড়া শেষ। আপনার সার্কেল আজকের পড়া দেখতে পায়।
+Study again	আবার পড়ুন
+Back to the circle	সার্কেলে ফিরুন
+You are the first one today	আজ আপনিই প্রথম
+1 other is studying with you	আরও 1 জন আপনার সাথে পড়ছেন
+{1} others are studying with you	আরও {1} জন আপনার সাথে পড়ছেন
+Your circle sees you with a ring and the time. Cheers wait until you finish.	আপনার সার্কেল আপনাকে একটি রিং ও সময়সহ দেখে। বাহবা আপনার পড়া শেষ হওয়া পর্যন্ত অপেক্ষা করে।
+This circle does not see that you study. You can change it under What I share.	আপনি যে পড়ছেন তা এই সার্কেল দেখে না। "আমি যা শেয়ার করি" থেকে এটি বদলাতে পারেন।
+No room is open	কোনো ঘর খোলা নেই
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	ঘরে পড়ার কয়েকটি রাউন্ড থাকে, মাঝে ব্রেক। ভেতরের সবাই একই সময়ে পড়েন ও বিশ্রাম নেন।
+Open a room	ঘর খুলুন
+There is no talking and no chat in a room.	ঘরে কথা বলা বা চ্যাট নেই।
+1 person is in it	এতে 1 জন আছেন
+{1} people are in it	এতে {1} জন আছেন
+Study in {1} min	{1} মিনিটে পড়া শুরু
+Ends in {1} min	{1} মিনিটে শেষ
+Break in {1} min	{1} মিনিটে ব্রেক
+1 person came last time	গতবার 1 জন এসেছিলেন
+{1} people came last time	গতবার {1} জন এসেছিলেন
+Nobody yet	এখনও কেউ নেই
+Close this room?	এই ঘর বন্ধ করবেন?
+Close it	বন্ধ করুন
+Name of the room	ঘরের নাম
+Silent hall	নীরব ঘর
+When?	কখন?
+Once, at a time I choose	একবার, আমার বাছা সময়ে
+Every week on this day	প্রতি সপ্তাহে এই দিনে
+Every week	প্রতি সপ্তাহে
+The room is planned. Everyone in the circle sees it.	ঘরটি ঠিক করা হয়েছে। সার্কেলের সবাই এটি দেখেন।
+See when the others study	অন্যরা কখন পড়েন দেখুন
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	অ্যাপ আপনাদের সময় মিলিয়ে সবচেয়ে ভালো মিলিত সময় খোঁজে। শুধু সময়টুকু শেয়ার হয়, স্লটের নাম কখনও নয়। আপনি নিজেরটা শেয়ার করলে অন্যদের সময় দেখেন।
+Share my study hours	আমার পড়ার সময় শেয়ার করুন
+When each of you studies	কে কখন পড়েন
+{1} of {2} share their hours	{2} জনের মধ্যে {1} জন সময় শেয়ার করেন
+Best times	সেরা সময়
+{1} of {2} study then	তখন {2} জনের মধ্যে {1} জন পড়েন
+Plan it	ঠিক করুন
+No time on this day suits two of you. Try another day.	এই দিনে আপনাদের দুজনের মেলে এমন সময় নেই। অন্য দিন দেখুন।
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	এখানে শুধু সময় দেখানো হয়, স্লটের নাম কখনও নয়। প্রত্যেকে এটি বন্ধ করতে পারেন।
+Plan a room?	একটি ঘর ঠিক করবেন?
+Everyone in the circle sees it and can say that they are coming.	সার্কেলের সবাই এটি দেখেন এবং আসছেন বলে জানাতে পারেন।
+Shares the kept slots with you	কোন স্লট রেখেছেন তা আপনার সাথে শেয়ার করেন
+Does not share the kept slots	কোন স্লট রেখেছেন তা শেয়ার করেন না
+Studying for	পড়ছেন:
+Not studying now	এখন পড়ছেন না
+Has not studied yet today	আজ এখনও পড়েননি
+In the room	ঘরে আছেন
+of study	পড়া
+days in a row	টানা দিন
+usual start	সাধারণত শুরু
+Challenge	চ্যালেঞ্জ জানান:
+Who studies more hours this week?	এই সপ্তাহে কে বেশি ঘণ্টা পড়েন?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	দুজনেই একে অন্যের ঘণ্টা দেখেন। অন্যজন গ্রহণ করলে শুরু হয়, রবিবার শেষ হয়।
+Ask	জানান
+Sent. It begins when the other accepts.	পাঠানো হয়েছে। অন্যজন গ্রহণ করলে শুরু হবে।
+Ask to study together	একসাথে পড়তে বলুন
+It is asked. Open a room so that you can meet.	বলা হয়েছে। দেখা করার জন্য একটি ঘর খুলুন।
+Send a cheer	বাহবা পাঠান
+Already sent today	আজ আগেই পাঠানো হয়েছে
+Sent	পাঠানো হয়েছে
+sees it after the slot, so it never interrupts study.	স্লটের পরে দেখেন, তাই পড়ায় কখনও বাধা পড়ে না।
+{1} on average	গড়ে {1}
+Down {1} points	{1} পয়েন্ট কম
+Up {1} points	{1} পয়েন্ট বেশি
+Missed	বাদ গেছে
+Today’s study slots	আজকের পড়ার স্লট
+{1} of {2} kept	{2}টির মধ্যে {1}টি রাখা হয়েছে
+Note to	নোট, যাঁর জন্য:
+What helps now?	এখন কী সাহায্য করবে?
+Send the note	নোট পাঠান
+Suggest a lighter day	হালকা দিনের পরামর্শ দিন
+Suggest a lighter day?	হালকা দিনের পরামর্শ দেবেন?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	অ্যাপ আগামীকাল কম পড়ার স্লট রাখার পরামর্শ দেয়। নেবেন কি না তা শুধু শিক্ষার্থীই ঠিক করেন।
+Suggest it	পরামর্শ দিন
+Not a friend any more	আর বন্ধু নয়
+Move to another team	অন্য দলে সরান
+Which team?	কোন দল?
+Not a mentor any more	আর মেন্টর নয়
+Make a mentor	মেন্টর করুন
+Nothing to show yet	এখনও দেখানোর কিছু নেই
+The result of a week is here from Monday on.	সপ্তাহের ফল সোমবার থেকে এখানে থাকে।
+{1}h of study	{1} ঘণ্টা পড়া
+everyone together	সবাই মিলে
+Together you studied {1} hours	একসাথে আপনারা {1} ঘণ্টা পড়েছেন
+Together you reached {1} of {2} hours	একসাথে আপনারা {2} ঘণ্টার মধ্যে {1} ঘণ্টায় পৌঁছেছেন
+Together: {1} of {2} hours	একসাথে: {2} ঘণ্টার মধ্যে {1}
+Most improved	সবচেয়ে বেশি উন্নতি
+Longest run	সবচেয়ে লম্বা ধারা
+Earliest start	সবচেয়ে ভোরে শুরু
+My place	আমার স্থান
+Share the result	ফল শেয়ার করুন
+Set the next goal: {1} hours	পরের লক্ষ্য ঠিক করুন: {1} ঘণ্টা
+on most days at	বেশিরভাগ দিন
+What should they do?	তাঁদের কী করতে হবে?
+Write 2 answers…	2টি উত্তর লিখুন…
+How they see it	তাঁরা যেভাবে দেখবেন
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	এটি তাঁদের পরের পড়ার স্লটের কাজের তালিকায় যায়। সেখানে টিক দিলে আপনি দেখতে পান।
+Due	শেষ সময়
+due	শেষ সময়:
+Tonight	আজ রাতে
+Sunday	রবিবার
+Choose a day	একটি দিন বাছুন
+For	কার জন্য
+All {1}	সব {1} জন
+Only those behind	শুধু যাঁরা পিছিয়ে
+Choose people	মানুষ বাছুন
+Give the task	কাজটি দিন
+Write the task first.	আগে কাজটি লিখুন।
+The task is given	কাজটি দেওয়া হয়েছে
+Who gets it?	কে পাবেন?
+{1} min ago	{1} মিনিট আগে
+{1}h ago	{1} ঘণ্টা আগে
+yesterday	গতকাল
+{1} days ago	{1} দিন আগে
+Write a notice	নোটিশ লিখুন
+No notices yet	এখনও কোনো নোটিশ নেই
+A mentor can tell everyone something here, or ask for a vote.	মেন্টর এখানে সবাইকে কিছু জানাতে বা ভোট চাইতে পারেন।
+Stays on top	উপরে থাকে
+Seen by {1} of {2}	{2} জনের মধ্যে {1} জন দেখেছেন
+I have read it	আমি পড়েছি
+Do not keep on top	উপরে রাখবেন না
+Keep on top	উপরে রাখুন
+Delete this notice?	এই নোটিশ মুছবেন?
+Only mentors and the owner write here, so your phone is never full of messages.	এখানে শুধু মেন্টর ও মালিক লেখেন, তাই আপনার ফোন কখনও বার্তায় ভরে যায় না।
+The vote is closed	ভোট শেষ
+Open until	এই পর্যন্ত খোলা:
+1 has voted	1 জন ভোট দিয়েছেন
+{1} have voted	{1} জন ভোট দিয়েছেন
+your vote	আপনার ভোট
+In one line	এক লাইনে
+More about it, if needed	দরকার হলে আরও বিস্তারিত
+For a vote: one answer on each line	ভোটের জন্য: প্রতি লাইনে একটি উত্তর
+Send	পাঠান
+Asked	অনুরোধ করেছেন:
+Decline	ফিরিয়ে দিন
+Rules	নিয়ম
+Ask me first	আগে আমাকে জিজ্ঞাসা করুন
+A mentor or you accept each new person	প্রতিটি নতুন মানুষকে মেন্টর বা আপনি গ্রহণ করেন
+Members may invite	সদস্যরা আমন্ত্রণ জানাতে পারেন
+They see the code and can share it	তাঁরা কোড দেখেন ও শেয়ার করতে পারেন
+Size limit	সদস্যের সীমা
+now	এখন
+Works until you make a new one	আপনি নতুন কোড বানানো পর্যন্ত চলবে
+New code	নতুন কোড
+It works for 7 days	এটি 7 দিন চলে
+It works until I change it	আমি না বদলানো পর্যন্ত চলে
+A new code stops the old one and its links. People you removed cannot come back with it.	নতুন কোড পুরোনোটি ও তার লিঙ্ক বন্ধ করে দেয়। যাঁদের সরিয়েছেন তাঁরা এটি দিয়ে ফিরতে পারেন না।
+Who sees me studying	আমাকে পড়তে কে দেখেন
+Best for a big circle. Friends are the people you marked.	বড় সার্কেলের জন্য সেরা। বন্ধু হলেন যাঁদের আপনি চিহ্নিত করেছেন।
+All members of this circle	এই সার্কেলের সব সদস্য
+Nobody	কেউ নয়
+You still count as one who studies, without a name	আপনি নাম ছাড়াই পড়ুয়াদের গণনায় থাকেন
+Studying now is switched off for this circle under What I share.	"আমি যা শেয়ার করি"-তে এই সার্কেলের জন্য "এখন পড়ছেন" বন্ধ আছে।
+Alerts	সতর্কতা
+Important only	শুধু জরুরি
+Notices, tasks, notes and rooms I joined	নোটিশ, কাজ, নোট ও আমার যোগ দেওয়া ঘর
+Also cheers and challenges	বাহবা ও চ্যালেঞ্জও
+I look in the app myself	আমি নিজে অ্যাপে দেখি
+One summary a day	দিনে একটি সারাংশ
+At 9 in the evening, for everything else. For all your circles.	বাকি সবকিছুর জন্য রাত 9টায়। আপনার সব সার্কেলের জন্য।
+Quiet while I study	পড়ার সময় চুপ
+Everything waits until the slot ends. For all your circles.	স্লট শেষ হওয়া পর্যন্ত সব অপেক্ষা করে। আপনার সব সার্কেলের জন্য।
+With everyone here	এখানকার সবার সাথে
+Used for the ranking, with plan and focus	র‍্যাঙ্কিংয়ের জন্য, পরিকল্পনা ও ফোকাসসহ
+Counts towards our goal	আমাদের লক্ষ্যে যোগ হয়
+Shows you in the ring while you study live	লাইভ পড়ার সময় আপনাকে রিংয়ে দেখায়
+When I study	আমি কখন পড়ি
+Only the hours, to find a common time, and when your day begins	শুধু সময়, মিলিত সময় খোঁজার জন্য, আর আপনার দিন কখন শুরু হয়
+With the mentors only	শুধু মেন্টরদের সাথে
+Only with	শুধু যাঁর সাথে:
+Which slots I kept	আমি কোন স্লট রেখেছি
+The times of your study slots, so that a mentor can help	আপনার পড়ার স্লটের সময়, যাতে মেন্টর সাহায্য করতে পারেন
+What your slots are called, your notes, apps, messages, location, email or phone number.	আপনার স্লটের নাম, নোট, অ্যাপ, বার্তা, অবস্থান, ইমেল বা ফোন নম্বর।
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	এই সার্কেলের মানুষ দেখবেন যে আপনি পড়ছেন এবং কতক্ষণ। কী পড়ছেন তা তাঁরা দেখেন না। "আমি যা শেয়ার করি" থেকে এটি বন্ধ করতে পারেন।
+You are not coming any more	আপনি আর আসছেন না
+1 person is going	1 জন আসছেন
+{1} people are going	{1} জন আসছেন
+Not yet today	আজ এখনও নয়
+today	আজ
+Next at	পরেরটি:
+Everyone is on the way	সবাই ঠিক পথে আছেন
+1 person needs you today	আজ 1 জনের আপনাকে দরকার
+{1} people need you today	আজ {1} জনের আপনাকে দরকার
+For you	আপনার জন্য
+Rooms	ঘর
+Thank	ধন্যবাদ দিন
+We study together	আমরা একসাথে পড়ি
+You are in the ranking like everyone else	আপনিও সবার মতো র‍্যাঙ্কিংয়ে থাকেন
+I am the mentor	আমি মেন্টর
+You guide the others, give tasks and are in no ranking	আপনি অন্যদের পথ দেখান, কাজ দেন এবং কোনো র‍্যাঙ্কিংয়ে থাকেন না
+You have asked already. A mentor has to accept you.	আপনি আগেই অনুরোধ করেছেন। একজন মেন্টরকে গ্রহণ করতে হবে।
+A mentor has to accept you first.	আগে একজন মেন্টরকে আপনাকে গ্রহণ করতে হবে।
+Ask to join	যোগ দেওয়ার অনুরোধ করুন
+Your request was sent. You are in when a mentor accepts it.	আপনার অনুরোধ পাঠানো হয়েছে। মেন্টর গ্রহণ করলেই আপনি ভেতরে।
+due tonight	আজ রাতের মধ্যে
+due tomorrow	আগামীকালের মধ্যে
+Task from	কাজ দিয়েছেন:
+a challenge for you	আপনার জন্য একটি চ্যালেঞ্জ
+a note for you	আপনার জন্য একটি নোট
+Your mentor is thinking of you	আপনার মেন্টর আপনার কথা ভাবছেন
+Fewer study slots for tomorrow	আগামীকাল কম পড়ার স্লট
+Open a room and begin	একটি ঘর খুলে শুরু করুন
+A cheer from your circle	আপনার সার্কেল থেকে বাহবা
+News from your circles	আপনার সার্কেলের খবর
+1 cheer	1টি বাহবা
+{1} cheers	{1}টি বাহবা
+1 challenge	1টি চ্যালেঞ্জ
+{1} challenges	{1}টি চ্যালেঞ্জ
+Your circles today	আজ আপনার সার্কেল
+Tomorrow is light already.	আগামীকাল এমনিতেই হালকা।
+take tomorrow a little easier. These slots would be free:	আগামীকাল একটু হালকা রাখুন। এই স্লটগুলো খালি থাকবে:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	শুধু আগামীকাল বদলায়। আপনার রুটিন একই থাকে, আর রুটিন ট্যাবে যেকোনো স্লট ফিরিয়ে আনতে পারেন।
+A lighter day?	একটি হালকা দিন?
+No, thank you	না, ধন্যবাদ
+Use it tomorrow	আগামীকাল নিন
+Tomorrow is lighter now.	আগামীকাল এখন হালকা।
+Good start	ভালো শুরু
+Take some rest	একটু বিশ্রাম নিন
+Thank you	ধন্যবাদ
+Time to study	পড়ার সময়
+Suggests a lighter day	হালকা দিনের পরামর্শ দিচ্ছেন
+Wants to study with you	আপনার সাথে পড়তে চান
+Week until	এই তারিখ পর্যন্ত সপ্তাহ:
+Made on your phone by Dinacharya: Focus Launcher	আপনার ফোনে Dinacharya: Focus Launcher দিয়ে তৈরি
+Could not make the PDF.	PDF তৈরি করা যায়নি।
+studying now	এখন পড়ছেন
+The room is open now	ঘরটি এখন খোলা
+The room is closed	ঘরটি বন্ধ
+{1}st	{1}ম
+{1}nd	{1}য়
+{1}rd	{1}য়
+{1}th	{1} নম্বর
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Pro ছাড়া আপনি একটি সার্কেলে থাকতে পারেন, আর আপনার তৈরি সার্কেলে 10 জন ধরে। Pro থাকলে 10টি সার্কেলে থাকতে পারেন, আর আপনার তৈরি সার্কেলে 150 জন ধরে।
+On plan	পরিকল্পনামতো
+Behind	পিছিয়ে
+Not started	শুরু করেননি
+Not started or not shared	শুরু করেননি বা শেয়ার করেননি
+nobody yet	এখনও কেউ নেই
+It is seen after the slot, so it never interrupts study.	এটি স্লটের পরে দেখা যায়, তাই পড়ায় কখনও বাধা পড়ে না।
+See	দেখুন
+{1} days	{1} দিন
+{1} hours	{1} ঘণ্টা
+{1} people now, mentors too	এখন {1} জন, মেন্টরসহ

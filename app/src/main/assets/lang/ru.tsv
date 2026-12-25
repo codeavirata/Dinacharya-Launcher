@@ -3229,3 +3229,437 @@ Time for a break	Время перерыва
 This session is over.	Это занятие окончено.
 This session has not begun yet.	Это занятие ещё не началось.
 A session is already planned in this circle.	В этом круге уже запланировано занятие.
+Invite	Пригласить
+Notices	Объявления
+Challenges	Вызовы
+You are the mentor of {1}	Вы наставник, участников: {1}
+{1} hours today	Сегодня часов: {1}
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	Каждая часть кольца — день одного человека, заполненный настолько, насколько выполнен план. Яркие части учатся сейчас.
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	Каждая часть кольца — день одного человека, заполненный настолько, насколько выполнен план. Тёмные части учатся сейчас.
+My timer	Мой таймер
+Study now	Учиться сейчас
+Study rooms	Комнаты для учёбы
+Find a common time	Найти общее время
+Send the code to your friends with the button at the top.	Отправьте код друзьям кнопкой вверху.
+studying	учатся
+on a break	на перерыве
+studied earlier	учились раньше
+not started	не начали
+Friends first	Сначала друзья
+My team first	Сначала моя команда
+Nobody is studying now. Be the first.	Сейчас никто не учится. Начните первым.
+See all	Показать всё
+Your place	Ваше место
+of {1}	из {1}
+of {1} teams	из {1} команд
+Up {1} points from last week	На {1} баллов больше, чем на прошлой неделе
+Down {1} points from last week	На {1} баллов меньше, чем на прошлой неделе
+The week ends on Sunday night	Неделя заканчивается в воскресенье вечером
+Your team, {1} on average	Ваша команда, в среднем {1}
+Team	Команда
+{1} of {2} have done it	Сделали {1} из {2}
+Notice from	Объявление от:
+Read	Прочитать
+Open now	Сейчас открыта
+{1} studying in it	Учатся в ней: {1}
+I cannot come	Не смогу прийти
+I am coming	Я приду
+Coming up	Скоро
+Set a goal for everyone	Поставить общую цель
+Our goal	Наша цель
+This week’s goal	Цель этой недели
+{1} of {2} hours	{1} из {2} часов
+You made it together.	Вы справились вместе.
+{1} hours to go by Sunday.	До воскресенья осталось часов: {1}.
+That is {1} hours each.	Это по {1} ч на каждого.
+Goal for this circle	Цель этого круга
+Hours of study each week, everyone together. 0 takes the goal away.	Часы учёбы в неделю, все вместе. 0 убирает цель.
+Type a number.	Введите число.
+{1} days in a row	Дней подряд: {1}
+Worth a cheer	Стоит поддержать
+Cheered	Поддержано
+Cheer	Поддержать
+People	Люди
+Teams	Команды
+{1} teams	Команд: {1}
+Ends on Sunday night	Заканчивается в воскресенье вечером
+Last week	Прошлая неделя
+Top 3	Первые 3
+Around you	Рядом с вами
+Everyone	Все
+See all {1}	Показать всех: {1}
+Shares hours, not the score	Показывает часы, но не баллы
+up {1}	на {1} больше
+down {1}	на {1} меньше
+no change	без изменений
+Score	Балл
+Your score is {1}	Ваш балл: {1}
+1 point behind	Отставание 1 балл, впереди:
+{1} points behind	Отставание в баллах: {1}, впереди:
+Every study slot you keep today closes the gap.	Каждый выполненный сегодня слот учёбы сокращает разрыв.
+your team	ваша команда
+Level with	Наравне с:
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	Команды составляет наставник. Приложение может перемешать всех так, чтобы шансы были равны.
+No challenge is running	Сейчас нет вызовов
+Start one: get up early together, study without the phone, or measure yourself with one person.	Начните один: вставайте рано вместе, учитесь без телефона или соревнуйтесь с одним человеком.
+Start a challenge	Начать вызов
+Finished	Завершённые
+Up before	Подъём до
+No phone in study slots	Без телефона в слотах учёбы
+Our circle and	Наш круг и
+Day {1} of 7	День {1} из 7
+Until Sunday	До воскресенья
+Waiting for the owner of the other circle	Ждём владельца другого круга
+They ask your circle for a challenge	Они бросают вызов вашему кругу
+Average score of everyone who shares it	Средний балл всех, кто его показывает
+Our circle	Наш круг
+Who studies more hours this week	Кто на этой неделе учится больше часов
+You are asked: who studies more hours this week?	Вас спрашивают: кто на этой неделе учится больше часов?
+Waiting for an answer	Ждём ответа
+{1} of {2} have not missed a day	{1} из {2} не пропустили ни дня
+Leave this challenge	Выйти из вызова
+Join in	Участвовать
+Accept	Принять
+End this challenge	Завершить вызов
+End this challenge?	Завершить этот вызов?
+It ends for both sides.	Он закончится для обеих сторон.
+End it	Завершить
+First	Первое место
+{1} of 7 days	{1} из 7 дней
+Up early, for 7 days	Ранний подъём, 7 дней
+Before	До
+When does the first slot begin?	Когда начинается первый слот?
+No phone in study slots, for 7 days	Без телефона в слотах учёбы, 7 дней
+You and one person: hours this week	Вы и один человек: часы этой недели
+Against another circle	Против другого круга
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	Введите его код. Владелец должен принять. Каждая сторона видит только название и средний балл другой.
+Ask them	Спросить
+Nobody else shares study hours here.	Больше никто здесь не показывает часы учёбы.
+With whom?	С кем?
+Search {1} members	Поиск, участников: {1}
+Studying {1}	Учатся {1}
+Friends {1}	Друзья {1}
+1 person asks to join	1 человек просит вступить
+{1} people ask to join	Просят вступить: {1}
+Only mentors and the owner see this	Это видят только наставники и владелец
+Mentors	Наставники
+Mentor, owner of the circle	Наставник, владелец круга
+Mentor	Наставник
+mentor	наставник
+Nobody here	Здесь никого нет
+A to Z	От А до Я
+Studying	Учится
+Friend	Друг
+Mark as a friend	Отметить как друга
+behind	отстают
+Nobody has joined yet	Пока никто не вступил
+Send the code to your students. You find it under Who can join.	Отправьте код ученикам. Он находится в разделе «Кто может вступить».
+Who can join	Кто может вступить
+Today, person by person	Сегодня, по каждому человеку
+on plan	по плану
+away 3 days	нет 3 дня
+do not share it	не показывают
+Make teams	Составить команды
+No team	Без команды
+Tap a team to open it.	Нажмите на команду, чтобы открыть её.
+Give a task	Дать задание
+Report as PDF	Отчёт в PDF
+1 team	1 команда
+Add a mentor	Добавить наставника
+{1} of {2} on plan	{1} из {2} по плану
+They need you today	Сегодня вы им нужны
+1 is behind	1 отстаёт
+{1} are behind	Отстают: {1}
+Nudge them together	Напомнить всем сразу
+Nudge	Напомнить
+1 has not started	1 не начал
+{1} have not started	Не начали: {1}
+1 is away	1 отсутствует
+{1} are away	Отсутствуют: {1}
+Nothing from them for 3 days	От них ничего нет 3 дня
+Nothing for {1} days	Ничего уже дней: {1}
+Score fell from {1} to {2}	Балл упал с {1} до {2}
+Missed {1} slots today	Сегодня пропущено слотов: {1}
+Nudged	Напомнили
+Show {1} more	Показать ещё {1}
+Sent. They see it when they open the app, or within about an hour.	Отправлено. Они увидят это, когда откроют приложение, или примерно в течение часа.
+Remind the other {1}	Напомнить остальным: {1}
+Take back	Отозвать
+Take this task back?	Отозвать это задание?
+It goes away for everyone.	Оно исчезнет у всех.
+Which teams?	Какие команды?
+Who helps you as a mentor?	Кто помогает вам как наставник?
+{1} teams of about {2}	Команд: {1}, примерно по {2}
+No teams	Без команд
+There are too few people for teams.	Для команд слишком мало людей.
+Mix everyone into equal teams	Разделить всех на равные команды
+A date to work for	Дата, к которой готовимся
+For me in this circle	Для меня в этом круге
+Everyone sees how many days are left. Leave it empty to take it away.	Все видят, сколько дней осталось. Оставьте пустым, чтобы убрать.
+Mock test, exam…	Пробный тест, экзамен…
+Works until	Действует до
+What the rings mean	Что означают кольца
+updated every minute	обновляется каждую минуту
+My team	Моя команда
+Friends	Друзья
+In a room	В комнате
+My team and friends	Моя команда и друзья
+Others	Остальные
+Longest first	Сначала самые долгие
+1 person	1 человек
+{1} people	Человек: {1}
+Nobody is studying here now	Сейчас здесь никто не учится
+Be the first. The others see it in the ring.	Начните первым. Другие увидят это в кольце.
+and 1 more, without a name	и ещё 1, без имени
+and {1} more, without a name	и ещё {1}, без имени
+The time under the name is this sitting, without breaks.	Время под именем — это текущее занятие, без перерывов.
+Studying in a room	Учится в комнате
+Two rings. Tap the person to go to the same room.	Два кольца. Нажмите на человека, чтобы перейти в ту же комнату.
+Ends by itself after 30 minutes.	Заканчивается сам через 30 минут.
+No ring. Shows how much it was today.	Кольца нет. Показывает, сколько было сегодня.
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	Вас видно только во время учёбы вживую и только если вы разрешили. Предмет и приложение не видит никто.
+Until	До
+Well done	Отлично
+This sitting is over. Your circle sees the study of today.	Занятие окончено. Ваш круг видит сегодняшнюю учёбу.
+Study again	Учиться ещё
+Back to the circle	Назад к кругу
+You are the first one today	Сегодня вы первый
+1 other is studying with you	С вами учится ещё 1 человек
+{1} others are studying with you	С вами учатся ещё {1}
+Your circle sees you with a ring and the time. Cheers wait until you finish.	Круг видит вас с кольцом и временем. Поддержка подождёт, пока вы закончите.
+This circle does not see that you study. You can change it under What I share.	Этот круг не видит, что вы учитесь. Это можно изменить в разделе «Что я показываю».
+No room is open	Открытых комнат нет
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	В комнате идут раунды учёбы с перерывами. Все учатся и отдыхают одновременно.
+Open a room	Открыть комнату
+There is no talking and no chat in a room.	В комнате нет разговоров и чата.
+1 person is in it	В ней 1 человек
+{1} people are in it	В ней человек: {1}
+Study in {1} min	Учёба через {1} мин
+Ends in {1} min	Конец через {1} мин
+Break in {1} min	Перерыв через {1} мин
+1 person came last time	В прошлый раз пришёл 1 человек
+{1} people came last time	В прошлый раз пришло: {1}
+Nobody yet	Пока никого
+Close this room?	Закрыть эту комнату?
+Close it	Закрыть
+Name of the room	Название комнаты
+Silent hall	Тихий зал
+When?	Когда?
+Once, at a time I choose	Один раз, в выбранное время
+Every week on this day	Каждую неделю в этот день
+Every week	Каждую неделю
+The room is planned. Everyone in the circle sees it.	Комната запланирована. Её видят все в круге.
+See when the others study	Посмотреть, когда учатся другие
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	Приложение сравнивает ваше время и находит лучшее общее. Передаётся только время, но никогда не название слота. Вы видите время других, когда показываете своё.
+Share my study hours	Показывать моё время учёбы
+When each of you studies	Когда учится каждый из вас
+{1} of {2} share their hours	{1} из {2} показывают своё время
+Best times	Лучшее время
+{1} of {2} study then	В это время учатся {1} из {2}
+Plan it	Запланировать
+No time on this day suits two of you. Try another day.	В этот день нет времени, удобного двоим из вас. Попробуйте другой день.
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	Здесь видно только время, но никогда не название слота. Каждый может это отключить.
+Plan a room?	Запланировать комнату?
+Everyone in the circle sees it and can say that they are coming.	Её видят все в круге и могут сказать, что придут.
+Shares the kept slots with you	Показывает вам выполненные слоты
+Does not share the kept slots	Не показывает выполненные слоты
+Studying for	Учится уже
+Not studying now	Сейчас не учится
+Has not studied yet today	Сегодня ещё не учился
+In the room	В комнате
+of study	учёбы
+days in a row	дней подряд
+usual start	обычное начало
+Challenge	Бросить вызов:
+Who studies more hours this week?	Кто на этой неделе учится больше часов?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	Оба видят часы друг друга. Начинается, когда другой примет, и заканчивается в воскресенье.
+Ask	Спросить
+Sent. It begins when the other accepts.	Отправлено. Начнётся, когда другой примет.
+Ask to study together	Предложить учиться вместе
+It is asked. Open a room so that you can meet.	Предложение отправлено. Откройте комнату, чтобы встретиться.
+Send a cheer	Поддержать
+Already sent today	Сегодня уже отправлено
+Sent	Отправлено
+sees it after the slot, so it never interrupts study.	увидит это после слота, поэтому учёба не прерывается.
+{1} on average	в среднем {1}
+Down {1} points	На {1} баллов меньше
+Up {1} points	На {1} баллов больше
+Missed	Пропущен
+Today’s study slots	Слоты учёбы на сегодня
+{1} of {2} kept	Выполнено {1} из {2}
+Note to	Заметка для:
+What helps now?	Что поможет сейчас?
+Send the note	Отправить заметку
+Suggest a lighter day	Предложить день полегче
+Suggest a lighter day?	Предложить день полегче?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	Приложение предложит на завтра меньше слотов учёбы. Решает только сам ученик.
+Suggest it	Предложить
+Not a friend any more	Больше не друг
+Move to another team	Перевести в другую команду
+Which team?	Какая команда?
+Not a mentor any more	Больше не наставник
+Make a mentor	Сделать наставником
+Nothing to show yet	Пока нечего показать
+The result of a week is here from Monday on.	Итог недели появляется здесь с понедельника.
+{1}h of study	{1} ч учёбы
+everyone together	все вместе
+Together you studied {1} hours	Вместе вы учились часов: {1}
+Together you reached {1} of {2} hours	Вместе вы достигли {1} из {2} часов
+Together: {1} of {2} hours	Вместе: {1} из {2} часов
+Most improved	Больше всех улучшил результат
+Longest run	Самая длинная серия
+Earliest start	Самое раннее начало
+My place	Моё место
+Share the result	Поделиться итогом
+Set the next goal: {1} hours	Поставить следующую цель, часов: {1}
+on most days at	чаще всего в
+What should they do?	Что им нужно сделать?
+Write 2 answers…	Написать 2 ответа…
+How they see it	Как они это видят
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	Задание попадёт в список дел их следующего слота учёбы. Когда они отметят его, вы увидите.
+Due	Срок
+due	срок:
+Tonight	Сегодня вечером
+Sunday	Воскресенье
+Choose a day	Выбрать день
+For	Для кого
+All {1}	Все {1}
+Only those behind	Только отстающие
+Choose people	Выбрать людей
+Give the task	Дать задание
+Write the task first.	Сначала напишите задание.
+The task is given	Задание дано
+Who gets it?	Кто его получит?
+{1} min ago	{1} мин назад
+{1}h ago	{1} ч назад
+yesterday	вчера
+{1} days ago	{1} дн. назад
+Write a notice	Написать объявление
+No notices yet	Пока нет объявлений
+A mentor can tell everyone something here, or ask for a vote.	Здесь наставник может сообщить что-то всем или провести голосование.
+Stays on top	Остаётся вверху
+Seen by {1} of {2}	Просмотрели {1} из {2}
+I have read it	Я прочитал
+Do not keep on top	Не держать вверху
+Keep on top	Держать вверху
+Delete this notice?	Удалить это объявление?
+Only mentors and the owner write here, so your phone is never full of messages.	Здесь пишут только наставники и владелец, поэтому телефон не заполняется сообщениями.
+The vote is closed	Голосование закрыто
+Open until	Открыто до:
+1 has voted	1 проголосовал
+{1} have voted	Проголосовали: {1}
+your vote	ваш голос
+In one line	Одной строкой
+More about it, if needed	Подробнее, если нужно
+For a vote: one answer on each line	Для голосования: по одному ответу в строке
+Send	Отправить
+Asked	Запрос:
+Decline	Отклонить
+Rules	Правила
+Ask me first	Сначала спросить меня
+A mentor or you accept each new person	Каждого нового человека принимает наставник или вы
+Members may invite	Участники могут приглашать
+They see the code and can share it	Они видят код и могут им поделиться
+Size limit	Максимум людей
+now	сейчас
+Works until you make a new one	Действует, пока вы не создадите новый
+New code	Новый код
+It works for 7 days	Действует 7 дней
+It works until I change it	Действует, пока я его не изменю
+A new code stops the old one and its links. People you removed cannot come back with it.	Новый код отключает старый и его ссылки. Удалённые вами люди не смогут по нему вернуться.
+Who sees me studying	Кто видит, что я учусь
+Best for a big circle. Friends are the people you marked.	Лучше для большого круга. Друзья — это люди, которых вы отметили.
+All members of this circle	Все участники этого круга
+Nobody	Никто
+You still count as one who studies, without a name	Вас всё равно считают среди тех, кто учится, без имени
+Studying now is switched off for this circle under What I share.	«Учится сейчас» отключено для этого круга в разделе «Что я показываю».
+Alerts	Оповещения
+Important only	Только важное
+Notices, tasks, notes and rooms I joined	Объявления, задания, заметки и комнаты, куда я иду
+Also cheers and challenges	Также поддержка и вызовы
+I look in the app myself	Я смотрю в приложении сам
+One summary a day	Одна сводка в день
+At 9 in the evening, for everything else. For all your circles.	В 9 вечера, обо всём остальном. Для всех ваших кругов.
+Quiet while I study	Тишина, пока я учусь
+Everything waits until the slot ends. For all your circles.	Всё ждёт до конца слота. Для всех ваших кругов.
+With everyone here	Со всеми здесь
+Used for the ranking, with plan and focus	Для рейтинга, вместе с планом и концентрацией
+Counts towards our goal	Идёт в нашу общую цель
+Shows you in the ring while you study live	Показывает вас в кольце, пока вы учитесь вживую
+When I study	Когда я учусь
+Only the hours, to find a common time, and when your day begins	Только время, чтобы найти общее, и когда начинается ваш день
+With the mentors only	Только с наставниками
+Only with	Только с:
+Which slots I kept	Какие слоты я выполнил
+The times of your study slots, so that a mentor can help	Время ваших слотов учёбы, чтобы наставник мог помочь
+What your slots are called, your notes, apps, messages, location, email or phone number.	Названия слотов, заметки, приложения, сообщения, местоположение, почта или номер телефона.
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Люди в этом круге увидят, что вы учитесь и как долго. Что вы изучаете, они не видят. Это можно отключить в разделе «Что я показываю».
+You are not coming any more	Вы больше не идёте
+1 person is going	Придёт 1 человек
+{1} people are going	Придут: {1}
+Not yet today	Сегодня ещё нет
+today	сегодня
+Next at	Следующий в
+Everyone is on the way	Все идут по плану
+1 person needs you today	Сегодня вы нужны 1 человеку
+{1} people need you today	Сегодня вы нужны людям: {1}
+For you	Для вас
+Rooms	Комнаты
+Thank	Поблагодарить
+We study together	Мы учимся вместе
+You are in the ranking like everyone else	Вы в рейтинге, как и все остальные
+I am the mentor	Я наставник
+You guide the others, give tasks and are in no ranking	Вы направляете других, даёте задания и не участвуете в рейтинге
+You have asked already. A mentor has to accept you.	Вы уже отправили запрос. Вас должен принять наставник.
+A mentor has to accept you first.	Сначала вас должен принять наставник.
+Ask to join	Попроситься в круг
+Your request was sent. You are in when a mentor accepts it.	Запрос отправлен. Вы вступите, когда наставник его примет.
+due tonight	до сегодняшнего вечера
+due tomorrow	до завтра
+Task from	Задание от:
+a challenge for you	вызов для вас
+a note for you	заметка для вас
+Your mentor is thinking of you	Ваш наставник думает о вас
+Fewer study slots for tomorrow	Меньше слотов учёбы на завтра
+Open a room and begin	Откройте комнату и начинайте
+A cheer from your circle	Поддержка от вашего круга
+News from your circles	Новости ваших кругов
+1 cheer	1 поддержка
+{1} cheers	Поддержали: {1}
+1 challenge	1 вызов
+{1} challenges	Вызовов: {1}
+Your circles today	Ваши круги сегодня
+Tomorrow is light already.	Завтра и так лёгкий день.
+take tomorrow a little easier. These slots would be free:	завтра можно сделать день полегче. Эти слоты освободятся:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	Меняется только завтра. Распорядок остаётся прежним, и слот можно вернуть на вкладке «Распорядок».
+A lighter day?	День полегче?
+No, thank you	Нет, спасибо
+Use it tomorrow	Использовать завтра
+Tomorrow is lighter now.	Завтра теперь полегче.
+Good start	Хорошее начало
+Take some rest	Отдохните немного
+Thank you	Спасибо
+Time to study	Пора учиться
+Suggests a lighter day	Предлагает день полегче
+Wants to study with you	Хочет учиться с вами
+Week until	Неделя до
+Made on your phone by Dinacharya: Focus Launcher	Создано на вашем телефоне в Dinacharya: Focus Launcher
+Could not make the PDF.	Не удалось создать PDF.
+studying now	учатся сейчас
+The room is open now	Комната открыта
+The room is closed	Комната закрыта
+{1}st	{1}-е
+{1}nd	{1}-е
+{1}rd	{1}-е
+{1}th	{1}-е
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Без Pro вы можете быть в одном круге, а созданный вами круг вмещает 10 человек. С Pro вы можете быть в 10 кругах, а созданный вами круг вмещает 150.
+On plan	По плану
+Behind	Отстают
+Not started	Не начали
+Not started or not shared	Не начали или не показывают
+nobody yet	пока никто
+It is seen after the slot, so it never interrupts study.	Это видно после слота, поэтому учёба не прерывается.
+See	Открыть
+{1} days	{1} дн.
+{1} hours	{1} ч
+{1} people now, mentors too	Сейчас человек: {1}, вместе с наставниками
