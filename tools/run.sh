@@ -52,20 +52,14 @@ simple='<string name="app_mode">simple</string>'
 base=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml m | sed 's/[&|]/\\&/g')</string>|")
 sm() { prefs "$base$(T 1 1 "$(D 5)")$simple$list<string name=\"calm_scene\">$1</string>"; go LauncherActivity; sleep 4; shot $2 1; }
 case $PART in
-1) :
-at 0940; sky fair 21; for s in dawn lake dunes mist sage night; do sm $s day_$s; done
-at 1730; sky clear 21; for s in dawn dunes mist sage; do sm $s eve_$s; done
-at 1758; sky clear 20; for s in dawn dunes mist sage; do sm $s dusk_$s; done
-;;
-2) :
-at 1812; sky clear 20; for s in dawn dunes mist sage; do sm $s late_$s; done
-at 1500; sky heavyrain 19; for s in dawn dunes mist sage lake; do sm $s rain_$s; done
-at 2030; sky clear 15; for s in dawn dunes mist; do sm $s night_$s; done
+3) :
 adb push tools/calmpics /data/local/tmp/calmpics >/dev/null; adb shell chmod -R 755 /data/local/tmp/calmpics; adb shell "run-as $P sh -c 'mkdir -p files/calm; cp /data/local/tmp/calmpics/*.jpg files/calm/'"
 list="<string name=\"calm_list\">$(sed 's/\t/\&#9;/g; s/$/\&#10;/' tools/calmpics/manifest.tsv | tr -d '\n')</string>"
-at 0940; sky fair 21; for s in meadow harbour mountains forest moonrise paper coast aurora; do sm $s pic_$s; done
-main "$simple"; go CalmGalleryActivity; sleep 5; shot gallery 1
-adb shell "run-as $P cat files/problems.log" | cut -c1-300 | grep -i "colour\|calm" | head
+at 0940; sky fair 21; for s in moonrise coast mountains dawn; do sm $s x_$s; done
+at 1730; sky clear 21; sm mist x_mist; sm dunes x_dunes
+at 0940; sky fair 21; o="$base"; base=$(echo "$o" | sed 's/homeReady=1/homeAlign=1\&#10;homeReady=1/'); sm dunes x_centre; base=$(echo "$o" | sed 's/homeReady=1/homeAlign=2\&#10;homeReady=1/'); sm mist x_right; base="$o"
+at 1744; sky clear 20; sm mist x_live1; adb shell "date 112718002026.00"; demo 1800; sleep 65; shot x_live2 1
+adb shell "run-as $P cat files/problems.log" | cut -c1-300 | grep -i "colour\|calm" | sed 's/^/@@NOTE /' | head
 ;;
 esac
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
