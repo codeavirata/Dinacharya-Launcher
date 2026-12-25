@@ -88,6 +88,11 @@ public class GuardService extends Service {
         if (s != null) s.tracker.passed(pkg, System.currentTimeMillis());
     }
 
+    /** True once the service runs and has shown its notification. */
+    static boolean up() {
+        return live != null;
+    }
+
     /** When the watcher last looked at the screen, or 0. A beat older than a few seconds means it is not running. */
     static long lastBeat() {
         return lastBeat;
@@ -148,6 +153,11 @@ public class GuardService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        try {
+            if (live != null) startAsForeground();   // each start asks for it again; saying it twice changes nothing
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "strong lock foreground again", e);
+        }
         return START_STICKY;
     }
 
