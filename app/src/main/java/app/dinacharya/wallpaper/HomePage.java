@@ -1313,7 +1313,7 @@ final class HomePage extends Page {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14));
         card.setBackground(Ui.box(a, Ui.AMBER_SOFT, Ui.AMBER, 18));
-        card.addView(Ui.label(a, "Dinacharya Minimalist Launcher closed unexpectedly last time", 15, Ui.INK, true));
+        card.addView(Ui.label(a, "Dinacharya closed unexpectedly last time", 15, Ui.INK, true));
         card.addView(Ui.label(a, "Sorry about that. Tap Copy details and send them to the developer so it can be fixed.",
                 13, Ui.MUTED, false), Ui.wide(a, 4));
         LinearLayout row = new LinearLayout(a);

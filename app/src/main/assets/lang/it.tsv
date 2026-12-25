@@ -58,9 +58,9 @@ No battery limits	Nessuna limitazione della batteria
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	Impedisce al telefono di sospendere l’app. Imposta la batteria su Senza limitazioni nella pagina info dell’app.
 Allow background activity	Consenti attività in background
 Some phones stop apps unless you allow this in their own settings.	Alcuni telefoni bloccano le app a meno che tu non lo consenta nelle loro impostazioni.
-Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Trova Dinacharya Minimalist Launcher e consenti l’avvio automatico o l’attività in background.
+Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Trova Dinacharya: Focus Launcher e consenti l’avvio automatico o l’attività in background.
 Open Battery, and choose Unrestricted or Allow background activity.	Apri Batteria e scegli Senza limitazioni o Consenti attività in background.
-Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Batteria
+Open Settings, Apps, Dinacharya: Focus Launcher, Battery	Apri Impostazioni, App, Dinacharya: Focus Launcher, Batteria
 Alarms	Allarmi
 Rings when a slot of your day starts	Suona quando inizia uno slot della tua giornata
 Missed alarms	Allarmi persi
@@ -88,7 +88,7 @@ The backup file contains an unexpected entry.	Il file di backup contiene una voc
 The backup file has too many entries.	Il file di backup contiene troppe voci.
 The backup file is too large.	Il file di backup è troppo grande.
 The backup file is damaged.	Il file di backup è danneggiato.
-This is not a Dinacharya Minimalist Launcher backup.	Questo non è un backup di Dinacharya Minimalist Launcher.
+This is not a Dinacharya backup.	Questo non è un backup di Dinacharya.
 This backup was made by a newer version of the app. Update the app first.	Questo backup è stato creato da una versione più recente dell’app. Aggiorna prima l’app.
 The backup has no readable routine.	Il backup non contiene una routine leggibile.
 Could not make a folder for the backup.	Impossibile creare una cartella per il backup.
@@ -175,11 +175,11 @@ Only when I tap “Back up”	Solo quando tocco «Esegui backup»
 Daily	Ogni giorno
 Weekly	Ogni settimana
 Monthly	Ogni mese
-Let Dinacharya Minimalist Launcher run in the background	Consenti a Dinacharya Minimalist Launcher di funzionare in background
-So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	Perché gli allarmi non siano mai in ritardo, imposta l’uso della batteria di Dinacharya Minimalist Launcher su «Senza limitazioni» (su alcuni telefoni si legge «Non ottimizzare» o «Nessuna restrizione»).\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca Batteria (o «Utilizzo batteria app»).\n3. Scegli Senza limitazioni.\n\nL’elenco generale della batteria di Android nasconde Dinacharya Minimalist Launcher finché non imposti il filtro su «Tutte le app».
+Let Dinacharya run in the background	Consenti a Dinacharya di funzionare in background
+So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	Perché gli allarmi non siano mai in ritardo, imposta l’uso della batteria di Dinacharya: Focus Launcher su «Senza limitazioni» (su alcuni telefoni si legge «Non ottimizzare» o «Nessuna restrizione»).\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca Batteria (o «Utilizzo batteria app»).\n3. Scegli Senza limitazioni.\n\nL’elenco generale della batteria di Android nasconde Dinacharya: Focus Launcher finché non imposti il filtro su «Tutte le app».
 Open app info	Apri info app
 Battery list	Elenco batteria
-Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	Imposta il filtro su Tutte le app, poi trova Dinacharya Minimalist Launcher.
+Switch the filter to All apps, then find Dinacharya: Focus Launcher.	Imposta il filtro su Tutte le app, poi trova Dinacharya: Focus Launcher.
 Not signed in to Google.	Accesso a Google non eseguito.
 Could not reach Google Drive{1}	Impossibile raggiungere Google Drive{1}
 Backup failed: {1}	Backup non riuscito: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	Android non 
 Test alarm set	Sveglia di prova impostata
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	Suona tra 10 secondi. Per provarla come sarà davvero, premi ora il tasto di accensione per bloccare il telefono.{1}
 Could not open that screen	Impossibile aprire quella schermata
-Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Sveglie e promemoria
-Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Notifiche
-Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	Apri Impostazioni, App, Dinacharya Minimalist Launcher e consenti le notifiche a schermo intero
+Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	Apri Impostazioni, App, Dinacharya: Focus Launcher, Sveglie e promemoria
+Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	Apri Impostazioni, App, Dinacharya: Focus Launcher, Notifiche
+Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	Apri Impostazioni, App, Dinacharya: Focus Launcher e consenti le notifiche a schermo intero
 Choose Alerting, and allow pop-up on screen.	Scegli Con avviso e consenti il pop-up sullo schermo.
 Alarms are off, so nothing is set in Android.	Le sveglie sono disattivate, quindi in Android non è impostato nulla.
 Set in Android for {1}	Impostata in Android per le {1}
@@ -388,7 +388,7 @@ Go back	Indietro
 Open anyway	Apri comunque
 Opening the lock screen…	Apertura della schermata di blocco…
 This lock is strict. There is no way past it until it ends.	Questo blocco è rigoroso. Non c’è modo di superarlo finché non finisce.
-To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.	Per interrompere questo blocco, apri l’app dalla schermata Home di Dinacharya Minimalist Launcher.
+To break this lock, open the app from the Dinacharya home screen.	Per interrompere questo blocco, apri l’app dalla schermata Home di Dinacharya.
 You can open it in {1} s	Potrai aprirla tra {1} s
 You can open it now.	Ora puoi aprirla.
 Your home screen	La tua schermata Home
@@ -422,14 +422,14 @@ Every slot has its alarm off.	Ogni slot ha la campanella disattivata.
 Test	Prova
 Tip: allow background use so alarms are never late. Tap to open.	Suggerimento: consenti l’uso in background così le sveglie non sono mai in ritardo. Tocca per aprire.
 Today's goals	Obiettivi di oggi
-Dinacharya Minimalist Launcher closed unexpectedly last time	L’ultima volta Dinacharya Minimalist Launcher si è chiuso in modo inatteso
+Dinacharya closed unexpectedly last time	L’ultima volta Dinacharya si è chiuso in modo inatteso
 Sorry about that. Tap Copy details and send them to the developer so it can be fixed.	Ci dispiace. Tocca Copia dettagli e inviali allo sviluppatore così può correggere il problema.
 Copy details	Copia dettagli
 Dismiss	Ignora
 Dinacharya problem report	Rapporto sul problema di Dinacharya
 Details copied	Dettagli copiati
-Dinacharya Minimalist Launcher is not your home app any more	Dinacharya Minimalist Launcher non è più la tua app Home
-The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya Minimalist Launcher your home app again?	Il tasto Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, oppure quando viene scelta un’altra app Home. Vuoi rendere di nuovo Dinacharya Minimalist Launcher la tua app Home?
+Dinacharya is not your home app any more	Dinacharya non è più la tua app Home
+The Home button now opens another launcher. This happens after an update or a reinstall, or when another home app is picked. Make Dinacharya your home app again?	Il tasto Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, oppure quando viene scelta un’altra app Home. Vuoi rendere di nuovo Dinacharya la tua app Home?
 Make it my home app	Rendila la mia app Home
 Stop asking	Non chiedere più
 Open Settings, then Apps, Default apps, Home app	Apri Impostazioni, poi App, App predefinite, App Home
@@ -473,7 +473,7 @@ Could not open the app info.	Impossibile aprire le info dell’app.
 The home screen could not start.\nYour apps are fine. Try again, or pick another home app.	Non è stato possibile avviare la schermata Home.\nLe tue app sono a posto. Riprova, oppure scegli un’altra app Home.
 Try again	Riprova
 Change home app	Cambia app Home
-Open Dinacharya Minimalist Launcher	Apri Dinacharya Minimalist Launcher
+Open Dinacharya	Apri Dinacharya
 Auto	Auto
 Dark	Scuro
 Light	Chiaro
@@ -487,12 +487,12 @@ Nothing	Niente
 Change	Cambia
 Home app	App Home
 A calmer home screen	Una schermata Home più calma
-Dinacharya Minimalist Launcher is your home app	Dinacharya Minimalist Launcher è la tua app Home
+Dinacharya is your home app	Dinacharya è la tua app Home
 Not your home app yet	Non ancora la tua app Home
 Pressing Home shows this screen.	Premendo Home appare questa schermata.
 Press Try it to look first.	Premi Prova per dare prima un’occhiata.
 Set	Imposta
-The Dinacharya Minimalist Launcher wallpaper is on	Lo sfondo di Dinacharya Minimalist Launcher è attivo
+The Dinacharya wallpaper is on	Lo sfondo di Dinacharya è attivo
 Only the lock screen has it	Solo la schermata di blocco lo ha
 Wallpaper not in place yet	Sfondo non ancora applicato
 Your day shows on the home screen, lock screen and recent apps.	La tua giornata appare nella schermata Home, nella schermata di blocco e nelle app recenti.
@@ -543,7 +543,7 @@ Lock apps for a time	Blocca app per un periodo
 Add a locked group	Aggiungi un gruppo bloccato
 More than one lock	Più di un blocco
 Hold locks and pauses everywhere	Applica blocchi e pause ovunque
-Lets Dinacharya Minimalist Launcher see which app is in front	Permette a Dinacharya Minimalist Launcher di vedere quale app è in primo piano
+Lets Dinacharya see which app is in front	Permette a Dinacharya di vedere quale app è in primo piano
 Display over other apps	Mostra sopra altre app
 Lets the lock screen appear over an app	Permette alla schermata di blocco di apparire sopra un’app
 Hidden apps	App nascoste
@@ -583,7 +583,7 @@ Home	Home
 Routine	Routine
 You’re all set	È tutto pronto
 Press the Home button to see your day. Everything else is here in the dashboard: your routine, insights, backup and settings.	Premi il tasto Home per vedere la tua giornata. Tutto il resto è qui nella dashboard: la tua routine, gli approfondimenti, il backup e le impostazioni.
-One more step: make Dinacharya Minimalist Launcher your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Ancora un passaggio: rendi Dinacharya Minimalist Launcher la tua app Home, così la tua giornata è ciò che vedi quando premi Home. Tutto il resto è qui nella dashboard: la tua routine, gli approfondimenti, il backup e le impostazioni.
+One more step: make Dinacharya your home app, so your day is what you see when you press Home. Everything else is here in the dashboard: your routine, insights, backup and settings.	Ancora un passaggio: rendi Dinacharya la tua app Home, così la tua giornata è ciò che vedi quando premi Home. Tutto il resto è qui nella dashboard: la tua routine, gli approfondimenti, il backup e le impostazioni.
 Stay here	Resta qui
 Go to my home screen	Vai alla mia schermata Home
 Your video pass has ended	Il tuo accesso con il video è terminato
@@ -669,9 +669,9 @@ Greyed out or “Restricted setting”?	Opzione disattivata o «Impostazione lim
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app’s info page.	Impedisce al telefono di mettere in stop l’app. Imposta la batteria su Senza restrizioni nella pagina info dell’app.
 Open Android’s battery list	Apri l’elenco batteria di Android
 Your phone's maker stops apps in the background unless you allow it.	Il produttore del tuo telefono ferma le app in background a meno che tu non lo consenta.
-Make Dinacharya Minimalist Launcher your home app	Rendi Dinacharya Minimalist Launcher la tua app Home
+Make Dinacharya your home app	Rendi Dinacharya la tua app Home
 Pressing Home shows your day.	Premendo Home vedi la tua giornata.
-Put the Dinacharya Minimalist Launcher wallpaper in place	Applica lo sfondo di Dinacharya Minimalist Launcher
+Put the Dinacharya wallpaper in place	Applica lo sfondo di Dinacharya
 Only the lock screen has it. On Android’s preview, choose Home screen (or both).	Solo la schermata di blocco lo ha. Nell’anteprima di Android, scegli Schermata Home (o entrambe).
 Shows your day on the lock screen and in recent apps. Android asks you to confirm once.	Mostra la tua giornata sulla schermata di blocco e nelle app recenti. Android ti chiede di confermare una volta.
 Google's sign-in screen closed without an account. If you did not close it yourself, Google is not accepting this app yet. Tap “Check setup” to compare this app with your Google Cloud settings.	La schermata di accesso di Google si è chiusa senza un account. Se non l’hai chiusa tu, Google non accetta ancora questa app. Tocca «Controlla configurazione» per confrontare questa app con le tue impostazioni di Google Cloud.
@@ -764,7 +764,7 @@ That report is no longer on the phone	Quel rapporto non è più sul telefono
 In your Google Drive backup.	Nel tuo backup su Google Drive.
 Goes into your Google Drive backup next time it runs.	Andrà nel tuo backup su Google Drive alla prossima esecuzione.
 Tip: sign in under Backup to keep every day in your Google Drive.	Suggerimento: accedi in Backup per tenere ogni giorno nel tuo Google Drive.
-Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	Creato sul tuo telefono da Dinacharya Minimalist Launcher  ·  pagina {1} di {2}
+Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	Creato sul tuo telefono da Dinacharya: Focus Launcher  ·  pagina {1} di {2}
 Time by activity type, so far	Tempo per tipo di attività, finora
 Time by activity type	Tempo per tipo di attività
 Suggestions for tomorrow	Suggerimenti per domani
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	Richiede attenzione: {1}, rispettat
 Days with a score of 70 or more: {1} of {2}.	Giorni con un punteggio di 70 o più: {1} su {2}.
 Habits appear after a few answered days.	Le abitudini compaiono dopo alcuni giorni con risposte.
 Suggestions	Suggerimenti
-Open Settings, Apps, Dinacharya Minimalist Launcher	Apri Impostazioni, App, Dinacharya Minimalist Launcher
+Open Settings, Apps, Dinacharya: Focus Launcher	Apri Impostazioni, App, Dinacharya: Focus Launcher
 Android is holding this setting back	Android sta trattenendo questa impostazione
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Android blocca alcuni interruttori per un’app installata da un file anziché da Google Play. È uno sblocco da fare una sola volta:\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca il menu ⋮ in alto a destra.\n3. Scegli «Consenti impostazioni limitate» e conferma con PIN o impronta.\n4. Torna indietro e attiva l’accesso ai dati di utilizzo.\n\nSe ⋮ non mostra ancora questa voce, prova prima ad attivare una volta l’accesso ai dati di utilizzo: Android la mostra a quel punto.
 Teal	Verde acqua
@@ -1009,7 +1009,7 @@ Space at bottom	Spazio in basso
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Aggiungi spazio in alto se la tua schermata di blocco mostra un grande orologio, e in basso per il dock delle app.
 The {1} colours	I colori {1}
 Phone use is read on this phone only. Nothing is sent anywhere.	Il tempo di schermo viene letto solo su questo telefono. Non viene inviato nulla da nessuna parte.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	Per mostrare il tempo di schermo, Android ha bisogno del tuo consenso. Tocca il pulsante, trova Dinacharya Minimalist Launcher nell’elenco e attivalo.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	Per mostrare il tempo di schermo, Android ha bisogno del tuo consenso. Tocca il pulsante, trova Dinacharya: Focus Launcher nell’elenco e attivalo.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Grazie per sostenere l’app.
 This phone	Questo telefono
@@ -1018,10 +1018,10 @@ The alarm question, also on the lock screen.	La domanda della sveglia, anche sul
 Rings at the exact minute a slot starts.	Suona al minuto esatto in cui inizia uno slot.
 Keeps alarms and backups on time on phones that stop apps.	Mantiene puntuali sveglie e backup sui telefoni che fermano le app.
 {1} Not allowed yet.	{1} Non ancora consentito.
-Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	Apri le Impostazioni del telefono, poi App, Dinacharya Minimalist Launcher
+Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	Apri le Impostazioni del telefono, poi App, Dinacharya: Focus Launcher
 Help	Aiuto
 Quick guide	Guida rapida
-Dinacharya Minimalist Launcher is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya Minimalist Launcher è la tua schermata Home: nessuna app, solo la tua giornata, con lo slot in cui ti trovi evidenziato. Tocca la tua giornata per aprire la dashboard, scorri su per tutte le app, giù per le notifiche, tieni premuto per le sue impostazioni. Impostazioni > Schermata Home ha il resto, e Fai il giro guidato mostra tutto.
+Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya è la tua schermata Home: nessuna app, solo la tua giornata, con lo slot in cui ti trovi evidenziato. Tocca la tua giornata per aprire la dashboard, scorri su per tutte le app, giù per le notifiche, tieni premuto per le sue impostazioni. Impostazioni > Schermata Home ha il resto, e Fai il giro guidato mostra tutto.
 Pick a start time; every slot follows. Drag ≡ to move a slot, swipe left to delete, swipe right to add one below. Tap ⋮ on a slot for notes, duplicating and more.	Scegli un’ora di inizio; ogni slot la segue. Trascina ≡ per spostare uno slot, scorri a sinistra per eliminare, a destra per aggiungerne uno sotto. Tocca ⋮ su uno slot per note, duplicazione e altro.
 On the Routine tab, add another routine and tap the days it is used on. Alarms, the home screen and reports follow the right one each day.	Nella scheda Routine, aggiungi un’altra routine e tocca i giorni in cui viene usata. Sveglie, schermata Home e rapporti seguono ogni giorno quella giusta.
 Weekdays and weekends	Giorni feriali e fine settimana
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	Gratis, e Pro se vuoi di più
 Your day is the wallpaper	La tua giornata è lo sfondo
 Last check	Ultimo controllo
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	Niente icone e niente disordine. L’intera schermata Home è la tua giornata: l’ora, la data e ogni slot, con quello in cui ti trovi evidenziato.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	Tutte le app, in un semplice elenco su una sfocatura morbida della tua giornata. Scrivi per cercare. Scorri lungo la striscia dalla A alla Z per saltare a una lettera. Tieni premuta un’app per aggiungere una pausa, nasconderla o aprire le sue info. Anche Dinacharya Minimalist Launcher è nell’elenco: toccalo per la dashboard.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	Tutte le app, in un semplice elenco su una sfocatura morbida della tua giornata. Scrivi per cercare. Scorri lungo la striscia dalla A alla Z per saltare a una lettera. Tieni premuta un’app per aggiungere una pausa, nasconderla o aprire le sue info. Anche Dinacharya: Focus Launcher è nell’elenco: toccalo per la dashboard.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	Tocca la tua giornata per aprire la dashboard. Scorri giù per le notifiche. Scorri a sinistra per la fotocamera e a destra per il telefono: puoi cambiarli entrambi con qualsiasi app. Tieni premuto ovunque per le impostazioni.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	Imposta l’ora della sveglia e dividi la giornata in slot: Studio, Riposo, Pasti e altro. Tieni una routine per i giorni feriali e altre per i fine settimana o i giorni d’esame. Apri la dashboard per modificarle.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Ogni slot può suonare quando inizia e fare una domanda: continuare o cambiare il piano? All’ora di dormire chiede quando sei andato a letto, e se ti serve più tempo ti dice quanto costa in sonno. La domanda compare da sola, e di nuovo quando riattivi il telefono o torni alla schermata Home.
@@ -1102,7 +1102,7 @@ Pick the apps that pull you away. During focus time they wait a few seconds befo
 Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: lock two apps. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. Set it up in the home settings.	Chiudi le app che ti rubano tempo per le ore che scegli: ogni giorno o in certi giorni, oppure solo per l’ora successiva. Un’app bloccata è in grigio nell’elenco, e la schermata di blocco mostra quando si riapre. Puoi interrompere un blocco aspettando mezzo minuto e scrivendo una frase. Gratis: blocca due app. Pro: gruppi di app, tutti i blocchi che vuoi e blocchi rigorosi che non si possono interrompere. Impostalo nelle impostazioni della Home.
 A score for each day, phone use by hour and by app, goals with streaks, and plain suggestions. Today and the last three days are free, and each can be saved as a PDF. Pro adds every saved day and the weekly view.	Un punteggio per ogni giorno, il tempo sul telefono per ora e per app, obiettivi con serie e suggerimenti chiari. Oggi e gli ultimi tre giorni sono gratuiti, e ognuno può essere salvato come PDF. Pro aggiunge ogni giorno salvato e la vista settimanale.
 Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.	Accedi con Google per fare il backup in uno spazio privato del tuo Drive e ripristinare su un nuovo telefono. Ci sono dentro le impostazioni della Home, le tue routine e i tuoi rapporti.
-The Dinacharya Minimalist Launcher live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya Minimalist Launcher asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Lo sfondo animato di Dinacharya Minimalist Launcher mostra l’ora, la data e ogni slot della tua giornata, con quello in cui ti trovi evidenziato, e si aggiorna da solo. Viene con la schermata Home: Dinacharya Minimalist Launcher chiede ad Android di applicarlo e tu confermi una volta, così appare anche sulla schermata di blocco e nelle app recenti.
+The Dinacharya live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.	Lo sfondo animato di Dinacharya mostra l’ora, la data e ogni slot della tua giornata, con quello in cui ti trovi evidenziato, e si aggiorna da solo. Viene con la schermata Home: Dinacharya chiede ad Android di applicarlo e tu confermi una volta, così appare anche sulla schermata di blocco e nelle app recenti.
 Anything still missing from the setup is listed here. You can skip it now and come back from Settings.	Tutto ciò che manca ancora alla configurazione è elencato qui. Puoi saltarlo ora e tornarci dalle Impostazioni.
 Skip	Salta
 Next	Avanti
@@ -1190,7 +1190,7 @@ Stop here	Fermati qui
 It could not be opened. Please try again.	Impossibile aprirlo. Riprova.
 Thank you for watching.\n{1}	Grazie per aver guardato.\n{1}
 This phone has no live wallpaper screen	Questo telefono non ha una schermata per gli sfondi animati
-Welcome to Dinacharya Minimalist Launcher	Benvenuto in Dinacharya Minimalist Launcher
+Welcome to Dinacharya	Benvenuto in Dinacharya
 A calm home screen made from your daily routine: your whole day, live, with nothing else on it. Alarms that ask, a pause or a lock for the apps that pull you away, and a report on how each day went.	Una schermata Home calma costruita sulla tua routine quotidiana: tutta la tua giornata, dal vivo, senza nient’altro. Sveglie che chiedono, una pausa o un blocco per le app che ti distraggono, e un rapporto su come è andato ogni giorno.
 Get started	Inizia
 It takes about a minute. Every step can be skipped.	Ci vuole circa un minuto. Ogni passaggio si può saltare.
@@ -1248,9 +1248,9 @@ It adds every saved day and the weekly view, strict and playful pauses, daily li
 Or watch short videos to open some of these for a while: 1 video opens just ONE of them for a day, 2 videos for 3 days, 3 videos the whole group it is in.	Oppure guarda brevi video per aprirne alcune per un po’: 1 video ne apre UNA sola per un giorno, 2 video per 3 giorni, 3 video l’intero gruppo a cui appartiene.
 Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.	Tocca «Guarda i video» ovunque vedi «Fa parte di Pro», oppure nella schermata Pro.
 What you set up with it goes back to the free version when the time is up.	Ciò che hai impostato con essa torna alla versione gratuita allo scadere del tempo.
-Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya Minimalist Launcher legge quali app hai usato e per quanto tempo, così può mostrare il tuo tempo sul telefono nella schermata Home e nei rapporti, e contare i minuti di ogni limite giornaliero di un’app che imposti nella schermata Home.
+Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya legge quali app hai usato e per quanto tempo, così può mostrare il tuo tempo sul telefono nella schermata Home e nei rapporti, e contare i minuti di ogni limite giornaliero di un’app che imposti nella schermata Home.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	Viene letto solo su questo telefono. Non viene inviato allo sviluppatore né a nessun altro. Se attivi il backup su Google Drive, i tuoi rapporti salvati (inclusi i nomi delle app che hai usato di più) vanno nel tuo spazio privato nel tuo Drive, e da nessun’altra parte.
-Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	Poi si aprono le impostazioni di Android. Trova Dinacharya Minimalist Launcher nell’elenco e attivalo. Puoi disattivarlo da lì in qualsiasi momento.
+Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	Poi si aprono le impostazioni di Android. Trova Dinacharya: Focus Launcher nell’elenco e attivalo. Puoi disattivarlo da lì in qualsiasi momento.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	Se l’interruttore è in grigio («Impostazione limitata»), tocca «In grigio?» per lo sblocco una tantum.
 {1} is open now.	{1} è aperto ora.
 Watch one more video to keep {1} open for 3 days.	Guarda ancora un video per tenere {1} aperto per 3 giorni.
@@ -2026,18 +2026,18 @@ An app can still be opened from Recents or App info.	Un'app può ancora essere a
 Allow what Android asks for, and a lock holds wherever the app is opened from.	Consenti ciò che Android chiede, e un blocco tiene ovunque l'app venga aperta.
 Hold them everywhere	Falli tenere ovunque
 Allow display over other apps?	Consentire Mostra sopra altre app?
-To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya Minimalist Launcher shows its lock screen in front of that app.	Per far tenere un blocco quando un'app viene aperta da Recenti, Info app o una notifica, Dinacharya Minimalist Launcher mostra la sua schermata di blocco davanti a quell'app.
+To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app.	Per far tenere un blocco quando un'app viene aperta da Recenti, Info app o una notifica, Dinacharya mostra la sua schermata di blocco davanti a quell'app.
 Android asks you to allow this.	Android ti chiede di consentirlo.
 To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front.	Per far tenere un blocco quando un'app viene aperta da Recenti, Info app o una notifica, deve anche vedere quale app è in primo piano.
 Only the name of that app is compared with your own list of locked apps.	Solo il nome di quell'app viene confrontato con il tuo elenco di app bloccate.
 Nothing is saved or sent.	Non viene salvato né inviato nulla.
 A lock that only works when you open an app from this home screen is easy to get around: open the app from Recents or App info instead.	Un blocco che funziona solo quando apri un'app da questa schermata iniziale è facile da aggirare: apri l'app da Recenti o da Info app.
-With the strong lock on, Dinacharya Minimalist Launcher also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Con il blocco forte attivo, Dinacharya Minimalist Launcher tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e un'app già aperta quando inizia un blocco.
+With the strong lock on, Dinacharya also holds an app opened from Recents, App info, a notification, a widget or another home app, and an app that is already open when a lock starts.	Con il blocco forte attivo, Dinacharya tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e un'app già aperta quando inizia un blocco.
 It starts by itself as soon as something is locked or paused.	Parte da solo non appena qualcosa è bloccato o in pausa.
 The phone, Settings, the keyboard and system screens are never blocked.	Il telefono, le Impostazioni, la tastiera e le schermate di sistema non vengono mai bloccati.
 It shows a small notification while it runs.	Mostra una piccola notifica mentre è in esecuzione.
 It looks only at the name of the app in front, on this phone, and keeps and sends nothing.	Guarda solo il nome dell'app in primo piano, su questo telefono, e non conserva né invia nulla.
-If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya Minimalist Launcher to run in the background in the phone's battery settings.	Se il telefono ferma le app in background per risparmiare batteria e il blocco smette di tenere, consenti a Dinacharya Minimalist Launcher di funzionare in background nelle impostazioni della batteria del telefono.
+If your phone stops background apps to save battery and the lock stops holding, allow Dinacharya to run in the background in the phone's battery settings.	Se il telefono ferma le app in background per risparmiare batteria e il blocco smette di tenere, consenti a Dinacharya di funzionare in background nelle impostazioni della batteria del telefono.
 The strong lock is on, so a lock also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Il blocco forte è attivo, quindi un blocco tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e una già aperta quando inizia il blocco.
 For now a lock holds only when you open an app from this home screen.	Per ora un blocco tiene solo quando apri un'app da questa schermata iniziale.
 Allow the two things in the Strong lock card below and it also holds an app opened from Recents, App info, a notification, a widget or another home app, and one that is open when the lock starts.	Consenti le due cose nella scheda Blocco forte qui sotto e tiene anche un'app aperta da Recenti, Info app, una notifica, un widget o un'altra app home, e una già aperta quando inizia il blocco.
@@ -2110,7 +2110,7 @@ Holds whenever a slot of the types you pick is going on, at any hour.	Vale ogni 
 Holds only when a slot of the types you pick is going on inside the hours you set.	Vale solo quando è in corso uno slot dei tipi che scegli dentro gli orari che imposti.
 Holds at the hours you set, whatever you are doing.	Vale negli orari che imposti, qualunque cosa tu stia facendo.
 A break, a slot you took off and the time between slots do not count.	Una pausa, uno slot preso in permesso e il tempo tra gli slot non contano.
-To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya Minimalist Launcher only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Per andare in silenzio completo o usare Non disturbare, Android ha bisogno del tuo permesso per cambiarlo. Dinacharya Minimalist Launcher lo usa solo per questo e non legge mai le tue notifiche. Finché non lo consenti, il telefono vibra soltanto.
+To go fully silent, or to use Do Not Disturb, Android needs your permission to change it. Dinacharya only uses it for this and never reads your notifications. Until you allow it, the phone only vibrates.	Per andare in silenzio completo o usare Non disturbare, Android ha bisogno del tuo permesso per cambiarlo. Dinacharya lo usa solo per questo e non legge mai le tue notifiche. Finché non lo consenti, il telefono vibra soltanto.
 During	Durante
 or	o
 library mode	modalità biblioteca
@@ -2341,7 +2341,7 @@ Choose what Dinacharya does. It asks your phone only for what each feature needs
 Alarm in progress	Sveglia in corso
 Dinacharya is not your home app	Dinacharya non è la tua app Home
 The Home button opens another launcher now. This happens after an update, or on some phones when the app is closed from App info (Force stop). One tap puts Dinacharya back.	Il pulsante Home ora apre un altro launcher. Succede dopo un aggiornamento, o su alcuni telefoni quando l'app viene chiusa da Info app (Forza arresto). Un tocco rimette Dinacharya al suo posto.
-The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya Minimalist Launcher your home app again?	Il pulsante Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, quando viene scelta un'altra app Home, o su alcuni telefoni quando l'app viene chiusa da Info app (Forza arresto). Vuoi rendere di nuovo Dinacharya Minimalist Launcher la tua app Home?
+The Home button now opens another launcher. This happens after an update or a reinstall, when another home app is picked, or on some phones when the app is closed from App info (Force stop). Make Dinacharya your home app again?	Il pulsante Home ora apre un altro launcher. Succede dopo un aggiornamento o una reinstallazione, quando viene scelta un'altra app Home, o su alcuni telefoni quando l'app viene chiusa da Info app (Forza arresto). Vuoi rendere di nuovo Dinacharya la tua app Home?
 On some phones, closing the app from App info (Force stop) switches the Home button back to the phone’s own launcher. Open Dinacharya from its icon and tap Set to bring it back.	Su alcuni telefoni, chiudere l'app da Info app (Forza arresto) riporta il pulsante Home al launcher del telefono. Apri Dinacharya dalla sua icona e tocca Imposta per ripristinarla.
 +5 min	+5 min
 Stop	Ferma
@@ -2440,7 +2440,7 @@ Free Pro days left: {1}	Giorni di Pro gratuiti rimasti: {1}
 Could not reach the invite server. Please try again later.	Impossibile raggiungere il server degli inviti. Riprova più tardi.
 That did not work. Please try again.	Non ha funzionato. Riprova.
 A friend joined: you earned {1} free Pro days	Un amico si è unito: hai guadagnato {1} giorni di Pro gratuiti
-I plan my day with Dinacharya Minimalist Launcher. Get it and use my code {1} for 7 days of free Pro: {2}	Pianifico la mia giornata con Dinacharya Minimalist Launcher. Scaricala e usa il mio codice {1} per 7 giorni di Pro gratuiti: {2}
+I plan my day with Dinacharya. Get it and use my code {1} for 7 days of free Pro: {2}	Pianifico la mia giornata con Dinacharya. Scaricala e usa il mio codice {1} per 7 giorni di Pro gratuiti: {2}
 Share your code. You and your friend get free Pro days	Condividi il tuo codice. Tu e il tuo amico ricevete giorni di Pro gratuiti
 Start from a template	Parti da un modello
 Share this routine	Condividi questa routine
@@ -2451,7 +2451,7 @@ The slots of “{1}” are replaced and you can edit every one. You can undo thi
 Use it	Usalo
 This routine could not be shared	Questa routine non può essere condivisa
 Copy a shared routine message (or your routine from the web app) first	Copia prima un messaggio di routine condivisa (o la tua routine dall'app web)
-My daily routine “{1}” on Dinacharya Minimalist Launcher.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	La mia routine quotidiana «{1}» su Dinacharya Minimalist Launcher.\nPer usarla: copia tutto questo messaggio, apri Dinacharya > Routine > Altri strumenti > Incolla una routine.\n\n{2}\n\nScarica l'app: {3}
+My daily routine “{1}” on Dinacharya.\nTo use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n{2}\n\nGet the app: {3}	La mia routine quotidiana «{1}» su Dinacharya.\nPer usarla: copia tutto questo messaggio, apri Dinacharya > Routine > Altri strumenti > Incolla una routine.\n\n{2}\n\nScarica l'app: {3}
 MY DAY	LA MIA GIORNATA
 Plan your day. Free on Google Play.	Pianifica la tua giornata. Gratis su Google Play.
 + {1} more	+ altri {1}
@@ -3138,7 +3138,7 @@ The old code stops working	Il vecchio codice smette di funzionare
 Make a new code?	Creare un nuovo codice?
 The old code and its links stop working. Everyone who has joined stays.	Il vecchio codice e i suoi link smettono di funzionare. Chi è già entrato resta.
 Report this circle	Segnala questa cerchia
-Join my circle in Dinacharya Minimalist Launcher with the code {1}	Entra nella mia cerchia in Dinacharya Minimalist Launcher con il codice {1}
+Join my circle in Dinacharya with the code {1}	Entra nella mia cerchia in Dinacharya con il codice {1}
 Remove from the circle	Rimuovi dalla cerchia
 Remove this person?	Rimuovere questa persona?
 They cannot join this circle again, even with a new code.	Non potrà più entrare in questa cerchia, nemmeno con un nuovo codice.

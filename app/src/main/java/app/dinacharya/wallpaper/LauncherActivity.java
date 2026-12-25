@@ -119,7 +119,7 @@ public class LauncherActivity extends LangActivity {
     private boolean quiet;
     private Now now = new Now();
     /**
-     * The day poster the launcher draws itself. It shows only while the Dinacharya Minimalist Launcher live wallpaper is not the phone's
+     * The day poster the launcher draws itself. It shows only while the Dinacharya: Focus Launcher live wallpaper is not the phone's
      * wallpaper yet; once it is, the wallpaper (which shows the same poster) is what is behind the screen.
      */
     private PosterView posterView;
@@ -2001,7 +2001,7 @@ public class LauncherActivity extends LangActivity {
         col.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         addFallbackButton(col, "Try again", v -> recreate());
         addFallbackButton(col, "Change home app", v -> HomeRole.openChooser(this));
-        addFallbackButton(col, "Open Dinacharya Minimalist Launcher", v -> openDashboard());
+        addFallbackButton(col, "Open Dinacharya", v -> openDashboard());
         setContentView(col);
     }
 

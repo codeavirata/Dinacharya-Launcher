@@ -1,11 +1,11 @@
-# Dinacharya Minimalist Launcher: a minimal home screen for your daily routine
+# Dinacharya: Focus Launcher, a minimal home screen for your daily routine
 
 A home-screen app (a launcher) with **no apps on it**: just your day. Alarms, goals, daily reports
 and a Google Drive backup come with it.
 
 - **Home screen (launcher):** no icons and no app list. The whole screen is your day: the time on the
   left, today's date on the right, phone use today and every slot of the day with the current one
-  highlighted, in four colour themes (light and night). It is shown by the **Dinacharya Minimalist Launcher live wallpaper**,
+  highlighted, in four colour themes (light and night). It is shown by the **Dinacharya: Focus Launcher live wallpaper**,
   which comes with the launcher: Dinacharya asks Android to put it in place and you confirm once (Android
   never lets an app do that silently). Being the real wallpaper, it also shows on the lock screen and in the
   recent-apps screen. A small one-line "© 2026 | Developed by Code Avirata" credit sits at the bottom (it can be hidden). Tap
@@ -177,7 +177,7 @@ time: **Settings > Home screen > Change home app**, or Android's own **Settings 
 **What it shows.** No apps at all: your day. The Dinacharya day poster is the phone's wallpaper (a live
 wallpaper that redraws every minute while the screen is on). It shows the time, the date, phone use today and
 every slot, with the one you are in highlighted. **Putting it in place:** the first-start setup asks Android to
-switch to the Dinacharya Minimalist Launcher wallpaper. The wallpaper is part of the launcher, not an extra, so the launcher **looks at it every
+switch to the Dinacharya: Focus Launcher wallpaper. The wallpaper is part of the launcher, not an extra, so the launcher **looks at it every
 time the home screen comes up** (and when the dashboard opens, after a restart or an update, and every few hours in the background)
 instead of trusting an old note. If it is not in place, the launcher **paints your day itself at once**, so the home screen is never
 plain, and shows a small chip, **Bring back your day wallpaper**; the dashboard's Home tab shows an amber card ("Your day wallpaper
@@ -812,7 +812,7 @@ about phone use and nothing in the app behaves differently from before.
 
 **Choose the apps that belong to an activity.** Under **Apps that are part of an activity** every activity type of your routine is listed
 (Task, Rest, Meal, Personal), each with a **Choose** button: up to 40 apps for one activity type, and up to 40 activity types. The choice is
-per activity type, not per slot: a notes app chosen for Study is part of every Study slot. **Dinacharya Minimalist Launcher itself is always part of
+per activity type, not per slot: a notes app chosen for Study is part of every Study slot. **Dinacharya: Focus Launcher itself is always part of
 every slot** while the switch is on (looking at your day is not a distraction).
 
 - **Other phone use** is time in any app that is not chosen for that slot's activity, while the slot is going on. Breaks and a put-off start are
@@ -898,7 +898,7 @@ after its developer registers it. Do this once with your own Google account:
 1. Open **console.cloud.google.com** and create a project (any name, e.g. "Dinacharya").
 2. **APIs & Services > Library:** search **Google Drive API** and press **Enable**.
 3. **Google Auth Platform** (older screens: **OAuth consent screen**):
-   - **Branding:** app name "Dinacharya Minimalist Launcher", your email as support and developer contact.
+   - **Branding:** app name "Dinacharya: Focus Launcher", your email as support and developer contact.
    - **Audience:** user type **External**. Then press **Publish app** (to "In production").
      If you leave it in "Testing", add your Gmail under **Test users**, and Google ends the
      sign-in every 7 days. The app asks only for non-sensitive permissions, so publishing does
@@ -1408,7 +1408,7 @@ close the app: they are written down and that one job is skipped.
 - **Home screen:** a large light clock and the date with the phone use so far, a strip of the hours of phone use, the schedule low on the screen (a finished slot struck out, the slot going on on a frosted card with its to-dos and phone-use lines, the rest as plain rows with a dot in the colour of the kind), and a thin **24-hour line down the right edge** with ticks every hour, labels at 00, 06, 12, 18 and 24, and a glowing mark at this minute. It is drawn by `PosterRenderer.drawFluid` with the numbers in `FluidRules` and the backdrop in `FluidScene` (twilight, still stars, three layers of hills; a dawn mist in the light theme). Nothing on it moves, so reduced motion needs no variant.
 - **Swipe right over the day** (the lower part of the screen) floats the **quick card** (`SlotCard`): the slot, its time and progress, **Finish early**, **Take a break (10 min)** (or **Back to work** on a break), **Change plan for today**, **Slot to-dos** with how many are done, and the **Library mode** row. Finish early and Take a break are done on the spot with the code of the Now card; Change plan and Slot to-dos open the dashboard on that sheet. A swipe right higher up, and a swipe left, still open the two shortcuts. Press and hold still opens the home settings.
 - **List of all apps:** with Fluid Horizon the rows are 52dp with 19sp names, the search is a glass pill at the bottom (where the thumb is), the A to Z strip is a **wave** (`WaveRail`): letters near the finger swing out to the left along a curve and the chosen letter sits in a pill at the peak. With animations off in the phone's settings the letters stay put and only the pill shows. **Dashboard** (the Dinacharya entry), **Locked** and **Paused** tags follow the names; locked and paused apps are dimmed.
-- **Small differences from the design file:** the light theme's secondary ink is `#5B6472` (the file's `#6B7280` is 4.3:1 on the mist; this one passes 4.5:1); the "space at the bottom" setting is counted 5% less in this look, so the credit sits near the bottom as in the mockup; long press stays "settings" rather than opening the card; the app name reads "Dinacharya Minimalist Launcher".
+- **Small differences from the design file:** the light theme's secondary ink is `#5B6472` (the file's `#6B7280` is 4.3:1 on the mist; this one passes 4.5:1); the "space at the bottom" setting is counted 5% less in this look, so the credit sits near the bottom as in the mockup; long press stays "settings" rather than opening the card; the app name reads "Dinacharya: Focus Launcher".
 - **Not in this pass:** the dashboard tabs, the sleep screen, the lock, pause and alarm screens, the welcome and setup screens, the look picker's own page and the Pro page (they keep their current look).
 - Checked by compiling, the tests (`FluidRulesTest` new, the look tests changed for four looks) and by drawing the home screen on this computer with the real drawing code (dark and light, 24-hour and 12-hour, two colours). **Not run here:** the quick card, the wave and the new app list are Android views and have not been seen on a phone.
 
@@ -1451,7 +1451,7 @@ close the app: they are written down and that one job is skipped.
 - **Reported:** opening Lock or Quiet mode in Settings closed the app, and the app kept asking to be made the home app. **The exact cause of the closing was not found:** it could not be reproduced (no phone or emulator here), and the code of those screens reads sound. The crash text the app saves when it closes (shown the next time it opens, with a Copy button) would name the line; build 100 makes the likely causes harmless and records any new one.
 - **Settings (Focus and locks, Home screen):** each part (App pauses, Locked apps, Library and Quiet mode, Phone use in slots, Home app, Shortcut, App list, Hidden apps) is now drawn on its own. If one cannot be drawn, a short note stands in its place and the cause goes to the problem report; the other parts and the app keep working. If the whole page cannot be drawn, a plain message is shown. A part now finds its own frame instead of counting the views before it.
 - **Library mode** (in Library and Quiet mode) opened as an empty form (blank times, the switch showing Off even when library mode was on). It now shows how library mode is set as soon as it opens. Found while reading the screen; not the reported closing.
-- **Home app question:** "Dinacharya Minimalist Launcher is not your home app any more" came back every time the dashboard was opened again (for example after Android's permission pages, the system home-app dialog, or tapping outside the question). It is now asked once, and again no sooner than a day later, however it is answered. The card on the dashboard's Home tab and the "Make this your home app" button stay until it is put right, so it is still one tap away. The question is not drawn on a screen that is closing.
+- **Home app question:** "Dinacharya: Focus Launcher is not your home app any more" came back every time the dashboard was opened again (for example after Android's permission pages, the system home-app dialog, or tapping outside the question). It is now asked once, and again no sooner than a day later, however it is answered. The card on the dashboard's Home tab and the "Make this your home app" button stay until it is put right, so it is still one tap away. The question is not drawn on a screen that is closing.
 - **Settings tab (the menu and its pages):** a page that cannot be drawn (Home screen look, Alarms, Permissions, Help, Feature guide, About, App colours) now shows a short note and the way back, and every row and Allow button runs on its own, so one that fails tells you and writes the cause down instead of closing the app. Each part of the problem report is made on its own, and the email of a report falls back to copying it for any failure.
 - **After a crash, an abrupt close or Force stop:** Force stop (from App info) cancels every alarm and job the app had set. The alarms, the wallpaper look-out and the strong lock were already set again when the home screen, the dashboard or the health job came up; now **Quiet mode** is too. Before, a phone left silent or on Do Not Disturb by a quiet rule when the app was stopped stayed that way until the dashboard was opened (the home screen did not look). The cloud backup job is set again the same way. A home screen that fails to draw still has the alarms, wallpaper and quiet rules looked after. What no app can do: while the app is stopped nothing runs, so a phone stopped in the middle of a quiet rule stays as the rule left it until the app is opened, for example by pressing Home.
 - **Strong lock:** if a phone refuses the declared service type, the lock service now starts as a plain foreground service instead of stopping without ever starting (which Android ends with a crash).
@@ -1706,11 +1706,11 @@ close the app: they are written down and that one job is skipped.
 
 **1.0 (first release on Google Play)**
 - **Pro has two plans:** **Rs 49 a month** (a Google Play subscription, product `pro_monthly`) or **Rs 499 once for life** (the one-time product `pro_unlock`). The Pro screen shows both side by side with the prices Google Play reports; Pro is on while either is active. A monthly subscriber who buys lifetime is told to cancel the monthly plan in Google Play, and "Manage subscription" opens Google Play's page for it. Anyone who bought `pro_unlock` before keeps Pro. In Play Console create the subscription and set `pro_unlock` to Rs 499 (see "Pro purchase: monthly and lifetime").
-- The app is named **Dinacharya Minimalist Launcher** and is credited "© 2026 | Developed by Code Avirata" on one line (home screen mark, Settings > About, store text, privacy page). The version shown in Settings > About is **1.0**. Google Play's internal build number (`versionCode`) is **45** and goes up by one with every build you install or upload, because Google only accepts a number higher than every one it has seen. Settings > About shows it after the version ("1.0 (build 45)"), so you can tell which build is on the phone. The notes below, from 2.2 to 3.0.1, are the private test builds that came before.
+- The app is named **Dinacharya: Focus Launcher** and is credited "© 2026 | Developed by Code Avirata" on one line (home screen mark, Settings > About, store text, privacy page). The version shown in Settings > About is **1.0**. Google Play's internal build number (`versionCode`) is **45** and goes up by one with every build you install or upload, because Google only accepts a number higher than every one it has seen. Settings > About shows it after the version ("1.0 (build 45)"), so you can tell which build is on the phone. The notes below, from 2.2 to 3.0.1, are the private test builds that came before.
 
 **2.2**
 - **Dinacharya is now a home screen (launcher), not a wallpaper app.** No apps on it: the whole screen is your
-  day (the time, the date and every slot, the current one highlighted), shown by the Dinacharya Minimalist Launcher live wallpaper that
+  day (the time, the date and every slot, the current one highlighted), shown by the Dinacharya: Focus Launcher live wallpaper that
   comes with the launcher. It asks Android to put the wallpaper in place (you confirm once), so your day is also on
   the lock screen and in the recent-apps screen; until then the launcher paints the same day itself. Tap your day for
   the dashboard, swipe up for all apps, swipe down for notifications, left for the camera and right for the phone
@@ -1970,4 +1970,11 @@ monitor; challenges and awards.
   believes it, so this is a limit for honest phones.
 
 **Before it goes live:** 1) the project number, 2) `docs/privacy.html`, `docs/terms.html` and `docs/circle-delete.html` on the website, 3) "Deploy invite
-server" (from `theme_change` until it is in `main`), 4) the Play forms (`store/data-safety-and-declarations.md`, "Circle").
+server" from this branch, 4) the Play forms (`store/data-safety-and-declarations.md`, "Circle").
+
+## The name (branch `focus_launcher_name`)
+
+The app is called **Dinacharya: Focus Launcher** (before: Dinacharya Minimalist Launcher; before that: Dinacharya). The full name stands where Android or
+Google shows it (the app label, "find ... in the list", the PDF, About, the store, the legal pages); inside sentences the app is just **Dinacharya**, in all
+15 languages. The package name, the Firebase project id and the styles "Minimalist only" and "Minimalist with routine" stay as they are. The name also
+has to be changed by hand in Play Console (store listing) and in Google Cloud (Google Auth Platform > Branding).

@@ -25,13 +25,13 @@ final class UsageAccess {
         try {
             AlertDialog.Builder b = new DBuilder(a)
                     .setTitle("Allow usage access?")
-                    .setMessage("Dinacharya Minimalist Launcher reads which apps you used and for how long, so it can show your phone "
+                    .setMessage("Dinacharya reads which apps you used and for how long, so it can show your phone "
                             + "time on the home screen and in your reports, and count the minutes for any daily app "
                             + "limit you set on the home screen.\n\n"
                             + "It is read on this phone only. It is not sent to the developer or to anyone else. "
                             + "If you turn on Google Drive backup, your saved reports (including the names of the "
                             + "apps you used most) go to your own private space in your own Drive, and nowhere else.\n\n"
-                            + "Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. "
+                            + "Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. "
                             + "You can switch it off there at any time."
                             + (forLocks
                             ? "\n\nTo hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front. "
