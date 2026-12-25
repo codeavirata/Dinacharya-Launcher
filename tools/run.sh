@@ -51,17 +51,26 @@ simple='<string name="app_mode">simple</string>'
 { sed '/^R/d;/^G/d' tools/cfg/n.txt; echo "homeReady=1"; i=0; for x in "com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity@0|Phone" "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity@0|Messages" "com.android.camera2/com.android.camera.CameraLauncher@0|Camera" "com.sample.music/com.sample.music.A@0|Music"; do printf 'H\t%s\t%s\t%s\t\n' $i "${x%|*}" "${x#*|}"; i=$((i+1)); done; } > tools/cfg/m.txt
 base=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml m | sed 's/[&|]/\\&/g')</string>|")
 sm() { prefs "$base$(T 1 1 "$(D 5)")$simple$list<string name=\"calm_scene\">$1</string>"; go LauncherActivity; sleep 4; shot $2 1; }
+N=$(ls -d /opt/hostedtoolcache/node/2[2-9]*/x64/bin/node 2>/dev/null | tail -1); [ -z "$N" ] && N=$(which node)
+$N tools/circled.mjs > /tmp/circled.log 2>&1 & sleep 8; . /tmp/circle.env
+adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+circ() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>$1</map>" > ci.xml; adb push ci.xml /data/local/tmp/ci.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/circle.xml' < /data/local/tmp/ci.xml"; }
+inn() { adb shell am force-stop $P; prefs "$base$(T ${2:-1} ${3:-1} "$(D 5)")"; circ "<string name=\"session\">$1</string><string name=\"name\">Asg</string>"; adb shell am start -n $P/$C.MainActivity --es open circle >/dev/null; sleep 9; back; sleep 1; adb shell am start -n $P/$C.MainActivity --es open circle >/dev/null; sleep 5; }
+co() { adb shell am start -n $P/$C.CircleActivity --es circle $1 >/dev/null; sleep 5; }
+cp_() { adb shell am start -n $P/$C.CircleMoreActivity --es circle $1 --es page $2 $3 $4 $5 $6 $7 $8 >/dev/null; sleep 5; }
+at 1200; sky none 0
+adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null
 case $PART in
-3) list=""
-at 0940; sky fair 21; for s in dawn mist dunes; do sm $s c_day_$s; done
-at 0940; sky fair 21; for s in sage lake night; do sm $s c_day_$s; done
-;;
-4) list=""
-at 1745; sky fair 20; sm dawn c_eve_dawn; sm dunes c_eve_dunes
-at 2130; sky clear 14; for s in dawn mist dunes lake night; do sm $s c_ngt_$s; done
-at 1300; sky rain 18; sm lake c_rain_lake; sm mist c_rain_mist
-sky fog 12; sm dawn c_fog_dawn; sky thunder 18; sm dunes c_thu_dunes
-at 0940; sky fair 21; o="$base"; base=$(echo "$o" | sed 's/homeReady=1/homeAlign=1\&#10;homeReady=1/'); sm dunes c_centre; base=$(echo "$o" | sed 's/homeReady=1/homeAlign=2\&#10;homeReady=1/'); sm mist c_right
-;;
+5) inn $ME; pg s_tab 2; co $CA; pg s_today 3; ftl Week; pg s_week 2; ftl Challenges 4; pg s_chal 3; ftl Members; pg s_memb 2; back
+cp_ $CA common; pg s_common 2; back; cp_ $CA person --es person $KABIR --es name Kabir; pg s_person 2; back; cp_ $CA share; pg s_share 2; back; cp_ $CA mine; pg s_mine 2; back; cp_ $CA rooms; shot s_rooms 1; back
+curl -s --noproxy '*' -X POST localhost:8787/v1/circle/week -d '{}' >/dev/null; adb shell am force-stop $P; adb shell "date 113012002026.00"; demo 1200; cp_ $CA result; pg s_result 2 ;;
+6) inn $ME; co $CC; pg b_today 3; ftl Week; pg b_week 3; adb shell input swipe 540 700 540 2000 200; sleep 1; ft Teams; pg b_teams 2; ftl Members; pg b_memb 2; back
+cp_ $CC live; pg b_live 3; ft "What the rings mean"; shot b_rings 1; back; back; cp_ $CC rooms; pg b_rooms 2; back; cp_ $CC notices; pg b_notices 2; back
+co $CC; ft "Study now"; shot b_ask 1; ft "50 minutes" "" 5; shot b_timer 6; adb shell cmd statusbar expand-notifications; shot b_note 2; adb shell cmd statusbar collapse ;;
+7) inn $ME; co $CB; pg m_board 3; cp_ $CB person --es person $POOJA --es name Pooja; pg m_student 3; back; cp_ $CB task; shot m_task 1; back; cp_ $CB join; shot m_join 1; back
+inn $MEERA; shot m_tab 1; co $CC; pg h_board 3; cp_ $CC join; pg h_join 2; back ;;
+8) inn $ME 1 2; pg d_tab 2; co $CA; pg d_today 3; ftl Week; shot d_week 1; ftl Challenges 4; shot d_chal 1; co $CC; pg d_big 2; cp_ $CC live; shot d_live 1; back; cp_ $CB person --es person $POOJA --es name Pooja; shot d_student 1; back
+inn $ME 0 1; co $CA; pg r_today 2; inn $ME 2 1; co $CA; pg t_today 2 ;;
 esac
+grep -vE " 200 *$" /tmp/circled.log | head -20 | sed 's/^/@@NOTE srv /'
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
