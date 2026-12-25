@@ -13,7 +13,7 @@ import android.service.wallpaper.WallpaperService;
 import android.view.SurfaceHolder;
 
 /**
- * The Dinacharya Minimalist Launcher live wallpaper, which comes with the home screen. It redraws the poster at the start of every minute
+ * The Dinacharya: Focus Launcher live wallpaper, which comes with the home screen. It redraws the poster at the start of every minute
  * while the screen is visible, so the date rolls over at midnight, the old day scrolls away towards the next wake-up
  * time, and the highlighted slot moves on by itself.
  *

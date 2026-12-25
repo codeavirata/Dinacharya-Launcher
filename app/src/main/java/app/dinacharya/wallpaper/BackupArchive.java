@@ -114,8 +114,8 @@ public final class BackupArchive {
         } catch (IllegalArgumentException ex) {
             throw new IOException("The backup file is damaged.");
         }
-        if (!manifest) throw new IOException("This is not a Dinacharya Minimalist Launcher backup.");
-        if (c.format() < 1) throw new IOException("This is not a Dinacharya Minimalist Launcher backup.");
+        if (!manifest) throw new IOException("This is not a Dinacharya backup.");
+        if (c.format() < 1) throw new IOException("This is not a Dinacharya backup.");
         if (c.format() > FORMAT) throw new IOException("This backup was made by a newer version of the app. Update the app first.");
         byte[] routine = c.files.get("prefs/routine.txt");
         if (routine == null || Routine.parse(new String(routine, StandardCharsets.UTF_8)) == null) {

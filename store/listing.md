@@ -3,25 +3,25 @@
 Everything here is ready to paste into **Play Console > Grow > Store presence > Main store listing**.
 The same text without the Markdown is in `play-listing-text.txt`. Character limits are Google's.
 
-It is written for three searches: **minimalist launcher** (the name), **routine planner** and **focus mode** (the short description), with
-app blocker, study timetable, time blocking, to-do, deep work and screen time used once or twice where they are true. Don't add more
-repeats: Google treats long lists of search words as spam.
+It is written for three searches: **focus launcher** (the name), **minimalist launcher** and **routine planner** (the short description), with
+focus mode, app blocker, time management, study timetable, time blocking, to-do, deep work and screen time used once or twice where they are
+true. Don't add more repeats: Google treats long lists of search words as spam.
 
 It describes the app on `theme_change`. Use it with the release that has the themes, the two styles and the sky wallpapers, not before.
 
 ## App name (max 30)
 
-    Dinacharya Minimalist Launcher
+    Dinacharya: Focus Launcher
 
 ## Short description (max 80)
 
-    Daily routine planner on your home screen, with focus mode and app blocker.
+    Minimalist launcher with a daily routine planner, focus mode and app blocker.
 
 ## Full description (max 4000)
 
     Most planners wait inside an app until you remember to open them. Dinacharya puts your plan where you already look: the home screen. Unlock your phone and you see what to do now, how long is left and what comes next.
 
-    It is a minimalist launcher, a routine planner and a focus app in one.
+    It is a focus launcher and a daily routine planner in one: a minimalist home screen that shows your plan, keeps distracting apps waiting and tells you honestly how the day went.
 
     Your day on the home screen
     • The time, the date and every slot of your day, with the current one highlighted
@@ -49,9 +49,9 @@ It describes the app on `theme_change`. Use it with the release that has the the
     See where your time went
     • A score for every day, with time by activity and by app
     • Today's report is free, and can be saved as a PDF
-    • Weekly trends, goals and streaks (Pro)
+    • Weekly trends, goals and streaks to build better habits (Pro)
 
-    Only want a simple launcher?
+    Only want a minimalist launcher?
     Choose "Minimalist only": a clock, a few app names and a calm wallpaper. No schedule and no alarms. Switch between the two styles whenever you like.
 
     Made to be looked at all day
@@ -60,7 +60,7 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
     Who it is for
     • Students preparing for exams who need a study timetable they will really follow
-    • Anyone who works from home and wants structure and deep work
+    • Anyone who works from home and wants structure, better time management and deep work
     • Anyone who wants less screen time and a calmer phone
 
     15 languages
@@ -86,6 +86,7 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
 ## "What's new" (max 500)
 
+    • A new name: Dinacharya: Focus Launcher
     • A redesigned app and home screen, light and dark
     • Choose your style: Minimalist with routine, or Minimalist only
     • Wallpapers that follow the sun and the weather

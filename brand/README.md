@@ -1,4 +1,4 @@
-# Dinacharya Minimalist Launcher brand
+# Dinacharya: Focus Launcher brand
 
 Logo C, "Timeline": three slots of a day and an amber now-line.
 

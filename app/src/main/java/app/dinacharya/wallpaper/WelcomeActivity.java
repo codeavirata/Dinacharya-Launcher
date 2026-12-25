@@ -95,7 +95,7 @@ public class WelcomeActivity extends LangActivity {
         tl.gravity = Gravity.CENTER_HORIZONTAL;
         tl.topMargin = dp(16);
         col.addView(tag, tl);
-        TextView name = Ui.display(this, "Dinacharya Launcher", 30, Ui.INK);
+        TextView name = Ui.display(this, "Dinacharya: Focus Launcher", 26, Ui.INK);
         name.setGravity(Gravity.CENTER);
         col.addView(name, Ui.wide(this, 10));
 

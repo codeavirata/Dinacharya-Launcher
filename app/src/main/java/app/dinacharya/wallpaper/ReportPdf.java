@@ -34,7 +34,7 @@ final class ReportPdf {
                 c.clipRect(0, i * pageH, ReportRenderer.W, (i + 1) * pageH);
                 ReportRenderer.draw(c, r, h24, pageH, analysis);
                 c.restore();
-                c.drawText(Lang.tr("Made on your phone by Dinacharya Minimalist Launcher  ·  page " + (i + 1) + " of " + pages),
+                c.drawText(Lang.tr("Made on your phone by Dinacharya: Focus Launcher  ·  page " + (i + 1) + " of " + pages),
                         ReportRenderer.W / 2f, pageH - 16f, foot);
                 doc.finishPage(page);
             }

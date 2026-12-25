@@ -17,8 +17,8 @@ SHELL = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dinacharya Minimalist Launcher privacy policy</title>
-<meta name="description" content="What Dinacharya Minimalist Launcher does with information, in plain words. Your routine and reports stay on your phone.">
+<title>Dinacharya: Focus Launcher privacy policy</title>
+<meta name="description" content="What Dinacharya: Focus Launcher does with information, in plain words. Your routine and reports stay on your phone.">
 <meta name="theme-color" content="#0B1F1D">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/doc.css">
@@ -26,7 +26,7 @@ SHELL = '''<!doctype html>
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="../" aria-label="Dinacharya Minimalist Launcher, home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>Dinacharya</span></a>
+    <a class="brand" href="../" aria-label="Dinacharya: Focus Launcher, home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>Dinacharya</span></a>
     <a class="back" href="../">Back to the app page</a>
   </div>
 </header>
