@@ -1,6 +1,6 @@
 DINACHARYA1
 mode=0
-anchor=300
+anchor=330
 palette=0
 theme=2
 fmt24=0
@@ -16,7 +16,7 @@ wakeOff=0
 wakeQuoteOn=1
 wakeDayOff=1
 mark=1
-N	UPSC Civil Services
+N	My routine
 subs=2
 U	0	Study
 U	0	Revision
@@ -34,67 +34,26 @@ U	1	Other
 U	2	Other
 U	3	Other
 U	4	Other
-U	0	Current affairs
-U	0	Answer writing
-U	0	Mock test
-G	0	150	Study
-G	3	40	Exercise
-G	0	60	Current affairs
+G	0	180	Work
+G	0	80	Study
+G	3	60	Exercise
 B	3	30	Wake up & freshen up	11	Personal	
-B	3	40	Yoga & pranayama	1	Exercise	
-B	0	60	Newspaper & current affairs	1	Current affairs	
+B	3	40	Morning walk	1	Exercise	
 B	2	30	Breakfast	1	Meal	
-B	0	150	GS study	1	Study	
+B	0	120	Deep work	1	Work	
 B	1	15	Short break	1	Other	
-B	0	120	Optional subject	1	Study	
+B	0	90	Study	1	Study	
+B	0	45	Emails & calls	1	Work	
+B	3	50	Learn a language	1	Reading	
 B	2	60	Lunch	1	Meal	
 B	1	20	Power nap	1	Nap	
-B	0	90	Answer writing	1	Answer writing	
+B	0	120	Project work	1	Work	
 B	1	15	Tea break	1	Other	
-B	0	90	Revision & notes	1	Revision	
-B	3	40	Evening walk	1	Exercise	
+B	0	75	Revision	1	Revision	
+B	3	40	Evening run	1	Exercise	
+B	3	75	Family time	1	Family time	
 B	2	45	Dinner	1	Meal	
-B	0	90	Mock test or PYQs	1	Mock test	
-B	0	20	Plan tomorrow	1	Revision	
+B	0	20	Plan tomorrow	1	Work	
+B	3	40	Read a book	1	Reading	
 B	1	30	Wind down	1	Other	
-B	4	495	Sleep	1	Sleep	
-days=0,0,0,0,0,1,1
-P	Weekend routine	0	330
-B	3	30	Wake up & freshen up	11	Personal	
-B	3	40	Exercise or yoga	1	Exercise	
-B	2	30	Breakfast	1	Meal	
-B	0	120	Hardest subject	1	Study	
-B	1	15	Short break	1	Other	
-B	0	105	Second subject	1	Study	
-B	2	60	Lunch	1	Meal	
-B	1	20	Power nap	1	Nap	
-B	0	75	Recall without notes	1	Revision	
-B	1	20	Tea & walk	1	Other	
-B	0	120	Mock paper	1	Mock test	
-B	1	15	Short break	1	Other	
-B	0	60	Check answers & error log	1	Revision	
-B	3	30	Evening walk	1	Exercise	
-B	2	45	Dinner	1	Meal	
-B	0	60	Formulas & short notes	1	Revision	
-B	3	40	Family & free time	1	Family time	
-B	1	30	Wind down	1	Other	
-B	4	525	Sleep	1	Sleep	
-P	Exam	0	330
-B	3	30	Wake up & freshen up	11	Personal	
-B	3	20	Light exercise or walk	1	Exercise	
-B	2	30	Breakfast	1	Meal	
-B	0	60	Quick revision of notes	1	Revision	
-B	3	30	Get ready & pack the admit card	1	Personal	
-B	3	60	Travel to the exam centre	1	Commute	
-B	1	30	Settle in & calm down	1	Other	
-B	0	180	Exam	1	Exam	
-B	1	30	Relax after the exam	1	Other	
-B	2	45	Lunch	1	Meal	
-B	1	60	Rest	1	Other	
-B	0	120	Review & plan the next paper	1	Revision	
-B	3	30	Evening walk	1	Exercise	
-B	3	60	Family & free time	1	Family time	
-B	2	45	Dinner	1	Meal	
-B	0	45	Light revision, no new topics	1	Revision	
-B	1	30	Wind down	1	Other	
-B	4	535	Sleep	1	Sleep	
+B	4	480	Sleep	1	Sleep	

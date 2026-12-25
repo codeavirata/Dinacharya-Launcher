@@ -1,13 +1,14 @@
 DINALAUNCH1
-theme=1
+theme=0
 size=1
-autoOpen=1
-kbd=1
+autoOpen=0
+kbd=0
 focusKinds=1
 pauseSec=10
 strictSec=30
+strong=0
 swipes=2
 swipeLeft=act:camera
 swipeRight=act:phone
-R	com.google.android.deskclock/com.android.deskclock.DeskClock	1	0	1	0
-G	Social	540	1200	127	0	0	com.google.android.calendar/x
+R	com.sample.videos/com.sample.videos.A	1	0	1	0
+R	com.sample.games/com.sample.games.A	2	0	1	3
