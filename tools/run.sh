@@ -83,6 +83,7 @@ sky rain 24; at 1200; sm lake l_rain ;;
 17) for g in ru ar; do lang $g; inn $ME; co $CA; shot ${g}_today 1; co $CB; pg ${g}_board 2; done; x=520; [ 17 = 17 ] && x=660; co $CA; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; lang ${g%% *} ;;
 18) for g in de es; do lang $g; inn $ME; co $CA; shot ${g}_today 1; co $CB; pg ${g}_board 2; done; x=520; [ 18 = 17 ] && x=660; co $CA; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; lang ${g%% *} ;;
 19) for g in it pt; do lang $g; inn $ME; co $CA; shot ${g}_today 1; co $CB; pg ${g}_board 2; done; x=520; [ 19 = 17 ] && x=660; co $CA; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; lang ${g%% *} ;;
+20) for g in en de ta ru id; do lang $g; inn $ME; co $CA; shot ${g}_today 1; done ;;
 esac
 grep -vE " 200 *$" /tmp/circled.log | head -20 | sed 's/^/@@NOTE srv /'
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
