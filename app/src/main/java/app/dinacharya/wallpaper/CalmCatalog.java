@@ -47,7 +47,7 @@ public final class CalmCatalog {
 
     public static final Scene[] BUILT_IN = {
             new Scene("dawn", "Soft dawn", 0xFFD9E1EA, 0xFFF1DDD1, 0xFFE9B79F, false),
-            new Scene("lake", "Still lake", 0xFF14243A, 0xFF2B4860, 0xFF5E808F, true),
+            new Scene("lake", "Still lake", 0xFF14243A, 0xFF29455C, 0xFF456577, true),
             new Scene("dunes", "Warm dunes", 0xFFEEE6DA, 0xFFF2E0C6, 0xFFE9C79C, false),
             new Scene("mist", "Misty hills", 0xFFE3EAE9, 0xFFEEF2EF, 0xFFCFDCD7, false),
             new Scene("sage", "Quiet sage", 0xFFE9EDE4, 0xFFDCE3D7, 0xFFCFDACB, false),

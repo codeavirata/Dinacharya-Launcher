@@ -1999,3 +1999,9 @@ In **Minimalist only** the clock, the date and every app name take their colour 
 or white, whichever has the higher contrast there at this minute, so it is right by day, at dusk, in rain, at night and on pictures. The names of one home screen
 share a colour when it reads well on all of them. The names and the date are medium weight without a glow; a word that crosses a moon or a ridge gets a
 stronger edge. The phone's own icons at the top and the bottom follow the same rule.
+
+## The look of Minimalist only (branch `minimal_look`)
+
+`CalmScenes` draws the six built-in wallpapers, each with its own land (mountains, lake, dunes, a wood in mist, round hills, a night range). The land lies low
+and pale behind the app names. Clouds are long and soft, rain, snow and fog come from `SkyPaint.falling`, and the colours follow the sun with a blue hour between
+day and night. The time, date, weather and app names are set in **Figtree** (`assets/fonts`, SIL Open Font License); letters it does not have come from the phone.

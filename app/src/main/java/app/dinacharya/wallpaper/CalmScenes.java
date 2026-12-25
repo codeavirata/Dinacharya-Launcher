@@ -60,13 +60,13 @@ final class CalmScenes {
     }
 
     private void lake() {
-        air(h * 0.74f, new int[]{0x14243A, 0x2B4860, 0x5E808F, 0x8FA9AE}, 0f, 0.45f, 0.8f, 1f);
+        air(h * 0.74f, new int[]{0x14243A, 0x29455C, 0x456577, 0x66848F}, 0f, 0.45f, 0.8f, 1f);
         stars(0.5f);
         clouds(0xB9CDD6, 0.35f);
-        ridge(x -> peak(x, 4, 2f), h * 0.72f, 36, 0x54727F, 0x789499, 80, 0.3f);
-        ridge(x -> peak(x, 9, 3f), h * 0.762f, 22, 0x34515F, 0x55727B, 80, 0.2f);
+        ridge(x -> peak(x, 4, 2f), h * 0.72f, 36, 0x40606F, 0x587784, 80, 0.3f);
+        ridge(x -> peak(x, 9, 3f), h * 0.762f, 22, 0x2A4655, 0x48656F, 80, 0.2f);
         float water = h * 0.775f;
-        p.setShader(down(water, h, new int[]{tone(0x6E8B93, 0.3f), tone(0x3C5A69, 0.2f), tone(0x182B3D, 0.1f)}, 0f, 0.35f, 1f));
+        p.setShader(down(water, h, new int[]{tone(0x55747F, 0.3f), tone(0x3C5A69, 0.2f), tone(0x182B3D, 0.1f)}, 0f, 0.35f, 1f));
         c.drawRect(0, water, W, h, p);
         c.save();   // the near shore again, upside down in the water
         c.clipRect(0, water, W, h);
@@ -131,7 +131,8 @@ final class CalmScenes {
         if (sky == null) return k;
         if (sky.up) k = DaySky.mix(k, dark ? 0xFFB4685A : 0xFFFFC08A, warm * DaySky.clamp(1f - sky.high / 0.45f, 0f, 1f));
         k = DaySky.mix(k, dark ? 0xFF2A343C : 0xFFB4BEC4, sky.grey() * 0.55f);
-        return DaySky.mix(k, 0xFF0A1120, (dark ? 0.45f : 0.82f) * sky.night);
+        if (!dark) k = DaySky.mix(k, 0xFF565C8C, 1.8f * sky.night * (1f - sky.night));   // the blue hour, on the way from day to night
+        return DaySky.mix(k, dark ? 0xFF0A1120 : 0xFF0C1730, (dark ? 0.45f : 0.86f) * sky.night);
     }
 
     private int tone(int color) {
@@ -265,7 +266,7 @@ final class CalmScenes {
             float w = tall * (0.34f + 0.2f * SkyPaint.spot(i, seed)), m = x + w / 2, y = base - rise * line.at(m / W);
             float thick = 0.62f + 0.75f * noise(x / 34f, seed + 2);
             path.lineTo(x, base - rise * line.at(x / W));
-            if (thick > 0.34f) {
+            if (thick > 0.5f) {
                 float t = tall * (0.45f + 0.75f * SkyPaint.spot(i, seed + 1)) * thick;
                 for (int s = 0; s < 4; s++) {
                     path.lineTo(m - w * 0.5f * (1 - s / 4f), y - t * s / 4f);
