@@ -41,92 +41,54 @@ pg() { shot $1 1; cp s.png p0.png; j=2; while [ $j -le ${2:-4} ]; do down; adb e
 main() { adb shell am force-stop $P; prefs "$base$(T 1 1 "$(D 5)")$1"; go MainActivity; sleep 6; back; go MainActivity; sleep 3; }
 adb shell settings put secure immersive_mode_confirmations confirmed; adb shell "run-as $P rm -f shared_prefs/circle.xml"; hist
 alarm() { go AlarmActivity --ei kind $1 --ei src $2 --es title "$3" --ei blockKind $4 --es day 2026-11-27 --el slotStart $(ms $5) --el slotEnd $(ms $6) --el time $(ms $5) $7 $8 $9; sleep 3; }
+
+ftl() { ft "$1" last "$2"; }
+press() { dump; q=$(python3 tools/ui.py "$1" $2) || { echo "@@NOTE MISS $1"; return 1; }; echo "@@NOTE press $1 at $q"; adb shell input swipe $q $q 90; sleep 3; }
+fling() { adb shell input swipe ${1:-60} 1650 ${1:-60} 650 260; sleep 2; }
+rpg() { shot $1 1; cp s.png p0.png; j=2; while [ $j -le $2 ]; do fling $3; adb exec-out screencap -p > s.png; d=$(compare -metric AE -fuzz 4% s.png p0.png null: 2>&1 | cut -d. -f1 | cut -d' ' -f1); [ "${d:-0}" -lt 60000 ] 2>/dev/null && break; shot $1-$j 0; cp s.png p0.png; j=$((j+1)); done; }
+rseek() { for k in 1 2 3 4 5 6 7 8; do dump; if q=$(python3 tools/ui.py "$1"); then set -- "$1" $q; if [ $3 -gt 1700 ]; then adb shell input swipe 60 1500 60 1000 500; sleep 1; dump; q=$(python3 tools/ui.py "$1"); fi; adb shell input swipe $q $q 90; sleep 2; return 0; fi; fling; done; echo "@@NOTE MISS $1"; return 1; }
 case $PART in
-1) :
-
-# ---------- first run
-at 1012; adb shell pm clear $P >/dev/null; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; adb shell appops set $P GET_USAGE_STATS allow; adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null
-go MainActivity; sleep 7; for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do shot first-$n 1; dump; hit=0; for w in "Get started" "Use Clean" "Continue" "Skip this one" "Next" "Finish" "Done" "Not now" "Start"; do if q=$(python3 tools/ui.py "$w"); then echo "@@NOTE first $n $w"; tap $q; hit=1; break; fi; done; [ $hit = 0 ] && break; sleep 3; done
-# ---------- the looks of the home screen
-hist; sky none 0
-w 1012 fair 24 1 1 5 home-clean; w 1012 fair 24 1 1 0 home-timeline; w 1012 fair 24 1 1 3 home-fluid-horizon; w 1012 fair 24 1 1 4 home-sun-arc; w 1012 fair 24 1 1 1 home-day-sky; w 1012 fair 24 1 1 2 home-scenic
-sky none 0; at 1012; home 1 1 5; tap 540 1080; shot home-slot-card 3; back; go LauncherActivity; sleep 2; up 500; sleep 1; shot app-list 1; dump; q=$(python3 tools/ui.py "Camera"); [ -n "$q" ] && adb shell input swipe $q $q 900; shot app-menu 2; back; back
-go LauncherActivity; sleep 1; adb shell input swipe 540 1700 541 1701 1000; shot home-long-press 2; back
-echo; at 2215; adb push tools/sleep.txt /data/local/tmp/sl.txt >/dev/null; adb shell "run-as $P sh -c 'cat /data/local/tmp/sl.txt >> files/history/events.log'"; home 1 1 5; shot home-sleep-screen 2; hist
-# ---------- the Home tab and its sheets
-at 1012; main; pg tab-home 5
-for x in "Adjust time|sheet-adjust-time" "Change plan|sheet-change-plan" "To-do|sheet-to-do" "Break|sheet-break" "Finish|sheet-finish" "Day off|sheet-day-off" "Library mode|sheet-library-mode"; do main; seek "${x%|*}" && pg "${x#*|}" 2; done
-main; ft Break; ft "Start the break" "" 4; shot home-on-a-break 1
-
+5) :
+at 1012; adb shell pm clear $P >/dev/null; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null
+walk() { for n in $(seq -w 1 $2); do shot $1-$n 1; dump; hit=0; for w in "Get started" "Use Clean" "Continue" "Skip for now" "Skip this one" "Next" "Finish" "Done" "Not now" "Skip" "OK"; do if q=$(python3 tools/ui.py "$w"); then echo "@@NOTE $1 $n $w"; tap $q; hit=1; break; fi; done; [ $hit = 0 ] && break; sleep 4; adb shell dumpsys activity activities | grep -m1 topResumed | grep -q MainActivity && { shot $1-end 2; break; }; done; }
+go WelcomeActivity; sleep 5; walk first-start 24
+hist; prefs "$base$(T 1 1 "$(D 5)")"; go TourActivity; sleep 5; walk tour 18
+at 2106; hist; prefs "$base$(T 1 1 "$(D 5)")"
+at 1012; main; seek "Your home screen"; shot home-your-home-screen 1; main; seek "Set up"; shot home-set-up 1
+prefs "$base$(T 1 1 "$(D 5)")"; go SetupActivity --ez review true; sleep 4; pg setup-features 3
+sky none 0; home 1 1 5; adb shell input swipe 540 1080 541 1081 1100; shot home-slot-quick-card 2
 ;;
-2) :
-
-# ---------- the Routine tab
-at 1012; main; ft Routine; sleep 2; pg tab-routine 4
-main; ft Routine; ft "Maths practice"; pg routine-slot 3
-main; ft Routine; ft "More"; shot routine-menu 1
-for x in "Slots" "Templates" "Rename routine" "Days of this routine" "Time by type" "Activity types" "Share this routine" "Add rests" "Start of day" "How to edit slots" "Add a slot"; do main; ft Routine; ft More; if ft "$x"; then pg "routine-$(echo $x | tr 'A-Z ' 'a-z-')" 2; fi; done
-main; ft Routine; ft "New routine"; pg routine-new 3
-main; go MainActivity --es open plan; sleep 3; pg plan-the-day 3
-# ---------- Insights
-at 2106; main; ft Insights; sleep 3; pg tab-insights 5
-main; ft Insights; for x in "Time and apps in each slot" "Phone use today" "Habits"; do seek "$x" && shot "insights-$(echo $x | tr 'A-Z ' 'a-z-')" 2; done
-main; ft Insights; seek "Daily goals"; pg insights-goals 2
-main; ft Insights; ft Analytics; sleep 2; for x in "Weekly Trends|insights-weekly" "Monthly|insights-monthly"; do ft "${x%|*}"; sleep 2; shot "${x#*|}" 1; done; ft Daily; pg insights-analytics 4
-main; ft Insights; ft Reports; sleep 2; pg insights-reports 3
-go ReportActivity --es day 2026-11-26; sleep 4; pg report-of-a-day 5; go PerformanceActivity; sleep 4; pg day-in-detail 4
-
+6) :
+at 1012; main; press Routine; rpg tab-routine 5
+main; press Routine; sleep 3; press "Maths practice"; shot routine-slot-open 1; fling; shot routine-slot-open-2 1
+main; press Routine; sleep 3; adb shell input swipe 400 1330 400 1330 90; sleep 3; shot routine-slot-b 1; tap 400 1330; shot routine-slot-c 2; ftl "Maths practice"; shot routine-slot-d 1
+main; press Routine; sleep 3; press "New routine"; shot routine-new 1; pg routine-new-more 2
+for x in "Time by type" "Activity types" "How to edit slots" "Add slot" "Templates"; do main; press Routine; sleep 2; if rseek "$x"; then shot "routine-$(echo $x | tr 'A-Z ' 'a-z-')" 2; fi; done
+main; press Routine; adb shell input swipe 700 1330 120 1330 250; shot routine-swipe-delete 2; main; press Routine; adb shell input swipe 200 1330 900 1330 250; shot routine-swipe-add 2
+at 2106; main; ft Insights; seek "Daily goals"; seek "New goal"; pg insights-new-goal 2; main; ft Insights; ft Reports; ft "Thu 26 Nov"; sleep 3; shot insights-one-day 1
+adb shell "run-as $P rm -f shared_prefs/pro.xml"; free=$(echo "$base" | sed 's|<boolean name="pro_owned" value="true" />||'); printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>$free$(T 1 1 "$(D 5)")</map>" > f.xml; adb push f.xml /data/local/tmp/f.xml >/dev/null; adb shell am force-stop $P; adb shell "run-as $P sh -c 'cat > shared_prefs/dinacharya.xml' < /data/local/tmp/f.xml"; go ProActivity; sleep 4; pg pro 3; go CompareActivity; sleep 3; pg pro-compare 2; for x in "Pauses" "Insights" "Routines and looks"; do ft "$x"; done; shot pro-compare-open 1
 ;;
-3) :
-
-# ---------- Settings
-at 1012; main; ft Settings; sleep 1; pg tab-settings 5
-sett() { main; ft Settings; seek "$1" && { sleep 2; pg "$2" ${3:-4}; }; }
-sett Style settings-style 1; sett Appearance settings-appearance 5; sett Backup settings-backup 3; sett "Home app" settings-home-app 2; sett Shortcut settings-shortcuts 2; sett "App list" settings-app-list 2; sett Alarms settings-alarms 5; sett Permissions settings-permissions 4; sett Language settings-language 2; sett "Feature guide" settings-feature-guide 5; sett "Help and problem report" settings-help 3; sett About settings-about 3; sett "Guided walkthrough" settings-walkthrough 1; sett "Invite friends" invite-friends 3
-main; ft Settings; seek Appearance; ft Display; pg settings-display 3; ft "Sleep screen"; pg settings-sleep-screen 2
-main; go ThemeActivity; sleep 4; pg theme-chooser 2
-# ---------- Focus and locks
+7) :
+at 1012; main; ft Settings; ftl Backup; sleep 2; pg tab-backup 3; ft Settings last; shot backup-settings 2; back; ft Restore; shot backup-restore 2; back; ft "Other ways to sign in"; shot backup-other-ways 2
+main; ft Settings; ftl Style; shot settings-style 1; main; ft Settings; seek Appearance; ft "Sleep screen"; pg settings-sleep-screen 3; main; ft Settings; seek Appearance; seek "Clean"; sleep 2; shot settings-theme 1
 sed -i '/^R/d;/^G/d' tools/cfg/n.txt; printf 'R\tcom.sample.videos/com.sample.videos.A@0\t1\t0\t1\t0\nR\tcom.sample.games/com.sample.games.A@0\t2\t30\t1\t3\nG\tEntertainment\t540\t1200\t127\t0\t0\tcom.sample.music/com.sample.music.A@0\n' >> tools/cfg/n.txt
 base=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml n | sed 's/[&|]/\\&/g')</string>|")
-main; go LauncherSettingsActivity --ei section 1; sleep 3; pg focus-and-locks 5
-for x in "Add a pause for an app" "Add a locked group" "Lock apps for a time" "Entertainment" "Videos" "Games" "Quiet mode" "Library mode" "How locks work"; do main; go LauncherSettingsActivity --ei section 1; sleep 2; if seek "$x"; then pg "focus-$(echo $x | tr 'A-Z ' 'a-z-')" 3; fi; done
-openapp() { home 1 1 5; up 500; sleep 1; for k in 1 2 3 4; do dump; q=$(python3 tools/ui.py "$1") && break; up 400; done; [ -n "$q" ] && tap $q; sleep 2; }
-openapp Videos; shot pause-countdown 0; openapp Games; shot pause-breathing 0; openapp Music; shot locked-app 1; ft "Break the lock"; shot locked-app-break 1
-# ---------- alarms (Clean shows them dark at any hour)
-main; at 0710; alarm 0 3 "Deep\ work" 0 07:10 09:10; shot alarm-slot 1; ft "Change plan"; shot alarm-change-plan 1; adb shell am force-stop $P
-at 0530; alarm 0 0 "Wake\ up" 3 05:30 06:00 --ez wake true; shot alarm-wake-up 1; adb shell am force-stop $P
-at 2130; alarm 1 19 Sleep 4 21:30 23:59 --el plannedBed $(ms 21:30); shot alarm-bedtime 1; adb shell am force-stop $P
-at 1012; alarm 3 5 "Maths\ practice" 0 09:25 10:55; shot alarm-break-over 1; adb shell am force-stop $P; alarm 5 -1 Plan 0 10:12 10:20; shot alarm-plan-the-day 1; adb shell am force-stop $P
-# ---------- Pro, first as someone who has it, then as someone who has not
-main; go ProActivity; sleep 3; pg pro-owned 3; go CompareActivity; sleep 3; pg pro-compare 4
-adb shell am force-stop $P; adb shell "run-as $P rm -f shared_prefs/pro.xml"; free=$(echo "$base" | sed 's|<boolean name="pro_owned" value="true" />||'); printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>$free$(T 1 1 "$(D 5)")</map>" > f.xml; adb push f.xml /data/local/tmp/f.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/dinacharya.xml' < /data/local/tmp/f.xml"; go ProActivity; sleep 4; pg pro 4
-# ---------- Monk mode
-main; go ZenActivity --ez manual true; sleep 4; pg monk-start 2; ft Timer; ft "Enter Monk mode" "" 4; tap 900 2243; sleep 8; shot monk-timer 1; ft Hourglass "" 6; shot monk-hourglass 0; ft Candle "" 6; shot monk-candle 0
-
-;;
-4) :
-
-# ---------- Minimalist only
-simple='<string name="app_mode">simple</string>'
-{ sed '/^R/d;/^G/d' tools/cfg/n.txt; echo "homeReady=1"; i=0; for x in "com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity@0|Phone" "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity@0|Messages" "com.android.camera2/com.android.camera.CameraLauncher@0|Camera" "com.sample.music/com.sample.music.A@0|Music"; do printf 'H\t%s\t%s\t%s\t\n' $i "${x%|*}" "${x#*|}"; i=$((i+1)); done; } > tools/cfg/m.txt
-full="$base"; base=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|<string name=\"launcher\">$(xml m | sed 's/[&|]/\\&/g')</string>|")
-at 0940; sky fair 21; for s in dawn dunes mist sage lake night; do prefs "$base$(T 1 1 "$(D 5)")$simple<string name=\"calm_scene\">$s</string>"; go LauncherActivity; sleep 4; shot simple-home-$s 1; done
-main "$simple"; go LauncherActivity; sleep 2; dump; q=$(python3 tools/ui.py Messages); adb shell input swipe $q $q 900; shot simple-name-menu 2; back; go LauncherActivity; up 500; shot simple-app-list 1
-main "$simple"; pg simple-tab-home 3; main "$simple"; ft Backup; pg simple-tab-backup 3; main "$simple"; ft Settings; pg simple-tab-settings 4
-go CalmGalleryActivity; sleep 4; shot simple-wallpapers 1; main "$simple"; ft Settings; seek "Sun and weather"; pg simple-sun-and-weather 2; main "$simple"; ft Settings; seek "Home screen apps"; pg simple-home-screen-apps 2
-sky none 0; base="$full"
-# ---------- Circle, against the real server code with sample people
-N=$(ls -d /opt/hostedtoolcache/node/2[2-9]*/x64/bin/node 2>/dev/null | tail -1); [ -z "$N" ] && N=$(which node)
-$N tools/circled.mjs > /tmp/circled.log 2>&1 & sleep 5; . /tmp/circle.env; echo "@@NOTE circle $CODE"
-circ() { printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>$1</map>" > ci.xml; adb push ci.xml /data/local/tmp/ci.xml >/dev/null; adb shell "run-as $P sh -c 'cat > shared_prefs/circle.xml' < /data/local/tmp/ci.xml"; }
-inn() { circ "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"; }
-open_() { go MainActivity; sleep 6; back; adb shell am start -n $P/$C.MainActivity --es open circle >/dev/null; sleep 6; }
-at 1200; main; ft Circle "" 3; pg circle-sign-in 3
-prefs "$base$(T 1 1 "$(D 5)")"; inn; open_; pg circle-list 3; ft "Create a circle"; shot circle-create 1; back; ft "Join with a code"; shot circle-join 1; back
-ft Home "" 5; shot circle-card-on-home 1; open_; ft "UPSC 2027 friends" "" 6; pg circle-ranking 3; ft Members; pg circle-members 3; seek "What I share"; pg circle-what-i-share 2; back; seek "Report this circle"; shot circle-report 1; back
-open_; ft "UPSC 2027 friends" "" 6; ft Live "" 3; shot circle-live 1; ft "Join live study"; ft "Show it" "" 4; shot circle-live-length 1; find_tap "50 minutes"; sleep 7; shot circle-live-studying 1; adb shell cmd statusbar expand-notifications; sleep 3; shot circle-live-notification 1; adb shell cmd statusbar collapse; find_tap "Take a break"; sleep 7; shot circle-live-break 1; find_tap "Finish"; sleep 6; find_tap "Plan a session for later"; sleep 2; shot circle-live-plan 1
-open_; ft "Evening batch" "" 6; ft Live "" 4; shot circle-live-session 1
-
+fl() { main; go LauncherSettingsActivity --ei section 1 $2 $3 $4; sleep 3; }
+fl; seek "App pauses"; pg focus-app-pauses 3; seek "Videos" ; shot focus-pause-edit 2; fl; seek "App pauses"; seek "Add a pause"; shot focus-pause-add 2; dump; ft "Files" && shot focus-pause-choose 2
+fl; seek "Locked groups"; pg focus-locked-groups 3; seek "Entertainment"; pg focus-lock-edit 2; fl; seek "Locked groups"; seek "Lock apps for a time" ; shot focus-lock-now 2
+fl; seek "Library and Quiet mode"; ft "Library mode"; pg focus-library-open 2; fl; seek "Library and Quiet mode"; ft "Quiet mode"; pg focus-quiet-open 2; seek "Add a quiet rule"; shot focus-quiet-add 2
+fl; seek "Phone use in slots"; pg focus-phone-use 3
+main; go LauncherSettingsActivity --ei section 0 --es card hidden; sleep 3; shot settings-hidden-apps 1
+main; go GuardActivity --es pkg com.sample.music; sleep 4; shot strong-lock 1
+# the invite page with a server that answers
+N=$(ls -d /opt/hostedtoolcache/node/2[2-9]*/x64/bin/node 2>/dev/null | tail -1); [ -z "$N" ] && N=$(which node); $N tools/circled.mjs > /tmp/circled.log 2>&1 & sleep 6
+main; go InviteActivity; sleep 8; pg invite-friends 2
+main; go ZenActivity --ez manual true; sleep 4; ft Custom; shot monk-custom 1; dump; python3 - > ed.txt <<'E'
+import re
+x=open('u.xml').read(); m=re.search(r'class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+print((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2) if m else print('')
+E
+q=$(cat ed.txt); [ -n "$q" ] && { tap $q; sleep 2; adb shell input keyevent 123; for k in 1 2 3 4; do adb shell input keyevent 67; done; adb shell input text 1; sleep 1; adb shell input keyevent 66; sleep 1; ft "Enter Monk mode" "" 4; tap 900 2243; sleep 75; shot monk-complete 1; }
 ;;
 esac
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'

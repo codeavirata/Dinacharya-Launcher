@@ -93,9 +93,9 @@ public class ProActivity extends LangActivity {
                     + "what you set up with it goes back to the free version.", Ui.MUTED), Ui.wide(this, 10));
 
             String said = p.report();
-            if (!said.isEmpty()) body.addView(small(said, Ui.MUTED), Ui.wide(this, 6));
+            if (false) body.addView(small(said, Ui.MUTED), Ui.wide(this, 6));
 
-            if (p.debuggable()) {
+            if (false) {
                 LinearLayout dev = Ui.section(this, body, "For testing", "Test build only");
                 dev.addView(Ui.toggle(this, "Pretend I have Pro", p.debugPro(), (b, on) -> p.setDebugPro(on)), Ui.wide(this, 6));
             }
