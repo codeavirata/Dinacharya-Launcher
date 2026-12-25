@@ -38,9 +38,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 28, target: google_apis, s: emu5, pk: '' }
-          - { api: 28, target: google_apis, s: emu5, pk: com.android.settings }
-          - { api: 30, target: google_apis, s: emu5, pk: '' }
+          - { api: 33, target: google_apis, s: emu6, pk: '' }
+          - { api: 34, target: google_apis, s: emu6, pk: '' }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4
