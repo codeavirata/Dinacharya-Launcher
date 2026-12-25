@@ -202,7 +202,12 @@
             </intent-filter>
         </activity>
 
-        <!-- One circle: its ranking, its members and what is shared in it. -->
+        <!-- One circle: the day, the week, its challenges and its members; and the pages behind them. -->
+        <activity
+            android:name=".CircleMoreActivity"
+            android:exported="false"
+            android:label="Circle"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".CircleActivity"
             android:exported="false"
@@ -335,7 +340,16 @@
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
-        <!-- Circle: sends the day's numbers a few times a day. Runs only while signed in to Circle. -->
+        <!-- Live study: the buttons of its notification, and the turns between study and break in a session. -->
+        <receiver
+            android:name=".CircleLive$Buttons"
+            android:exported="false" />
+
+        <receiver
+            android:name=".CircleAlerts$Evening"
+            android:exported="false" />
+
+        <!-- Circle: sends the day's numbers and reads the circles about once an hour. Runs only while signed in to Circle. -->
         <service
             android:name=".CircleStore$CircleJob"
             android:exported="true"

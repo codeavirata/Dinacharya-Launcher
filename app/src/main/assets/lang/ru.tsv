@@ -3178,3 +3178,54 @@ Your place is the average of your daily scores since Monday, or since the day yo
 Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Без Pro можно состоять в одном круге, а в созданный вами круг помещается 10 человек. С Pro — в 10 кругах, а в созданный вами круг помещается 50 человек.
 Type a name for the circle.	Введите название круга.
 Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	Круг работает в стиле «Минимализм с распорядком», потому что оценивает дни, которые вы планируете. Стиль можно сменить в настройках.
+Circle does not know this app yet. Tell the developer this number: {1}	Круг пока не знает это приложение. Сообщите разработчику этот номер: {1}
+Live	Сейчас
+Studying now	Учится сейчас
+Nobody is studying now	Сейчас никто не учится
+{1} studying now	Учатся сейчас: {1}
+no camera, no microphone	без камеры и микрофона
+1 friend is studying now	Сейчас учится 1 друг
+{1} friends are studying now	Друзей учится сейчас: {1}
+Together today	Вместе за сегодня
+The study of everyone who shares it here	Учёба всех, кто показывает её здесь
+Join live study	Учиться вживую
+Back to study	Вернуться к учёбе
+Not studying	Не учится
+Show when you study?	Показывать, когда вы учитесь?
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	Участники круга увидят, что вы учитесь и как давно. Что именно вы изучаете, они не видят. Отключить можно в разделе «Участники», «Что я показываю».
+Show it	Показывать
+Until my slot ends	До конца моего слота
+How long will you study?	Сколько вы будете учиться?
+{1} minutes	{1} мин
+Plan a session for later	Запланировать занятие
+Study together	Учёба вместе
+Begins at	Начало:
+Round {1} of {2}	Раунд {1} из {2}
+1 minute left	Осталась 1 минута
+{1} minutes left	Осталось минут: {1}
+You will be reminded when it begins	Вам напомнят о начале
+Join this session	Присоединиться
+Call it off	Отменить занятие
+Call this session off?	Отменить это занятие?
+It ends for everyone in the circle.	Оно закончится для всего круга.
+{1} min study	{1} мин учёбы
+{1} min break	{1} мин перерыва
+1 round	1 раунд
+{1} rounds	раундов: {1}
+When does it begin?	Когда начать?
+In 10 minutes	Через 10 минут
+In 30 minutes	Через 30 минут
+At a time	В заданное время
+Everyone in the circle sees when you study live	Весь круг видит, когда вы учитесь вживую
+Start live study by itself	Начинать учёбу вживую автоматически
+When you tap Start now on a study slot, until the slot ends. For all your circles.	Когда вы нажимаете «Начать сейчас» в учебном слоте, до его конца. Для всех ваших кругов.
+Live study	Учёба вживую
+Studying live	Вы учитесь вживую
+Your circle sees this until	Ваш круг видит это до:
+Study together begins now	Учёба вместе начинается
+The session is over	Занятие окончено
+Well done. You studied together.	Отлично. Вы позанимались вместе.
+Time for a break	Время перерыва
+This session is over.	Это занятие окончено.
+This session has not begun yet.	Это занятие ещё не началось.
+A session is already planned in this circle.	В этом круге уже запланировано занятие.
