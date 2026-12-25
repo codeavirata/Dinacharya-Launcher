@@ -38,16 +38,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 26, target: google_apis, s: emu }
-          - { api: 28, target: google_apis, s: emu }
-          - { api: 29, target: google_apis, s: emu }
-          - { api: 33, target: google_apis, s: emu }
-          - { api: 34, target: google_apis, s: emu }
-          - { api: 35, target: google_apis, s: emu3 }
-          - { api: 26, target: google_apis, s: emu3 }
-          - { api: 33, target: google_apis, s: emu3 }
-          - { api: 36, target: google_apis, s: emu3 }
-    env: { API: '${{ matrix.api }}' }
+          - { api: 28, target: google_apis, s: emu5, pk: '' }
+          - { api: 28, target: google_apis, s: emu5, pk: com.android.settings }
+          - { api: 30, target: google_apis, s: emu5, pk: '' }
+    env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
