@@ -1,0 +1,64 @@
+name: Release tests
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - name: new release, debug, bundle, lint
+        env:
+          UPLOAD_KEYSTORE_FILE: ${{ github.workspace }}/app/signing/dinacharya.jks
+          UPLOAD_KEYSTORE_PASSWORD: dinacharya
+          UPLOAD_KEY_ALIAS: dinacharya
+          UPLOAD_KEY_PASSWORD: dinacharya
+        run: |
+          gradle assembleRelease bundleRelease lintRelease --no-daemon --continue -q 2>&1 | tail -40 || true
+          mkdir -p out; cp app/build/outputs/apk/release/app-release.apk out/new.apk; ls -la app/build/outputs/bundle/release app/build/outputs/apk/release
+      - name: static checks
+        run: bash tt/static.sh
+      - name: old versions
+        run: |
+          for v in "a0b1afd old104" "origin/main old131"; do set -- $v; git worktree add -f /tmp/$2 $1 -q; (cd /tmp/$2 && gradle assembleRelease --no-daemon -q 2>&1 | tail -5); cp /tmp/$2/app/build/outputs/apk/release/app-release.apk out/$2.apk; done; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: apks, path: out, retention-days: 1 }
+  emu:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 26, target: google_apis }
+          - { api: 29, target: google_apis }
+          - { api: 31, target: google_apis }
+          - { api: 34, target: google_apis }
+          - { api: 35, target: google_apis }
+          - { api: 36, target: google_apis }
+    env: { API: '${{ matrix.api }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks, path: out }
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk; sudo apt-get install -y -q imagemagick >/dev/null 2>&1
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          disk-size: 4G
+          ram-size: 3072M
+          emulator-boot-timeout: 400
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tt/emu.sh
