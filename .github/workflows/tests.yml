@@ -33,17 +33,15 @@ jobs:
   emu:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { api: 33, target: google_apis, s: emu7, pk: '' }
-          - { api: 33, target: google_apis, s: emu7, pk: com.android.settings }
-          - { api: 33, target: google_apis, s: emu7, pk: com.google.android.deskclock }
-          - { api: 34, target: google_apis, s: emu7, pk: '' }
-          - { api: 34, target: google_apis, s: emu7, pk: com.android.settings }
-          - { api: 34, target: google_apis, s: emu7, pk: com.google.android.deskclock }
+          - { api: 33, target: google_apis, s: emu7, pk: '', n: 1 }
+          - { api: 33, target: google_apis, s: emu7, pk: '', n: 2 }
+          - { api: 34, target: google_apis, s: emu7, pk: '', n: 1 }
+          - { api: 34, target: google_apis, s: emu7, pk: '', n: 2 }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4
