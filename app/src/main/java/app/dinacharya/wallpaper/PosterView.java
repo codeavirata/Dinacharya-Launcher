@@ -84,12 +84,22 @@ final class PosterView extends View {
     /** Whether the navigation bar stands on something dark under a light sky: the land of Sunrise and Summit, and Scenic's pines and lake after dark. */
     boolean nightLand() {
         try {
-            if (quiet() || lookDesign >= 0 || sleeping()) return false;
+            if (quiet()) return calmLight(0.965f, 1f);
+            if (lookDesign >= 0 || sleeping()) return false;
             int look = DayBackground.effective(getContext());
             return look == DaySky.THEME ? Looks.sun(LookStore.design(getContext())) : look == DaySky.SCENIC && nightSky();
         } catch (RuntimeException e) {
             return false;
         }
+    }
+
+    /** Whether a band of the calm wallpaper is dark, so that what stands on it is white. */
+    private boolean calmLight(float from, float to) {
+        long now = System.currentTimeMillis();
+        int w = getWidth(), h = getHeight();
+        if (w <= 0 || h <= 0) return CalmStore.lightNow(getContext(), now);
+        calm.live = true;
+        return calm.light(getContext(), w, h, now, 0, h * from, w, h * to);
     }
 
     /** Day sky and Scenic after dark: a night sky behind the status bar, whatever the panel below it is. */
@@ -106,7 +116,7 @@ final class PosterView extends View {
     }
 
     boolean isNight() {
-        if (quiet()) return CalmStore.lightNow(getContext(), System.currentTimeMillis());   // a dark picture, so the bars' icons are light
+        if (quiet()) return calmLight(0f, 0.045f);   // dark at the top, so the icons there are light
         try {
             if (lookDesign >= 0) return lookDark;
             if (sleeping()) return true;
