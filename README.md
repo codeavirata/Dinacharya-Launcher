@@ -1945,16 +1945,29 @@ Android 8.0 or newer.
 
 ## Circle
 
-Small groups ranked by the week's average of the app's daily score. Part 1: sign-in, circles, sharing, ranking. Part 2: live study. Later parts: mentor and
-monitor; challenges and awards.
+Groups of people who know each other, ranked by the week's average of the app's daily score, with live study, rooms, teams, challenges and a mentor. The screens
+were drawn first (24 of them) and approved by the owner.
 
-- **Screens:** `CirclePage` (the tab), `CircleActivity` (ranking, members, what I share), `CircleKit` (their small parts), `CircleLinkActivity`
-  (`dinacharya://circle/CODE`, which the page `/c/CODE` of the server opens). A card on Home once the person is in a circle. Not in Minimalist only.
+- **Screens:** `CirclePage` (the tab: each circle with its small ring, and "For you"), `CircleActivity` (Today, Week, Challenges, Members, and a mentor's front
+  page), `CircleMoreActivity` (the pages behind it: live, rooms, common, person, result, task, notices, join, mine, share, timer), `CircleScreen` (what they
+  have in common), `CircleDraw` (everything that is drawn), `CircleKit` (rows, chips, buttons), `CircleRules` (the sums, tested without Android),
+  `CircleLinkActivity` (`dinacharya://circle/CODE`, which the page `/c/CODE` of the server opens). A card on Home once the person is in a circle. Not in
+  Minimalist only.
+- **The ring:** up to 12 people have a face round it (`CircleRules.FACES`); in a bigger circle each person is one line, long for studying now and short for not
+  begun, so nothing depends on colour alone.
 - **Tabs:** Home, Routine, Circle, Insights, Settings. Backup is a page of Settings; Minimalist only keeps it on its bar (`AppMode`).
 - **Numbers:** `CircleClient.Day.of(report)` reads the score, its plan and focus parts and the minutes of study slots. `CircleStore` sends the last days
-  again each time (when the app opens, every four hours, after a day closes), so a day that could not be sent is made up later.
+  again each time (when the app opens, about once an hour, after a day closes), so a day that could not be sent is made up later.
 - **Ranking:** the average of the daily scores since Monday or since joining. A finished day without numbers is 0; a day off or a paused day does not count.
-- **Server:** `server/src/circle.js` on the same Worker and D1. Tables are made by the deploy workflow (`schema.sql`).
+- **Server:** `server/src/circle.js` (sign-in, circles, sharing, live) and `server/src/circlemore.js` (all the rest) on the same Worker and D1. Tables are made by
+  the deploy workflow (`schema.sql`). That file runs at every deploy and leaves a table that exists as it is, so a new column goes into a table of its own.
+  The numbers of a circle are kept in `boards`: a big circle is counted at most once a minute, not again for everyone who looks. D1 allows 50 questions for
+  one call on the free plan; `test/circlemore.test.mjs` checks this with 100 people.
+- **Mentors:** they are in no ranking. The owner names them; whoever makes a circle can be its mentor from the start. A mentor's task goes into the to-do list of
+  the next study slot (`CircleTasks`), and its tick there is told to the circle. "A lighter day" takes the last study slots off tomorrow, if the student agrees
+  (`CircleDay`).
+- **Alerts:** there is no push service. The phone reads its circles when the app is opened and about once an hour (`CircleJob`), so a nudge can take an hour.
+  `CircleAlerts` shows what is important at once, holds it back while the person studies, and puts the rest into one line at 9 PM.
 - **Sign-in:** the app asks Google for a token with the profile scope only and shows it to the server, which asks Google whose it is and accepts it only
   when it was made for our Google Cloud project. Nothing new is needed in Google Cloud beyond the Android client that Backup uses, but its **project
   number** must be in `server/wrangler.toml` (`GOOGLE_PROJECT`). It is 577670501709, the project "Dinacharya" that holds
@@ -1962,15 +1975,16 @@ monitor; challenges and awards.
   When the number is wrong the app says "Circle does not know this app yet" with the number that belongs there. Any other refusal ends with its reason in
   brackets: `token`, `google` (Google does not know the token), `audience`, `expired` or `person`.
 - **Live study:** `CircleLive` (what I am doing, its notification, telling the server), `LiveTimer` (the rounds of a session, the same rules as `phase()` on
-  the server), the Live tab in `CircleActivity`. Off in every circle until "Studying now" is switched on there. The phone says how long it will last, so
-  nothing has to run or be sent in between, and a forgotten one ends after at most four hours. The Live tab asks every 30 seconds while it is open.
+  the server), the page `timer`. Off in every circle until "Studying now" is switched on there. The phone says how long it will last, so
+  nothing has to run or be sent in between, and a forgotten one ends after at most four hours. The front page asks once a minute while it is open.
   "Start live study by itself" follows the answer to a study slot (`SlotActions.finish`), not the clock, so nobody is shown who did not begin.
-  A session (`together`) is one at a time in a circle; the turns between study and break ring through an alarm on each phone that joined.
-- **Limits:** without Pro one circle, and 10 people in a circle you make; with Pro 10 circles and 50 people. The app says whether it has Pro and the server
+  A room (`rooms`) is open once, every day or every week; while it is open it has a row in `together` under the room's own id. The turns between study and break
+  ring through an alarm on each phone that is in it.
+- **Limits:** without Pro one circle, and 10 people in a circle you make; with Pro 10 circles and 150 people. The app says whether it has Pro and the server
   believes it, so this is a limit for honest phones.
 
 **Before it goes live:** 1) the project number, 2) `docs/privacy.html`, `docs/terms.html` and `docs/circle-delete.html` on the website, 3) "Deploy invite
-server" from this branch, 4) the Play forms (`store/data-safety-and-declarations.md`, "Circle").
+server" from this branch (`circle_dashboard`), 4) the Play forms (`store/data-safety-and-declarations.md`, "Circle").
 
 ## The name (branch `focus_launcher_name`)
 

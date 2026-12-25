@@ -179,9 +179,9 @@ final class CircleKit {
         t.setMinHeight(Ui.dp(a, 48));
         t.setMinWidth(Ui.dp(a, 72));
         t.setMaxWidth(Ui.dp(a, 150));
-        t.setPadding(Ui.dp(a, 18), Ui.dp(a, 2), Ui.dp(a, 18), Ui.dp(a, 2));
         int up = Ui.dp(a, 2);
         t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, main ? Ui.BTN : Ui.TONAL, 0, 22, Ui.RIPPLE), 0, up, 0, up));
+        t.setPadding(Ui.dp(a, 18), up, Ui.dp(a, 18), up);   // after the ground, which has a padding of its own
         t.setOnClickListener(click);
         Ui.springy(t);
         return t;
@@ -201,7 +201,10 @@ final class CircleKit {
         w.addView(own(a, title, 15, Ui.INK, false), Ui.wide(a, 0));
         if (sub != null && !sub.isEmpty()) w.addView(own(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
         r.addView(w, after(a, mark == null ? 0 : 6));
-        if (end != null) r.addView(end, Kit.start(a, -2, -2, 12));
+        if (end != null) {
+            android.view.ViewGroup.LayoutParams own = end.getLayoutParams();   // an icon has a size of its own
+            r.addView(end, own == null ? Kit.start(a, -2, -2, 12) : Kit.start(a, own.width, own.height, 4));
+        }
         into.addView(r, Ui.wide(a, 0));
         return r;
     }
@@ -276,9 +279,9 @@ final class CircleKit {
         t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
-        t.setPadding(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
         int up = Ui.dp(a, 2);
         t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, on ? Ui.TONAL : Ui.SURFACE, on ? 0 : CircleDraw.faint(), 22, Ui.RIPPLE), 0, up, 0, up));
+        t.setPadding(Ui.dp(a, 16), up, Ui.dp(a, 16), up);
         t.setSelected(on);
         t.setOnClickListener(click);
         return t;

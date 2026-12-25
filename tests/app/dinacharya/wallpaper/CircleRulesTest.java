@@ -37,7 +37,7 @@ public class CircleRulesTest {
     }
 
     public static void main(String[] args) {
-        ok("spans", CircleRules.span(25).equals("25 min") && CircleRules.span(78).equals("1h 18m") && CircleRules.span(185).equals("3h 05m") && CircleRules.span(-4).equals("0 min") && CircleRules.span(60).equals("1h 00m"));
+        ok("spans", CircleRules.span(25).equals("25 min") && CircleRules.span(78).equals("1h 18m") && CircleRules.span(185).equals("3h 05m") && CircleRules.span(-4).equals("0 min") && CircleRules.span(60).equals("1h"));
         ok("places", CircleRules.nth(1).equals("1st") && CircleRules.nth(2).equals("2nd") && CircleRules.nth(3).equals("3rd") && CircleRules.nth(4).equals("4th") && CircleRules.nth(11).equals("11th") && CircleRules.nth(13).equals("13th") && CircleRules.nth(24).equals("24th") && CircleRules.nth(101).equals("101st") && CircleRules.nth(112).equals("112th"));
 
         // what a day is sent as

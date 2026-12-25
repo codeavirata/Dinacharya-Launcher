@@ -555,7 +555,7 @@ public class CircleMoreActivity extends CircleScreen {
             if (sent.contains(kinds[i])) say("Already sent today");
             else word(p, kinds[i], "Sent");
         }), Ui.wide(this, 10));
-        c.addView(CircleKit.quiet(this, p.name + ": " + Lang.tr("sees it after the slot, so it never interrupts study.")), Ui.wide(this, 10));
+        c.addView(CircleKit.quiet(this, Lang.tr("It is seen after the slot, so it never interrupts study.")), Ui.wide(this, 10));
     }
 
     private void chart(CircleClient.Person p) {
@@ -591,7 +591,7 @@ public class CircleMoreActivity extends CircleScreen {
                 if (k == 1) kept++;
                 LinearLayout one = Kit.column(this);
                 one.setPadding(Ui.dp(this, 2), 0, Ui.dp(this, 2), 0);
-                one.addView(new CircleDraw.Cells(this, java.util.Collections.singletonList(k == 1 ? "ok" : k == 0 ? "missed" : "none"), 1), Ui.wide(this, 0));
+                one.addView(new CircleDraw.Cells(this, java.util.Collections.singletonList(k == 1 ? "kept" : k == 0 ? "missed" : "none"), 1), Ui.wide(this, 0));
                 TextView t = CircleKit.quiet(this, CircleKit.clock(this, at).replaceAll("[^0-9:]", ""));
                 t.setTextSize(12);
                 t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -851,7 +851,7 @@ public class CircleMoreActivity extends CircleScreen {
             LinearLayout c = CircleKit.card(this, box, 16);
             if (CircleClient.yes(n, "pinned")) {
                 LinearLayout p = Kit.line(this);
-                p.addView(new Glyph(this, Glyph.CLIP, Ui.TEAL_DARK), new LinearLayout.LayoutParams(Ui.dp(this, 18), Ui.dp(this, 18)));
+                p.addView(new Glyph(this, Glyph.PIN, Ui.TEAL_DARK), new LinearLayout.LayoutParams(Ui.dp(this, 18), Ui.dp(this, 18)));
                 p.addView(Ui.label(this, "Stays on top", 13, Ui.TEAL_DARK, true), CircleKit.after(this, 8));
                 c.addView(p, plain());
             }
