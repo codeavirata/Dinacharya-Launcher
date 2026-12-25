@@ -34,6 +34,9 @@ public final class CalmInkTest {
         // the hills of a light wallpaper: dark words on all four lines, although the lowest hill is darker
         boolean[] mist = CalmInk.lines(new int[][]{flat(0xA3C1B9), flat(0x8FABA7), flat(0x8DA8A6), flat(0x76908F)});
         check(!mist[0] && !mist[1] && !mist[2] && !mist[3], "one colour for all lines where it can be read on all of them");
+        // the few minutes of twilight in which the first line could be either: it goes with the others
+        boolean[] dusk = CalmInk.lines(new int[][]{flat(0x6F8583), flat(0x61767A), flat(0x5C7172), flat(0x4F6468)});
+        check(dusk[0] && dusk[1] && dusk[2] && dusk[3], "at dusk the names keep one colour");
         // light at the top and nearly black below: no single colour works, so each line has its own
         boolean[] split = CalmInk.lines(new int[][]{flat(0xF3E3C8), flat(0x1B2A44)});
         check(!split[0] && split[1], "each line its own colour where one is not enough");

@@ -9,8 +9,8 @@ import java.util.Arrays;
  */
 final class CalmInk {
     static final int DARK = 0xFF0B151B, LIGHT = 0xFFFFFFFF;
-    /** The least contrast words should have. */
-    static final float ENOUGH = 4.5f;
+    /** The least contrast at which lines that stand together keep one colour. The words are strong ones, for which WCAG asks 3; this is above it. */
+    static final float ENOUGH = 3.7f;
 
     private CalmInk() {
     }
