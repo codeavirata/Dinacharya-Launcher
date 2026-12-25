@@ -18,15 +18,14 @@ see "Firebase Analytics" below).
 **Is all of the user data encrypted in transit?** Yes (Google AdMob, Google sign-in, Google Drive, Google Play
 and the invite server, which is `https://dinacharya-invites.codeavirata.workers.dev`, use HTTPS).
 
-**Do you provide a way for users to request that their data is deleted?** Leave unanswered (the question is
-optional, and the app has no account creation). The policy's "Invites" section offers removal by email with the
-invite code. Ad data is held by Google (users can reset the advertising ID in Android settings); everything else
+**Do you provide a way for users to request that their data is deleted?** **Yes**, with
+`https://dinacharya.codeavirata.in/circle-delete.html` (this version has Circle, and Circle has accounts). The policy's "Invites" section
+also offers removal by email with the invite code. Ad data is held by Google (users can reset the advertising ID in Android settings); everything else
 stays on the phone or in the user's own Drive.
 
-**Account creation (same step of the form):** tick "My app does not allow users to create an account"; to "Can
-users login with accounts created outside of the app?" answer **Yes**, then tick **Other** and write "Optional
-sign-in with the user's existing Google account, for backup to their own Google Drive and for invites." (The sign-in
-is optional and creates no account with the developer.)
+**Account creation (same step of the form):** this version has Circle, so the app **does** let people make an account. Tick **OAuth**
+(Google sign-in), and give `https://dinacharya.codeavirata.in/circle-delete.html` as the address where an account can be deleted. The
+account can also be deleted inside the app: Circle > Your Circle account > Delete my Circle account.
 
 ### Data the Google Mobile Ads (AdMob) SDK handles in the free version
 
@@ -107,7 +106,7 @@ for the weather there. The server code does not store it (`server/src/index.js`,
   release notes before every update of the ad library. Also check in AdMob that no setting uses location data for this app.
 - The privacy policy with "Sun and weather" (24 December 2026) must be live before a version with this permission is sent for review.
 
-### Circle (optional feature, not released yet: do all of this before the first version that has it)
+### Circle (optional feature, in the version of December 2026 for the first time: all of this belongs to that release)
 
 Only for people who sign in to Circle (`server/src/circle.js`). **With Circle in the app, several older answers in this file are no longer right:**
 
@@ -191,8 +190,9 @@ If you build a version without ads (`ads_enabled` = false and the ads library re
 ## 4. Content rating (App content > Content rating)
 
 Category: **Utility, Productivity, Communication or Other**. Answer **No** to violence, sexual content,
-language, controlled substances, gambling, and user-to-user interaction. Answer **Yes** to
-"digital purchases" and "ads" if asked. The expected result is Everyone / 3+.
+language, controlled substances and gambling. Answer **Yes** to "users can interact or share information" (Circle: a name, daily
+numbers, ready-made cheers, and short notices, tasks and notes written by mentors and owners; people and circles can be reported and
+blocked), and to "digital purchases" and "ads" if asked. The questionnaire has to be answered again for this version.
 
 ## 5. Target audience and content (App content > Target audience)
 
@@ -205,7 +205,7 @@ to suit them (child-directed or under-age-of-consent ad settings).
 
 | Form | Suggested answer |
 | --- | --- |
-| App access | All functions are available without login. Sign-in with Google is optional (only for backup). |
+| App access | **Some functions need a sign-in.** Add an instruction: "Everything works without an account except two optional parts: Circle (study groups) and the Drive backup. Both use Sign in with Google: open the Circle tab, type any name and tap Continue with Google. Any Google account works, there is no user name or password of our own." |
 | Government apps | No |
 | Financial features | None. (Buying Pro through Google Play is not a financial feature.) |
 | Health apps | The app plans sleep and rest times but does not track or give health advice. Read Google's current list of health features and tick **None** only if none apply. |
@@ -290,7 +290,8 @@ screen inside the app's own home screen, shown before the app opens an app the u
 user can always tap Open anyway after a few seconds. By default the app does not draw over other apps, does not use an
 accessibility service, and does not block or close any app. Only if the user switches on the optional Strong lock, the lock or
 pause screen can also appear in front of an app they chose, using the permissions explained in the next section." The app does
-not use accessibility services, `QUERY_ALL_PACKAGES` or `REQUEST_DELETE_PACKAGES`.
+not use accessibility services or `QUERY_ALL_PACKAGES`. It has `REQUEST_DELETE_PACKAGES` only so that "Uninstall" in the menu of an
+app opens Android's own question; nothing is removed without it.
 
 ### The live wallpaper (`BIND_WALLPAPER` service)
 

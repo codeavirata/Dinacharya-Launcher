@@ -51,6 +51,12 @@ It describes the app on `theme_change`. Use it with the release that has the the
     • Today's report is free, and can be saved as a PDF
     • Weekly trends, goals and streaks to build better habits (Pro)
 
+    Study with your circle
+    • Make a group with friends or a batch, and see who is studying now
+    • A ranking of the week, team goals, challenges and study rooms
+    • A mentor can give tasks and see who needs help
+    • Optional. You choose what each circle sees, and there is no open chat
+
     Only want a minimalist launcher?
     Choose "Minimalist only": a clock, a few app names and a calm wallpaper. No schedule and no alarms. Switch between the two styles whenever you like.
 
@@ -70,7 +76,7 @@ It describes the app on `theme_change`. Use it with the release that has the the
     The home screen, planner, alarms, to-dos and today's report are free, with one pause and one app lock. The free version has small ads on some dashboard pages, never on the home screen, alarms or lock screens. Dinacharya Pro, monthly or once for life, removes the ads and opens everything marked Pro above.
 
     Your data
-    Your routine and reports stay on your phone unless you choose to back them up or share your score. Backup is optional and goes to your own Google Drive. Weather and invites are optional too, and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics to help us improve the app, and you can turn them off in Settings. Dinacharya does not use the accessibility service. It asks for usage access and "display over other apps" only for app time and for locks that also hold outside the launcher.
+    Your routine and reports stay on your phone unless you choose to back them up or share your score. Backup is optional and goes to your own Google Drive. Weather, invites and Circle are optional too, and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics to help us improve the app, and you can turn them off in Settings. Dinacharya does not use the accessibility service. It asks for usage access and "display over other apps" only for app time and for locks that also hold outside the launcher.
 
     You can return to your old home screen at any time from Android's settings.
 
@@ -87,12 +93,13 @@ It describes the app on `theme_change`. Use it with the release that has the the
 ## "What's new" (max 500)
 
     • A new name: Dinacharya: Focus Launcher
+    • Circle: study with friends or a batch, with a ranking, challenges, study rooms and a mentor
     • A redesigned app and home screen, light and dark
-    • Choose your style: Minimalist with routine, or Minimalist only
+    • Choose your style: with a routine, or Minimalist only
     • Wallpapers that follow the sun and the weather
     • Disciple mode and Monk mode for deep focus
     • Four themes, with Clean free for everyone
-    • Now in 15 languages
+    • 15 languages
 
 ## Contact details (Play Console asks for these)
 
