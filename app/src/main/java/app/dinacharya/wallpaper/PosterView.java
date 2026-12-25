@@ -106,7 +106,7 @@ final class PosterView extends View {
     }
 
     boolean isNight() {
-        if (quiet()) return CalmStore.light(getContext());   // a dark picture, so the bars' icons are light
+        if (quiet()) return CalmStore.lightNow(getContext(), System.currentTimeMillis());   // a dark picture, so the bars' icons are light
         try {
             if (lookDesign >= 0) return lookDark;
             if (sleeping()) return true;
