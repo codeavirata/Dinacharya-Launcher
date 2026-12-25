@@ -65,7 +65,7 @@ Free and Pro
 The home screen, planner, alarms, to-dos and today's report are free, with one pause and one app lock. There are small ads on some dashboard pages, never on the home screen, alarms or lock screens. Pro, monthly or once for life, removes the ads and opens everything marked Pro.
 
 Your data
-Your routine and reports stay on your phone unless you back them up to your own Google Drive or share your score. Circle, weather and invites are optional and send only what they need. A few anonymous usage numbers help us improve the app; you can turn them off in Settings. No accessibility service is used. Usage access and "display over other apps" are only for app time and locks.
+Your routine and reports stay on your phone unless you back them up to your own Google Drive or share your score. Circle, weather and invites are optional and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics to help us improve the app; you can turn them off in Settings. No accessibility service is used. Usage access and "display over other apps" are only for app time and locks.
 
 You can return to your old home screen at any time.
 
