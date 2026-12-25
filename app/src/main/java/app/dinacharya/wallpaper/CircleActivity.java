@@ -292,7 +292,7 @@ public class CircleActivity extends LangActivity {
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         name.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         t.addView(name, Ui.wide(this, 6));
-        TextView say = CircleKit.own(this, study ? LiveTimer.clock(p.secs + (System.currentTimeMillis() - readAt) / 1000) : Lang.tr(rest ? "On a break" : p.today > 0 ? LiveTimer.length(p.today) + " today" : "Not now"), 14, study ? Ui.TEAL_DARK : Ui.MUTED, study);
+        TextView say = CircleKit.own(this, study ? LiveTimer.clock(p.secs + (System.currentTimeMillis() - readAt) / 1000) : rest ? Lang.tr("On a break") : p.today > 0 ? Lang.tr("Today") + " " + Lang.tr(LiveTimer.length(p.today)) : Lang.tr("Not studying"), 14, study ? Ui.TEAL_DARK : Ui.MUTED, study);
         say.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         if (study) {
             say.setFontFeatureSettings("tnum");
