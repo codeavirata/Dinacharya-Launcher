@@ -113,6 +113,8 @@ public class LauncherActivity extends LangActivity {
     private TextView defaultPill;
     /** The app names of the minimalist home screen, or null while the home screen shows the day. */
     private LinearLayout names;
+    /** Whether the names were last drawn light: after dark a light wallpaper turns dark, and they turn with it. */
+    private boolean namesLight;
     /** Whether the home screen was built as the minimalist one (it is built again when a day off begins or ends). */
     private boolean quiet;
     private Now now = new Now();
@@ -187,6 +189,7 @@ public class LauncherActivity extends LangActivity {
                     buildScreen();   // the day off is over, or has begun; or the evening has, and Auto turns dark
                 } else if (overlayKind == NONE) {
                     updateBars();   // the sleep screen may have come or gone
+                    if (names != null && namesLight != CalmStore.lightNow(LauncherActivity.this, System.currentTimeMillis())) fillNames();   // it is night now, or morning
                 }
             } catch (RuntimeException e) {
                 CrashLog.note(LauncherActivity.this, "home screen tick", e);
@@ -602,7 +605,8 @@ public class LauncherActivity extends LangActivity {
     private void fillNames() {
         if (names == null) return;
         names.removeAllViews();
-        boolean light = CalmStore.light(this);
+        boolean light = CalmStore.lightNow(this, System.currentTimeMillis());
+        namesLight = light;
         int ink = light ? 0xFFF6F3EC : 0xFF22303A;
         for (int i = 0; i < cfg.homeCount; i++) {
             final int place = i;
