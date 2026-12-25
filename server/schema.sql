@@ -88,3 +88,27 @@ CREATE TABLE IF NOT EXISTS reports (
   by          TEXT NOT NULL,
   created     INTEGER NOT NULL
 );
+
+-- Live study. A row in live_share: this person lets this circle see that they are studying now. Without a row nobody sees it.
+CREATE TABLE IF NOT EXISTS live_share (
+  circle TEXT NOT NULL,
+  person TEXT NOT NULL,
+  PRIMARY KEY (circle, person)
+);
+CREATE TABLE IF NOT EXISTS live (
+  person TEXT PRIMARY KEY,
+  state  TEXT NOT NULL,        -- 'study', 'break', 'together' (follows the session of the circle below) or 'off'
+  circle TEXT NOT NULL,        -- the circle of the session, or ''
+  since  INTEGER NOT NULL,
+  until  INTEGER NOT NULL,     -- shown until then, also when the phone is away
+  day    TEXT NOT NULL,        -- the day the minutes in done belong to
+  done   INTEGER NOT NULL      -- minutes of live study on that day before the present stretch
+);
+CREATE TABLE IF NOT EXISTS together (
+  circle TEXT PRIMARY KEY,     -- one session at a time in a circle
+  person TEXT NOT NULL,
+  start  INTEGER NOT NULL,
+  study  INTEGER NOT NULL,     -- minutes
+  rest   INTEGER NOT NULL,
+  rounds INTEGER NOT NULL
+);

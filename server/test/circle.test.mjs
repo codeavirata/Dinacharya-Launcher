@@ -1,7 +1,7 @@
 // Circle on a real SQLite: signing in, joining, what others see, the week's ranking, leaving and deleting.
 import fs from 'node:fs';
 import { handle } from '../src/index.js';
-import { monday, plusDays, realToday, cleanName, contact, standing, rank } from '../src/circle.js';
+import { monday, plusDays, realToday, cleanName, contact, standing, rank, phase, sessionEnd, studied, liveNow } from '../src/circle.js';
 let fails = 0;
 const ok = (what, good) => { console.log((good ? 'PASS ' : 'FAIL ') + what); if (!good) fails++; };
 
@@ -18,6 +18,13 @@ ok('a day off, a paused day and an unfinished today do not count', w.score === 9
 ok('nothing yet is no score', standing({}, '2026-12-24', '2026-12-24', []).score === -1);
 const places = rank([{ name: 'B', score: 80, study: 1 }, { name: 'A', score: 80, study: 5 }, { name: 'C', score: 91 }, { name: 'D', score: -1 }, { name: 'E', score: 10 }]);
 ok('the same score is the same place', places.map(p => p.name + p.rank).join() === 'C1,A2,B2,E4,D0');
+
+const M = 60e3, T = { start: 0, study: 50, rest: 10, rounds: 2 };
+ok('a session goes study, break, study, and is over without a last break', phase(T, -1).on === 'before' && phase(T, 0).on === 'study' && phase(T, 50 * M).on === 'break' && phase(T, 60 * M).on === 'study' && phase(T, 60 * M).since === 60 * M && phase(T, 110 * M).on === 'over' && sessionEnd(T) === 110 * M);
+ok('without a break the rounds follow each other', phase({ ...T, rest: 0 }, 50 * M).on === 'study' && phase({ ...T, rest: 0 }, 50 * M).since === 50 * M);
+ok('only its study counts', studied(T, 0, 110 * M) === 100 && studied(T, 40 * M, 65 * M) === 15 && studied(T, 50 * M, 60 * M) === 0);
+const lv = { state: 'study', since: 0, until: 60 * M };
+ok('live study ends by itself', liveNow(lv, null, 30 * M).minutes === 30 && liveNow(lv, null, 90 * M).on === '' && liveNow(lv, null, 90 * M).minutes === 60 && liveNow({ ...lv, state: 'off' }, null, 30 * M).on === '' && liveNow({ ...lv, state: 'break' }, null, 30 * M).minutes === 0);
 
 const sqlite = await import('node:sqlite');
 const real = new sqlite.DatabaseSync(':memory:');
@@ -79,6 +86,7 @@ r = await post('create', { name: 'Two', pro: true }, asg);
 const c2 = r.circle, code2 = r.code;
 ok('more with Pro', r.ok === true);
 ok('a name with a link is refused', (await post('create', { name: 'see www.x.com', pro: true }, asg)).status === 400);
+const evil0 = await enter('evil', 'Extra');
 const kabir = await enter('kabir', 'Kabir'), nisha = await enter('nisha', 'Nisha'), tara = await enter('tara', 'Tara');
 r = await post('look', { code: ' ' + code.toLowerCase().slice(0, 4) + '-' + code.slice(4) }, kabir);
 ok('a code shows whose circle it is before joining', r.name === 'UPSC 2027 friends' && r.owner === 'Asg' && r.members === 1 && !r.circle);
@@ -130,13 +138,70 @@ ok('and it can be undone', (await post('open', { circle: c1 }, nisha)).people.le
 await post('report', { circle: c1, person: kabirId, why: 'rude' }, nisha);
 ok('a report is kept with the name as it was', real.prepare('SELECT person_name, why, circle_name FROM reports').get().person_name === 'Kabir');
 
+// ---- live study
+const see = async (who, name) => (await post('open', { circle: c1 }, who)).people.find(p => p.name === name);
+r = await post('live', { state: 'study', left: 50 }, asg);
+ok('nobody is shown live without choosing it, and nothing is kept', r.shown === false && (await see(kabir, 'Asg')).live === '' && real.prepare('SELECT COUNT(*) AS n FROM live').get().n === 0);
+await post('share', { circle: c1, score: true, hours: true, live: true }, asg);
+await post('share', { circle: c1, score: true, hours: true }, asg);
+ok('an older app that does not know the switch leaves it alone', (await post('open', { circle: c1 }, asg)).shareLive === true && (await post('open', { circle: c2 }, asg)).shareLive === false);
+await post('live', { state: 'study', left: 50 }, asg);
+now += 20 * M;
+let a1 = await see(kabir, 'Asg');
+ok('then the circle sees who is studying and since when', a1.live === 'study' && a1.secs === 1200 && (await post('state', {}, kabir)).circles[0].studying === 1 && (await post('state', {}, asg)).circles[0].studying === 0);
+await post('live', { state: 'break', left: 10 }, asg);
+now += 5 * M;
+a1 = await see(kabir, 'Asg');
+ok('a break is a break, and the minutes before it are kept', a1.live === 'break' && a1.secs === 300 && real.prepare('SELECT done FROM live').get().done === 20);
+await post('live', { state: 'study', left: 30 }, asg);
+now += 45 * M;
+a1 = await see(kabir, 'Asg');
+ok('it ends at the time that was said, also when the phone is away', a1.live === '' && a1.today >= 50);
+await post('live', { state: 'study', left: 30, ago: 10 }, asg);
+ok('a message that came late counts from when it was meant', (await see(kabir, 'Asg')).secs === 600);
+await post('live', { state: 'off' }, asg);
+ok('finished is finished, with its minutes', (await see(kabir, 'Asg')).live === '' && real.prepare('SELECT done FROM live').get().done === 60);
+await post('live', { state: 'study', left: 9999 }, asg);
+now += 241 * M;
+ok('a forgotten one ends after four hours', (await see(kabir, 'Asg')).live === '');
+await post('live', { state: 'study', left: 60 }, asg);
+await post('share', { circle: c1, score: true, hours: true, paused: true }, asg);
+ok('a pause hides it', (await see(kabir, 'Asg')).live === '');
+await post('share', { circle: c1, score: true, hours: true, paused: false }, asg);
+await post('block', { person: asgId }, nisha);
+ok('and so does a block', !(await see(nisha, 'Asg')) && (await post('state', {}, nisha)).circles[0].studying === 0);
+await post('block', { person: asgId, on: false }, nisha);
+
+ok('a session has sensible lengths', (await post('session', { circle: c1, study: 500, rest: 10, rounds: 2, startIn: 0 }, kabir)).status === 400 && (await post('session', { circle: c1, study: 50, rest: 10, rounds: 2, startIn: 3000 }, kabir)).status === 400 && (await post('session', { circle: c1, study: 50, rest: 10, rounds: 2, startIn: 0 }, evil0)).gone === true);
+await post('session', { circle: c1, study: 50, rest: 10, rounds: 2, startIn: 30 }, kabir);
+r = await post('open', { circle: c1 }, asg);
+ok('a planned session is told with its time and who planned it', r.session.by === 'Kabir' && r.session.startIn === 1800 && r.session.study === 50 && r.session.mine === true && (await post('open', { circle: c1 }, nisha)).session.mine === false);
+ok('there is one at a time, and only its planner or the owner calls it off', (await post('session', { circle: c1, study: 25, rest: 5, rounds: 4, startIn: 0 }, nisha)).status === 400 && (await post('session', { circle: c1, off: true }, nisha)).status === 403);
+ok('it cannot be joined before it begins', (await post('live', { state: 'together', circle: c1 }, asg)).status === 400);
+now += 35 * M;
+await post('live', { state: 'together', circle: c1 }, asg);
+now += 40 * M;
+ok('those who joined study together', (await see(kabir, 'Asg')).live === 'study' && (await see(kabir, 'Asg')).secs === 2400);
+now += 7 * M;
+ok('and have their break together', (await see(kabir, 'Asg')).live === 'break' && (await see(kabir, 'Asg')).secs === 120);
+now += 60 * M;
+ok('until it is over', (await see(kabir, 'Asg')).live === '' && (await post('open', { circle: c1 }, asg)).session === null && (await post('live', { state: 'together', circle: c1 }, asg)).status === 400);
+await post('session', { circle: c1, study: 25, rest: 5, rounds: 1, startIn: 0 }, kabir);
+await post('session', { circle: c1, off: true }, asg);
+ok('the owner can call one off', (await post('open', { circle: c1 }, asg)).session === null);
+await post('share', { circle: c1, score: true, hours: true, live: false }, asg);
+ok('switching it off deletes it', real.prepare('SELECT COUNT(*) AS n FROM live').get().n === 0);
+await post('share', { circle: c1, score: true, hours: true, live: true }, asg);
+await post('live', { state: 'study', left: 60 }, asg);
+await post('session', { circle: c1, study: 25, rest: 5, rounds: 1, startIn: 0 }, asg);
+
 real.prepare('UPDATE circles SET size = 3 WHERE id = ?').run(c1);
 const evil = await enter('evil', 'Extra');
 ok('a full circle takes nobody', /full/.test((await post('join', { code: r.code }, evil)).error));
 await post('leave', { circle: c1 }, asg);
 ok('when the owner leaves, the longest member owns it', real.prepare('SELECT owner FROM circles WHERE id = ?').get(c1).owner === kabirId);
 await post('delete', {}, asg);
-ok('deleting removes the person everywhere', !JSON.stringify(['people', 'sessions', 'members', 'days', 'blocks', 'removed', 'circles'].map(t => real.prepare('SELECT * FROM ' + t).all())).includes(asgId) && (await post('state', {}, asg)).status === 401);
+ok('deleting removes the person everywhere', !JSON.stringify(['people', 'sessions', 'members', 'days', 'blocks', 'removed', 'circles', 'live', 'live_share', 'together'].map(t => real.prepare('SELECT * FROM ' + t).all())).includes(asgId) && (await post('state', {}, asg)).status === 401);
 ok('and an empty circle goes too', (await post('look', { code: code2 }, evil)).status === 400);
 ok('the others are untouched', (await post('open', { circle: c1 }, kabir)).people.length === 2);
 await post('signout', {}, kabir);
@@ -150,11 +215,11 @@ ok('numbers older than three weeks are deleted', real.prepare('SELECT COUNT(*) A
 let five = 0, n = 0;
 const again = await enter('kabir', 'Kabir');
 const evils = ["' OR '1'='1", "'; DROP TABLE people; --", null, 5, [], {}, [['x']], '\u0000', 'a'.repeat(7000), '\ud800', true, -1, 1e999];
-for (const path of ['signin', 'state', 'open', 'days', 'create', 'look', 'join', 'name', 'share', 'leave', 'remove', 'newcode', 'rename', 'report', 'block', 'nothing', '../state', "state'--"])
-  for (const v of evils) for (const b of [{ circle: v, person: v, code: v, name: v, days: v, day: v, why: v, token: v }, { circle: c1, person: v, days: [v, { day: v, score: v }], name: v, day: v }]) { n++; if ((await post(path, b, again)).status >= 500) five++; }
+for (const path of ['signin', 'state', 'open', 'days', 'create', 'look', 'join', 'name', 'share', 'leave', 'remove', 'newcode', 'rename', 'report', 'block', 'live', 'session', 'nothing', '../state', "state'--"])
+  for (const v of evils) for (const b of [{ circle: v, person: v, code: v, name: v, days: v, day: v, why: v, token: v, state: v, left: v, study: v, rest: v, rounds: v, startIn: v }, { circle: c1, person: v, days: [v, { day: v, score: v }], name: v, day: v }]) { n++; if ((await post(path, b, again)).status >= 500) five++; }
 for (const raw of ['', '{', '[]', 'null', '"x"']) { n++; if ((await post('state', null, again, raw)).status >= 500) five++; }
 ok('hostile values never make it fail (' + n + ')', five === 0);
-ok('and every table is still there', real.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table'").get().n === 12);
+ok('and every table is still there', real.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table'").get().n === 15);
 
 let page = await handle(new Request('https://x.test/c/ABCD2345'), env);
 let html = await page.text();

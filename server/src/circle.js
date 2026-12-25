@@ -72,6 +72,48 @@ export function rank(list) {
   return list;
 }
 
+// ---- live study
+
+const MIN = 60e3;
+export const LIVE_MOST = 240;                   // minutes one start is shown at most, so a forgotten one ends by itself
+
+// Where a session is at a time: { on: 'before' | 'study' | 'break' | 'over', since }. There is no break after the last round.
+export function phase(t, now) {
+  if (now < t.start) return { on: 'before', since: t.start };
+  let at = t.start;
+  for (let i = 1; i <= t.rounds; i++) {
+    if (now < at + t.study * MIN) return { on: 'study', since: at };
+    at += t.study * MIN;
+    if (i === t.rounds) break;
+    if (now < at + t.rest * MIN) return { on: 'break', since: at };
+    at += t.rest * MIN;
+  }
+  return { on: 'over', since: at };
+}
+export const sessionEnd = (t) => t.start + (t.rounds * t.study + (t.rounds - 1) * t.rest) * MIN;
+
+// Minutes of study in a session between two times.
+export function studied(t, from, to) {
+  let sum = 0;
+  for (let i = 0; i < t.rounds; i++) {
+    const a = t.start + i * (t.study + t.rest) * MIN;
+    sum += Math.max(0, Math.min(to, a + t.study * MIN) - Math.max(from, a));
+  }
+  return Math.floor(sum / MIN);
+}
+
+// What a row of live study says now: { on: 'study' | 'break' | '', since, minutes } where minutes are those of the present stretch.
+export function liveNow(l, t, now) {
+  const end = Math.min(now, l.until);
+  if (l.state === 'together' && t) {
+    const p = now < l.until ? phase(t, now) : { on: 'over' };
+    const on = p.on === 'study' || p.on === 'break' ? p.on : '';
+    return { on, since: Math.max(p.since || 0, l.since), minutes: studied(t, l.since, end) };
+  }
+  const study = l.state === 'study' || l.state === 'together';   // a session that was called off: the person goes on by themselves
+  return { on: now >= l.until ? '' : study ? 'study' : l.state === 'break' ? 'break' : '', since: l.since, minutes: study ? Math.max(0, Math.floor((end - l.since) / MIN)) : 0 };
+}
+
 // ---- Google
 
 // Whose token this is: { sub }, or { why } when it is refused. The token must have been made for this app (its audience starts with our Google Cloud
@@ -158,20 +200,31 @@ export async function circle(path, b, req, env, now) {
     const week = monday(today), before = plusDays(week, -7);
     const people = await all(db.prepare('SELECT p.id, p.name, m.score AS s, m.hours AS h, m.paused, m.joined FROM members m JOIN people p ON p.id = m.person WHERE m.circle = ?1 AND NOT EXISTS (SELECT 1 FROM blocks x WHERE (x.person = ?2 AND x.other = p.id) OR (x.person = p.id AND x.other = ?2))').bind(c.id, me.id));
     const rows = await all(db.prepare('SELECT d.person, d.day, d.score, d.plan, d.focus, d.study FROM days d JOIN members m ON m.person = d.person WHERE m.circle = ? AND d.day >= ? AND d.day <= ?').bind(c.id, before, today));
-    const by = {};
+    const by = {}, lives = {};
     for (const r of rows) (by[r.person] = by[r.person] || {})[r.day] = r;
+    for (const l of await all(db.prepare('SELECT s.person AS who, l.state, l.since, l.until, l.day, l.done, t.start, t.study, t.rest, t.rounds FROM live_share s LEFT JOIN live l ON l.person = s.person LEFT JOIN together t ON t.circle = l.circle WHERE s.circle = ?').bind(c.id))) lives[l.who] = l;
     return rank(people.map(p => {
       const got = by[p.id] || {}, off = list(p.paused);
       const w = standing(got, p.joined > week ? p.joined : week, today, off);
-      const o = { id: p.id, name: p.name, me: p.id === me.id, owner: p.id === c.owner, score: -1, plan: -1, focus: -1, study: -1, up: 0, shares: !!p.s, paused: off.includes(today) };
+      const o = { id: p.id, name: p.name, me: p.id === me.id, owner: p.id === c.owner, score: -1, plan: -1, focus: -1, study: -1, up: 0, shares: !!p.s, paused: off.includes(today), live: '', secs: 0, today: 0 };
       if (p.s) {
         Object.assign(o, { score: w.score, plan: w.plan, focus: w.focus });
         if (p.joined <= before) { const l = standing(got, before, plusDays(week, -1), off); if (l.score >= 0 && w.score >= 0) o.up = w.score - l.score; }
       }
       if (p.h) o.study = w.study;
+      if (p.h && !o.paused && got[today]) o.today = got[today].study;
+      const l = lives[p.id];
+      if (l && l.state && !o.paused) {
+        const n = liveNow(l, l.start ? l : null, now);
+        o.live = n.on;
+        o.secs = n.on ? Math.max(0, Math.round((now - n.since) / 1000)) : 0;
+        o.today = Math.max(o.today, (l.day === today ? l.done : 0) + (n.on || l.day === today ? n.minutes : 0));
+      }
       return o;
     }));
   };
+
+  const sharesLive = async (id) => !!(await one(db.prepare('SELECT 1 AS x FROM live_share WHERE circle = ? AND person = ?').bind(id, me.id)));
 
   if (path === 'state') {   // the list of circles, and what this person shares in each
     const out = [];
@@ -179,7 +232,7 @@ export async function circle(path, b, req, env, now) {
       const t = await table(c), own = t.find(p => p.me);
       const ahead = own && own.rank > 1 ? t.filter(p => p.rank > 0 && p.score > own.score).pop() : null;
       out.push({ id: c.id, name: c.name, members: t.length, owner: c.owner === me.id, rank: own ? own.rank : 0, score: own ? own.score : -1,
-        ahead: ahead ? ahead.name : '', behind: ahead ? ahead.score - own.score : 0, shareScore: !!c.s, shareHours: !!c.h, paused: list(c.paused).includes(today) });
+        ahead: ahead ? ahead.name : '', behind: ahead ? ahead.score - own.score : 0, shareScore: !!c.s, shareHours: !!c.h, shareLive: await sharesLive(c.id), studying: t.filter(p => !p.me && p.live === 'study').length, paused: list(c.paused).includes(today) });
     }
     const blocked = await all(db.prepare('SELECT p.id, p.name FROM blocks x JOIN people p ON p.id = x.other WHERE x.person = ? ORDER BY p.name').bind(me.id));
     return json({ ok: true, id: me.id, name: me.name, circles: out, blocked });
@@ -188,7 +241,9 @@ export async function circle(path, b, req, env, now) {
   if (path === 'open') {
     const c = await mine();
     if (!c) return bad(GONE, 404, { gone: true });
-    return json({ ok: true, id: c.id, name: c.name, code: c.code, size: c.size, owner: c.owner === me.id, ends: plusDays(monday(today), 6),
+    const t = await one(db.prepare('SELECT t.person, t.start, t.study, t.rest, t.rounds, p.name FROM together t JOIN people p ON p.id = t.person WHERE t.circle = ?').bind(c.id));
+    const session = t && now < sessionEnd(t) ? { by: t.name, startIn: Math.round((t.start - now) / 1000), study: t.study, rest: t.rest, rounds: t.rounds, mine: t.person === me.id || c.owner === me.id } : null;
+    return json({ ok: true, shareLive: await sharesLive(c.id), session, id: c.id, name: c.name, code: c.code, size: c.size, owner: c.owner === me.id, ends: plusDays(monday(today), 6),
       shareScore: !!c.s, shareHours: !!c.h, paused: list(c.paused).includes(today), people: await table(c) });
   }
 
@@ -207,6 +262,34 @@ export async function circle(path, b, req, env, now) {
     }
     await db.prepare('DELETE FROM days WHERE day < ?').bind(plusDays(text(now), -KEEP_DAYS)).run();
     return json({ ok: true, kept });
+  }
+
+  if (path === 'live') {   // the phone says: studying for so many minutes more, on a break, following the session of a circle, or finished
+    const state = ['study', 'break', 'together', 'off'].includes(b.state) ? b.state : null;
+    if (!state) return bad('bad request');
+    const any = await one(db.prepare('SELECT 1 AS x FROM live_share WHERE person = ? LIMIT 1').bind(me.id));
+    if (!any && state !== 'off') return json({ ok: true, shown: false });   // nobody may see it: nothing is kept
+    const old = await one(db.prepare('SELECT l.state, l.since, l.until, l.day, l.done, t.start, t.study, t.rest, t.rounds FROM live l LEFT JOIN together t ON t.circle = l.circle WHERE l.person = ?').bind(me.id));
+    let done = 0;
+    if (old) done = (old.day === today ? old.done : 0) + (old.day === today || now - old.since < 86400e3 ? liveNow(old, old.start ? old : null, now).minutes : 0);
+    let until = now, circleId = '', since = now;
+    if (state === 'together') {
+      const c = await mine();
+      if (!c) return bad(GONE, 404, { gone: true });
+      const t = await one(db.prepare('SELECT start, study, rest, rounds FROM together WHERE circle = ?').bind(c.id));
+      if (!t || now >= sessionEnd(t)) return bad('This session is over.');
+      if (now < t.start) return bad('This session has not begun yet.');
+      circleId = c.id; until = sessionEnd(t);
+    } else if (state !== 'off') {
+      const left = Number.isInteger(b.left) ? Math.min(Math.max(b.left, 1), state === 'break' ? 60 : LIVE_MOST) : 30;
+      const ago = Number.isInteger(b.ago) ? Math.min(Math.max(b.ago, 0), LIVE_MOST) : 0;   // a message that could not be sent at once
+      until = now + left * MIN; since = Math.max(now - ago * MIN, old ? Math.min(now, old.until > now ? now : Math.max(old.until, old.since)) : 0);
+    }
+    await db.prepare('INSERT INTO live (person, state, circle, since, until, day, done) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(person) DO UPDATE SET state = excluded.state, circle = excluded.circle, since = excluded.since, until = excluded.until, day = excluded.day, done = excluded.done')
+      .bind(me.id, state, circleId, since, until, today, Math.min(1440, done)).run();
+    await db.prepare('DELETE FROM live WHERE until < ?').bind(now - 2 * 86400e3).run();
+    await db.prepare('DELETE FROM together WHERE start < ?').bind(now - 2 * 86400e3).run();
+    return json({ ok: true, shown: state !== 'off' });
   }
 
   const count = async () => (await one(db.prepare('SELECT COUNT(*) AS n FROM members WHERE person = ?').bind(me.id))).n;
@@ -263,17 +346,21 @@ export async function circle(path, b, req, env, now) {
     if (!on || (!on.s && !on.h)) await db.prepare('DELETE FROM days WHERE person = ?').bind(me.id).run();
     else if (!on.s) await db.prepare('UPDATE days SET score = -1, plan = -1, focus = -1 WHERE person = ?').bind(me.id).run();
     else if (!on.h) await db.prepare('UPDATE days SET study = 0 WHERE person = ?').bind(me.id).run();
+    if (!(await one(db.prepare('SELECT 1 AS x FROM live_share WHERE person = ? LIMIT 1').bind(me.id)))) await db.prepare('DELETE FROM live WHERE person = ?').bind(me.id).run();
   };
   // Leaves a circle: the oldest member takes it over from an owner who goes, and an empty circle is deleted.
   const leave = async (id, person) => {
     await db.prepare('DELETE FROM members WHERE circle = ? AND person = ?').bind(id, person).run();
+    await db.prepare('DELETE FROM live_share WHERE circle = ? AND person = ?').bind(id, person).run();
+    await db.prepare('DELETE FROM together WHERE circle = ? AND person = ?').bind(id, person).run();
     const next = await one(db.prepare('SELECT person FROM members WHERE circle = ? ORDER BY joined, rowid LIMIT 1').bind(id));
     if (next) { await db.prepare('UPDATE circles SET owner = ? WHERE id = ? AND owner = ?').bind(next.person, id, person).run(); return; }
     await db.prepare('DELETE FROM removed WHERE circle = ?').bind(id).run();
+    await db.prepare('DELETE FROM together WHERE circle = ?').bind(id).run();
     await db.prepare('DELETE FROM circles WHERE id = ?').bind(id).run();
   };
 
-  if (path === 'share' || path === 'leave' || path === 'remove' || path === 'newcode' || path === 'rename' || path === 'report') {
+  if (path === 'share' || path === 'leave' || path === 'remove' || path === 'newcode' || path === 'rename' || path === 'report' || path === 'session') {
     const c = await mine();
     if (!c) return bad(GONE, 404, { gone: true });
     const owner = c.owner === me.id;
@@ -282,7 +369,24 @@ export async function circle(path, b, req, env, now) {
       const off = list(c.paused).filter(d => d !== today && d >= plusDays(today, -14));
       if (b.paused === true) off.push(today);
       await db.prepare('UPDATE members SET score = ?, hours = ?, paused = ? WHERE circle = ? AND person = ?').bind(b.score === false ? 0 : 1, b.hours === false ? 0 : 1, off.join(','), c.id, me.id).run();
+      if (b.live === true) await db.prepare('INSERT OR IGNORE INTO live_share (circle, person) VALUES (?, ?)').bind(c.id, me.id).run();
+      if (b.live === false) await db.prepare('DELETE FROM live_share WHERE circle = ? AND person = ?').bind(c.id, me.id).run();
       await tidy();
+      return json({ ok: true });
+    }
+    if (path === 'session') {   // studying together: rounds of study with breaks, now or within a day. One at a time in a circle.
+      const t = await one(db.prepare('SELECT person, start, study, rest, rounds FROM together WHERE circle = ?').bind(c.id));
+      const running = t && now < sessionEnd(t), may = t && (t.person === me.id || owner);
+      if (b.off === true) {
+        if (t && !may) return bad('Only the person who planned it, or the owner, can call it off.', 403);
+        await db.prepare('DELETE FROM together WHERE circle = ?').bind(c.id).run();
+        return json({ ok: true });
+      }
+      const within = (v, a, z) => Number.isInteger(v) && v >= a && v <= z;
+      if (!within(b.study, 5, 180) || !within(b.rest, 0, 60) || !within(b.rounds, 1, 8) || !within(b.startIn, 0, 1440)) return bad('bad request');
+      if (running) return bad('A session is already planned in this circle.');
+      await db.prepare('INSERT INTO together (circle, person, start, study, rest, rounds) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(circle) DO UPDATE SET person = excluded.person, start = excluded.start, study = excluded.study, rest = excluded.rest, rounds = excluded.rounds')
+        .bind(c.id, me.id, now + b.startIn * MIN, b.study, b.rest, b.rounds).run();
       return json({ ok: true });
     }
     if (path === 'leave') {
@@ -302,6 +406,8 @@ export async function circle(path, b, req, env, now) {
       if (typeof b.person !== 'string' || b.person === me.id) return bad('bad request');
       await db.prepare('INSERT OR IGNORE INTO removed (circle, person) SELECT circle, person FROM members WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
       await db.prepare('DELETE FROM members WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
+      await db.prepare('DELETE FROM live_share WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
+      await db.prepare('DELETE FROM together WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
       return json({ ok: true });
     }
     if (path === 'rename') {
@@ -335,6 +441,7 @@ export async function circle(path, b, req, env, now) {
   if (path === 'delete') {   // everything about this person goes; a report they made stays without their id until it is old
     for (const c of await all(db.prepare('SELECT circle FROM members WHERE person = ?').bind(me.id))) await leave(c.circle, me.id);
     await db.prepare('DELETE FROM days WHERE person = ?').bind(me.id).run();
+    await db.prepare('DELETE FROM live WHERE person = ?').bind(me.id).run();
     await db.prepare('DELETE FROM blocks WHERE person = ?1 OR other = ?1').bind(me.id).run();
     await db.prepare('DELETE FROM removed WHERE person = ?').bind(me.id).run();
     await db.prepare('UPDATE reports SET by = ? WHERE by = ?').bind('', me.id).run();
