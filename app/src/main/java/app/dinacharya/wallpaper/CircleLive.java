@@ -96,6 +96,24 @@ final class CircleLive {
         turnAt(c, t.next(System.currentTimeMillis()));
     }
 
+    /**
+     * The page of the circle was read again while this person is in its session: the clock and the bells follow what the server says now. A session
+     * that was called off, or is over, leaves the person studying alone until the time it would have ended.
+     */
+    static void follow(Context c, String circle, LiveTimer t) {
+        if (!circle.equals(session(c))) return;
+        if (t == null) {
+            study(c, until(c), false);
+            tell(c);
+            return;
+        }
+        LiveTimer mine = timer(c);
+        if (Math.abs(mine.start - t.start) < 5000 && mine.study == t.study && mine.rest == t.rest && mine.rounds == t.rounds) return;
+        p(c).edit().putLong("tg_start", t.start).putInt("tg_study", t.study).putInt("tg_rest", t.rest).putInt("tg_rounds", t.rounds).putLong("lv_until", t.end()).apply();
+        turnAt(c, t.next(System.currentTimeMillis()));
+        note(c);
+    }
+
     static LiveTimer timer(Context c) {
         SharedPreferences s = p(c);
         return new LiveTimer(s.getLong("tg_start", 0), s.getInt("tg_study", 50), s.getInt("tg_rest", 10), s.getInt("tg_rounds", 1));

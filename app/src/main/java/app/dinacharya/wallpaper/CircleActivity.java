@@ -111,6 +111,8 @@ public class CircleActivity extends LangActivity {
             if (r.ok) {
                 data = r;
                 readAt = System.currentTimeMillis();
+                CircleClient.Session s = CircleClient.session(r, readAt);
+                CircleLive.follow(this, id, s == null ? null : s.timer);
                 note.setText("");
                 show();
             } else if (r.gone || r.signedOut) {
