@@ -1270,7 +1270,7 @@ final class HomePage extends Page {
         LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.PEOPLE, 2), live ? CircleClient.friends(c.studying) : CirclePage.status(c),
                 c.name + " \u00B7 " + Lang.tr(live ? CirclePage.status(c) : CircleClient.members(c.members)), Kit.chevron(a));
         CircleKit.asTyped(((LinearLayout) row.getChildAt(1)).getChildAt(1));
-        row.setOnClickListener(v -> a.startActivity(new android.content.Intent(a, CircleActivity.class).putExtra(CircleActivity.EXTRA_ID, c.id).putExtra(CircleActivity.EXTRA_LIVE, live)));
+        row.setOnClickListener(v -> a.startActivity(new android.content.Intent(a, CircleActivity.class).putExtra(CircleScreen.EXTRA_ID, c.id)));
         list.addView(row, Ui.wide(a, 0));
         Kit.dressRows(list);
         circleBox.addView(list, Ui.wide(a, 12));

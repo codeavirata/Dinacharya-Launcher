@@ -54,6 +54,7 @@ final class CircleStore {
         CircleLive.stop(c);
         p(c).edit().clear().apply();
         CircleJob.schedule(c);
+        CircleAlerts.evening(c);
     }
 
     /** The circles as they were last known; empty when signed out. */
@@ -118,7 +119,7 @@ final class CircleStore {
         boolean seen = false;
         for (CircleClient.Circle x : mine) seen |= (x.shareScore || x.shareHours) && !x.paused;
         if (seen) {
-            CircleClient.Answer r = api.call("days", "days", days(c));
+            CircleClient.Answer r = send(api, c);
             if (r.signedOut || r.network) {
                 if (r.signedOut) forget(c);
                 return r;
@@ -129,16 +130,64 @@ final class CircleStore {
             p(c).edit().putString("state", s.text).putString("name", s.str("name")).putLong("sent", System.currentTimeMillis()).apply();
             boolean now = false;   // the first time after joining: the numbers of today go at once
             for (CircleClient.Circle x : circles(c)) now |= (x.shareScore || x.shareHours) && !x.paused;
-            if (now && !seen && api.call("days", "days", days(c)).ok) {
+            if (now && !seen && send(api, c).ok) {
                 CircleClient.Answer t = api.call("state");
                 if (t.ok) {
                     p(c).edit().putString("state", t.text).apply();
+                    after(c, api);
                     return t;
                 }
             }
         }
+        if (s.ok) after(c, api);
         if (s.signedOut) forget(c);
         return s;
+    }
+
+    private static void after(Context c, CircleClient api) {
+        CircleTasks.carry(c, api);
+        CircleAlerts.news(c);
+    }
+
+    /** The numbers of the last days, the hours of the coming ones and the days in a row. The server keeps only what is shared in some circle. */
+    private static CircleClient.Answer send(CircleClient api, Context c) {
+        List<CircleClient.Day> days = days(c);
+        List<Integer> before = new ArrayList<>();
+        HistoryStore h = Store.history(c);
+        LocalDate today = LocalDate.parse(today(c));
+        for (int i = 1; i <= 400; i++) {
+            String d = today.minusDays(i).toString();
+            DayReport r = h.hasReport(d) ? h.loadReport(d) : null;
+            if (r == null) break;
+            before.add(r.score);
+            if (r.score >= 0 && r.score < CircleRules.RUN_SCORE) break;
+        }
+        return api.call("days", "days", days, "run", CircleRules.run(days.isEmpty() ? -1 : days.get(days.size() - 1).score, before), "plans", plans(c, today));
+    }
+
+    /** When there is study in the next days: hours, and nothing else. */
+    private static List<java.util.Map<String, Object>> plans(Context c, LocalDate today) {
+        List<java.util.Map<String, Object>> out = new ArrayList<>();
+        if (!Modes.schedules(c)) return out;
+        Routine base = Store.load(c);
+        Overrides ov = Store.overrides(c, base);
+        for (int i = 0; i < 8; i++) {
+            LocalDate d = today.plusDays(i);
+            Plan.DayPlan p = Plan.plan(base, ov, d, Store.zone());
+            java.util.Map<String, Object> m = new java.util.LinkedHashMap<>();
+            m.put("day", d.toString());
+            m.put("spans", CircleRules.spans(p.sc.slots));
+            out.add(m);
+        }
+        return out;
+    }
+
+    /** One day, with when it began and which study slots were kept. */
+    private static CircleClient.Day day(DayReport r) {
+        CircleClient.Day d = CircleClient.Day.of(r);
+        d.first = CircleRules.first(r, Store.zone());
+        d.slots = CircleRules.slots(r, Store.zone());
+        return d;
     }
 
     /** The last days: the saved reports, and today as far as it has come. While Minimalist only is used, days without a report do not count. */
@@ -150,10 +199,10 @@ final class CircleStore {
         for (int i = DAYS_BACK; i >= 1; i--) {
             String d = today.minusDays(i).toString();
             DayReport r = h.hasReport(d) ? h.loadReport(d) : null;
-            if (r != null) out.add(CircleClient.Day.of(r));
+            if (r != null) out.add(day(r));
             else if (!routine) out.add(CircleClient.Day.off(d));
         }
-        if (routine) out.add(CircleClient.Day.of(DayCloser.today(c)));
+        if (routine) out.add(day(DayCloser.today(c)));
         else out.add(CircleClient.Day.off(today.toString()));
         return out;
     }
@@ -178,9 +227,9 @@ final class CircleStore {
         }, "circle-sync").start();
     }
 
-    /** Sends the day's numbers a few times a day while the app is not open, and soon after a day has ended. */
+    /** Sends the day's numbers and reads the circles about once an hour while the app is not open, and soon after a day has ended. */
     public static class CircleJob extends JobService {
-        private static final int EVERY_ID = 4200, SOON_ID = 4201;
+        private static final int EVERY_ID = 4202, SOON_ID = 4201;   // 4200 was the same every four hours
 
         static void schedule(Context context) {
             try {
@@ -192,7 +241,7 @@ final class CircleStore {
                     js.cancel(SOON_ID);
                 } else if (js.getPendingJob(EVERY_ID) == null) {
                     js.schedule(new JobInfo.Builder(EVERY_ID, new ComponentName(c, CircleJob.class)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                            .setRequiresBatteryNotLow(true).setPersisted(true).setPeriodic(4 * 3600000L).build());
+                            .setRequiresBatteryNotLow(true).setPersisted(true).setPeriodic(3600000L).build());
                 }
             } catch (RuntimeException e) {
                 CrashLog.note(context, "circle schedule", e);

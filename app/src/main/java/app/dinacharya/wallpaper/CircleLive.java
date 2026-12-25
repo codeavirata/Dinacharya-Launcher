@@ -41,9 +41,13 @@ final class CircleLive {
         return p(c).getLong("lv_until", 0);
     }
 
-    /** The circle whose session this person is in, or "". */
-    static String session(Context c) {
-        return now(c) == TOGETHER ? p(c).getString("lv_circle", "") : "";
+    /** The room this person is in, or "". */
+    static String room(Context c) {
+        return now(c) == TOGETHER ? p(c).getString("lv_room", "") : "";
+    }
+
+    static long from(Context c) {
+        return p(c).getLong("lv_from", 0);
     }
 
     static boolean auto(Context c) {
@@ -90,18 +94,19 @@ final class CircleLive {
         set(c, NONE, 0, false, "");
     }
 
-    static void together(Context c, String circle, LiveTimer t) {
-        p(c).edit().putLong("tg_start", t.start).putInt("tg_study", t.study).putInt("tg_rest", t.rest).putInt("tg_rounds", t.rounds).apply();
+    /** Goes into a room of a circle that is open now. */
+    static void together(Context c, String circle, String room, LiveTimer t) {
+        p(c).edit().putString("lv_room", room).putLong("tg_start", t.start).putInt("tg_study", t.study).putInt("tg_rest", t.rest).putInt("tg_rounds", t.rounds).apply();
         set(c, TOGETHER, t.end(), false, circle);
         turnAt(c, t.next(System.currentTimeMillis()));
     }
 
     /**
-     * The page of the circle was read again while this person is in its session: the clock and the bells follow what the server says now. A session
-     * that was called off, or is over, leaves the person studying alone until the time it would have ended.
+     * The rooms were read again while this person is in one: the clock and the bells follow what the server says now. A room
+     * that was closed, or is over, leaves the person studying alone until the time it would have ended.
      */
-    static void follow(Context c, String circle, LiveTimer t) {
-        if (!circle.equals(session(c))) return;
+    static void follow(Context c, String room, LiveTimer t) {
+        if (room.isEmpty() || !room.equals(room(c))) return;
         if (t == null) {
             study(c, until(c), false);
             tell(c);
@@ -174,7 +179,7 @@ final class CircleLive {
         long now = System.currentTimeMillis(), from = s.getLong("lv_from", now);
         int is = now(c);
         CircleClient.Answer r;
-        if (is == TOGETHER) r = api.call("live", "state", "together", "circle", s.getString("lv_circle", ""));
+        if (is == TOGETHER) r = api.call("live", "state", "together", "room", s.getString("lv_room", ""));
         else if (is == NONE) r = api.call("live", "state", "off");
         else r = api.call("live", "state", is == STUDY ? "study" : "break", "left", LiveTimer.minutesLeft(until(c), now), "ago", (int) Math.max(0, Math.min(240, (now - from) / MIN)));
         // what was refused is not sent again; only a server that was not reached is asked once more
@@ -194,7 +199,7 @@ final class CircleLive {
     private static PendingIntent open(Context c, String circle) {
         Intent i = new Intent(c, circle.isEmpty() ? MainActivity.class : CircleActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         if (circle.isEmpty()) i.putExtra(MainActivity.EXTRA_OPEN, "circle");
-        else i.putExtra(CircleActivity.EXTRA_ID, circle).putExtra(CircleActivity.EXTRA_LIVE, true);
+        else i.putExtra(CircleScreen.EXTRA_ID, circle);
         return PendingIntent.getActivity(c, NOTE_NOW, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
@@ -254,9 +259,13 @@ final class CircleLive {
     // ------------------------------------------------------------------ the turns of a session
 
     private static void wake(Context c, String what, long at, Intent i) {
+        wake(c, what, what.hashCode(), at, i);
+    }
+
+    private static void wake(Context c, String what, int code, long at, Intent i) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         if (am == null) return;
-        PendingIntent pi = PendingIntent.getBroadcast(c, what.hashCode(), i.setAction(what), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent pi = PendingIntent.getBroadcast(c, code, i.setAction(what), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (at <= 0) am.cancel(pi);
         else if (AlarmScheduler.exactAllowed(c)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
         else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
@@ -270,14 +279,9 @@ final class CircleLive {
         }
     }
 
-    /** A reminder at the start of a planned session. */
-    static void remind(Context c, String circle, String name, long at) {
-        wake(c, REMIND, at, new Intent(c, Buttons.class).putExtra("circle", circle).putExtra("name", name));
-        p(c).edit().putString("rm_circle", circle).putLong("rm_at", at).apply();
-    }
-
-    static boolean reminded(Context c, String circle, long at) {
-        return circle.equals(p(c).getString("rm_circle", "")) && Math.abs(p(c).getLong("rm_at", 0) - at) < 2 * MIN;
+    /** A reminder when a room opens; 0 takes it away. Each room has its own. */
+    static void remind(Context c, String circle, String room, String name, long at) {
+        wake(c, REMIND, room.hashCode(), at, new Intent(c, Buttons.class).putExtra("circle", circle).putExtra("name", name));
     }
 
     /** The buttons of the notification, and the moments a session turns from study to break and back. */
@@ -290,7 +294,7 @@ final class CircleLive {
                 if (!CircleStore.signedIn(c)) return;
                 if (REMIND.equals(what)) {
                     String circle = intent.getStringExtra("circle"), name = intent.getStringExtra("name");
-                    bell(c, "Study together begins now", name == null ? "" : name, circle == null ? "" : circle);
+                    bell(c, "The room is open now", name == null ? "" : name, circle == null ? "" : circle);
                 } else if (TURN.equals(what)) {
                     if (p(c).getInt("lv_state", NONE) != TOGETHER) return;
                     LiveTimer t = timer(c);
@@ -298,7 +302,7 @@ final class CircleLive {
                     int at = t.phase(now);
                     String circle = p(c).getString("lv_circle", "");
                     if (at == LiveTimer.OVER) {
-                        bell(c, "The session is over", Lang.tr("Well done. You studied together."), circle);
+                        bell(c, "The room is closed", Lang.tr("Well done. You studied together."), circle);
                         note(c);
                     } else {
                         bell(c, at == LiveTimer.BREAK ? "Time for a break" : "Back to study", Lang.tr("Round " + t.round(now) + " of " + t.rounds), circle);
