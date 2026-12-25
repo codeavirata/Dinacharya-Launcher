@@ -69,6 +69,7 @@ final class SlotActions {
         AlarmScheduler.reschedule(c);
         DayCloser.schedule(c);
         Quiet.refresh(c);   // a break, a late start or a changed slot can change how quiet the phone should be
+        CircleLive.slotChanged(c);
     }
 
     /** "Start now": the slot goes ahead as planned. */

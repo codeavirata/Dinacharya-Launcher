@@ -48,7 +48,9 @@ public final class CircleClient {
     public static final class Circle {
         public String id, name, ahead;
         public int members, rank, score, behind;
-        public boolean owner, shareScore, shareHours, paused;
+        /** How many others are studying live now, when the list was read. */
+        public int studying;
+        public boolean owner, shareScore, shareHours, shareLive, paused;
     }
 
     /** One person in a circle. */
@@ -57,6 +59,9 @@ public final class CircleClient {
         public boolean me, owner, shares, paused;
         /** Place in the week, or 0 without a score; the average score, plan and focus, or -1; minutes of study, or -1 when not shared; the change from last week. */
         public int rank, score, plan, focus, study, up;
+        /** Live study: "study", "break" or "", for how many seconds, and the minutes of study today. */
+        public String live = "";
+        public int secs, today;
     }
 
     /** The numbers of one day, as they are sent. */
@@ -185,6 +190,8 @@ public final class CircleClient {
             c.owner = Boolean.TRUE.equals(m.get("owner"));
             c.shareScore = Boolean.TRUE.equals(m.get("shareScore"));
             c.shareHours = Boolean.TRUE.equals(m.get("shareHours"));
+            c.shareLive = Boolean.TRUE.equals(m.get("shareLive"));
+            c.studying = (int) MiniJson.num(m, "studying", 0);
             c.paused = Boolean.TRUE.equals(m.get("paused"));
             if (!c.id.isEmpty()) out.add(c);
         }
@@ -208,12 +215,54 @@ public final class CircleClient {
             p.focus = (int) MiniJson.num(m, "focus", -1);
             p.study = (int) MiniJson.num(m, "study", -1);
             p.up = (int) MiniJson.num(m, "up", 0);
+            p.live = str(m, "live");
+            p.secs = (int) MiniJson.num(m, "secs", 0);
+            p.today = (int) MiniJson.num(m, "today", 0);
             out.add(p);
         }
         return out;
     }
 
+    /** A session a circle studies together. */
+    public static final class Session {
+        public String by;
+        public boolean mine;
+        public LiveTimer timer;
+    }
+
+    /** The session in an "open" answer, or null. The server says in how many seconds it begins, so a phone whose clock is wrong is right here too. */
+    @SuppressWarnings("unchecked")
+    public static Session session(Answer a, long now) {
+        Object o = a.data.get("session");
+        if (!(o instanceof Map)) return null;
+        Map<String, Object> m = (Map<String, Object>) o;
+        Session s = new Session();
+        s.by = str(m, "by");
+        s.mine = Boolean.TRUE.equals(m.get("mine"));
+        s.timer = new LiveTimer(now + (long) MiniJson.num(m, "startIn", 0) * 1000L, (int) MiniJson.num(m, "study", 50), (int) MiniJson.num(m, "rest", 10), (int) MiniJson.num(m, "rounds", 1));
+        return s.timer.phase(now) == LiveTimer.OVER ? null : s;
+    }
+
+    /** The people of a circle as the live page shows them: studying first, the longest on top, then breaks, then the rest by their study today. */
+    public static List<Person> byLive(List<Person> people) {
+        List<Person> out = new ArrayList<>(people);
+        out.sort((a, b) -> {
+            int x = order(a), y = order(b);
+            if (x != y) return x - y;
+            return x < 2 ? b.secs - a.secs : b.today - a.today;
+        });
+        return out;
+    }
+
+    private static int order(Person p) {
+        return "study".equals(p.live) ? 0 : "break".equals(p.live) ? 1 : 2;
+    }
+
     // ------------------------------------------------------------------ words
+
+    public static String friends(int n) {
+        return n == 1 ? "1 friend is studying now" : n + " friends are studying now";
+    }
 
     /** "You are 2nd this week"; the languages have a sentence of their own for each form. */
     public static String place(int rank) {

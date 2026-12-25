@@ -1,0 +1,301 @@
+package app.dinacharya.wallpaper;
+
+import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+
+import java.time.Instant;
+
+/**
+ * Live study on this phone: what this person is doing now (studying, on a break, in a session with the circle), the notification that shows it, and
+ * telling the server. It is told how long it will last, so the phone need not stay awake or send anything in between: it ends by itself.
+ * Nothing starts, and nothing is sent, unless "Studying now" is switched on in a circle.
+ */
+final class CircleLive {
+    static final int NONE = 0, STUDY = 1, BREAK = 2, TOGETHER = 3;
+    static final int BREAK_MIN = 30;
+    private static final long MIN = 60000L;
+    private static final String CH_NOW = "circle_now", CH_BELL = "circle_bell";
+    private static final int NOTE_NOW = 4301, NOTE_BELL = 4302;
+    private static final String REST = "rest", BACK = "back", FINISH = "finish", TURN = "turn", REMIND = "remind";
+
+    private CircleLive() {
+    }
+
+    private static SharedPreferences p(Context c) {
+        return c.getSharedPreferences("circle", Context.MODE_PRIVATE);
+    }
+
+    /** What is going on now; it is over when its time has passed. */
+    static int now(Context c) {
+        return p(c).getLong("lv_until", 0) > System.currentTimeMillis() ? p(c).getInt("lv_state", NONE) : NONE;
+    }
+
+    static long until(Context c) {
+        return p(c).getLong("lv_until", 0);
+    }
+
+    /** The circle whose session this person is in, or "". */
+    static String session(Context c) {
+        return now(c) == TOGETHER ? p(c).getString("lv_circle", "") : "";
+    }
+
+    static boolean auto(Context c) {
+        return p(c).getBoolean("lv_auto_on", false);
+    }
+
+    static void setAuto(Context c, boolean on) {
+        p(c).edit().putBoolean("lv_auto_on", on).apply();
+    }
+
+    /** Whether any circle may see it. */
+    static boolean shown(Context c) {
+        for (CircleClient.Circle x : CircleStore.circles(c)) if (x.shareLive) return true;
+        return false;
+    }
+
+    // ------------------------------------------------------------------ what happens
+
+    private static void set(Context c, int state, long until, boolean auto, String circle) {
+        p(c).edit().putInt("lv_state", state).putLong("lv_from", System.currentTimeMillis()).putLong("lv_until", until).putBoolean("lv_auto", auto)
+                .putString("lv_circle", circle).putBoolean("lv_sent", false).apply();
+        if (state != TOGETHER) turnAt(c, 0);
+        note(c);
+    }
+
+    static void study(Context c, long until, boolean auto) {
+        set(c, STUDY, Math.min(until, System.currentTimeMillis() + 240 * MIN), auto, "");
+    }
+
+    /** A break of at most half an hour. When the study would go on until later, coming back goes on until then. */
+    static void rest(Context c) {
+        long goal = until(c);
+        boolean auto = p(c).getBoolean("lv_auto", false);
+        set(c, BREAK, System.currentTimeMillis() + BREAK_MIN * MIN, auto, "");
+        p(c).edit().putLong("lv_goal", goal).apply();
+    }
+
+    static void back(Context c) {
+        long now = System.currentTimeMillis(), goal = p(c).getLong("lv_goal", 0);
+        study(c, goal - now > 5 * MIN ? goal : now + 50 * MIN, p(c).getBoolean("lv_auto", false));
+    }
+
+    static void finish(Context c) {
+        set(c, NONE, 0, false, "");
+    }
+
+    static void together(Context c, String circle, LiveTimer t) {
+        p(c).edit().putLong("tg_start", t.start).putInt("tg_study", t.study).putInt("tg_rest", t.rest).putInt("tg_rounds", t.rounds).apply();
+        set(c, TOGETHER, t.end(), false, circle);
+        turnAt(c, t.next(System.currentTimeMillis()));
+    }
+
+    static LiveTimer timer(Context c) {
+        SharedPreferences s = p(c);
+        return new LiveTimer(s.getLong("tg_start", 0), s.getInt("tg_study", 50), s.getInt("tg_rest", 10), s.getInt("tg_rounds", 1));
+    }
+
+    /**
+     * A slot question was answered. With "Start by itself" on, starting a study slot starts live study until the slot ends; a break or another slot
+     * ends what was started this way. What the person started by hand is left alone.
+     */
+    static void slotChanged(Context context) {
+        final Context c = context.getApplicationContext();
+        try {
+            if (!CircleStore.signedIn(c) || !auto(c) || !shown(c)) return;
+            int is = now(c);
+            boolean mine = is != NONE && !p(c).getBoolean("lv_auto", false);
+            if (mine) return;
+            SlotNow s = SlotNow.read(c);
+            int type = s.kind == Routine.TASK ? Looks.type(s.kind, s.sub) : -1;
+            long now = System.currentTimeMillis();
+            if (!s.onBreak && !s.waiting && (type == Looks.STUDY || type == Looks.AFFAIRS) && s.runEndMs - now > MIN) {
+                if (is == STUDY && Math.abs(until(c) - s.runEndMs) < MIN) return;
+                study(c, s.runEndMs, true);
+            } else if (s.onBreak && is == STUDY) rest(c);
+            else if (!s.onBreak && is != NONE) finish(c);
+            else return;
+            tell(c);
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "live slot", e);
+        }
+    }
+
+    /** Signed out, or nobody may see it any more. */
+    static void stop(Context c) {
+        turnAt(c, 0);
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm != null) nm.cancel(NOTE_NOW);
+    }
+
+    // ------------------------------------------------------------------ the server
+
+    /** Tells the server in the background; when it cannot be reached, the next sync does it. */
+    static void tell(Context context) {
+        final Context c = context.getApplicationContext();
+        new Thread(() -> {
+            try {
+                CircleClient.Answer r = push(CircleStore.client(c), c);
+                if (r != null && r.network) CircleStore.CircleJob.soon(c);
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "live tell", e);
+            }
+        }, "circle-live").start();
+    }
+
+    /** Sends what is going on, if the server does not know it yet; null when it does. Not on the main thread. */
+    static synchronized CircleClient.Answer push(CircleClient api, Context c) {
+        SharedPreferences s = p(c);
+        if (s.getBoolean("lv_sent", true) || !CircleStore.signedIn(c)) return null;
+        long now = System.currentTimeMillis(), from = s.getLong("lv_from", now);
+        int is = now(c);
+        CircleClient.Answer r;
+        if (is == TOGETHER) r = api.call("live", "state", "together", "circle", s.getString("lv_circle", ""));
+        else if (is == NONE) r = api.call("live", "state", "off");
+        else r = api.call("live", "state", is == STUDY ? "study" : "break", "left", LiveTimer.minutesLeft(until(c), now), "ago", (int) Math.max(0, Math.min(240, (now - from) / MIN)));
+        // what was refused is not sent again; only a server that was not reached is asked once more
+        if (!r.network && s.getLong("lv_from", 0) == from) s.edit().putBoolean("lv_sent", true).apply();
+        return r;
+    }
+
+    // ------------------------------------------------------------------ the notification
+
+    private static void channels(Context c, NotificationManager nm) {
+        NotificationChannel now = new NotificationChannel(CH_NOW, Lang.tr("Live study"), NotificationManager.IMPORTANCE_LOW);
+        now.setShowBadge(false);
+        nm.createNotificationChannel(now);
+        nm.createNotificationChannel(new NotificationChannel(CH_BELL, Lang.tr("Study together"), NotificationManager.IMPORTANCE_HIGH));
+    }
+
+    private static PendingIntent open(Context c, String circle) {
+        Intent i = new Intent(c, circle.isEmpty() ? MainActivity.class : CircleActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (circle.isEmpty()) i.putExtra(MainActivity.EXTRA_OPEN, "circle");
+        else i.putExtra(CircleActivity.EXTRA_ID, circle).putExtra(CircleActivity.EXTRA_LIVE, true);
+        return PendingIntent.getActivity(c, NOTE_NOW, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private static PendingIntent act(Context c, String what) {
+        return PendingIntent.getBroadcast(c, what.hashCode(), new Intent(c, Buttons.class).setAction(what), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private static Notification.Action button(Context c, String label, String what) {
+        return new Notification.Action.Builder(null, Lang.tr(label), act(c, what)).build();
+    }
+
+    /** The running clock in the notifications, with its buttons; it goes away by itself at the end. */
+    private static void note(Context c) {
+        try {
+            NotificationManager nm = c.getSystemService(NotificationManager.class);
+            if (nm == null) return;
+            int is = now(c);
+            if (is == NONE) {
+                nm.cancel(NOTE_NOW);
+                return;
+            }
+            channels(c, nm);
+            long now = System.currentTimeMillis(), end = until(c);
+            boolean rest = is == BREAK;
+            Notification.Builder b = new Notification.Builder(c, CH_NOW).setSmallIcon(R.drawable.ic_stat).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(true)
+                    .setUsesChronometer(true).setCategory(Notification.CATEGORY_PROGRESS).setTimeoutAfter(end - now).setContentIntent(open(c, p(c).getString("lv_circle", "")));
+            if (is == TOGETHER) {
+                LiveTimer t = timer(c);
+                rest = t.phase(now) == LiveTimer.BREAK;
+                b.setWhen(t.next(now)).setChronometerCountDown(true);
+                b.setContentText(Lang.tr("Round " + t.round(now) + " of " + t.rounds));
+            } else {
+                b.setWhen(p(c).getLong("lv_from", now));
+                b.setContentText(Lang.tr("Your circle sees this until") + " " + clock(c, end));
+                b.addAction(rest ? button(c, "Back to study", BACK) : button(c, "Take a break", REST));
+            }
+            b.setContentTitle(Lang.tr(rest ? "On a break" : "Studying live"));
+            b.addAction(button(c, "Finish", FINISH));
+            nm.notify(NOTE_NOW, b.build());
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "live note", e);
+        }
+    }
+
+    private static void bell(Context c, String title, String line, String circle) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm == null) return;
+        channels(c, nm);
+        nm.notify(NOTE_BELL, new Notification.Builder(c, CH_BELL).setSmallIcon(R.drawable.ic_stat).setContentTitle(Lang.tr(title)).setContentText(line).setAutoCancel(true)
+                .setCategory(Notification.CATEGORY_REMINDER).setTimeoutAfter(15 * MIN).setContentIntent(open(c, circle)).build());
+    }
+
+    static String clock(Context c, long ms) {
+        return Instant.ofEpochMilli(ms).atZone(Store.zone()).format(java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.is24HourFormat(c) ? "H:mm" : "h:mm a", Lang.locale()));
+    }
+
+    // ------------------------------------------------------------------ the turns of a session
+
+    private static void wake(Context c, String what, long at, Intent i) {
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        if (am == null) return;
+        PendingIntent pi = PendingIntent.getBroadcast(c, what.hashCode(), i.setAction(what), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (at <= 0) am.cancel(pi);
+        else if (AlarmScheduler.exactAllowed(c)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+    }
+
+    private static void turnAt(Context c, long at) {
+        try {
+            wake(c, TURN, at, new Intent(c, Buttons.class));
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "live turn", e);
+        }
+    }
+
+    /** A reminder at the start of a planned session. */
+    static void remind(Context c, String circle, String name, long at) {
+        wake(c, REMIND, at, new Intent(c, Buttons.class).putExtra("circle", circle).putExtra("name", name));
+        p(c).edit().putString("rm_circle", circle).putLong("rm_at", at).apply();
+    }
+
+    static boolean reminded(Context c, String circle, long at) {
+        return circle.equals(p(c).getString("rm_circle", "")) && Math.abs(p(c).getLong("rm_at", 0) - at) < 2 * MIN;
+    }
+
+    /** The buttons of the notification, and the moments a session turns from study to break and back. */
+    public static class Buttons extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            Context c = context.getApplicationContext();
+            String what = intent == null || intent.getAction() == null ? "" : intent.getAction();
+            try {
+                if (!CircleStore.signedIn(c)) return;
+                if (REMIND.equals(what)) {
+                    String circle = intent.getStringExtra("circle"), name = intent.getStringExtra("name");
+                    bell(c, "Study together begins now", name == null ? "" : name, circle == null ? "" : circle);
+                } else if (TURN.equals(what)) {
+                    if (p(c).getInt("lv_state", NONE) != TOGETHER) return;
+                    LiveTimer t = timer(c);
+                    long now = System.currentTimeMillis() + 1500;   // an alarm can come a moment early
+                    int at = t.phase(now);
+                    String circle = p(c).getString("lv_circle", "");
+                    if (at == LiveTimer.OVER) {
+                        bell(c, "The session is over", Lang.tr("Well done. You studied together."), circle);
+                        note(c);
+                    } else {
+                        bell(c, at == LiveTimer.BREAK ? "Time for a break" : "Back to study", Lang.tr("Round " + t.round(now) + " of " + t.rounds), circle);
+                        note(c);
+                        turnAt(c, t.next(now));
+                    }
+                } else if (now(c) != NONE) {
+                    if (REST.equals(what)) rest(c);
+                    else if (BACK.equals(what)) back(c);
+                    else if (FINISH.equals(what)) finish(c);
+                    tell(c);
+                }
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "live button", e);
+            }
+        }
+    }
+}

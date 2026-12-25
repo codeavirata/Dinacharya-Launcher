@@ -335,6 +335,11 @@
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- Live study: the buttons of its notification, and the turns between study and break in a session. -->
+        <receiver
+            android:name=".CircleLive$Buttons"
+            android:exported="false" />
+
         <!-- Circle: sends the day's numbers a few times a day. Runs only while signed in to Circle. -->
         <service
             android:name=".CircleStore$CircleJob"

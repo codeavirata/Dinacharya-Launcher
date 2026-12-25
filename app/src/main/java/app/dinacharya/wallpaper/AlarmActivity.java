@@ -302,6 +302,7 @@ public class AlarmActivity extends LangActivity {
     }
 
     private void done(String message) {
+        CircleLive.slotChanged(this);
         AlarmScheduler.reschedule(this);
         DayCloser.schedule(this);
         if (message != null) Lang.toast(this, message, Toast.LENGTH_LONG).show();
