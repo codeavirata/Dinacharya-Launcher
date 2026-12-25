@@ -556,7 +556,7 @@ public class GuardService extends Service {
             } else if (verdict.lock.strict) {
                 line.setText("This lock is strict. There is no way past it until it ends.");
             } else {
-                line.setText("To break this lock, open the app from the Dinacharya Minimalist Launcher home screen.");
+                line.setText("To break this lock, open the app from the Dinacharya home screen.");
             }
             if (verdict.type == GuardRules.LOCK) {
                 // when the lock ends, the cover goes with it

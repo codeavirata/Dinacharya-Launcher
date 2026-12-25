@@ -113,11 +113,13 @@ public class LauncherActivity extends LangActivity {
     private TextView defaultPill;
     /** The app names of the minimalist home screen, or null while the home screen shows the day. */
     private LinearLayout names;
+    /** Looks at the wallpaper behind the names, for their colour. */
+    private final CalmPainter behindNames = new CalmPainter();
     /** Whether the home screen was built as the minimalist one (it is built again when a day off begins or ends). */
     private boolean quiet;
     private Now now = new Now();
     /**
-     * The day poster the launcher draws itself. It shows only while the Dinacharya Minimalist Launcher live wallpaper is not the phone's
+     * The day poster the launcher draws itself. It shows only while the Dinacharya: Focus Launcher live wallpaper is not the phone's
      * wallpaper yet; once it is, the wallpaper (which shows the same poster) is what is behind the screen.
      */
     private PosterView posterView;
@@ -187,6 +189,7 @@ public class LauncherActivity extends LangActivity {
                     buildScreen();   // the day off is over, or has begun; or the evening has, and Auto turns dark
                 } else if (overlayKind == NONE) {
                     updateBars();   // the sleep screen may have come or gone
+                    colourNames();   // the wallpaper follows the sun, and the names follow the wallpaper
                 }
             } catch (RuntimeException e) {
                 CrashLog.note(LauncherActivity.this, "home screen tick", e);
@@ -602,12 +605,12 @@ public class LauncherActivity extends LangActivity {
     private void fillNames() {
         if (names == null) return;
         names.removeAllViews();
-        boolean light = CalmStore.light(this);
-        int ink = light ? 0xFFF6F3EC : 0xFF22303A;
+        boolean light = CalmStore.lightNow(this, System.currentTimeMillis());   // until their places are known: colourNames
         for (int i = 0; i < cfg.homeCount; i++) {
             final int place = i;
             final LauncherConfig.HomeApp h = cfg.homeApps[i];
-            TextView t = text(nameOn(h), LauncherConfig.textSp(cfg.size), ink, true);
+            TextView t = text(nameOn(h), LauncherConfig.textSp(cfg.size), CalmInk.ink(light), false);
+            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             Lang.keep(t);   // an app's name stays as the phone, or the person, gives it
             t.setSingleLine(true);
             t.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -615,8 +618,7 @@ public class LauncherActivity extends LangActivity {
             t.setMinWidth(dp(96));
             if (cfg.homeAlign == LauncherConfig.ALIGN_RIGHT) t.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
             else if (cfg.homeAlign == LauncherConfig.ALIGN_CENTRE) t.setGravity(Gravity.CENTER);
-            if (h.key.isEmpty()) t.setAlpha(0.75f);
-            t.setShadowLayer(dp(light ? 4 : 8), 0, 0, light ? 0x66000000 : 0xB3FFFFFF);   // reads on hills and pictures too
+            if (h.key.isEmpty()) t.setAlpha(0.85f);
             t.setOnClickListener(v -> {
                 if (h.key.isEmpty()) pickName(place);
                 else openName(h);
@@ -655,6 +657,50 @@ public class LauncherActivity extends LangActivity {
                 lp.height = row;
                 t.setLayoutParams(lp);
             }
+        }
+        colourNames();
+        if (overlayKind == NONE) updateBars();   // the size is known now, so the phone's own icons take their colour from the wallpaper too
+    }
+
+    /** Gives every name the colour that reads best on the part of the wallpaper it stands on: one for all where that works. */
+    private void colourNames() {
+        LinearLayout col = names;
+        if (col == null || root == null || col.getHeight() <= 0 || root.getHeight() <= 0) return;
+        int n = col.getChildCount();
+        if (n == 0) return;
+        try {
+            long now = System.currentTimeMillis();
+            String id = CalmStore.chosen(this);
+            int w = root.getWidth(), h = root.getHeight();
+            int[] at = new int[2];
+            int[] base = new int[2];
+            col.getLocationInWindow(at);
+            root.getLocationInWindow(base);
+            float foot = at[1] - base[1] + col.getHeight() - col.getPaddingBottom();   // the rows stand on the bottom, one height each
+            int row = col.getChildAt(0).getLayoutParams().height;
+            behindNames.live = true;
+            int[][] under = new int[n][];
+            boolean known = true;
+            for (int i = 0; i < n; i++) {
+                TextView t = (TextView) col.getChildAt(i);
+                float wide = Math.min(w, Math.max(t.getMinWidth(), t.getPaint().measureText(t.getText().toString())));
+                float x = cfg.homeAlign == LauncherConfig.ALIGN_RIGHT ? w - w * CalmPainter.SIDE - wide
+                        : cfg.homeAlign == LauncherConfig.ALIGN_CENTRE ? (w - wide) / 2f : w * CalmPainter.SIDE;
+                float mid = foot - row * (n - i - 0.5f), half = t.getTextSize() * 0.6f;
+                under[i] = behindNames.behind(this, id, w, h, now, x, mid - half, x + wide, mid + half);
+                known &= under[i] != null;
+            }
+            boolean[] light = new boolean[n];
+            if (known) light = CalmInk.lines(under);
+            else java.util.Arrays.fill(light, CalmStore.lightNow(this, now));
+            for (int i = 0; i < n; i++) {
+                TextView t = (TextView) col.getChildAt(i);
+                t.setTextColor(CalmInk.ink(light[i]));
+                int edge = CalmInk.edge(light[i], CalmInk.rough(under[i], light[i]));
+                t.setShadowLayer(edge == 0 ? 0 : dp(4), 0, 0, edge);
+            }
+        } catch (RuntimeException e) {
+            CrashLog.note(this, "home names colour", e);
         }
     }
 
@@ -1996,7 +2042,7 @@ public class LauncherActivity extends LangActivity {
         col.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         addFallbackButton(col, "Try again", v -> recreate());
         addFallbackButton(col, "Change home app", v -> HomeRole.openChooser(this));
-        addFallbackButton(col, "Open Dinacharya Minimalist Launcher", v -> openDashboard());
+        addFallbackButton(col, "Open Dinacharya", v -> openDashboard());
         setContentView(col);
     }
 

@@ -95,7 +95,7 @@ final class DayCard {
         p.setColor(accent);
         p.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         p.setTextSize(52);
-        c.drawText("Dinacharya Minimalist Launcher", 80, H - 140, p);
+        c.drawText("Dinacharya: Focus Launcher", 80, H - 140, p);
         p.setColor(fade(ink, 0.6f));
         p.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         p.setTextSize(34);
@@ -140,7 +140,7 @@ final class DayCard {
                 a.runOnUiThread(() -> {
                     try {
                         Intent send = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
-                                .putExtra(Intent.EXTRA_TEXT, "My day with Dinacharya Minimalist Launcher: " + RoutineShare.PLAY)
+                                .putExtra(Intent.EXTRA_TEXT, "My day with Dinacharya: " + RoutineShare.PLAY)
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         send.setClipData(ClipData.newRawUri("", uri));
                         a.startActivity(Intent.createChooser(send, "Share my day"));

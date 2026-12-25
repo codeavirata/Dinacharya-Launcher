@@ -359,7 +359,7 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
-        <!-- Dinacharya Minimalist Launcher's live wallpaper: your day on the home screen, the lock screen and in recent apps. The launcher asks
+        <!-- Dinacharya: Focus Launcher's live wallpaper: your day on the home screen, the lock screen and in recent apps. The launcher asks
              Android to put it in place; the person confirms once on Android's own preview screen. -->
         <service
             android:name=".PosterWallpaperService"

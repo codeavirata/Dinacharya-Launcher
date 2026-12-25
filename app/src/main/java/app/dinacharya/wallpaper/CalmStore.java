@@ -71,6 +71,18 @@ final class CalmStore {
         return e != null ? e.light : CalmCatalog.builtIn(CalmCatalog.DEFAULT_ID).light;
     }
 
+    /**
+     * Whether words on the chosen wallpaper are light at this moment: a dark wallpaper always, and a light drawn one after dark, when it
+     * follows the sun and turns dark itself. A picture stays as it is. The same rule as the time on it ({@link CalmPainter}).
+     */
+    static boolean lightNow(Context c, long now) {
+        if (light(c)) return true;
+        String id = chosen(c);
+        if (CalmCatalog.builtIn(id) == null && entry(c, id) != null) return false;
+        SkyNow sky = SkyStore.now(c, now);
+        return sky != null && sky.night > CalmPainter.NIGHT;
+    }
+
     /** Keeps the new list, and takes away pictures the list no longer has. */
     static void saveList(Context c, String text, List<CalmCatalog.Entry> entries) {
         SharedPreferences.Editor ed = Store.prefs(c).edit();

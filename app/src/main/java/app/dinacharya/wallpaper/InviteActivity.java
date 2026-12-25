@@ -224,7 +224,7 @@ public class InviteActivity extends LangActivity {
 
     /** The message that goes with the code. */
     private String message() {
-        return "I plan my day with Dinacharya Minimalist Launcher. Get it and use my code " + code + " for 7 days of free Pro: " + LINK + code;
+        return "I plan my day with Dinacharya. Get it and use my code " + code + " for 7 days of free Pro: " + LINK + code;
     }
 
     /** Opens the phone's share sheet with the invite message. If the phone has no share sheet, the message is copied instead. */

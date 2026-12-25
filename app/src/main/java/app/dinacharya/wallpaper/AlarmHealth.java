@@ -197,7 +197,7 @@ final class AlarmHealth {
         for (Intent i : makerScreens()) {
             try {
                 a.startActivity(i);
-                say(a, "Find Dinacharya Minimalist Launcher and allow auto-start or background activity.");
+                say(a, "Find Dinacharya: Focus Launcher and allow auto-start or background activity.");
                 return;
             } catch (RuntimeException ignored) {
                 // not on this phone; try the next
@@ -209,7 +209,7 @@ final class AlarmHealth {
             a.startActivity(i);
             say(a, "Open Battery, and choose Unrestricted or Allow background activity.");
         } catch (RuntimeException e) {
-            say(a, "Open Settings, Apps, Dinacharya Minimalist Launcher, Battery");
+            say(a, "Open Settings, Apps, Dinacharya: Focus Launcher, Battery");
         }
     }
 
