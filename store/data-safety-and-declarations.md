@@ -123,7 +123,7 @@ Only for people who sign in to Circle (`server/src/circle.js`). **With Circle in
 | --- | --- | --- | --- | --- |
 | Personal info > Name (the name typed for Circle) | Yes | No | **App functionality** | Optional |
 | Personal info > User IDs (hashed Google account ID) | Yes | No | add **Account management** | Optional |
-| App activity > Other actions (daily score, plan, focus, minutes of study) | Yes | No | **App functionality** | Optional |
+| App activity > Other actions (daily score, plan, focus, minutes of study, studying now and planned sessions) | Yes | No | **App functionality** | Optional |
 
 - "Shared" is No because the person chooses to show the numbers to the members of a circle. Read the form's definition again when you fill it.
 - The policy with "Circle", `terms.html` and `circle-delete.html` must be live first.

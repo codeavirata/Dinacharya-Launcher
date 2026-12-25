@@ -1945,7 +1945,7 @@ Android 8.0 or newer.
 
 ## Circle
 
-Small groups ranked by the week's average of the app's daily score. Part 1: sign-in, circles, sharing, ranking. Later parts: live study; mentor and
+Small groups ranked by the week's average of the app's daily score. Part 1: sign-in, circles, sharing, ranking. Part 2: live study. Later parts: mentor and
 monitor; challenges and awards.
 
 - **Screens:** `CirclePage` (the tab), `CircleActivity` (ranking, members, what I share), `CircleKit` (their small parts), `CircleLinkActivity`
@@ -1961,6 +1961,11 @@ monitor; challenges and awards.
   the Android clients. The Firebase project (344157082467) is another one and has no clients.
   When the number is wrong the app says "Circle does not know this app yet" with the number that belongs there. Any other refusal ends with its reason in
   brackets: `token`, `google` (Google does not know the token), `audience`, `expired` or `person`.
+- **Live study:** `CircleLive` (what I am doing, its notification, telling the server), `LiveTimer` (the rounds of a session, the same rules as `phase()` on
+  the server), the Live tab in `CircleActivity`. Off in every circle until "Studying now" is switched on there. The phone says how long it will last, so
+  nothing has to run or be sent in between, and a forgotten one ends after at most four hours. The Live tab asks every 30 seconds while it is open.
+  "Start live study by itself" follows the answer to a study slot (`SlotActions.finish`), not the clock, so nobody is shown who did not begin.
+  A session (`together`) is one at a time in a circle; the turns between study and break ring through an alarm on each phone that joined.
 - **Limits:** without Pro one circle, and 10 people in a circle you make; with Pro 10 circles and 50 people. The app says whether it has Pro and the server
   believes it, so this is a limit for honest phones.
 
