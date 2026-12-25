@@ -9,7 +9,7 @@ import android.content.Intent;
 import android.widget.Toast;
 
 /**
- * The Dinacharya Minimalist Launcher live wallpaper is part of the launcher: it shows your day on the home screen, on the lock
+ * The Dinacharya: Focus Launcher live wallpaper is part of the launcher: it shows your day on the home screen, on the lock
  * screen and in the list of recent apps. Android never lets an app swap the live wallpaper silently, so the
  * launcher asks the system for it, and the person confirms once on Android's own preview screen.
  */
@@ -34,7 +34,7 @@ final class WallpaperSetup {
         return info != null && c.getPackageName().equals(info.getPackageName());
     }
 
-    /** What Android itself says: the screens that show the Dinacharya Minimalist Launcher wallpaper. */
+    /** What Android itself says: the screens that show the Dinacharya: Focus Launcher wallpaper. */
     private static int reported(Context c) {
         int w = 0;
         try {
@@ -65,7 +65,7 @@ final class WallpaperSetup {
     }
 
     /**
-     * Which screens show the Dinacharya Minimalist Launcher wallpaper right now (HOME and/or LOCK; 0 for none). Two witnesses: what Android says,
+     * Which screens show the Dinacharya: Focus Launcher wallpaper right now (HOME and/or LOCK; 0 for none). Two witnesses: what Android says,
      * and the wallpaper engine itself when it is running in this process (some phones do not report a live wallpaper through the usual
      * call). A note kept from an earlier run is not one: closing the app from App info drops the wallpaper without the engine ever
      * saying so, so an old note would go on claiming it is there.
@@ -105,7 +105,7 @@ final class WallpaperSetup {
                 } catch (RuntimeException e) {
                     seen = "error " + e.getMessage();
                 }
-                CrashLog.note(c, "wallpaper", new RuntimeException("The Dinacharya Minimalist Launcher wallpaper was no longer in place when the home screen came up; it is asked for again."
+                CrashLog.note(c, "wallpaper", new RuntimeException("The Dinacharya wallpaper was no longer in place when the home screen came up; it is asked for again."
                         + " Android says the wallpaper is: " + seen
                         + "; Android reports ours on screens=" + reported(c) + "; our engine runs for screens=" + engineBits
                         + "; kept from before=" + p.getInt(K_LIVE, 0) + "; this process has run " + (processAge() / 1000) + " s"
@@ -136,7 +136,7 @@ final class WallpaperSetup {
         }
     }
 
-    /** Whether the Dinacharya Minimalist Launcher live wallpaper is the one behind the home screen (or is about to be). */
+    /** Whether the Dinacharya: Focus Launcher live wallpaper is the one behind the home screen (or is about to be). */
     static boolean isOurs(Context c) {
         return WallpaperWatch.inPlace(status(c));
     }
@@ -175,7 +175,7 @@ final class WallpaperSetup {
         }
     }
 
-    /** The request to Android: preview the Dinacharya Minimalist Launcher wallpaper, where one tap sets it. */
+    /** The request to Android: preview the Dinacharya: Focus Launcher wallpaper, where one tap sets it. */
     static Intent intent(Context c) {
         Intent i = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER);
         i.putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(c, PosterWallpaperService.class));
@@ -183,7 +183,7 @@ final class WallpaperSetup {
     }
 
     /**
-     * Asks Android to put the Dinacharya Minimalist Launcher wallpaper in place. The result (OK when the person confirmed) comes back
+     * Asks Android to put the Dinacharya: Focus Launcher wallpaper in place. The result (OK when the person confirmed) comes back
      * to {@code onActivityResult} with {@code requestCode}. Returns false when this phone has no live wallpaper screen.
      */
     static boolean request(Activity a, int requestCode) {

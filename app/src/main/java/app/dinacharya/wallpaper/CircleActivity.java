@@ -252,7 +252,7 @@ public class CircleActivity extends LangActivity {
     }
 
     private void send(String code) {
-        String text = Lang.tr("Join my circle in Dinacharya Minimalist Launcher with the code " + code) + ": " + InviteClient.BASE + "/c/" + code;
+        String text = Lang.tr("Join my circle in Dinacharya with the code " + code) + ": " + InviteClient.BASE + "/c/" + code;
         try {
             startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), Lang.tr("Share")));
         } catch (RuntimeException e) {

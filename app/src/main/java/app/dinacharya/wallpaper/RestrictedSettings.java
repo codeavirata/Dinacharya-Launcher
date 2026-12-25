@@ -51,7 +51,7 @@ final class RestrictedSettings {
             i.setData(Uri.parse("package:" + a.getPackageName()));
             a.startActivity(i);
         } catch (RuntimeException e) {
-            Lang.toast(a, "Open Settings, Apps, Dinacharya Minimalist Launcher", Toast.LENGTH_LONG).show();
+            Lang.toast(a, "Open Settings, Apps, Dinacharya: Focus Launcher", Toast.LENGTH_LONG).show();
         }
     }
 

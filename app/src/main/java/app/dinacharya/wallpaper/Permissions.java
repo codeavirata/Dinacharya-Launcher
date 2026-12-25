@@ -96,7 +96,7 @@ final class Permissions {
         try {
             a.startActivity(i);
         } catch (RuntimeException e) {
-            Lang.toast(a, "Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications", android.widget.Toast.LENGTH_LONG).show();
+            Lang.toast(a, "Open Settings, Apps, Dinacharya: Focus Launcher, Notifications", android.widget.Toast.LENGTH_LONG).show();
         }
     }
 
@@ -126,7 +126,7 @@ final class Permissions {
             i.setData(Uri.parse("package:" + a.getPackageName()));
             a.startActivity(i);
         } catch (RuntimeException e) {
-            Lang.toast(a, "Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders", android.widget.Toast.LENGTH_LONG).show();
+            Lang.toast(a, "Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders", android.widget.Toast.LENGTH_LONG).show();
         }
     }
 
@@ -137,7 +137,7 @@ final class Permissions {
             i.setData(Uri.parse("package:" + a.getPackageName()));
             a.startActivity(i);
         } catch (RuntimeException e) {
-            Lang.toast(a, "Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications", android.widget.Toast.LENGTH_LONG).show();
+            Lang.toast(a, "Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications", android.widget.Toast.LENGTH_LONG).show();
         }
     }
 }

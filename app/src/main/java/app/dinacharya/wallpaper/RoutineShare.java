@@ -42,7 +42,7 @@ public final class RoutineShare {
 
     /** The message to send around the code. */
     public static String message(Routine r) {
-        return "My daily routine “" + r.name + "” on Dinacharya Minimalist Launcher.\n"
+        return "My daily routine “" + r.name + "” on Dinacharya.\n"
                 + "To use it: copy this whole message, open Dinacharya > Routine > More tools > Paste a routine.\n\n"
                 + code(r) + "\n\nGet the app: " + PLAY;
     }

@@ -1,98 +1,98 @@
 # Google Play store listing (copy and paste)
 
 Everything here is ready to paste into **Play Console > Grow > Store presence > Main store listing**.
-Character limits are Google's.
+The same text without the Markdown is in `play-listing-text.txt`. Character limits are Google's.
+
+It is written for three searches: **focus launcher** (the name), **minimalist launcher** and **routine planner** (the short description), with
+focus mode, app blocker, time management, study timetable, time blocking, to-do, deep work and screen time used once or twice where they are
+true. Don't add more repeats: Google treats long lists of search words as spam.
+
+It describes the app on `theme_change`. Use it with the release that has the themes, the two styles and the sky wallpapers, not before.
 
 ## App name (max 30)
 
-    Dinacharya Minimalist Launcher
+    Dinacharya: Focus Launcher
 
 ## Short description (max 80)
 
-    A home screen with no apps: just your day, live, and a pause for distractions.
+    Minimalist launcher with a daily routine planner, focus mode and app blocker.
 
 ## Full description (max 4000)
 
-    Dinacharya Minimalist Launcher is a home screen with nothing on it but your day.
+    Most planners wait inside an app until you remember to open them. Dinacharya puts your plan where you already look: the home screen. Unlock your phone and you see what to do now, how long is left and what comes next.
 
-    A HOME SCREEN WITHOUT APPS
-    No icons, no folders, no clutter. The whole screen is your day: the time, the date and every slot,
-    with the one you are in highlighted, in four colour themes. It is the live wallpaper that comes with
-    the home screen (Android asks you to confirm it once), so it also shows on your lock screen and in
-    recent apps. 
+    It is a focus launcher and a daily routine planner in one: a minimalist home screen that shows your plan, keeps distracting apps waiting and tells you honestly how the day went.
 
-    EVERY APP, ONE SWIPE AWAY
-    Swipe up for every app, as a plain list with search and an A to Z strip.
-    Swipe down for notifications. Swipe left for the camera, right for the phone.
+    Your day on the home screen
+    • The time, the date and every slot of your day, with the current one highlighted
+    • No icons, no folders, no feed
+    • Swipe up for all your apps in a plain list with search
+    • Can show on your lock screen too, as a live wallpaper
 
-    A PAUSE BEFORE DISTRACTIONS
-    Choose the apps that pull you away. During focus time they wait a few seconds before they open, so
-    you can go back or carry on. Open anyway is always there. One app is free. Pro adds strict pauses,
-    daily limits, any number of apps and playful pauses: a quick sum, a sentence, slow breaths or saying why.
+    A routine planner that keeps you on time
+    • Plan the day in time blocks: study, work, exercise, meals, sleep
+    • Drag to reorder, add notes and to-do lists, or start from a ready-made routine
+    • Finish early, take a break or swap the plan when the day changes
+    • Separate routines for weekends or a single day (Pro)
 
-    LOCK APPS FOR A WHILE
-    Put the apps that eat your time in a group, such as Social, and lock it for the hours you choose, or just
-    for the next hour. A group can also lock while an activity type is on, such as Social during Study, and
-    hide its apps while locked. You can break a lock by waiting half a minute and typing a sentence. One app is free; Pro adds
-    groups, more locks and strict locks that cannot be broken.
+    Alarms that ask, not just ring
+    • When a slot begins, choose: start now, start a little later, carry on with the last one, or change the plan
+    • Each slot can ring, vibrate, stay silent or do nothing
+    • A wake-up alarm and a gentle question at bedtime
 
-    STRONG LOCK (OPTIONAL)
-    On by default (you can switch it off). Locks and pauses then also hold an app opened from recent apps, a notification or
-    another launcher. Needs Usage access and Display over other apps. The phone and Settings are never blocked.
+    A focus mode for study and work
+    • Pause: a short wait before a distracting app opens, so you can turn back
+    • App blocker: lock an app for the hours you choose, or groups of apps while you study or work (Pro)
+    • Disciple mode: no way past the locks until the slot ends (Pro)
+    • Monk mode: a timer, hourglass or candle holds the whole phone for deep focus, up to 3 hours. Phone calls still work (Pro)
 
-    IN YOUR LANGUAGE
-    English, Hindi, Marathi, Gujarati, Bengali, Tamil and Telugu.
+    See where your time went
+    • A score for every day, with time by activity and by app
+    • Today's report is free, and can be saved as a PDF
+    • Weekly trends, goals and streaks to build better habits (Pro)
 
-    ALARMS THAT ASK, NOT JUST RING
-    When a slot starts it asks: start now, start after a few minutes, keep going with the last slot, make another
-    plan or take it off. Each slot can ring, vibrate, be a silent notification or nothing. A start-of-day alarm
-    rings until you start the day or put it off, after a line to read and an optional challenge. At bedtime it
-    asks when you are really going to sleep. 
+    Only want a minimalist launcher?
+    Choose "Minimalist only": a clock, a few app names and a calm wallpaper. No schedule and no alarms. Switch between the two styles whenever you like.
 
-    TAKE A BREAK, TICK YOUR TO-DOS
-    Take a break with − and +, or until the slot ends. To-do lists for a slot, which can repeat, show on the
-    wallpaper while it runs.
+    Made to be looked at all day
+    • Light and dark, in four themes: Clean is free, the others are part of Pro
+    • Wallpapers that follow the sun and the weather through the day. Approximate location is optional
 
-    EDIT YOUR DAY YOUR WAY
-    Drag to reorder, swipe to delete or add, add notes and activity types (Study, Exercise...). The day always
-    keeps its length. Add routines for weekends or exam days, or one just for tomorrow.
+    Who it is for
+    • Students preparing for exams who need a study timetable they will really follow
+    • Anyone who works from home and wants structure, better time management and deep work
+    • Anyone who wants less screen time and a calmer phone
 
-    GOALS, SCORE AND REPORTS
-    Set a daily goal for a slot of your day, with its own to-do list, and keep a streak.
-    Every day gets a score. See today by type and the time in each app and without apps. Weekly trends,
-    suggestions, any day as a PDF.
+    15 languages
+    English, Hindi, Bengali, Gujarati, Marathi, Tamil, Telugu, Arabic, French, German, Indonesian, Italian, Portuguese, Russian and Spanish.
 
-    BACK UP LIKE WHATSAPP
-    Sign in with Google and back up daily, weekly or monthly to a private space in your own Google Drive.
-    Restore on a new phone in a tap. Nothing is sent to the developer.
+    Free, with an optional upgrade
+    The home screen, planner, alarms, to-dos and today's report are free, with one pause and one app lock. The free version has small ads on some dashboard pages, never on the home screen, alarms or lock screens. Dinacharya Pro, monthly or once for life, removes the ads and opens everything marked Pro above.
 
-    FREE, WITH AN OPTIONAL UPGRADE
-    Dinacharya Minimalist Launcher is free, with a small ad on three dashboard screens (never on the home screen, alarms, pause or
-    lock screens). Free keeps the home screen, alarms, to-dos and today's report. Dinacharya Pro is Rs 49 a month, or Rs 499
-    once for life, and removes the ads and unlocks goals, every saved day, the weekly view, deeper analysis, any number of
-    pauses and locks, locked groups, extra routines and all colour themes. Cancel monthly any time. 
+    Your data
+    Your routine and reports stay on your phone unless you choose to back them up or share your score. Backup is optional and goes to your own Google Drive. Weather and invites are optional too, and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics to help us improve the app, and you can turn them off in Settings. Dinacharya does not use the accessibility service. It asks for usage access and "display over other apps" only for app time and for locks that also hold outside the launcher.
 
-    PRIVACY
-    Your routine, answers and reports stay on your phone. A few anonymous usage numbers (setup finished, Pro page opened, Pro bought) go to Firebase Analytics; you can turn them off in Settings. The list of your apps and phone-use time are read on
-    the phone only. Backup is optional and goes to your own Drive. No accessibility service and no "see all
-    apps" permission; "display over other apps" is used only if you turn on the strong lock.
+    You can return to your old home screen at any time from Android's settings.
 
-    You can go back to your old home screen any time in Android's Home app setting.
+    "Dinacharya" is the Sanskrit word for daily routine.
 
     Developed by Code Avirata.
 
 ## Category and tags
 
 - App or game: **App**
-- Category: **Personalization** (home screens and wallpapers are listed there) or **Productivity**
-- Tags: Launcher or Home screen, Productivity (pick from the list Google offers)
+- Category: **Productivity** (planners, to-do lists and focus apps are there; Personalization is the choice for a launcher alone)
+- Tags, up to 5, from the list Google offers: look for Launcher, Productivity, Planner or Calendar, To-do list, Time management. Take only the ones that are really in the list.
 
-## "What's new" (version 1.0, max 500)
+## "What's new" (max 500)
 
-    - First release: your whole day on the home screen, with the slot you are in highlighted.
-    - Alarms that ask, to-do lists for each slot, and breaks with − and +.
-    - Pauses and locks for the apps that pull you away.
-    - Daily goals and reports, and a backup to your own Google Drive.
+    • A new name: Dinacharya: Focus Launcher
+    • A redesigned app and home screen, light and dark
+    • Choose your style: Minimalist with routine, or Minimalist only
+    • Wallpapers that follow the sun and the weather
+    • Disciple mode and Monk mode for deep focus
+    • Four themes, with Clean free for everyone
+    • Now in 15 languages
 
 ## Contact details (Play Console asks for these)
 
@@ -107,10 +107,17 @@ Character limits are Google's.
 | --- | --- |
 | `icon-512.png` | App icon, 512 x 512 |
 | `feature-1024x500.png` | Feature graphic, 1024 x 500 |
+| `phone/1-…` to `phone/8-…` | Phone screenshots, 1080 x 1920, in this order |
 
-**Phone screenshots (you must take these).** Google requires at least 2 real screenshots from the
-app, 16:9 or 9:16, each side between 320 and 3840 pixels. Take them on your phone after installing the
-Play build: the home screen (your day), the list of all apps, the pause screen, the
-dashboard's Routine and Insights, and the alarm screen.
-Do not use mock-ups. Show the free version (with the small ad) only if it looks tidy; otherwise take them
-after turning on **Pretend I have Pro** in a debug build.
+The phone pictures are real screens of the app on an emulator, with a sample routine, a sample fortnight of reports and a sample app
+called Videos. Only the status bar is cut off. Alt text for each (max 140):
+
+1. Home screen showing the day as an arc, the time, the current slot Maths practice and the next slots
+2. Routine planner with a day in coloured time blocks from morning to afternoon
+3. Pause screen counting down before a distracting app opens, with a Go back button
+4. Alarm for a Deep work slot with buttons to start, continue, take a break, change the plan or skip
+5. Monk mode focus screen with a burning candle timer that holds the phone for one hour
+6. Insights page with a daily score of 97 and a chart of time by activity
+7. Minimalist home screen with a clock, the weather and four app names on a calm wallpaper
+8. The same home screen in sun, in rain and at night, as its background follows the weather
+
