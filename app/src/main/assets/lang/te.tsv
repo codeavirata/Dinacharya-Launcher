@@ -3233,3 +3233,437 @@ Time for a break	విరామ సమయం
 This session is over.	ఈ సెషన్ ముగిసింది.
 This session has not begun yet.	ఈ సెషన్ ఇంకా మొదలు కాలేదు.
 A session is already planned in this circle.	ఈ సర్కిల్‌లో ఇప్పటికే ఒక సెషన్ ప్లాన్ చేసి ఉంది.
+Invite	ఆహ్వానించండి
+Notices	నోటీసులు
+Challenges	సవాళ్లు
+You are the mentor of {1}	మీరు {1} మందికి మెంటర్
+{1} hours today	ఈ రోజు {1} గంటలు
+Each part of the ring is one person’s day, filled as far as they kept the plan. The bright parts are studying now.	రింగ్‌లోని ప్రతి భాగం ఒకరి రోజు, ప్రణాళికను పాటించినంత మేర నిండి ఉంటుంది. ప్రకాశవంతమైన భాగాలు ఇప్పుడు చదువుతున్నవారు.
+Each part of the ring is one person’s day, filled as far as they kept the plan. The dark parts are studying now.	రింగ్‌లోని ప్రతి భాగం ఒకరి రోజు, ప్రణాళికను పాటించినంత మేర నిండి ఉంటుంది. ముదురు భాగాలు ఇప్పుడు చదువుతున్నవారు.
+My timer	నా టైమర్
+Study now	ఇప్పుడు చదవండి
+Study rooms	చదువు గదులు
+Find a common time	అందరికీ కుదిరే సమయం కనుగొనండి
+Send the code to your friends with the button at the top.	పైనున్న బటన్‌తో మీ స్నేహితులకు కోడ్ పంపండి.
+studying	చదువుతున్నారు
+on a break	బ్రేక్‌లో
+studied earlier	ఇంతకు ముందు చదివారు
+not started	మొదలుపెట్టలేదు
+Friends first	ముందు స్నేహితులు
+My team first	ముందు నా టీమ్
+Nobody is studying now. Be the first.	ఇప్పుడు ఎవరూ చదవడం లేదు. మీరే మొదటివారు అవ్వండి.
+See all	అన్నీ చూడండి
+Your place	మీ స్థానం
+of {1}	{1} మందిలో
+of {1} teams	{1} టీమ్‌లలో
+Up {1} points from last week	గత వారం కంటే {1} పాయింట్లు ఎక్కువ
+Down {1} points from last week	గత వారం కంటే {1} పాయింట్లు తక్కువ
+The week ends on Sunday night	వారం ఆదివారం రాత్రి ముగుస్తుంది
+Your team, {1} on average	మీ టీమ్, సగటు {1}
+Team	టీమ్
+{1} of {2} have done it	{2} మందిలో {1} మంది చేశారు
+Notice from	నోటీసు పంపినవారు:
+Read	చదవండి
+Open now	ఇప్పుడు తెరిచి ఉంది
+{1} studying in it	ఇందులో {1} మంది చదువుతున్నారు
+I cannot come	నేను రాలేను
+I am coming	నేను వస్తున్నాను
+Coming up	రాబోయేవి
+Set a goal for everyone	అందరికీ ఒక లక్ష్యం పెట్టండి
+Our goal	మన లక్ష్యం
+This week’s goal	ఈ వారం లక్ష్యం
+{1} of {2} hours	{2} గంటల్లో {1}
+You made it together.	మీరు కలిసి సాధించారు.
+{1} hours to go by Sunday.	ఆదివారంలోగా ఇంకా {1} గంటలు.
+That is {1} hours each.	అంటే ఒక్కొక్కరికి {1} గంటలు.
+Goal for this circle	ఈ సర్కిల్ లక్ష్యం
+Hours of study each week, everyone together. 0 takes the goal away.	అందరూ కలిసి వారానికి చదివే గంటలు. 0 పెడితే లక్ష్యం తొలగిపోతుంది.
+Type a number.	ఒక సంఖ్య రాయండి.
+{1} days in a row	వరుసగా {1} రోజులు
+Worth a cheer	అభినందనకు అర్హులు
+Cheered	అభినందించారు
+Cheer	అభినందించండి
+People	వ్యక్తులు
+Teams	టీమ్‌లు
+{1} teams	{1} టీమ్‌లు
+Ends on Sunday night	ఆదివారం రాత్రి ముగుస్తుంది
+Last week	గత వారం
+Top 3	మొదటి 3
+Around you	మీ చుట్టూ
+Everyone	అందరూ
+See all {1}	మొత్తం {1} మందిని చూడండి
+Shares hours, not the score	గంటలు షేర్ చేస్తారు, స్కోర్ కాదు
+up {1}	{1} ఎక్కువ
+down {1}	{1} తక్కువ
+no change	మార్పు లేదు
+Score	స్కోర్
+Your score is {1}	మీ స్కోర్ {1}
+1 point behind	1 పాయింట్ వెనుక, ముందు:
+{1} points behind	{1} పాయింట్లు వెనుక, ముందు:
+Every study slot you keep today closes the gap.	ఈ రోజు మీరు పాటించే ప్రతి చదువు స్లాట్ తేడాను తగ్గిస్తుంది.
+your team	మీ టీమ్
+Level with	సమానంగా:
+The mentor makes the teams. The app can mix them so that every team has a fair chance.	టీమ్‌లను మెంటర్ తయారు చేస్తారు. ప్రతి టీమ్‌కు సమాన అవకాశం ఉండేలా యాప్ అందరినీ కలపగలదు.
+No challenge is running	ఏ సవాలూ నడవడం లేదు
+Start one: get up early together, study without the phone, or measure yourself with one person.	ఒకటి మొదలుపెట్టండి: కలిసి తొందరగా లేవండి, ఫోన్ లేకుండా చదవండి, లేదా ఒకరితో పోల్చుకోండి.
+Start a challenge	సవాలు మొదలుపెట్టండి
+Finished	పూర్తయినవి
+Up before	దీనికి ముందు లేవడం:
+No phone in study slots	చదువు స్లాట్‌లలో ఫోన్ వద్దు
+Our circle and	మన సర్కిల్ మరియు
+Day {1} of 7	7 లో {1}వ రోజు
+Until Sunday	ఆదివారం వరకు
+Waiting for the owner of the other circle	అవతలి సర్కిల్ యజమాని కోసం వేచి ఉంది
+They ask your circle for a challenge	వారు మీ సర్కిల్‌ను సవాలుకు పిలుస్తున్నారు
+Average score of everyone who shares it	షేర్ చేసే అందరి సగటు స్కోర్
+Our circle	మన సర్కిల్
+Who studies more hours this week	ఈ వారం ఎవరు ఎక్కువ గంటలు చదువుతారు
+You are asked: who studies more hours this week?	మిమ్మల్ని అడిగారు: ఈ వారం ఎవరు ఎక్కువ గంటలు చదువుతారు?
+Waiting for an answer	జవాబు కోసం వేచి ఉంది
+{1} of {2} have not missed a day	{2} మందిలో {1} మంది ఒక్క రోజూ తప్పలేదు
+Leave this challenge	ఈ సవాలు నుండి తప్పుకోండి
+Join in	చేరండి
+Accept	అంగీకరించండి
+End this challenge	ఈ సవాలు ముగించండి
+End this challenge?	ఈ సవాలు ముగించాలా?
+It ends for both sides.	ఇది ఇరువైపులా ముగుస్తుంది.
+End it	ముగించండి
+First	మొదటి స్థానం
+{1} of 7 days	7 రోజుల్లో {1}
+Up early, for 7 days	7 రోజులు తొందరగా లేవడం
+Before	దీనికి ముందు:
+When does the first slot begin?	మొదటి స్లాట్ ఎప్పుడు మొదలవుతుంది?
+No phone in study slots, for 7 days	7 రోజులు చదువు స్లాట్‌లలో ఫోన్ వద్దు
+You and one person: hours this week	మీరు, మరొకరు: ఈ వారం గంటలు
+Against another circle	మరో సర్కిల్‌తో పోటీ
+Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	దాని కోడ్ రాయండి. దాని యజమాని అంగీకరించాలి. ప్రతి వైపూ అవతలి వారి పేరు, సగటు స్కోర్ మాత్రమే చూస్తుంది.
+Ask them	వారిని అడగండి
+Nobody else shares study hours here.	ఇక్కడ ఇంకెవరూ చదువు గంటలు షేర్ చేయడం లేదు.
+With whom?	ఎవరితో?
+Search {1} members	{1} సభ్యులలో వెతకండి
+Studying {1}	చదువుతున్నవారు {1}
+Friends {1}	స్నేహితులు {1}
+1 person asks to join	1 వ్యక్తి చేరాలని అడుగుతున్నారు
+{1} people ask to join	{1} మంది చేరాలని అడుగుతున్నారు
+Only mentors and the owner see this	ఇది మెంటర్లు, యజమాని మాత్రమే చూస్తారు
+Mentors	మెంటర్లు
+Mentor, owner of the circle	మెంటర్, సర్కిల్ యజమాని
+Mentor	మెంటర్
+mentor	మెంటర్
+Nobody here	ఇక్కడ ఎవరూ లేరు
+A to Z	పేర్ల క్రమంలో
+Studying	చదువుతున్నారు
+Friend	స్నేహితులు
+Mark as a friend	స్నేహితునిగా గుర్తించండి
+behind	వెనుక
+Nobody has joined yet	ఇంకా ఎవరూ చేరలేదు
+Send the code to your students. You find it under Who can join.	మీ విద్యార్థులకు కోడ్ పంపండి. అది "ఎవరు చేరవచ్చు" లో ఉంది.
+Who can join	ఎవరు చేరవచ్చు
+Today, person by person	ఈ రోజు, ఒక్కొక్కరుగా
+on plan	ప్రణాళిక ప్రకారం
+away 3 days	3 రోజులుగా లేరు
+do not share it	షేర్ చేయరు
+Make teams	టీమ్‌లు తయారు చేయండి
+No team	టీమ్ లేదు
+Tap a team to open it.	టీమ్ తెరవడానికి దానిపై తాకండి.
+Give a task	పని ఇవ్వండి
+Report as PDF	PDF నివేదిక
+1 team	1 టీమ్
+Add a mentor	మెంటర్‌ను జోడించండి
+{1} of {2} on plan	{2} మందిలో {1} మంది ప్రణాళిక ప్రకారం
+They need you today	ఈ రోజు వీరికి మీరు అవసరం
+1 is behind	1 వ్యక్తి వెనుకబడ్డారు
+{1} are behind	{1} మంది వెనుకబడ్డారు
+Nudge them together	అందరికీ కలిపి గుర్తు చేయండి
+Nudge	గుర్తు చేయండి
+1 has not started	1 వ్యక్తి మొదలుపెట్టలేదు
+{1} have not started	{1} మంది మొదలుపెట్టలేదు
+1 is away	1 వ్యక్తి లేరు
+{1} are away	{1} మంది లేరు
+Nothing from them for 3 days	3 రోజులుగా వారి నుండి ఏమీ లేదు
+Nothing for {1} days	{1} రోజులుగా ఏమీ లేదు
+Score fell from {1} to {2}	స్కోర్ {1} నుండి {2} కు తగ్గింది
+Missed {1} slots today	ఈ రోజు {1} స్లాట్‌లు తప్పారు
+Nudged	గుర్తు చేశారు
+Show {1} more	మరో {1} చూపించండి
+Sent. They see it when they open the app, or within about an hour.	పంపబడింది. వారు యాప్ తెరిచినప్పుడు లేదా దాదాపు గంటలోపు చూస్తారు.
+Remind the other {1}	మిగిలిన {1} మందికి గుర్తు చేయండి
+Take back	వెనక్కి తీసుకోండి
+Take this task back?	ఈ పనిని వెనక్కి తీసుకోవాలా?
+It goes away for everyone.	ఇది అందరి నుండి తొలగిపోతుంది.
+Which teams?	ఏ టీమ్‌లు?
+Who helps you as a mentor?	మెంటర్‌గా మీకు ఎవరు సహాయం చేస్తారు?
+{1} teams of about {2}	{1} టీమ్‌లు, ఒక్కోదానిలో సుమారు {2} మంది
+No teams	టీమ్‌లు వద్దు
+There are too few people for teams.	టీమ్‌లకు సరిపడా వ్యక్తులు లేరు.
+Mix everyone into equal teams	అందరినీ సమాన టీమ్‌లుగా కలపండి
+A date to work for	సిద్ధం కావాల్సిన తేదీ
+For me in this circle	ఈ సర్కిల్‌లో నా కోసం
+Everyone sees how many days are left. Leave it empty to take it away.	ఇంకా ఎన్ని రోజులు ఉన్నాయో అందరూ చూస్తారు. తొలగించడానికి ఖాళీగా ఉంచండి.
+Mock test, exam…	మాక్ టెస్ట్, పరీక్ష…
+Works until	ఈ తేదీ వరకు పనిచేస్తుంది:
+What the rings mean	రింగ్‌ల అర్థం ఏమిటి
+updated every minute	ప్రతి నిమిషం తాజా అవుతుంది
+My team	నా టీమ్
+Friends	స్నేహితులు
+In a room	గదిలో
+My team and friends	నా టీమ్, స్నేహితులు
+Others	ఇతరులు
+Longest first	ఎక్కువ సమయం ముందు
+1 person	1 వ్యక్తి
+{1} people	{1} మంది
+Nobody is studying here now	ఇప్పుడు ఇక్కడ ఎవరూ చదవడం లేదు
+Be the first. The others see it in the ring.	మీరే మొదటివారు అవ్వండి. ఇతరులు దాన్ని రింగ్‌లో చూస్తారు.
+and 1 more, without a name	మరో 1 వ్యక్తి, పేరు లేకుండా
+and {1} more, without a name	మరో {1} మంది, పేరు లేకుండా
+The time under the name is this sitting, without breaks.	పేరు కింద ఉన్నది ఈసారి కూర్చున్న సమయం, బ్రేక్‌లు లేకుండా.
+Studying in a room	గదిలో చదువుతున్నారు
+Two rings. Tap the person to go to the same room.	రెండు రింగ్‌లు. అదే గదికి వెళ్లడానికి ఆ వ్యక్తిపై తాకండి.
+Ends by itself after 30 minutes.	30 నిమిషాల తర్వాత దానంతట అదే ముగుస్తుంది.
+No ring. Shows how much it was today.	రింగ్ లేదు. ఈ రోజు ఎంత చదివారో చూపిస్తుంది.
+You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	లైవ్‌గా చదువుతున్నప్పుడు మాత్రమే, అదీ మీరు అనుమతిస్తేనే మీరు కనిపిస్తారు. ఏ సబ్జెక్ట్ లేదా యాప్ అనేది ఎవరూ చూడరు.
+Until	అప్పటివరకు:
+Well done	శభాష్
+This sitting is over. Your circle sees the study of today.	ఈసారి చదువు ముగిసింది. ఈ రోజు చదువును మీ సర్కిల్ చూస్తుంది.
+Study again	మళ్లీ చదవండి
+Back to the circle	సర్కిల్‌కు తిరిగి
+You are the first one today	ఈ రోజు మీరే మొదటివారు
+1 other is studying with you	మరో 1 వ్యక్తి మీతో చదువుతున్నారు
+{1} others are studying with you	మరో {1} మంది మీతో చదువుతున్నారు
+Your circle sees you with a ring and the time. Cheers wait until you finish.	మీ సర్కిల్ మిమ్మల్ని రింగ్, సమయంతో చూస్తుంది. మీరు పూర్తి చేసే వరకు అభినందనలు వేచి ఉంటాయి.
+This circle does not see that you study. You can change it under What I share.	మీరు చదువుతున్నట్లు ఈ సర్కిల్ చూడదు. "నేను షేర్ చేసేవి" లో దీన్ని మార్చవచ్చు.
+No room is open	ఏ గదీ తెరిచి లేదు
+A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	గదిలో చదువు రౌండ్‌లు, వాటి మధ్య బ్రేక్‌లు ఉంటాయి. అందులోని అందరూ ఒకే సమయంలో చదువుతారు, విశ్రాంతి తీసుకుంటారు.
+Open a room	గది తెరవండి
+There is no talking and no chat in a room.	గదిలో మాటలు, చాట్ ఉండవు.
+1 person is in it	ఇందులో 1 వ్యక్తి ఉన్నారు
+{1} people are in it	ఇందులో {1} మంది ఉన్నారు
+Study in {1} min	{1} నిమిషాల్లో చదువు
+Ends in {1} min	{1} నిమిషాల్లో ముగుస్తుంది
+Break in {1} min	{1} నిమిషాల్లో బ్రేక్
+1 person came last time	గతసారి 1 వ్యక్తి వచ్చారు
+{1} people came last time	గతసారి {1} మంది వచ్చారు
+Nobody yet	ఇంకా ఎవరూ లేరు
+Close this room?	ఈ గది మూసేయాలా?
+Close it	మూసేయండి
+Name of the room	గది పేరు
+Silent hall	నిశ్శబ్ద గది
+When?	ఎప్పుడు?
+Once, at a time I choose	ఒకసారి, నేను ఎంచుకున్న సమయంలో
+Every week on this day	ప్రతి వారం ఈ రోజున
+Every week	ప్రతి వారం
+The room is planned. Everyone in the circle sees it.	గది ఖరారైంది. సర్కిల్‌లో అందరూ దాన్ని చూస్తారు.
+See when the others study	ఇతరులు ఎప్పుడు చదువుతారో చూడండి
+The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	యాప్ మీ సమయాలను పోల్చి కలిసి చదవడానికి ఉత్తమ సమయాన్ని కనుగొంటుంది. సమయం మాత్రమే షేర్ అవుతుంది, స్లాట్ పేరు ఎప్పుడూ కాదు. మీది షేర్ చేస్తే ఇతరుల సమయాలు చూస్తారు.
+Share my study hours	నా చదువు సమయాలను షేర్ చేయండి
+When each of you studies	మీలో ఎవరు ఎప్పుడు చదువుతారు
+{1} of {2} share their hours	{2} మందిలో {1} మంది సమయాలు షేర్ చేస్తారు
+Best times	ఉత్తమ సమయాలు
+{1} of {2} study then	అప్పుడు {2} మందిలో {1} మంది చదువుతారు
+Plan it	ఖరారు చేయండి
+No time on this day suits two of you. Try another day.	ఈ రోజున మీలో ఇద్దరికి కుదిరే సమయం లేదు. మరో రోజు చూడండి.
+Only the hours are shown here, never what a slot is called. Each person can switch this off.	ఇక్కడ సమయాలు మాత్రమే కనిపిస్తాయి, స్లాట్ పేరు ఎప్పుడూ కాదు. ప్రతి ఒక్కరూ దీన్ని ఆపివేయవచ్చు.
+Plan a room?	గదిని ఖరారు చేయాలా?
+Everyone in the circle sees it and can say that they are coming.	సర్కిల్‌లో అందరూ దాన్ని చూస్తారు, వస్తున్నామని చెప్పవచ్చు.
+Shares the kept slots with you	పాటించిన స్లాట్‌లను మీతో షేర్ చేస్తారు
+Does not share the kept slots	పాటించిన స్లాట్‌లను షేర్ చేయరు
+Studying for	చదువుతున్న సమయం:
+Not studying now	ఇప్పుడు చదవడం లేదు
+Has not studied yet today	ఈ రోజు ఇంకా చదవలేదు
+In the room	గదిలో ఉన్నారు
+of study	చదువు
+days in a row	వరుస రోజులు
+usual start	సాధారణ ప్రారంభం
+Challenge	సవాలు చేయండి:
+Who studies more hours this week?	ఈ వారం ఎవరు ఎక్కువ గంటలు చదువుతారు?
+Both see the hours of the other. It begins when the other accepts, and ends on Sunday.	ఇద్దరూ ఒకరి గంటలు మరొకరు చూస్తారు. అవతలి వారు అంగీకరించినప్పుడు మొదలై, ఆదివారం ముగుస్తుంది.
+Ask	అడగండి
+Sent. It begins when the other accepts.	పంపబడింది. అవతలి వారు అంగీకరించినప్పుడు మొదలవుతుంది.
+Ask to study together	కలిసి చదవమని అడగండి
+It is asked. Open a room so that you can meet.	అడిగారు. కలుసుకోవడానికి ఒక గది తెరవండి.
+Send a cheer	అభినందన పంపండి
+Already sent today	ఈ రోజు ఇప్పటికే పంపారు
+Sent	పంపబడింది
+sees it after the slot, so it never interrupts study.	స్లాట్ తర్వాత చూస్తారు, కాబట్టి చదువుకు ఎప్పుడూ అంతరాయం ఉండదు.
+{1} on average	సగటు {1}
+Down {1} points	{1} పాయింట్లు తక్కువ
+Up {1} points	{1} పాయింట్లు ఎక్కువ
+Missed	తప్పింది
+Today’s study slots	ఈ రోజు చదువు స్లాట్‌లు
+{1} of {2} kept	{2} లో {1} పాటించారు
+Note to	గమనిక, వీరికి:
+What helps now?	ఇప్పుడు ఏది సహాయపడుతుంది?
+Send the note	గమనిక పంపండి
+Suggest a lighter day	తేలికైన రోజు సూచించండి
+Suggest a lighter day?	తేలికైన రోజు సూచించాలా?
+The app suggests tomorrow with fewer study slots. Only the student decides whether to use it.	రేపు తక్కువ చదువు స్లాట్‌లను యాప్ సూచిస్తుంది. దాన్ని వాడాలా వద్దా అనేది విద్యార్థి మాత్రమే నిర్ణయిస్తారు.
+Suggest it	సూచించండి
+Not a friend any more	ఇకపై స్నేహితుడు కాదు
+Move to another team	మరో టీమ్‌కు మార్చండి
+Which team?	ఏ టీమ్?
+Not a mentor any more	ఇకపై మెంటర్ కాదు
+Make a mentor	మెంటర్‌గా చేయండి
+Nothing to show yet	చూపించడానికి ఇంకా ఏమీ లేదు
+The result of a week is here from Monday on.	వారం ఫలితం సోమవారం నుండి ఇక్కడ ఉంటుంది.
+{1}h of study	{1} గంటల చదువు
+everyone together	అందరూ కలిసి
+Together you studied {1} hours	మీరు కలిసి {1} గంటలు చదివారు
+Together you reached {1} of {2} hours	మీరు కలిసి {2} గంటల్లో {1} చేరుకున్నారు
+Together: {1} of {2} hours	కలిసి: {2} గంటల్లో {1}
+Most improved	ఎక్కువ మెరుగుదల
+Longest run	అతి పొడవైన వరుస
+Earliest start	అతి తొందరి ప్రారంభం
+My place	నా స్థానం
+Share the result	ఫలితాన్ని షేర్ చేయండి
+Set the next goal: {1} hours	తదుపరి లక్ష్యం పెట్టండి: {1} గంటలు
+on most days at	చాలా రోజుల్లో
+What should they do?	వారు ఏమి చేయాలి?
+Write 2 answers…	2 జవాబులు రాయండి…
+How they see it	వారికి ఇలా కనిపిస్తుంది
+It lands in the to-do list of their next study slot. When they tick it there, you see it.	ఇది వారి తదుపరి చదువు స్లాట్ పనుల జాబితాలోకి వెళ్తుంది. వారు అక్కడ టిక్ చేసినప్పుడు మీకు కనిపిస్తుంది.
+Due	ఎప్పటిలోగా
+due	గడువు:
+Tonight	ఈ రాత్రి
+Sunday	ఆదివారం
+Choose a day	ఒక రోజు ఎంచుకోండి
+For	ఎవరికి
+All {1}	మొత్తం {1} మంది
+Only those behind	వెనుకబడినవారికి మాత్రమే
+Choose people	వ్యక్తులను ఎంచుకోండి
+Give the task	పని ఇవ్వండి
+Write the task first.	ముందు పనిని రాయండి.
+The task is given	పని ఇచ్చారు
+Who gets it?	ఎవరికి వస్తుంది?
+{1} min ago	{1} నిమిషాల క్రితం
+{1}h ago	{1} గంటల క్రితం
+yesterday	నిన్న
+{1} days ago	{1} రోజుల క్రితం
+Write a notice	నోటీసు రాయండి
+No notices yet	ఇంకా నోటీసులు లేవు
+A mentor can tell everyone something here, or ask for a vote.	మెంటర్ ఇక్కడ అందరికీ ఏదైనా చెప్పవచ్చు లేదా ఓటు అడగవచ్చు.
+Stays on top	పైనే ఉంటుంది
+Seen by {1} of {2}	{2} మందిలో {1} మంది చూశారు
+I have read it	నేను చదివాను
+Do not keep on top	పైన ఉంచవద్దు
+Keep on top	పైన ఉంచండి
+Delete this notice?	ఈ నోటీసును తొలగించాలా?
+Only mentors and the owner write here, so your phone is never full of messages.	ఇక్కడ మెంటర్లు, యజమాని మాత్రమే రాస్తారు, కాబట్టి మీ ఫోన్ ఎప్పుడూ సందేశాలతో నిండదు.
+The vote is closed	ఓటింగ్ ముగిసింది
+Open until	అప్పటివరకు తెరిచి ఉంటుంది:
+1 has voted	1 వ్యక్తి ఓటు వేశారు
+{1} have voted	{1} మంది ఓటు వేశారు
+your vote	మీ ఓటు
+In one line	ఒక్క లైన్‌లో
+More about it, if needed	అవసరమైతే మరిన్ని వివరాలు
+For a vote: one answer on each line	ఓటు కోసం: ప్రతి లైన్‌లో ఒక జవాబు
+Send	పంపండి
+Asked	అడిగారు:
+Decline	తిరస్కరించండి
+Rules	నియమాలు
+Ask me first	ముందు నన్ను అడగండి
+A mentor or you accept each new person	ప్రతి కొత్త వ్యక్తిని మెంటర్ లేదా మీరు అంగీకరిస్తారు
+Members may invite	సభ్యులు ఆహ్వానించవచ్చు
+They see the code and can share it	వారు కోడ్ చూస్తారు, దాన్ని షేర్ చేయవచ్చు
+Size limit	సభ్యుల పరిమితి
+now	ఇప్పుడు
+Works until you make a new one	మీరు కొత్తది తయారు చేసే వరకు పనిచేస్తుంది
+New code	కొత్త కోడ్
+It works for 7 days	ఇది 7 రోజులు పనిచేస్తుంది
+It works until I change it	నేను మార్చే వరకు పనిచేస్తుంది
+A new code stops the old one and its links. People you removed cannot come back with it.	కొత్త కోడ్ పాతదాన్ని, దాని లింక్‌లను ఆపేస్తుంది. మీరు తొలగించినవారు దీనితో తిరిగి రాలేరు.
+Who sees me studying	నేను చదవడం ఎవరు చూస్తారు
+Best for a big circle. Friends are the people you marked.	పెద్ద సర్కిల్‌కు ఉత్తమం. స్నేహితులు అంటే మీరు గుర్తించినవారు.
+All members of this circle	ఈ సర్కిల్‌లోని సభ్యులందరూ
+Nobody	ఎవరూ వద్దు
+You still count as one who studies, without a name	చదువుతున్నవారి లెక్కలో ఉంటారు, పేరు లేకుండా
+Studying now is switched off for this circle under What I share.	"నేను షేర్ చేసేవి" లో ఈ సర్కిల్‌కు "ఇప్పుడు చదువుతున్నారు" ఆఫ్‌లో ఉంది.
+Alerts	హెచ్చరికలు
+Important only	ముఖ్యమైనవి మాత్రమే
+Notices, tasks, notes and rooms I joined	నోటీసులు, పనులు, గమనికలు, నేను చేరిన గదులు
+Also cheers and challenges	అభినందనలు, సవాళ్లు కూడా
+I look in the app myself	నేనే యాప్‌లో చూస్తాను
+One summary a day	రోజుకు ఒక సారాంశం
+At 9 in the evening, for everything else. For all your circles.	మిగతా అన్నిటికీ రాత్రి 9కి. మీ అన్ని సర్కిళ్లకు.
+Quiet while I study	చదివేటప్పుడు నిశ్శబ్దం
+Everything waits until the slot ends. For all your circles.	స్లాట్ ముగిసే వరకు అన్నీ వేచి ఉంటాయి. మీ అన్ని సర్కిళ్లకు.
+With everyone here	ఇక్కడి అందరితో
+Used for the ranking, with plan and focus	ర్యాంకింగ్ కోసం, ప్రణాళిక, ఫోకస్‌తో
+Counts towards our goal	మన లక్ష్యంలో లెక్కకు వస్తుంది
+Shows you in the ring while you study live	లైవ్‌గా చదివేటప్పుడు మిమ్మల్ని రింగ్‌లో చూపిస్తుంది
+When I study	నేను ఎప్పుడు చదువుతాను
+Only the hours, to find a common time, and when your day begins	సమయాలు మాత్రమే, అందరికీ కుదిరే సమయం కనుగొనడానికి, మీ రోజు ఎప్పుడు మొదలవుతుందో కూడా
+With the mentors only	మెంటర్లతో మాత్రమే
+Only with	వీరితో మాత్రమే:
+Which slots I kept	నేను పాటించిన స్లాట్‌లు
+The times of your study slots, so that a mentor can help	మీ చదువు స్లాట్‌ల సమయాలు, మెంటర్ సహాయం చేయడానికి
+What your slots are called, your notes, apps, messages, location, email or phone number.	మీ స్లాట్‌ల పేర్లు, గమనికలు, యాప్‌లు, సందేశాలు, స్థానం, ఇమెయిల్ లేదా ఫోన్ నంబర్.
+People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	మీరు చదువుతున్నట్లు, ఎంతసేపటి నుండి అనేది ఈ సర్కిల్‌లోని వారు చూస్తారు. మీరు ఏమి చదువుతున్నారో చూడరు. "నేను షేర్ చేసేవి" లో దీన్ని ఆపివేయవచ్చు.
+You are not coming any more	మీరు ఇక రావడం లేదు
+1 person is going	1 వ్యక్తి వస్తున్నారు
+{1} people are going	{1} మంది వస్తున్నారు
+Not yet today	ఈ రోజు ఇంకా లేదు
+today	ఈ రోజు
+Next at	తదుపరిది:
+Everyone is on the way	అందరూ సరైన దారిలో ఉన్నారు
+1 person needs you today	ఈ రోజు 1 వ్యక్తికి మీరు అవసరం
+{1} people need you today	ఈ రోజు {1} మందికి మీరు అవసరం
+For you	మీ కోసం
+Rooms	గదులు
+Thank	ధన్యవాదాలు చెప్పండి
+We study together	మేము కలిసి చదువుతాం
+You are in the ranking like everyone else	అందరిలాగే మీరూ ర్యాంకింగ్‌లో ఉంటారు
+I am the mentor	నేను మెంటర్‌ని
+You guide the others, give tasks and are in no ranking	మీరు ఇతరులకు మార్గనిర్దేశం చేసి పనులు ఇస్తారు, ఏ ర్యాంకింగ్‌లోనూ ఉండరు
+You have asked already. A mentor has to accept you.	మీరు ఇప్పటికే అడిగారు. మెంటర్ మిమ్మల్ని అంగీకరించాలి.
+A mentor has to accept you first.	ముందు మెంటర్ మిమ్మల్ని అంగీకరించాలి.
+Ask to join	చేరడానికి అడగండి
+Your request was sent. You are in when a mentor accepts it.	మీ అభ్యర్థన పంపబడింది. మెంటర్ అంగీకరించగానే మీరు లోపల ఉంటారు.
+due tonight	ఈ రాత్రిలోగా
+due tomorrow	రేపటిలోగా
+Task from	పని ఇచ్చినవారు:
+a challenge for you	మీకు ఒక సవాలు
+a note for you	మీకు ఒక గమనిక
+Your mentor is thinking of you	మీ మెంటర్ మీ గురించి ఆలోచిస్తున్నారు
+Fewer study slots for tomorrow	రేపటికి తక్కువ చదువు స్లాట్‌లు
+Open a room and begin	ఒక గది తెరిచి మొదలుపెట్టండి
+A cheer from your circle	మీ సర్కిల్ నుండి ఒక అభినందన
+News from your circles	మీ సర్కిళ్ల వార్తలు
+1 cheer	1 అభినందన
+{1} cheers	{1} అభినందనలు
+1 challenge	1 సవాలు
+{1} challenges	{1} సవాళ్లు
+Your circles today	ఈ రోజు మీ సర్కిళ్లు
+Tomorrow is light already.	రేపు ఇప్పటికే తేలికగా ఉంది.
+take tomorrow a little easier. These slots would be free:	రేపు కొంచెం తేలికగా తీసుకోండి. ఈ స్లాట్‌లు ఖాళీగా ఉంటాయి:
+Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	రేపు మాత్రమే మారుతుంది. మీ దినచర్య అలాగే ఉంటుంది, దినచర్య ట్యాబ్‌లో ఏ స్లాట్‌నైనా తిరిగి తీసుకురావచ్చు.
+A lighter day?	తేలికైన రోజా?
+No, thank you	వద్దు, ధన్యవాదాలు
+Use it tomorrow	రేపు వాడండి
+Tomorrow is lighter now.	రేపు ఇప్పుడు తేలికగా ఉంది.
+Good start	మంచి ప్రారంభం
+Take some rest	కాస్త విశ్రాంతి తీసుకోండి
+Thank you	ధన్యవాదాలు
+Time to study	చదువుకునే సమయం
+Suggests a lighter day	తేలికైన రోజు సూచిస్తున్నారు
+Wants to study with you	మీతో చదవాలనుకుంటున్నారు
+Week until	ఈ తేదీ వరకు వారం:
+Made on your phone by Dinacharya: Focus Launcher	Dinacharya: Focus Launcher ద్వారా మీ ఫోన్‌లో తయారైంది
+Could not make the PDF.	PDF తయారు చేయలేకపోయాం.
+studying now	ఇప్పుడు చదువుతున్నారు
+The room is open now	గది ఇప్పుడు తెరిచి ఉంది
+The room is closed	గది మూసి ఉంది
+{1}st	{1}వ
+{1}nd	{1}వ
+{1}rd	{1}వ
+{1}th	{1}వ
+Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Pro లేకుండా మీరు ఒక సర్కిల్‌లో ఉండవచ్చు, మీరు సృష్టించే సర్కిల్‌లో 10 మంది ఉండవచ్చు. Pro తో మీరు 10 సర్కిళ్లలో ఉండవచ్చు, మీరు సృష్టించే సర్కిల్‌లో 150 మంది ఉండవచ్చు.
+On plan	ప్రణాళిక ప్రకారం
+Behind	వెనుక
+Not started	మొదలుపెట్టలేదు
+Not started or not shared	మొదలుపెట్టలేదు లేదా షేర్ చేయలేదు
+nobody yet	ఇంకా ఎవరూ లేరు
+It is seen after the slot, so it never interrupts study.	ఇది స్లాట్ తర్వాత కనిపిస్తుంది, కాబట్టి చదువుకు ఎప్పుడూ అంతరాయం ఉండదు.
+See	చూడండి
+{1} days	{1} రోజులు
+{1} hours	{1} గంటలు
+{1} people now, mentors too	ఇప్పుడు {1} మంది, మెంటర్లతో కలిపి
