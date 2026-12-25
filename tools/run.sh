@@ -79,6 +79,10 @@ sky rain 24; at 1200; sm lake l_rain ;;
 13) for g in de fr; do lang $g; inn $ME; shot ${g}_tab 1; co $CA; pg ${g}_today 2; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; co $CC; shot ${g}_big 1; co $CB; shot ${g}_board 1; cp_ $CA person --es person $KABIR --es name Kabir; shot ${g}_person 1; back; cp_ $CC rooms; shot ${g}_rooms 1; back; cp_ $CA share; shot ${g}_share 1; back; done ;;
 14) for g in bn gu; do lang $g; inn $ME; shot ${g}_tab 1; co $CA; pg ${g}_today 2; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; co $CC; shot ${g}_big 1; co $CB; shot ${g}_board 1; cp_ $CA person --es person $KABIR --es name Kabir; shot ${g}_person 1; back; cp_ $CC rooms; shot ${g}_rooms 1; back; cp_ $CA share; shot ${g}_share 1; back; done ;;
 15) for g in mr id; do lang $g; inn $ME; shot ${g}_tab 1; co $CA; pg ${g}_today 2; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; co $CC; shot ${g}_big 1; co $CB; shot ${g}_board 1; cp_ $CA person --es person $KABIR --es name Kabir; shot ${g}_person 1; back; cp_ $CC rooms; shot ${g}_rooms 1; back; cp_ $CA share; shot ${g}_share 1; back; done ;;
+16) for g in ta te; do lang $g; inn $ME; co $CA; shot ${g}_today 1; co $CB; pg ${g}_board 2; done; x=520; [ 16 = 17 ] && x=660; co $CA; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; lang ${g%% *} ;;
+17) for g in ru ar; do lang $g; inn $ME; co $CA; shot ${g}_today 1; co $CB; pg ${g}_board 2; done; x=520; [ 17 = 17 ] && x=660; co $CA; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; lang ${g%% *} ;;
+18) for g in de es; do lang $g; inn $ME; co $CA; shot ${g}_today 1; co $CB; pg ${g}_board 2; done; x=520; [ 18 = 17 ] && x=660; co $CA; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; lang ${g%% *} ;;
+19) for g in it pt; do lang $g; inn $ME; co $CA; shot ${g}_today 1; co $CB; pg ${g}_board 2; done; x=520; [ 19 = 17 ] && x=660; co $CA; adb shell input tap 390 370; sleep 2; shot ${g}_week 1; lang ${g%% *} ;;
 esac
 grep -vE " 200 *$" /tmp/circled.log | head -20 | sed 's/^/@@NOTE srv /'
 adb shell "run-as $P cat files/problems.log" | cut -c1-500 | grep -v "consent\|gms\|android\." | head -12 | sed 's/^/@@NOTE /'
