@@ -11,7 +11,7 @@ android {
         minSdk 26
         // Google Play needs new apps and updates to target Android 16 (API 36) or later.
         targetSdk 36
-        versionCode 137
+        versionCode 138
         versionName '1.0'
     }
 
@@ -44,7 +44,9 @@ android {
             signingConfig signingConfigs.shared
         }
         release {
-            minifyEnabled false
+            // R8 shortens the names of classes and methods and drops unused code, so the app is harder to read when taken apart.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig System.getenv('UPLOAD_KEYSTORE_FILE') ? signingConfigs.upload : signingConfigs.shared
         }
     }

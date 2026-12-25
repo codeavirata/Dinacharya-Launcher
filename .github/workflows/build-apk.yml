@@ -20,10 +20,17 @@ jobs:
           gradle-version: '8.13'
 
       - name: Build the APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug assembleRelease --no-daemon
 
       - name: Keep the APK
         uses: actions/upload-artifact@v4
         with:
           name: Dinacharya-Launcher-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      # The same app with its names shortened, as Google Play gets it, but signed with the test key.
+      - name: Keep the obfuscated APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dinacharya-Launcher-apk-obfuscated
+          path: app/build/outputs/apk/release/app-release.apk
