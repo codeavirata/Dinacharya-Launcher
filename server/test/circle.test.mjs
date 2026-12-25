@@ -215,11 +215,11 @@ ok('numbers older than three weeks are deleted', real.prepare('SELECT COUNT(*) A
 let five = 0, n = 0;
 const again = await enter('kabir', 'Kabir');
 const evils = ["' OR '1'='1", "'; DROP TABLE people; --", null, 5, [], {}, [['x']], '\u0000', 'a'.repeat(7000), '\ud800', true, -1, 1e999];
-for (const path of ['signin', 'state', 'open', 'days', 'create', 'look', 'join', 'name', 'share', 'leave', 'remove', 'newcode', 'rename', 'report', 'block', 'live', 'session', 'nothing', '../state', "state'--"])
+for (const path of ['signin', 'state', 'open', 'days', 'create', 'look', 'join', 'name', 'share', 'leave', 'remove', 'newcode', 'rename', 'report', 'block', 'live', 'session', 'now', 'person', 'word', 'goal', 'date', 'see', 'common', 'rooms', 'room', 'roomoff', 'roomgo', 'notices', 'notice', 'read', 'noticeoff', 'tasks', 'task', 'taskdone', 'taskoff', 'challenges', 'challenge', 'challengejoin', 'result', 'mentor', 'teams', 'mentorset', 'asks', 'answer', 'rules', 'seen', 'star', 'nothing', '../state', "state'--"])
   for (const v of evils) for (const b of [{ circle: v, person: v, code: v, name: v, days: v, day: v, why: v, token: v, state: v, left: v, study: v, rest: v, rounds: v, startIn: v }, { circle: c1, person: v, days: [v, { day: v, score: v }], name: v, day: v }]) { n++; if ((await post(path, b, again)).status >= 500) five++; }
 for (const raw of ['', '{', '[]', 'null', '"x"']) { n++; if ((await post('state', null, again, raw)).status >= 500) five++; }
 ok('hostile values never make it fail (' + n + ')', five === 0);
-ok('and every table is still there', real.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table'").get().n === 15);
+ok('and every table is still there', real.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table'").get().n === 33);
 
 let page = await handle(new Request('https://x.test/c/ABCD2345'), env);
 let html = await page.text();
