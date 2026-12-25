@@ -190,7 +190,12 @@ ok('nudges all who are behind at once', (await post('word', { circle: c, group: 
 await post('state', {}, asg.s);
 ok('no call needs more than 50 questions to the database', worst[0] <= 50, worst);
 
+for (let i = 0; i < 9; i++) await post('create', { name: 'Circle ' + i, pro: true }, asg.s);
+now += 400e3;
+r = await post('state', {}, asg.s);
+ok('the list of ten circles stays under 50 questions, with nothing known before', r.circles.length === 10 && worst[0] <= 50, worst);
 for (const p of [asg, kabir]) await post('delete', {}, p.s);
+ok('deleting an account in ten circles too', worst[0] <= 50 && real.prepare("SELECT COUNT(*) AS n FROM circles WHERE name LIKE 'Circle %'").get().n === 0, worst);
 ok('an account that is deleted leaves nothing', ['member_more', 'words', 'task_people', 'notice_seen', 'room_people', 'challenge_people', 'days_more', 'plans', 'people_more'].every(t => !JSON.stringify(real.prepare('SELECT * FROM ' + t).all()).includes(asg.id)) && !JSON.stringify(real.prepare('SELECT * FROM boards').all()).includes(asg.id));
 real.prepare('DELETE FROM members WHERE circle = ? AND person <> ?').run(c, meera.id);
 await post('leave', { circle: c }, meera.s);

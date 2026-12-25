@@ -84,13 +84,22 @@ const days = (s) => (s ? String(s).split(',').filter(d => DAY.test(d)) : []);
 // The numbers of a circle: worked out again after a minute in a big one, and after every change in a small one.
 export async function board(x, c, most = 60e3) {
   const { one, db, now, today } = x;
-  const b = await one(db.prepare('SELECT day, made, data FROM boards WHERE circle = ?').bind(c.id));
+  const b = x.boards ? x.boards[c.id] : await one(db.prepare('SELECT day, made, data FROM boards WHERE circle = ?').bind(c.id));
   if (b && b.day === today && now - b.made < most && now >= b.made) return JSON.parse(b.data);
   const got = await make(x, c);
   await db.prepare('INSERT INTO boards (circle, day, made, n, data) VALUES (?, ?, ?, ?, ?) ON CONFLICT(circle) DO UPDATE SET day = excluded.day, made = excluded.made, n = excluded.n, data = excluded.data').bind(c.id, today, now, got.people.length, JSON.stringify(got)).run();
   return got;
 }
 export const stale = (db, id) => db.prepare('DELETE FROM boards WHERE circle = ?').bind(id).run();
+
+// For the list of all circles: what is known already and who studies now, asked once for all of them. D1 takes 50 questions for one call.
+export async function ahead(x) {
+  const { all, db, me } = x;
+  x.boards = {}; x.lives = {}; x.shows = new Set();
+  for (const b of await all(db.prepare('SELECT b.circle, b.day, b.made, b.data FROM boards b JOIN members m ON m.circle = b.circle WHERE m.person = ?').bind(me.id))) x.boards[b.circle] = b;
+  for (const l of await all(db.prepare('SELECT s.circle AS here, s.person AS who, l.state, l.circle AS room, l.since, l.until, l.day, l.done, t.start, t.study, t.rest, t.rounds FROM members m JOIN live_share s ON s.circle = m.circle JOIN live l ON l.person = s.person LEFT JOIN together t ON t.circle = l.circle WHERE m.person = ?').bind(me.id))) (x.lives[l.here] = x.lives[l.here] || {})[l.who] = l;
+  for (const s of await all(db.prepare('SELECT circle FROM live_share WHERE person = ?').bind(me.id))) x.shows.add(s.circle);
+}
 
 // Who a person does not meet, and who counts them as a friend.
 export async function ties(x) {
@@ -103,7 +112,8 @@ export async function ties(x) {
 /** Everyone in a circle that this person may see, with places in the week. { people, hours, hidden: { study, rest } } */
 export async function seen(x, c, t, most) {
   const { all, db, me, now, today } = x, b = await board(x, c, most), lives = {}, hidden = { study: 0, rest: 0 };
-  for (const l of await all(db.prepare('SELECT s.person AS who, l.state, l.circle AS room, l.since, l.until, l.day, l.done, t.start, t.study, t.rest, t.rounds FROM live_share s JOIN live l ON l.person = s.person LEFT JOIN together t ON t.circle = l.circle WHERE s.circle = ?').bind(c.id))) lives[l.who] = l;
+  if (x.lives) Object.assign(lives, x.lives[c.id]);
+  else for (const l of await all(db.prepare('SELECT s.person AS who, l.state, l.circle AS room, l.since, l.until, l.day, l.done, t.start, t.study, t.rest, t.rounds FROM live_share s JOIN live l ON l.person = s.person LEFT JOIN together t ON t.circle = l.circle WHERE s.circle = ?').bind(c.id))) lives[l.who] = l;
   const own = b.people.find(p => p.id === me.id) || { team: '' };
   const people = b.people.filter(p => !t.gone.has(p.id)).map(p => {
     const off = days(p.off).includes(today), l = lives[p.id];
@@ -140,30 +150,40 @@ async function setMore(x, id, o) {
   await x.db.prepare('INSERT INTO circle_more (circle, goal, date_name, date_day, ask, invite, until) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(circle) DO UPDATE SET goal = excluded.goal, date_name = excluded.date_name, date_day = excluded.date_day, ask = excluded.ask, invite = excluded.invite, until = excluded.until').bind(id, r.goal, r.date_name, r.date_day, r.ask, r.invite, r.until).run();
 }
 
-/** What a person leaves behind in one circle; and, with an empty circle, all of it. */
-export async function forgetIn(x, id, person, empty) {
-  const { db } = x;
-  await db.prepare('DELETE FROM member_more WHERE circle = ? AND person = ?').bind(id, person).run();
-  await db.prepare('DELETE FROM words WHERE circle = ?1 AND (person = ?2 OR by = ?2)').bind(id, person).run();
-  await db.prepare('DELETE FROM task_people WHERE person = ? AND task IN (SELECT id FROM tasks WHERE circle = ?)').bind(person, id).run();
-  await db.prepare('DELETE FROM notice_seen WHERE person = ? AND notice IN (SELECT id FROM notices WHERE circle = ?)').bind(person, id).run();
-  await db.prepare('DELETE FROM room_people WHERE person = ? AND room IN (SELECT id FROM rooms WHERE circle = ?)').bind(person, id).run();
-  await db.prepare('DELETE FROM challenge_people WHERE person = ? AND challenge IN (SELECT id FROM challenges WHERE circle = ?)').bind(person, id).run();
-  await db.prepare('UPDATE teams SET mentor = ? WHERE circle = ? AND mentor = ?').bind('', id, person).run();
-  await stale(db, id);
-  if (!empty) return;
-  await db.prepare('DELETE FROM task_people WHERE task IN (SELECT id FROM tasks WHERE circle = ?)').bind(id).run();
-  await db.prepare('DELETE FROM notice_seen WHERE notice IN (SELECT id FROM notices WHERE circle = ?)').bind(id).run();
-  await db.prepare('DELETE FROM room_people WHERE room IN (SELECT id FROM rooms WHERE circle = ?)').bind(id).run();
-  await db.prepare('DELETE FROM together WHERE circle IN (SELECT id FROM rooms WHERE circle = ?)').bind(id).run();
-  await db.prepare('DELETE FROM challenge_people WHERE challenge IN (SELECT id FROM challenges WHERE circle = ?1 OR other = ?1)').bind(id).run();
-  await db.prepare('DELETE FROM challenges WHERE circle = ?1 OR other = ?1').bind(id).run();
-  await db.prepare('DELETE FROM tasks WHERE circle = ?').bind(id).run();
-  await db.prepare('DELETE FROM notices WHERE circle = ?').bind(id).run();
-  await db.prepare('DELETE FROM rooms WHERE circle = ?').bind(id).run();
-  await db.prepare('DELETE FROM teams WHERE circle = ?').bind(id).run();
-  await db.prepare('DELETE FROM asks WHERE circle = ?').bind(id).run();
-  await db.prepare('DELETE FROM circle_more WHERE circle = ?').bind(id).run();
+/**
+ * Takes a person out of one circle, or out of all of them ({@code id} is ''), with everything that belongs to them there. The oldest member (one of the
+ * mentors first) takes a circle over from an owner who goes. A circle with nobody left is deleted with all it holds.
+ */
+export async function goAway(x, person, id) {
+  const { all, db } = x, run = (q) => q.bind(person, id).run();
+  await run(db.prepare('DELETE FROM boards WHERE circle IN (SELECT circle FROM members WHERE person = ?1 AND (?2 = \'\' OR circle = ?2))'));
+  await run(db.prepare('DELETE FROM members WHERE person = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('DELETE FROM live_share WHERE person = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('DELETE FROM together WHERE person = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('DELETE FROM member_more WHERE person = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('DELETE FROM words WHERE (person = ?1 OR by = ?1) AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('DELETE FROM task_people WHERE person = ?1 AND (?2 = \'\' OR task IN (SELECT id FROM tasks WHERE circle = ?2))'));
+  await run(db.prepare('DELETE FROM notice_seen WHERE person = ?1 AND (?2 = \'\' OR notice IN (SELECT id FROM notices WHERE circle = ?2))'));
+  await run(db.prepare('DELETE FROM room_people WHERE person = ?1 AND (?2 = \'\' OR room IN (SELECT id FROM rooms WHERE circle = ?2))'));
+  await run(db.prepare('DELETE FROM challenge_people WHERE person = ?1 AND (?2 = \'\' OR challenge IN (SELECT id FROM challenges WHERE circle = ?2))'));
+  await run(db.prepare('UPDATE teams SET mentor = \'\' WHERE mentor = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  // what this person wrote for others goes with them
+  await run(db.prepare('DELETE FROM task_people WHERE task IN (SELECT id FROM tasks WHERE by = ?1 AND (?2 = \'\' OR circle = ?2))'));
+  await run(db.prepare('DELETE FROM tasks WHERE by = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('DELETE FROM notice_seen WHERE notice IN (SELECT id FROM notices WHERE by = ?1 AND (?2 = \'\' OR circle = ?2))'));
+  await run(db.prepare('DELETE FROM notices WHERE by = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('DELETE FROM room_people WHERE room IN (SELECT id FROM rooms WHERE by = ?1 AND (?2 = \'\' OR circle = ?2))'));
+  await run(db.prepare('DELETE FROM rooms WHERE by = ?1 AND (?2 = \'\' OR circle = ?2)'));
+  await run(db.prepare('UPDATE circles SET owner = (SELECT m.person FROM members m LEFT JOIN member_more o ON o.circle = m.circle AND o.person = m.person WHERE m.circle = circles.id ORDER BY COALESCE(o.mentor, 0) DESC, m.joined, m.rowid LIMIT 1) WHERE owner = ?1 AND (?2 = \'\' OR id = ?2) AND EXISTS (SELECT 1 FROM members m WHERE m.circle = circles.id)'));
+  if (!(await all(db.prepare('SELECT id FROM circles WHERE owner = ?1 AND (?2 = \'\' OR id = ?2) AND NOT EXISTS (SELECT 1 FROM members m WHERE m.circle = circles.id) LIMIT 1').bind(person, id))).length) return;
+  await db.prepare('DELETE FROM circles WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.circle = circles.id)').run();
+  await db.prepare('DELETE FROM challenges WHERE circle NOT IN (SELECT id FROM circles) OR (other <> \'\' AND other NOT IN (SELECT id FROM circles))').run();
+  await db.prepare('DELETE FROM challenge_people WHERE challenge NOT IN (SELECT id FROM challenges)').run();
+  await db.prepare('DELETE FROM removed WHERE circle NOT IN (SELECT id FROM circles)').run();
+  await db.prepare('DELETE FROM together WHERE circle NOT IN (SELECT id FROM circles) AND circle NOT IN (SELECT id FROM rooms)').run();
+  await db.prepare('DELETE FROM teams WHERE circle NOT IN (SELECT id FROM circles)').run();
+  await db.prepare('DELETE FROM asks WHERE circle NOT IN (SELECT id FROM circles)').run();
+  await db.prepare('DELETE FROM circle_more WHERE circle NOT IN (SELECT id FROM circles)').run();
 }
 /** The rest of a person, when the account is deleted. */
 export async function forgetAll(x, person) {
@@ -173,7 +193,6 @@ export async function forgetAll(x, person) {
   await db.prepare('DELETE FROM people_more WHERE person = ?').bind(person).run();
   await db.prepare('DELETE FROM stars WHERE person = ?1 OR other = ?1').bind(person).run();
   await db.prepare('DELETE FROM asks WHERE person = ?').bind(person).run();
-  await db.prepare('DELETE FROM words WHERE person = ?1 OR by = ?1').bind(person).run();
 }
 /** What is not shared in any circle any more is deleted, not only hidden. */
 export async function tidyMore(x) {
