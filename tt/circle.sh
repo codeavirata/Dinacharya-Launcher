@@ -1,4 +1,5 @@
 #!/bin/bash
+adb() { local s=60; case "$*" in *monkey*-s*|wait-for-device*) s=430;; install*) s=150;; *"am start -W"*) s=25;; esac; timeout $s "$(type -P adb)" "$@"; }
 # The whole release test on one Android version. No internet, so that no advert is asked for and nothing reaches the live server.
 P=app.dinacharya.launcher; C=app.dinacharya.wallpaper; D=/data/data/$P
 adb root; sleep 4; adb wait-for-device

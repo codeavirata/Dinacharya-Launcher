@@ -1,4 +1,5 @@
 #!/bin/bash
+adb() { local s=60; case "$*" in *monkey*-s*|wait-for-device*) s=430;; install*) s=150;; *"am start -W"*) s=25;; esac; timeout $s "$(type -P adb)" "$@"; }
 # The whole release test on one Android version. No internet, so that no advert is asked for and nothing reaches the live server.
 P=app.dinacharya.launcher; C=app.dinacharya.wallpaper; D=/data/data/$P
 adb root; sleep 4; adb wait-for-device
@@ -73,12 +74,12 @@ shot alarm_rings 2; adb shell dumpsys notification | grep -c "pkg=$P" | sed 's/^
 
 # 6. ten thousand random taps, in both kinds of home
 for m in routine simple; do say "== 6 random taps $m"; fresh "<int name=\"look_design\" value=\"1\" /><string name=\"app_mode\">$m</string>"; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null 2>&1; go MainActivity; sleep 3
-for seed in 11 22 33; do timeout 420 adb shell monkey -p $P -s $seed --throttle 40 --pct-syskeys 0 --pct-anyevent 0 --pct-appswitch 8 --pct-touch 58 --pct-motion 22 --pct-nav 6 --pct-majornav 6 --ignore-security-exceptions 2500 > m.txt 2>&1; tail -2 m.txt | tr '\n' ' ' | sed 's/^/@@NOTE monkey /'; echo; grep -m3 -E "^// (CRASH|NOT RESPONDING)" m.txt | sed 's/^/@@NOTE /'; adb shell am force-stop $P; bad "random taps $m $seed"; done; done
+for seed in 11 22 33; do adb shell monkey -p $P -s $seed --throttle 40 --pct-syskeys 0 --pct-anyevent 0 --pct-appswitch 8 --pct-touch 58 --pct-motion 22 --pct-nav 6 --pct-majornav 6 --ignore-security-exceptions 2500 > m.txt 2>&1; tail -2 m.txt | tr '\n' ' ' | sed 's/^/@@NOTE monkey /'; echo; grep -m3 -E "^// (CRASH|NOT RESPONDING)" m.txt | sed 's/^/@@NOTE /'; adb shell am force-stop $P; bad "random taps $m $seed"; done; done
 
 # 7. speed and memory
 say "== 7 speed"; fresh '<int name="look_design" value="1" />'; for s in MainActivity LauncherActivity; do for i in 1 2 3; do adb shell am force-stop $P; sleep 1; adb shell am start -W -n $P/$C.$s | grep TotalTime | tr -d '\r' | sed "s/^/@@NOTE $s /"; done; sleep 4; adb shell dumpsys meminfo $P | grep -m1 -E "TOTAL( PSS)?:? " | sed "s/^ */@@NOTE memory /"; done
 
 # 8. after a restart the alarms are set again
-say "== 8 restart"; allow; go MainActivity; sleep 4; b=$(adb shell dumpsys alarm | grep -c "$P"); adb reboot; sleep 20; timeout 240 adb wait-for-device; for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; adb root >/dev/null 2>&1; sleep 25; adb wait-for-device; say "alarms before $b, after the restart $(adb shell dumpsys alarm | grep -c "$P")"; shot restart 3; bad "restart"
+say "== 8 restart"; allow; go MainActivity; sleep 4; b=$(adb shell dumpsys alarm | grep -c "$P"); adb reboot; sleep 20; adb wait-for-device; for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; adb root >/dev/null 2>&1; sleep 25; adb wait-for-device; say "alarms before $b, after the restart $(adb shell dumpsys alarm | grep -c "$P")"; shot restart 3; bad "restart"
 adb shell cat $D/files/problems.log 2>/dev/null | cut -c1-400 | tail -25 | sed 's/^/@@LOG /'
 exit 0

@@ -1,4 +1,5 @@
 #!/bin/bash
+adb() { local s=60; case "$*" in *monkey*-s*|wait-for-device*) s=430;; install*) s=150;; *"am start -W"*) s=25;; esac; timeout $s "$(type -P adb)" "$@"; }
 # The whole release test on one Android version. No internet, so that no advert is asked for and nothing reaches the live server.
 P=app.dinacharya.launcher; C=app.dinacharya.wallpaper; D=/data/data/$P
 adb root; sleep 4; adb wait-for-device
@@ -26,7 +27,7 @@ open_() { adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/nul
 open_ 8; seen=""
 for i in $(seq 1 34); do dump; hit=""; tp=$(top)
   case "$tp" in $P/*ChooseActivity) q=$(python3 tt/ui.py "$style") && { adb shell input tap $q; sleep 1; dump; };; $P/*) ;; *permission*|*Permission*|*allpaper*|*equestRole*) ;; *) say "step $i outside: $tp"; adb shell input keyevent 4; sleep 1; open_ 3; continue;; esac
-  for w in "Set wallpaper" "Home screen and lock screen" "Home and lock screens" "Home screen" "Set as default" "Get started" "Use Clean" "Use this wallpaper" "Continue" "Next" "Use this" "Start using" "Skip for now" "Skip this one" "Not now" "Skip" "Done" "Finish" "Go to my home" "Got it" "OK" "Close" "While using the app" "Allow" "Later"; do q=$(python3 tt/ui.py "$w" 2>/dev/null) && { hit="$w"; break; }; done
+  for w in "Home screen and lock screen" "Home and lock screens" "Set as default" "Set the wallpaper" "Set wallpaper" "Home screen" "Get started" "Use Clean" "Use this wallpaper" "Continue" "Next" "Use this" "Start using" "Skip for now" "Skip this one" "Not now" "Skip" "Done" "Finish" "Go to my home" "Got it" "OK" "Close" "While using the app" "Allow" "Later"; do q=$(python3 tt/ui.py "$w" 2>/dev/null) && { hit="$w"; break; }; done
   shot walk${k}$i 0
   [ -z "$hit" ] && { say "step $i: end at $tp"; break; }
   say "step $i $tp -> $hit"; adb shell input tap $q; sleep 3; done; bad "first install $style"
@@ -40,10 +41,12 @@ lock() { sed '/^R/d' tt/n.txt > tt/l.txt; printf 'G\tStudy\t0\t1439\t127\t1\t0\t
 lock; sed -i 's/^strong=0/strong=1/' tt/l.txt
 base=$(echo "$base" | sed "s|<string name=\"launcher\">.*</string>|@L@|"); LX="<string name=\"launcher\">$(xml l)</string>"; base="${base%%@L@*}$LX${base#*@L@}"
 fresh '<int name="look_design" value="1" />'; go MainActivity; sleep 3; go LauncherActivity; sleep 4; say "lock service: $(adb shell dumpsys activity services $P | grep -c 'ServiceRecord.*GuardService')"
-adb shell am start -n $APP >/dev/null 2>&1; sleep 5; say "opened the locked app, in front now: $(top)"; shot lock 0; adb shell input keyevent 4; sleep 3; say "after back: $(top)"; adb shell am start -n $APP >/dev/null 2>&1; sleep 4; say "again: $(top)"; bad "lock"
+adb shell am start -n $APP >/dev/null 2>&1; sleep 5; say "opened the locked app, in front now: $(top)"; shot lock 0; adb shell input keyevent 4; sleep 3; say "after back: $(top)"; adb shell am start -n $APP >/dev/null 2>&1; sleep 4; say "again: $(top)"; adb shell input keyevent 3; sleep 2
+for k in 1 2 3 4 5 6; do adb shell am start -n $APP >/dev/null 2>&1; o=""; for z in 1 2 3 4 5 6; do sleep 1; case "$(top)" in *GuardActivity) o=$z; break;; esac; done; say "lock try $k: shown after ${o:-NEVER} s, $(top)"; adb shell input keyevent $([ $((k%2)) = 0 ] && echo 4 || echo 3); sleep 2; done
+bad "lock"
 for i in 1 2 3 4 5 6 7 8; do put dinacharya "$(echo "$base")"; adb shell am start -n $P/$C.LauncherActivity >/dev/null 2>&1; sleep 0.$((i%3+2)); adb shell am stopservice $P/$C.GuardService >/dev/null 2>&1; done; sleep 12; bad "lock started and stopped quickly"
 adb shell input keyevent 3; sleep 1
 # 8. after a restart the alarms are set again
-say "== 8 restart"; allow; go MainActivity; sleep 4; b=$(adb shell dumpsys alarm | grep -c "$P"); timeout 30 adb reboot; sleep 20; timeout 240 adb wait-for-device; for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 15; timeout 20 adb root >/dev/null 2>&1; sleep 5; timeout 60 adb wait-for-device; sleep 15; say "alarms before $b, after the restart $(adb shell dumpsys alarm | grep -c "$P")"; shot restart 3; bad "restart"
+say "== 8 restart"; allow; go MainActivity; sleep 4; b=$(adb shell dumpsys alarm | grep -c "$P"); adb reboot; sleep 20; adb wait-for-device; for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 15; adb root >/dev/null 2>&1; sleep 5; adb wait-for-device; sleep 15; say "alarms before $b, after the restart $(adb shell dumpsys alarm | grep -c "$P")"; shot restart 3; bad "restart"
 adb shell cat $D/files/problems.log 2>/dev/null | cut -c1-400 | tail -25 | sed 's/^/@@LOG /'
 exit 0
