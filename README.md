@@ -1957,8 +1957,8 @@ monitor; challenges and awards.
 - **Server:** `server/src/circle.js` on the same Worker and D1. Tables are made by the deploy workflow (`schema.sql`).
 - **Sign-in:** the app asks Google for a token with the profile scope only and shows it to the server, which asks Google whose it is and accepts it only
   when it was made for our Google Cloud project. Nothing new is needed in Google Cloud beyond the Android client that Backup uses, but its **project
-  number** must be in `server/wrangler.toml` (`GOOGLE_PROJECT`). The value there now is the Firebase project's number; if the Android client is in another
-  project, put that number instead (or both, with a comma).
+  number** must be in `server/wrangler.toml` (`GOOGLE_PROJECT`). It is 577670501709, the project "Dinacharya" that holds
+  the Android clients. The Firebase project (344157082467) is another one and has no clients.
   When the number is wrong the app says "Circle does not know this app yet" with the number that belongs there. Any other refusal ends with its reason in
   brackets: `token`, `google` (Google does not know the token), `audience`, `expired` or `person`.
 - **Limits:** without Pro one circle, and 10 people in a circle you make; with Pro 10 circles and 50 people. The app says whether it has Pro and the server
