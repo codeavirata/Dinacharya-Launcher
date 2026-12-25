@@ -22,12 +22,24 @@ final class CircleKit {
     private CircleKit() {
     }
 
+    private static int type(CircleClient.Person p) {
+        return p.me ? Looks.STUDY : TURN[Math.floorMod(p.id.hashCode(), TURN.length)];
+    }
+
+    /** The colour of a person's round mark, always the same for the same person, and of the letter on it. */
+    static int ground(CircleClient.Person p) {
+        return p.me ? Ui.BTN : Looks.ground(Ui.look, Ui.night, type(p));
+    }
+
+    static int letter(CircleClient.Person p) {
+        return p.me ? Ui.BTN_INK : Looks.words(Ui.look, Ui.night, type(p));
+    }
+
     /** The round mark of a person: the first letter of the name, always in the same colour for the same person. */
     static View mark(Activity a, CircleClient.Person p) {
-        int type = p.me ? Looks.STUDY : TURN[Math.floorMod(p.id.hashCode(), TURN.length)];
-        TextView t = Ui.label(a, CircleClient.initial(p.name), 16, p.me ? Ui.BTN_INK : Looks.words(Ui.look, Ui.night, type), true);
+        TextView t = Ui.label(a, CircleClient.initial(p.name), 16, letter(p), true);
         t.setGravity(Gravity.CENTER);
-        t.setBackground(Ui.box(a, p.me ? Ui.BTN : Looks.ground(Ui.look, Ui.night, type), 0, 22));
+        t.setBackground(Ui.box(a, ground(p), 0, 22));
         t.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, 44), Ui.dp(a, 44)));
         t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         Lang.keep(t);
@@ -101,7 +113,7 @@ final class CircleKit {
     static void failed(Activity a, CircleClient.Answer r) {
         if (r.pro) {
             new DBuilder(a).setTitle("Part of Pro")
-                    .setMessage("Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.")
+                    .setMessage("Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.")
                     .setPositiveButton("See Pro", (d, w) -> ProPrompt.open(a)).setNegativeButton("Not now", null).show();
         } else {
             Lang.toast(a, r.error, android.widget.Toast.LENGTH_LONG).show();
@@ -124,5 +136,272 @@ final class CircleKit {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         lp.setMarginStart(Ui.dp(a, startDp));
         return lp;
+    }
+
+    // ------------------------------------------------------------------ the parts of the circle screens
+
+    /** A heading of a card with something at its end (may be null). */
+    static LinearLayout head(Activity a, String title, View end) {
+        LinearLayout r = Kit.line(a);
+        TextView t = Ui.label(a, title, 16, Ui.INK, true);
+        asTyped(t);
+        t.setText(Lang.tr(title));
+        r.addView(t, Kit.grow());
+        if (end != null) r.addView(end, Kit.start(a, -2, -2, 12));
+        return r;
+    }
+
+    static TextView quiet(Activity a, String text) {
+        return own(a, text, 13, Ui.MUTED, false);
+    }
+
+    static LinearLayout card(Activity a, LinearLayout into, float top) {
+        LinearLayout c = Kit.card(a);
+        into.addView(c, Ui.wide(a, top));
+        return c;
+    }
+
+    /** A line under a card or a page. */
+    static void foot(Activity a, LinearLayout into, String text) {
+        TextView t = Ui.label(a, text, 13, Ui.MUTED, false);
+        t.setPaddingRelative(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
+        into.addView(t, Ui.wide(a, 4));
+    }
+
+    /** The small tonal answer at the end of a row: 44dp high to see, 48 to touch. */
+    static TextView small(Activity a, String label, View.OnClickListener click) {
+        return small(a, label, false, click);
+    }
+
+    static TextView small(Activity a, String label, boolean main, View.OnClickListener click) {
+        TextView t = Ui.label(a, label, 14, main ? Ui.BTN_INK : Ui.INK, true);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(Ui.dp(a, 48));
+        t.setMinWidth(Ui.dp(a, 72));
+        t.setMaxWidth(Ui.dp(a, 150));
+        t.setPadding(Ui.dp(a, 18), Ui.dp(a, 2), Ui.dp(a, 18), Ui.dp(a, 2));
+        int up = Ui.dp(a, 2);
+        t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, main ? Ui.BTN : Ui.TONAL, 0, 22, Ui.RIPPLE), 0, up, 0, up));
+        t.setOnClickListener(click);
+        Ui.springy(t);
+        return t;
+    }
+
+    /** One line of a list: a mark (may be null), words with a line under them, and something at the end (may be null). {@code title} and {@code sub} are in the person's language already. */
+    static LinearLayout item(Activity a, LinearLayout into, View mark, String title, String sub, View end) {
+        if (into.getChildCount() > 0 && Boolean.TRUE.equals(into.getChildAt(into.getChildCount() - 1).getTag())) {
+            into.addView(Ui.rule(a), new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(a, 1))));
+        }
+        LinearLayout r = Kit.line(a);
+        r.setTag(Boolean.TRUE);
+        r.setMinimumHeight(Ui.dp(a, 64));
+        r.setPadding(0, Ui.dp(a, 8), 0, Ui.dp(a, 8));
+        if (mark != null) r.addView(mark);
+        LinearLayout w = Kit.column(a);
+        w.addView(own(a, title, 15, Ui.INK, false), Ui.wide(a, 0));
+        if (sub != null && !sub.isEmpty()) w.addView(own(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
+        r.addView(w, after(a, mark == null ? 0 : 6));
+        if (end != null) r.addView(end, Kit.start(a, -2, -2, 12));
+        into.addView(r, Ui.wide(a, 0));
+        return r;
+    }
+
+    /** A face at the start of a row; its ring reaches a little out of the column. */
+    static View face(Activity a, CircleClient.Person p, float d) {
+        CircleDraw.Face f = new CircleDraw.Face(a, p, d);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.setMarginStart(Ui.dp(a, -6));
+        f.setLayoutParams(lp);
+        return f;
+    }
+
+    static View face(Activity a, String id, String name, float d) {
+        CircleClient.Person p = new CircleClient.Person();
+        p.id = id;
+        p.name = name;
+        return face(a, p, d);
+    }
+
+    /** A face over a name and a line: one place in a grid. */
+    static View cell(Activity a, CircleClient.Person p, String line, View.OnClickListener click) {
+        LinearLayout t = Kit.column(a);
+        t.setGravity(Gravity.CENTER_HORIZONTAL);
+        t.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 4));
+        t.addView(new CircleDraw.Face(a, p, 48), new LinearLayout.LayoutParams(-2, -2));
+        TextView n = own(a, p.me ? Lang.tr("You") : p.name, 13, Ui.INK, true);
+        TextView s = own(a, line, 12, "study".equals(p.live) ? Ui.TEAL_DARK : "break".equals(p.live) ? Ui.AMBER : Ui.MUTED, false);
+        for (TextView v : new TextView[]{n, s}) {
+            v.setSingleLine(true);
+            v.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            v.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        }
+        t.addView(n, Ui.wide(a, 2));
+        t.addView(s, Ui.wide(a, 0));
+        t.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 16, Ui.RIPPLE));
+        t.setContentDescription((p.me ? Lang.tr("You") : p.name) + ", " + line);
+        t.setOnClickListener(click);
+        return t;
+    }
+
+    /** Views in rows of {@code across}, all of one width. */
+    static void grid(Activity a, LinearLayout into, java.util.List<View> cells, int across, float gap) {
+        LinearLayout row = null;
+        for (int i = 0; i < cells.size(); i++) {
+            if (i % across == 0) {
+                row = new LinearLayout(a);
+                row.setBaselineAligned(false);
+                into.addView(row, Ui.wide(a, i == 0 ? 8 : gap));
+            }
+            row.addView(cells.get(i), new LinearLayout.LayoutParams(0, -2, 1f));
+        }
+        for (int i = cells.size() % across; i > 0 && i < across; i++) row.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
+    }
+
+    /** Chips in one line that can be pushed along; {@code at} is the one that is on (-1: none). */
+    static View pills(Activity a, String[] names, int at, java.util.function.IntConsumer pick) {
+        android.widget.HorizontalScrollView s = new android.widget.HorizontalScrollView(a);
+        s.setHorizontalScrollBarEnabled(false);
+        s.setClipToPadding(false);
+        LinearLayout r = Kit.line(a);
+        for (int i = 0; i < names.length; i++) {
+            final int k = i;
+            r.addView(pill(a, names[i], i == at, v -> pick.accept(k)), Kit.start(a, -2, -2, i == 0 ? 0 : 8));
+        }
+        s.addView(r);
+        return s;
+    }
+
+    static TextView pill(Activity a, String name, boolean on, View.OnClickListener click) {
+        TextView t = own(a, Lang.tr(name), 14, Ui.INK, true);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(Ui.dp(a, 48));
+        t.setPadding(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
+        int up = Ui.dp(a, 2);
+        t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, on ? Ui.TONAL : Ui.SURFACE, on ? 0 : CircleDraw.faint(), 22, Ui.RIPPLE), 0, up, 0, up));
+        t.setSelected(on);
+        t.setOnClickListener(click);
+        return t;
+    }
+
+    /** Chips that go on in the next line when there is no more room. */
+    static View wrapped(Activity a, String[] names, java.util.function.IntPredicate on, java.util.function.IntConsumer pick) {
+        LinearLayout col = Kit.column(a), row = null;
+        float room = a.getResources().getDisplayMetrics().widthPixels / a.getResources().getDisplayMetrics().density - 74, used = 0;
+        for (int i = 0; i < names.length; i++) {
+            final int k = i;
+            TextView t = pill(a, names[i], on.test(i), v -> pick.accept(k));
+            t.measure(0, 0);
+            float w = t.getMeasuredWidth() / a.getResources().getDisplayMetrics().density;
+            if (row == null || used + 8 + w > room) {
+                row = Kit.line(a);
+                col.addView(row, Ui.wide(a, col.getChildCount() == 0 ? 0 : 4));
+                used = -8;
+            }
+            row.addView(t, Kit.start(a, -2, -2, used < 0 ? 0 : 8));
+            used += 8 + w;
+        }
+        return col;
+    }
+
+    /** Two ways to look at the same thing. */
+    static View two(Activity a, String left, String right, int at, java.util.function.IntConsumer pick) {
+        LinearLayout r = Kit.line(a);
+        int in = Ui.dp(a, 4);
+        r.setPadding(in, in, in, in);
+        r.setBackground(Ui.box(a, CircleDraw.pale(), 0, 28));
+        for (int i = 0; i < 2; i++) {
+            final int k = i;
+            TextView t = Ui.label(a, i == 0 ? left : right, 14, i == at ? Ui.INK : Ui.MUTED, true);
+            t.setGravity(Gravity.CENTER);
+            t.setMinHeight(Ui.dp(a, 48));
+            t.setSelected(i == at);
+            t.setBackground(Ui.pressable(a, i == at ? Ui.SURFACE : 0x00FFFFFF, 0, 24, Ui.RIPPLE));
+            t.setOnClickListener(v -> pick.accept(k));
+            r.addView(t, Kit.grow());
+        }
+        return r;
+    }
+
+    /** One of a few answers, with what it means. */
+    static void choice(Activity a, LinearLayout into, String title, String sub, boolean on, Runnable then) {
+        Kit.Dot d = new Kit.Dot(a);
+        d.set(on);
+        LinearLayout r = item(a, into, d, Lang.tr(title), Lang.tr(sub), null);
+        ((LinearLayout.LayoutParams) r.getChildAt(1).getLayoutParams()).setMarginStart(Ui.dp(a, 14));
+        r.setSelected(on);
+        r.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 12, Ui.RIPPLE));
+        r.setOnClickListener(v -> then.run());
+    }
+
+    static void toggle(Activity a, LinearLayout into, String title, String sub, boolean on, Consumer<Boolean> then) {
+        android.widget.Switch s = Ui.toggle(a, "", on, (v, now) -> then.accept(now));
+        s.setContentDescription(Lang.tr(title));
+        item(a, into, null, Lang.tr(title), Lang.tr(sub), s);
+    }
+
+    /** Two large answers beside each other; one under the other when the words are long or large. */
+    static void pair(Activity a, LinearLayout into, View one, View two, float top) {
+        LinearLayout r = Kit.line(a);
+        r.addView(one, new LinearLayout.LayoutParams(0, -1, 1f));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1f);
+        lp.setMarginStart(Ui.dp(a, 8));
+        r.addView(two, lp);
+        into.addView(r, Ui.wide(a, top));
+    }
+
+    /** A larger field for a few lines. */
+    static EditText lines(Activity a, String hint, int most, int lines) {
+        EditText e = field(a, hint, "", most, false);
+        e.setSingleLine(false);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        e.setMinLines(lines);
+        e.setMaxLines(lines + 4);
+        e.setTextSize(16);
+        e.setGravity(Gravity.TOP | Gravity.START);
+        e.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
+        return e;
+    }
+
+    /** "2:30 PM" for a minute of the day. */
+    static String clock(android.content.Context c, int minute) {
+        int m = Math.floorMod(minute, 1440);
+        return java.time.LocalTime.of(m / 60, m % 60).format(java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.is24HourFormat(c) ? "H:mm" : "h:mm a", Lang.locale()));
+    }
+
+    static String date(String day, String pattern) {
+        try {
+            return java.time.LocalDate.parse(day).format(java.time.format.DateTimeFormatter.ofPattern(pattern, Lang.locale()));
+        } catch (RuntimeException e) {
+            return day;
+        }
+    }
+
+    /** "Today", "Tomorrow" or the date. */
+    static String due(android.content.Context c, String day) {
+        String today = CircleStore.today(c);
+        if (day.equals(today)) return Lang.tr("due tonight");
+        try {
+            if (java.time.LocalDate.parse(today).plusDays(1).toString().equals(day)) return Lang.tr("due tomorrow");
+        } catch (RuntimeException e) {
+            // shown as it is
+        }
+        return Lang.tr("due") + " " + date(day, "d MMMM");
+    }
+
+    /** The first letters of the days from Monday on. */
+    static String[] days() {
+        String[] out = new String[7];
+        for (int i = 0; i < 7; i++) out[i] = java.time.DayOfWeek.of(i + 1).getDisplayName(java.time.format.TextStyle.NARROW_STANDALONE, Lang.locale());
+        return out;
+    }
+
+    /** Monday is 0. */
+    static int weekday(android.content.Context c) {
+        try {
+            return java.time.LocalDate.parse(CircleStore.today(c)).getDayOfWeek().getValue() - 1;
+        } catch (RuntimeException e) {
+            return 0;
+        }
     }
 }

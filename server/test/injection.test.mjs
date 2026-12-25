@@ -6,7 +6,7 @@ import { handle } from '../src/index.js';
 let fails = 0; const ok = (n, v) => { console.log((v ? 'PASS ' : 'FAIL ') + n); if (!v) fails++; };
 
 // ---- 1) every prepare() takes one fixed quoted string (or a look-up in the fixed COUNT_SQL table), never a built string
-const src = fs.readFileSync(new URL('../src/index.js', import.meta.url), 'utf8') + '\n' + fs.readFileSync(new URL('../src/circle.js', import.meta.url), 'utf8');
+const src = fs.readFileSync(new URL('../src/index.js', import.meta.url), 'utf8') + '\n' + fs.readFileSync(new URL('../src/circle.js', import.meta.url), 'utf8') + '\n' + fs.readFileSync(new URL('../src/circlemore.js', import.meta.url), 'utf8');
 const bad = []; let n = 0;
 for (let i = src.indexOf('prepare('); i !== -1; i = src.indexOf('prepare(', i + 1)) {
   n++;

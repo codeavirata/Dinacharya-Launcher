@@ -51,6 +51,12 @@ public final class CircleClient {
         /** How many others are studying live now, when the list was read. */
         public int studying;
         public boolean owner, shareScore, shareHours, shareLive, paused;
+        /** This person guides the circle, and how the days of the others stand: on plan, behind, not begun, and how many need help. */
+        public boolean mentor;
+        public int ok, late, none, need;
+        /** The small ring of the first members: who studies now ("study", "break", "") and how much of the day is done, 0 to 100. */
+        public final List<String> ringOn = new ArrayList<>();
+        public final List<Integer> ringPart = new ArrayList<>();
     }
 
     /** One person in a circle. */
@@ -62,12 +68,23 @@ public final class CircleClient {
         /** Live study: "study", "break" or "", for how many seconds, and the minutes of study today. */
         public String live = "";
         public int secs, today;
+        /** The room this person sits in, or "". */
+        public String room = "", team = "";
+        public boolean mentor, star;
+        /** Days in a row, and the scores from Monday on (-1 for none). */
+        public int run;
+        public int[] week = new int[0];
+        /** For a mentor: how the day stands ("ok", "behind", "none", "away", "hidden"). */
+        public String state = "";
     }
 
     /** The numbers of one day, as they are sent. */
     public static final class Day {
         public final String day;
         public final int score, plan, focus, study;
+        /** When the first slot began (a minute of the day, or -1), and the study slots as times with kept or missed: sent only to a circle that may know. */
+        public int first = -1;
+        public String slots = "";
 
         public Day(String day, int score, int plan, int focus, int study) {
             this.day = day;
@@ -144,20 +161,39 @@ public final class CircleClient {
             Object v = fields[i + 1];
             if (v == null) continue;
             sb.append(',').append(MiniJson.quote((String) fields[i])).append(':');
-            if (v instanceof Boolean || v instanceof Integer) sb.append(v);
-            else if (v instanceof List) {
-                sb.append('[');
-                String sep = "";
-                for (Object o : (List<?>) v) {
-                    Day d = (Day) o;
-                    sb.append(sep).append("{\"day\":").append(MiniJson.quote(d.day)).append(",\"score\":").append(d.score).append(",\"plan\":").append(d.plan)
-                            .append(",\"focus\":").append(d.focus).append(",\"study\":").append(d.study).append('}');
-                    sep = ",";
-                }
-                sb.append(']');
-            } else sb.append(MiniJson.quote(String.valueOf(v)));
+            value(sb, v);
         }
         return sb.append('}').toString();
+    }
+
+    private static void value(StringBuilder sb, Object v) {
+        if (v instanceof Boolean || v instanceof Integer) sb.append(v);
+        else if (v instanceof Day) {
+            Day d = (Day) v;
+            sb.append("{\"day\":").append(MiniJson.quote(d.day)).append(",\"score\":").append(d.score).append(",\"plan\":").append(d.plan)
+                    .append(",\"focus\":").append(d.focus).append(",\"study\":").append(d.study);
+            if (d.first >= 0) sb.append(",\"first\":").append(d.first);
+            if (!d.slots.isEmpty()) sb.append(",\"slots\":").append(MiniJson.quote(d.slots));
+            sb.append('}');
+        } else if (v instanceof Map) {
+            sb.append('{');
+            String sep = "";
+            for (Map.Entry<?, ?> e : ((Map<?, ?>) v).entrySet()) {
+                sb.append(sep).append(MiniJson.quote(String.valueOf(e.getKey()))).append(':');
+                value(sb, e.getValue());
+                sep = ",";
+            }
+            sb.append('}');
+        } else if (v instanceof List) {
+            sb.append('[');
+            String sep = "";
+            for (Object o : (List<?>) v) {
+                sb.append(sep);
+                value(sb, o);
+                sep = ",";
+            }
+            sb.append(']');
+        } else sb.append(MiniJson.quote(String.valueOf(v)));
     }
 
     // ------------------------------------------------------------------ reading answers
@@ -193,6 +229,15 @@ public final class CircleClient {
             c.shareLive = Boolean.TRUE.equals(m.get("shareLive"));
             c.studying = (int) MiniJson.num(m, "studying", 0);
             c.paused = Boolean.TRUE.equals(m.get("paused"));
+            c.mentor = Boolean.TRUE.equals(m.get("mentor"));
+            c.ok = (int) MiniJson.num(m, "ok", 0);
+            c.late = (int) MiniJson.num(m, "late", 0);
+            c.none = (int) MiniJson.num(m, "none", 0);
+            c.need = (int) MiniJson.num(m, "need", 0);
+            for (Map<String, Object> r : maps(m, "ring")) {
+                c.ringOn.add(str(r, "on"));
+                c.ringPart.add((int) MiniJson.num(r, "part", 0));
+            }
             if (!c.id.isEmpty()) out.add(c);
         }
         return out;
@@ -201,7 +246,11 @@ public final class CircleClient {
     /** The people in an "open" answer ("people"), or the blocked ones in a "state" answer ("blocked"). */
     public static List<Person> people(Answer a, String key) {
         List<Person> out = new ArrayList<>();
-        for (Map<String, Object> m : maps(a.data, key)) {
+        for (Map<String, Object> m : maps(a.data, key)) out.add(person(m));
+        return out;
+    }
+
+    static Person person(Map<String, Object> m) {
             Person p = new Person();
             p.id = str(m, "id");
             p.name = str(m, "name");
@@ -218,9 +267,96 @@ public final class CircleClient {
             p.live = str(m, "live");
             p.secs = (int) MiniJson.num(m, "secs", 0);
             p.today = (int) MiniJson.num(m, "today", 0);
-            out.add(p);
+            p.room = str(m, "room");
+            p.team = str(m, "team");
+            p.mentor = Boolean.TRUE.equals(m.get("mentor"));
+            p.star = Boolean.TRUE.equals(m.get("star"));
+            p.run = (int) MiniJson.num(m, "run", 0);
+            p.state = str(m, "st");
+            p.week = ints(m, "w");
+            return p;
+    }
+
+    static int[] ints(Map<String, Object> m, String k) {
+        Object l = m.get(k);
+        if (!(l instanceof List)) return new int[0];
+        int[] out = new int[((List<?>) l).size()];
+        for (int i = 0; i < out.length; i++) {
+            Object o = ((List<?>) l).get(i);
+            out[i] = o instanceof Number ? ((Number) o).intValue() : 0;
         }
         return out;
+    }
+
+    static List<String> texts(Map<String, Object> m, String k) {
+        List<String> out = new ArrayList<>();
+        Object l = m.get(k);
+        if (l instanceof List) for (Object o : (List<?>) l) if (o instanceof String) out.add((String) o);
+        return out;
+    }
+
+    static boolean yes(Map<String, Object> m, String k) {
+        return Boolean.TRUE.equals(m.get(k));
+    }
+
+    static int num(Map<String, Object> m, String k) {
+        return (int) MiniJson.num(m, k, 0);
+    }
+
+    /** Everything of an "open" answer that is asked for more than once. */
+    public static final class Open {
+        public final Answer data;
+        /** The people in the ranking, and the mentors, who are in none. */
+        public final List<Person> people = new ArrayList<>(), mentors = new ArrayList<>();
+        public Person me;
+        public final boolean owner, boss, mentor;
+        /** People who study or rest and let nobody here see who they are. */
+        public final int hidden, hiddenRest;
+        public final int[] hours;
+
+        public Open(Answer a) {
+            data = a;
+            for (Person p : CircleClient.people(a, "people")) {
+                (p.mentor ? mentors : people).add(p);
+                if (p.me) me = p;
+            }
+            owner = a.yes("owner");
+            boss = a.yes("boss");
+            mentor = a.yes("mentor");
+            hidden = a.num("hidden");
+            hiddenRest = a.num("hiddenRest");
+            hours = ints(a.data, "hours");
+        }
+
+        public Person find(String id) {
+            for (Person p : people) if (p.id.equals(id)) return p;
+            for (Person p : mentors) if (p.id.equals(id)) return p;
+            return null;
+        }
+
+        public int studying() {
+            int n = hidden;
+            for (Person p : people) if ("study".equals(p.live)) n++;
+            return n;
+        }
+
+        /** Who studies now is asked more often than the rest: the short answer is written into this one. */
+        public void live(Answer now) {
+            Map<String, Person> by = new HashMap<>();
+            for (Person p : CircleClient.people(now, "people")) by.put(p.id, p);
+            for (List<Person> l : new List[]{people, mentors}) for (Person p : l) {
+                Person n = by.get(p.id);
+                p.live = n == null ? "" : n.live;
+                p.secs = n == null ? 0 : n.secs;
+                p.room = n == null ? "" : n.room;
+                if (n != null) p.today = n.today;
+            }
+        }
+
+        public String teamName(String team) {
+            for (Map<String, Object> t : maps(data.data, "teams")) if (str(t, "id").equals(team)) return str(t, "name");
+            return "";
+        }
     }
 
     /** A session a circle studies together. */
@@ -252,6 +388,17 @@ public final class CircleClient {
             return x < 2 ? b.secs - a.secs : b.today - a.today;
         });
         return out;
+    }
+
+    /** One place of a list: my team and my friends first, then whoever has studied longest. */
+    public static List<Person> nearFirst(List<Person> people, String team) {
+        List<Person> out = byLive(people);
+        out.sort((a, b) -> near(b, team) - near(a, team));   // the order within each is kept
+        return out;
+    }
+
+    private static int near(Person p, String team) {
+        return p.star || !team.isEmpty() && team.equals(p.team) ? 1 : 0;
     }
 
     private static int order(Person p) {
