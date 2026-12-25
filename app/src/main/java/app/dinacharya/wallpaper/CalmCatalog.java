@@ -28,36 +28,30 @@ public final class CalmCatalog {
     private CalmCatalog() {
     }
 
-    /** A wallpaper that the app draws itself: three colours from the top down, and how it is built. */
+    /** A wallpaper that the app draws itself: its colours from the top down to the horizon. {@link CalmScenes} draws it. */
     public static final class Scene {
         public final String id;
         public final String name;
         public final int top, mid, bottom;
         /** Whether the time and date are written in a light colour (on a dark picture) or a dark one. */
         public final boolean light;
-        /** How many soft hills lie along the bottom (0 to 3). */
-        public final int hills;
-        public final boolean stars;
-
-        Scene(String id, String name, int top, int mid, int bottom, boolean light, int hills, boolean stars) {
+        Scene(String id, String name, int top, int mid, int bottom, boolean light) {
             this.id = id;
             this.name = name;
             this.top = top;
             this.mid = mid;
             this.bottom = bottom;
             this.light = light;
-            this.hills = hills;
-            this.stars = stars;
         }
     }
 
     public static final Scene[] BUILT_IN = {
-            new Scene("dawn", "Soft dawn", 0xFFF6D7C3, 0xFFE8B7C4, 0xFFB9A8D6, false, 3, false),
-            new Scene("lake", "Still lake", 0xFF14243A, 0xFF2E4A62, 0xFF5B7F8F, true, 2, false),
-            new Scene("dunes", "Warm dunes", 0xFFF3E3C8, 0xFFE0B98A, 0xFFB98558, false, 3, false),
-            new Scene("mist", "Misty hills", 0xFFE3EDE9, 0xFFA7C4BC, 0xFF5E8A84, false, 3, false),
-            new Scene("sage", "Quiet sage", 0xFFD9E7DB, 0xFFB5CCB9, 0xFF8FAE97, false, 0, false),
-            new Scene("night", "Still night", 0xFF0B1220, 0xFF1B2A44, 0xFF3B4F73, true, 2, true),
+            new Scene("dawn", "Soft dawn", 0xFFD9E1EA, 0xFFF1DDD1, 0xFFE9B79F, false),
+            new Scene("lake", "Still lake", 0xFF14243A, 0xFF29455C, 0xFF456577, true),
+            new Scene("dunes", "Warm dunes", 0xFFEEE6DA, 0xFFF2E0C6, 0xFFE9C79C, false),
+            new Scene("mist", "Misty hills", 0xFFE3EAE9, 0xFFEEF2EF, 0xFFCFDCD7, false),
+            new Scene("sage", "Quiet sage", 0xFFE9EDE4, 0xFFDCE3D7, 0xFFCFDACB, false),
+            new Scene("night", "Still night", 0xFF060A13, 0xFF0E1829, 0xFF34476A, true),
     };
 
     public static Scene builtIn(String id) {
@@ -183,12 +177,5 @@ public final class CalmCatalog {
             out |= (Math.round(ca + (cb - ca) * t) & 0xFF) << shift;
         }
         return out;
-    }
-
-    /** The colour of hill {@code i} of {@code n}: the nearest is the deepest, each one behind it lighter and closer to the sky. */
-    public static int hillColor(Scene s, int i, int n) {
-        float depth = n <= 1 ? 0f : (float) i / (n - 1);   // 0 for the one in front
-        int base = mix(s.bottom, s.light ? 0xFF000000 : 0xFF3A3050, 0.28f);
-        return mix(base, s.mid, depth * 0.7f);
     }
 }

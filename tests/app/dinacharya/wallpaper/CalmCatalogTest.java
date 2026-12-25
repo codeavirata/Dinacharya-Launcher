@@ -30,7 +30,6 @@ public final class CalmCatalogTest {
         check(CalmCatalog.builtIn("nope") == null && CalmCatalog.builtIn(null) == null, "an unknown id is not one");
         for (CalmCatalog.Scene s : CalmCatalog.BUILT_IN) {
             check(CalmCatalog.goodId(s.id) && CalmCatalog.goodName(s.name), "a good id and name for " + s.id);
-            check(s.hills >= 0 && s.hills <= 3, "hills 0..3 for " + s.id);
         }
 
         // a good list
@@ -112,9 +111,6 @@ public final class CalmCatalogTest {
         check(CalmCatalog.mix(0xFF000000, 0xFFFFFFFF, 0f) == 0xFF000000 && CalmCatalog.mix(0xFF000000, 0xFFFFFFFF, 1f) == 0xFFFFFFFF, "mix ends");
         check(CalmCatalog.mix(0xFF000000, 0xFFFFFFFF, 0.5f) == 0xFF808080, "mix middle");
         check(CalmCatalog.mix(0xFF102030, 0xFF405060, -3f) == 0xFF102030 && CalmCatalog.mix(0xFF102030, 0xFF405060, 9f) == 0xFF405060, "mix is clamped");
-        for (CalmCatalog.Scene s : CalmCatalog.BUILT_IN) {
-            for (int i = 0; i < 3; i++) check((CalmCatalog.hillColor(s, i, 3) >>> 24) == 0xFF, "hills are opaque for " + s.id);
-        }
 
         // the clock
         ZoneId ist = ZoneId.of("Asia/Kolkata");

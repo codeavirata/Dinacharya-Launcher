@@ -27,7 +27,7 @@ final class SkyPaint {
     private static final int GOLDEN = 0x9E3779B9;
 
     /** A number from 0 to 1 that is always the same for the same {@code i} and {@code k}. */
-    private static float spot(int i, int k) {
+    static float spot(int i, int k) {
         int h = (i + 1) * GOLDEN + k * 0x85EBCA6B;
         h ^= h >>> 15;
         h *= 0x2C1B3C6D;
@@ -59,6 +59,14 @@ final class SkyPaint {
         if (s.weather == SkyNow.FOG) mist(c, y0, foot, cloud);
         else if (s.weather == SkyNow.SNOW) snow(c, y0 + 20f, foot, fall);
         else if (s.wet()) rain(c, y0 + (y1 - y0) * 0.25f, foot, fall, s.weather == SkyNow.RAIN ? 1f : 1.6f);
+    }
+
+    /** Only what falls or hangs in the air (rain, snow, mist, far lightning), for a picture that has clouds of its own. */
+    void falling(Canvas c, SkyNow s, int color, float y0, float foot) {
+        if (s.weather == SkyNow.FOG) mist(c, y0, foot, DaySky.mix(color, 0xFFFFFFFF, s.night > 0.45f ? 0f : 0.7f));
+        else if (s.weather == SkyNow.SNOW) snow(c, y0, foot, DaySky.alpha(0xFFFFFFFF, 0.75f));
+        else if (s.wet()) rain(c, y0, foot, DaySky.alpha(color, 0.3f), s.weather == SkyNow.RAIN ? 0.8f : 1.3f);
+        if (s.weather == SkyNow.THUNDER) glow(c, 285f, y0 + (foot - y0) * 0.22f, 120f, 0xFFFFF1C9, 0.4f);
     }
 
     /** One cloud: a flat foot with round tops. */

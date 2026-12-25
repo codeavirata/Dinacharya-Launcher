@@ -4,34 +4,27 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.Shader;
 import android.graphics.Typeface;
-
-import java.util.Random;
 
 /**
  * Draws the Simple wallpaper: a calm picture (drawn here, or a picture fetched from the site) with the time and the date over it.
  * Used by the live wallpaper, the home screen and the previews, so they always agree. Nothing else is drawn: no slots, no cards.
  */
 final class CalmPainter {
-    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pic = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private final Path path = new Path();
     private final Rect src = new Rect();
     private final Rect dst = new Rect();
 
     /** Where the time stands: its base line as a part of the height, and the edge it keeps from the side as a part of the width. */
-    private static final float CLOCK_Y = 0.27f;
+    private static final float CLOCK_Y = 0.24f;
     static final float SIDE = 0.078f;
 
     /** The first pixel under the time and the date on a screen of this size: the app names begin below it. */
     static float clockBottom(int w, int h) {
-        return h * CLOCK_Y + w * 0.11f;
+        return h * CLOCK_Y + w * 0.185f;
     }
 
     /** Whether a touch at {@code y} is on the time or the date. */
@@ -43,7 +36,7 @@ final class CalmPainter {
     boolean live;
     /** How dark the sky is when the words on a light drawn wallpaper turn light. */
     static final float NIGHT = 0.45f;
-    private final SkyPaint skyPaint = new SkyPaint();
+    private final CalmScenes scenes = new CalmScenes();
     private SkyNow sky;
 
     private Bitmap bitmap;
@@ -134,63 +127,12 @@ final class CalmPainter {
 
     // ------------------------------------------------------------------ the drawn scenes
 
-    /** A colour of a drawn picture in the light of this minute: warmer at the horizon when the sun is low, greyer in bad weather, dark at night. */
-    private int lit(int color, boolean dark, float warm) {
-        if (sky == null) return color;
-        int k = color;
-        if (sky.up) k = DaySky.mix(k, dark ? 0xFFB4685A : 0xFFFFC08A, warm * DaySky.clamp(1f - sky.high / 0.45f, 0f, 1f));
-        k = DaySky.mix(k, dark ? 0xFF2A343C : 0xFFB4BEC4, sky.grey() * 0.6f);
-        return DaySky.mix(k, 0xFF0A1120, (dark ? 0.45f : 0.80f) * sky.night);
-    }
-
     private void scene(Canvas c, int w, int h, CalmCatalog.Scene s) {
-        fill.setColor(0xFF000000);
-        fill.setShader(new LinearGradient(0, 0, 0, h, new int[]{lit(s.top, s.light, 0.05f), lit(s.mid, s.light, 0.35f), lit(s.bottom, s.light, 0.3f)}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
-        fill.setStyle(Paint.Style.FILL);
-        c.drawRect(0, 0, w, h, fill);
-        fill.setShader(null);
-        if (s.stars) {
-            Random rnd = new Random(7);
-            for (int i = 0; i < 70; i++) {
-                float x = rnd.nextFloat() * w;
-                float y = rnd.nextFloat() * h * 0.5f;
-                float r = (0.6f + rnd.nextFloat() * 1.3f) * w / 540f;
-                fill.setColor(0xFFFFFFFF);
-                fill.setAlpha(90 + rnd.nextInt(140));
-                c.drawCircle(x, y, r, fill);
-            }
-            fill.setAlpha(255);
-        }
-        if (sky != null) {
-            c.save();
-            float k = w / DaySky.W, hh = h / k;
-            c.scale(k, k);
-            if (!s.stars) skyPaint.stars(c, 10f, hh * 0.5f, 30, sky.night * sky.through());
-            int mid = lit(s.mid, s.light, 0.35f);
-            boolean dim = s.light || sky.night > NIGHT;
-            int cloud = DaySky.alpha(DaySky.mix(mid, sky.wet() ? 0xFF5A6874 : 0xFFFFFFFF, dim ? 0.14f : sky.wet() ? 0.28f : 0.45f), 0.6f);
-            int fall = sky.weather == SkyNow.SNOW ? DaySky.alpha(0xFFFFFFFF, 0.7f) : DaySky.alpha(dim ? 0xFFB9CBD8 : 0xFF4F6678, 0.3f);
-            skyPaint.weather(c, sky, cloud, fall, hh * 0.36f, hh * 0.54f, hh * 0.80f, SkyPaint.WIDE);   // under the time and the date
-            c.restore();
-        }
-        for (int i = s.hills - 1; i >= 0; i--) {   // the farthest first
-            float base = h * (0.86f - 0.09f * i);
-            float amp = h * (0.028f + 0.004f * i);
-            path.reset();
-            path.moveTo(0, h);
-            int steps = 48;
-            for (int k = 0; k <= steps; k++) {
-                float x = w * k / (float) steps;
-                float t = k / (float) steps;
-                float y = base + amp * (float) (Math.sin(2 * Math.PI * (1.1 + 0.35 * i) * t + i * 1.9)
-                        + 0.45 * Math.sin(2 * Math.PI * (2.7 + 0.5 * i) * t + i * 0.7));
-                path.lineTo(x, y);
-            }
-            path.lineTo(w, h);
-            path.close();
-            fill.setColor(lit(CalmCatalog.hillColor(s, i, s.hills), s.light, 0.12f));
-            c.drawPath(path, fill);
-        }
+        c.save();
+        float k = w / DaySky.W;
+        c.scale(k, k);
+        scenes.draw(c, s, h / k, sky);
+        c.restore();
     }
 
     // ------------------------------------------------------------------ a picture from the site
@@ -244,34 +186,74 @@ final class CalmPainter {
         text.setTextAlign(align == LauncherConfig.ALIGN_LEFT ? Paint.Align.LEFT : align == LauncherConfig.ALIGN_RIGHT ? Paint.Align.RIGHT : Paint.Align.CENTER);
         float side = w * SIDE;
         float x = align == LauncherConfig.ALIGN_LEFT ? side : align == LauncherConfig.ALIGN_RIGHT ? w - side : w / 2f;
-        text.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-        float size = w * 0.27f;
+        text.setTypeface(face(ctx, LIGHT));
+        text.setLetterSpacing(CLOCK_SPACE);
+        float size = w * 0.235f;
         text.setTextSize(size);
         float width = text.measureText(time);
         if (width > w * 0.84f) {   // a wide time on a narrow screen
             size = size * (w * 0.84f) / width;
             text.setTextSize(size);
         }
-        float y = h * CLOCK_Y;
-        Typeface dateFace = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-        float dateY = y + w * 0.085f, dateSize = w * 0.046f, wide = text.measureText(time);
-        text.setTypeface(dateFace);
-        text.setTextSize(dateSize);
-        if (weather != null && text.measureText(date + " · " + weather) <= w - 2 * side) date += " · " + weather;
-        // the colour comes from what is behind the two lines
-        int[][] under = {behind(ctx, id, w, h, now, left(align, x, wide), y - size * 0.74f, left(align, x, wide) + wide, y),
-                behind(ctx, id, w, h, now, left(align, x, text.measureText(date)), dateY - dateSize, left(align, x, text.measureText(date)) + text.measureText(date), dateY + dateSize * 0.3f)};
-        boolean[] light = under[0] == null || under[1] == null ? new boolean[]{CalmStore.lightNow(ctx, now), CalmStore.lightNow(ctx, now)} : CalmInk.lines(under);
-        text.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        float y = h * CLOCK_Y, wide = text.measureText(time);
+        // the large figures have some air at their side: they move out by it, so that they stand exactly over the words below
+        float air = align == LauncherConfig.ALIGN_LEFT ? -size * 0.045f : align == LauncherConfig.ALIGN_RIGHT ? size * 0.02f : 0f;
+        String[] line = {date, weather};
+        float[] at = {y + w * 0.095f, y + w * 0.160f};
+        float small = w * 0.0435f;
+        text.setLetterSpacing(0f);
+        int[][] under = new int[weather == null ? 2 : 3][];
+        under[0] = behind(ctx, id, w, h, now, left(align, x, wide), y - size * 0.72f, left(align, x, wide) + wide, y);
+        for (int i = 1; i < under.length; i++) {
+            float l = small(ctx, i, line[i - 1], small, w - 2 * side);
+            under[i] = behind(ctx, id, w, h, now, left(align, x, l), at[i - 1] - text.getTextSize(), left(align, x, l) + l, at[i - 1] + text.getTextSize() * 0.3f);
+        }
+        boolean known = true;
+        for (int[] u : under) known &= u != null;
+        boolean[] light = known ? CalmInk.lines(under) : new boolean[under.length];
+        if (!known) java.util.Arrays.fill(light, CalmStore.lightNow(ctx, now));
+        text.setTypeface(face(ctx, LIGHT));
         text.setTextSize(size);
+        text.setLetterSpacing(CLOCK_SPACE);
         ink(light[0], under[0], w);
-        c.drawText(time, x, y, text);
-        text.setTypeface(dateFace);
-        text.setTextSize(dateSize);
-        ink(light[1], under[1], w);
-        c.drawText(date, x, dateY, text);
+        c.drawText(time, x + air, y, text);
+        text.setLetterSpacing(0f);
+        for (int i = 1; i < under.length; i++) {
+            small(ctx, i, line[i - 1], small, w - 2 * side);
+            ink(light[i], under[i], w);
+            c.drawText(line[i - 1], x, at[i - 1], text);
+        }
         text.clearShadowLayer();
-        text.setAlpha(255);
+    }
+
+    private static final float CLOCK_SPACE = -0.03f;
+
+    /** Sets the pen for the date (1) or the weather (2), smaller when the line would not fit, and gives its width. */
+    private float small(Context ctx, int i, String s, float size, float most) {
+        text.setTypeface(face(ctx, i == 1 ? MEDIUM : REGULAR));
+        text.setTextSize(size);
+        float l = text.measureText(s);
+        if (l > most) {
+            text.setTextSize(size * most / l);
+            l = most;
+        }
+        return l;
+    }
+
+    static final int LIGHT = 0, REGULAR = 1, MEDIUM = 2;
+    private static final Typeface[] FACES = new Typeface[3];
+
+    /** The typeface of the simple home screen: Figtree, so that it looks the same on every phone. Letters it does not have come from the phone. */
+    static synchronized Typeface face(Context ctx, int weight) {
+        if (FACES[weight] == null) {
+            try {
+                FACES[weight] = Typeface.createFromAsset(ctx.getAssets(), "fonts/Figtree-" + new String[]{"Light", "Regular", "Medium"}[weight] + ".ttf");
+            } catch (RuntimeException e) {
+                CrashLog.note(ctx, "typeface", e);
+                FACES[weight] = Typeface.create(weight == LIGHT ? "sans-serif-light" : weight == MEDIUM ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL);
+            }
+        }
+        return FACES[weight];
     }
 
     /** White words get a soft dark edge, for stars and clouds behind them; dark words have one only where the ground is uneven. */
