@@ -23,8 +23,22 @@ final class DayLine extends LinearLayout {
     private int now = -1;
     private boolean h24;
 
-    DayLine(Context c) {
+    /** The line is of today (red), or it only shows where the hour of now is in a routine of another day (grey). */
+    private boolean today;
+    private final Runnable tick;
+    private final Runnable every = new Runnable() {
+        @Override
+        public void run() {
+            if (!isShown()) return;
+            tick.run();
+            postDelayed(this, 20000L);
+        }
+    };
+
+    /** {@code tick} is called now and then while the day is seen, so that the line can be moved on. */
+    DayLine(Context c, Runnable tick) {
         super(c);
+        this.tick = tick;
         setOrientation(VERTICAL);
         setWillNotDraw(false);
         setClipChildren(false);
@@ -32,13 +46,34 @@ final class DayLine extends LinearLayout {
         p.setTextSize(12 * c.getResources().getDisplayMetrics().scaledDensity);
     }
 
-    /** {@code now}: the minute of the day it is, counted like the slots' own times, or -1 when this routine is not the one of today. */
-    void set(java.util.List<Routine.Slot> slots, java.util.List<View> blocks, int now, boolean h24) {
+    /** {@code now}: the minute of the day it is, counted like the slots' own times, or -1 for none; {@code today}: this routine is the one of today. */
+    void set(java.util.List<Routine.Slot> slots, java.util.List<View> blocks, int now, boolean today, boolean h24) {
         this.slots = slots;
         this.blocks = blocks;
         this.now = now;
+        this.today = today;
         this.h24 = h24;
         invalidate();
+    }
+
+    /** Moves the line of the time. */
+    void move(int minute, boolean ofToday) {
+        now = minute;
+        today = ofToday;
+        invalidate();
+    }
+
+    @Override
+    public void onVisibilityAggregated(boolean seen) {
+        super.onVisibilityAggregated(seen);
+        removeCallbacks(every);
+        if (seen) post(every);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        removeCallbacks(every);
+        super.onDetachedFromWindow();
     }
 
     /** Where a minute of the day is, from the top of this view, or -1 when no block has it. */
@@ -91,7 +126,7 @@ final class DayLine extends LinearLayout {
         float y = yOf(now);
         if (y < 0) return;
         boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
-        p.setColor(Ui.night ? 0xFFFFB4AB : 0xFFC5221F);
+        p.setColor(today ? Ui.night ? 0xFFFF5449 : 0xFFC5221F : Ui.night ? 0xFF8E9099 : 0xFF74777F);
         float x = 51 * dp, w = getWidth();
         if (rtl) c.drawRect(0, y - dp, w - x, y + dp, p);
         else c.drawRect(x, y - dp, w, y + dp, p);

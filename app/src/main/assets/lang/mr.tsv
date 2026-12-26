@@ -31,7 +31,7 @@ It will take more time	आणखी वेळ लागेल
 Remind me again after how long?	किती वेळाने पुन्हा आठवण करून देऊ?
 or type minutes	किंवा मिनिटे लिहा
 {1} min	{1} मिनिटे
-Remind me	आठवण करून द्या
+Remind me	आठवण करा
 Pick between 1 and 360 minutes	1 ते 360 मिनिटांदरम्यान निवडा
 I will ask again at {1}	{1} वाजता पुन्हा विचारले जाईल
 Going to sleep at {1}	झोपण्याची वेळ: {1}
@@ -3071,47 +3071,45 @@ Orange	नारिंगी
 Slate	राखाडी
 Navy	गडद निळा
 Colours the buttons and the tabs of the app.	ॲपमधील बटणे आणि टॅबचा रंग बदलतो.
-Circle	सर्कल
 Study with people you know	ओळखीच्या लोकांसोबत अभ्यास करा
-A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	सर्कल म्हणजे तुमच्या ओळखीच्या लोकांचा छोटा गट. तो सर्वांच्या दैनिक स्कोअरवरून आठवड्याची क्रमवारी लावतो, आणि दर सोमवारी नवी सुरुवात होते. कोडशिवाय कोणालाही सर्कल सापडत नाही.
 See who used the week best	आठवड्याचा सर्वात चांगला वापर कोणी केला ते पाहा
 Everyone is ranked by their daily score, and each Monday starts fresh.	सर्वांची क्रमवारी दैनिक स्कोअरवरून लागते, आणि दर सोमवारी नवी सुरुवात होते.
 You choose what others see	इतरांना काय दिसावे हे तुम्ही ठरवता
 Your name, your daily score and your study hours. You can switch each one off.	तुमचे नाव, दैनिक स्कोअर आणि अभ्यासाचे तास. प्रत्येक गोष्ट तुम्ही बंद करू शकता.
 Never shared	कधीही शेअर होत नाही
 Your apps, messages, location, email or phone number.	तुमची अ‍ॅप्स, मेसेज, लोकेशन, ईमेल किंवा फोन नंबर.
-Your name in circles	सर्कलमधील तुमचे नाव
+Your name in groups	ग्रुपमधील तुमचे नाव
 Continue with Google	Google सह पुढे जा
 By continuing you agree to the terms and the privacy policy.	पुढे गेल्यास तुम्ही अटी आणि गोपनीयता धोरणाशी सहमत होता.
 Terms	अटी
 Privacy policy	गोपनीयता धोरण
 Type your name first.	आधी तुमचे नाव लिहा.
-You are not in a circle yet	तुम्ही अजून कोणत्याही सर्कलमध्ये नाही
-Make one and send its code to your friends, or type the code a friend sent you.	एक तयार करा आणि त्याचा कोड मित्रांना पाठवा, किंवा मित्राने पाठवलेला कोड लिहा.
-Create a circle	सर्कल तयार करा
+You are not in a group yet	तुम्ही अजून कोणत्याही ग्रुपमध्ये नाही
+Make one and send its code to your friends, or type the code a friend sent you.	एक ग्रुप बनवा आणि त्याचा कोड मित्रांना पाठवा, किंवा मित्राने पाठवलेला कोड लिहा.
+Create a group	ग्रुप तयार करा
 Join with a code	कोडने सामील व्हा
-Your Circle account	तुमचे सर्कल खाते
+Your group account	तुमचे ग्रुप खाते
 Sharing is paused for today	आजसाठी शेअर करणे थांबवले आहे
 You do not share your score here	तुम्ही इथे तुमचा स्कोअर शेअर करत नाही
 No score yet this week	या आठवड्यात अजून स्कोअर नाही
-Name of the circle	सर्कलचे नाव
+Name of the group	ग्रुपचे नाव
 A code has 8 letters and numbers	कोडमध्ये 8 अक्षरे आणि अंक असतात
 Sign in first. Then you can join.	आधी साइन इन करा. मग तुम्ही सामील होऊ शकता.
 Owner	मालक
 People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	त्यातील लोकांना तुमचे नाव, प्लॅन व फोकससह दैनिक स्कोअर आणि अभ्यासाचे तास दिसतील. तुम्ही हे कधीही बदलू शकता.
-Join this circle?	या सर्कलमध्ये सामील व्हायचे?
+Join this group?	या ग्रुपमध्ये सामील व्हायचे?
 Join	सामील व्हा
 Change your name	तुमचे नाव बदला
 Blocked people	ब्लॉक केलेले लोक
-Sign out of Circle	सर्कलमधून साइन आउट करा
-Sign out of Circle?	सर्कलमधून साइन आउट करायचे?
-You stay in your circles, but this phone sends nothing until you sign in again.	तुम्ही तुमच्या सर्कलमध्ये राहता, पण पुन्हा साइन इन करेपर्यंत हा फोन काहीही पाठवत नाही.
-Delete my Circle account	माझे सर्कल खाते हटवा
-Delete your Circle account?	तुमचे सर्कल खाते हटवायचे?
-You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	तुम्ही सर्व सर्कल सोडता, आणि तुमचे नाव व सर्व आकडे सर्व्हरवरून हटवले जातात. हे परत आणता येत नाही. या फोनवरील तुमची दिनचर्या राहते.
-Your Circle account is deleted	तुमचे सर्कल खाते हटवले आहे
+Sign out of study groups	ग्रुपमधून साइन आउट करा
+Sign out of study groups?	ग्रुपमधून साइन आउट करायचे?
+You stay in your groups, but this phone sends nothing until you sign in again.	तुम्ही तुमच्या ग्रुपमध्ये राहता, पण पुन्हा साइन इन करेपर्यंत हा फोन काहीही पाठवत नाही.
+Delete my group account	माझे ग्रुप खाते हटवा
+Delete your group account?	तुमचे ग्रुप खाते हटवायचे?
+You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	तुम्ही सर्व ग्रुप सोडता, आणि तुमचे नाव व सर्व आकडे सर्व्हरवरून हटवले जातात. हे परत आणता येत नाही. या फोनवरील तुमची दिनचर्या राहते.
+Your group account is deleted	तुमचे ग्रुप खाते हटवले आहे
 You have not blocked anyone	तुम्ही कोणालाही ब्लॉक केलेले नाही
-You and a blocked person do not see each other in any circle. Tap a name to unblock.	तुम्ही आणि ब्लॉक केलेली व्यक्ती कोणत्याही सर्कलमध्ये एकमेकांना दिसत नाही. अनब्लॉक करण्यासाठी नावावर टॅप करा.
+You and a blocked person do not see each other in any group. Tap a name to unblock.	तुम्ही आणि ब्लॉक केलेली व्यक्ती कोणत्याही ग्रुपमध्ये एकमेकांना दिसत नाही. अनब्लॉक करण्यासाठी नावावर टॅप करा.
 Ranking	क्रमवारी
 Members	सदस्य
 What I share	मी काय शेअर करतो/करते
@@ -3131,24 +3129,24 @@ Does not share the score	स्कोअर शेअर करत नाही
 Up {1} from last week	मागच्या आठवड्यापेक्षा {1} जास्त
 Plan {1}%	प्लॅन {1}%
 Focus {1}%	फोकस {1}%
-Code of this circle	या सर्कलचा कोड
+Code of this group	या ग्रुपचा कोड
 Anyone with this code can join, so send it only to people you know.	हा कोड असलेले कोणीही सामील होऊ शकते, म्हणून तो फक्त ओळखीच्या लोकांना पाठवा.
 room for {1}	{1} जणांची जागा
 {1}h {2}m of study this week	या आठवड्यात {1} तास {2} मिनिटे अभ्यास
 Your daily score and study hours	तुमचा दैनिक स्कोअर आणि अभ्यासाचे तास
-Change the name of the circle	सर्कलचे नाव बदला
+Change the name of the group	ग्रुपचे नाव बदला
 Make a new code	नवीन कोड तयार करा
 The old code stops working	जुना कोड चालणे बंद होईल
 Make a new code?	नवीन कोड तयार करायचा?
 The old code and its links stop working. Everyone who has joined stays.	जुना कोड आणि त्याच्या लिंक चालणे बंद होईल. सामील झालेले सर्वजण राहतील.
-Report this circle	या सर्कलची तक्रार करा
-Join my circle in Dinacharya with the code {1}	Dinacharya मध्ये माझ्या सर्कलमध्ये सामील व्हा, कोड {1}
-Remove from the circle	सर्कलमधून काढा
+Report this group	या ग्रुपची तक्रार करा
+Join my group in Dinacharya with the code {1}	Dinacharya मध्ये माझ्या ग्रुपमध्ये सामील व्हा, कोड {1}
+Remove from the group	ग्रुपमधून काढा
 Remove this person?	या व्यक्तीला काढायचे?
-They cannot join this circle again, even with a new code.	ती व्यक्ती या सर्कलमध्ये पुन्हा सामील होऊ शकणार नाही, नवीन कोडनेही नाही.
+They cannot join this group again, even with a new code.	ती व्यक्ती या ग्रुपमध्ये पुन्हा सामील होऊ शकणार नाही, नवीन कोडनेही नाही.
 Block	ब्लॉक करा
 Block this person?	या व्यक्तीला ब्लॉक करायचे?
-You will not see each other in any circle. They are not told.	तुम्ही कोणत्याही सर्कलमध्ये एकमेकांना दिसणार नाही. त्यांना कळवले जात नाही.
+You will not see each other in any group. They are not told.	तुम्ही कोणत्याही ग्रुपमध्ये एकमेकांना दिसणार नाही. त्यांना कळवले जात नाही.
 Report	तक्रार करा
 What is wrong?	काय चुकीचे आहे?
 The name is not acceptable	नाव योग्य नाही
@@ -3156,13 +3154,11 @@ Rude or unkind	उद्धट किंवा वाईट वागणूक
 Pretends to be someone else	दुसरी व्यक्ती असल्याचे भासवते
 Something else	दुसरे काही
 Thank you. Your report was sent.	धन्यवाद. तुमची तक्रार पाठवली आहे.
-Everyone in the circle sees it, with plan and focus	सर्कलमधील सर्वांना तो प्लॅन आणि फोकससह दिसतो
 Study hours	अभ्यासाचे तास
-Everyone in the circle sees them	सर्कलमधील सर्वांना ते दिसतात
 Share again today	आज पुन्हा शेअर करा
 Pause sharing for today	आजसाठी शेअर करणे थांबवा
-Leave the circle	सर्कल सोडा
-Leave this circle?	हे सर्कल सोडायचे?
+Leave the group	ग्रुप सोडा
+Leave this group?	हा ग्रुप सोडायचा?
 Its people stop seeing your name and numbers at once. You can join again with the code.	त्यातील लोकांना तुमचे नाव आणि आकडे लगेच दिसेनासे होतात. कोडने तुम्ही पुन्हा सामील होऊ शकता.
 Leave	सोडा
 Could not reach the server. Check your connection and try again.	सर्व्हरशी संपर्क झाला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.
@@ -3173,16 +3169,14 @@ You are {1}th this week	या आठवड्यात तुम्ही {1}�
 You are number {1} this week	या आठवड्यात तुमचे स्थान {1} आहे
 1 member	1 सदस्य
 {1} members	{1} सदस्य
-Circle is not open yet.	सर्कल अजून सुरू झालेले नाही.
-Please sign in to Circle again.	कृपया सर्कलमध्ये पुन्हा साइन इन करा.
-You can be in one circle without Pro.	Pro शिवाय तुम्ही एका सर्कलमध्ये राहू शकता.
-No circle has this code. Check it and try again.	या कोडचे कोणतेही सर्कल नाही. कोड तपासा आणि पुन्हा प्रयत्न करा.
-This circle is full.	हे सर्कल भरले आहे.
-Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	तुमचे स्थान म्हणजे सोमवारपासून, किंवा तुम्ही सामील झालात त्या दिवसापासून, तुमच्या दैनिक स्कोअरची सरासरी. ज्या दिवशी स्कोअर पाठवला गेला नाही तो 0 धरला जातो. सुट्टीचा दिवस आणि तुम्ही शेअर करणे थांबवलेला दिवस धरले जात नाहीत.\n\nप्रत्येक स्कोअर त्या व्यक्तीच्या स्वतःच्या फोनवरून येतो, त्यामुळे विश्वासू लोकांसोबत सर्कल सर्वात चांगले चालते.
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Pro शिवाय तुम्ही एका सर्कलमध्ये राहू शकता, आणि तुम्ही तयार केलेल्या सर्कलमध्ये 10 जण मावतात. Pro सह तुम्ही 10 सर्कलमध्ये राहू शकता, आणि तुम्ही तयार केलेल्या सर्कलमध्ये 50 जण मावतात.
-Type a name for the circle.	सर्कलसाठी नाव लिहा.
-Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	सर्कल दिनचर्येसह मिनिमलिस्टमध्ये चालते, कारण ते तुम्ही आखलेल्या दिवसांची क्रमवारी लावते. तुम्ही सेटिंग्जमध्ये स्टाइल बदलू शकता.
-Circle does not know this app yet. Tell the developer this number: {1}	सर्कल अजून हे अ‍ॅप ओळखत नाही. डेव्हलपरला हा नंबर सांगा: {1}
+Study groups are not open yet.	अभ्यास ग्रुप अजून सुरू झालेले नाहीत.
+Please sign in again.	कृपया पुन्हा साइन इन करा.
+You can be in one group without Pro.	Pro शिवाय तुम्ही एका ग्रुपमध्ये राहू शकता.
+No group has this code. Check it and try again.	या कोडचा कोणताही ग्रुप नाही. कोड तपासा आणि पुन्हा प्रयत्न करा.
+This group is full.	हा ग्रुप भरला आहे.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a group works best with people you trust.	तुमचे स्थान म्हणजे सोमवारपासून, किंवा तुम्ही सामील झालात त्या दिवसापासून, तुमच्या दैनिक स्कोअरची सरासरी. ज्या दिवशी स्कोअर पाठवला गेला नाही तो 0 धरला जातो. सुट्टीचा दिवस आणि तुम्ही शेअर करणे थांबवलेला दिवस धरले जात नाहीत.\n\nप्रत्येक स्कोअर त्या व्यक्तीच्या स्वतःच्या फोनवरून येतो, त्यामुळे विश्वासू लोकांसोबत ग्रुप सर्वात चांगले चालते.
+Type a name for the group.	ग्रुपसाठी नाव लिहा.
+The server does not know this app yet. Tell the developer this number: {1}	सर्व्हर अजून हे अ‍ॅप ओळखत नाही. डेव्हलपरला हा नंबर सांगा: {1}
 Live	लाइव्ह
 Studying now	आत्ता अभ्यास सुरू
 Nobody is studying now	आत्ता कोणीही अभ्यास करत नाही
@@ -3196,7 +3190,6 @@ Join live study	लाइव्ह अभ्यास सुरू करा
 Back to study	अभ्यासाकडे परत
 Not studying	अभ्यास सुरू नाही
 Show when you study?	तुम्ही कधी अभ्यास करता ते दाखवायचे?
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	या सर्कलमधील लोकांना तुम्ही अभ्यास करत आहात आणि किती वेळापासून ते दिसेल. तुम्ही काय अभ्यास करता ते दिसत नाही. सदस्य, मी काय शेअर करतो/करते येथे हे बंद करू शकता.
 Show it	दाखवा
 Until my slot ends	माझा स्लॉट संपेपर्यंत
 How long will you study?	तुम्ही किती वेळ अभ्यास कराल?
@@ -3211,7 +3204,6 @@ You will be reminded when it begins	सुरू झाल्यावर तु
 Join this session	या सत्रात सामील व्हा
 Call it off	सत्र रद्द करा
 Call this session off?	हे सत्र रद्द करायचे?
-It ends for everyone in the circle.	सर्कलमधील सर्वांसाठी ते संपेल.
 {1} min study	{1} मिनिटे अभ्यास
 {1} min break	{1} मिनिटे ब्रेक
 1 round	1 फेरी
@@ -3220,19 +3212,18 @@ When does it begin?	ते कधी सुरू व्हावे?
 In 10 minutes	10 मिनिटांत
 In 30 minutes	30 मिनिटांत
 At a time	ठराविक वेळी
-Everyone in the circle sees when you study live	तुम्ही लाइव्ह अभ्यास करता तेव्हा सर्कलमधील सर्वांना दिसते
 Start live study by itself	लाइव्ह अभ्यास आपोआप सुरू करा
-When you tap Start now on a study slot, until the slot ends. For all your circles.	अभ्यासाच्या स्लॉटवर आत्ता सुरू करा दाबल्यावर, स्लॉट संपेपर्यंत. तुमच्या सर्व सर्कलसाठी.
+When you tap Start now on a study slot, until the slot ends. For all your groups.	अभ्यासाच्या स्लॉटवर आत्ता सुरू करा दाबल्यावर, स्लॉट संपेपर्यंत. तुमच्या सर्व ग्रुपसाठी.
 Live study	लाइव्ह अभ्यास
 Studying live	तुम्ही लाइव्ह अभ्यास करत आहात
-Your circle sees this until	तुमच्या सर्कलला हे दिसेल, या वेळेपर्यंत:
+Your group sees this until	तुमच्या ग्रुपला हे दिसेल, या वेळेपर्यंत:
 Study together begins now	एकत्र अभ्यास आता सुरू होत आहे
 The session is over	सत्र संपले
 Well done. You studied together.	शाब्बास. तुम्ही एकत्र अभ्यास केला.
 Time for a break	ब्रेकची वेळ
 This session is over.	हे सत्र संपले आहे.
 This session has not begun yet.	हे सत्र अजून सुरू झालेले नाही.
-A session is already planned in this circle.	या सर्कलमध्ये आधीच एक सत्र ठरलेले आहे.
+A session is already planned in this group.	या ग्रुपमध्ये आधीच एक सत्र ठरलेले आहे.
 Invite	आमंत्रण द्या
 Notices	सूचना
 Challenges	आव्हाने
@@ -3276,7 +3267,7 @@ This week’s goal	या आठवड्याचे ध्येय
 You made it together.	तुम्ही मिळून हे पूर्ण केले.
 {1} hours to go by Sunday.	रविवारपर्यंत {1} तास बाकी.
 That is {1} hours each.	म्हणजे प्रत्येकी {1} तास.
-Goal for this circle	या सर्कलचे ध्येय
+Goal for this group	या ग्रुपचे ध्येय
 Hours of study each week, everyone together. 0 takes the goal away.	सर्वांचे मिळून आठवड्याचे अभ्यासाचे तास. 0 लिहिल्यास ध्येय निघून जाते.
 Type a number.	एक संख्या लिहा.
 {1} days in a row	सलग {1} दिवस
@@ -3310,13 +3301,13 @@ Start a challenge	आव्हान सुरू करा
 Finished	पूर्ण झालेली
 Up before	याआधी उठणे:
 No phone in study slots	अभ्यास स्लॉटमध्ये फोन नाही
-Our circle and	आपले सर्कल आणि
+Our group and	आपला ग्रुप आणि
 Day {1} of 7	7 पैकी दिवस {1}
 Until Sunday	रविवारपर्यंत
-Waiting for the owner of the other circle	दुसऱ्या सर्कलच्या मालकाची वाट पाहत आहे
-They ask your circle for a challenge	ते तुमच्या सर्कलला आव्हान देत आहेत
+Waiting for the owner of the other group	दुसऱ्या ग्रुपच्या मालकाची वाट पाहत आहे
+They ask your group for a challenge	ते तुमच्या ग्रुपला आव्हान देत आहेत
 Average score of everyone who shares it	जे शेअर करतात त्या सर्वांचा सरासरी स्कोअर
-Our circle	आपले सर्कल
+Our group	आपला ग्रुप
 Who studies more hours this week	या आठवड्यात कोण जास्त तास अभ्यास करते
 You are asked: who studies more hours this week?	तुम्हाला विचारले आहे: या आठवड्यात कोण जास्त तास अभ्यास करते?
 Waiting for an answer	उत्तराची वाट पाहत आहे
@@ -3335,7 +3326,7 @@ Before	याआधी:
 When does the first slot begin?	पहिला स्लॉट कधी सुरू होतो?
 No phone in study slots, for 7 days	7 दिवस अभ्यास स्लॉटमध्ये फोन नाही
 You and one person: hours this week	तुम्ही आणि एक व्यक्ती: या आठवड्याचे तास
-Against another circle	दुसऱ्या सर्कलविरुद्ध
+Against another group	दुसऱ्या ग्रुपविरुद्ध
 Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	त्याचा कोड लिहा. त्याच्या मालकाने स्वीकारले पाहिजे. प्रत्येक बाजूला दुसऱ्याचे फक्त नाव आणि सरासरी स्कोअर दिसतो.
 Ask them	त्यांना विचारा
 Nobody else shares study hours here.	इथे दुसरे कोणीही अभ्यासाचे तास शेअर करत नाही.
@@ -3347,7 +3338,7 @@ Friends {1}	मित्र {1}
 {1} people ask to join	{1} जण सामील होऊ इच्छितात
 Only mentors and the owner see this	हे फक्त मेंटर आणि मालकाला दिसते
 Mentors	मेंटर
-Mentor, owner of the circle	मेंटर, सर्कलचे मालक
+Mentor, owner of the group	मेंटर, ग्रुपचे मालक
 Mentor	मेंटर
 mentor	मेंटर
 Nobody here	इथे कोणी नाही
@@ -3398,7 +3389,7 @@ No teams	टीम नकोत
 There are too few people for teams.	टीमसाठी लोक खूप कमी आहेत.
 Mix everyone into equal teams	सर्वांना समान टीममध्ये मिसळा
 A date to work for	तयारीसाठी एक तारीख
-For me in this circle	या सर्कलमध्ये माझ्यासाठी
+For me in this group	या ग्रुपमध्ये माझ्यासाठी
 Everyone sees how many days are left. Leave it empty to take it away.	किती दिवस उरले हे सर्वांना दिसते. काढण्यासाठी रिकामे ठेवा.
 Mock test, exam…	मॉक टेस्ट, परीक्षा…
 Works until	या तारखेपर्यंत चालेल:
@@ -3424,14 +3415,14 @@ No ring. Shows how much it was today.	रिंग नाही. आज कि�
 You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	तुम्ही फक्त लाइव्ह अभ्यास करताना दिसता, आणि तेही तुम्ही परवानगी दिली तरच. कोणता विषय किंवा ॲप हे कोणालाही दिसत नाही.
 Until	तोपर्यंत:
 Well done	शाब्बास
-This sitting is over. Your circle sees the study of today.	ही बैठक संपली. तुमच्या सर्कलला आजचा अभ्यास दिसतो.
+This sitting is over. Your group sees the study of today.	ही बैठक संपली. तुमच्या ग्रुपला आजचा अभ्यास दिसतो.
 Study again	पुन्हा अभ्यास करा
-Back to the circle	सर्कलकडे परत
+Back to the group	ग्रुपकडे परत
 You are the first one today	आज तुम्ही पहिले आहात
 1 other is studying with you	आणखी 1 जण तुमच्यासोबत अभ्यास करत आहे
 {1} others are studying with you	आणखी {1} जण तुमच्यासोबत अभ्यास करत आहेत
-Your circle sees you with a ring and the time. Cheers wait until you finish.	तुमच्या सर्कलला तुम्ही रिंग आणि वेळेसह दिसता. तुम्ही पूर्ण करेपर्यंत शाबासकी थांबते.
-This circle does not see that you study. You can change it under What I share.	तुम्ही अभ्यास करता हे या सर्कलला दिसत नाही. "मी काय शेअर करतो/करते" मध्ये ते बदलू शकता.
+Your group sees you with a ring and the time. Cheers wait until you finish.	तुमच्या ग्रुपला तुम्ही रिंग आणि वेळेसह दिसता. तुम्ही पूर्ण करेपर्यंत शाबासकी थांबते.
+This group does not see that you study. You can change it under What I share.	तुम्ही अभ्यास करता हे या ग्रुपला दिसत नाही. "मी काय शेअर करतो/करते" मध्ये ते बदलू शकता.
 No room is open	कोणतीही खोली खुली नाही
 A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	खोलीत अभ्यासाचे राउंड असतात, मध्ये ब्रेक. त्यातील सर्वजण एकाच वेळी अभ्यास आणि विश्रांती करतात.
 Open a room	खोली उघडा
@@ -3452,7 +3443,7 @@ When?	कधी?
 Once, at a time I choose	एकदा, मी निवडलेल्या वेळी
 Every week on this day	दर आठवड्याला या दिवशी
 Every week	दर आठवड्याला
-The room is planned. Everyone in the circle sees it.	खोली ठरली आहे. सर्कलमधील सर्वांना ती दिसते.
+The room is planned. Everyone in the group sees it.	खोली ठरली आहे. ग्रुपमधील सर्वांना ती दिसते.
 See when the others study	इतर कधी अभ्यास करतात ते पहा
 The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	ॲप तुमच्या वेळा जुळवून सर्वात चांगली एकत्र वेळ शोधते. फक्त वेळ शेअर होते, स्लॉटचे नाव कधीच नाही. तुम्ही तुमची वेळ शेअर केली की इतरांची दिसते.
 Share my study hours	माझ्या अभ्यासाच्या वेळा शेअर करा
@@ -3464,7 +3455,7 @@ Plan it	ठरवा
 No time on this day suits two of you. Try another day.	या दिवशी तुमच्यापैकी दोघांना जमेल अशी वेळ नाही. दुसरा दिवस पहा.
 Only the hours are shown here, never what a slot is called. Each person can switch this off.	इथे फक्त वेळ दिसते, स्लॉटचे नाव कधीच नाही. प्रत्येकजण हे बंद करू शकतो.
 Plan a room?	खोली ठरवायची?
-Everyone in the circle sees it and can say that they are coming.	सर्कलमधील सर्वांना ती दिसते आणि ते येत असल्याचे सांगू शकतात.
+Everyone in the group sees it and can say that they are coming.	ग्रुपमधील सर्वांना ती दिसते आणि ते येत असल्याचे सांगू शकतात.
 Shares the kept slots with you	पाळलेले स्लॉट तुमच्यासोबत शेअर करतात
 Does not share the kept slots	पाळलेले स्लॉट शेअर करत नाहीत
 Studying for	अभ्यास सुरू:
@@ -3572,20 +3563,20 @@ It works for 7 days	तो 7 दिवस चालतो
 It works until I change it	मी बदलेपर्यंत चालतो
 A new code stops the old one and its links. People you removed cannot come back with it.	नवा कोड जुना कोड आणि त्याच्या लिंक बंद करतो. तुम्ही काढलेले लोक त्याने परत येऊ शकत नाहीत.
 Who sees me studying	मला अभ्यास करताना कोण पाहते
-Best for a big circle. Friends are the people you marked.	मोठ्या सर्कलसाठी उत्तम. मित्र म्हणजे तुम्ही खूण केलेले लोक.
-All members of this circle	या सर्कलचे सर्व सदस्य
+Best for a big group. Friends are the people you marked.	मोठ्या ग्रुपसाठी उत्तम. मित्र म्हणजे तुम्ही खूण केलेले लोक.
+All members of this group	या ग्रुपचे सर्व सदस्य
 Nobody	कोणीही नाही
 You still count as one who studies, without a name	अभ्यास करणाऱ्यांमध्ये तुम्ही मोजले जाता, नावाशिवाय
-Studying now is switched off for this circle under What I share.	"मी काय शेअर करतो/करते" मध्ये या सर्कलसाठी "आत्ता अभ्यास सुरू" बंद आहे.
+Studying now is switched off for this group under What I share.	"मी काय शेअर करतो/करते" मध्ये या ग्रुपसाठी "आत्ता अभ्यास सुरू" बंद आहे.
 Alerts	सूचना कधी मिळाव्यात
 Important only	फक्त महत्त्वाचे
 Notices, tasks, notes and rooms I joined	सूचना, कामे, टिपा आणि मी सामील झालेल्या खोल्या
 Also cheers and challenges	शाबासकी आणि आव्हानेही
 I look in the app myself	मी स्वतः ॲपमध्ये पाहीन
 One summary a day	दिवसातून एक सारांश
-At 9 in the evening, for everything else. For all your circles.	बाकी सर्वांसाठी रात्री 9 वाजता. तुमच्या सर्व सर्कलसाठी.
+At 9 in the evening, for everything else. For all your groups.	बाकी सर्वांसाठी रात्री 9 वाजता. तुमच्या सर्व ग्रुपसाठी.
 Quiet while I study	अभ्यास करताना शांतता
-Everything waits until the slot ends. For all your circles.	स्लॉट संपेपर्यंत सर्व काही थांबते. तुमच्या सर्व सर्कलसाठी.
+Everything waits until the slot ends. For all your groups.	स्लॉट संपेपर्यंत सर्व काही थांबते. तुमच्या सर्व ग्रुपसाठी.
 With everyone here	इथल्या सर्वांसोबत
 Used for the ranking, with plan and focus	क्रमवारीसाठी, योजना आणि फोकससह
 Counts towards our goal	आपल्या ध्येयात मोजले जाते
@@ -3597,7 +3588,7 @@ Only with	फक्त यांच्यासोबत:
 Which slots I kept	मी कोणते स्लॉट पाळले
 The times of your study slots, so that a mentor can help	तुमच्या अभ्यास स्लॉटच्या वेळा, म्हणजे मेंटर मदत करू शकतील
 What your slots are called, your notes, apps, messages, location, email or phone number.	तुमच्या स्लॉटची नावे, टिपा, ॲप्स, संदेश, स्थान, ईमेल किंवा फोन नंबर.
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	या सर्कलमधील लोकांना दिसेल की तुम्ही अभ्यास करत आहात आणि किती वेळ. तुम्ही काय अभ्यासता हे त्यांना दिसत नाही. "मी काय शेअर करतो/करते" मध्ये हे बंद करू शकता.
+People in this group will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	या ग्रुपमधील लोकांना दिसेल की तुम्ही अभ्यास करत आहात आणि किती वेळ. तुम्ही काय अभ्यासता हे त्यांना दिसत नाही. "मी काय शेअर करतो/करते" मध्ये हे बंद करू शकता.
 You are not coming any more	तुम्ही आता येत नाही
 1 person is going	1 जण येत आहे
 {1} people are going	{1} जण येत आहेत
@@ -3626,13 +3617,13 @@ a note for you	तुमच्यासाठी एक टीप
 Your mentor is thinking of you	तुमचे मेंटर तुमचा विचार करत आहेत
 Fewer study slots for tomorrow	उद्यासाठी कमी अभ्यास स्लॉट
 Open a room and begin	एक खोली उघडा आणि सुरू करा
-A cheer from your circle	तुमच्या सर्कलकडून शाबासकी
-News from your circles	तुमच्या सर्कलच्या बातम्या
+A cheer from your group	तुमच्या ग्रुपकडून शाबासकी
+News from your groups	तुमच्या ग्रुपच्या बातम्या
 1 cheer	1 शाबासकी
 {1} cheers	{1} शाबासक्या
 1 challenge	1 आव्हान
 {1} challenges	{1} आव्हाने
-Your circles today	आज तुमची सर्कल
+Your groups today	आज तुमचे ग्रुप
 Tomorrow is light already.	उद्याचा दिवस आधीच हलका आहे.
 take tomorrow a little easier. These slots would be free:	उद्याचा दिवस थोडा हलका ठेवा. हे स्लॉट मोकळे असतील:
 Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	फक्त उद्याचा दिवस बदलतो. तुमची दिनचर्या तशीच राहते, आणि दिनचर्या टॅबमध्ये तुम्ही कोणताही स्लॉट परत आणू शकता.
@@ -3656,7 +3647,7 @@ The room is closed	खोली बंद आहे
 {1}nd	{1}रा
 {1}rd	{1}रा
 {1}th	{1}वा
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Pro शिवाय तुम्ही एका सर्कलमध्ये असू शकता, आणि तुम्ही बनवलेल्या सर्कलमध्ये 10 जण मावतात. Pro सह तुम्ही 10 सर्कलमध्ये असू शकता, आणि तुम्ही बनवलेल्या सर्कलमध्ये 150 जण मावतात.
+Without Pro you can be in one group, and a group you make holds 10 people. With Pro you can be in 10 groups, and a group you make holds 150.	Pro शिवाय तुम्ही एका ग्रुपमध्ये असू शकता, आणि तुम्ही बनवलेल्या ग्रुपमध्ये 10 जण मावतात. Pro सह तुम्ही 10 ग्रुपमध्ये असू शकता, आणि तुम्ही बनवलेल्या ग्रुपमध्ये 150 जण मावतात.
 On plan	योजनेनुसार
 Behind	मागे
 Not started	सुरू केले नाही
@@ -3667,3 +3658,174 @@ See	पहा
 {1} days	{1} दिवस
 {1} hours	{1} तास
 {1} people now, mentors too	आत्ता {1} जण, मेंटरसह
+Planner	प्लॅनर
+You are signed out of your study groups too, and stay a member.	तुम्ही तुमच्या अभ्यास ग्रुपमधूनही साइन आउट झाला आहात, आणि सदस्य राहता.
+A clock, your apps and your day	घड्याळ, तुमची अ‍ॅप्स आणि तुमचा दिवस
+A clock and your apps	घड्याळ आणि तुमची अ‍ॅप्स
+Group	ग्रुप
+Open the timer	टायमर उघडा
+Start studying	अभ्यास सुरू करा
+Send the code to your friends.	तुमच्या मित्रांना कोड पाठवा.
+Study at the same time with one timer	एकाच टायमरसह, एकाच वेळी अभ्यास करा
+When everyone has a study slot	जेव्हा सर्वांचा अभ्यासाचा स्लॉट असतो
+Your score, your hours and when you study	तुमचा स्कोअर, तुमचे तास आणि तुम्ही कधी अभ्यास करता
+Reminders and news, or leave the group	आठवणी आणि बातम्या, किंवा ग्रुप सोडणे
+Mentor tools	मेंटरची साधने
+Manage the group	ग्रुप सांभाळा
+The code and the people who ask	कोड आणि सामील होण्यासाठी विचारणारे लोक
+Hours of study each week, everyone together	दर आठवड्याचे अभ्यासाचे तास, सर्व मिळून
+Everyone sees how many days are left	किती दिवस उरले ते सर्वांना दिसते
+Equal teams, ranked against each other	समान टीम, ज्यांची आपसात क्रमवारी लागते
+Guides the others and is in no ranking	इतरांना मार्गदर्शन करतो आणि क्रमवारीत नसतो
+Be the first. The others see it.	पहिले तुम्ही सुरू करा. इतरांना ते दिसेल.
+Start studying counts your time by subject. The four tools under it are your own and stay on this phone. A study group is a small group of people you know: it ranks the week by everyone's daily score, and nobody can find it without its code.	“अभ्यास सुरू करा” विषयानुसार तुमचा वेळ मोजते. त्याखालील चार साधने फक्त तुमची आहेत आणि याच फोनवर राहतात. अभ्यास ग्रुप म्हणजे तुमच्या ओळखीच्या लोकांचा छोटा गट: तो सर्वांच्या दैनिक स्कोअरवरून आठवड्याची क्रमवारी लावतो, आणि कोडशिवाय तो कोणालाही सापडत नाही.
+Study groups	अभ्यास ग्रुप
+Alone or with people you know	एकट्याने किंवा ओळखीच्या लोकांसोबत
+Your groups	तुमचे ग्रुप
+Studied today	आजचा अभ्यास
+By subject	विषयानुसार
+Exam countdown	परीक्षेची उलटी गणना
+Add your exam	तुमची परीक्षा जोडा
+Syllabus	अभ्यासक्रम
+Add your topics	तुमचे टॉपिक जोडा
+{1}% done	{1}% पूर्ण
+Nothing for today	आजसाठी काही नाही
+Mock tests	मॉक टेस्ट
+Add your marks	तुमचे गुण जोडा
+Latest	ताजे
+Study with your friends	मित्रांसोबत अभ्यास करा
+See who is studying now and who used the week best.	आत्ता कोण अभ्यास करत आहे आणि कोणी आठवड्याचा सर्वोत्तम वापर केला ते पाहा.
+Continue as	या नावाने पुढे जा:
+Others see your name, daily score and study hours. Never your apps, messages or location.	इतरांना तुमचे नाव, दैनिक स्कोअर आणि अभ्यासाचे तास दिसतात. तुमची अ‍ॅप्स, मेसेज किंवा लोकेशन कधीच नाही.
+Routine and alarms	दिनचर्या आणि अलार्म
+Design	डिझाइन
+Easier to understand	समजायला सोपे
+Alarms on time	अलार्म वेळेवर
+Battery use	बॅटरीचा वापर
+More features	आणखी सुविधा
+Translation	भाषांतर
+Something is broken	काहीतरी बिघडले आहे
+It goes only to the developer, by email. You see everything before it is sent.	हे फक्त डेव्हलपरकडे ईमेलने जाते. पाठवण्यापूर्वी तुम्हाला सर्व काही दिसते.
+What do you like?	तुम्हाला काय आवडते?
+What should be better?	काय सुधारायला हवे?
+Your comment	तुमची टिप्पणी
+Tell us in your own words	तुमच्या शब्दांत सांगा
+Tick something or write a comment first.	आधी काहीतरी निवडा किंवा टिप्पणी लिहा.
+No email app on this phone. The address and the message were copied:	या फोनवर ईमेल अ‍ॅप नाही. पत्ता आणि संदेश कॉपी केला:
+Disciple mode: no way past	शिष्य मोड: सुटका नाही
+You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	30 सेकंद थांबून आणि एक वाक्य लिहून तुम्ही लॉक तोडू शकता; शिष्य मोडमधील लॉक तोडता येत नाही.
+Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	मोफत: एक लॉक ज्यात {1} अ‍ॅप्स मावतात, शिष्य मोडमध्येही. Pro मध्ये अ‍ॅप्सचे मोठे गट आणि हवे तितके लॉक मिळतात.
+Groups	ग्रुप
+Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	अभ्यास ग्रुप प्लॅनरमध्ये चालतात, कारण ते तुम्ही ठरवलेल्या दिवसांची क्रमवारी लावतात. तुम्ही सेटिंग्जमध्ये शैली बदलू शकता.
+A strict slot or Monk mode is on. You can switch to Simple when it ends.	कडक स्लॉट किंवा मॉन्क मोड सुरू आहे. तो संपल्यावर तुम्ही “सोपे” वर जाऊ शकता.
+See my result	माझा निकाल पाहा
+Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	मोफत: 1 लॉक, {1} अ‍ॅप्स आणि शिष्य मोड. Pro: मोठे गट
+Disciple mode: locked apps stay shut until the slot ends	शिष्य मोड: स्लॉट संपेपर्यंत लॉक केलेली अ‍ॅप्स बंद राहतात
+Monk mode: holds the whole phone, calls still work	मॉन्क मोड: पूर्ण फोन थांबवतो, कॉल तरीही चालतात
+After a Monk session	मॉन्क सत्रानंतर
+One short ad	एक छोटी जाहिरात
+No ad	जाहिरात नाही
+Focus modes	फोकस मोड
+Disciple mode and Monk mode are free	शिष्य मोड आणि मॉन्क मोड मोफत आहेत
+Study groups with friends, rooms, ranking and challenges	मित्रांसोबत अभ्यास ग्रुप, खोल्या, क्रमवारी आणि आव्हाने
+Exam countdown, syllabus, revision and mock tests	परीक्षेची उलटी गणना, अभ्यासक्रम, उजळणी आणि मॉक टेस्ट
+Alarm when it starts	सुरू होताना अलार्म
+Focus during this slot	या स्लॉटमध्ये फोकस
+Same as every slot of this type	या प्रकारच्या प्रत्येक स्लॉटसारखे
+Only for this slot	फक्त या स्लॉटसाठी
+Not the wake-up alarm	जागे करणारा अलार्म नाही
+This is the wake-up alarm	हा जागे करणारा अलार्म आहे
+The wake-up alarm has to be the first alarm of the day. Turn the alarms of the slots before it off first.	जागे करणारा अलार्म दिवसाचा पहिला अलार्म असायला हवा. आधी त्यापूर्वीच्या स्लॉटचे अलार्म बंद करा.
+What you like and what should be better	तुम्हाला काय आवडते आणि काय सुधारायला हवे
+Switch to Simple?	“सोपे” वर जायचे?
+Switch to Planner?	“प्लॅनर” वर जायचे?
+Rings and asks you to start	वाजतो आणि सुरू करायला विचारतो
+Vibrates and asks you to start	व्हायब्रेट होतो आणि सुरू करायला विचारतो
+Asks you to start, without sound	आवाजाशिवाय सुरू करायला विचारतो
+No alarm for this slot	या स्लॉटसाठी अलार्म नाही
+No strict lock	कडक लॉक नाही
+Locked apps stay shut until it ends	संपेपर्यंत लॉक केलेली अ‍ॅप्स बंद राहतात
+Holds the whole phone, calls still work	पूर्ण फोन थांबवतो, कॉल तरीही चालतात
+Study time	अभ्यासाचा वेळ
+What will you study?	तुम्ही काय अभ्यासणार?
+Add a subject	विषय जोडा
+No limit	मर्यादा नाही
+For how long?	किती वेळ?
+Your time is added up by subject. It stays on this phone.	तुमचा वेळ विषयानुसार जमा होतो. तो याच फोनवर राहतो.
+Go on	पुढे सुरू करा
+Pause	थांबवा
+Less than a minute is not counted.	एका मिनिटापेक्षा कमी वेळ मोजला जात नाही.
+No subject	विषय नाही
+Time by subject	विषयानुसार वेळ
+Last 30 days	मागील 30 दिवस
+Nothing yet. Start studying, and your time shows here.	अजून काही नाही. अभ्यास सुरू करा, तुमचा वेळ इथे दिसेल.
+How many days are left?	किती दिवस उरले आहेत?
+Add your exam and its date. The days left show on the Groups tab.	तुमची परीक्षा आणि तिची तारीख जोडा. उरलेले दिवस “ग्रुप” टॅबवर दिसतात.
+Over	झाली
+day left	दिवस बाकी
+days left	दिवस बाकी
+Change the name	नाव बदला
+Change the date	तारीख बदला
+Name of the exam	परीक्षेचे नाव
+Exam	परीक्षा
+Add an exam	परीक्षा जोडा
+Choose the date	तारीख निवडा
+Subject	विषय
+No topics yet	अजून टॉपिक नाहीत
+{1} of {2} topics done	{2} पैकी {1} टॉपिक पूर्ण
+See how much is done	किती पूर्ण झाले ते पाहा
+Add your subjects, then the topics of each one. Tick a topic when you finish it.	तुमचे विषय जोडा, मग प्रत्येकाचे टॉपिक. टॉपिक पूर्ण झाल्यावर त्यावर खूण करा.
+All subjects	सर्व विषय
+Add the topics	टॉपिक जोडा
+Write or paste them, one on each line. You can paste a whole syllabus.	ते लिहा किंवा पेस्ट करा, प्रत्येक ओळीत एक. तुम्ही पूर्ण अभ्यासक्रम पेस्ट करू शकता.
+Revised 4 times	4 वेळा उजळणी झाली
+To revise today	आज उजळणी करायची
+Next revision	पुढची उजळणी
+Not done	पूर्ण नाही
+Add topics	टॉपिक जोडा
+One topic on each line	प्रत्येक ओळीत एक टॉपिक
+Name of the topic	टॉपिकचे नाव
+Topic	टॉपिक
+Name of the subject	विषयाचे नाव
+Delete this subject?	हा विषय हटवायचा?
+Its topics and their revisions go too. The time you studied it stays.	त्याचे टॉपिक आणि त्यांची उजळणीही जाईल. अभ्यासलेला वेळ राहील.
+Nothing to revise yet	अजून उजळणीसाठी काही नाही
+Tick a topic in your syllabus. It comes back here after 1, 3, 7 and 21 days, so that you remember it.	अभ्यासक्रमातील टॉपिकवर खूण करा. तो 1, 3, 7 आणि 21 दिवसांनी इथे परत येतो, म्हणजे तुमच्या लक्षात राहील.
+All done for today	आजचे सर्व पूर्ण
+The next topics are below.	पुढचे टॉपिक खाली आहेत.
+Revision {1} of {2}	उजळणी {1}, एकूण {2}
+Revised	उजळणी झाली
+Remind me tomorrow	उद्या आठवण करा
+Once a day, when a topic is due	दिवसातून एकदा, जेव्हा उजळणी बाकी असेल
+Time of the reminder	आठवणीची वेळ
+Open the syllabus	अभ्यासक्रम उघडा
+Watch your score grow	तुमचा स्कोअर वाढताना पाहा
+Add the marks of each mock test. The chart shows how you improve.	प्रत्येक मॉक टेस्टचे गुण जोडा. तुम्ही कसे सुधारत आहात ते चार्ट दाखवतो.
+Best	सर्वोत्तम
+Average	सरासरी
+Add a mock test	मॉक टेस्ट जोडा
+Name of the test	टेस्टचे नाव
+Your marks	तुमचे गुण
+Out of	एकूण गुण
+Type your marks and the full marks.	तुमचे गुण आणि एकूण गुण लिहा.
+Study timer	अभ्यास टायमर
+1 topic to revise	1 टॉपिकची उजळणी करायची
+{1} topics to revise	{1} टॉपिकची उजळणी करायची
+Study with your group	तुमच्या ग्रुपसोबत अभ्यास करा
+Shut the apps that eat your time for the hours you choose, or while an activity such as Study is on. A locked app shows when it opens again, and breaking a lock takes half a minute and a typed sentence. Free: one lock with three apps. Pro: bigger groups, and as many locks as you like.	तुमचा वेळ खाणारी अ‍ॅप्स तुम्ही निवडलेल्या तासांसाठी, किंवा अभ्यासासारखी कृती सुरू असताना बंद करा. लॉक केलेले अ‍ॅप ते कधी उघडेल ते दाखवते, आणि लॉक तोडायला अर्धा मिनिट आणि एक लिहिलेले वाक्य लागते. मोफत: तीन अ‍ॅप्ससह एक लॉक. Pro: मोठे गट आणि हवे तितके लॉक.
+For a slot that matters. Disciple mode keeps your locked apps shut until the slot ends, with no way past. Monk mode holds the whole phone while a candle, an hourglass or a timer runs; phone calls still work. Both are free: pick one on any slot of your routine, or start Monk mode from Home.	महत्त्वाच्या स्लॉटसाठी. शिष्य मोड स्लॉट संपेपर्यंत लॉक केलेली अ‍ॅप्स बंद ठेवतो, सुटका नसते. मॉन्क मोड मेणबत्ती, वाळूचे घड्याळ किंवा टायमर चालू असेपर्यंत पूर्ण फोन थांबवतो; फोन कॉल तरीही चालतात. दोन्ही मोफत आहेत: दिनचर्येच्या कोणत्याही स्लॉटवर एक निवडा, किंवा होमवरून मॉन्क मोड सुरू करा.
+Make a study group with friends, classmates or a coaching batch. See who is studying now, join a study room, and follow the ranking of the week. You choose what others see. The exam countdown, the syllabus, revision and mock tests are for you alone.	मित्र, वर्गमित्र किंवा कोचिंग बॅचसोबत अभ्यास ग्रुप बनवा. आत्ता कोण अभ्यास करत आहे ते पाहा, अभ्यासाच्या खोलीत सामील व्हा, आणि आठवड्याची क्रमवारी पाहा. इतरांना काय दिसेल ते तुम्ही ठरवता. परीक्षेची उलटी गणना, अभ्यासक्रम, उजळणी आणि मॉक टेस्ट फक्त तुमच्यासाठी आहेत.
+{1} locked apps	{1} अ‍ॅप्स लॉक
+{1}h {2}m left	{1}ता {2}मि बाकी
+Calls still work	कॉल चालू राहतात
+locked apps	लॉक केलेली अ‍ॅप्स
+stay shut	बंद राहतात
+the whole phone	पूर्ण फोन
+is held	थांबवला जातो
+Both are free	दोन्ही मोफत
+with breaks	विश्रांतीसह
+of the week	आठवड्याची
+and mock tests	आणि मॉक टेस्ट
+Your time is up and your phone is open again.	तुमची वेळ संपली आणि फोन पुन्हा उघडला आहे.
+A short ad comes first. Pro has no ads.	आधी एक छोटी जाहिरात येते. Pro मध्ये जाहिराती नाहीत.
+Disciple mode and Monk mode	शिष्य मोड आणि मॉन्क मोड

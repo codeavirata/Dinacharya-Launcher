@@ -135,9 +135,9 @@ final class Pro {
         try {
             if (owned()) return DayPass.ALL;
             if (inviteActive()) return DayPass.ALL;   // free days from an invite open everything, like Pro, until they end
-            return runningMask();
+            return runningMask() | DayPass.ALWAYS;
         } catch (RuntimeException e) {
-            return DayPass.FREE;
+            return DayPass.ALWAYS;
         }
     }
 

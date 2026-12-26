@@ -142,7 +142,7 @@ final class BackupPage extends Page {
      * other ways to sign in.
      */
     private void buildFluid(LinearLayout body) {
-        if (!a.simpleMode()) {   // a page of Settings, which is the way back; Minimalist only has it on the bar
+        if (!a.simpleMode()) {   // a page of Settings, which is the way back; Simple has it on the bar
             LinearLayout.LayoutParams back = Ui.lp(a, a.dp(48), a.dp(48), 0);
             back.setMarginStart(a.dp(-10));
             body.addView(Ui.back(a, "Settings", v -> a.go(MainActivity.TAB_SETTINGS)), back);
@@ -475,7 +475,8 @@ final class BackupPage extends Page {
     private void confirmSignOut() {
         new DBuilder(a)
                 .setTitle("Sign out?")
-                .setMessage("Automatic backups stop. Your data stays on this phone, and the last backup stays in your Google Drive.")
+                .setMessage("Automatic backups stop. Your data stays on this phone, and the last backup stays in your Google Drive."
+                        + (CircleStore.signedIn(a) ? " You are signed out of your study groups too, and stay a member." : ""))
                 .setPositiveButton("Sign out", (d, w) -> signOut(null))
                 .setNegativeButton("Cancel", null)
                 .show();
@@ -485,6 +486,14 @@ final class BackupPage extends Page {
         setWorking(true);
         final Context app = a.getApplicationContext();
         new Thread(() -> {
+            if (CircleStore.signedIn(app)) {   // one sign-in for both: the groups too
+                try {
+                    CircleStore.client(app).call("signout");
+                } catch (RuntimeException e) {
+                    CrashLog.note(app, "groups sign out", e);
+                }
+                CircleStore.forget(app);
+            }
             Cloud.signOut(app);
             main.post(() -> {
                 if (a.isFinishing()) return;

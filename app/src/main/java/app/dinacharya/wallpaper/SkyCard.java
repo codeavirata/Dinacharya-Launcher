@@ -10,7 +10,7 @@ import android.widget.TextView;
 /**
  * "Sun and weather" in the settings: whether the wallpapers follow the sky, the approximate location the weather needs (with why, before
  * Android asks), the line of weather on the home screen, and where the weather comes from. The same part stands on the Appearance page and,
- * in Minimalist only, on a page of its own.
+ * in Simple, on a page of its own.
  */
 final class SkyCard {
     private final MainActivity a;

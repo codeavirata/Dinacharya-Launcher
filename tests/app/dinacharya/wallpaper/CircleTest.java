@@ -70,7 +70,7 @@ public final class CircleTest {
 
         // answers that say no
         a = with(400, "{\"ok\":false,\"error\":\"This circle is full.\"}", "s").call("join");
-        ok("a refusal has its sentence", !a.ok && !a.network && a.error.equals("This circle is full."));
+        ok("a refusal has its sentence", !a.ok && !a.network && a.error.equals("This group is full."));
         a = with(401, "{\"ok\":false,\"error\":\"x\",\"signedOut\":true}", "s").call("state");
         ok("an ended session is told", a.signedOut && !a.ok);
         a = with(400, "{\"ok\":false,\"error\":\"x\",\"pro\":true}", "s").call("create");
@@ -141,7 +141,7 @@ public final class CircleTest {
             ok("circle.xml is left out of " + f, out);
         }
         String auth = new String(Files.readAllBytes(Paths.get("../app/src/main/java/app/dinacharya/wallpaper/PickerAuth.java")), StandardCharsets.UTF_8);
-        String who = auth.substring(auth.indexOf("whoOnly()"), auth.indexOf("}", auth.indexOf("whoOnly()")));
+        String who = auth.substring(auth.indexOf("whoOnly(Context c)"), auth.indexOf("}", auth.indexOf("whoOnly(Context c)")));
         ok("the token shown to the server opens no Drive and no email", who.contains("SCOPE_PROFILE") && !who.contains("APPDATA") && !who.contains("EMAIL"));
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
         if (fails != 0) System.exit(1);

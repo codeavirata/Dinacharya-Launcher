@@ -9,12 +9,12 @@ import java.time.ZonedDateTime;
 /**
  * When a group of apps is locked. A group is locked while a hand-started lock ("Lock now") has not run out, and while the
  * daily window of one of its chosen days is open (a window can run past midnight), and while a slot of one of its chosen activity
- * types is going on (not during a break). The free version keeps the first group; Pro keeps any number and adds strict locks.
+ * types is going on (not during a break). The free version keeps the first group; Pro keeps any number.
  * Uses no Android classes.
  */
 public final class LockRules {
-    /** Free: one lock holding one app. Pro: groups (any number of locks, many apps each) and strict locks. */
-    public static final int FREE_GROUPS = 1, FREE_GROUP_APPS = 1;
+    /** Free: one lock holding three apps. Pro: groups (any number of locks, many apps each). */
+    public static final int FREE_GROUPS = 1, FREE_GROUP_APPS = 3;
     public static final int EVERY_DAY = 127, WEEKDAYS = 31, WEEKENDS = 96;
 
     /**

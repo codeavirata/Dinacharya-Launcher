@@ -22,14 +22,14 @@ final class Modes {
     }
 
     /**
-     * True when the home screen is the minimalist one (the time, the app names and the calm wallpaper): always in Minimalist only, and in
-     * Minimalist with routine for the rest of a day that was taken off, until the day is planned again or is over.
+     * True when the home screen is the minimalist one (the time, the app names and the calm wallpaper): always in Simple, and in
+     * Planner for the rest of a day that was taken off, until the day is planned again or is over.
      */
     static boolean quietHome(Context c) {
         return AppMode.quietHome(get(c), SlotActions.dayIsOff(c));
     }
 
-    /** Whether times are written on a 24-hour clock: the routine's own setting, or, in Minimalist only (which has no such setting), the phone's. */
+    /** Whether times are written on a 24-hour clock: the routine's own setting, or, in Simple (which has no such setting), the phone's. */
     static boolean h24(Context c) {
         return simple(c) ? android.text.format.DateFormat.is24HourFormat(c) : Store.load(c).fmt24;
     }
@@ -40,14 +40,14 @@ final class Modes {
     }
 
     /**
-     * Minimalist only ends its own short setup with "setup done", without the questions of the routine (which features, and what each needs from
-     * the phone). So the first time such a person uses Minimalist with routine, the setup is still to come.
+     * Simple ends its own short setup with "setup done", without the questions of the routine (which features, and what each needs from
+     * the phone). So the first time such a person uses Planner, the setup is still to come.
      */
     static boolean needsSetup(Context c) {
         return needsSetup(c, null);
     }
 
-    /** In Minimalist only: whether a switch to the routine now would open the setup. */
+    /** In Simple: whether a switch to the routine now would open the setup. */
     static boolean firstRoutine(Context c) {
         return needsSetup(c, AppMode.name(AppMode.ROUTINE));
     }
@@ -64,7 +64,7 @@ final class Modes {
 
     /**
      * When the setup is still to come, marks it as begun and not done, so it is picked up again if it is cut short. True when it has to be
-     * opened. What Minimalist only had chosen is forgotten, so the setup starts with the list of features.
+     * opened. What Simple had chosen is forgotten, so the setup starts with the list of features.
      */
     static boolean startSetup(Context c) {
         if (!needsSetup(c)) return false;

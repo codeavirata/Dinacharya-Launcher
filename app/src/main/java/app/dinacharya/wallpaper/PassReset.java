@@ -63,7 +63,7 @@ public final class PassReset {
 
     /** True when a pass for this item can leave something behind that has to be put back. */
     public static boolean needsReset(int item) {
-        return touchesLauncher(item) || touchesRoutine(item);
+        return item != DayPass.LOCK_STRICT && (touchesLauncher(item) || touchesRoutine(item));   // Disciple mode is free: a lock made strict stays strict
     }
 
     /** The items that have something to put back. */

@@ -227,8 +227,8 @@ final class SettingsPage extends Page {
         turn = 0;
         LinearLayout style = group(plain ? null : "Style");
         style.setTag(0);
-        row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A calm wallpaper and a quiet home screen" : "Your day in slots, with alarms that ask"), null, this::chooseStyle);
-        if (simple) row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);   // Minimalist only has a wallpaper, and no look of the day to choose
+        row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A clock and your apps" : "A clock, your apps and your day"), null, this::chooseStyle);
+        if (simple) row(style, Glyph.LAYERS, "Theme", null, themeValue(), this::openThemes);   // Simple has a wallpaper, and no look of the day to choose
         if (simple && Looks.colourful(LookStore.design(a))) row(style, Glyph.PALETTE, "Theme colour", null, Looks.COLOUR_NAMES[Math.max(0, LookStore.colour(a, LookStore.design(a)))], () -> show(COLOUR));
         if (simple) row(style, Glyph.PALETTE, "Sun and weather", "A wallpaper that follows the sky outside", null, () -> show(SKY));
         else row(style, Glyph.PALETTE, "Appearance", "Theme, light or dark, and your home screen", themeValue(), () -> show(LOOK));
@@ -275,7 +275,7 @@ final class SettingsPage extends Page {
         } catch (RuntimeException e) {
             CrashLog.note(a, "settings ad privacy row", e);
         }
-        row(general, Glyph.MAIL, "Send feedback", "By email, straight to the developer", null, this::feedback);
+        row(general, Glyph.MAIL, "Send feedback", "What you like and what should be better", null, this::feedback);
         row(general, Glyph.STAR, "Rate Dinacharya", "On Google Play", null, () -> RateApp.open(a));
         row(general, Glyph.UPLOAD, "App updates", null, AppUpdate.label(a), () -> AppUpdate.checkNow(a));
         row(general, Glyph.INFO, "About", "Version, privacy and credits", null, () -> show(ABOUT));
@@ -315,7 +315,7 @@ final class SettingsPage extends Page {
         final int target = toSimple ? AppMode.SIMPLE : AppMode.ROUTINE;
         try {
             new DBuilder(a)
-                    .setTitle(toSimple ? "Switch to Minimalist only?" : "Switch to Minimalist with routine?")
+                    .setTitle(toSimple ? "Switch to Simple?" : "Switch to Planner?")
                     .setMessage(toSimple
                             ? "A calm wallpaper and a quiet home screen. Alarms, slots and day reports are set aside, not deleted: switch back and your routine "
                             + "is as you left it."
@@ -538,7 +538,7 @@ final class SettingsPage extends Page {
         a.previewChanged();
     }
 
-    /** Minimalist only has no Appearance page: the colour of its theme is a page of its own there. */
+    /** Simple has no Appearance page: the colour of its theme is a page of its own there. */
     private void colourPage() {
         header("Theme colour");
         LinearLayout box = Kit.column(a);
@@ -552,7 +552,7 @@ final class SettingsPage extends Page {
         if (!a.restyle()) show(open);
     }
 
-    /** Minimalist only has no Appearance page: "Sun and weather" is a page of its own there. */
+    /** Simple has no Appearance page: "Sun and weather" is a page of its own there. */
     private void skyPage() {
         header("Sun and weather");
         LinearLayout box = Kit.column(a);
@@ -1162,13 +1162,17 @@ final class SettingsPage extends Page {
 
     /** "Dinacharya: Focus Launcher 1.0 (build 86) on Android 14 (Google Pixel 6), language hi": what the developer needs to know first. */
     private String deviceLine() {
+        return deviceLine(a);
+    }
+
+    static String deviceLine(Context a) {
         return "Dinacharya: Focus Launcher " + buildName(a) + " on Android " + Build.VERSION.RELEASE + " (" + Build.MANUFACTURER + " " + Build.MODEL + ")"
                 + ", language " + Lang.current();
     }
 
-    /** The feedback message, ready in the phone's email app: the words are the person's, the line at the end says which phone and version. */
+    /** The feedback page: things to tick and a comment, sent by the phone's email app. */
     private void feedback() {
-        mail("Dinacharya: Focus Launcher feedback", "\n\n\n---\n" + deviceLine());
+        a.startActivity(new Intent(a, FeedbackActivity.class));
     }
 
     /**

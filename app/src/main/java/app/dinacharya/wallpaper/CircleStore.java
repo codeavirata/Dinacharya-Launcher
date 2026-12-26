@@ -190,7 +190,7 @@ final class CircleStore {
         return d;
     }
 
-    /** The last days: the saved reports, and today as far as it has come. While Minimalist only is used, days without a report do not count. */
+    /** The last days: the saved reports, and today as far as it has come. While Simple is used, days without a report do not count. */
     private static List<CircleClient.Day> days(Context c) {
         List<CircleClient.Day> out = new ArrayList<>();
         boolean routine = Modes.schedules(c);

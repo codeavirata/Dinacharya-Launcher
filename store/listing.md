@@ -27,7 +27,6 @@ It describes the app on `theme_change`. Use it with the release that has the the
     • A clean, distraction-free home screen with no icons and no feed
     • The time, the date and every slot of your day, with the current one highlighted
     • All your apps in a plain text list with search
-    • Hide apps you do not want to see
     • Your day can show on the lock screen too, as a live wallpaper
 
     Daily routine planner
@@ -40,29 +39,34 @@ It describes the app on `theme_change`. Use it with the release that has the the
     Alarms that ask
     • When a slot begins, choose: start now, start later, carry on or change the plan
     • Each slot can ring, vibrate or stay silent
-    • A wake-up alarm and a gentle question at bedtime
+    • A wake-up alarm and a question at bedtime
 
     Focus mode and app blocker
     • Pause: a short wait before a distracting app opens, so you can turn back
-    • App blocker: lock an app for the hours you choose, or groups of apps while you study or work (Pro)
+    • App blocker: lock 3 apps for the hours you choose or while you study. Bigger groups with Pro
     • Daily time limits for the apps that take your time (Pro)
-    • Disciple mode: no way past the locks until the slot ends (Pro)
-    • Monk mode: a focus timer that holds the whole phone for deep work, up to 3 hours. Phone calls still work (Pro)
+    • Disciple mode: no way past the locks until the slot ends
+    • Monk mode: a focus timer that holds the whole phone for deep work, up to 3 hours. Phone calls still work
 
-    Study with friends
-    • Make a circle with friends, classmates or a coaching batch
+    Study tools
+    • A study timer that adds up your time by subject
+    • Exam countdown, syllabus tracker and mock test scores with a chart
+    • Revision reminders after 1, 3, 7 and 21 days
+
+    Study groups
+    • Make a group with friends, classmates or a coaching batch
     • See who is studying now, and join a study room with timed rounds and breaks
     • A weekly ranking, team goals and challenges
     • A mentor can give tasks and see who needs help
-    • Optional. You choose what each circle sees, and there is no open chat
+    • Optional. You choose what each group sees, and there is no open chat
 
     Screen time and habits
-    • See your screen time by app and your time by activity
+    • See screen time by app and time by activity
     • A score for every day, and a report you can save as a PDF
     • Weekly trends, goals and streaks to build better habits (Pro)
 
     Only want a minimalist launcher?
-    Choose "Minimalist only": a clock, a few app names and a calm wallpaper. No schedule and no alarms. You can switch whenever you like.
+    Choose the Simple style: a clock, a few app names and a calm wallpaper. No schedule, no alarms.
 
     Made for
     • Students preparing for exams such as UPSC, SSC, JEE or NEET who need a study planner they will really follow
@@ -76,10 +80,10 @@ It describes the app on `theme_change`. Use it with the release that has the the
     English, Hindi, Bengali, Gujarati, Marathi, Tamil, Telugu, Arabic, French, German, Indonesian, Italian, Portuguese, Russian and Spanish.
 
     Free and Pro
-    The home screen, planner, alarms, to-dos and today's report are free, with one pause and one app lock. There are small ads on some dashboard pages, never on the home screen, alarms or lock screens. Pro, monthly or once for life, removes the ads and opens everything marked Pro.
+    The home screen, planner, alarms, to-dos and today's report are free, and so are Disciple mode, Monk mode, study tools and one group. There are small ads on some dashboard pages and one short ad after a Monk session, never on the home screen, alarms or lock screens. Pro, monthly or once for life, removes the ads and opens everything marked Pro.
 
     Your data
-    Your routine and reports stay on your phone unless you back them up to your own Google Drive or share your score. Circle, weather and invites are optional and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics to help us improve the app; you can turn them off in Settings. No accessibility service is used. Usage access and "display over other apps" are only for app time and locks.
+    Your routine and reports stay on your phone unless you back them up to your own Google Drive or share your score. Study groups, weather and invites are optional and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics to help us improve the app; you can turn them off in Settings. No accessibility service is used. Usage access and "display over other apps" are only for app time and locks.
 
     You can return to your old home screen at any time.
 
@@ -93,14 +97,13 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
 ## "What's new" (max 500)
 
-    • A new name: Dinacharya: Focus Launcher
-    • Circle: study with friends or a batch, with a ranking, challenges, study rooms and a mentor
-    • A redesigned app and home screen, light and dark
-    • Choose your style: with a routine, or Minimalist only
-    • Wallpapers that follow the sun and the weather
-    • Disciple mode and Monk mode for deep focus
-    • Four themes, with Clean free for everyone
-    • 15 languages
+    • Study tools: a timer by subject, exam countdown, syllabus, revision reminders and mock test scores
+    • Circle is now Study groups, with a new and simpler design
+    • Disciple mode and Monk mode are free, and you can lock 3 apps
+    • Routine: clear choices for the alarm and focus of each slot, and a red line for the time now
+    • Two styles: Planner and Simple
+    • One sign-in for backup and groups
+    • Send feedback from Settings
 
 ## Contact details (Play Console asks for these)
 
@@ -120,12 +123,12 @@ It describes the app on `theme_change`. Use it with the release that has the the
 The phone pictures are real screens of the app on an emulator, with a sample routine, a sample fortnight of reports and a sample app
 called Videos. Only the status bar is cut off. Alt text for each (max 140):
 
-1. Home screen showing the day as an arc, the time, the current slot Maths practice and the next slots
-2. Routine planner with a day in coloured time blocks from morning to afternoon
-3. Pause screen counting down before a distracting app opens, with a Go back button
-4. Alarm for a Deep work slot with buttons to start, continue, take a break, change the plan or skip
+1. Home screen with the time, the week and the slots of the day, the current slot Maths practice in blue
+2. Routine planner with the start of the day and the slots in coloured time blocks
+3. Alarm for a Deep work slot with buttons to start, continue, take a break, change the plan or skip
+4. Lock screen of a music app that stays shut until 8 PM, with a Go back button
 5. Monk mode focus screen with a burning candle timer that holds the phone for one hour
 6. Insights page with a daily score of 97 and a chart of time by activity
 7. Minimalist home screen with a clock, the weather and four app names on a calm wallpaper
-8. The same home screen in sun, in rain and at night, as its background follows the weather
+8. Study groups page with a study timer, exam countdown, syllabus, revision, mock tests and a group
 

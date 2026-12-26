@@ -49,32 +49,38 @@ public class TourActivity extends LangActivity {
             "Make it yours",
             "Free, and Pro if you want more",
             "Your day is the wallpaper",
+            "Disciple mode and Monk mode",
+            "Study with your group",
             "Last check",
     };
     private static final String[] BODIES = {
             "No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.",
             "Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.",
             "Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.",
-            "Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. The day always adds up to 24 hours: lengthen, add or delete a slot and the minutes come from, or go back to, Sleep, which stays between 4 and 12 hours. Wake-up and Sleep are always there, and a slot is at least 5 minutes. Keep one routine for weekdays and others for weekends, exam days, or just tomorrow. Open the dashboard to edit them.",
-            "Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen. The wake-up alarm can ask for a sum, a short pause, a shake or a sentence before it stops, and shows a motivating quote. Finished early? Tap Finish on Home to take a break, start the next slot or begin something new. Need more or less time? Tap Adjust time. Library mode keeps every alarm silent, with only vibration.",
+            "Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.",
+            "Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.",
             "When a slot starts, tap Change plan. Replace the slot with something else, keep doing the previous slot, or swap it with another slot, by name or by place and time. Change only a few minutes, or the whole slot. The rest of the slot goes back to your saved plan, and your saved routine is never changed.",
             "Take a break with − and +, or until the slot ends, and end it early when you are ready. Give a slot its own to-do list: tasks can repeat, and they show on your home screen while the slot runs. Set a daily goal for a slot and keep a streak.",
             "Pick the apps that pull you away. During focus time they wait a few seconds before they open, and you can always open them anyway. Free: one app. Pro: any number, strict pauses, daily limits, and playful pauses: a quick sum, a sentence to type, slow breaths, or saying why you are opening it.",
-            "Shut the apps that eat your time for hours you choose: every day or on some days, or just for the next hour. A locked app is greyed in the list, and the lock screen shows when it opens again. You can break a lock by waiting half a minute and typing a sentence. Free: one lock with one app. Pro: groups of apps, as many locks as you like, and strict locks that cannot be broken. A group can also lock only while an activity type such as Study is going on, only when both the hours and the activity hold, or in library mode. Set it up in the home settings. The strong lock makes every lock hold wherever an app is opened from.",
+            "Shut the apps that eat your time for the hours you choose, or while an activity such as Study is on. A locked app shows when it opens again, and breaking a lock takes half a minute and a typed sentence. Free: one lock with three apps. Pro: bigger groups, and as many locks as you like.",
             "A score for today, phone use by hour and by app, and plain suggestions, with a PDF to save or share. Today's report is free. Pro adds every saved day, the weekly view, the slot-by-slot analysis and habit cards, and goals: set one for a slot, give it its own to-do list, and watch the streak.",
             "Sign in with Google to back up to a private space in your own Drive, and restore on a new phone. The home settings, your routines and your reports are all in it.",
             "Choose one of four themes, each light, dark or automatic: Clean is free, and Pro adds Sunrise, Summit and Twilight. The app speaks English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, French, Italian, Russian, German, Spanish, Indonesian, Portuguese and Arabic. Library mode and quiet rules keep your phone silent in the slots you choose. Settings > Feature guide explains every feature and how to set it up.",
             "",
             "The Dinacharya live wallpaper shows the time, the date and every slot of your day, with the one you are in highlighted, and keeps itself up to date. It comes with the home screen: Dinacharya asks Android to put it in place and you confirm once, so it also shows on your lock screen and in your recent apps.",
+            "For a slot that matters. Disciple mode keeps your locked apps shut until the slot ends, with no way past. Monk mode holds the whole phone while a candle, an hourglass or a timer runs; phone calls still work. Both are free: pick one on any slot of your routine, or start Monk mode from Home.",
+            "Make a study group with friends, classmates or a coaching batch. See who is studying now, join a study room, and follow the ranking of the week. You choose what others see. The exam countdown, the syllabus, revision and mock tests are for you alone.",
             "A feature you chose that still needs a setting is listed here. You can finish it now or come back from Settings.",
     };
 
     /**
-     * The pages of the first run, in order: what the home screen is, how to reach every app, the routine, the alarms, changing the plan, and
-     * the last check. The other nine (swipes, breaks, pauses, locks, reports, backup, colours, Free and Pro, wallpaper) are for the person who replays the tour from the Settings.
+     * The pages of the first run, in order: what the home screen is, how to reach every app, the routine, the alarms, Disciple and Monk mode,
+     * the study groups and the last check.
      */
-    private static final int[] FIRST_RUN = {0, 1, 3, 4, 5, SETUP};
-    /** The pages shown, as numbers into {@link #TITLES}: all of them when the tour is replayed. */
+    private static final int[] FIRST_RUN = {0, 1, 3, 4, 14, 15, SETUP};
+    /** The pages when the tour is replayed: one for each thing worth knowing, no two about the same. */
+    private static final int[] REPLAY = {0, 1, 3, 4, 5, 7, 8, 14, 15, 9, 11, 12, SETUP};
+    /** The pages shown, as numbers into {@link #TITLES}. */
     private int[] seq;
     private int page;
     private boolean busy;
@@ -99,8 +105,7 @@ public class TourActivity extends LangActivity {
         if (getIntent().getBooleanExtra(EXTRA_FIRST_RUN, false)) {
             seq = FIRST_RUN;
         } else {
-            seq = new int[TOTAL];
-            for (int i = 0; i < TOTAL; i++) seq[i] = i;
+            seq = REPLAY;
         }
         if (b != null) page = Math.max(0, Math.min(seq.length - 1, b.getInt("page", 0)));
         Pro.get(this).start();   // so the price is known by the time the Pro page is reached

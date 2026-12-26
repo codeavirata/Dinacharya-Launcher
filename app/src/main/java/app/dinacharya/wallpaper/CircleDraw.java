@@ -240,172 +240,6 @@ final class CircleDraw {
         }
     }
 
-    /**
-     * The day of a circle as one ring. Up to {@link CircleRules#FACES} people sit round it, each with a part of the ring that fills as they keep their
-     * plan; in a bigger circle each person is one line: long for studying now, short for not begun.
-     */
-    static final class Ring extends Art {
-        private final List<CircleClient.Person> who;
-        private final int hidden, hiddenRest, weekday, studying;
-        private final String under;
-        private final Consumer<CircleClient.Person> tap;
-        private final List<String> says;
-
-        /** @param says a line under each face, in the order of {@code who} */
-        Ring(Context c, List<CircleClient.Person> who, int hidden, int hiddenRest, int studying, String under, int weekday, List<String> says, Consumer<CircleClient.Person> tap) {
-            super(c, 0);
-            this.who = who;
-            this.hidden = hidden;
-            this.hiddenRest = hiddenRest;
-            this.studying = studying;
-            this.under = under;
-            this.weekday = weekday;
-            this.says = says;
-            this.tap = tap;
-        }
-
-        private boolean faces() {
-            return who.size() <= CircleRules.FACES;
-        }
-
-        private float face() {
-            return who.size() <= 8 ? 42 : 34;
-        }
-
-        @Override
-        float high(float w) {
-            return faces() ? 398 : 340;
-        }
-
-        private float cx(float w, int i) {
-            return w / 2 + (float) Math.sin(2 * Math.PI * i / who.size()) * Math.min(w / 2 - 38, 146);
-        }
-
-        private float cy(int i) {
-            return 197 - (float) Math.cos(2 * Math.PI * i / who.size()) * 146;
-        }
-
-        @Override
-        void art(Canvas c, float w, float h) {
-            float x = w / 2, y = faces() ? 204 : 164;
-            if (faces()) {
-                int n = who.size();
-                float seg = 360f / Math.max(1, n), gap = n <= 1 ? 0 : 8;
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(14);
-                for (int i = 0; i < n; i++) {
-                    CircleClient.Person q = who.get(i);
-                    float from = i * seg - seg / 2 + gap / 2, len = seg - gap, part = CircleRules.part(q, weekday);
-                    boolean now = "study".equals(q.live);
-                    arc(c, p, r, x, y, 92, from, len, pale());
-                    if (now) part = Math.max(0.12f, part);
-                    if (part > 0) arc(c, p, r, x, y, 92, from, len * part, now ? full() : half());
-                }
-                float d = face();
-                for (int i = 0; i < n; i++) {
-                    CircleClient.Person q = who.get(i);
-                    float fx = cx(w, i), fy = cy(i);
-                    boolean above = Math.abs(fx - x) < 2 && fy < y;   // the words of the one at the top stand over the face, the others under it
-                    float most = Math.abs(fx - x) < 2 ? 170 : n <= 8 ? 76 : 62, name = above ? fy - d / 2 - 24 : fy + d / 2 + 18, under = most;
-                    float dy = Math.abs(name + 11 - y);   // the line under the name must not touch the ring beside it
-                    if (most < 170 && dy < 99) under = Math.max(44, Math.min(most, 2 * (Math.abs(fx - x) - (float) Math.sqrt(99 * 99 - dy * dy) - 1)));
-                    face(c, q, fx, fy, d);
-                    words(c, q.me ? Lang.tr("You") : q.name, fx, name, 13, Ui.INK, true, most);
-                    words(c, says.get(i), fx, name + 15, 12, "study".equals(q.live) ? Ui.TEAL_DARK : "break".equals(q.live) ? Ui.AMBER : Ui.MUTED, "study".equals(q.live), under);
-                }
-            } else {
-                int[] n = new int[4];
-                n[CircleRules.NOW] = hidden;
-                n[CircleRules.REST] = hiddenRest;
-                int mine = CircleRules.NOT;
-                for (CircleClient.Person q : who) {
-                    if (q.me) mine = CircleRules.state(q);
-                    n[CircleRules.state(q)]++;
-                }
-                n[CircleRules.EARLIER] = Math.max(0, n[CircleRules.EARLIER]);
-                n[CircleRules.NOT] = Math.max(0, who.size() - n[0] - n[1] - n[2]);
-                int all = Math.max(1, n[0] + n[1] + n[2] + n[3]), at = 0;
-                p.setStyle(Paint.Style.STROKE);
-                p.setStrokeCap(Paint.Cap.ROUND);
-                p.setStrokeWidth(Math.max(2.2f, Math.min(6f, 500f / all)));
-                float[] out = {146, 134, 126, 115};
-                int[] col = {full(), rest(), half(), faint()};
-                float my = -1;
-                for (int k = 0; k < 4; k++) {
-                    for (int i = 0; i < n[k]; i++, at++) {
-                        double a = Math.toRadians(-90 + (at + 0.5) * 360.0 / all);
-                        float sin = (float) Math.sin(a), cos = (float) Math.cos(a);
-                        p.setColor(col[k]);
-                        c.drawLine(x + 112 * cos, y + 112 * sin, x + out[k] * cos, y + out[k] * sin, p);
-                        if (k == mine && i == n[k] / 2 && my < 0) my = (float) a;
-                    }
-                }
-                p.setStyle(Paint.Style.FILL);
-                float mx = x + 157 * (float) Math.cos(my), mw = y + 157 * (float) Math.sin(my);
-                p.setColor(Ui.INK);
-                c.drawCircle(mx, mw, 4.5f, p);
-                boolean left = Math.cos(my) < 0;
-                p.setTextSize(13 * scale());
-                p.setTypeface(Ui.words(true));
-                String you = Lang.tr("You");
-                float half = p.measureText(you) / 2;
-                float tx = Math.max(half + 2, Math.min(w - half - 2, mx + (left ? -half - 10 : half + 10)));
-                if (Math.abs(tx - mx) < half + 6) words(c, you, tx, mw + (Math.sin(my) < 0 ? -9 : 18), 13, Ui.INK, true);
-                else words(c, you, tx, mw + 4.5f, 13, Ui.INK, true);
-            }
-            p.setTypeface(Ui.head());
-            words(c, String.valueOf(studying), x, y + (faces() ? 6 : 12), faces() ? 52 / scale() : 70 / scale(), Ui.TEAL_DARK, false);
-            words(c, Lang.tr("studying now"), x, y + (faces() ? 29 : 38), faces() ? 14 : 16, Ui.INK, true, faces() ? 140 : 184);
-            words(c, under, x, y + (faces() ? 48 : 58), 13, Ui.MUTED, false, faces() ? 124 : 184);
-        }
-
-        @Override
-        @android.annotation.SuppressLint("ClickableViewAccessibility")
-        public boolean onTouchEvent(MotionEvent e) {
-            if (!faces() || tap == null) return super.onTouchEvent(e);
-            if (e.getAction() == MotionEvent.ACTION_DOWN) return at(e) != null;
-            if (e.getAction() == MotionEvent.ACTION_UP) {
-                CircleClient.Person q = at(e);
-                if (q != null) {
-                    playSoundEffect(android.view.SoundEffectConstants.CLICK);
-                    tap.accept(q);
-                }
-            }
-            return true;
-        }
-
-        private CircleClient.Person at(MotionEvent e) {
-            float w = getWidth() / dp;
-            for (int i = 0; i < who.size(); i++) {
-                float dx = e.getX() / dp - cx(w, i), dy = e.getY() / dp - cy(i);
-                if (Math.abs(dx) < 36 && Math.abs(dy) < 40) return who.get(i);
-            }
-            return null;
-        }
-    }
-
-    /** One line of the ring, as its key. */
-    static final class Key extends Art {
-        private final int color;
-        private final float tall;
-
-        Key(Context c, int color, float tall) {
-            super(c, 26);
-            this.color = color;
-            this.tall = tall;
-        }
-
-        @Override
-        protected void onMeasure(int w, int h) {
-            setMeasuredDimension(Ui.dp(getContext(), 6), Ui.dp(getContext(), 26));
-        }
-
-        @Override
-        void art(Canvas c, float w, float h) {
-            bar(c, 0, h / 2 - tall / 2, 5, h / 2 + tall / 2, 2.5f, color);
-        }
-    }
-
     // ------------------------------------------------------------------ bars
 
     /** Seven small bars: the scores of the days of a week. */
@@ -440,6 +274,8 @@ final class CircleDraw {
         private final int[] v;
         private final int most, strong, low;
         private final String[] days;
+        /** What stands over each column; null for the numbers themselves. */
+        String[] says;
 
         /** @param strong the column in the full colour (-1: all of them); {@code low}: a value under this is marked as low (0: none) */
         Columns(Context c, int[] v, int most, int strong, int low, String[] days, float high) {
@@ -458,7 +294,7 @@ final class CircleDraw {
                 int s = i < v.length ? v[i] : -1;
                 float x = step * (i + 0.5f), t = s <= 0 ? 6 : Math.max(8, room * Math.min(1f, s / (float) most));
                 bar(c, x - 14, foot - t, x + 14, foot, s <= 0 ? 3 : 8, s <= 0 ? pale() : s < low ? late() : strong < 0 || strong == i ? full() : half());
-                if (s > 0) words(c, String.valueOf(s), x, foot - t - 6, 12, Ui.MUTED, false);
+                if (s > 0) words(c, says == null ? String.valueOf(s) : says[i], x, foot - t - 6, 12, Ui.MUTED, false);
                 words(c, days[i], x, h - 4, 12, Ui.MUTED, false);
             }
         }
