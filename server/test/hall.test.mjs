@@ -165,11 +165,13 @@ await post('share', { circle: c, score: false, hours: false }, kabir);
 r = await post('open', { circle: c }, asg);
 ok('hours that are not shared are deleted', r.people.find(q => q.name === 'Kabir').day === -1 && real.prepare('SELECT COUNT(*) AS n FROM study_days WHERE person = ?').get(kabir.id).n === 0);
 for (const q of [asg, kabir, nisha, boss, guest, old, ...crowd]) await post('delete', {}, q);
+await post('find', {}, await enter('Last'));
 const left = ['halls', 'study_days', 'hushed', 'missions', 'mission_done', 'idle_told', 'quiet_people', 'exam_people', 'exam_days', 'exam_boards', 'live_share', 'members', 'circles'].filter(t => real.prepare('SELECT COUNT(*) AS n FROM ' + t).get().n > 0);
 ok('at the end nothing is left ' + left, left.length === 0);
 
 const again = await enter('Evil'), evils = ["' OR '1'='1", "'; DROP TABLE halls; --", -1, 1e999, null, [], {}, true, '\u0000', 'a'.repeat(3000), { '__proto__': 1 }];
 r = await post('create', { name: 'Target', exam: 'upsc', open: 2 }, again);
+for (let i = 0; i < 1; i++) { const q = await enter('All'); const z = await post('create', { name: 'Mine', exam: 'upsc', open: 2, live: true }, q); await post('exam', { exam: 'upsc', nick: 'All', study: S(5) }, q); await post('delete', {}, q); }
 let five = 0;
 for (const path of ['study', 'find', 'exam', 'quiet', 'flag', 'ranking', 'attendance', 'hall', 'mission', 'missionoff', 'missiondone', 'wake', 'live', 'create', 'join', 'look'])
   for (const v of evils) for (const b of [{ circle: v, exam: v, q: v, nick: v, goal: v, open: v, idle: v, about: v, lang: v, study: v, span: v, at: v, kind: v, value: v, text: v, id: v, person: v, secs: v, report: v }, { circle: r.circle, exam: v, study: { days: [v, { day: v, all: v }, { day: sday, all: 5, in: v, first: v, away: v }], hush: [v] }, state: 'study', kind: 'check', text: v, id: v, person: v, at: v, span: v, goal: v, about: v, name: 'N', nick: 'n', sday: v }]) if ((await post(path, b, again)).status >= 500) { five++; console.log(path, JSON.stringify(b).slice(0, 120)); }

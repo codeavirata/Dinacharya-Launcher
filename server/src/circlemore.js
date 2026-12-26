@@ -2,7 +2,7 @@
 // calls more() for every path it does not know itself. The same rules hold here: only a member reads a circle, nothing that is not shared is told,
 // people who blocked each other do not meet, and every SQL text is a fixed string.
 import { plusDays, monday, sessionEnd, liveNow, standing, rank, cleanName, contact } from './circle.js';
-import { todayStudy, stretch, clean, rankTime, hallFront, hallAway, hallOrphans, hallDisband, wakeable, askChanged, sweep } from './hall.js';
+import { todayStudy, stretch, clean, rankTime, hallFront, hallAway, hallDisband, wakeable, askChanged, sweep } from './hall.js';
 
 const MIN = 60e3, DAY_MS = 86400e3;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -193,7 +193,6 @@ export async function goAway(x, person, id) {
   await db.prepare('DELETE FROM teams WHERE circle NOT IN (SELECT id FROM circles)').run();
   await db.prepare('DELETE FROM asks WHERE circle NOT IN (SELECT id FROM circles)').run();
   await db.prepare('DELETE FROM circle_more WHERE circle NOT IN (SELECT id FROM circles)').run();
-  await hallOrphans(x);
 }
 /** Deletes a circle with everything in it, for everyone. One statement for each table, however many people are in it. */
 export async function disband(x, id) {

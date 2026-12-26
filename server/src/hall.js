@@ -203,7 +203,8 @@ export async function hallAway(x, person, id) {
   await run(db.prepare('DELETE FROM idle_told WHERE person = ?1 AND (?2 = \'\' OR circle = ?2)'));
   await run(db.prepare('DELETE FROM mission_done WHERE person = ?1 AND (?2 = \'\' OR mission IN (SELECT id FROM missions WHERE circle = ?2))'));
 }
-export async function hallOrphans(x) {
+/** What groups with nobody left had here. Not done while the last person goes: that call asks the database enough already. */
+async function hallOrphans(x) {
   const { db } = x;
   await db.prepare('DELETE FROM halls WHERE circle NOT IN (SELECT id FROM circles)').run();
   await db.prepare('DELETE FROM missions WHERE circle NOT IN (SELECT id FROM circles)').run();
@@ -219,9 +220,10 @@ export async function hallDisband(x, id) {
 }
 export async function hallForget(x, person) {
   const { db } = x;
-  await db.prepare('DELETE FROM exam_people WHERE person = ?').bind(person).run();
-  await db.prepare('DELETE FROM exam_days WHERE person = ?').bind(person).run();
   await db.prepare('DELETE FROM quiet_people WHERE person = ?').bind(person).run();
+  const r = await db.prepare('DELETE FROM exam_people WHERE person = ?').bind(person).run();
+  if (!r.meta || !r.meta.changes) return;
+  await db.prepare('DELETE FROM exam_days WHERE person = ?').bind(person).run();
   await db.prepare('DELETE FROM exam_boards WHERE made > 0').run();   // the names in them are read again
 }
 
@@ -253,6 +255,7 @@ async function find(x, b) {
     .bind(me.id, exam, num(b.goal, 0, 960) ? b.goal : 0, typeof b.lang === 'string' && /^[a-z]{2,3}$/.test(b.lang) ? b.lang : '', MOST_REPORTS));
   const words = q ? q.split(' ') : [], fit = rows.filter(r => { const t = (r.name + ' ' + r.about + ' ' + (EXAMS[r.exam] || '')).toLowerCase(); return words.every(w => t.includes(w)) && (b.free !== true || r.n < r.size); });
   const p = await pulse(x, fit.map(r => r.id));
+  await hallOrphans(x);
   const out = fit.map(r => ({ id: r.id, name: r.name, exam: r.exam, goal: r.goal, ask: r.open === 1, n: r.n, size: r.size, live: p[r.id].live, avg: p[r.id].avg, mine: !!r.mine }));
   out.sort((a, c) => (a.n >= a.size) - (c.n >= c.size) || c.live - a.live || c.n - a.n);
   return json({ ok: true, groups: out.slice(0, 40), more: out.length > 40 });
