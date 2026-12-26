@@ -71,14 +71,82 @@ final class CircleKit {
         return c;
     }
 
-    /** A sheet that asks for one line of text. */
+    /** A sheet that asks for one line of text. It stays open while the line is empty, and says so. */
     static void type(Activity a, String title, String line, String hint, String now, int most, boolean code, String yes, Consumer<String> then) {
+        ask(a, title, line, hint, now, most, code, yes, s -> {
+            then.accept(s);
+            return null;
+        });
+    }
+
+    /** The same with a check: what {@code then} returns is shown under the field, and the sheet stays; null closes it. */
+    static android.app.AlertDialog ask(Activity a, String title, String line, String hint, String now, int most, boolean code, String yes, java.util.function.Function<String, String> then) {
         EditText e = field(a, hint, now, most, code);
         LinearLayout box = sheet(a);
         if (line != null) box.addView(Ui.label(a, line, 15, Ui.MUTED, false), Ui.wide(a, 0));
         box.addView(e, Ui.wide(a, line == null ? 4 : 12));
-        new DBuilder(a).setTitle(title).setView(box).setNegativeButton("Cancel", null)
-                .setPositiveButton(yes, (d, w) -> then.accept(e.getText().toString().trim())).show();
+        TextView wrong = wrong(a, box);
+        android.app.AlertDialog d = new DBuilder(a).setTitle(title).setView(box).setNegativeButton("Cancel", null).setPositiveButton(yes, null).show();
+        stay(d, wrong, () -> {
+            String s = e.getText().toString().trim();
+            return s.isEmpty() ? "Type something first." : then.apply(s);
+        });
+        e.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        e.setOnEditorActionListener((v, act, ev) -> {
+            boolean enter = ev != null && ev.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER;   // some keyboards send the key itself
+            if (act != android.view.inputmethod.EditorInfo.IME_ACTION_DONE && !enter) return false;
+            if (enter && ev.getAction() != android.view.KeyEvent.ACTION_DOWN) return true;
+            d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick();
+            return true;
+        });
+        e.setSelection(e.length());
+        keyboard(e);
+        return d;
+    }
+
+    /** The place under the fields of a sheet that says what is missing. */
+    static TextView wrong(Activity a, LinearLayout sheet) {
+        TextView t = Ui.label(a, "", 14, Ui.RED, false);
+        t.setVisibility(View.GONE);
+        t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        sheet.addView(t, Ui.wide(a, 8));
+        android.text.TextWatcher typing = new android.text.TextWatcher() {   // it goes as soon as something is typed
+            @Override
+            public void beforeTextChanged(CharSequence s, int x, int y, int z) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int x, int y, int z) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                t.setVisibility(View.GONE);
+            }
+        };
+        for (int i = 0; i < sheet.getChildCount(); i++) if (sheet.getChildAt(i) instanceof EditText) ((EditText) sheet.getChildAt(i)).addTextChangedListener(typing);
+        return t;
+    }
+
+    /** The main button closes the sheet only when nothing is wrong, so that nobody has to type anything twice. */
+    static void stay(android.app.AlertDialog d, TextView wrong, java.util.function.Supplier<String> act) {
+        View b = d.getButton(android.app.AlertDialog.BUTTON_POSITIVE);
+        if (b != null) b.setOnClickListener(v -> {
+            String s = act.get();
+            if (s == null) {
+                d.dismiss();
+                return;
+            }
+            wrong.setText(s);
+            wrong.setVisibility(View.VISIBLE);
+        });
+    }
+
+    static void keyboard(EditText e) {
+        e.requestFocus();
+        e.postDelayed(() -> {
+            if (e.isAttachedToWindow()) ((android.view.inputmethod.InputMethodManager) e.getContext().getSystemService(android.content.Context.INPUT_METHOD_SERVICE)).showSoftInput(e, 0);
+        }, 320);
     }
 
     /** What a sheet holds, in line with its title. */
@@ -107,6 +175,18 @@ final class CircleKit {
 
     static void sure(Activity a, String title, String line, String yes, Runnable then) {
         new DBuilder(a).setTitle(title).setMessage(line).setPositiveButton(yes, (d, w) -> then.run()).setNegativeButton("Cancel", null).show();
+    }
+
+    /** The same for what takes something away: its button is red. */
+    static void sureRed(Activity a, String title, String line, String yes, Runnable then) {
+        red(a, new DBuilder(a).setTitle(title).setMessage(line).setPositiveButton(yes, (d, w) -> then.run()).setNegativeButton("Cancel", null).show());
+    }
+
+    static void red(Activity a, android.app.AlertDialog d) {
+        android.widget.Button b = d.getButton(android.app.AlertDialog.BUTTON_POSITIVE);
+        if (b == null) return;
+        b.setBackground(Ui.pressable(a, Ui.RED, 0, 25, Ui.RIPPLE));
+        b.setTextColor(android.graphics.Color.luminance(Ui.RED) > 0.3f ? 0xFF2B0B06 : 0xFFFFFFFF);
     }
 
     /** What went wrong, and the way to Pro when that would help. */
@@ -139,6 +219,155 @@ final class CircleKit {
     }
 
     // ------------------------------------------------------------------ the parts of the circle screens
+
+    /** The colours that subjects go through, in the tones of the theme. */
+    private static final int[] SUBJECTS = {Looks.STUDY, Looks.EXERCISE, Looks.OWN, Looks.MEAL, Looks.AFFAIRS, Looks.NIGHT};
+
+    static int subject(StudyData d, String name) {
+        int i = 0;
+        for (String n : d.names()) {
+            if (n.equalsIgnoreCase(name)) return SUBJECTS[i % SUBJECTS.length];
+            i++;
+        }
+        return Looks.REST;
+    }
+
+    static int ground(int type) {
+        return Looks.ground(Ui.look, Ui.night, type);
+    }
+
+    static int ink(int type) {
+        return Looks.words(Ui.look, Ui.night, type);
+    }
+
+    static int strong(int type) {
+        return Looks.strong(Ui.look, Ui.night, type);
+    }
+
+    /** The empty part of a ring or a bar in the colour of {@code type}: told from the full part in every theme. */
+    static int trace(int type) {
+        return DaySky.mix(CircleDraw.base(), strong(type), Ui.night ? 0.26f : 0.2f);
+    }
+
+    /** An icon on a tinted ground with soft corners. People are round; things are square. */
+    static View icon(Activity a, int glyph, int type) {
+        return icon(a, glyph, ground(type), ink(type), 40);
+    }
+
+    static View icon(Activity a, int glyph, int fill, int ink, float d) {
+        Glyph g = new Glyph(a, glyph, ink);
+        int in = Ui.dp(a, d * 0.25f);
+        g.setPadding(in, in, in, in);
+        g.setBackground(Ui.box(a, fill, 0, d * 0.3f));
+        g.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, d), Ui.dp(a, d)));
+        g.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return g;
+    }
+
+    /** The first letter of a subject or a group on such a ground. */
+    static View tile(Activity a, String name, int type, float d) {
+        TextView t = own(a, CircleClient.initial(name), d * 0.42f, ink(type), true);
+        t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, d * 0.42f);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        t.setGravity(Gravity.CENTER);
+        t.setIncludeFontPadding(false);
+        t.setBackground(Ui.box(a, ground(type), 0, d * 0.3f));
+        t.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, d), Ui.dp(a, d)));
+        t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return t;
+    }
+
+    /** A word in a small coloured shape: a role, or how something stands. {@code text} is in the person's language already. */
+    static TextView tag(Activity a, String text, int type) {
+        TextView t = own(a, text, 12, ink(type), true);
+        t.setSingleLine(true);
+        t.setBackground(Ui.box(a, ground(type), 0, 8));
+        t.setPadding(Ui.dp(a, 8), Ui.dp(a, 3), Ui.dp(a, 8), Ui.dp(a, 3));
+        return t;
+    }
+
+    /** The heading of a part of a page, on the page itself, with something at its end (may be null). */
+    static void section(Activity a, LinearLayout into, String title, View end, float top) {
+        LinearLayout r = Kit.line(a);
+        r.setMinimumHeight(Ui.dp(a, end == null ? 28 : 48));
+        r.setPaddingRelative(Ui.dp(a, 4), 0, 0, 0);
+        TextView t = own(a, Lang.tr(title), 17, Ui.INK, true);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        r.addView(t, Kit.grow());
+        if (end != null) r.addView(end);
+        into.addView(r, Ui.wide(a, top));
+    }
+
+    /** A card that holds nothing but rows. */
+    static LinearLayout list(Activity a, LinearLayout into, float top) {
+        LinearLayout c = card(a, into, top);
+        c.setPadding(Ui.dp(a, 16), Ui.dp(a, 4), Ui.dp(a, 12), Ui.dp(a, 4));
+        return c;
+    }
+
+    /** A row that does something. {@code title} and {@code sub} are in the person's language already. */
+    static LinearLayout tap(Activity a, LinearLayout into, View mark, String title, String sub, View end, Runnable then) {
+        LinearLayout r = item(a, into, mark, title, sub, end);
+        r.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 12, Ui.RIPPLE));
+        r.setOnClickListener(v -> then.run());
+        return r;
+    }
+
+    static LinearLayout tap(Activity a, LinearLayout into, int glyph, int type, String title, String sub, Runnable then) {
+        return tap(a, into, icon(a, glyph, type), Lang.tr(title), sub == null ? null : Lang.tr(sub), Kit.chevron(a), then);
+    }
+
+    /** An action that takes something away: in red, last on its page. */
+    static LinearLayout danger(Activity a, LinearLayout into, int glyph, String title, String sub, Runnable then) {
+        LinearLayout r = tap(a, into, icon(a, glyph, DaySky.alpha(Ui.RED, 0.14f), Ui.RED, 40), Lang.tr(title), sub == null ? null : Lang.tr(sub), null, then);
+        ((TextView) ((LinearLayout) r.getChildAt(1)).getChildAt(0)).setTextColor(Ui.RED);
+        return r;
+    }
+
+    /** What a page shows while it has nothing: a picture, what it is for, and one line. */
+    static LinearLayout empty(Activity a, LinearLayout into, int glyph, int type, String title, String line, float top) {
+        LinearLayout c = card(a, into, top);
+        c.setGravity(Gravity.CENTER_HORIZONTAL);
+        c.setPadding(Ui.dp(a, 24), Ui.dp(a, 32), Ui.dp(a, 24), Ui.dp(a, 28));
+        c.addView(icon(a, glyph, ground(type), ink(type), 72));
+        TextView t = Ui.label(a, title, 20, Ui.INK, true), u = Ui.label(a, line, 15, Ui.MUTED, false);
+        t.setGravity(Gravity.CENTER);
+        u.setGravity(Gravity.CENTER);
+        c.addView(t, Ui.wide(a, 18));
+        c.addView(u, Ui.wide(a, 6));
+        return c;
+    }
+
+    /** Views one after the other, going on in the next line when there is no more room. */
+    static LinearLayout flow(Activity a, java.util.List<? extends View> all, float side) {
+        LinearLayout col = Kit.column(a), row = null;
+        float dp = a.getResources().getDisplayMetrics().density, room = a.getResources().getDisplayMetrics().widthPixels / dp - side, used = 0;
+        for (View v : all) {
+            v.measure(0, 0);
+            float w = v.getMeasuredWidth() / dp;
+            if (row == null || used + 8 + w > room) {
+                row = Kit.line(a);
+                col.addView(row, Ui.wide(a, col.getChildCount() == 0 ? 0 : 4));
+                used = -8;
+            }
+            row.addView(v, Kit.start(a, -2, -2, used < 0 ? 0 : 8));
+            used += 8 + w;
+        }
+        return col;
+    }
+
+    /** A number with what it is under it. {@code big} is in the person's language already. */
+    static void number(Activity a, LinearLayout into, String big, String small) {
+        LinearLayout w = Kit.column(a);
+        TextView t = Ui.display(a, "", 24, Ui.INK);
+        asTyped(t);
+        t.setText(big);
+        t.setSingleLine(true);
+        t.setAutoSizeTextTypeUniformWithConfiguration(14, 24, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        w.addView(t, new LinearLayout.LayoutParams(-1, Ui.dp(a, 34)));
+        w.addView(quiet(a, Lang.tr(small)), Ui.wide(a, 0));
+        into.addView(w, Kit.grow());
+    }
 
     /** A heading of a card with something at its end (may be null). */
     static LinearLayout head(Activity a, String title, View end) {
@@ -178,7 +407,7 @@ final class CircleKit {
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
         t.setMinWidth(Ui.dp(a, 72));
-        t.setMaxWidth(Ui.dp(a, 150));
+        t.setMaxWidth(Ui.dp(a, 190));
         int up = Ui.dp(a, 2);
         t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, main ? Ui.BTN : Ui.TONAL, 0, 22, Ui.RIPPLE), 0, up, 0, up));
         t.setPadding(Ui.dp(a, 18), up, Ui.dp(a, 18), up);   // after the ground, which has a padding of its own
@@ -190,7 +419,9 @@ final class CircleKit {
     /** One line of a list: a mark (may be null), words with a line under them, and something at the end (may be null). {@code title} and {@code sub} are in the person's language already. */
     static LinearLayout item(Activity a, LinearLayout into, View mark, String title, String sub, View end) {
         if (into.getChildCount() > 0 && Boolean.TRUE.equals(into.getChildAt(into.getChildCount() - 1).getTag())) {
-            into.addView(Ui.rule(a), new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(a, 1))));
+            LinearLayout.LayoutParams line = new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(a, 1)));
+            line.setMarginStart(Ui.dp(a, mark == null ? 0 : mark instanceof Kit.Dot ? 42 : 54));   // under the words, not under the picture
+            into.addView(Ui.rule(a), line);
         }
         LinearLayout r = Kit.line(a);
         r.setTag(Boolean.TRUE);
@@ -198,9 +429,9 @@ final class CircleKit {
         r.setPadding(0, Ui.dp(a, 8), 0, Ui.dp(a, 8));
         if (mark != null) r.addView(mark);
         LinearLayout w = Kit.column(a);
-        w.addView(own(a, title, 15, Ui.INK, false), Ui.wide(a, 0));
+        w.addView(own(a, title, 16, Ui.INK, false), Ui.wide(a, 0));
         if (sub != null && !sub.isEmpty()) w.addView(own(a, sub, 13, Ui.MUTED, false), Ui.wide(a, 1));
-        r.addView(w, after(a, mark == null ? 0 : 6));
+        r.addView(w, after(a, mark == null ? 0 : mark instanceof CircleDraw.Face ? 6 : 14));
         if (end != null) {
             android.view.ViewGroup.LayoutParams own = end.getLayoutParams();   // an icon has a size of its own
             r.addView(end, own == null ? Kit.start(a, -2, -2, 12) : Kit.start(a, own.width, own.height, 4));
@@ -323,13 +554,19 @@ final class CircleKit {
 
     /** Two ways to look at the same thing. */
     static View two(Activity a, String left, String right, int at, java.util.function.IntConsumer pick) {
+        return twoTyped(a, Lang.tr(left), Lang.tr(right), at, pick);
+    }
+
+    /** The same for words that are in the person's language already. */
+    static View twoTyped(Activity a, String left, String right, int at, java.util.function.IntConsumer pick) {
         LinearLayout r = Kit.line(a);
         int in = Ui.dp(a, 4);
         r.setPadding(in, in, in, in);
         r.setBackground(Ui.box(a, CircleDraw.pale(), 0, 28));
         for (int i = 0; i < 2; i++) {
             final int k = i;
-            TextView t = Ui.label(a, i == 0 ? left : right, 14, i == at ? Ui.INK : Ui.MUTED, true);
+            TextView t = own(a, i == 0 ? left : right, 14, i == at ? Ui.INK : Ui.MUTED, true);
+            t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             t.setGravity(Gravity.CENTER);
             t.setMinHeight(Ui.dp(a, 48));
             t.setSelected(i == at);

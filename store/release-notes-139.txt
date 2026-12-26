@@ -1,0 +1,135 @@
+<en-US>
+• Study tools: timer by subject, exam countdown, syllabus tracker, revision reminders and mock test scores
+• Study groups: study with friends, see who is studying now and follow the weekly ranking
+• Disciple mode and Monk mode are now free, and you can lock 3 apps
+• Clearer alarm and focus choices for each slot, and a red line for the current time
+• Two styles: Planner and Simple
+• One Google sign-in for backup and groups
+• Send feedback from Settings
+</en-US>
+<hi-IN>
+• पढ़ाई के टूल: विषय के हिसाब से टाइमर, परीक्षा की उलटी गिनती, सिलेबस, रिवीज़न और मॉक टेस्ट
+• स्टडी ग्रुप: दोस्तों के साथ पढ़ें, देखें कि अभी कौन पढ़ रहा है, और हफ़्ते की रैंकिंग देखें
+• शिष्य मोड और मॉन्क मोड मुफ़्त, और 3 ऐप लॉक कर सकते हैं
+• दिनचर्या: हर स्लॉट के अलार्म और फोकस के साफ़ विकल्प, और अभी के समय की लाल रेखा
+• दो स्टाइल: प्लानर और सरल
+• बैकअप और ग्रुप के लिए एक ही साइन-इन
+• सेटिंग्स से सुझाव भेजें
+</hi-IN>
+<bn-BD>
+• পড়ার টুল: বিষয় অনুযায়ী টাইমার, পরীক্ষার কাউন্টডাউন, সিলেবাস, পুনরালোচনা ও মক টেস্ট
+• স্টাডি গ্রুপ: বন্ধুদের সঙ্গে পড়ুন, এখন কে পড়ছে দেখুন, আর সপ্তাহের র‍্যাঙ্কিং দেখুন
+• শিষ্য মোড ও মঙ্ক মোড ফ্রি, আর 3টি অ্যাপ লক করা যায়
+• রুটিন: প্রতিটি স্লটের অ্যালার্ম ও ফোকাসের স্পষ্ট বিকল্প, এবং এখনকার সময়ের লাল রেখা
+• দুটি স্টাইল: প্ল্যানার ও সরল
+• ব্যাকআপ ও গ্রুপের জন্য একটিই সাইন-ইন
+• সেটিংস থেকে মতামত পাঠান
+</bn-BD>
+<gu>
+• અભ્યાસનાં સાધનો: વિષય પ્રમાણે ટાઇમર, પરીક્ષાનું કાઉન્ટડાઉન, સિલેબસ, પુનરાવર્તન અને મૉક ટેસ્ટ
+• સ્ટડી ગ્રુપ: મિત્રો સાથે અભ્યાસ કરો, હમણાં કોણ અભ્યાસ કરે છે અને અઠવાડિયાની રૅન્કિંગ જુઓ
+• શિષ્ય મોડ અને મૉન્ક મોડ મફત, અને 3 એપ લૉક કરી શકો
+• દિનચર્યા: દરેક સ્લૉટના એલાર્મ અને ફોકસના સ્પષ્ટ વિકલ્પો, અને હાલના સમયની લાલ રેખા
+• બે સ્ટાઇલ: પ્લાનર અને સરળ
+• બૅકઅપ અને ગ્રુપ માટે એક જ સાઇન-ઇન
+• સેટિંગ્સમાંથી અભિપ્રાય મોકલો
+</gu>
+<mr-IN>
+• अभ्यासाची साधने: विषयानुसार टायमर, परीक्षेची उलटी गणना, अभ्यासक्रम, उजळणी आणि मॉक टेस्ट
+• अभ्यास ग्रुप: मित्रांसोबत अभ्यास करा, आत्ता कोण अभ्यास करत आहे आणि आठवड्याची क्रमवारी पाहा
+• शिष्य मोड आणि मॉन्क मोड मोफत, आणि 3 अॅप्स लॉक करता येतात
+• दिनचर्या: प्रत्येक स्लॉटच्या अलार्म व फोकसचे स्पष्ट पर्याय, आणि आत्ताच्या वेळेची लाल रेषा
+• दोन शैली: प्लॅनर आणि सोपे
+• बॅकअप आणि ग्रुपसाठी एकच साइन-इन
+• सेटिंग्जमधून अभिप्राय पाठवा
+</mr-IN>
+<ta-IN>
+• படிப்புக் கருவிகள்: பாடவாரி டைமர், தேர்வு நாட்கணக்கு, பாடத்திட்டம், மறுபார்வை, மாதிரித் தேர்வுகள்
+• படிப்புக் குழுக்கள்: நண்பர்களுடன் படியுங்கள், இப்போது படிப்பவர்களையும் வாரத் தரவரிசையையும் பாருங்கள்
+• சீடர், மாங்க் பயன்முறைகள் இலவசம், 3 ஆப்ஸைப் பூட்டலாம்
+• வழக்கம்: ஒவ்வொரு ஸ்லாட்டின் அலாரம், கவனத்துக்குத் தெளிவான தேர்வுகள், இப்போதைய நேரத்துக்குச் சிவப்புக் கோடு
+• இரண்டு பாணிகள்: திட்டமிடல், எளிமை
+• காப்புக்கும் குழுக்களுக்கும் ஒரே உள்நுழைவு
+• அமைப்புகளிலிருந்து கருத்து அனுப்பலாம்
+</ta-IN>
+<te-IN>
+• చదువు సాధనాలు: సబ్జెక్ట్ వారీ టైమర్, పరీక్ష కౌంట్‌డౌన్, సిలబస్, పునశ్చరణ, మాక్ టెస్టులు
+• స్టడీ గ్రూపులు: స్నేహితులతో చదవండి, ఇప్పుడు ఎవరు చదువుతున్నారో, వారం ర్యాంకింగ్ చూడండి
+• శిష్య మోడ్, మాంక్ మోడ్ ఉచితం, 3 యాప్‌లను లాక్ చేయవచ్చు
+• దినచర్య: ప్రతి స్లాట్ అలారం, ఫోకస్‌కు స్పష్టమైన ఎంపికలు, ఇప్పటి సమయానికి ఎరుపు గీత
+• రెండు స్టైల్స్: ప్లానర్, సరళమైన
+• బ్యాకప్, గ్రూపులకు ఒకే సైన్-ఇన్
+• సెట్టింగ్‌ల నుండి అభిప్రాయం పంపండి
+</te-IN>
+<ar>
+• أدوات الدراسة: مؤقت حسب المادة، العد التنازلي للامتحان، المنهج، المراجعة والامتحانات التجريبية
+• مجموعات الدراسة: ادرس مع أصدقائك، وانظر من يدرس الآن وتابع ترتيب الأسبوع
+• وضع التلميذ ووضع الراهب مجانيان، ويمكنك قفل 3 تطبيقات
+• الروتين: خيارات واضحة للمنبه والتركيز في كل فترة، وخط أحمر للوقت الآن
+• نمطان: المخطِّط وبسيط
+• تسجيل دخول واحد للنسخ الاحتياطي والمجموعات
+• أرسل رأيك من الإعدادات
+</ar>
+<fr-FR>
+• Outils d'étude : minuteur par matière, compte à rebours d'examen, programme, révision et examens blancs
+• Groupes d'étude : étudiez entre amis, voyez qui étudie et le classement de la semaine
+• Modes disciple et moine gratuits, 3 applis verrouillables
+• Routine : alarme et concentration claires pour chaque créneau, ligne rouge de l'heure
+• Deux styles : Planificateur et Simple
+• Une seule connexion pour sauvegarde et groupes
+• Avis depuis les Paramètres
+</fr-FR>
+<de-DE>
+• Lernwerkzeuge: Timer nach Fach, Prüfungs-Countdown, Lehrplan, Wiederholung und Probetests
+• Lerngruppen: mit Freunden lernen, sehen, wer gerade lernt, und die Wochenrangliste verfolgen
+• Jüngermodus und Mönchsmodus kostenlos, 3 Apps sperrbar
+• Routine: klare Wahl für Wecker und Fokus jedes Slots, rote Linie für die Uhrzeit
+• Zwei Stile: Planer und Einfach
+• Eine Anmeldung für Backup und Gruppen
+• Feedback in den Einstellungen
+</de-DE>
+<id>
+• Alat belajar: timer per mata pelajaran, hitung mundur ujian, silabus, revisi, dan tryout
+• Grup belajar: belajar bersama teman, lihat siapa yang sedang belajar dan peringkat mingguan
+• Mode murid dan mode biksu gratis, dan 3 aplikasi bisa dikunci
+• Rutinitas: pilihan alarm dan fokus yang jelas di tiap slot, dan garis merah untuk waktu sekarang
+• Dua gaya: Perencana dan Sederhana
+• Satu login untuk cadangan dan grup
+• Kirim masukan dari Pengaturan
+</id>
+<it-IT>
+• Strumenti di studio: timer per materia, conto alla rovescia dell'esame, programma, ripasso e simulazioni
+• Gruppi di studio: studia con gli amici, guarda chi sta studiando e la classifica della settimana
+• Modalità discepolo e monaco gratis, e puoi bloccare 3 app
+• Routine: sveglia e concentrazione chiare per ogni slot, e una linea rossa per l'ora
+• Due stili: Agenda e Semplice
+• Un solo accesso per backup e gruppi
+• Invia commenti dalle Impostazioni
+</it-IT>
+<pt-BR>
+• Ferramentas de estudo: cronômetro por matéria, contagem para a prova, conteúdo, revisão e simulados
+• Grupos de estudo: estude com amigos, veja quem está estudando e a classificação da semana
+• Modo discípulo e modo monge grátis, e você pode bloquear 3 apps
+• Rotina: alarme e foco claros em cada bloco, e uma linha vermelha com a hora
+• Dois estilos: Planejador e Simples
+• Um só login para backup e grupos
+• Envie comentários pelas Configurações
+</pt-BR>
+<ru-RU>
+• Учёба: таймер по предметам, отсчёт до экзамена, программа, повторение и пробные тесты
+• Учебные группы: учитесь с друзьями, смотрите, кто сейчас учится, и рейтинг недели
+• Режимы ученика и монаха бесплатны, можно закрыть 3 приложения
+• Распорядок: понятный выбор будильника и концентрации, красная линия времени
+• Два стиля: «Планировщик» и «Простой»
+• Один вход для копии и групп
+• Отзыв из Настроек
+</ru-RU>
+<es-419>
+• Herramientas de estudio: temporizador por materia, cuenta atrás del examen, temario, repaso y simulacros
+• Grupos de estudio: estudia con amigos, mira quién estudia ahora y la clasificación semanal
+• Modo discípulo y modo monje gratis, y puedes bloquear 3 apps
+• Rutina: alarma y concentración claras en cada bloque, y una línea roja con la hora
+• Dos estilos: Planificador y Simple
+• Un solo acceso para copia y grupos
+• Envía comentarios desde Ajustes
+</es-419>

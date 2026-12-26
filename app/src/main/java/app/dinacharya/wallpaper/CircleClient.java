@@ -139,6 +139,7 @@ public final class CircleClient {
             a.ok = r.code < 400 && a.yes("ok");
             if (a.ok) return a;
             a.error = groups(a.str("error"));
+            if (r.code == 404 && a.error.equals("not found")) a.error = "This is not possible yet. Try again in a few days.";   // a server older than the app
             a.signedOut = a.yes("signedOut");
             a.gone = a.yes("gone");
             a.pro = a.yes("pro");

@@ -24,6 +24,9 @@ final class Shapes {
         SHAPES.put(Glyph.VIBRATE, "R8 4 8 16 2|PM5 8v8M2.5 10v4M19 8v8M21.5 10v4");
         SHAPES.put(Glyph.MUTE, "PM4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5");
         SHAPES.put(Glyph.BELL_OFF, "PM6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z|PM10 20.5a2 2 0 0 0 4 0M4 4l16 16");
+        SHAPES.put(Glyph.TRASH, "PM4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5");
+        SHAPES.put(Glyph.FLAG, "PM6 21V4M6 4.5h11.5l-2.5 4 2.5 4H6");
+        SHAPES.put(Glyph.EXIT, "PM14 4H6v16h8M10.5 12H20M16.5 8.5 20 12l-3.5 3.5");
         SHAPES.put(Glyph.UNLOCK, "R5 11 14 9 2.5|PM8 11V7.5a4 4 0 0 1 7.7-1.5");
         SHAPES.put(Glyph.CANDLE, "R8.5 11 7 9.5 1|PM12 11V9|PM12 2.5c1.6 1.8 2.4 2.9 2.4 4.1a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.3 2.4-4.1z|PM5 20.5h14");
         SHAPES.put(Glyph.SHIELD, "PM12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z");

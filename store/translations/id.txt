@@ -69,7 +69,7 @@ Anda bisa kembali ke layar utama lama kapan saja.
 
 WHAT'S NEW
 • Alat belajar: timer per mata pelajaran, hitung mundur ujian, silabus, revisi, dan tryout
-• Lingkaran kini menjadi Grup belajar, dengan desain lebih sederhana
+• Grup belajar: belajar bersama teman, lihat siapa yang sedang belajar dan peringkat mingguan
 • Mode murid dan mode biksu gratis, dan 3 aplikasi bisa dikunci
 • Rutinitas: pilihan alarm dan fokus yang jelas di tiap slot, dan garis merah untuk waktu sekarang
 • Dua gaya: Perencana dan Sederhana

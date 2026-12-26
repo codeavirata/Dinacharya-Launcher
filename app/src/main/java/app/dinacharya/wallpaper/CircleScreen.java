@@ -140,6 +140,202 @@ abstract class CircleScreen extends LangActivity {
         }, "open");
     }
 
+    /** The same with what to do when it did not work: a switch that was moved has to go back. */
+    protected void change(Runnable after, Runnable failed, String path, Object... fields) {
+        Object[] all = with(fields);
+        CircleStore.ask(this, api -> {
+            CircleClient.Answer r = api.call(path, all);
+            if (r.ok) CircleStore.sync(getApplicationContext());
+            return r;
+        }, r -> {
+            if (!r.ok) {
+                CircleKit.failed(this, r);
+                if (failed != null) failed.run();
+            } else if (after != null) after.run();
+        });
+    }
+
+    /** Draws the page again with what the server says now. */
+    protected void reread() {
+    }
+
+    /** This group is gone for me: back to the list of groups. */
+    protected void away(String said) {
+        SEEN.remove(id);
+        if (said != null) say(said);
+        startActivity(new Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, "circle").addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        finish();
+    }
+
+    // ------------------------------------------------------------------ what the owner and the mentors do with a group
+
+    protected int everyone() {
+        return open.people.size() + open.mentors.size();
+    }
+
+    protected void goalDialog() {
+        CircleKit.ask(this, "Goal for this group", "Hours of study each week, everyone together. 0 takes the goal away.", "Hours", open.data.num("goal") > 0 ? String.valueOf(open.data.num("goal") / 60) : "", 4, false, "Save", s -> {
+            try {
+                change(this::reread, "goal", "hours", Integer.parseInt(s.trim()));
+                return null;
+            } catch (NumberFormatException e) {
+                return "Type a number.";
+            }
+        });
+    }
+
+    protected void dateDialog() {
+        if (open.data.str("dateName").isEmpty()) {
+            newDate();
+            return;
+        }
+        new DBuilder(this).setTitle(open.data.str("dateName")).setItems(new String[]{"Change", "Take it away"}, (d, i) -> {
+            if (i == 0) newDate();
+            else change(this::reread, "date", "name", "");
+        }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void newDate() {
+        CircleKit.type(this, "A date to work for", "Everyone sees how many days are left.", "Mock test, exam\u2026", open.data.str("dateName"), 40, false, "Continue", name -> {
+            java.time.LocalDate n = java.time.LocalDate.parse(CircleStore.today(this));
+            android.app.DatePickerDialog d = new android.app.DatePickerDialog(this, (p, y, m, day) -> change(this::reread, "date", "name", name, "on", java.time.LocalDate.of(y, m + 1, day).toString()), n.getYear(), n.getMonthValue() - 1, n.getDayOfMonth());
+            d.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
+            d.show();
+        });
+    }
+
+    protected void addMentor() {
+        final List<CircleClient.Person> who = new java.util.ArrayList<>(open.people);
+        who.sort((a, b) -> a.name.compareToIgnoreCase(b.name));
+        choosePerson("Who helps you as a mentor?", who, p -> change(this::reread, "mentorset", "person", p.id));
+    }
+
+    /** One person out of a list with their faces. */
+    protected void choosePerson(String title, List<CircleClient.Person> who, java.util.function.Consumer<CircleClient.Person> then) {
+        LinearLayout in = CircleKit.sheet(this);
+        final android.app.AlertDialog[] d = new android.app.AlertDialog[1];
+        for (CircleClient.Person p : who) CircleKit.tap(this, in, CircleKit.face(this, p, 40), p.me ? Lang.tr("You") : p.name, p.mentor ? Lang.tr("Mentor") : null, null, () -> {
+            d[0].dismiss();
+            then.accept(p);
+        });
+        d[0] = new DBuilder(this).setTitle(title).setView(in).setNegativeButton("Cancel", null).show();
+    }
+
+    protected void teamsDialog() {
+        final int[] sizes = {5, 8, 10, 15, 20, 25};
+        final List<Integer> fit = new java.util.ArrayList<>();
+        for (int s : sizes) {
+            int n = Math.round(open.people.size() / (float) s);
+            if (n >= 2 && n <= 15) fit.add(s);
+        }
+        List<String> names = new java.util.ArrayList<>();
+        for (int s : fit) names.add(Lang.tr(Math.round(open.people.size() / (float) s) + " teams of about " + s));
+        if (!maps(open.data, "teams").isEmpty()) names.add(Lang.tr("No teams"));
+        if (names.isEmpty()) {
+            say("There are too few people for teams.");
+            return;
+        }
+        new DBuilder(this).setTitle("Mix everyone into equal teams").setItems(names.toArray(new String[0]), (d, w) -> {
+            if (w < fit.size()) change(this::reread, "teams", "size", fit.get(w));
+            else change(this::reread, "teams", "off", true);
+        }).setNegativeButton("Cancel", null).show();
+    }
+
+    protected void rename() {
+        CircleKit.type(this, "Name of the group", null, "Name of the group", open.data.str("name"), 40, false, "Save", n -> change(this::reread, "rename", "name", n));
+    }
+
+    /** The owner gives the group to someone else and stays in it. */
+    protected void handOver() {
+        final List<CircleClient.Person> who = new java.util.ArrayList<>();
+        for (List<CircleClient.Person> l : java.util.Arrays.asList(open.mentors, open.people)) for (CircleClient.Person p : l) if (!p.me) who.add(p);
+        if (who.isEmpty()) {
+            say("Only you are here so far");
+            return;
+        }
+        who.sort((a, b) -> a.mentor != b.mentor ? a.mentor ? -1 : 1 : a.name.compareToIgnoreCase(b.name));
+        choosePerson("Who becomes the owner?", who, p -> makeOwner(p, this::reread));
+    }
+
+    protected void makeOwner(CircleClient.Person p, Runnable then) {
+        CircleKit.sure(this, Lang.tr("New owner") + ": " + p.name, "The new owner can rename the group, remove people and delete the group. You stay in it, and only the new owner can give it back.", "Hand over", () -> change(() -> {
+            say("Done. The group has a new owner.");
+            then.run();
+        }, "handover", "person", p.id));
+    }
+
+    protected void leave() {
+        String line = !open.owner ? "Its people stop seeing your name and numbers at once. You can join again with the code."
+                : everyone() == 1 ? "You are the only one in it, so the group is deleted." : "You are the owner. A mentor, or whoever has been here longest, becomes the owner. To choose someone yourself, hand the group over first.";
+        CircleKit.sureRed(this, "Leave this group?", line, "Leave", () -> change(() -> away(null), "leave"));
+    }
+
+    /** Nobody deletes a group by a slip: its name has to be typed. */
+    protected void deleteGroup() {
+        final String name = open.data.str("name");
+        CircleKit.red(this, CircleKit.ask(this, "Delete this group?", Lang.tr("The group, its ranking, rooms, tasks and notices are deleted for all its members. This cannot be undone. To delete it, type its name:") + " " + name, "Name of the group", "", 40, false, "Delete the group", s -> {
+            if (!s.replaceAll("\\s+", " ").equalsIgnoreCase(name)) return "The name is not the same.";
+            change(() -> away("The group is deleted"), "disband", "name", name);
+            return null;
+        }));
+    }
+
+    protected void removePerson(CircleClient.Person p, Runnable then) {
+        CircleKit.sureRed(this, Lang.tr("Remove from the group") + ": " + p.name, "They leave at once and cannot join again with the code. You can let them back in under Removed people.", "Remove", () -> change(() -> {
+            say("Removed from the group");
+            then.run();
+        }, "remove", "person", p.id));
+    }
+
+    /** What can be done about another person, wherever the person is shown. */
+    protected void personMenu(CircleClient.Person p, Runnable then) {
+        List<String> names = new java.util.ArrayList<>();
+        List<Runnable> acts = new java.util.ArrayList<>();
+        names.add(p.star ? "Not a friend any more" : "Mark as a friend");
+        acts.add(() -> ask(r -> {
+            p.star = !p.star;
+            then.run();
+        }, "star", "person", p.id, "on", !p.star));
+        List<Map<String, Object>> teams = maps(open.data, "teams");
+        if (open.boss && !p.mentor && !teams.isEmpty()) {
+            names.add("Move to another team");
+            acts.add(() -> {
+                String[] t = new String[teams.size()];
+                for (int i = 0; i < t.length; i++) t[i] = CircleClient.str(teams.get(i), "name");
+                new DBuilder(this).setTitle("Which team?").setItems(t, (d, w) -> change(then, "teams", "person", p.id, "team", CircleClient.str(teams.get(w), "id"))).setNegativeButton("Cancel", null).show();
+            });
+        }
+        if (open.owner) {
+            names.add(p.mentor ? "Not a mentor any more" : "Make a mentor");
+            acts.add(() -> change(then, "mentorset", "person", p.id, "on", !p.mentor));
+            names.add("Make the owner");
+            acts.add(() -> makeOwner(p, then));
+            names.add("Remove from the group");
+            acts.add(() -> removePerson(p, then));
+        }
+        names.add("Block");
+        acts.add(() -> CircleKit.sureRed(this, "Block this person?", "You will not see each other in any group. They are not told.", "Block", () -> change(then, "block", "person", p.id)));
+        names.add("Report");
+        acts.add(() -> CircleMoreActivity.report(this, p));
+        new DBuilder(this).setTitle(p.name).setItems(names.toArray(new String[0]), (d, w) -> acts.get(w).run()).setNegativeButton("Cancel", null).show();
+    }
+
+    protected void invite() {
+        final String code = open.data.str("code");
+        LinearLayout in = CircleKit.sheet(this);
+        TextView t = Ui.display(this, code.length() == 8 ? code.substring(0, 4) + " " + code.substring(4) : code, 34, Ui.TEAL_DARK);
+        t.setLetterSpacing(0.08f);
+        t.setTextIsSelectable(true);
+        CircleKit.asTyped(t);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        t.setPadding(0, Ui.dp(this, 18), 0, Ui.dp(this, 18));
+        t.setBackground(Ui.box(this, CircleDraw.pale(), 0, 16));
+        in.addView(t, plain());
+        String until = open.data.str("until");
+        in.addView(CircleKit.own(this, until.isEmpty() ? Lang.tr("Anyone with this code can join, so send it only to people you know.") : Lang.tr("Works until") + " " + CircleKit.date(until, "d MMMM"), 14, Ui.MUTED, false), Ui.wide(this, 12));
+        new DBuilder(this).setTitle("Code of this group").setView(in).setPositiveButton("Share", (d, w) -> CircleActivity.send(this, code)).setNegativeButton("Close", null).show();
+    }
+
     protected void say(String text) {
         Lang.toast(this, text, android.widget.Toast.LENGTH_LONG).show();
     }

@@ -66,7 +66,7 @@ Vous pouvez revenir à votre ancien écran d'accueil à tout moment.
 
 WHAT'S NEW
 • Outils d'étude : minuteur par matière, compte à rebours d'examen, programme, révision et examens blancs
-• Cercle devient Groupes d'étude, plus simple
+• Groupes d'étude : étudiez entre amis, voyez qui étudie et le classement de la semaine
 • Modes disciple et moine gratuits, 3 applis verrouillables
 • Routine : alarme et concentration claires pour chaque créneau, ligne rouge de l'heure
 • Deux styles : Planificateur et Simple
