@@ -425,7 +425,7 @@ public class CircleMoreActivity extends CircleScreen {
         h.setGravity(Gravity.TOP);
         LinearLayout w = Kit.column(this);
         w.addView(CircleKit.own(this, CircleClient.str(r, "name"), now ? 22 : 18, Ui.INK, false), plain());
-        w.addView(CircleKit.quiet(this, now ? Lang.tr(here == 1 ? "1 person is in it" : here + " people are in it") : when(r)), Ui.wide(this, 2));
+        w.addView(CircleKit.quiet(this, now ? Lang.tr(here == 0 ? "Nobody yet" : here == 1 ? "1 person is in it" : here + " people are in it") : when(r)), Ui.wide(this, 2));
         h.addView(w, Kit.grow());
         h.addView(CircleKit.small(this, in ? "My timer" : now ? "Join" : me ? "I cannot come" : "I am coming", now, v -> {
             if (in) go("timer");

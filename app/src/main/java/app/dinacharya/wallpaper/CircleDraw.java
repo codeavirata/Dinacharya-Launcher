@@ -393,8 +393,8 @@ final class CircleDraw {
             p.setStrokeCap(Paint.Cap.BUTT);
             if (small.isEmpty()) words(c, big, x, x + d * 0.09f, d * 0.25f / scale(), Ui.INK, true, d - 2 * thick - 4);
             else {
-                words(c, big, x, x + d * 0.045f, d * 0.19f / scale(), Ui.INK, true, d - 2 * thick - 8);
-                words(c, small, x, x + d * 0.18f, 12, Ui.MUTED, false, d - 2 * thick - 18);
+                words(c, big, x, x + d * 0.045f, d * 0.19f / scale(), Ui.INK, true, d - 2 * thick - 16);
+                words(c, small, x, x + d * 0.18f, 12, Ui.MUTED, false, d - 2 * thick - 24);
             }
         }
     }
