@@ -14,8 +14,8 @@ import android.view.View;
  */
 final class TourArt extends View {
     static final int HOME = 0, DRAWER = 1, SWIPES = 2, ROUTINE = 3, ALARM = 4, CHANGE = 5, TODO = 6, PAUSE = 7, LOCK = 8, REPORT = 9,
-            BACKUP = 10, LOOK = 11, PRO = 12, WALLPAPER = 13;
-    static final int PAGES = 14;
+            BACKUP = 10, LOOK = 11, PRO = 12, WALLPAPER = 13, FOCUS = 14, GROUPS = 15;
+    static final int PAGES = 16;
 
     // the colours of the art: set from the theme in use (see palette())
     private static int WHITE = 0xFFF1F3F2;
@@ -94,6 +94,8 @@ final class TourArt extends View {
                 case LOOK: look(); break;
                 case PRO: pro(); break;
                 case WALLPAPER: wallpaper(); break;
+                case FOCUS: focus(); break;
+                case GROUPS: groups(); break;
                 default: break;
             }
         }
@@ -476,8 +478,6 @@ final class TourArt extends View {
             arrow(tx - 6 * d, y2, edge, y2, WHITE);
             text("Wait, then type", tx, y2 + 4 * d, 13 * d, WHITE, 0, true, false);
             text("a sentence", tx, y2 + 20 * d, 12 * d, MUTED, 0, false, false);
-            text("Strict locks (Pro)", tx, y2 + 42 * d, 12 * d, AMBER, 0, true, false);
-            text("can't be broken", tx, y2 + 58 * d, 12 * d, MUTED, 0, false, false);
         }
 
         void pro() {
@@ -488,7 +488,7 @@ final class TourArt extends View {
             outline(l2, top, l2 + lw, bottom, 18 * d, AMBER, 1.6f * d);
             text("Free", l1 + 16 * d, top + 30 * d, 17 * d, WHITE, 0, true, false);
             text("Pro", l2 + 16 * d, top + 30 * d, 17 * d, AMBER, 0, true, false);
-            String[] free = {"Home screen", "Alarms and to-dos", "Today's report", "1 paused app", "1 locked app", "One routine"};
+            String[] free = {"Home screen", "Alarms and to-dos", "Today's report", "1 paused app", "3 locked apps", "Disciple and Monk mode"};
             String[] pro = {"No ads", "Goals with to-dos", "All saved days", "Strict pauses", "Locked groups", "More routines"};
             float y = top + 62 * d, step = Math.min(26 * d, (bottom - top - 100 * d) / 6f);
             for (int i = 0; i < free.length; i++) {
@@ -522,6 +522,73 @@ final class TourArt extends View {
             // built in
             text("Part of the", tx, top + ph * 0.93f - 16 * d, 12 * d, MUTED, 0, false, false);
             text("home screen", tx, top + ph * 0.93f, 12 * d, MUTED, 0, false, false);
+        }
+
+        /** Monk mode on a phone, a candle in its ring, and what the two modes do beside it. */
+        void focus() {
+            float ph = h * 0.96f, top = h * 0.02f, cx = w * 0.3f;
+            phone(cx, top, ph);
+            float pw = ph * 0.52f, cy = top + ph * 0.48f, rr = pw * 0.36f;
+            text("Monk mode", cx, top + ph * 0.14f, pw * 0.09f, WHITE, 1, true, false);
+            text("1h 30m left", cx, top + ph * 0.2f, pw * 0.07f, MUTED, 1, false, false);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(3 * d);
+            p.setColor(PANEL2);
+            c.drawCircle(cx, cy, rr, p);
+            p.setColor(AMBER);
+            r.set(cx - rr, cy - rr, cx + rr, cy + rr);
+            c.drawArc(r, -90, 130, false, p);
+            fill(cx - rr * 0.16f, cy - rr * 0.05f, cx + rr * 0.16f, cy + rr * 0.62f, 3 * d, WHITE);
+            path.reset();
+            path.moveTo(cx, cy - rr * 0.62f);
+            path.cubicTo(cx + rr * 0.3f, cy - rr * 0.3f, cx + rr * 0.18f, cy - rr * 0.12f, cx, cy - rr * 0.12f);
+            path.cubicTo(cx - rr * 0.18f, cy - rr * 0.12f, cx - rr * 0.3f, cy - rr * 0.3f, cx, cy - rr * 0.62f);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(AMBER);
+            c.drawPath(path, p);
+            text("Calls still work", cx, top + ph * 0.83f, pw * 0.07f, MUTED, 1, false, false);
+            float tx = cx + pw / 2 + 26 * d;
+            text("Disciple mode", tx, top + ph * 0.3f, 14 * d, TEAL, 0, true, false);
+            text("locked apps", tx, top + ph * 0.3f + 18 * d, 12 * d, MUTED, 0, false, false);
+            text("stay shut", tx, top + ph * 0.3f + 34 * d, 12 * d, MUTED, 0, false, false);
+            text("Monk mode", tx, top + ph * 0.56f, 14 * d, AMBER, 0, true, false);
+            text("the whole phone", tx, top + ph * 0.56f + 18 * d, 12 * d, MUTED, 0, false, false);
+            text("is held", tx, top + ph * 0.56f + 34 * d, 12 * d, MUTED, 0, false, false);
+            text("Both are free", tx, top + ph * 0.8f, 13 * d, WHITE, 0, true, false);
+        }
+
+        /** A study group on a phone: who studies now, and the week's order. */
+        void groups() {
+            float ph = h * 0.96f, top = h * 0.02f, cx = w * 0.3f;
+            phone(cx, top, ph);
+            float pw = ph * 0.52f, l = cx - pw * 0.38f, e = cx + pw * 0.38f;
+            text("Studying now", l, top + ph * 0.15f, pw * 0.075f, WHITE, 0, true, false);
+            int[] ink = {TEAL, AMBER, WHITE, TEAL};
+            String[] who = {"A", "K", "N", "R"};
+            float q = pw * 0.085f;
+            for (int i = 0; i < 4; i++) {
+                float x = l + q + i * (e - l - 2 * q) / 3f, y = top + ph * 0.235f;
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(2 * d);
+                p.setColor(ink[i]);
+                c.drawCircle(x, y, q, p);
+                text(who[i], x, y + q * 0.36f, q, WHITE, 1, true, false);
+            }
+            pill(l, top + ph * 0.34f, e, top + ph * 0.43f, "Start studying", true, pw * 0.08f);
+            text("This week", l, top + ph * 0.53f, pw * 0.075f, WHITE, 0, true, false);
+            float[] part = {1f, 0.82f, 0.66f};
+            for (int i = 0; i < 3; i++) {
+                float y = top + ph * (0.59f + i * 0.085f);
+                text(String.valueOf(i + 1), l, y + ph * 0.02f, pw * 0.07f, MUTED, 0, false, false);
+                fill(l + pw * 0.1f, y, l + pw * 0.1f + (e - l - pw * 0.1f) * part[i], y + ph * 0.03f, 4 * d, i == 0 ? TEAL : PANEL2);
+            }
+            float tx = cx + pw / 2 + 26 * d;
+            text("Study rooms", tx, top + ph * 0.24f, 14 * d, TEAL, 0, true, false);
+            text("with breaks", tx, top + ph * 0.24f + 18 * d, 12 * d, MUTED, 0, false, false);
+            text("Ranking", tx, top + ph * 0.48f, 14 * d, WHITE, 0, true, false);
+            text("of the week", tx, top + ph * 0.48f + 18 * d, 12 * d, MUTED, 0, false, false);
+            text("Exam countdown", tx, top + ph * 0.7f, 14 * d, AMBER, 0, true, false);
+            text("and mock tests", tx, top + ph * 0.7f + 18 * d, 12 * d, MUTED, 0, false, false);
         }
     }
 }

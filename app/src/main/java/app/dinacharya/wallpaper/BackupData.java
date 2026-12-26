@@ -18,7 +18,7 @@ import java.util.Map;
  */
 final class BackupData {
     static final String APP_VERSION = "1.0";
-    private static final String[] PREF_KEYS = {"routine", "overrides", "alarmstate", "launcher", "todos", "library", "quiet"};
+    private static final String[] PREF_KEYS = {"routine", "overrides", "alarmstate", "launcher", "todos", "library", "quiet", StudyStore.KEY};
 
     private BackupData() {
     }
@@ -123,7 +123,7 @@ final class BackupData {
                 continue;
             }
             if (v != null) ed.putString(k, new String(v, StandardCharsets.UTF_8));
-            else ed.remove(k);
+            else if (!k.equals(StudyStore.KEY)) ed.remove(k);   // a backup made before the study tools leaves what is on this phone
         }
         // A backup made before the home screen look was kept has none: the choice made on this phone stays.
         int style = DaySky.fromBackup(b.files.get(DaySky.BACKUP_FILE));

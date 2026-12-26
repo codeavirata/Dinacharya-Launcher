@@ -113,7 +113,7 @@ final class CircleKit {
     static void failed(Activity a, CircleClient.Answer r) {
         if (r.pro) {
             new DBuilder(a).setTitle("Part of Pro")
-                    .setMessage("Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.")
+                    .setMessage("Without Pro you can be in one group, and a group you make holds 10 people. With Pro you can be in 10 groups, and a group you make holds 150.")
                     .setPositiveButton("See Pro", (d, w) -> ProPrompt.open(a)).setNegativeButton("Not now", null).show();
         } else {
             Lang.toast(a, r.error, android.widget.Toast.LENGTH_LONG).show();
@@ -279,7 +279,12 @@ final class CircleKit {
     }
 
     static TextView pill(Activity a, String name, boolean on, View.OnClickListener click) {
-        TextView t = own(a, Lang.tr(name), 14, Ui.INK, true);
+        return typed(a, Lang.tr(name), on, click);
+    }
+
+    /** A chip whose words are in the person's language already, or were typed by a person. */
+    static TextView typed(Activity a, String name, boolean on, View.OnClickListener click) {
+        TextView t = own(a, name, 14, Ui.INK, true);
         t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
@@ -293,11 +298,16 @@ final class CircleKit {
 
     /** Chips that go on in the next line when there is no more room. */
     static View wrapped(Activity a, String[] names, java.util.function.IntPredicate on, java.util.function.IntConsumer pick) {
+        return wrappedTyped(a, Lang.tr(names), on, pick);
+    }
+
+    /** The same for {@code names} that are not to be translated (again). */
+    static View wrappedTyped(Activity a, String[] names, java.util.function.IntPredicate on, java.util.function.IntConsumer pick) {
         LinearLayout col = Kit.column(a), row = null;
         float room = a.getResources().getDisplayMetrics().widthPixels / a.getResources().getDisplayMetrics().density - 74, used = 0;
         for (int i = 0; i < names.length; i++) {
             final int k = i;
-            TextView t = pill(a, names[i], on.test(i), v -> pick.accept(k));
+            TextView t = typed(a, names[i], on.test(i), v -> pick.accept(k));
             t.measure(0, 0);
             float w = t.getMeasuredWidth() / a.getResources().getDisplayMetrics().density;
             if (row == null || used + 8 + w > room) {

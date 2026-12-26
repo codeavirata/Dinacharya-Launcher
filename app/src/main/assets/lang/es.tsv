@@ -3067,47 +3067,45 @@ Orange	Naranja
 Slate	Pizarra
 Navy	Azul marino
 Colours the buttons and the tabs of the app.	Colorea los botones y las pestañas de la app.
-Circle	Círculo
 Study with people you know	Estudia con gente que conoces
-A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	Un círculo es un grupo pequeño de personas que conoces. Ordena la semana por la puntuación diaria de cada uno, y cada lunes se empieza de nuevo. Nadie puede encontrar un círculo sin su código.
 See who used the week best	Mira quién aprovechó mejor la semana
 Everyone is ranked by their daily score, and each Monday starts fresh.	Todos se ordenan por su puntuación diaria, y cada lunes se empieza de nuevo.
 You choose what others see	Tú eliges lo que ven los demás
 Your name, your daily score and your study hours. You can switch each one off.	Tu nombre, tu puntuación diaria y tus horas de estudio. Puedes desactivar cada una.
 Never shared	Nunca se comparte
 Your apps, messages, location, email or phone number.	Tus apps, mensajes, ubicación, correo o número de teléfono.
-Your name in circles	Tu nombre en los círculos
+Your name in groups	Tu nombre en los grupos
 Continue with Google	Continuar con Google
 By continuing you agree to the terms and the privacy policy.	Al continuar aceptas las condiciones y la política de privacidad.
 Terms	Condiciones
 Privacy policy	Política de privacidad
 Type your name first.	Escribe primero tu nombre.
-You are not in a circle yet	Todavía no estás en ningún círculo
-Make one and send its code to your friends, or type the code a friend sent you.	Crea uno y envía su código a tus amigos, o escribe el código que te envió un amigo.
-Create a circle	Crear un círculo
+You are not in a group yet	Todavía no estás en ningún grupo
+Make one and send its code to your friends, or type the code a friend sent you.	Crea un grupo y envía su código a tus amigos, o escribe el código que te envió un amigo.
+Create a group	Crear un grupo
 Join with a code	Unirse con un código
-Your Circle account	Tu cuenta de Círculo
+Your group account	Tu cuenta de grupos
 Sharing is paused for today	Has pausado el compartir por hoy
 You do not share your score here	Aquí no compartes tu puntuación
 No score yet this week	Aún no hay puntuación esta semana
-Name of the circle	Nombre del círculo
+Name of the group	Nombre del grupo
 A code has 8 letters and numbers	Un código tiene 8 letras y números
 Sign in first. Then you can join.	Primero inicia sesión. Después podrás unirte.
 Owner	Propietario
 People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	Sus miembros verán tu nombre, tu puntuación diaria con plan y concentración, y tus horas de estudio. Puedes cambiarlo cuando quieras.
-Join this circle?	¿Unirte a este círculo?
+Join this group?	¿Unirte a este grupo?
 Join	Unirse
 Change your name	Cambiar tu nombre
 Blocked people	Personas bloqueadas
-Sign out of Circle	Cerrar sesión en Círculo
-Sign out of Circle?	¿Cerrar sesión en Círculo?
-You stay in your circles, but this phone sends nothing until you sign in again.	Sigues en tus círculos, pero este teléfono no envía nada hasta que vuelvas a iniciar sesión.
-Delete my Circle account	Eliminar mi cuenta de Círculo
-Delete your Circle account?	¿Eliminar tu cuenta de Círculo?
-You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Sales de todos los círculos, y tu nombre y todos tus números se borran del servidor. Esto no se puede deshacer. Tu rutina en este teléfono se conserva.
-Your Circle account is deleted	Tu cuenta de Círculo se ha eliminado
+Sign out of study groups	Cerrar sesión en los grupos de estudio
+Sign out of study groups?	¿Cerrar sesión en los grupos de estudio?
+You stay in your groups, but this phone sends nothing until you sign in again.	Sigues en tus grupos, pero este teléfono no envía nada hasta que vuelvas a iniciar sesión.
+Delete my group account	Eliminar mi cuenta de grupos
+Delete your group account?	¿Eliminar tu cuenta de grupos?
+You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Sales de todos los grupos, y tu nombre y todos tus números se borran del servidor. Esto no se puede deshacer. Tu rutina en este teléfono se conserva.
+Your group account is deleted	Tu cuenta de grupos se ha eliminado
 You have not blocked anyone	No has bloqueado a nadie
-You and a blocked person do not see each other in any circle. Tap a name to unblock.	Tú y una persona bloqueada no os veis en ningún círculo. Toca un nombre para desbloquearlo.
+You and a blocked person do not see each other in any group. Tap a name to unblock.	Tú y una persona bloqueada no os veis en ningún grupo. Toca un nombre para desbloquearlo.
 Ranking	Clasificación
 Members	Miembros
 What I share	Lo que comparto
@@ -3127,24 +3125,24 @@ Does not share the score	No comparte la puntuación
 Up {1} from last week	Sube {1} desde la semana pasada
 Plan {1}%	Plan {1}%
 Focus {1}%	Concentración {1}%
-Code of this circle	Código de este círculo
+Code of this group	Código de este grupo
 Anyone with this code can join, so send it only to people you know.	Cualquiera con este código puede unirse, así que envíalo solo a gente que conoces.
 room for {1}	capacidad para {1}
 {1}h {2}m of study this week	{1} h {2} min de estudio esta semana
 Your daily score and study hours	Tu puntuación diaria y tus horas de estudio
-Change the name of the circle	Cambiar el nombre del círculo
+Change the name of the group	Cambiar el nombre del grupo
 Make a new code	Crear un código nuevo
 The old code stops working	El código antiguo deja de funcionar
 Make a new code?	¿Crear un código nuevo?
 The old code and its links stop working. Everyone who has joined stays.	El código antiguo y sus enlaces dejan de funcionar. Quienes ya se unieron se quedan.
-Report this circle	Denunciar este círculo
-Join my circle in Dinacharya with the code {1}	Únete a mi círculo en Dinacharya con el código {1}
-Remove from the circle	Quitar del círculo
+Report this group	Denunciar este grupo
+Join my group in Dinacharya with the code {1}	Únete a mi grupo en Dinacharya con el código {1}
+Remove from the group	Quitar del grupo
 Remove this person?	¿Quitar a esta persona?
-They cannot join this circle again, even with a new code.	No podrá volver a unirse a este círculo, ni con un código nuevo.
+They cannot join this group again, even with a new code.	No podrá volver a unirse a este grupo, ni con un código nuevo.
 Block	Bloquear
 Block this person?	¿Bloquear a esta persona?
-You will not see each other in any circle. They are not told.	No os veréis en ningún círculo. No se le avisa.
+You will not see each other in any group. They are not told.	No os veréis en ningún grupo. No se le avisa.
 Report	Denunciar
 What is wrong?	¿Qué ocurre?
 The name is not acceptable	El nombre no es aceptable
@@ -3152,13 +3150,11 @@ Rude or unkind	Grosero o desagradable
 Pretends to be someone else	Se hace pasar por otra persona
 Something else	Otra cosa
 Thank you. Your report was sent.	Gracias. Tu denuncia se ha enviado.
-Everyone in the circle sees it, with plan and focus	Todo el círculo la ve, con plan y concentración
 Study hours	Horas de estudio
-Everyone in the circle sees them	Todo el círculo las ve
 Share again today	Volver a compartir hoy
 Pause sharing for today	Dejar de compartir por hoy
-Leave the circle	Salir del círculo
-Leave this circle?	¿Salir de este círculo?
+Leave the group	Salir del grupo
+Leave this group?	¿Salir de este grupo?
 Its people stop seeing your name and numbers at once. You can join again with the code.	Sus miembros dejan de ver tu nombre y tus números al instante. Puedes volver a unirte con el código.
 Leave	Salir
 Could not reach the server. Check your connection and try again.	No se pudo contactar con el servidor. Revisa tu conexión e inténtalo de nuevo.
@@ -3169,16 +3165,14 @@ You are {1}th this week	Vas en el lugar {1} esta semana
 You are number {1} this week	Esta semana vas en el lugar {1}
 1 member	1 miembro
 {1} members	{1} miembros
-Circle is not open yet.	Círculo aún no está disponible.
-Please sign in to Circle again.	Vuelve a iniciar sesión en Círculo.
-You can be in one circle without Pro.	Sin Pro puedes estar en un círculo.
-No circle has this code. Check it and try again.	Ningún círculo tiene este código. Revísalo e inténtalo de nuevo.
-This circle is full.	Este círculo está completo.
-Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	Tu puesto es la media de tus puntuaciones diarias desde el lunes, o desde el día en que te uniste. Un día sin puntuación enviada cuenta como 0. Un día libre, y un día en que pausaste el compartir, no cuentan.\n\nCada puntuación viene del teléfono de esa persona, así que un círculo funciona mejor con gente de confianza.
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Sin Pro puedes estar en un círculo, y un círculo que crees admite 10 personas. Con Pro puedes estar en 10 círculos, y un círculo que crees admite 50.
-Type a name for the circle.	Escribe un nombre para el círculo.
-Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	Círculo funciona en Minimalista con rutina, porque clasifica los días que planificas. Puedes cambiar el estilo en Ajustes.
-Circle does not know this app yet. Tell the developer this number: {1}	Círculo aún no reconoce esta app. Indica este número al desarrollador: {1}
+Study groups are not open yet.	Los grupos de estudio aún no están disponibles.
+Please sign in again.	Vuelve a iniciar sesión.
+You can be in one group without Pro.	Sin Pro puedes estar en un grupo.
+No group has this code. Check it and try again.	Ningún grupo tiene este código. Revísalo e inténtalo de nuevo.
+This group is full.	Este grupo está completo.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a group works best with people you trust.	Tu puesto es la media de tus puntuaciones diarias desde el lunes, o desde el día en que te uniste. Un día sin puntuación enviada cuenta como 0. Un día libre, y un día en que pausaste el compartir, no cuentan.\n\nCada puntuación viene del teléfono de esa persona, así que un grupo funciona mejor con gente de confianza.
+Type a name for the group.	Escribe un nombre para el grupo.
+The server does not know this app yet. Tell the developer this number: {1}	El servidor aún no reconoce esta app. Indica este número al desarrollador: {1}
 Live	En vivo
 Studying now	Estudiando ahora
 Nobody is studying now	Nadie está estudiando ahora
@@ -3192,7 +3186,6 @@ Join live study	Estudiar en vivo
 Back to study	Volver a estudiar
 Not studying	No está estudiando
 Show when you study?	¿Mostrar cuándo estudias?
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	Los miembros de este círculo verán que estás estudiando y desde hace cuánto. No ven qué estudias. Puedes desactivarlo en Miembros, Lo que comparto.
 Show it	Mostrar
 Until my slot ends	Hasta que acabe mi franja
 How long will you study?	¿Cuánto tiempo vas a estudiar?
@@ -3207,7 +3200,6 @@ You will be reminded when it begins	Te avisaremos cuando empiece
 Join this session	Unirme a esta sesión
 Call it off	Cancelar la sesión
 Call this session off?	¿Cancelar esta sesión?
-It ends for everyone in the circle.	Termina para todo el círculo.
 {1} min study	{1} min de estudio
 {1} min break	{1} min de descanso
 1 round	1 ronda
@@ -3216,19 +3208,18 @@ When does it begin?	¿Cuándo empieza?
 In 10 minutes	En 10 minutos
 In 30 minutes	En 30 minutos
 At a time	A una hora
-Everyone in the circle sees when you study live	Todo el círculo ve cuándo estudias en vivo
 Start live study by itself	Empezar el estudio en vivo solo
-When you tap Start now on a study slot, until the slot ends. For all your circles.	Cuando tocas Empezar ahora en una franja de estudio, hasta que acabe. Para todos tus círculos.
+When you tap Start now on a study slot, until the slot ends. For all your groups.	Cuando tocas Empezar ahora en una franja de estudio, hasta que acabe. Para todos tus grupos.
 Live study	Estudio en vivo
 Studying live	Estudiando en vivo
-Your circle sees this until	Tu círculo lo ve hasta:
+Your group sees this until	Tu grupo lo ve hasta:
 Study together begins now	Empieza el estudio juntos
 The session is over	La sesión ha terminado
 Well done. You studied together.	Bien hecho. Habéis estudiado juntos.
 Time for a break	Hora de un descanso
 This session is over.	Esta sesión ha terminado.
 This session has not begun yet.	Esta sesión aún no ha empezado.
-A session is already planned in this circle.	Ya hay una sesión planeada en este círculo.
+A session is already planned in this group.	Ya hay una sesión planeada en este grupo.
 Invite	Invitar
 Notices	Avisos
 Challenges	Retos
@@ -3272,7 +3263,7 @@ This week’s goal	La meta de esta semana
 You made it together.	Lo lograron juntos.
 {1} hours to go by Sunday.	Faltan {1} horas hasta el domingo.
 That is {1} hours each.	Son {1} horas cada uno.
-Goal for this circle	Meta de este círculo
+Goal for this group	Meta de este grupo
 Hours of study each week, everyone together. 0 takes the goal away.	Horas de estudio por semana, entre todos. 0 quita la meta.
 Type a number.	Escribe un número.
 {1} days in a row	{1} días seguidos
@@ -3306,13 +3297,13 @@ Start a challenge	Empezar un reto
 Finished	Terminados
 Up before	Levantarse antes de las
 No phone in study slots	Sin teléfono en las franjas de estudio
-Our circle and	Nuestro círculo y
+Our group and	Nuestro grupo y
 Day {1} of 7	Día {1} de 7
 Until Sunday	Hasta el domingo
-Waiting for the owner of the other circle	Esperando al dueño del otro círculo
-They ask your circle for a challenge	Proponen un reto a tu círculo
+Waiting for the owner of the other group	Esperando al dueño del otro grupo
+They ask your group for a challenge	Proponen un reto a tu grupo
 Average score of everyone who shares it	Puntuación media de todos los que la comparten
-Our circle	Nuestro círculo
+Our group	Nuestro grupo
 Who studies more hours this week	Quién estudia más horas esta semana
 You are asked: who studies more hours this week?	Te preguntan: ¿quién estudia más horas esta semana?
 Waiting for an answer	Esperando respuesta
@@ -3331,7 +3322,7 @@ Before	Antes de las
 When does the first slot begin?	¿Cuándo empieza la primera franja?
 No phone in study slots, for 7 days	Sin teléfono en las franjas de estudio, 7 días
 You and one person: hours this week	Tú y una persona: horas de esta semana
-Against another circle	Contra otro círculo
+Against another group	Contra otro grupo
 Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	Escribe su código. Su dueño tiene que aceptar. Cada parte ve solo el nombre y la puntuación media de la otra.
 Ask them	Preguntar
 Nobody else shares study hours here.	Nadie más comparte aquí sus horas de estudio.
@@ -3343,7 +3334,7 @@ Friends {1}	Amigos {1}
 {1} people ask to join	{1} personas piden unirse
 Only mentors and the owner see this	Solo lo ven los mentores y el dueño
 Mentors	Mentores
-Mentor, owner of the circle	Mentor, dueño del círculo
+Mentor, owner of the group	Mentor, dueño del grupo
 Mentor	Mentor
 mentor	mentor
 Nobody here	No hay nadie
@@ -3394,7 +3385,7 @@ No teams	Sin equipos
 There are too few people for teams.	Hay muy pocas personas para formar equipos.
 Mix everyone into equal teams	Mezclar a todos en equipos iguales
 A date to work for	Una fecha para la que prepararse
-For me in this circle	Para mí en este círculo
+For me in this group	Para mí en este grupo
 Everyone sees how many days are left. Leave it empty to take it away.	Todos ven cuántos días quedan. Déjalo vacío para quitarlo.
 Mock test, exam…	Simulacro, examen…
 Works until	Funciona hasta el
@@ -3420,14 +3411,14 @@ No ring. Shows how much it was today.	Sin anillo. Muestra cuánto fue hoy.
 You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	Solo se te muestra mientras estudias en vivo, y solo si lo permites. Nadie ve la asignatura ni la app.
 Until	Hasta las
 Well done	Bien hecho
-This sitting is over. Your circle sees the study of today.	Esta sesión ha terminado. Tu círculo ve el estudio de hoy.
+This sitting is over. Your group sees the study of today.	Esta sesión ha terminado. Tu grupo ve el estudio de hoy.
 Study again	Estudiar otra vez
-Back to the circle	Volver al círculo
+Back to the group	Volver al grupo
 You are the first one today	Hoy empiezas tú
 1 other is studying with you	1 persona más estudia contigo
 {1} others are studying with you	{1} más estudian contigo
-Your circle sees you with a ring and the time. Cheers wait until you finish.	Tu círculo te ve con un anillo y el tiempo. Los ánimos esperan hasta que termines.
-This circle does not see that you study. You can change it under What I share.	Este círculo no ve que estudias. Puedes cambiarlo en «Lo que comparto».
+Your group sees you with a ring and the time. Cheers wait until you finish.	Tu grupo te ve con un anillo y el tiempo. Los ánimos esperan hasta que termines.
+This group does not see that you study. You can change it under What I share.	Este grupo no ve que estudias. Puedes cambiarlo en «Lo que comparto».
 No room is open	No hay ninguna sala abierta
 A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	Una sala tiene rondas de estudio con descansos entre ellas. Todos estudian y descansan a la vez.
 Open a room	Abrir una sala
@@ -3448,7 +3439,7 @@ When?	¿Cuándo?
 Once, at a time I choose	Una vez, a la hora que elija
 Every week on this day	Cada semana este día
 Every week	Cada semana
-The room is planned. Everyone in the circle sees it.	La sala está planeada. Todos en el círculo la ven.
+The room is planned. Everyone in the group sees it.	La sala está planeada. Todos en el grupo la ven.
 See when the others study	Mira cuándo estudian los demás
 The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	La app compara sus horarios y encuentra la mejor hora juntos. Solo se comparten las horas, nunca el nombre de una franja. Ves las horas de los demás cuando compartes las tuyas.
 Share my study hours	Compartir mis horarios de estudio
@@ -3460,7 +3451,7 @@ Plan it	Planear
 No time on this day suits two of you. Try another day.	Este día no hay hora que les venga bien a dos de ustedes. Prueba otro día.
 Only the hours are shown here, never what a slot is called. Each person can switch this off.	Aquí solo se muestran las horas, nunca el nombre de una franja. Cada persona puede desactivarlo.
 Plan a room?	¿Planear una sala?
-Everyone in the circle sees it and can say that they are coming.	Todos en el círculo la ven y pueden decir que van.
+Everyone in the group sees it and can say that they are coming.	Todos en el grupo la ven y pueden decir que van.
 Shares the kept slots with you	Comparte contigo las franjas cumplidas
 Does not share the kept slots	No comparte las franjas cumplidas
 Studying for	Estudiando desde hace
@@ -3568,20 +3559,20 @@ It works for 7 days	Funciona 7 días
 It works until I change it	Funciona hasta que yo lo cambie
 A new code stops the old one and its links. People you removed cannot come back with it.	Un código nuevo anula el anterior y sus enlaces. Las personas que quitaste no pueden volver con él.
 Who sees me studying	Quién me ve estudiar
-Best for a big circle. Friends are the people you marked.	Lo mejor para un círculo grande. Los amigos son las personas que marcaste.
-All members of this circle	Todos los miembros de este círculo
+Best for a big group. Friends are the people you marked.	Lo mejor para un grupo grande. Los amigos son las personas que marcaste.
+All members of this group	Todos los miembros de este grupo
 Nobody	Nadie
 You still count as one who studies, without a name	Sigues contando entre los que estudian, sin nombre
-Studying now is switched off for this circle under What I share.	«Estudiando ahora» está desactivado para este círculo en «Lo que comparto».
+Studying now is switched off for this group under What I share.	«Estudiando ahora» está desactivado para este grupo en «Lo que comparto».
 Alerts	Alertas
 Important only	Solo lo importante
 Notices, tasks, notes and rooms I joined	Avisos, tareas, notas y salas a las que me uní
 Also cheers and challenges	También ánimos y retos
 I look in the app myself	Lo miro yo en la app
 One summary a day	Un resumen al día
-At 9 in the evening, for everything else. For all your circles.	A las 9 de la noche, para todo lo demás. Para todos tus círculos.
+At 9 in the evening, for everything else. For all your groups.	A las 9 de la noche, para todo lo demás. Para todos tus grupos.
 Quiet while I study	Silencio mientras estudio
-Everything waits until the slot ends. For all your circles.	Todo espera hasta que termina la franja. Para todos tus círculos.
+Everything waits until the slot ends. For all your groups.	Todo espera hasta que termina la franja. Para todos tus grupos.
 With everyone here	Con todos aquí
 Used for the ranking, with plan and focus	Se usa para la clasificación, con plan y concentración
 Counts towards our goal	Cuenta para nuestra meta
@@ -3593,7 +3584,7 @@ Only with	Solo con
 Which slots I kept	Qué franjas cumplí
 The times of your study slots, so that a mentor can help	Las horas de tus franjas de estudio, para que un mentor pueda ayudar
 What your slots are called, your notes, apps, messages, location, email or phone number.	El nombre de tus franjas, tus notas, apps, mensajes, ubicación, correo o número de teléfono.
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Las personas de este círculo verán que estudias y durante cuánto tiempo. No ven qué estudias. Puedes desactivarlo en «Lo que comparto».
+People in this group will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Las personas de este grupo verán que estudias y durante cuánto tiempo. No ven qué estudias. Puedes desactivarlo en «Lo que comparto».
 You are not coming any more	Ya no vas a ir
 1 person is going	Va 1 persona
 {1} people are going	Van {1} personas
@@ -3622,13 +3613,13 @@ a note for you	una nota para ti
 Your mentor is thinking of you	Tu mentor piensa en ti
 Fewer study slots for tomorrow	Menos franjas de estudio para mañana
 Open a room and begin	Abre una sala y empieza
-A cheer from your circle	Un ánimo de tu círculo
-News from your circles	Novedades de tus círculos
+A cheer from your group	Un ánimo de tu grupo
+News from your groups	Novedades de tus grupos
 1 cheer	1 ánimo
 {1} cheers	{1} ánimos
 1 challenge	1 reto
 {1} challenges	{1} retos
-Your circles today	Tus círculos hoy
+Your groups today	Tus grupos hoy
 Tomorrow is light already.	Mañana ya es un día ligero.
 take tomorrow a little easier. These slots would be free:	tómate mañana con más calma. Estas franjas quedarían libres:
 Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	Solo cambia mañana. Tu rutina sigue igual, y puedes recuperar una franja en la pestaña Rutina.
@@ -3652,7 +3643,7 @@ The room is closed	La sala está cerrada
 {1}nd	{1}.º
 {1}rd	{1}.º
 {1}th	{1}.º
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Sin Pro puedes estar en un círculo, y un círculo que creas admite 10 personas. Con Pro puedes estar en 10 círculos, y un círculo que creas admite 150.
+Without Pro you can be in one group, and a group you make holds 10 people. With Pro you can be in 10 groups, and a group you make holds 150.	Sin Pro puedes estar en un grupo, y un grupo que creas admite 10 personas. Con Pro puedes estar en 10 grupos, y un grupo que creas admite 150.
 On plan	Según el plan
 Behind	Con retraso
 Not started	Sin empezar
@@ -3663,3 +3654,174 @@ See	Ver
 {1} days	{1} días
 {1} hours	{1} horas
 {1} people now, mentors too	{1} personas ahora, con los mentores
+Planner	Planificador
+You are signed out of your study groups too, and stay a member.	También se ha cerrado la sesión de tus grupos de estudio, y sigues siendo miembro.
+A clock, your apps and your day	Un reloj, tus apps y tu día
+A clock and your apps	Un reloj y tus apps
+Group	Grupo
+Open the timer	Abrir el temporizador
+Start studying	Empezar a estudiar
+Send the code to your friends.	Envía el código a tus amigos.
+Study at the same time with one timer	Estudiad a la vez con un solo temporizador
+When everyone has a study slot	Cuando todos tienen un bloque de estudio
+Your score, your hours and when you study	Tu puntuación, tus horas y cuándo estudias
+Reminders and news, or leave the group	Recordatorios y novedades, o salir del grupo
+Mentor tools	Herramientas del mentor
+Manage the group	Gestionar el grupo
+The code and the people who ask	El código y las personas que lo piden
+Hours of study each week, everyone together	Horas de estudio cada semana, entre todos
+Everyone sees how many days are left	Todos ven cuántos días faltan
+Equal teams, ranked against each other	Equipos iguales, clasificados entre sí
+Guides the others and is in no ranking	Guía a los demás y no está en ninguna clasificación
+Be the first. The others see it.	Sé la primera persona. Los demás lo ven.
+Start studying counts your time by subject. The four tools under it are your own and stay on this phone. A study group is a small group of people you know: it ranks the week by everyone's daily score, and nobody can find it without its code.	«Empezar a estudiar» cuenta tu tiempo por materia. Las cuatro herramientas de debajo son solo tuyas y se quedan en este teléfono. Un grupo de estudio es un grupo pequeño de gente que conoces: clasifica la semana según la puntuación diaria de todos, y nadie puede encontrarlo sin su código.
+Study groups	Grupos de estudio
+Alone or with people you know	En solitario o con gente que conoces
+Your groups	Tus grupos
+Studied today	Estudiado hoy
+By subject	Por materia
+Exam countdown	Cuenta atrás del examen
+Add your exam	Añade tu examen
+Syllabus	Temario
+Add your topics	Añade tus temas
+{1}% done	{1} % hecho
+Nothing for today	Nada para hoy
+Mock tests	Simulacros
+Add your marks	Añade tus notas
+Latest	Último
+Study with your friends	Estudia con tus amigos
+See who is studying now and who used the week best.	Mira quién estudia ahora y quién aprovechó mejor la semana.
+Continue as	Continuar como
+Others see your name, daily score and study hours. Never your apps, messages or location.	Los demás ven tu nombre, tu puntuación diaria y tus horas de estudio. Nunca tus apps, mensajes ni ubicación.
+Routine and alarms	Rutina y alarmas
+Design	Diseño
+Easier to understand	Más fácil de entender
+Alarms on time	Alarmas puntuales
+Battery use	Uso de batería
+More features	Más funciones
+Translation	Traducción
+Something is broken	Algo no funciona
+It goes only to the developer, by email. You see everything before it is sent.	Va solo al desarrollador, por correo. Lo ves todo antes de enviarlo.
+What do you like?	¿Qué te gusta?
+What should be better?	¿Qué debería mejorar?
+Your comment	Tu comentario
+Tell us in your own words	Cuéntalo con tus palabras
+Tick something or write a comment first.	Marca algo o escribe antes un comentario.
+No email app on this phone. The address and the message were copied:	No hay app de correo en este teléfono. La dirección y el mensaje se han copiado:
+Disciple mode: no way past	Modo discípulo: sin forma de saltárselo
+You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	Puedes romper un bloqueo esperando 30 segundos y escribiendo una frase; un bloqueo en modo discípulo no se puede romper.
+Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	Gratis: un bloqueo para {1} apps, también en modo discípulo. Pro añade grupos de apps más grandes y todos los bloqueos que quieras.
+Groups	Grupos
+Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	Los grupos de estudio funcionan en Planificador, porque clasifican los días que planificas. Puedes cambiar el estilo en Ajustes.
+A strict slot or Monk mode is on. You can switch to Simple when it ends.	Hay un bloque estricto o el modo monje activo. Podrás pasar a «Simple» cuando termine.
+See my result	Ver mi resultado
+Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	Gratis: 1 bloqueo, {1} apps y modo discípulo. Pro: grupos más grandes
+Disciple mode: locked apps stay shut until the slot ends	Modo discípulo: las apps bloqueadas siguen cerradas hasta que termina el bloque
+Monk mode: holds the whole phone, calls still work	Modo monje: retiene todo el teléfono, las llamadas funcionan
+After a Monk session	Después de una sesión de monje
+One short ad	Un anuncio corto
+No ad	Sin anuncios
+Focus modes	Modos de concentración
+Disciple mode and Monk mode are free	El modo discípulo y el modo monje son gratis
+Study groups with friends, rooms, ranking and challenges	Grupos de estudio con amigos, salas, clasificación y retos
+Exam countdown, syllabus, revision and mock tests	Cuenta atrás del examen, temario, repaso y simulacros
+Alarm when it starts	Alarma al empezar
+Focus during this slot	Concentración durante este bloque
+Same as every slot of this type	Igual que todos los bloques de este tipo
+Only for this slot	Solo para este bloque
+Not the wake-up alarm	No es la alarma de despertar
+This is the wake-up alarm	Esta es la alarma de despertar
+The wake-up alarm has to be the first alarm of the day. Turn the alarms of the slots before it off first.	La alarma de despertar debe ser la primera del día. Apaga antes las alarmas de los bloques anteriores.
+What you like and what should be better	Qué te gusta y qué debería mejorar
+Switch to Simple?	¿Cambiar a «Simple»?
+Switch to Planner?	¿Cambiar a «Planificador»?
+Rings and asks you to start	Suena y te pide que empieces
+Vibrates and asks you to start	Vibra y te pide que empieces
+Asks you to start, without sound	Te pide que empieces, sin sonido
+No alarm for this slot	Sin alarma en este bloque
+No strict lock	Sin bloqueo estricto
+Locked apps stay shut until it ends	Las apps bloqueadas siguen cerradas hasta el final
+Holds the whole phone, calls still work	Retiene todo el teléfono, las llamadas funcionan
+Study time	Tiempo de estudio
+What will you study?	¿Qué vas a estudiar?
+Add a subject	Añadir una materia
+No limit	Sin límite
+For how long?	¿Cuánto tiempo?
+Your time is added up by subject. It stays on this phone.	Tu tiempo se suma por materia. Se queda en este teléfono.
+Go on	Seguir
+Pause	Pausa
+Less than a minute is not counted.	Menos de un minuto no cuenta.
+No subject	Sin materia
+Time by subject	Tiempo por materia
+Last 30 days	Últimos 30 días
+Nothing yet. Start studying, and your time shows here.	Nada todavía. Empieza a estudiar y tu tiempo aparecerá aquí.
+How many days are left?	¿Cuántos días faltan?
+Add your exam and its date. The days left show on the Groups tab.	Añade tu examen y su fecha. Los días que faltan se ven en la pestaña Grupos.
+Over	Pasado
+day left	día restante
+days left	días restantes
+Change the name	Cambiar el nombre
+Change the date	Cambiar la fecha
+Name of the exam	Nombre del examen
+Exam	Examen
+Add an exam	Añadir un examen
+Choose the date	Elegir la fecha
+Subject	Materia
+No topics yet	Aún no hay temas
+{1} of {2} topics done	{1} de {2} temas hechos
+See how much is done	Mira cuánto llevas hecho
+Add your subjects, then the topics of each one. Tick a topic when you finish it.	Añade tus materias y luego los temas de cada una. Marca un tema cuando lo termines.
+All subjects	Todas las materias
+Add the topics	Añade los temas
+Write or paste them, one on each line. You can paste a whole syllabus.	Escríbelos o pégalos, uno por línea. Puedes pegar un temario entero.
+Revised 4 times	Repasado 4 veces
+To revise today	Para repasar hoy
+Next revision	Próximo repaso
+Not done	Sin hacer
+Add topics	Añadir temas
+One topic on each line	Un tema por línea
+Name of the topic	Nombre del tema
+Topic	Tema
+Name of the subject	Nombre de la materia
+Delete this subject?	¿Eliminar esta materia?
+Its topics and their revisions go too. The time you studied it stays.	Sus temas y repasos también se van. El tiempo que estudiaste se queda.
+Nothing to revise yet	Nada que repasar todavía
+Tick a topic in your syllabus. It comes back here after 1, 3, 7 and 21 days, so that you remember it.	Marca un tema de tu temario. Vuelve aquí a los 1, 3, 7 y 21 días para que lo recuerdes.
+All done for today	Todo hecho por hoy
+The next topics are below.	Los próximos temas están abajo.
+Revision {1} of {2}	Repaso {1} de {2}
+Revised	Repasado
+Remind me tomorrow	Recordármelo mañana
+Once a day, when a topic is due	Una vez al día, cuando toca un tema
+Time of the reminder	Hora del recordatorio
+Open the syllabus	Abrir el temario
+Watch your score grow	Mira cómo sube tu nota
+Add the marks of each mock test. The chart shows how you improve.	Añade los puntos de cada simulacro. El gráfico muestra cómo mejoras.
+Best	Mejor
+Average	Media
+Add a mock test	Añadir un simulacro
+Name of the test	Nombre del simulacro
+Your marks	Tus puntos
+Out of	De un total de
+Type your marks and the full marks.	Escribe tus puntos y el total.
+Study timer	Temporizador de estudio
+1 topic to revise	1 tema para repasar
+{1} topics to revise	{1} temas para repasar
+Study with your group	Estudia con tu grupo
+Shut the apps that eat your time for the hours you choose, or while an activity such as Study is on. A locked app shows when it opens again, and breaking a lock takes half a minute and a typed sentence. Free: one lock with three apps. Pro: bigger groups, and as many locks as you like.	Cierra las apps que se comen tu tiempo durante las horas que elijas, o mientras haces una actividad como estudiar. Una app bloqueada indica cuándo vuelve a abrirse, y romper un bloqueo cuesta medio minuto y una frase escrita. Gratis: un bloqueo con tres apps. Pro: grupos más grandes y todos los bloqueos que quieras.
+For a slot that matters. Disciple mode keeps your locked apps shut until the slot ends, with no way past. Monk mode holds the whole phone while a candle, an hourglass or a timer runs; phone calls still work. Both are free: pick one on any slot of your routine, or start Monk mode from Home.	Para un bloque importante. El modo discípulo mantiene cerradas tus apps bloqueadas hasta que termina el bloque, sin forma de saltárselo. El modo monje retiene todo el teléfono mientras corre una vela, un reloj de arena o un temporizador; las llamadas funcionan. Los dos son gratis: elige uno en cualquier bloque de tu rutina, o empieza el modo monje desde Inicio.
+Make a study group with friends, classmates or a coaching batch. See who is studying now, join a study room, and follow the ranking of the week. You choose what others see. The exam countdown, the syllabus, revision and mock tests are for you alone.	Crea un grupo de estudio con amigos, compañeros o tu academia. Mira quién estudia ahora, entra en una sala de estudio y sigue la clasificación de la semana. Tú eliges lo que ven los demás. La cuenta atrás, el temario, el repaso y los simulacros son solo para ti.
+{1} locked apps	{1} apps bloqueadas
+{1}h {2}m left	quedan {1} h {2} min
+Calls still work	Las llamadas funcionan
+locked apps	apps bloqueadas
+stay shut	siguen cerradas
+the whole phone	todo el teléfono
+is held	queda retenido
+Both are free	Los dos son gratis
+with breaks	con descansos
+of the week	de la semana
+and mock tests	y simulacros
+Your time is up and your phone is open again.	Se acabó tu tiempo y tu teléfono está abierto de nuevo.
+A short ad comes first. Pro has no ads.	Primero sale un anuncio corto. Pro no tiene anuncios.
+Disciple mode and Monk mode	Modo discípulo y modo monje

@@ -34,5 +34,7 @@
     <string name="admob_rewarded_id" translatable="false">ca-app-pub-2119750772553263/3101380363</string>
     <string name="admob_rewarded_id_2" translatable="false">ca-app-pub-2119750772553263/5672924579</string>
     <string name="admob_rewarded_id_3" translatable="false">ca-app-pub-2119750772553263/3046761230</string>
+    <!-- The one ad of the free version after Monk mode ("After Monk mode", format Interstitial). Empty: no such ad. -->
+    <string name="admob_interstitial_id" translatable="false">ca-app-pub-2119750772553263/3356834496</string>
     <bool name="ads_enabled">true</bool>
 </resources>

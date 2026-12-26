@@ -43,12 +43,12 @@ public class ChooseActivity extends LangActivity {
         lead.setPaddingRelative(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
         col.addView(lead, Ui.wide(this, 8));
 
-        addCard(col, AppMode.SIMPLE, Glyph.SUN, AppMode.title(AppMode.SIMPLE),
-                "A calm wallpaper and a quiet home screen.",
-                new String[]{"Calm wallpapers, free", "No schedule, no alarms, no reports", "Your apps as plain names, no icons"});
         addCard(col, AppMode.ROUTINE, Glyph.ROUTINE, AppMode.title(AppMode.ROUTINE),
-                "Your day in slots, with alarms that ask.",
+                "A clock, your apps and your day",
                 new String[]{"Your whole day, live on the home screen", "Alarms that ask what you are doing", "A report on how each day went"});
+        addCard(col, AppMode.SIMPLE, Glyph.SUN, AppMode.title(AppMode.SIMPLE),
+                "A clock and your apps",
+                new String[]{"Calm wallpapers, free", "No schedule, no alarms, no reports", "Your apps as plain names, no icons"});
 
         f.foot.setVisibility(View.VISIBLE);
         go = Ui.cta(this, "Choose a style", v -> next());
@@ -76,7 +76,7 @@ public class ChooseActivity extends LangActivity {
         card.setClickable(true);
         card.setFocusable(true);
         card.setOnClickListener(v -> pick(mode));
-        card.setContentDescription(name + ". " + line);
+        card.setContentDescription(Lang.tr(name) + ". " + Lang.tr(line) + (mode == AppMode.ROUTINE ? ". " + Lang.tr("Recommended") : ""));
         boolean simple = mode == AppMode.SIMPLE;
         LinearLayout head = Kit.line(this);
         head.addView(Kit.twilight() ? Kit.orb(this, icon, simple ? (Ui.night ? 0xFFF2BF5B : 0xFF805600) : Ui.TEAL_DARK, Ui.SURFACE, 48) : Kit.badge(this, icon, simple ? 0 : 1));
@@ -89,7 +89,13 @@ public class ChooseActivity extends LangActivity {
         head.addView(names, nl);
         Kit.Dot mark = new Kit.Dot(this);
         head.addView(mark);
-        card.addView(head, Ui.wide(this, 0));
+        if (!simple) {   // the one most people are here for
+            TextView tag = Ui.label(this, "Recommended", 12, Ui.ON_FILL, true);
+            tag.setPadding(Ui.dp(this, 10), Ui.dp(this, 3), Ui.dp(this, 10), Ui.dp(this, 3));
+            tag.setBackground(Kit.corners(this, Ui.TEAL, 12, 12, 12, 12));
+            card.addView(tag, Ui.wrap(this, 0));
+        }
+        card.addView(head, Ui.wide(this, simple ? 0 : 10));
         for (String p : points) {   // a tick and the words, as two views, so the words are what gets translated
             LinearLayout row = Kit.line(this);
             row.addView(new Glyph(this, Glyph.CHECK, Ui.TEAL_DARK), new LinearLayout.LayoutParams(Ui.dp(this, 18), Ui.dp(this, 18)));
@@ -98,7 +104,7 @@ public class ChooseActivity extends LangActivity {
             row.addView(Ui.label(this, p, 15, Ui.INK, false), pl);
             card.addView(row, Ui.wide(this, 10));
         }
-        col.addView(card, Ui.wide(this, simple ? 18 : 12));
+        col.addView(card, Ui.wide(this, simple ? 12 : 18));
         cards[simple ? 0 : 1] = card;
         marks[simple ? 0 : 1] = mark;
         paint(simple ? 0 : 1, false);

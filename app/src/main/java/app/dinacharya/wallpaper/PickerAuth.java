@@ -52,8 +52,12 @@ final class PickerAuth implements Tokens {
     }
 
     /** Only the name and the id of the account: no Drive, no email. */
-    static AuthorizationRequest whoOnly() {
-        return AuthorizationRequest.builder().setRequestedScopes(java.util.Collections.singletonList(new Scope(SCOPE_PROFILE))).build();
+    static AuthorizationRequest whoOnly(Context c) {
+        AuthorizationRequest.Builder b = AuthorizationRequest.builder().setRequestedScopes(java.util.Collections.singletonList(new Scope(SCOPE_PROFILE)));
+        AccountStore s = new AccountStore(c);
+        // signed in for the backup already: the same account, without choosing it again
+        if (AccountStore.PICKER.equals(s.method()) && !s.email().isEmpty()) b.setAccount(new android.accounts.Account(s.email(), "com.google"));
+        return b.build();
     }
 
     /** The SHA-1 of the signing key in this project (app/signing/dinacharya.jks), as given in the README. */

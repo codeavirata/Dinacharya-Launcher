@@ -39,7 +39,7 @@ public class PassResetTest {
         // ---------- the note
         ok("items that keep something are known", PassReset.needsReset(DayPass.PAUSE_APPS) && PassReset.needsReset(DayPass.PAUSE_STRICT)
                 && PassReset.needsReset(DayPass.PAUSE_LIMIT) && PassReset.needsReset(DayPass.PAUSE_PLAYFUL) && PassReset.needsReset(DayPass.LOCK_MORE)
-                && PassReset.needsReset(DayPass.LOCK_APPS) && PassReset.needsReset(DayPass.LOCK_STRICT) && PassReset.needsReset(DayPass.ROUTINES)
+                && PassReset.needsReset(DayPass.LOCK_APPS) && !PassReset.needsReset(DayPass.LOCK_STRICT) && PassReset.needsReset(DayPass.ROUTINES)
                 && PassReset.needsReset(DayPass.GOALS) && PassReset.needsReset(DayPass.LOOK_SUNSET) && PassReset.needsReset(DayPass.LOOK_OCEAN)
                 && PassReset.needsReset(DayPass.LOOK_GRAPHITE));
         ok("the reports keep nothing, so they have no note", !PassReset.needsReset(DayPass.REPORT_DAYS) && !PassReset.needsReset(DayPass.REPORT_WEEK)
@@ -180,11 +180,11 @@ public class PassResetTest {
             c.setInGroup(night, k("d"), true);
             night.strict = true;
             c.setInGroup(old, k("t"), true);
-            group(c, "Extra", true, "z", "y", "x");
+            group(c, "Extra", true, "z", "y", "x", "w");
             int n = PassReset.undoLauncher(note, c);
-            ok("more apps in a lock: a two-app lock goes back to its two apps, an older four-app lock to its four", night.apps.size() == 2
+            ok("more apps in a lock: a two-app lock goes back to the three of the free version, an older four-app lock to its four", night.apps.size() == 3
                     && night.apps.contains(k("a")) && night.apps.contains(k("b")) && old.apps.size() == 4 && !old.apps.contains(k("t")));
-            ok("more apps in a lock: a lock made during the pass holds one app again", c.groups.get(2).apps.size() == 1 && n == 3);
+            ok("more apps in a lock: a lock made during the pass holds three apps again", c.groups.get(2).apps.size() == 3 && n == 3);
             ok("more apps in a lock: strict and the number of locks are not touched", night.strict && old.strict && c.groups.size() == 3 && c.groups.get(2).strict);
         }
         {
@@ -197,7 +197,7 @@ public class PassResetTest {
             c.setInGroup(night, k("c"), true);
             LauncherConfig.Group extra = group(c, "Extra", true, "z");
             int n = PassReset.undoLauncher(note, c);
-            ok("strict locks: a lock made strict goes back to not strict, an older strict lock stays strict", !night.strict && old.strict && !extra.strict && n == 2);
+            ok("Disciple mode is free: a lock made strict stays strict", note.isEmpty() && night.strict && old.strict && extra.strict && n == 0);
             ok("strict locks: the apps and the number of locks are not touched", night.apps.size() == 3 && c.groups.size() == 3);
             ok("strict locks: doing it again changes nothing", PassReset.undoLauncher(note, c) == 0);
         }
@@ -356,12 +356,13 @@ public class PassResetTest {
             String note = PassReset.captureMask(locksAll, c, Routine.sample());
             LauncherConfig.Group night = c.groups.get(0), old = c.groups.get(1);
             c.setInGroup(night, k("c"), true);
+            c.setInGroup(night, k("d"), true);
             night.strict = true;
             c.setInGroup(old, k("t"), true);
             group(c, "Extra", true, "z", "y", "x");
             int n = PassReset.undoLauncher(note, c);
-            ok("group of locks: the extra lock goes, the long lock shrinks to its old size, strict goes back",
-                    c.groups.size() == 2 && night.apps.size() == 2 && !night.strict && old.apps.size() == 4 && old.strict && n == 4);
+            ok("group of locks: the extra lock goes, the long lock shrinks to its old size, strict stays (it is free)",
+                    c.groups.size() == 2 && night.apps.size() == 3 && night.strict && old.apps.size() == 4 && old.strict && n == 3);
             ok("group of locks: doing it again changes nothing", PassReset.undoLauncher(note, c) == 0);
             LauncherConfig other = busy();
             ok("group of locks: the pauses are not touched", PassReset.undoLauncher(note, other) == 0 && other.rules.size() == 2);

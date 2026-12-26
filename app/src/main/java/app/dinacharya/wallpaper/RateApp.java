@@ -9,8 +9,8 @@ import android.net.Uri;
 import java.time.LocalDate;
 
 /**
- * Rating the app on Google Play: the line in Settings, and the card that Home shows once in a while ({@link RatePrompt} decides when).
- * Both open the app's own page in the Play Store app, or on the web when the Play Store app is not there.
+ * Rating the app on Google Play: the line in Settings, and Google's own rating card, asked for once in a while ({@link RatePrompt} decides when).
+ * The line opens the app's own page in the Play Store app, or on the web when the Play Store app is not there.
  */
 final class RateApp {
     private static final String KEY = "rate_prompt";
@@ -46,16 +46,31 @@ final class RateApp {
         save(c, r);
     }
 
-    /** True when Home should show the card now. */
-    static boolean due(Context c) {
-        return load(c).due(today());
-    }
+    private static boolean asking;
 
-    /** "Not now" on the card. */
-    static void later(Context c) {
-        RatePrompt r = load(c);
-        r.later(today());
-        save(c, r);
+    /** Asks Google Play for its own rating card when it is time. Google decides whether it is shown, and shows it to nobody who has reviewed the app. */
+    static void askIfDue(final Activity a) {
+        if (asking) return;
+        RatePrompt r = load(a);
+        if (!r.due(today())) return;
+        asking = true;
+        r.asked(today());
+        save(a, r);
+        try {
+            final com.google.android.play.core.review.ReviewManager m = com.google.android.play.core.review.ReviewManagerFactory.create(a);
+            m.requestReviewFlow().addOnCompleteListener(t -> {
+                asking = false;
+                if (!t.isSuccessful() || a.isFinishing() || a.isDestroyed()) return;
+                try {
+                    m.launchReviewFlow(a, t.getResult());
+                } catch (RuntimeException e) {
+                    CrashLog.note(a, "rate card", e);
+                }
+            });
+        } catch (RuntimeException e) {
+            asking = false;
+            CrashLog.note(a, "rate card", e);
+        }
     }
 
     /** Opens the app's page on Google Play, and the card stops coming back. */

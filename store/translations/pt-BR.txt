@@ -1,0 +1,78 @@
+APP NAME
+Dinacharya: Focus Launcher
+
+SHORT DESCRIPTION
+Launcher minimalista e agenda do dia: bloqueio de apps, foco e tempo de tela.
+
+FULL DESCRIPTION
+Dinacharya é um launcher minimalista e um planejador de rotina diária em um só app. A tela inicial do Android vira a sua agenda do dia: o que fazer agora, quanto tempo falta e o que vem depois. Os apps que distraem ficam esperando, então você reduz o tempo de tela e produz mais.
+
+A maioria das agendas fica em um app que você esquece de abrir. Este launcher de foco coloca o plano onde você já olha, sempre que desbloqueia o celular.
+
+Tela inicial minimalista
+• Limpa e sem distrações, sem ícones e sem feed
+• A hora, a data e cada bloco do seu dia, com o atual em destaque
+• Todos os apps em uma lista de texto simples com busca
+• Oculte os apps que não quer ver
+• Seu dia também pode aparecer na tela de bloqueio, como papel de parede animado
+
+Planejador de rotina diária
+• Planeje o dia em blocos de tempo: estudo, trabalho, exercício, refeições e sono
+• Adicione notas e listas de tarefas, e arraste para reordenar
+• Rotinas separadas para fins de semana ou um único dia (Pro)
+
+Alarmes que perguntam
+• Quando um bloco começa, escolha: começar agora, começar depois, continuar ou mudar o plano
+• Um alarme para acordar e uma pergunta gentil na hora de dormir
+
+Modo foco e bloqueio de apps
+• Pausa: uma espera curta antes de abrir um app que distrai, para você poder voltar atrás
+• Bloqueio de apps: bloqueie 3 apps nas horas que escolher ou ao estudar. Grupos maiores com o Pro
+• Limites diários para os apps que tomam seu tempo (Pro)
+• Modo discípulo: não há como passar pelos bloqueios até o bloco terminar
+• Modo monge: um timer de foco que segura o celular inteiro para trabalho profundo, por até 3 horas. As ligações continuam funcionando
+
+Ferramentas de estudo
+• Um cronômetro que soma seu tempo por matéria
+• Contagem para a prova, conteúdo e simulados com gráfico
+• Revisões após 1, 3, 7 e 21 dias
+
+Grupos de estudo
+• Crie um grupo com amigos, colegas ou uma turma de cursinho
+• Veja quem está estudando agora e entre em uma sala de estudo com rodadas e pausas cronometradas
+• Ranking semanal, metas de equipe e desafios
+• Um mentor pode passar tarefas e ver quem precisa de ajuda
+• Opcional. Você escolhe o que cada grupo vê, e não há chat aberto
+
+Tempo de tela e hábitos
+• Veja o tempo de tela por app e o seu tempo por atividade
+• Uma nota para cada dia e um relatório que pode ser salvo em PDF
+• Tendências semanais, metas e sequências para criar hábitos melhores (Pro)
+
+Só quer um launcher minimalista?
+Escolha o estilo "Simples": um relógio, alguns nomes de apps e um papel de parede calmo. Sem agenda e sem alarmes. Troque quando quiser.
+
+Feito para
+• Estudantes que se preparam para provas e precisam de um plano de estudos que vão mesmo seguir
+• Quem trabalha em casa e quer mais foco e melhor gestão do tempo
+• Quem quer um detox digital e um launcher simples, sem abrir mão do smartphone
+
+15 idiomas
+Português, inglês, hindi, bengali, guzerate, marata, tâmil, telugu, árabe, francês, alemão, indonésio, italiano, russo e espanhol.
+
+Grátis e Pro
+A tela inicial, a agenda, os alarmes, as tarefas e o relatório de hoje são grátis, e também os modos discípulo e monge, as ferramentas de estudo e um grupo. Há anúncios pequenos em algumas páginas do painel e um curto após uma sessão de monge, nunca na tela inicial, nos alarmes ou nas telas de bloqueio. O Pro, mensal ou uma vez para sempre, remove os anúncios e abre tudo o que está marcado como Pro.
+
+Seus dados
+Sua rotina e seus relatórios ficam no celular, a não ser que você faça backup no seu próprio Google Drive ou compartilhe sua nota. Grupos, clima e convites são opcionais e enviam só o necessário. Alguns números de uso anônimos (como "configuração concluída") vão para o Firebase Analytics para nos ajudar a melhorar o app; você pode desativá-los nas Configurações. O serviço de acessibilidade não é usado. O acesso ao uso e a "sobreposição a outros apps" servem só para o tempo de apps e os bloqueios.
+
+Você pode voltar à sua tela inicial antiga quando quiser.
+
+WHAT'S NEW
+• Ferramentas de estudo: cronômetro por matéria, contagem para a prova, conteúdo, revisão e simulados
+• Círculo agora é Grupos de estudo, com design mais simples
+• Modo discípulo e modo monge grátis, e você pode bloquear 3 apps
+• Rotina: alarme e foco claros em cada bloco, e uma linha vermelha com a hora
+• Dois estilos: Planejador e Simples
+• Um só login para backup e grupos
+• Envie comentários pelas Configurações

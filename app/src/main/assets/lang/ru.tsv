@@ -31,7 +31,7 @@ It will take more time	Нужно больше времени
 Remind me again after how long?	Напомнить снова через сколько?
 or type minutes	или введите минуты
 {1} min	{1} мин
-Remind me	Напомнить
+Remind me	Напоминать
 Pick between 1 and 360 minutes	Выберите от 1 до 360 минут
 I will ask again at {1}	Спрошу снова в {1}
 Going to sleep at {1}	Ложусь спать в {1}
@@ -3067,47 +3067,45 @@ Orange	Оранжевый
 Slate	Серый
 Navy	Тёмно-синий
 Colours the buttons and the tabs of the app.	Окрашивает кнопки и вкладки приложения.
-Circle	Круг
 Study with people you know	Учитесь с теми, кого знаете
-A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	Круг — это небольшая группа знакомых людей. Он составляет рейтинг недели по дневным баллам каждого, а в понедельник всё начинается заново. Без кода круг найти нельзя.
 See who used the week best	Узнайте, кто лучше всех провёл неделю
 Everyone is ranked by their daily score, and each Monday starts fresh.	Рейтинг строится по дневным баллам, а в понедельник всё начинается заново.
 You choose what others see	Вы решаете, что видят другие
 Your name, your daily score and your study hours. You can switch each one off.	Ваше имя, балл за день и часы учёбы. Каждое можно отключить.
 Never shared	Никогда не передаётся
 Your apps, messages, location, email or phone number.	Ваши приложения, сообщения, местоположение, почта и номер телефона.
-Your name in circles	Ваше имя в кругах
+Your name in groups	Ваше имя в группах
 Continue with Google	Продолжить с Google
 By continuing you agree to the terms and the privacy policy.	Продолжая, вы принимаете условия и политику конфиденциальности.
 Terms	Условия
 Privacy policy	Политика конфиденциальности
 Type your name first.	Сначала введите имя.
-You are not in a circle yet	Вы пока не состоите в круге
-Make one and send its code to your friends, or type the code a friend sent you.	Создайте круг и отправьте код друзьям или введите код, который прислал друг.
-Create a circle	Создать круг
+You are not in a group yet	Вы пока не состоите в группе
+Make one and send its code to your friends, or type the code a friend sent you.	Создайте группу и отправьте код друзьям или введите код, который прислал друг.
+Create a group	Создать группу
 Join with a code	Вступить по коду
-Your Circle account	Ваш аккаунт Круга
+Your group account	Ваш аккаунт групп
 Sharing is paused for today	Сегодня показ данных приостановлен
 You do not share your score here	Здесь вы не показываете свой балл
 No score yet this week	На этой неделе балла ещё нет
-Name of the circle	Название круга
+Name of the group	Название группы
 A code has 8 letters and numbers	В коде 8 букв и цифр
 Sign in first. Then you can join.	Сначала войдите. Потом сможете вступить.
 Owner	Владелец
 People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	Участники увидят ваше имя, балл за день с планом и концентрацией и часы учёбы. Это можно изменить в любое время.
-Join this circle?	Вступить в этот круг?
+Join this group?	Вступить в эту группу?
 Join	Вступить
 Change your name	Изменить имя
 Blocked people	Заблокированные
-Sign out of Circle	Выйти из аккаунта Круга
-Sign out of Circle?	Выйти из аккаунта Круга?
-You stay in your circles, but this phone sends nothing until you sign in again.	Вы остаётесь в своих кругах, но этот телефон ничего не отправляет, пока вы снова не войдёте.
-Delete my Circle account	Удалить мой аккаунт Круга
-Delete your Circle account?	Удалить ваш аккаунт Круга?
-You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Вы покинете все круги, а ваше имя и все ваши данные будут удалены с сервера. Отменить это нельзя. Распорядок на этом телефоне останется.
-Your Circle account is deleted	Ваш аккаунт Круга удалён
+Sign out of study groups	Выйти из аккаунта групп
+Sign out of study groups?	Выйти из аккаунта групп?
+You stay in your groups, but this phone sends nothing until you sign in again.	Вы остаётесь в своих группах, но этот телефон ничего не отправляет, пока вы снова не войдёте.
+Delete my group account	Удалить мой аккаунт групп
+Delete your group account?	Удалить ваш аккаунт групп?
+You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Вы покинете все группы, а ваше имя и все ваши данные будут удалены с сервера. Отменить это нельзя. Распорядок на этом телефоне останется.
+Your group account is deleted	Ваш аккаунт групп удалён
 You have not blocked anyone	Вы никого не заблокировали
-You and a blocked person do not see each other in any circle. Tap a name to unblock.	Вы и заблокированный человек не видите друг друга ни в одном круге. Нажмите на имя, чтобы разблокировать.
+You and a blocked person do not see each other in any group. Tap a name to unblock.	Вы и заблокированный человек не видите друг друга ни в одной группе. Нажмите на имя, чтобы разблокировать.
 Ranking	Рейтинг
 Members	Участники
 What I share	Что я показываю
@@ -3127,24 +3125,24 @@ Does not share the score	Не показывает балл
 Up {1} from last week	На {1} больше, чем на прошлой неделе
 Plan {1}%	План {1}%
 Focus {1}%	Концентрация {1}%
-Code of this circle	Код этого круга
+Code of this group	Код этой группы
 Anyone with this code can join, so send it only to people you know.	Вступить может любой, у кого есть код, поэтому отправляйте его только знакомым.
 room for {1}	мест всего: {1}
 {1}h {2}m of study this week	{1} ч {2} мин учёбы за неделю
 Your daily score and study hours	Ваш балл за день и часы учёбы
-Change the name of the circle	Изменить название круга
+Change the name of the group	Изменить название группы
 Make a new code	Создать новый код
 The old code stops working	Старый код перестанет работать
 Make a new code?	Создать новый код?
 The old code and its links stop working. Everyone who has joined stays.	Старый код и ссылки с ним перестанут работать. Все, кто уже вступил, останутся.
-Report this circle	Пожаловаться на круг
-Join my circle in Dinacharya with the code {1}	Вступайте в мой круг в Dinacharya, код {1}
-Remove from the circle	Убрать из круга
+Report this group	Пожаловаться на группу
+Join my group in Dinacharya with the code {1}	Вступайте в мою группу в Dinacharya, код {1}
+Remove from the group	Убрать из группы
 Remove this person?	Убрать этого человека?
-They cannot join this circle again, even with a new code.	Он больше не сможет вступить в этот круг, даже с новым кодом.
+They cannot join this group again, even with a new code.	Он больше не сможет вступить в эту группу, даже с новым кодом.
 Block	Заблокировать
 Block this person?	Заблокировать этого человека?
-You will not see each other in any circle. They are not told.	Вы не будете видеть друг друга ни в одном круге. Ему об этом не сообщат.
+You will not see each other in any group. They are not told.	Вы не будете видеть друг друга ни в одной группе. Ему об этом не сообщат.
 Report	Пожаловаться
 What is wrong?	Что не так?
 The name is not acceptable	Недопустимое имя
@@ -3152,13 +3150,11 @@ Rude or unkind	Грубость или травля
 Pretends to be someone else	Выдаёт себя за другого
 Something else	Другое
 Thank you. Your report was sent.	Спасибо. Жалоба отправлена.
-Everyone in the circle sees it, with plan and focus	Видят все в круге, вместе с планом и концентрацией
 Study hours	Часы учёбы
-Everyone in the circle sees them	Видят все в круге
 Share again today	Снова показывать сегодня
 Pause sharing for today	Не показывать сегодня
-Leave the circle	Покинуть круг
-Leave this circle?	Покинуть этот круг?
+Leave the group	Покинуть группу
+Leave this group?	Покинуть эту группу?
 Its people stop seeing your name and numbers at once. You can join again with the code.	Участники сразу перестанут видеть ваше имя и данные. Вернуться можно по коду.
 Leave	Покинуть
 Could not reach the server. Check your connection and try again.	Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.
@@ -3169,16 +3165,14 @@ You are {1}th this week	На этой неделе вы на {1}-м месте
 You are number {1} this week	Ваше место на этой неделе: {1}
 1 member	1 участник
 {1} members	Участников: {1}
-Circle is not open yet.	Круг пока не открыт.
-Please sign in to Circle again.	Войдите в Круг ещё раз.
-You can be in one circle without Pro.	Без Pro можно состоять в одном круге.
-No circle has this code. Check it and try again.	Круга с таким кодом нет. Проверьте код и попробуйте ещё раз.
-This circle is full.	В этом круге нет мест.
-Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	Ваше место — это среднее дневных баллов с понедельника или со дня вступления. День, за который балл не пришёл, считается за 0. Выходной и день, когда вы приостановили показ, не считаются.\n\nКаждый балл приходит с телефона самого человека, поэтому круг лучше всего подходит для тех, кому вы доверяете.
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Без Pro можно состоять в одном круге, а в созданный вами круг помещается 10 человек. С Pro — в 10 кругах, а в созданный вами круг помещается 50 человек.
-Type a name for the circle.	Введите название круга.
-Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	Круг работает в стиле «Минимализм с распорядком», потому что оценивает дни, которые вы планируете. Стиль можно сменить в настройках.
-Circle does not know this app yet. Tell the developer this number: {1}	Круг пока не знает это приложение. Сообщите разработчику этот номер: {1}
+Study groups are not open yet.	Учебные группы пока не открыты.
+Please sign in again.	Войдите ещё раз.
+You can be in one group without Pro.	Без Pro можно состоять в одной группе.
+No group has this code. Check it and try again.	Группы с таким кодом нет. Проверьте код и попробуйте ещё раз.
+This group is full.	В этой группе нет мест.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a group works best with people you trust.	Ваше место — это среднее дневных баллов с понедельника или со дня вступления. День, за который балл не пришёл, считается за 0. Выходной и день, когда вы приостановили показ, не считаются.\n\nКаждый балл приходит с телефона самого человека, поэтому группа лучше всего подходит для тех, кому вы доверяете.
+Type a name for the group.	Введите название группы.
+The server does not know this app yet. Tell the developer this number: {1}	Сервер пока не знает это приложение. Сообщите разработчику этот номер: {1}
 Live	Сейчас
 Studying now	Учится сейчас
 Nobody is studying now	Сейчас никто не учится
@@ -3192,7 +3186,6 @@ Join live study	Учиться вживую
 Back to study	Вернуться к учёбе
 Not studying	Не учится
 Show when you study?	Показывать, когда вы учитесь?
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	Участники круга увидят, что вы учитесь и как давно. Что именно вы изучаете, они не видят. Отключить можно в разделе «Участники», «Что я показываю».
 Show it	Показывать
 Until my slot ends	До конца моего слота
 How long will you study?	Сколько вы будете учиться?
@@ -3207,7 +3200,6 @@ You will be reminded when it begins	Вам напомнят о начале
 Join this session	Присоединиться
 Call it off	Отменить занятие
 Call this session off?	Отменить это занятие?
-It ends for everyone in the circle.	Оно закончится для всего круга.
 {1} min study	{1} мин учёбы
 {1} min break	{1} мин перерыва
 1 round	1 раунд
@@ -3216,19 +3208,18 @@ When does it begin?	Когда начать?
 In 10 minutes	Через 10 минут
 In 30 minutes	Через 30 минут
 At a time	В заданное время
-Everyone in the circle sees when you study live	Весь круг видит, когда вы учитесь вживую
 Start live study by itself	Начинать учёбу вживую автоматически
-When you tap Start now on a study slot, until the slot ends. For all your circles.	Когда вы нажимаете «Начать сейчас» в учебном слоте, до его конца. Для всех ваших кругов.
+When you tap Start now on a study slot, until the slot ends. For all your groups.	Когда вы нажимаете «Начать сейчас» в учебном слоте, до его конца. Для всех ваших групп.
 Live study	Учёба вживую
 Studying live	Вы учитесь вживую
-Your circle sees this until	Ваш круг видит это до:
+Your group sees this until	Ваша группа видит это до:
 Study together begins now	Учёба вместе начинается
 The session is over	Занятие окончено
 Well done. You studied together.	Отлично. Вы позанимались вместе.
 Time for a break	Время перерыва
 This session is over.	Это занятие окончено.
 This session has not begun yet.	Это занятие ещё не началось.
-A session is already planned in this circle.	В этом круге уже запланировано занятие.
+A session is already planned in this group.	В этой группе уже запланировано занятие.
 Invite	Пригласить
 Notices	Объявления
 Challenges	Вызовы
@@ -3272,7 +3263,7 @@ This week’s goal	Цель этой недели
 You made it together.	Вы справились вместе.
 {1} hours to go by Sunday.	До воскресенья осталось часов: {1}.
 That is {1} hours each.	Это по {1} ч на каждого.
-Goal for this circle	Цель этого круга
+Goal for this group	Цель этой группы
 Hours of study each week, everyone together. 0 takes the goal away.	Часы учёбы в неделю, все вместе. 0 убирает цель.
 Type a number.	Введите число.
 {1} days in a row	Дней подряд: {1}
@@ -3306,13 +3297,13 @@ Start a challenge	Начать вызов
 Finished	Завершённые
 Up before	Подъём до
 No phone in study slots	Без телефона в слотах учёбы
-Our circle and	Наш круг и
+Our group and	Наша группа и
 Day {1} of 7	День {1} из 7
 Until Sunday	До воскресенья
-Waiting for the owner of the other circle	Ждём владельца другого круга
-They ask your circle for a challenge	Они бросают вызов вашему кругу
+Waiting for the owner of the other group	Ждём владельца другой группы
+They ask your group for a challenge	Они бросают вызов вашей группе
 Average score of everyone who shares it	Средний балл всех, кто его показывает
-Our circle	Наш круг
+Our group	Наша группа
 Who studies more hours this week	Кто на этой неделе учится больше часов
 You are asked: who studies more hours this week?	Вас спрашивают: кто на этой неделе учится больше часов?
 Waiting for an answer	Ждём ответа
@@ -3331,7 +3322,7 @@ Before	До
 When does the first slot begin?	Когда начинается первый слот?
 No phone in study slots, for 7 days	Без телефона в слотах учёбы, 7 дней
 You and one person: hours this week	Вы и один человек: часы этой недели
-Against another circle	Против другого круга
+Against another group	Против другой группы
 Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	Введите его код. Владелец должен принять. Каждая сторона видит только название и средний балл другой.
 Ask them	Спросить
 Nobody else shares study hours here.	Больше никто здесь не показывает часы учёбы.
@@ -3343,7 +3334,7 @@ Friends {1}	Друзья {1}
 {1} people ask to join	Просят вступить: {1}
 Only mentors and the owner see this	Это видят только наставники и владелец
 Mentors	Наставники
-Mentor, owner of the circle	Наставник, владелец круга
+Mentor, owner of the group	Наставник, владелец группы
 Mentor	Наставник
 mentor	наставник
 Nobody here	Здесь никого нет
@@ -3394,7 +3385,7 @@ No teams	Без команд
 There are too few people for teams.	Для команд слишком мало людей.
 Mix everyone into equal teams	Разделить всех на равные команды
 A date to work for	Дата, к которой готовимся
-For me in this circle	Для меня в этом круге
+For me in this group	Для меня в этой группе
 Everyone sees how many days are left. Leave it empty to take it away.	Все видят, сколько дней осталось. Оставьте пустым, чтобы убрать.
 Mock test, exam…	Пробный тест, экзамен…
 Works until	Действует до
@@ -3420,14 +3411,14 @@ No ring. Shows how much it was today.	Кольца нет. Показывает,
 You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	Вас видно только во время учёбы вживую и только если вы разрешили. Предмет и приложение не видит никто.
 Until	До
 Well done	Отлично
-This sitting is over. Your circle sees the study of today.	Занятие окончено. Ваш круг видит сегодняшнюю учёбу.
+This sitting is over. Your group sees the study of today.	Занятие окончено. Ваша группа видит сегодняшнюю учёбу.
 Study again	Учиться ещё
-Back to the circle	Назад к кругу
+Back to the group	Назад к группе
 You are the first one today	Сегодня вы первый
 1 other is studying with you	С вами учится ещё 1 человек
 {1} others are studying with you	С вами учатся ещё {1}
-Your circle sees you with a ring and the time. Cheers wait until you finish.	Круг видит вас с кольцом и временем. Поддержка подождёт, пока вы закончите.
-This circle does not see that you study. You can change it under What I share.	Этот круг не видит, что вы учитесь. Это можно изменить в разделе «Что я показываю».
+Your group sees you with a ring and the time. Cheers wait until you finish.	Группа видит вас с кольцом и временем. Поддержка подождёт, пока вы закончите.
+This group does not see that you study. You can change it under What I share.	Эта группа не видит, что вы учитесь. Это можно изменить в разделе «Что я показываю».
 No room is open	Открытых комнат нет
 A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	В комнате идут раунды учёбы с перерывами. Все учатся и отдыхают одновременно.
 Open a room	Открыть комнату
@@ -3448,7 +3439,7 @@ When?	Когда?
 Once, at a time I choose	Один раз, в выбранное время
 Every week on this day	Каждую неделю в этот день
 Every week	Каждую неделю
-The room is planned. Everyone in the circle sees it.	Комната запланирована. Её видят все в круге.
+The room is planned. Everyone in the group sees it.	Комната запланирована. Её видят все в группе.
 See when the others study	Посмотреть, когда учатся другие
 The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	Приложение сравнивает ваше время и находит лучшее общее. Передаётся только время, но никогда не название слота. Вы видите время других, когда показываете своё.
 Share my study hours	Показывать моё время учёбы
@@ -3460,7 +3451,7 @@ Plan it	Запланировать
 No time on this day suits two of you. Try another day.	В этот день нет времени, удобного двоим из вас. Попробуйте другой день.
 Only the hours are shown here, never what a slot is called. Each person can switch this off.	Здесь видно только время, но никогда не название слота. Каждый может это отключить.
 Plan a room?	Запланировать комнату?
-Everyone in the circle sees it and can say that they are coming.	Её видят все в круге и могут сказать, что придут.
+Everyone in the group sees it and can say that they are coming.	Её видят все в группе и могут сказать, что придут.
 Shares the kept slots with you	Показывает вам выполненные слоты
 Does not share the kept slots	Не показывает выполненные слоты
 Studying for	Учится уже
@@ -3568,20 +3559,20 @@ It works for 7 days	Действует 7 дней
 It works until I change it	Действует, пока я его не изменю
 A new code stops the old one and its links. People you removed cannot come back with it.	Новый код отключает старый и его ссылки. Удалённые вами люди не смогут по нему вернуться.
 Who sees me studying	Кто видит, что я учусь
-Best for a big circle. Friends are the people you marked.	Лучше для большого круга. Друзья — это люди, которых вы отметили.
-All members of this circle	Все участники этого круга
+Best for a big group. Friends are the people you marked.	Лучше для большой группы. Друзья — это люди, которых вы отметили.
+All members of this group	Все участники этой группы
 Nobody	Никто
 You still count as one who studies, without a name	Вас всё равно считают среди тех, кто учится, без имени
-Studying now is switched off for this circle under What I share.	«Учится сейчас» отключено для этого круга в разделе «Что я показываю».
+Studying now is switched off for this group under What I share.	«Учится сейчас» отключено для этой группы в разделе «Что я показываю».
 Alerts	Оповещения
 Important only	Только важное
 Notices, tasks, notes and rooms I joined	Объявления, задания, заметки и комнаты, куда я иду
 Also cheers and challenges	Также поддержка и вызовы
 I look in the app myself	Я смотрю в приложении сам
 One summary a day	Одна сводка в день
-At 9 in the evening, for everything else. For all your circles.	В 9 вечера, обо всём остальном. Для всех ваших кругов.
+At 9 in the evening, for everything else. For all your groups.	В 9 вечера, обо всём остальном. Для всех ваших групп.
 Quiet while I study	Тишина, пока я учусь
-Everything waits until the slot ends. For all your circles.	Всё ждёт до конца слота. Для всех ваших кругов.
+Everything waits until the slot ends. For all your groups.	Всё ждёт до конца слота. Для всех ваших групп.
 With everyone here	Со всеми здесь
 Used for the ranking, with plan and focus	Для рейтинга, вместе с планом и концентрацией
 Counts towards our goal	Идёт в нашу общую цель
@@ -3593,7 +3584,7 @@ Only with	Только с:
 Which slots I kept	Какие слоты я выполнил
 The times of your study slots, so that a mentor can help	Время ваших слотов учёбы, чтобы наставник мог помочь
 What your slots are called, your notes, apps, messages, location, email or phone number.	Названия слотов, заметки, приложения, сообщения, местоположение, почта или номер телефона.
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Люди в этом круге увидят, что вы учитесь и как долго. Что вы изучаете, они не видят. Это можно отключить в разделе «Что я показываю».
+People in this group will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Люди в этой группе увидят, что вы учитесь и как долго. Что вы изучаете, они не видят. Это можно отключить в разделе «Что я показываю».
 You are not coming any more	Вы больше не идёте
 1 person is going	Придёт 1 человек
 {1} people are going	Придут: {1}
@@ -3612,7 +3603,7 @@ I am the mentor	Я наставник
 You guide the others, give tasks and are in no ranking	Вы направляете других, даёте задания и не участвуете в рейтинге
 You have asked already. A mentor has to accept you.	Вы уже отправили запрос. Вас должен принять наставник.
 A mentor has to accept you first.	Сначала вас должен принять наставник.
-Ask to join	Попроситься в круг
+Ask to join	Попроситься в группу
 Your request was sent. You are in when a mentor accepts it.	Запрос отправлен. Вы вступите, когда наставник его примет.
 due tonight	до сегодняшнего вечера
 due tomorrow	до завтра
@@ -3622,13 +3613,13 @@ a note for you	заметка для вас
 Your mentor is thinking of you	Ваш наставник думает о вас
 Fewer study slots for tomorrow	Меньше слотов учёбы на завтра
 Open a room and begin	Откройте комнату и начинайте
-A cheer from your circle	Поддержка от вашего круга
-News from your circles	Новости ваших кругов
+A cheer from your group	Поддержка от вашей группы
+News from your groups	Новости ваших групп
 1 cheer	1 поддержка
 {1} cheers	Поддержали: {1}
 1 challenge	1 вызов
 {1} challenges	Вызовов: {1}
-Your circles today	Ваши круги сегодня
+Your groups today	Ваши группы сегодня
 Tomorrow is light already.	Завтра и так лёгкий день.
 take tomorrow a little easier. These slots would be free:	завтра можно сделать день полегче. Эти слоты освободятся:
 Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	Меняется только завтра. Распорядок остаётся прежним, и слот можно вернуть на вкладке «Распорядок».
@@ -3652,7 +3643,7 @@ The room is closed	Комната закрыта
 {1}nd	{1}-е
 {1}rd	{1}-е
 {1}th	{1}-е
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Без Pro вы можете быть в одном круге, а созданный вами круг вмещает 10 человек. С Pro вы можете быть в 10 кругах, а созданный вами круг вмещает 150.
+Without Pro you can be in one group, and a group you make holds 10 people. With Pro you can be in 10 groups, and a group you make holds 150.	Без Pro вы можете быть в одной группе, а созданная вами группа вмещает 10 человек. С Pro вы можете быть в 10 группах, а созданная вами группа вмещает 150.
 On plan	По плану
 Behind	Отстают
 Not started	Не начали
@@ -3663,3 +3654,174 @@ See	Открыть
 {1} days	{1} дн.
 {1} hours	{1} ч
 {1} people now, mentors too	Сейчас человек: {1}, вместе с наставниками
+Planner	Планировщик
+You are signed out of your study groups too, and stay a member.	Вы также вышли из учебных групп, но остаётесь их участником.
+A clock, your apps and your day	Часы, ваши приложения и ваш день
+A clock and your apps	Часы и ваши приложения
+Group	Группа
+Open the timer	Открыть таймер
+Start studying	Начать учёбу
+Send the code to your friends.	Отправьте код друзьям.
+Study at the same time with one timer	Учитесь в одно время с одним таймером
+When everyone has a study slot	Когда у всех есть учебный слот
+Your score, your hours and when you study	Ваш балл, ваши часы и когда вы учитесь
+Reminders and news, or leave the group	Напоминания и новости или выход из группы
+Mentor tools	Инструменты наставника
+Manage the group	Управление группой
+The code and the people who ask	Код и люди, которые просятся в группу
+Hours of study each week, everyone together	Часы учёбы за неделю, все вместе
+Everyone sees how many days are left	Все видят, сколько дней осталось
+Equal teams, ranked against each other	Равные команды в общем рейтинге
+Guides the others and is in no ranking	Направляет других и не участвует в рейтинге
+Be the first. The others see it.	Начните первым. Другие это увидят.
+Start studying counts your time by subject. The four tools under it are your own and stay on this phone. A study group is a small group of people you know: it ranks the week by everyone's daily score, and nobody can find it without its code.	«Начать учёбу» считает ваше время по предметам. Четыре инструмента ниже — только ваши и остаются на этом телефоне. Учебная группа — это небольшая группа знакомых: она составляет рейтинг недели по дневным баллам всех, и без кода её никто не найдёт.
+Study groups	Учебные группы
+Alone or with people you know	В одиночку или со знакомыми
+Your groups	Ваши группы
+Studied today	Учёба сегодня
+By subject	По предметам
+Exam countdown	Отсчёт до экзамена
+Add your exam	Добавьте экзамен
+Syllabus	Программа
+Add your topics	Добавьте темы
+{1}% done	Готово {1}%
+Nothing for today	На сегодня ничего
+Mock tests	Пробные тесты
+Add your marks	Добавьте баллы
+Latest	Последний
+Study with your friends	Учитесь с друзьями
+See who is studying now and who used the week best.	Смотрите, кто сейчас учится и кто лучше всех провёл неделю.
+Continue as	Продолжить как
+Others see your name, daily score and study hours. Never your apps, messages or location.	Другие видят ваше имя, дневной балл и часы учёбы. Но не приложения, сообщения или местоположение.
+Routine and alarms	Распорядок и будильники
+Design	Дизайн
+Easier to understand	Проще и понятнее
+Alarms on time	Будильники вовремя
+Battery use	Расход батареи
+More features	Больше функций
+Translation	Перевод
+Something is broken	Что-то не работает
+It goes only to the developer, by email. You see everything before it is sent.	Это уйдёт только разработчику по почте. Перед отправкой вы увидите всё.
+What do you like?	Что вам нравится?
+What should be better?	Что стоит улучшить?
+Your comment	Ваш комментарий
+Tell us in your own words	Расскажите своими словами
+Tick something or write a comment first.	Сначала отметьте что-нибудь или напишите комментарий.
+No email app on this phone. The address and the message were copied:	На этом телефоне нет почтового приложения. Адрес и сообщение скопированы:
+Disciple mode: no way past	Режим ученика: обойти нельзя
+You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	Блокировку можно снять, подождав 30 секунд и набрав предложение; блокировку в режиме ученика снять нельзя.
+Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	Бесплатно: одна блокировка на {1} приложения, также в режиме ученика. Pro даёт группы приложений побольше и сколько угодно блокировок.
+Groups	Группы
+Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	Учебные группы работают в «Планировщике», потому что сравнивают запланированные дни. Стиль можно сменить в Настройках.
+A strict slot or Monk mode is on. You can switch to Simple when it ends.	Идёт строгий слот или режим монаха. Когда он закончится, можно будет перейти на «Простой».
+See my result	Мой результат
+Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	Бесплатно: 1 блокировка, {1} приложения и режим ученика. Pro: группы побольше
+Disciple mode: locked apps stay shut until the slot ends	Режим ученика: заблокированные приложения закрыты до конца слота
+Monk mode: holds the whole phone, calls still work	Режим монаха: держит весь телефон, звонки работают
+After a Monk session	После сеанса монаха
+One short ad	Одна короткая реклама
+No ad	Без рекламы
+Focus modes	Режимы концентрации
+Disciple mode and Monk mode are free	Режим ученика и режим монаха бесплатны
+Study groups with friends, rooms, ranking and challenges	Учебные группы с друзьями, комнатами, рейтингом и испытаниями
+Exam countdown, syllabus, revision and mock tests	Отсчёт до экзамена, программа, повторение и пробные тесты
+Alarm when it starts	Будильник в начале
+Focus during this slot	Концентрация в этом слоте
+Same as every slot of this type	Как во всех слотах этого типа
+Only for this slot	Только для этого слота
+Not the wake-up alarm	Не будильник подъёма
+This is the wake-up alarm	Это будильник подъёма
+The wake-up alarm has to be the first alarm of the day. Turn the alarms of the slots before it off first.	Будильник подъёма должен быть первым за день. Сначала выключите будильники слотов до него.
+What you like and what should be better	Что вам нравится и что стоит улучшить
+Switch to Simple?	Перейти на «Простой»?
+Switch to Planner?	Перейти на «Планировщик»?
+Rings and asks you to start	Звонит и предлагает начать
+Vibrates and asks you to start	Вибрирует и предлагает начать
+Asks you to start, without sound	Предлагает начать без звука
+No alarm for this slot	Без будильника в этом слоте
+No strict lock	Без строгой блокировки
+Locked apps stay shut until it ends	Заблокированные приложения закрыты до конца
+Holds the whole phone, calls still work	Держит весь телефон, звонки работают
+Study time	Время учёбы
+What will you study?	Что будете учить?
+Add a subject	Добавить предмет
+No limit	Без ограничения
+For how long?	Как долго?
+Your time is added up by subject. It stays on this phone.	Время складывается по предметам. Оно остаётся на этом телефоне.
+Go on	Продолжить
+Pause	Пауза
+Less than a minute is not counted.	Меньше минуты не считается.
+No subject	Без предмета
+Time by subject	Время по предметам
+Last 30 days	Последние 30 дней
+Nothing yet. Start studying, and your time shows here.	Пока ничего. Начните учёбу, и время появится здесь.
+How many days are left?	Сколько дней осталось?
+Add your exam and its date. The days left show on the Groups tab.	Добавьте экзамен и его дату. Оставшиеся дни видны на вкладке «Группы».
+Over	Прошёл
+day left	день остался
+days left	дн. осталось
+Change the name	Изменить название
+Change the date	Изменить дату
+Name of the exam	Название экзамена
+Exam	Экзамен
+Add an exam	Добавить экзамен
+Choose the date	Выбрать дату
+Subject	Предмет
+No topics yet	Тем пока нет
+{1} of {2} topics done	Готово тем: {1} из {2}
+See how much is done	Смотрите, сколько сделано
+Add your subjects, then the topics of each one. Tick a topic when you finish it.	Добавьте предметы, затем темы каждого. Отмечайте тему, когда закончите её.
+All subjects	Все предметы
+Add the topics	Добавьте темы
+Write or paste them, one on each line. You can paste a whole syllabus.	Напишите или вставьте их, по одной в строке. Можно вставить всю программу.
+Revised 4 times	Повторено 4 раза
+To revise today	Повторить сегодня
+Next revision	Следующее повторение
+Not done	Не готово
+Add topics	Добавить темы
+One topic on each line	Одна тема в строке
+Name of the topic	Название темы
+Topic	Тема
+Name of the subject	Название предмета
+Delete this subject?	Удалить этот предмет?
+Its topics and their revisions go too. The time you studied it stays.	Его темы и повторения тоже исчезнут. Время учёбы останется.
+Nothing to revise yet	Повторять пока нечего
+Tick a topic in your syllabus. It comes back here after 1, 3, 7 and 21 days, so that you remember it.	Отметьте тему в программе. Она вернётся сюда через 1, 3, 7 и 21 день, чтобы вы её запомнили.
+All done for today	На сегодня всё готово
+The next topics are below.	Следующие темы ниже.
+Revision {1} of {2}	Повторение {1} из {2}
+Revised	Повторено
+Remind me tomorrow	Напомнить завтра
+Once a day, when a topic is due	Раз в день, когда пора повторить тему
+Time of the reminder	Время напоминания
+Open the syllabus	Открыть программу
+Watch your score grow	Смотрите, как растёт балл
+Add the marks of each mock test. The chart shows how you improve.	Добавляйте баллы каждого пробного теста. График покажет ваш прогресс.
+Best	Лучший
+Average	Средний
+Add a mock test	Добавить пробный тест
+Name of the test	Название теста
+Your marks	Ваши баллы
+Out of	Из возможных
+Type your marks and the full marks.	Введите свои баллы и максимум.
+Study timer	Таймер учёбы
+1 topic to revise	1 тема на повторение
+{1} topics to revise	Тем на повторение: {1}
+Study with your group	Учитесь со своей группой
+Shut the apps that eat your time for the hours you choose, or while an activity such as Study is on. A locked app shows when it opens again, and breaking a lock takes half a minute and a typed sentence. Free: one lock with three apps. Pro: bigger groups, and as many locks as you like.	Закрывайте приложения, которые съедают время, на выбранные часы или на время занятия, например учёбы. Заблокированное приложение показывает, когда откроется, а снять блокировку — это полминуты и набранное предложение. Бесплатно: одна блокировка на три приложения. Pro: группы побольше и сколько угодно блокировок.
+For a slot that matters. Disciple mode keeps your locked apps shut until the slot ends, with no way past. Monk mode holds the whole phone while a candle, an hourglass or a timer runs; phone calls still work. Both are free: pick one on any slot of your routine, or start Monk mode from Home.	Для важного слота. Режим ученика держит заблокированные приложения закрытыми до конца слота, обойти его нельзя. Режим монаха держит весь телефон, пока горит свеча, сыплется песок или идёт таймер; звонки работают. Оба бесплатны: выберите один в любом слоте распорядка или начните режим монаха с Главной.
+Make a study group with friends, classmates or a coaching batch. See who is studying now, join a study room, and follow the ranking of the week. You choose what others see. The exam countdown, the syllabus, revision and mock tests are for you alone.	Создайте учебную группу с друзьями, одноклассниками или курсом. Смотрите, кто сейчас учится, заходите в учебную комнату и следите за рейтингом недели. Вы решаете, что видят другие. Отсчёт до экзамена, программа, повторение и пробные тесты — только для вас.
+{1} locked apps	Заблокировано: {1}
+{1}h {2}m left	осталось {1} ч {2} мин
+Calls still work	Звонки работают
+locked apps	приложения
+stay shut	закрыты
+the whole phone	весь телефон
+is held	под замком
+Both are free	Оба бесплатны
+with breaks	с перерывами
+of the week	недели
+and mock tests	и пробные тесты
+Your time is up and your phone is open again.	Время вышло, и телефон снова открыт.
+A short ad comes first. Pro has no ads.	Сначала будет короткая реклама. В Pro рекламы нет.
+Disciple mode and Monk mode	Режим ученика и режим монаха

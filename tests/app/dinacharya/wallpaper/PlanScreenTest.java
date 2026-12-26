@@ -69,7 +69,7 @@ public class PlanScreenTest {
 
         // ---- the Free and Pro table
         List<PlanTable.Group> groups = PlanTable.groups();
-        ok("seven groups", groups.size() == 7);
+        ok("nine groups", groups.size() == 9);
         boolean words = true, rowsOk = true;
         for (PlanTable.Group g : groups) {
             if (g.name.isEmpty() || g.summary.isEmpty() || g.rows.isEmpty()) words = false;
@@ -90,10 +90,10 @@ public class PlanScreenTest {
         ok("goals are Pro", goalsPro && goals.rows.size() == 3);
         ok("the pause row says the same number the rules allow", pause.rows.get(0).free.equals(DayPass.appCount(FocusRules.FREE_APPS))
                 && FocusRules.FREE_APPS == 1 && pause.rows.get(0).free.equals("1 app"));
-        ok("the lock rows say the same numbers the rules allow", lock.rows.get(0).free.equals("1 lock") && lock.rows.get(1).free.equals("1 app")
-                && LockRules.FREE_GROUPS == 1 && LockRules.FREE_GROUP_APPS == 1);
-        ok("strict, daily limit and playful are not free", !pause.rows.get(1).inFree() && !pause.rows.get(2).inFree() && !pause.rows.get(3).inFree()
-                && !lock.rows.get(2).inFree());
+        ok("the lock rows say the same numbers the rules allow", lock.rows.get(0).free.equals("1 lock") && lock.rows.get(1).free.equals("3 apps")
+                && LockRules.FREE_GROUPS == 1 && LockRules.FREE_GROUP_APPS == 3);
+        ok("strict pauses, daily limits and playful pauses are not free; the focus modes are", !pause.rows.get(1).inFree() && !pause.rows.get(2).inFree() && !pause.rows.get(3).inFree()
+                && groups.get(6).rows.get(0).same() && groups.get(6).rows.get(1).same());
         ok("a row is the same in both plans only when it says so", perf.rows.get(0).same() && !pause.rows.get(0).same());
         int[] c = PlanTable.counts();
         ok("Free has fewer than Pro", c[0] > 0 && c[0] < c[1]);

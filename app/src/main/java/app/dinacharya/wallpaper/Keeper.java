@@ -43,6 +43,7 @@ final class Keeper {
         step(c, "backup job", () -> DriveJob.schedule(c));   // Force stop cancels it too; setting it again changes nothing when it is there
         step(c, "day close", () -> DayCloser.schedule(c));
         step(c, "pass timer", () -> PassSettle.schedule(c));
+        step(c, "study", () -> StudyStore.ensure(c));
         step(c, "health job", () -> HealthJob.schedule(c));
         AlarmScheduler.noteChecked(c);
     }

@@ -89,6 +89,17 @@ final class Ads {
         }
     }
 
+    /** Starts the ads library without asking anything: only when an earlier answer allows ads. */
+    void resume(Activity a) {
+        if (ready || initializing || !wanted(a)) return;
+        try {
+            if (consent == null) consent = UserMessagingPlatform.getConsentInformation(a);
+            begin(a);
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "ads resume", e);
+        }
+    }
+
     /** The consent check could not reach Google: try the whole start again a little later (up to three times). */
     private void retryLater(final java.lang.ref.WeakReference<Activity> host) {
         if (ready || retries >= 3) return;

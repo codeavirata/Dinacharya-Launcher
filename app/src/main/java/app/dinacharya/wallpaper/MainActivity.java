@@ -38,7 +38,7 @@ public class MainActivity extends LangActivity {
     static final int TAB_HOME = 0, TAB_ROUTINE = 1, TAB_CIRCLE = 2, TAB_INSIGHTS = 3, TAB_BACKUP = 4, TAB_SETTINGS = 5;
     /** How the app is used (see {@link AppMode}): Simple has no Routine and no Insights tab. Read when the screen is made; a switch remakes it. */
     private int appMode = AppMode.ROUTINE;
-    private static final String[] TAB_NAMES = {"Home", "Routine", "Circle", "Insights", "Backup", "Settings"};
+    private static final String[] TAB_NAMES = {"Home", "Routine", "Groups", "Insights", "Backup", "Settings"};
     private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.PEOPLE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
     static final int REQ_GOOGLE = 81;
     /** An extra other screens can send to open a page: "pro" opens the Dinacharya Pro page, "ready" shows the end-of-setup message. */
@@ -242,7 +242,7 @@ public class MainActivity extends LangActivity {
         if (open.startsWith("circle")) {   // a circle's link, with its code after the slash
             go(TAB_CIRCLE);
             if (tab == TAB_CIRCLE) ((CirclePage) pages[TAB_CIRCLE]).offer(CircleClient.code(open));
-            else new DBuilder(this).setTitle("Circle").setMessage("Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
+            else new DBuilder(this).setTitle("Study groups").setMessage("Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
         } else if ("pro".equals(open)) openPro();
         else if ("alarms".equals(open)) {
             go(TAB_SETTINGS);
@@ -738,7 +738,7 @@ public class MainActivity extends LangActivity {
 
     /** For Circle: only who the person is. The token this gives cannot open the backup, so it is safe to show to the server. */
     void signInToCircle(PickerAuth.Callback cb) {
-        signIn(PickerAuth.whoOnly(), cb);
+        signIn(PickerAuth.whoOnly(this), cb);
     }
 
     private void signIn(com.google.android.gms.auth.api.identity.AuthorizationRequest what, PickerAuth.Callback cb) {
@@ -795,7 +795,7 @@ public class MainActivity extends LangActivity {
                 held = true;   // when in doubt, it waits
             }
             if (held) {
-                toastText("A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.");
+                toastText("A strict slot or Monk mode is on. You can switch to Simple when it ends.");
                 return false;
             }
         }
@@ -917,8 +917,12 @@ public class MainActivity extends LangActivity {
             item.addView(pill, new LinearLayout.LayoutParams(dp(sun ? 48 : Kit.clean() ? 60 : 64), dp(sun ? 34 : 32)));
             TextView label = Ui.label(this, TAB_NAMES[i], 12, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
-            label.setSingleLine(true);
-            item.addView(label, Ui.wrap(this, Kit.sunrise() ? 2 : 4));
+            label.setMaxLines(1);
+            label.setPadding(dp(1), 0, dp(1), 0);
+            label.setAutoSizeTextTypeUniformWithConfiguration(7, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);   // a long name gets smaller letters and never reaches the next one
+            LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(19 * Math.max(1, Math.min(1.5f, getResources().getConfiguration().fontScale))));
+            ll.topMargin = dp(Kit.sunrise() ? 1 : 3);
+            item.addView(label, ll);
             item.setOnClickListener(v -> go(t));
             if (!AppMode.shows(appMode, i)) item.setVisibility(View.GONE);   // Simple: no Routine, no Insights (the others share the bar)
             tabIcons[i] = g;

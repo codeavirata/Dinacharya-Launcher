@@ -1,17 +1,15 @@
 package app.dinacharya.wallpaper;
 
 /**
- * When the Home tab asks, once in a while, for a rating on Google Play. It asks only after the app has been in use for a while (on
- * {@link #MIN_DAYS_USED} different days, the first of them at least {@link #MIN_AGE_DAYS} days ago), never twice in {@link #SNOOZE_DAYS}
- * days, and stops for good once the person rates, or has said "Not now" {@link #MAX_LATER} times. The card asks nothing about how the
- * person likes the app (Google Play's rules): it only offers the way to Google Play. Days are counted as epoch days. Uses no Android
- * classes.
+ * When the app asks Google Play for its rating card. It asks only after the app has been in use for a while (on {@link #MIN_DAYS_USED}
+ * different days, the first of them at least {@link #MIN_AGE_DAYS} days ago), never twice in {@link #SNOOZE_DAYS} days, and stops for good once
+ * the person opened the app's page on Google Play from here. The card is Google's own: it does not show it to someone who has reviewed the
+ * app, nor too often. The app says nothing before or after it (Google Play's rules). Days are counted as epoch days. Uses no Android classes.
  */
 public final class RatePrompt {
-    public static final int MIN_DAYS_USED = 5;
-    public static final int MIN_AGE_DAYS = 7;
-    public static final int SNOOZE_DAYS = 14;
-    public static final int MAX_LATER = 2;
+    public static final int MIN_DAYS_USED = 3;
+    public static final int MIN_AGE_DAYS = 4;
+    public static final int SNOOZE_DAYS = 5;
 
     private static final String MAGIC = "DINARATE1";
 
@@ -22,7 +20,7 @@ public final class RatePrompt {
     int daysUsed;
     /** The card does not come back before this day (epoch day + 1; 0: no wait). */
     long snoozeUntil;
-    /** How many times the person said "Not now". */
+    /** How many times Google's card was asked for. */
     int laters;
     /** Rated, or asked enough: the card never comes back. */
     boolean done;
@@ -43,11 +41,10 @@ public final class RatePrompt {
         return !done && firstDay != 0 && daysUsed >= MIN_DAYS_USED && d - firstDay >= MIN_AGE_DAYS && d >= snoozeUntil;
     }
 
-    /** "Not now": the card goes away for a while, or for good after the last time. */
-    public void later(long today) {
+    /** Google's card was asked for: not again for a while. Whether it was shown, or used, Google does not say. */
+    public void asked(long today) {
         laters++;
-        if (laters >= MAX_LATER) done = true;
-        else snoozeUntil = today + 1 + SNOOZE_DAYS;
+        snoozeUntil = today + 1 + SNOOZE_DAYS;
     }
 
     /** The person went to Google Play (from the card or from Settings): the card does not come back. */
