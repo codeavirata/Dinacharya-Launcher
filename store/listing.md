@@ -97,12 +97,12 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
 ## "What's new" (max 500)
 
-    • Study tools: a timer by subject, exam countdown, syllabus, revision reminders and mock test scores
-    • Circle is now Study groups, with a new and simpler design
-    • Disciple mode and Monk mode are free, and you can lock 3 apps
-    • Routine: clear choices for the alarm and focus of each slot, and a red line for the time now
+    • Study tools: timer by subject, exam countdown, syllabus tracker, revision reminders and mock test scores
+    • Study groups: study with friends, see who is studying now and follow the weekly ranking
+    • Disciple mode and Monk mode are now free, and you can lock 3 apps
+    • Clearer alarm and focus choices for each slot, and a red line for the current time
     • Two styles: Planner and Simple
-    • One sign-in for backup and groups
+    • One Google sign-in for backup and groups
     • Send feedback from Settings
 
 ## Contact details (Play Console asks for these)
