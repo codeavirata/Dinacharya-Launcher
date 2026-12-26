@@ -42,30 +42,25 @@ topics() { adb shell cat $D/shared_prefs/dinacharya.xml | tr -d '\n' | sed 's/&#
 net() { adb shell settings put global airplane_mode_on 0; adb shell svc wifi enable; adb shell svc data enable; sleep 6; }
 
 L="<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" />$T"
+bring() { up 300; up 300; up 300; }
 fresh "$L$S"; sign; adb shell "date 112712002026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1
-tab $G; sleep 3; shot g1 0; up 700; shot g2 0; up 500; shot g3 0
-for x in syllabus revise exams tests time timer; do st $x; shot s_$x 0; done
-st subject --es subject Polity; shot s_subject 0
-co $CD; shot d1 0; co $CD 4 2; shot d2 0; up 500; shot d3 0; tapon "More" 2; shot d_menu 0; adb shell input keyevent 4
-more $CD manage; shot d_man 0; up 500; shot d_man2 0
+tab $G; sleep 3; shot g1 0; up 700; shot g2 0; bring; shot g3 0
+for x in exams tests; do st $x; shot s_$x 0; done; tapon "Add a mock test" 3; tapon "Save" 1; shot s_testdlg 0; adb shell input keyevent 4; adb shell input keyevent 4; sleep 1
+st timer --es choose History; tapon "Start studying" 4; tapon "Allow" 2; shot s_run 0; tapon "Pause" 2; shot s_pause 0; tab $G; shot g_run 0; st timer; tapon "Finish" 2
+co $CA 5; shot a1 0; up 600; shot a2 0; co $CA 4 1; shot a_rank 0; co $CB 5; shot b1 0; co $CB 4 2; shot b2 0; co $CC 4 2; shot c2 0; up 900; shot c3 0
+for x in join share mine rooms notices common live; do more $CC $x; shot p_$x 0; done; more $CC person --es person $KABIR; shot p_person 0
 bad "pages"
-# ---- the syllabus, from nothing
-fresh "$L"; st syllabus; shot n_syl 0; tapon "Add a subject" 3; shot n_dlg 0; tapon "Add" 1; adb shell input text "Geography"; sleep 1; shot n_dlg2 0; adb shell input keyevent 66; sleep 3; shot n_many 0
-adb shell input text "1.%sClimate"; adb shell input keyevent 66; adb shell input text "2.%sRivers"; adb shell input keyevent 66; adb shell input text "Soils"; sleep 1; shot n_many2 0
-adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 3; adb shell settings put system user_rotation 0; sleep 3; shot n_turn 0
-tapon "Add 3 topics" 3; shot n_sub 0; topics | sed 's/^/@@NOTE A /'
-tapon "Add a topic" 2; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do adb shell input text "Topic%s$i"; adb shell input keyevent 66; sleep 1; done; shot n_quick 0; adb shell input text "topic%s3"; adb shell input keyevent 66; sleep 1; shot n_twice 0
-adb shell input keyevent 3; sleep 2; st subject --es subject Geography; say "topics after 12 quick ones: $(topics | grep -c '^T') (15)"
-adb shell input text x 2>/dev/null; tapon "Climate" 2; shot n_done 0; topics | grep Climate | sed 's/^/@@NOTE B /'
+# ---- a syllabus: pasted, typed fast, in a page that was drawn before the timer changed the data
+fresh "$L"; st syllabus; tapon "Add a subject" 3; adb shell input text "Geography"; sleep 1; adb shell input keyevent 66; sleep 3; adb shell input text "Climate,%sRivers,%sSoils%s(Black,%sRed)"; sleep 1; shot n_line 0; tapon "Add 3 topics" 3
+tapon "Add a topic" 2; for i in $(seq 1 25); do adb shell input text "Topic%s$i"; adb shell input keyevent 66; done; sleep 3; shot n_quick 0; adb shell input text "topic%s3"; adb shell input keyevent 66; sleep 1; shot n_twice 0
+adb shell cat $D/shared_prefs/dinacharya.xml > z.xml; say "topics saved: $(grep -o '&#10;T	' z.xml | wc -l) of 28 $(grep -c 'T	' z.xml)"
 bad "syllabus"
 # ---- what an owner does
-fresh "$L$S"; sign; co $CD 5 2; tapon "Manage the group" 4; tapon "Name of the group" 3; shot o_name 0; adb shell input text "%s2027"; adb shell input keyevent 66; sleep 4; shot o_name2 0
-up 900; tapon "Delete the group" 3; shot o_del 0; adb shell input text "wrong"; tapon "Delete the group" 2; shot o_del2 0; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
-co $CD 4 2; up 600; dump; adb shell input tap $(python3 tt/ui.py "Vikram"); sleep 4; shot o_per 0; up 1200; shot o_per2 0; tapon "Remove from the group" 3; shot o_rem 0; tapon "Remove" 4; shot o_rem2 0
+fresh "$L$S"; sign; more $CD manage; bring; shot o_foot 0; tapon "Delete the group" 3; shot o_del 0; adb shell input text "wrong"; dump; adb shell input tap $(python3 tt/ui.py "Delete the group" last); sleep 2; shot o_del2 0; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
+co $CD 4 2; up 600; dump; adb shell input tap $(python3 tt/ui.py "Vikram"); sleep 4; bring; shot o_per 0; tapon "Remove from the group" 3; shot o_rem 0; dump; adb shell input tap $(python3 tt/ui.py "Remove" last); sleep 4; shot o_rem2 0
 more $CD gone; shot o_gone 0; tapon "Let back in" 4; shot o_gone2 0
-more $CD manage; tapon "Hand over" 3; shot o_hand 0; tapon "Kabir" 3; shot o_hand2 0; adb shell input keyevent 4; sleep 1
-more $CD rooms; tapon "Open a room" 3; shot o_room 0; adb shell input keyevent 4; sleep 1
-more $CD share; tapon "x" 0; dump; shot o_share 0
-more $CD manage; up 900; tapon "Delete the group" 3; adb shell input text "RAS%sMains%scircle%s2027"; sleep 1; dump; adb shell input tap $(python3 tt/ui.py "Delete the group" last); sleep 5; shot o_gone3 0
+more $CD manage; tapon "Hand over" 3; tapon "Kabir" 3; shot o_hand 0; adb shell input keyevent 4; sleep 1
+more $CD share; tapon "Daily score" 0; adb shell input tap 960 $(python3 tt/ui.py "Daily score" | cut -d' ' -f2); adb shell input tap 960 $(python3 tt/ui.py "Study hours" | cut -d' ' -f2); sleep 5; shot o_share 0
+more $CD manage; bring; tapon "Delete the group" 3; adb shell input text "RAS%sMains%scircle"; sleep 1; dump; adb shell input tap $(python3 tt/ui.py "Delete the group" last); sleep 6; shot o_end 0
 bad "owner"; say "server: $(grep -oE ' [0-9]{3} *$' /tmp/circled.log | sort | uniq -c | tr '\n' ' ')"; grep -vE " 200 *$" /tmp/circled.log | sort | uniq -c | sort -rn | head -15 | sed 's/^/@@NOTE srv /'
 exit 0
