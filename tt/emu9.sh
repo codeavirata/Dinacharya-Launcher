@@ -22,7 +22,7 @@ adb logcat -b all -c
 
 adb install out/new.apk | tail -1
 fresh() { adb shell am force-stop $P; adb shell pm clear $P >/dev/null; put dinacharya "$base$1"; pro; allow; }
-open() { adb shell am start -n $P/$C.MainActivity --es open $1 >/dev/null 2>&1; sleep ${2:-5}; }
+open() { adb shell am start -n $P/$C.MainActivity --es open $1 >/dev/null 2>&1; sleep ${2:-5}; for q in 1 2 3; do case "$(top)" in $P/*) break;; *) adb shell input keyevent 4; sleep 2;; esac; done; }
 tapon() { dump; q=$(python3 tt/ui.py "$1" 2>/dev/null) && adb shell input tap $q || say "no $1"; sleep ${2:-2}; }
 up() { adb shell input swipe 540 1700 540 ${1:-700} 400; sleep 1.5; }
 D2='<int name="look_design" value="1" /><int name="look_mode" value="2" /><boolean name="alarms_worked_once" value="true" />'
