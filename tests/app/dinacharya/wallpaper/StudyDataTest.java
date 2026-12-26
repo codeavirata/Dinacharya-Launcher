@@ -21,6 +21,15 @@ public final class StudyDataTest {
         StudyData.Subject p = s.addSubject(" Polity ");
         ok("a subject once, whatever its capitals", s.addSubject("POLITY") == p && s.subjects.size() == 1 && s.addSubject("  ") == null);
         ok("topics from lines, each once", StudyData.addTopics(p, "Preamble\nRights\n\nrights\nParliament") == 3 && StudyData.addTopics(p, "Courts, Rights") == 1 && p.topics.size() == 4);
+        ok("numbers and bullets in front are not part of a topic", StudyData.topicsIn("1. Preamble\n2) Rights (Part III)\n - Duties\n\u2022 Parliament\niv. Judiciary\na) Panchayats\n3.2 Emergency,").toString()
+                .equals("[Preamble, Rights (Part III), Duties, Parliament, Judiciary, Panchayats, 3.2 Emergency]"));
+        ok("one pasted line is a list, brackets stay together", StudyData.topicsIn("Indus Valley, Vedic Age (Early, Later), Mauryas").toString().equals("[Indus Valley, Vedic Age (Early, Later), Mauryas]"));
+        ok("a comma in a line of many stays", StudyData.topicsIn("Climate, soil and crops\nRivers").size() == 2);
+        String longLine = "Making of the Constitution; Preamble; Fundamental Rights; Directive Principles; Fundamental Duties; Union Executive; Parliament; Supreme Court";
+        ok("a long line among others is divided too", StudyData.topicsIn("Unit 1\n" + longLine).size() == 9);
+        ok("nothing gives nothing", StudyData.topicsIn(null).isEmpty() && StudyData.topicsIn(" \n , ;\n").isEmpty());
+        ok("a year or a word in front stays", StudyData.topicsIn("1857 revolt\nA new age\nI and II world wars").toString().equals("[1857 revolt, A new age, I and II world wars]"));
+        ok("only what is new", StudyData.fresh(p, StudyData.topicsIn("RIGHTS\nNew one")).toString().equals("[New one]"));
         StudyData.Topic t = p.topics.get(0);
         StudyData.done(t, true, d);
         ok("finished: the first revision is tomorrow", s.due(d).isEmpty() && s.due(d + 1).size() == 1 && s.nextDue(d) == d + 1);
@@ -63,6 +72,9 @@ public final class StudyDataTest {
         ok("and count 50", s.minutes(d + 1, d + 1) == 50 && s.goal == 0);
         ok("subjects to choose from", s.names().size() == 2 && s.names().get(0).equals("Polity") && s.names().get(1).equals("History"));
 
+        s.addTime(d - 1, "History", 10);
+        s.addTime(d - 2, "History", 10);
+        ok("days in a row", s.streak(d) == 4 - (s.minutes(d + 1, d + 1) > 0 ? 1 : 0) && s.streak(d + 1) == 4 && s.streak(d + 2) == 4 && s.streak(d + 3) == 0);
         s.rename(p, "Indian Polity");
         ok("a new name keeps the time", s.names().get(0).equals("Indian Polity") && s.names().size() == 2 && s.minutes(d, d) == 265);
 

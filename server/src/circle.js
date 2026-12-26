@@ -5,7 +5,7 @@
 //
 // Every SQL text here is a fixed string with ? for each value (test/injection.test.mjs checks this file too).
 
-import { more, seen, ties, front, forYou, extra, role, setRole, goAway, ahead, forgetAll, tidyMore, daysMore, stale } from './circlemore.js';
+import { more, seen, ties, front, forYou, extra, role, setRole, goAway, disband, ahead, forgetAll, tidyMore, daysMore, stale } from './circlemore.js';
 
 export const FREE_MEMBERS = 10, PRO_MEMBERS = 150, FREE_CIRCLES = 1, PRO_CIRCLES = 10;
 export const KEEP_DAYS = 21;                    // daily numbers older than this are deleted
@@ -345,7 +345,7 @@ export async function circle(path, b, req, env, now) {
     if (!(await one(db.prepare('SELECT 1 AS x FROM live_share WHERE person = ? LIMIT 1').bind(me.id)))) await db.prepare('DELETE FROM live WHERE person = ?').bind(me.id).run();
     await tidyMore(x);
   };
-  if (path === 'share' || path === 'leave' || path === 'remove' || path === 'newcode' || path === 'rename' || path === 'report' || path === 'session') {
+  if (path === 'share' || path === 'leave' || path === 'remove' || path === 'newcode' || path === 'rename' || path === 'report' || path === 'session' || path === 'disband' || path === 'handover' || path === 'gone' || path === 'letback') {
     const c = await mine();
     if (!c) return bad(GONE, 404, { gone: true });
     const owner = c.owner === me.id;
@@ -393,6 +393,25 @@ export async function circle(path, b, req, env, now) {
       if (typeof b.person !== 'string' || b.person === me.id) return bad('bad request');
       await db.prepare('INSERT OR IGNORE INTO removed (circle, person) SELECT circle, person FROM members WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
       await goAway(x, b.person, c.id);
+      return json({ ok: true });
+    }
+    if (path === 'disband') {   // the name is typed again in the app; here it has to be the right one, so a slip cannot delete a circle
+      if (cleanName(b.name, 40) !== c.name) return bad('The name is not the same.');
+      await disband(x, c.id);
+      await tidy();
+      return json({ ok: true });
+    }
+    if (path === 'handover') {
+      if (typeof b.person !== 'string' || b.person === me.id) return bad('bad request');
+      if (!(await one(db.prepare('SELECT 1 AS x FROM members WHERE circle = ? AND person = ?').bind(c.id, b.person)))) return bad('This person is not in the circle any more.');
+      await db.prepare('UPDATE circles SET owner = ? WHERE id = ? AND owner = ?').bind(b.person, c.id, me.id).run();
+      await stale(db, c.id);
+      return json({ ok: true });
+    }
+    if (path === 'gone') return json({ ok: true, people: await all(db.prepare('SELECT p.id, p.name FROM removed r JOIN people p ON p.id = r.person WHERE r.circle = ? ORDER BY p.name LIMIT 200').bind(c.id)) });
+    if (path === 'letback') {   // they can come in again with the code; nobody is put back without wanting to
+      if (typeof b.person !== 'string') return bad('bad request');
+      await db.prepare('DELETE FROM removed WHERE circle = ? AND person = ?').bind(c.id, b.person).run();
       return json({ ok: true });
     }
     if (path === 'rename') {
