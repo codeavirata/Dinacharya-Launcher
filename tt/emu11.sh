@@ -49,11 +49,8 @@ fresh "$L$S"; sign; adb shell "date 112712002026.00"; adb shell am broadcast -a 
 fresh "$L"; st syllabus; tapon "Add a subject" 3; adb shell input text "Geography"; sleep 1; adb shell input keyevent 66; sleep 3; for w in Climate Rivers Soils; do adb shell input text $w; adb shell input keyevent 66; done; tapon "Add 3 topics" 3
 tapon "Add a topic" 2; for i in $(seq 1 25); do adb shell input text "Topic%s$i"; adb shell input keyevent 66; done; sleep 3; adb shell cat $D/shared_prefs/dinacharya.xml > z.xml; say "topics saved: $(grep -oE 'Topic [0-9]+' z.xml | sort -u | wc -l) of 25, $(grep -oE 'Climate|Rivers|Soils' z.xml | sort -u | wc -l) of 3"
 adb shell input keyevent 4; sleep 1; adb shell input swipe 540 700 540 1900 200; adb shell input swipe 540 700 540 1900 200; adb shell input swipe 540 700 540 1900 200; sleep 1; shot n_all 0
-fresh "$L$S"; sign; co $CD 5 2; up 600; dump; adb shell input tap 1005 $(python3 tt/ui.py "Kabir" | cut -d' ' -f2); sleep 2; shot o_menu 0; tapon "Make a mentor" 5; shot o_role 0
-stop; co $CD 5 2; up 600; dump; adb shell input tap 1005 $(python3 tt/ui.py "Nisha" | cut -d' ' -f2); sleep 2; tapon "Mark as a friend" 5; shot o_role2 0
-stop; co $CB 4; tapon "Notices" 3; tapon "Write a notice" 3; tapon "Send" 2; shot o_note 0; adb shell input text "Test%son%sSunday"; tapon "Send" 4; shot o_note2 0
-stop; more $CB manage; tapon "Hand over" 3; shot o_pick 0; tapon "Anita" 3; tapon "Hand over" 5; shot o_new 0; stop; co $CB 5 2; shot o_new2 0; more $CB manage; bring; shot o_member 0; tapon "Leave the group" 3; shot o_leave 0
-stop; more $CD manage; bring; tapon "Leave the group" 3; shot o_leave2 0
+fresh "$L$S"; sign; co $CD 5 2; up 600; dump; adb shell input tap 937 $(python3 tt/ui.py "Kabir" | cut -d' ' -f2); sleep 2; shot o_menu 0; tapon "Make a mentor" 5; shot o_role 0
+stop; co $CD 5 2; up 600; dump; adb shell input tap 937 $(python3 tt/ui.py "Nisha" | cut -d' ' -f2); sleep 2; tapon "Mark as a friend" 5; shot o_role2 0
 bad "owner"; grep -oE "circle/[a-z]+ [0-9]+" /tmp/circled.log | sort | uniq -c | sed 's/^/@@NOTE did /'; grep -vE " 200 *$" /tmp/circled.log | sort | uniq -c | sort -rn | head -15 | sed 's/^/@@NOTE srv /'
-put language '<string name="lang">ta</string>'; stop; tab $G; shot ta_g 0; co $CA 5 2; shot ta_grp 0; put language '<string name="lang">ru</string>'; stop; tab $G; shot ru_g 0; bad "lang"
+put language '<string name="lang">ta</string>'; stop; tab $G; shot ta_g 0; co $CA 5 2; shot ta_grp 0; fresh "$L$S"; sign; put language '<string name="lang">ar</string>'; stop; tab $G; shot ar_g 0; bad "lang"
 exit 0
