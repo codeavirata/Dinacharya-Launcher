@@ -107,6 +107,21 @@ final class CircleKit {
         t.setVisibility(View.GONE);
         t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         sheet.addView(t, Ui.wide(a, 8));
+        android.text.TextWatcher typing = new android.text.TextWatcher() {   // it goes as soon as something is typed
+            @Override
+            public void beforeTextChanged(CharSequence s, int x, int y, int z) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int x, int y, int z) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                t.setVisibility(View.GONE);
+            }
+        };
+        for (int i = 0; i < sheet.getChildCount(); i++) if (sheet.getChildAt(i) instanceof EditText) ((EditText) sheet.getChildAt(i)).addTextChangedListener(typing);
         return t;
     }
 
@@ -385,7 +400,7 @@ final class CircleKit {
     static LinearLayout item(Activity a, LinearLayout into, View mark, String title, String sub, View end) {
         if (into.getChildCount() > 0 && Boolean.TRUE.equals(into.getChildAt(into.getChildCount() - 1).getTag())) {
             LinearLayout.LayoutParams line = new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(a, 1)));
-            line.setMarginStart(Ui.dp(a, mark == null ? 0 : 54));   // under the words, not under the picture
+            line.setMarginStart(Ui.dp(a, mark == null ? 0 : mark instanceof Kit.Dot ? 42 : 54));   // under the words, not under the picture
             into.addView(Ui.rule(a), line);
         }
         LinearLayout r = Kit.line(a);

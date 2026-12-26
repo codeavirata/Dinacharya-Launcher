@@ -1077,17 +1077,7 @@ public class CircleMoreActivity extends CircleScreen {
                 draw();
             }), plain());
         }
-        if (open.owner) {
-            LinearLayout c = CircleKit.card(this, box, asks.isEmpty() ? 8 : 16);
-            c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), Ui.dp(this, 8));
-            c.addView(CircleKit.head(this, "Rules", null), plain());
-            LinearLayout l = Kit.column(this);
-            c.addView(l, plain());
-            CircleKit.toggle(this, l, "Ask me first", "A mentor or you accept each new person", open.data.yes("ask"), on -> change(this::reread, this::draw, "rules", "ask", on));
-            CircleKit.toggle(this, l, "Members may invite", "They see the code and can share it", open.data.yes("invite"), on -> change(this::reread, this::draw, "rules", "invite", on));
-            CircleKit.item(this, l, null, Lang.tr("Size limit"), Lang.tr(open.people.size() + open.mentors.size() + " people now, mentors too"), CircleKit.small(this, String.valueOf(open.data.num("size")), v -> size()));
-        }
-        LinearLayout c = CircleKit.card(this, box, 16);
+        LinearLayout c = CircleKit.card(this, box, asks.isEmpty() ? 8 : 16);
         c.addView(CircleKit.head(this, "Code", null), plain());
         final String code = open.data.str("code");
         String until = open.data.str("until");
@@ -1104,6 +1094,13 @@ public class CircleMoreActivity extends CircleScreen {
         c.addView(r, Ui.wide(this, 6));
         c.addView(Kit.answer(this, true, Glyph.SHARE, "Share", v -> CircleActivity.send(this, code)), Ui.wide(this, 14));
         CircleKit.foot(this, box, "A new code stops the old one and its links. People you removed cannot come back with it.");
+        if (open.owner) {
+            CircleKit.section(this, box, "Rules", null, 24);
+            LinearLayout l = CircleKit.list(this, box, 8);
+            CircleKit.toggle(this, l, "Ask me first", "A mentor or you accept each new person", open.data.yes("ask"), on -> change(this::reread, this::draw, "rules", "ask", on));
+            CircleKit.toggle(this, l, "Members may invite", "They see the code and can share it", open.data.yes("invite"), on -> change(this::reread, this::draw, "rules", "invite", on));
+            CircleKit.item(this, l, null, Lang.tr("Size limit"), Lang.tr(open.people.size() + open.mentors.size() + " people now, mentors too"), CircleKit.small(this, String.valueOf(open.data.num("size")), v -> size()));
+        }
     }
 
     private void size() {
@@ -1118,10 +1115,8 @@ public class CircleMoreActivity extends CircleScreen {
     private void mine() {
         box.removeAllViews();
         String see = open.data.str("see");
-        LinearLayout a = CircleKit.card(this, box, 8);
-        a.setPadding(a.getPaddingLeft(), a.getPaddingTop(), a.getPaddingRight(), Ui.dp(this, 8));
-        a.addView(CircleKit.head(this, "Who sees me studying", null), plain());
-        LinearLayout l = Kit.column(this);
+        CircleKit.section(this, box, "Who sees me studying", null, 8);
+        LinearLayout a = CircleKit.list(this, box, 8), l = Kit.column(this);
         a.addView(l, plain());
         CircleKit.choice(this, l, "My team and friends", "Best for a big group. Friends are the people you marked.", see.equals("team"), () -> see("team"));
         CircleKit.choice(this, l, "Everyone", "All members of this group", see.equals("all"), () -> see("all"));
@@ -1129,19 +1124,16 @@ public class CircleMoreActivity extends CircleScreen {
         if (!open.data.yes("shareLive")) a.addView(Ui.label(this, "Studying now is switched off for this group under What I share.", 13, Ui.AMBER, false), Ui.wide(this, 4));
 
         final int level = CircleAlerts.level(this, id);
-        LinearLayout b = CircleKit.card(this, box, 16);
-        b.setPadding(b.getPaddingLeft(), b.getPaddingTop(), b.getPaddingRight(), Ui.dp(this, 8));
-        b.addView(CircleKit.head(this, "Alerts", null), plain());
-        LinearLayout m = Kit.column(this);
-        b.addView(m, plain());
+        CircleKit.section(this, box, "Alerts", null, 24);
+        LinearLayout m = CircleKit.list(this, box, 8);
         CircleKit.choice(this, m, "Important only", "Notices, tasks, notes and rooms I joined", level == CircleAlerts.IMPORTANT, () -> level(CircleAlerts.IMPORTANT));
         CircleKit.choice(this, m, "Everything", "Also cheers and challenges", level == CircleAlerts.ALL, () -> level(CircleAlerts.ALL));
         CircleKit.choice(this, m, "Nothing", "I look in the app myself", level == CircleAlerts.NONE, () -> level(CircleAlerts.NONE));
 
-        LinearLayout c = CircleKit.card(this, box, 16);
-        c.setPadding(c.getPaddingLeft(), Ui.dp(this, 4), c.getPaddingRight(), Ui.dp(this, 4));
-        CircleKit.toggle(this, c, "One summary a day", "At 9 in the evening, for everything else. For all your groups.", CircleAlerts.summary(this), on -> CircleAlerts.setSummary(this, on));
-        CircleKit.toggle(this, c, "Quiet while I study", "Everything waits until the slot ends. For all your groups.", CircleAlerts.quiet(this), on -> CircleAlerts.setQuiet(this, on));
+        CircleKit.section(this, box, "For all your groups", null, 24);
+        LinearLayout c = CircleKit.list(this, box, 8);
+        CircleKit.toggle(this, c, "One summary a day", "At 9 in the evening, for everything else", CircleAlerts.summary(this), on -> CircleAlerts.setSummary(this, on));
+        CircleKit.toggle(this, c, "Quiet while I study", "Everything waits until the slot ends", CircleAlerts.quiet(this), on -> CircleAlerts.setQuiet(this, on));
         box.addView(Kit.answer(this, false, -1, "What I share", v -> go("share")), Ui.wide(this, 16));
     }
 
@@ -1160,11 +1152,8 @@ public class CircleMoreActivity extends CircleScreen {
     private void share() {
         box.removeAllViews();
         final boolean score = open.data.yes("shareScore"), hours = open.data.yes("shareHours"), paused = open.data.yes("paused"), live = open.data.yes("shareLive"), plan = open.data.yes("sharePlan"), slots = open.data.yes("shareSlots");
-        LinearLayout c = CircleKit.card(this, box, 8);
-        c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), Ui.dp(this, 8));
-        c.addView(CircleKit.head(this, "With everyone here", null), plain());
-        LinearLayout l = Kit.column(this);
-        c.addView(l, plain());
+        CircleKit.section(this, box, "With everyone here", null, 8);
+        LinearLayout l = CircleKit.list(this, box, 8);
         CircleKit.toggle(this, l, "Daily score", "Used for the ranking, with plan and focus", score, on -> set("score", on));
         CircleKit.toggle(this, l, "Study hours", "Counts towards our goal", hours, on -> set("hours", on));
         CircleKit.toggle(this, l, "Studying now", "Shows you in the ring while you study live", live, on -> {
@@ -1172,16 +1161,12 @@ public class CircleMoreActivity extends CircleScreen {
             set("live", on);
         });
         CircleKit.toggle(this, l, "When I study", "Only the hours, to find a common time, and when your day begins", plan, on -> set("plan", on));
-        LinearLayout m = CircleKit.card(this, box, 16);
-        m.setPadding(m.getPaddingLeft(), m.getPaddingTop(), m.getPaddingRight(), Ui.dp(this, 8));
         String name = open.mentors.size() == 1 ? open.mentors.get(0).name : "";
-        m.addView(CircleKit.own(this, name.isEmpty() ? Lang.tr("With the mentors only") : Lang.tr("Only with") + " " + name, 16, Ui.INK, true), plain());
-        LinearLayout n = Kit.column(this);
-        m.addView(n, plain());
+        CircleKit.section(this, box, name.isEmpty() ? Lang.tr("With the mentors only") : Lang.tr("Only with") + " " + name, null, 24);
+        LinearLayout n = CircleKit.list(this, box, 8);
         CircleKit.toggle(this, n, "Which slots I kept", "The times of your study slots, so that a mentor can help", slots, on -> set("slots", on));
         if (live) {
-            LinearLayout self = CircleKit.card(this, box, 16);
-            self.setPadding(self.getPaddingLeft(), Ui.dp(this, 4), self.getPaddingRight(), Ui.dp(this, 4));
+            LinearLayout self = CircleKit.list(this, box, 12);
             CircleKit.toggle(this, self, "Start live study by itself", "When you tap Start now on a study slot, until the slot ends. For all your groups.", CircleLive.auto(this), on -> {
                 CircleLive.setAuto(this, on);
                 if (on) askNotifications();

@@ -420,12 +420,17 @@ public final class StudyActivity extends Activity {
             c.setPadding(Ui.dp(this, 20), Ui.dp(this, 22), Ui.dp(this, 20), Ui.dp(this, 22));
             c.setBackground(Ui.pressable(this, CircleKit.ground(Looks.MEAL), 0, Kit.cardR(), Ui.RIPPLE));
             c.addView(CircleKit.own(this, e.name, 18, CircleKit.ink(Looks.MEAL), true), Ui.wide(this, 0));
-            TextView big = Ui.display(this, "", 72, CircleKit.ink(Looks.MEAL));
+            LinearLayout r = Kit.line(this);
+            r.setBaselineAligned(true);
+            r.setGravity(Gravity.NO_GRAVITY);
+            TextView big = Ui.display(this, "", days == 0 ? 48 : 72, CircleKit.ink(Looks.MEAL));
             CircleKit.asTyped(big);
             big.setText(days == 0 ? Lang.tr("Today") : String.valueOf(days));
             big.setIncludeFontPadding(false);
-            c.addView(big, Ui.wide(this, 10));
-            c.addView(CircleKit.own(this, (days == 0 ? "" : Lang.tr(days == 1 ? "day left" : "days left") + ", ") + CircleKit.date(LocalDate.ofEpochDay(e.day).toString(), "EEEE, d MMMM yyyy"), 15, CircleKit.ink(Looks.MEAL), false), Ui.wide(this, 6));
+            r.addView(big, new LinearLayout.LayoutParams(-2, -2));
+            if (days > 0) r.addView(CircleKit.own(this, Lang.tr(days == 1 ? "day left" : "days left"), 20, CircleKit.ink(Looks.MEAL), false), CircleKit.after(this, 10));
+            c.addView(r, Ui.wide(this, 10));
+            c.addView(CircleKit.own(this, CircleKit.date(LocalDate.ofEpochDay(e.day).toString(), "EEEE, d MMMM yyyy"), 15, CircleKit.ink(Looks.MEAL), false), Ui.wide(this, 6));
             c.setOnClickListener(v -> examMenu(e));
         }
         if (!all.isEmpty()) {
@@ -526,7 +531,7 @@ public final class StudyActivity extends Activity {
     }
 
     /** Adds what was typed or pasted and says what came of it; false when there was nothing new in it. */
-    private boolean add(String text) {
+    private boolean add(String text, boolean quiet) {
         final List<String> all = StudyData.topicsIn(text);
         if (all.isEmpty()) {
             say("Write a topic first.");
@@ -543,7 +548,7 @@ public final class StudyActivity extends Activity {
         if (n[0] < n[1]) say(done + ". " + Lang.tr("A subject holds up to " + StudyData.MOST_TOPICS + " topics."));
         else if (n[0] == 0) say(all.size() == 1 ? "This topic is in your list already." : "These topics are in your list already.");
         else if (n[0] < all.size()) say(done + ". " + Lang.tr("The others were in your list already."));
-        else say(done);
+        else if (!quiet || n[0] > 1) say(done);
         return n[0] > 0;
     }
 
@@ -561,10 +566,12 @@ public final class StudyActivity extends Activity {
         typed.setPadding(Ui.dp(this, 20), Ui.dp(this, 12), Ui.dp(this, 20), Ui.dp(this, 12));
         typed.setText(kept);
         Runnable go = () -> {
-            if (add(typed.getText().toString())) {
+            if (add(typed.getText().toString(), true)) {   // the new topic is seen in the list, that says enough
                 typed.setText("");
                 look = 0;
+                most = StudyData.MOST_TOPICS;
                 show();
+                box.postDelayed(() -> f.scroll.smoothScrollTo(0, box.getHeight()), 80);
             }
         };
         typed.setOnEditorActionListener((v, act, ev) -> {
@@ -590,8 +597,7 @@ public final class StudyActivity extends Activity {
     private void many() {
         CircleKit.asTyped(box);
         if (typed == null) {
-            typed = CircleKit.lines(this, "Polity\nHistory\nGeography", 60000, 8);
-            typed.setHint(Lang.tr("One topic on each line"));
+            typed = CircleKit.lines(this, "One topic on each line", 60000, 8);
             typed.setMaxLines(14);
             typed.setId(android.R.id.edit);
             typed.setText(kept);
@@ -644,7 +650,7 @@ public final class StudyActivity extends Activity {
         into.removeAllViews();
         into.addView(say, Ui.wide(this, 0));
         View b = Kit.answer(this, true, Glyph.PLUS, n == 0 ? "Add topics" : n == 1 ? "Add 1 topic" : "Add " + n + " topics", v -> {
-            if (add(typed.getText().toString())) {
+            if (add(typed.getText().toString(), false)) {
                 typed.setText("");
                 finish();
                 if (!getIntent().getBooleanExtra("back", false)) openSubject(at, SUBJECT);
