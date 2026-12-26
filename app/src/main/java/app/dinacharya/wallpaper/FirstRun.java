@@ -27,7 +27,7 @@ public final class FirstRun {
     }
 
     /**
-     * Whether the setup of the routine is still to come for someone who has the app set up. It is when they began with Minimalist only, whose
+     * Whether the setup of the routine is still to come for someone who has the app set up. It is when they began with Simple, whose
      * short setup asks for the home screen and the wallpaper alone, and then switched to the routine.
      *
      * @param mode       the saved style (nothing is saved for people from before there were two: they had the whole setup)

@@ -242,7 +242,7 @@ public class MainActivity extends LangActivity {
         if (open.startsWith("circle")) {   // a circle's link, with its code after the slash
             go(TAB_CIRCLE);
             if (tab == TAB_CIRCLE) ((CirclePage) pages[TAB_CIRCLE]).offer(CircleClient.code(open));
-            else new DBuilder(this).setTitle("Circle").setMessage("Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
+            else new DBuilder(this).setTitle("Circle").setMessage("Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
         } else if ("pro".equals(open)) openPro();
         else if ("alarms".equals(open)) {
             go(TAB_SETTINGS);
@@ -738,7 +738,7 @@ public class MainActivity extends LangActivity {
 
     /** For Circle: only who the person is. The token this gives cannot open the backup, so it is safe to show to the server. */
     void signInToCircle(PickerAuth.Callback cb) {
-        signIn(PickerAuth.whoOnly(), cb);
+        signIn(PickerAuth.whoOnly(this), cb);
     }
 
     private void signIn(com.google.android.gms.auth.api.identity.AuthorizationRequest what, PickerAuth.Callback cb) {
@@ -795,7 +795,7 @@ public class MainActivity extends LangActivity {
                 held = true;   // when in doubt, it waits
             }
             if (held) {
-                toastText("A strict slot or Monk mode is on. You can switch to “Minimalist only” when it ends.");
+                toastText("A strict slot or Monk mode is on. You can switch to Simple when it ends.");
                 return false;
             }
         }

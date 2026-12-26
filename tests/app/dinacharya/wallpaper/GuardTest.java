@@ -74,9 +74,9 @@ public class GuardTest {
         ok("lock: and it is held while it stays in front (a lock that starts while using the app)", v.type == GuardRules.LOCK);
         ok("lock: an app that is not in any group is left alone", GuardRules.decide(c, "q", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.NONE
                 && GuardRules.decide(c, "", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.NONE);
-        ok("lock: the free version holds the first app of a group only", GuardRules.decide(c, "a", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.LOCK
-                && GuardRules.decide(c, "b", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.NONE
-                && GuardRules.decide(c, "c", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.NONE
+        ok("lock: the free version holds the first three apps of a group", GuardRules.decide(c, "a", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.LOCK
+                && GuardRules.decide(c, "b", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.LOCK
+                && GuardRules.decide(c, "c", true, DayPass.FREE, -1, 0, now, Z, t).type == GuardRules.LOCK
                 && GuardRules.decide(c, "b", true, DayPass.bit(DayPass.LOCK_APPS), -1, 0, now, Z, t).type == GuardRules.LOCK
                 && GuardRules.decide(c, "c", true, DayPass.bit(DayPass.LOCK_APPS), -1, 0, now, Z, t).type == GuardRules.LOCK
                 && GuardRules.decide(c, "c", true, DayPass.ALL, -1, 0, now, Z, t).type == GuardRules.LOCK);

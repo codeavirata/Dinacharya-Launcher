@@ -113,7 +113,7 @@ public class PassLedgerTest {
                 && DayPass.shortList(0).isEmpty());
         ok("words: everything is everything in Pro", DayPass.maskName(DayPass.ALL).equals("everything in Pro"));
         ok("words: one app is not 'apps'", DayPass.name(DayPass.PAUSE_APPS).equals("pauses for more than 1 app")
-                && DayPass.name(DayPass.LOCK_APPS).equals("more than 1 app in a lock"));
+                && DayPass.name(DayPass.LOCK_APPS).equals("more than 3 apps in a lock"));
         ok("videos: three earn the pass", VideoProgress.NEED == 3 && DayPass.VIDEOS == 3);
         ok("videos: none counted at first, then one more each time", VideoProgress.counted("2026-10-26", 0, "2026-10-26") == 0
                 && VideoProgress.after(0) == 1 && VideoProgress.after(1) == 2 && !VideoProgress.earned(2) && VideoProgress.earned(VideoProgress.after(2)));

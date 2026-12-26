@@ -39,7 +39,7 @@ import java.util.List;
 final class RoutinePage extends Page {
     private static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
     private static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
-    private static final int MENU_ADD = 1, MENU_NOTE = 2, MENU_DELETE = 3, MENU_DUPLICATE = 4;
+    private static final int MENU_ADD = 1, MENU_NOTE = 2, MENU_DELETE = 3, MENU_DUPLICATE = 4, MENU_WAKE = 5;
 
     /** Selections from this number up are temporary routines: TEMP_BASE + i = temps.get(i). */
     private static final int TEMP_BASE = 1000;
@@ -265,9 +265,16 @@ final class RoutinePage extends Page {
             pick.addView(routineActions, wide(8));
         }
 
-        // Twilight: the start of the day comes first, on a card of its own. Sunrise and Clean: the day itself, and its start under it.
+        // The days of the routine and the start of the day come first, then the day itself.
+        if (!Kit.twilight()) {
+            LinearLayout days = Kit.card(a);
+            days.addView(label("Days of this routine", 16, Ui.INK, true), wide(0));
+            days.addView(daysBox, wide(12));
+            days.addView(routineActions, wide(12));
+            body.addView(days, wide(12));
+        }
+        addStart(body);
         if (Kit.twilight()) {
-            addStart(body);
             TextView slots = Ui.eyebrow(a, "Slots");
             slots.setPaddingRelative(dp(6), 0, 0, 0);
             body.addView(slots, wide(20));
@@ -275,7 +282,7 @@ final class RoutinePage extends Page {
             how.setPaddingRelative(dp(6), 0, 0, 0);
             body.addView(how, wide(2));
         }
-        rowsBox = new DayLine(a);
+        rowsBox = new DayLine(a, this::tick);
         body.addView(rowsBox, wide(Kit.twilight() ? 8 : 16));
         a.mark("slots", rowsBox);
         dragger = new RowDragger(rowsBox, scroll, dp(rowGap()), dp(80), dp(30), (from, to) -> moveSlot(from, to));
@@ -287,14 +294,6 @@ final class RoutinePage extends Page {
         body.addView(add, wide(18));
         alarmBanner = column();
         body.addView(alarmBanner, wide(12));
-        if (!Kit.twilight()) {   // Sunrise and Clean go straight from the names to the day; its days and its start stand under it
-            LinearLayout days = Kit.card(a);
-            days.addView(label("Days of this routine", 16, Ui.INK, true), wide(0));
-            days.addView(daysBox, wide(12));
-            days.addView(routineActions, wide(12));
-            body.addView(days, wide(12));
-            addStart(body);
-        }
         Expander.Part help = Expander.more(a, body, "How to edit slots", "routine_help", false);
         help.body.addView(label("Tap a slot for its name, type, length, alarm and more. Hold it and drag to move it. Swipe a slot left to delete it, right to add one below it. "
                 + "The day keeps its length: minutes only move from one slot to another.", 13, Ui.MUTED, false), wide(2));
@@ -318,7 +317,7 @@ final class RoutinePage extends Page {
     /** The start of the day: which time is set (wake-up or first task), the time in large light digits, and what follows from it. */
     private void addStart(LinearLayout body) {
         LinearLayout card = Kit.twilight() ? Kit.hero(a, Ui.SURFACE) : Kit.card(a);
-        body.addView(card, wide(Kit.twilight() ? 12 : 22));
+        body.addView(card, wide(12));
         a.mark("startday", card);
         LinearLayout head = row();
         if (Kit.twilight()) {
@@ -331,11 +330,35 @@ final class RoutinePage extends Page {
         }
         LinearLayout words = column();
         words.addView(label("Start of day", 16, Ui.INK, true), wide(0));
-        words.addView(label("Set one time, the day follows", 14, Ui.MUTED, false), wide(0));
+        startSub = label("Set one time, the day follows", 14, Ui.MUTED, false);
+        words.addView(startSub, wide(0));
         LinearLayout.LayoutParams wl = Kit.grow();
         wl.setMarginStart(dp(Kit.twilight() ? 22 : 16));
         head.addView(words, wl);
+        final Glyph arrow = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
+        head.addView(arrow, Kit.start(a, dp(22), dp(22), 10));
         card.addView(head, wide(0));
+        final LinearLayout outer = card;
+        card = column();
+        outer.addView(card, wide(0));
+        startBody = card;
+        startOpen = Expander.isOpen(a, START_KEY, false);
+        final LinearLayout inside = card;
+        final Runnable fold = () -> {
+            inside.setVisibility(startOpen ? View.VISIBLE : View.GONE);
+            arrow.setRotation(startOpen ? 180 : 0);
+            head.setContentDescription(Lang.tr("Start of day") + ", " + Lang.tr(startOpen ? "details shown. Tap to hide." : "details hidden. Tap to show."));
+            drawStartSub();
+        };
+        fold.run();
+        head.setClickable(true);
+        head.setFocusable(true);
+        head.setMinimumHeight(dp(48));
+        head.setOnClickListener(v -> {
+            startOpen = !startOpen;
+            Expander.save(a, START_KEY, startOpen);
+            fold.run();
+        });
         modeSeg = new Segmented(a, new String[]{"Wake-up time", "First task time"});
         modeSeg.setListener(i -> setMode(i == 1 ? Routine.MODE_TASK : Routine.MODE_WAKE));
         card.addView(modeSeg, wide(14));
@@ -367,10 +390,62 @@ final class RoutinePage extends Page {
         allotBox = Expander.more(a, card, "Time by type", "routine_allot", false).body;
     }
 
+    private static final String START_KEY = "routine_start";
+    private TextView startSub;
+    private LinearLayout startBody;
+    private boolean startOpen;
+
+    /** The line under "Start of day": the time while the card is closed, what the card does while it is open. */
+    private void drawStartSub() {
+        if (startSub == null || timeBtn == null) return;
+        String at = timeBtn.getText().toString().replace('\n', ' ').trim();
+        startSub.setText(startOpen || at.isEmpty() ? Lang.tr("Set one time, the day follows")
+                : Lang.tr(modeSeg != null && modeSeg.selected() == 1 ? "First task time" : "Wake-up time") + ": " + at);
+    }
+
+    /** The day whose routine was opened last: the tab opens on the routine of today, and again when the day has turned. */
+    private long openedFor = Long.MIN_VALUE;
+
+    private void openToday() {
+        LocalDate d = LocalDate.now(Store.zone());
+        if (openedFor == d.toEpochDay()) return;
+        openedFor = d.toEpochDay();
+        int i = placeOfToday();
+        if (i >= 0) sel = i;
+    }
+
+    /** Where the routine of today is among the chips, or -1. */
+    private int placeOfToday() {
+        Routine m = main(), t = m.forDay(LocalDate.now(Store.zone()));
+        for (int i = 0; i < m.temps.size(); i++) if (m.temps.get(i) == t) return TEMP_BASE + i;
+        for (int i = 0; i <= m.others.size(); i++) if (m.routineAt(i) == t) return i;
+        return -1;
+    }
+
+    /** Called while the tab is seen: the line of the time moves on, and when the next slot has begun the rows are drawn again. */
+    private void tick() {
+        if (rowsBox == null || a.isFinishing()) return;
+        Routine.Schedule sc = sched().compute();
+        int was = nowMinute, is = nowIn(sched(), sc);
+        if (was == is && is >= 0) return;
+        if (slotAt(sc, was) != slotAt(sc, is) && openRows.isEmpty()) {
+            rebuildRows();
+            return;
+        }
+        nowMinute = is;
+        rowsBox.move(is >= 0 ? is : clockIn(sc), is >= 0);
+    }
+
+    private static int slotAt(Routine.Schedule sc, int minute) {
+        for (int i = 0; i < sc.slots.size(); i++) if (minute >= sc.slots.get(i).start && minute < sc.slots.get(i).end) return i;
+        return -1;
+    }
+
     @Override
     void refresh() {
         if (!built()) return;
         main().pruneTemps(LocalDate.now(Store.zone()));
+        openToday();
         refreshAlarmBanner();
         rebuildPicker();
         rebuildRows();
@@ -434,9 +509,11 @@ final class RoutinePage extends Page {
         chipsBox.removeAllViews();
         Routine m = main();
         List<Routine> all = m.all();
+        int today = placeOfToday();
         for (int k = 0; k < all.size(); k++) {
             final int idx = k;
-            View c = Kit.choice(a, all.get(k).name, k == sel, -1, v -> {
+            String name = all.get(k).name + (all.size() > 1 && k == today ? " \u00B7 " + Lang.tr("Today") : "");
+            View c = Kit.choice(a, name, k == sel, -1, v -> {
                 if (sel == idx) return;
                 a.flushSave();
                 sel = idx;
@@ -1055,6 +1132,7 @@ final class RoutinePage extends Page {
         rowBlocks.clear();
         Routine r = sched();
         Routine.Schedule sc = r.compute();
+        rowLocks = locks();
         nowMinute = nowIn(r, sc);
         java.util.List<Routine.Slot> shown = new ArrayList<>();
         for (Routine.Slot sl : sc.slots) if (!sl.block.quiet) shown.add(sl);
@@ -1117,10 +1195,17 @@ final class RoutinePage extends Page {
 
     /** The minute it is now, counted like the times of the slots, when the routine being edited is the one of today; otherwise -1. */
     private int nowMinute = -1;
+    /** The lock groups as they were when the rows were drawn: which activity types are held by Disciple or Monk mode. */
+    private LauncherConfig rowLocks;
 
     private int nowIn(Routine r, Routine.Schedule sc) {
+        return main().forDay(LocalDate.now(Store.zone())) == r ? clockIn(sc) : -1;
+    }
+
+    /** The minute it is now, counted like the times of the slots, whichever day they are for. */
+    private static int clockIn(Routine.Schedule sc) {
         try {
-            if (sc.slots.isEmpty() || main().forDay(LocalDate.now(Store.zone())) != r) return -1;
+            if (sc.slots.isEmpty()) return -1;
             java.time.LocalTime t = java.time.LocalTime.now(Store.zone());
             int m = t.getHour() * 60 + t.getMinute(), from = sc.slots.get(0).start, to = sc.slots.get(sc.slots.size() - 1).end;
             if (m < from) m += 1440;
@@ -1203,9 +1288,16 @@ final class RoutinePage extends Page {
                 words.addView(note, wide(0));
             }
             block.addView(words, Kit.grow());
+            boolean[] held = typeFocus(rowLocks, b);
+            int mode = SlotChoices.modeIcon(FocusMode.strict(b.focus, held[0], true), FocusMode.zen(b.focus, held[0], held[1], true));
+            if (mode >= 0) {   // Disciple mode or Monk mode
+                Glyph hold = new Glyph(a, mode, ink);
+                hold.setContentDescription(Lang.tr(mode == Glyph.CANDLE ? "Monk mode" : "Disciple mode"));
+                block.addView(hold, Kit.start(a, dp(16), dp(16), 8));
+            }
             if (a.routine().alarmOn && b.alert != Routine.ALERT_NONE) {   // while alarms are on: which slots ring
-                Glyph bell = new Glyph(a, Glyph.BELL, ink);
-                bell.setContentDescription(Lang.tr(alertWord(b)));
+                Glyph bell = new Glyph(a, b.wake ? Glyph.SUNRISE : SlotChoices.alertIcon(b.alert), ink);
+                bell.setContentDescription(Lang.tr(b.wake ? "Wake-up" : SlotChoices.alertWord(b.alert)));
                 block.addView(bell, Kit.start(a, dp(16), dp(16), 8));
             }
             final TextView mins = label("", sun ? 13 : 12, ink, false);
@@ -1303,48 +1395,56 @@ final class RoutinePage extends Page {
         });
     }
 
-    /** What opens under a slot: its name, its alarm, its type and length, and the rest. Returns the label of the length. */
+    /** What opens under a slot: its name and menu, its type and length, what its alarm does and how firmly it holds. Returns the label of the length. */
     private TextView addEditor(final Routine r, final Routine.Block b, final int index, LinearLayout into) {
         LinearLayout card = column();
-        card.setPadding(dp(14), dp(8), dp(12), dp(14));
+        card.setPadding(dp(14), dp(6), dp(14), dp(14));
         if (!Kit.twilight()) card.setBackground(Kit.corners(a, Ui.SURFACE, 20, 20, 20, 20));
+        LinearLayout top = row();
         EditText title = titleField(b);
         title.setTypeface(Ui.words(true));
         title.setMinHeight(dp(48));
-        title.setPadding(dp(4), 0, dp(4), 0);
-        card.addView(title, new LinearLayout.LayoutParams(MATCH, WRAP));
-        final boolean[] own = {false};
-        final Switch alarm = Ui.toggle(a, "Alarm when this slot starts", a.routine().alarmOn && b.alert != Routine.ALERT_NONE, (sw, isOn) -> {
-            if (own[0]) return;
-            if (isOn && !a.routine().alarmOn) {   // the alarms as a whole are off: ask first, and leave the switch as it was
-                own[0] = true;
-                sw.setChecked(false);
-                own[0] = false;
-                askTurnOnAlarms();
-                return;
-            }
-            b.setAlert(isOn ? Routine.ALERT_RING : Routine.ALERT_NONE);
-            main().normalizeWake();   // the start-of-day alarm stays the first alert of the day
-            a.persist();
-            a.previewChanged();
-            rebuildSoon();
-        });
-        alarm.setPadding(dp(4), 0, 0, 0);
-        card.addView(alarm, new LinearLayout.LayoutParams(MATCH, WRAP));
+        title.setPadding(0, 0, dp(4), 0);
+        top.addView(title, new LinearLayout.LayoutParams(0, WRAP, 1f));
+        final View more = Kit.action(a, Glyph.MORE, "More: add below, note, duplicate, delete", null);
+        more.setOnClickListener(v -> showMenu(more, b, index));
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(dp(48), dp(48));
+        ml.setMarginEnd(dp(-10));
+        top.addView(more, ml);
+        card.addView(top, wide(0));
         if (b.note != null && !b.note.trim().isEmpty()) {
-            TextView note = label("📝  " + b.note.trim(), 13, Ui.MUTED, false);
-            note.setPadding(dp(4), dp(4), dp(4), dp(8));
+            TextView note = label(b.note.trim(), 13, Ui.MUTED, false);
+            note.setCompoundDrawablesRelative(Glyph.drawable(a, Glyph.EDIT, Ui.MUTED, dp(16)), null, null, null);
+            note.setCompoundDrawablePadding(dp(8));
+            note.setPadding(0, dp(4), 0, dp(10));
             note.setOnClickListener(v -> askNote(b));
-            card.addView(note);
+            card.addView(note, wide(0));
         }
-        TextView len = addDetails(r, b, index, card);
+        TextView len = addDetails(r, b, card);
+        card.addView(SlotChoices.over(a, "Alarm when it starts"), wide(16));
+        LinearLayout alarm = column();
+        card.addView(alarm, wide(8));
+        drawAlarm(alarm, b);
+        card.addView(SlotChoices.over(a, "Focus during this slot"), wide(16));
+        LinearLayout focus = column();
+        card.addView(focus, wide(8));
+        drawFocus(focus, b);
         into.addView(card, wide(0));
         return len;
     }
 
-    /** The part of a slot that opens: kind and type, length with − and +, the alarm and the menu. Returns the length's label. */
-    private TextView addDetails(final Routine r, final Routine.Block b, final int index, LinearLayout details) {
-        // Line 2: kind and activity type.
+    /** A box with an edge around a list to pick from, so that it is seen that it can be tapped. */
+    private View boxed(Spinner s) {
+        android.widget.FrameLayout f = new android.widget.FrameLayout(a);
+        android.graphics.drawable.GradientDrawable g = Kit.corners(a, 0, 12, 12, 12, 12);
+        g.setStroke(Math.max(1, dp(1)), Kit.clean() ? 0xFF74777F : Ui.night ? 0xFF899390 : 0xFF6F7977);
+        f.setBackground(g);
+        f.addView(s, new android.widget.FrameLayout.LayoutParams(MATCH, dp(48)));
+        return f;
+    }
+
+    /** Kind and activity type, and the length with \u2212 and +. Returns the length's label. */
+    private TextView addDetails(final Routine r, final Routine.Block b, LinearLayout details) {
         LinearLayout l2 = row();
         Spinner kind = new GlassSpinner(a);
         ArrayAdapter<String> ad = Lang.adapter(a, android.R.layout.simple_spinner_item, Routine.KIND_NAMES);
@@ -1364,116 +1464,109 @@ final class RoutinePage extends Page {
                 rebuildSoon();
             }
         });
-        l2.addView(kind, new LinearLayout.LayoutParams(dp(116), WRAP));
+        l2.addView(boxed(kind), new LinearLayout.LayoutParams(0, WRAP, 1f));
         Spinner sub = new GlassSpinner(a);
         bindSub(sub, b);
-        l2.addView(sub, new LinearLayout.LayoutParams(0, WRAP, 1f));
-        details.addView(l2);
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(0, WRAP, 1f);
+        sl.setMarginStart(dp(8));
+        l2.addView(boxed(sub), sl);
+        details.addView(l2, wide(2));
 
-        // Line 3: length with − and +, alarm bell, more.
         LinearLayout l3 = row();
         final TextView len = label(Routine.formatDuration(b.mins), 15, Ui.INK, true);
         len.setGravity(Gravity.CENTER);
-        len.setBackground(Ui.pressable(a, Ui.SOFT, 0, 12, Ui.RIPPLE));
+        len.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 12, Ui.RIPPLE));
         len.setContentDescription("Length. Tap to type the minutes.");
         len.setOnClickListener(v -> askMinutes(b));
-        Button minus = Ui.iconButton(a, "−", Ui.INK, v -> stepMinutes(b, -5));
-        minus.setOnLongClickListener(v -> {
-            stepMinutes(b, -30);
-            return true;
-        });
-        minus.setContentDescription("5 minutes shorter. Hold for 30.");
-        l3.addView(minus, new LinearLayout.LayoutParams(dp(44), dp(44)));
-        LinearLayout.LayoutParams lenP = new LinearLayout.LayoutParams(dp(72), dp(44));
-        lenP.leftMargin = dp(6);
-        l3.addView(len, lenP);
-        Button plus = Ui.iconButton(a, "+", Ui.INK, v -> stepMinutes(b, 5));
-        plus.setOnLongClickListener(v -> {
-            stepMinutes(b, 30);
-            return true;
-        });
-        plus.setContentDescription("5 minutes longer. Hold for 30.");
-        l3.addView(plus);
-        l3.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
-        final Button bell = Ui.iconButton(a, "", Ui.INK, null);
-        styleBell(bell, b);
-        bell.setOnClickListener(v -> {
-            if (!a.routine().alarmOn) {
-                askTurnOnAlarms();
-                return;
-            }
-            pickAlert(bell, b, index);
-        });
-        l3.addView(bell);
-        final Button more = Ui.iconButton(a, "⋮", Ui.INK, null);
-        more.setContentDescription("More: add below, note, duplicate, delete");
-        more.setOnClickListener(v -> showMenu(more, b, index));
-        l3.addView(more);
-        details.addView(l3, wide(2));
-
-        // Line 4: Disciple mode and Monk mode for this slot (or follow what its activity type says).
-        final TextView focus = label(focusLine(b), 13, Ui.INK, true);
-        focus.setGravity(Gravity.CENTER_VERTICAL);
-        focus.setMinHeight(dp(48));
-        focus.setPadding(dp(14), dp(6), dp(14), dp(6));
-        focus.setBackground(Ui.pressable(a, Ui.SOFT, 0, 12, Ui.RIPPLE));
-        focus.setContentDescription("Disciple mode and Monk mode for this slot. Tap to change.");
-        focus.setOnClickListener(v -> pickFocus(focus, b));
-        details.addView(focus, wide(6));
+        View minus = step("\u2212", "5 minutes shorter. Hold for 30.", b, -1);
+        l3.addView(minus, new LinearLayout.LayoutParams(dp(56), dp(48)));
+        l3.addView(len, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        l3.addView(step("+", "5 minutes longer. Hold for 30.", b, 1), new LinearLayout.LayoutParams(dp(56), dp(48)));
+        details.addView(l3, wide(8));
         return len;
     }
 
-    /** "Strict & Zen: Follow the activity type" for the line under a slot. */
-    private String focusLine(Routine.Block b) {
-        boolean ts = false, tz = false;
-        try {
-            LauncherConfig cfg = LauncherStore.load(a);
-            ts = FocusMode.typeStrict(cfg, b.kind, b.sub);
-            tz = FocusMode.typeZen(cfg, b.kind, b.sub);
-        } catch (RuntimeException ignored) {
-            // shown as normal
-        }
-        boolean strict = FocusMode.strict(b.focus, ts, true), zen = FocusMode.zen(b.focus, ts, tz, true);
-        String word = FocusMode.clamp(b.focus) == FocusMode.FOLLOW
-                ? (zen ? Lang.tr("Follow the activity type") + " (" + Lang.tr("Monk mode") + ")"
-                : strict ? Lang.tr("Follow the activity type") + " (" + Lang.tr("Disciple mode") + ")" : Lang.tr("Follow the activity type"))
-                : Lang.tr(FocusMode.NAMES[FocusMode.clamp(b.focus)]);
-        return Lang.tr("Disciple and Monk mode") + ": " + word;
+    private View step(String sign, String says, final Routine.Block b, final int way) {
+        Button n = Ui.iconButton(a, sign, Ui.INK, v -> stepMinutes(b, 5 * way));
+        n.setBackground(Ui.pressable(a, Ui.TONAL, 0, 12, Ui.RIPPLE));
+        n.setOnLongClickListener(v -> {
+            stepMinutes(b, 30 * way);
+            return true;
+        });
+        n.setContentDescription(says);
+        return n;
     }
 
-    /** The four ways a slot can be held: it follows its type, or it is normal, in Disciple mode or in Monk mode (Pro). */
-    private void pickFocus(final TextView line, final Routine.Block b) {
-        GlassMenu gm = new GlassMenu(a);
-        for (int i = 0; i < FocusMode.NAMES.length; i++) {
-            gm.add(300 + i, Lang.tr(FocusMode.NAMES[i]) + (i >= FocusMode.STRICT ? "  \u2022 Pro" : ""), FocusMode.clamp(b.focus) == i);
+    /** The four things the alarm of a slot can do. While the alarms as a whole are off, a tap asks to turn them on. */
+    private void drawAlarm(final LinearLayout into, final Routine.Block b) {
+        into.removeAllViews();
+        final boolean off = !a.routine().alarmOn;
+        into.addView(SlotChoices.alerts(a, b.alert, off, alert -> {
+            if (off) {
+                askTurnOnAlarms();
+                return;
+            }
+            if (alert == b.alert) return;
+            b.setAlert(alert);
+            main().normalizeWake();   // the start-of-day alarm stays the first alert of the day
+            drawAlarm(into, b);
+            a.persist();   // saves now and sets the alarm from what was saved (the alarm is read from the saved routine, not from this screen)
+            a.previewChanged();
+            rebuildSoon();
+        }), wide(0));
+        TextView says = SlotChoices.over(a, SlotChoices.alertSays(b, off));
+        says.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        into.addView(says, wide(8));
+    }
+
+    /** What the lock groups say about the type of a slot: {strict, zen}. */
+    private boolean[] typeFocus(LauncherConfig cfg, Routine.Block b) {
+        return new boolean[]{FocusMode.typeStrict(cfg, b.kind, b.sub), FocusMode.typeZen(cfg, b.kind, b.sub)};
+    }
+
+    private LauncherConfig locks() {
+        try {
+            return LauncherStore.load(a);
+        } catch (RuntimeException e) {
+            return null;   // shown as normal
         }
-        gm.show(id -> {
-            if (id < 300 || id >= 300 + FocusMode.NAMES.length) return;
-            final int mode = id - 300;
-            final Runnable apply = () -> {
-                b.focus = mode;
-                a.persist();
-                a.previewChanged();
-                line.setText(focusLine(b));
-            };
-            if (mode >= FocusMode.STRICT) ProPrompt.show(a, DayPass.LOCK_STRICT, "Disciple and Monk mode", Ui.dialogTheme(), apply);
-            else apply.run();
-        });
+    }
+
+    /** Normal, Disciple mode or Monk mode for this slot. A slot that was never set follows its activity type, and says so. */
+    private void drawFocus(final LinearLayout into, final Routine.Block b) {
+        into.removeAllViews();
+        boolean[] t = typeFocus(locks(), b);
+        final boolean strict = FocusMode.strict(b.focus, t[0], true), zen = FocusMode.zen(b.focus, t[0], t[1], true);
+        final boolean follows = FocusMode.clamp(b.focus) == FocusMode.FOLLOW;
+        into.addView(SlotChoices.modes(a, strict, zen, mode -> {
+            if (mode == (zen ? FocusMode.ZEN : strict ? FocusMode.STRICT : FocusMode.NORMAL)) return;
+            setFocus(into, b, mode);
+        }), wide(0));
+        LinearLayout foot = row();
+        foot.setMinimumHeight(dp(44));
+        String type = typeOf(b);
+        foot.addView(SlotChoices.over(a, follows ? Lang.tr("Same as every slot of this type") + ": " + type : Lang.tr("Only for this slot")), new LinearLayout.LayoutParams(0, WRAP, 1f));
+        if (!follows) foot.addView(Kit.link(a, "Reset", v -> setFocus(into, b, FocusMode.FOLLOW)));
+        into.addView(foot, wide(2));
+    }
+
+    private void setFocus(LinearLayout into, Routine.Block b, int mode) {
+        b.focus = mode;
+        a.persist();
+        a.previewChanged();
+        drawFocus(into, b);
+        rebuildSoon();
     }
 
     /**
      * A slot of Fluid Horizon: one quiet card. On the first line the grip to drag it, a dot in its colour, its name and, under that, when
      * it runs, how long and how it starts; then the alarm's switch and the arrow that opens the rest.
      */
-    private static String alertWord(Routine.Block b) {
-        if (b.wake) return "Wake-up";
-        return b.alert == Routine.ALERT_RING ? "Ring" : b.alert == Routine.ALERT_VIBRATE ? "Vibrate" : b.alert == Routine.ALERT_SILENT ? "Silent" : "No alert";
-    }
-
     private void showMenu(View anchor, final Routine.Block b, final int index) {
         GlassMenu gm = new GlassMenu(a);
         gm.add(MENU_ADD, "Add a slot below");
         gm.add(MENU_NOTE, b.note.trim().isEmpty() ? "Add a note" : "Edit the note");
+        if (a.routine().alarmOn && b.sounds()) gm.add(MENU_WAKE, b.wake ? "Not the wake-up alarm" : "Make this the wake-up alarm");
         if (!SlotOps.isPermanent(sched(), index)) {
             gm.add(MENU_DUPLICATE, "Duplicate (splits this slot in two)");
             gm.add(MENU_DELETE, "Delete");
@@ -1482,6 +1575,7 @@ final class RoutinePage extends Page {
             switch (id) {
                 case MENU_ADD: showAddDialog(index); break;
                 case MENU_NOTE: askNote(b); break;
+                case MENU_WAKE: toggleWake(b); break;
                 case MENU_DUPLICATE: duplicate(index); break;
                 case MENU_DELETE: confirmDelete(index); break;
                 default: break;
@@ -1489,59 +1583,20 @@ final class RoutinePage extends Page {
         });
     }
 
-    /** The picture on a slot's bell: what happens when the slot starts. The start-of-day slot has a sun. */
-    private void styleBell(Button bell, Routine.Block b) {
-        boolean master = a.routine().alarmOn;
-        boolean lit = master && b.alert != Routine.ALERT_NONE;
-        bell.setText(bellIcon(b));
-        bell.setBackground(Ui.pressable(a, lit ? Ui.TONAL : Ui.SOFT, 0, 20, Ui.RIPPLE));
-        bell.setAlpha(lit ? 1f : 0.55f);
-        bell.setContentDescription(!master ? "Alarms are off. Tap to turn them on."
-                : "When this slot starts: " + alertName(b) + ". Tap to change.");
-    }
-
-    private static String alertName(Routine.Block b) {
-        String n = b.alert == Routine.ALERT_RING ? "notification with ring" : b.alert == Routine.ALERT_VIBRATE ? "notification with vibration"
-                : b.alert == Routine.ALERT_SILENT ? "silent notification" : "no notification";
-        return b.wake ? "wake-up alarm, " + n : n;
-    }
-
-    /** What happens when this slot starts: ring, vibration only, a silent notification or nothing; and whether it is the start-of-day alarm. */
-    private void pickAlert(final Button bell, final Routine.Block b, final int index) {
-        final int[] modes = {Routine.ALERT_RING, Routine.ALERT_VIBRATE, Routine.ALERT_SILENT, Routine.ALERT_NONE};
-        final String[] names = {"Notification with ring", "Notification with vibration", "Silent notification", "No notification"};
-        GlassMenu gm = new GlassMenu(a);
-        for (int i = 0; i < modes.length; i++) gm.add(100 + i, names[i], b.alert == modes[i]);
-        final Routine r = sched();
-        boolean sounds = b.sounds();
-        if (sounds && r.blocks.indexOf(b) >= 0) {
-            gm.add(200, b.wake ? "This is the wake-up alarm: tap to undo" : "Make this the wake-up alarm");
+    private void toggleWake(Routine.Block b) {
+        Routine r = sched();
+        int at = r.blocks.indexOf(b);
+        if (at < 0) return;
+        if (b.wake) {
+            r.setWake(at, false);
+            a.toastText("Not the wake-up alarm any more");
+        } else if (r.setWake(at, true)) {
+            a.toastText("This is the wake-up alarm");
+        } else {
+            a.toastText("The wake-up alarm has to be the first alarm of the day. Turn the alarms of the slots before it off first.");
+            return;
         }
-        gm.show(id -> {
-            if (id >= 100 && id < 100 + modes.length) {
-                b.setAlert(modes[id - 100]);
-                main().normalizeWake();   // the start-of-day alarm stays the first alert of the day
-                afterAlertChange(bell, b, names[id - 100]);
-                return;
-            }
-            if (id == 200) {
-                int at = r.blocks.indexOf(b);
-                if (b.wake) {
-                    r.setWake(at, false);
-                    afterAlertChange(bell, b, "Not the wake-up alarm any more");
-                } else if (r.setWake(at, true)) {
-                    afterAlertChange(bell, b, "Wake-up alarm");
-                } else {
-                    a.toastText("The wake-up alarm has to be the first alarm of the day. Set the slots before it to No notification first.");
-                }
-            }
-        });
-    }
-
-    private void afterAlertChange(Button bell, Routine.Block b, String what) {
-        styleBell(bell, b);
-        a.persist();   // saves now and sets the alarm from what was saved (the alarm is read from the saved routine, not from this screen)
-        a.toastText("“" + nameOf(b) + "”: " + what.toLowerCase(Lang.locale()));
+        a.persist();
         rebuildSoon();
     }
 
@@ -2062,12 +2117,7 @@ final class RoutinePage extends Page {
         }
         List<Routine.Slot> seen = new ArrayList<>();
         for (Routine.Slot sl : sc.slots) if (!sl.block.quiet) seen.add(sl);
-        rowsBox.set(seen, rowBlocks, nowMinute, h24);
+        rowsBox.set(seen, rowBlocks, nowMinute >= 0 ? nowMinute : clockIn(sc), nowMinute >= 0, h24);
         for (Runnable r : rowRefresh) r.run();
-    }
-
-    private static String bellIcon(Routine.Block b) {
-        return b.wake ? "🌅" : b.alert == Routine.ALERT_RING ? "🔔" : b.alert == Routine.ALERT_VIBRATE ? "📳"
-                : b.alert == Routine.ALERT_SILENT ? "🔕" : "🚫";
     }
 }

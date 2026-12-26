@@ -71,6 +71,8 @@ public class ZenActivity extends Activity {
     private TextView soundChip;
     private long awayAt;
     private boolean askedAccess;
+    /** When the ad after the run was last asked for. */
+    private long adAsked;
 
     /** The colours of the page now: the theme's, or, while the hourglass or the candle runs, light words on the dark scene they stand in. */
     private int ink, soft, panel, edge, accent, onAccent;
@@ -98,6 +100,10 @@ public class ZenActivity extends Activity {
                 return;
             }
             refreshLive(now);
+            if (st.endMs - now < 180000L && now - adAsked > 20000L) {   // the last minutes: the free version's one ad is made ready
+                adAsked = now;
+                MonkAd.warm(ZenActivity.this);
+            }
             h.postDelayed(this, 500L);
         }
     };
@@ -919,7 +925,12 @@ public class ZenActivity extends Activity {
         }
     }
 
+    /** The run is over. Free, with an ad ready: first "Well done", then the ad when the result is asked for, then the result. Otherwise all on one page. */
     private void showDone(final ZenRules.State s) {
+        showDone(s, !MonkAd.ready(this));
+    }
+
+    private void showDone(final ZenRules.State s, final boolean result) {
         phase = DONE;
         StatusBar.unpin(this);
         st = s;
@@ -940,6 +951,24 @@ public class ZenActivity extends Activity {
         TextView well = Ui.display(this, "Well done.", Kit.twilight() ? 34 : 30, ink);
         well.setGravity(Gravity.CENTER);
         col.addView(well, Ui.wide(this, 14));
+        if (!result) {
+            TextView sub = Ui.label(this, "Your time is up and your phone is open again.", 15, soft, false);
+            sub.setGravity(Gravity.CENTER);
+            col.addView(sub, Ui.wide(this, 6));
+            col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
+            f.foot.setVisibility(View.VISIBLE);
+            f.foot.addView(Kit.answer(this, true, Glyph.CHART, "See my result", v -> {
+                v.setEnabled(false);
+                MonkAd.show(this, () -> {
+                    if (!isFinishing() && !isDestroyed()) showDone(s, true);
+                });
+            }), Ui.wide(this, 0));
+            TextView ad = Ui.label(this, "A short ad comes first. Pro has no ads.", 12, soft, false);
+            ad.setGravity(Gravity.CENTER);
+            f.foot.addView(ad, Ui.wide(this, 8));
+            hideBars();
+            return;
+        }
         long total = s.totalMs();
         TextView sub = Ui.label(this, slotName(s.title, s.kind) + " \u00B7 " + clock(s.startMs) + " \u2013 " + clock(s.endMs) + "\n" + ZenRules.focused(Math.max(0L, total - s.awayMs)), 15, soft, false);
         Lang.keep(sub);

@@ -60,7 +60,7 @@ public class ThemeActivity extends LangActivity {
         root.setClipChildren(false);
 
         Routine day = sample();
-        boolean dashboard = Modes.get(this) == AppMode.SIMPLE;   // Minimalist only keeps its calm wallpaper: there the theme dresses the app's own pages
+        boolean dashboard = Modes.get(this) == AppMode.SIMPLE;   // Simple keeps its calm wallpaper: there the theme dresses the app's own pages
         for (int i = 0; i < Looks.COUNT; i++) panels[i] = dashboard ? new Dashboard(Looks.ORDER[i]) : poster(Looks.ORDER[i], day);
         slider = new PanelSlider(this, panels);
         stage.addView(slider, PanelSlider.full());

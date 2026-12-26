@@ -234,6 +234,10 @@
             android:name=".CompareActivity"
             android:exported="false"
             android:label="Free and Pro" />
+        <activity
+            android:name=".FeedbackActivity"
+            android:exported="false"
+            android:label="Free and Pro" />
 
         <activity
             android:name=".PerformanceActivity"
