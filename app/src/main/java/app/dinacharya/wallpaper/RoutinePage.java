@@ -943,6 +943,7 @@ final class RoutinePage extends Page {
         if (gap > 0) big.setSpan(new android.text.style.RelativeSizeSpan(0.46f), gap, at.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         timeBtn.setText(big);
         modeSeg.pick(taskMode ? 1 : 0, false);
+        drawStartSub();
         String first = sc.firstTaskStart >= 0 ? Routine.formatTime(sc.firstTaskStart, h24) : "none";
         String note;
         if (sc.total > 1440) note = "Over by " + Routine.formatDuration(sc.total - 1440) + ". Your sleep runs past the next wake-up.";
@@ -1438,7 +1439,7 @@ final class RoutinePage extends Page {
         android.widget.FrameLayout f = new android.widget.FrameLayout(a);
         android.graphics.drawable.GradientDrawable g = Kit.corners(a, 0, 12, 12, 12, 12);
         g.setStroke(Math.max(1, dp(1)), Kit.clean() ? 0xFF74777F : Ui.night ? 0xFF899390 : 0xFF6F7977);
-        f.setBackground(g);
+        f.setForeground(g);   // over the list's own ground, which would cover its sides
         f.addView(s, new android.widget.FrameLayout.LayoutParams(MATCH, dp(48)));
         return f;
     }
