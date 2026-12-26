@@ -58,14 +58,10 @@ clk 112712002026.00
 typed() { adb shell input keycombination 113 29; adb shell input text "$1"; sleep 1; }
 mng() { stop; more $CE manage; sleep 14; }
 fresh "$L$S"; sign; tab $G; sleep 14
-mng; shot 01manage 0
-tapon "Name of the group" 1.5; typed Early%sbirds; tapon "Save" 0.2; shot 02rename_at_once 0.3; shot 03rename_later 12
-tapon "Name of the group" 1.5; typed me@x.com; tapon "Save" 0.2; shot 04bad_name_at_once 0.3; shot 05bad_name_taken_back 9
-mng; tapon "Daily goal for everyone" 1.5; tapon "4h" 0.2; shot 06goal_at_once 0.3; shot 07goal_later 12
-mng; up 600; tapon "Remove after" 0.2; shot 08switch_at_once 0.3; shot 09switch_later 12
-stop; co $CE 16 0; shot 10hall 0; tapon "Done" 0.2; shot 11tick_at_once 0.3; shot 12tick_later 14
-stop; hall create "" 3; shot 13create 0; tapon "Name of the group" 1; adb shell input text Quick%sgroup; adb shell input keyevent 4; sleep 1; up 200; up 200; tapon "Create the group" 0.2; shot 14create_1s 0.5; shot 15create_6s 4; shot 16create_done 12; bad create
-stop; more $CD manage; sleep 14; up 200; up 200; tapon "Delete the group" 1.5; shot 17delete_ask 0; adb shell input text RAS%sMains%scircle; sleep 1; tapon "Delete" 0.2; shot 18delete 6.5; bad delete
+mng; tapon "Daily goal for everyone" 1.5; tapon "4 hours" 0.2; shot 06goal_at_once 0.3; shot 07goal_later 12
+mng; up 600; shot 07switch_before 0; pick "Remove after 5 days without study" 0.2; shot 08switch_at_once 0.3; shot 09switch_later 12
+stop; co $CE 16 0; shot 10hall 0; at 836 872 0.2; shot 11tick_at_once 0.3; shot 12tick_later 14; bad tick
+stop; more $CD manage; sleep 14; up 200; up 200; tapon "Delete the group" 1.5; adb shell input text RAS%sMains%scircle; sleep 2; shot 17delete_ask 0; at 725 583 0.2; shot 18delete_6s 6; shot 19delete_later 8; bad delete
 bad all
 grep -v " 200" /tmp/circled.log | tail -10 | sed 's/^/@@NOTE server /'
 exit 0
