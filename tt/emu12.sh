@@ -43,7 +43,5 @@ net() { adb shell settings put global airplane_mode_on 0; adb shell svc wifi ena
 
 bring() { up 300; up 300; up 300; }
 look() { fresh "<int name=\"look_design\" value=\"$2\" /><int name=\"look_mode\" value=\"$3\" />$T$S"; sign; [ -n "$4" ] && put language "<string name=\"lang\">$4</string>"; adb shell "date 112712002026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; tab $G; sleep 3; shot $1_g1 0; up 700; shot $1_g2 0; st subject --es subject Polity; shot $1_sub 0; st exams; shot $1_ex 0; co $CD 5 2; shot $1_grp 0; more $CD manage; shot $1_man 0; bring; shot $1_man2 0; bad "$1"; }
-look dark 1 2; look sun 0 1; look twi 2 2; look sum 3 1; look sumd 3 2; look hi 1 1 hi; look ar 1 1 ar
-adb shell settings put system font_scale 1.5; sleep 3; look big 1 1; adb shell settings put system font_scale 1.0; adb shell wm size 720x1280; adb shell wm density 320; sleep 4; look de 1 1 de
-adb shell wm size reset; adb shell wm density reset; sleep 3; fresh "$T"; tab $G; shot out1 0; bring; shot out2 0; bad "signed out"
+look sun 0 1; look sund 0 2; look ta 1 1 ta; look te 1 1 te; look ru 1 1 ru
 exit 0
