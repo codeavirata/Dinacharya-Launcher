@@ -33,7 +33,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, target: google_apis, s: emu9, pk: '', gpu: swangle_indirect }
+          - { api: 34, target: google_apis, s: emu11, pk: '', gpu: swangle_indirect }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4
