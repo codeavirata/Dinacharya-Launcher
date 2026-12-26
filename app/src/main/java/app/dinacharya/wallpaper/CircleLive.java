@@ -66,9 +66,28 @@ final class CircleLive {
 
     // ------------------------------------------------------------------ what happens
 
+    /** Time in a room is counted once, when it is over or left: the seconds of its rounds since this person came in. */
+    private static void settle(Context c) {
+        SharedPreferences s = p(c);
+        if (s.getInt("lv_state", NONE) != TOGETHER || s.getBoolean("lv_counted", true)) return;
+        s.edit().putBoolean("lv_counted", true).apply();
+        LiveTimer t = timer(c);
+        long from = s.getLong("lv_from", 0), to = Math.min(System.currentTimeMillis(), t.end());
+        StudyStore.counted(c, from, to, (int) (t.studied(from, to) / 1000));
+    }
+
+    /** A room that ended while nobody looked: it is counted, and the server hears that it is over. */
+    static void ensure(Context c) {
+        SharedPreferences s = p(c);
+        int is = s.getInt("lv_state", NONE);
+        if (is == NONE || s.getLong("lv_until", 0) > System.currentTimeMillis()) return;
+        finish(c);
+    }
+
     private static void set(Context c, int state, long until, boolean auto, String circle) {
+        settle(c);
         p(c).edit().putInt("lv_state", state).putLong("lv_from", System.currentTimeMillis()).putLong("lv_until", until).putBoolean("lv_auto", auto)
-                .putString("lv_circle", circle).putBoolean("lv_sent", false).apply();
+                .putString("lv_circle", circle).putBoolean("lv_sent", false).putBoolean("lv_counted", state != TOGETHER).apply();
         if (state != TOGETHER) turnAt(c, 0);
         note(c);
     }
@@ -96,6 +115,7 @@ final class CircleLive {
 
     /** Goes into a room of a circle that is open now. */
     static void together(Context c, String circle, String room, LiveTimer t) {
+        StudyStore.finish(c);   // one timer at a time
         p(c).edit().putString("lv_room", room).putLong("tg_start", t.start).putInt("tg_study", t.study).putInt("tg_rest", t.rest).putInt("tg_rounds", t.rounds).apply();
         set(c, TOGETHER, t.end(), false, circle);
         turnAt(c, t.next(System.currentTimeMillis()));
@@ -108,8 +128,9 @@ final class CircleLive {
     static void follow(Context c, String room, LiveTimer t) {
         if (room.isEmpty() || !room.equals(room(c))) return;
         if (t == null) {
-            study(c, until(c), false);
-            tell(c);
+            long left = until(c) - System.currentTimeMillis();
+            finish(c);
+            StudyStore.start(c, "", (int) Math.max(1, left / MIN));
             return;
         }
         LiveTimer mine = timer(c);
@@ -125,26 +146,32 @@ final class CircleLive {
     }
 
     /**
-     * A slot question was answered. With "Start by itself" on, starting a study slot starts live study until the slot ends; a break or another slot
-     * ends what was started this way. What the person started by hand is left alone.
+     * A slot question was answered. With "Start by itself" on, starting a study slot starts the study timer until the slot ends; a break pauses it and
+     * another slot ends what was started this way. What the person started by hand is left alone.
      */
     static void slotChanged(Context context) {
         final Context c = context.getApplicationContext();
         try {
-            if (!CircleStore.signedIn(c) || !auto(c) || !shown(c)) return;
-            int is = now(c);
-            boolean mine = is != NONE && !p(c).getBoolean("lv_auto", false);
-            if (mine) return;
+            if (!CircleStore.signedIn(c) || !auto(c) || now(c) == TOGETHER) return;
+            StudyData d = StudyStore.load(c);
+            if (d.running != null && !p(c).getBoolean("slot_run", false)) return;   // started by hand
             SlotNow s = SlotNow.read(c);
             int type = s.kind == Routine.TASK ? Looks.type(s.kind, s.sub) : -1;
             long now = System.currentTimeMillis();
             if (!s.onBreak && !s.waiting && (type == Looks.STUDY || type == Looks.AFFAIRS) && s.runEndMs - now > MIN) {
-                if (is == STUDY && Math.abs(until(c) - s.runEndMs) < MIN) return;
-                study(c, s.runEndMs, true);
-            } else if (s.onBreak && is == STUDY) rest(c);
-            else if (!s.onBreak && is != NONE) finish(c);
-            else return;
-            tell(c);
+                String subject = StudyCount.subjectOf(d, s);
+                if (d.running != null && d.running.equalsIgnoreCase(subject)) {
+                    if (d.paused()) StudyStore.pause(c, false);
+                    if (Math.abs(StudyStore.load(c).endsAt() - s.runEndMs) < MIN) return;
+                }
+                StudyStore.start(c, subject, (int) Math.max(1, (s.runEndMs - now) / MIN));
+                p(c).edit().putBoolean("slot_run", true).apply();
+            } else if (d.running == null) return;
+            else if (s.onBreak) StudyStore.pause(c, true);
+            else {
+                StudyStore.finish(c);
+                p(c).edit().putBoolean("slot_run", false).apply();
+            }
         } catch (RuntimeException e) {
             CrashLog.note(c, "live slot", e);
         }
@@ -172,6 +199,19 @@ final class CircleLive {
         }, "circle-live").start();
     }
 
+    /** Sends the time that counts in the groups, when nobody may see the study live. */
+    static void count(Context context) {
+        final Context c = context.getApplicationContext();
+        if (!StudyCount.wanted(c)) return;
+        new Thread(() -> {
+            try {
+                if (CircleStore.client(c).call("study", "study", StudyCount.study(c)).network) CircleStore.CircleJob.soon(c);
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "study count", e);
+            }
+        }, "circle-count").start();
+    }
+
     /** Sends what is going on, if the server does not know it yet; null when it does. Not on the main thread. */
     static synchronized CircleClient.Answer push(CircleClient api, Context c) {
         SharedPreferences s = p(c);
@@ -179,9 +219,9 @@ final class CircleLive {
         long now = System.currentTimeMillis(), from = s.getLong("lv_from", now);
         int is = now(c);
         CircleClient.Answer r;
-        if (is == TOGETHER) r = api.call("live", "state", "together", "room", s.getString("lv_room", ""));
-        else if (is == NONE) r = api.call("live", "state", "off");
-        else r = api.call("live", "state", is == STUDY ? "study" : "break", "left", LiveTimer.minutesLeft(until(c), now), "ago", (int) Math.max(0, Math.min(240, (now - from) / MIN)));
+        if (is == TOGETHER) r = api.call("live", "state", "together", "room", s.getString("lv_room", ""), "study", StudyCount.study(c));
+        else if (is == NONE) r = api.call("live", "state", "off", "study", StudyCount.study(c));
+        else r = api.call("live", "state", is == STUDY ? "study" : "break", "left", LiveTimer.minutesLeft(until(c), now), "ago", (int) Math.max(0, Math.min(240, (now - from) / MIN)), "study", StudyCount.study(c));
         // what was refused is not sent again; only a server that was not reached is asked once more
         if (!r.network && s.getLong("lv_from", 0) == from) s.edit().putBoolean("lv_sent", true).apply();
         return r;
@@ -303,7 +343,8 @@ final class CircleLive {
                     String circle = p(c).getString("lv_circle", "");
                     if (at == LiveTimer.OVER) {
                         bell(c, "The room is closed", Lang.tr("Well done. You studied together."), circle);
-                        note(c);
+                        finish(c);
+                        tell(c);
                     } else {
                         bell(c, at == LiveTimer.BREAK ? "Time for a break" : "Back to study", Lang.tr("Round " + t.round(now) + " of " + t.rounds), circle);
                         note(c);

@@ -3712,7 +3712,7 @@ Disciple mode: no way past	Modo discípulo: sem como burlar
 You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	Você pode quebrar um bloqueio esperando 30 segundos e digitando uma frase; um bloqueio no modo discípulo não pode ser quebrado.
 Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	Grátis: um bloqueio para {1} apps, também no modo discípulo. O Pro traz grupos de apps maiores e quantos bloqueios você quiser.
 Groups	Grupos
-Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	Os grupos de estudo funcionam no Planejador, porque classificam os dias que você planeja. Você pode trocar o estilo nas Configurações.
+Study groups are part of Planner. You can switch the style in Settings.	Os grupos de estudo funcionam no Planejador. Você pode trocar o estilo nas Configurações.
 A strict slot or Monk mode is on. You can switch to Simple when it ends.	Um bloco estrito ou o modo monge está ativo. Você poderá mudar para “Simples” quando terminar.
 See my result	Ver meu resultado
 Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	Grátis: 1 bloqueio, {1} apps e modo discípulo. Pro: grupos maiores
@@ -3919,3 +3919,185 @@ Everything waits until the slot ends	Tudo espera até o bloco terminar
 For all your groups	Para todos os seus grupos
 {1} days left	Faltam {1} dias
 Goal	Meta
+Hall	Salão
+Attendance	Presença
+Day	Dia
+Month	Mês
+No lamp is lit	Nenhuma lâmpada acesa
+1 lamp is lit	1 lâmpada acesa
+{1} lamps are lit	{1} lâmpadas acesas
+Not shared	Não compartilhado
+Open my timer	Abrir meu cronômetro
+Missions today	Missões de hoje
+{1} of {2} did it	{1} de {2} fizeram
+{1} today	{1} hoje
+Add a mission	Adicionar uma missão
+Something everyone does each day	Algo que todos fazem todo dia
+Up to 4 for each day	Até 4 por dia
+Not done after all	No fim não foi feita
+Light the lamp early	Acender a lâmpada cedo
+Study so many hours	Estudar tantas horas
+Something of your own	Algo seu
+Lamp lit before	Lâmpada acesa antes de
+Lamp lit before {1}	Lâmpada acesa antes das {1}
+Study {1} hours	Estudar {1} horas
+Each person says when it is done.	Cada pessoa diz quando está feito.
+Write 2 answers	Escrever 2 respostas
+After	Depois
+Nobody is here yet	Ainda não há ninguém aqui
+Does not share the study time	Não compartilha o tempo de estudo
+Lamp not lit yet	Lâmpada ainda apagada
+No study	Sem estudo
+{1}% phone-free	{1}% sem o celular
+Phone use not measured	Uso do celular não medido
+{1} to {2} place.	{1} para o {2} lugar.
+You are in front.	Você está na frente.
+The day ends at {1}, so a late night still counts for today.	O dia termina às {1}, então a noite tarde ainda conta para hoje.
+The week ends on Sunday night.	A semana termina no domingo à noite.
+The month ends on its last night.	O mês termina em sua última noite.
+Under {1}	Menos de {1}
+The small time is when the first lamp of the day was lit.	O horário pequeno é quando a primeira lâmpada do dia foi acesa.
+{1} missed the goal every day	{1} não atingiu a meta nenhum dia
+Only the owner sees this	Só o dono vê isto
+Send a note	Enviar uma nota
+Study this week, on average	Estudo médio desta semana
+No study yet this week	Ainda sem estudo nesta semana
+{1} behind	{1} atrás
+Up early, no phone, or hours against one person	Acordar cedo, sem celular ou horas contra uma pessoa
+Which team studied longest this week	Qual equipe estudou mais nesta semana
+Who got better, and who began early	Quem melhorou e quem começou cedo
+How everyone stands	Como cada um está
+Tap to light your lamp	Toque para acender sua lâmpada
+Study once and you stay in the group	Estude uma vez e você fica no grupo
+The hall	O salão de estudo
+Daily goal for everyone	Meta diária para todos
+The attendance is measured by it	A presença é medida por ela
+Who can find it	Quem pode encontrá-lo
+Only with my code	Só com meu código
+Anyone, after I accept	Qualquer pessoa, se eu aceitar
+Anyone	Qualquer pessoa
+Not chosen	Não escolhido
+What the group is about	Sobre o que é o grupo
+Shown before someone joins	Mostrado antes de entrar
+Remove after {1} days without study	Remover após {1} dias sem estudar
+They are warned the day before	A pessoa é avisada um dia antes
+Show the group to everyone?	Mostrar o grupo a todos?
+People who prepare for the same exam can find its name, what it is about and how many study in it. Names of members are seen only by members.	Quem se prepara para o mesmo exame pode ver o nome, o assunto e quantos estudam nele. Os nomes dos membros só são vistos por membros.
+When you study, what you expect, your city	Quando você estuda, o que espera, sua cidade
+Others can wake me up	Outros podem me acordar
+Once in 3 hours, never while I study	Uma vez a cada 3 horas, nunca enquanto estudo
+For mentors and for challenges, with plan and focus	Para mentores e desafios, com plano e foco
+For the ranking, the attendance and our goal	Para a classificação, a presença e nossa meta
+Lights your lamp while you study, and shows when your day began	Acende sua lâmpada enquanto você estuda e mostra quando seu dia começou
+Which study time counts here?	Qual tempo de estudo conta aqui?
+The others see one time, not the subjects.	Os outros veem um só tempo, não as matérias.
+Tap a subject and your lamp is lit: the time runs, and your groups see that you study. A group ranks its people by the time they studied. Your syllabus, revision, tests and exams are under it; they are your own and stay on this phone.	Toque em uma matéria e sua lâmpada acende: o tempo corre e seus grupos veem que você estuda. Um grupo classifica as pessoas pelo tempo estudado. Abaixo ficam seu conteúdo, revisões, testes e exames; são seus e ficam neste celular.
+Find a group	Encontrar um grupo
+Add your first subject	Adicione sua primeira matéria
+Another subject or a set time	Outra matéria ou um tempo definido
+Study with others	Estude com outros
+See whose lamp is lit, and who studied longest today.	Veja quais lâmpadas estão acesas e quem estudou mais hoje.
+Others see your name, your study time and when you start. Never your apps, messages or location.	Os outros veem seu nome, seu tempo de estudo e quando você começa. Nunca seus apps, mensagens ou localização.
+Find one for your exam, make your own, or type the code a friend sent you.	Encontre um para seu exame, crie o seu ou digite o código que um amigo enviou.
+Ranking by exam	Classificação por exame
+You and everyone who prepares for the same exam	Você e todos que se preparam para o mesmo exame
+How study groups work	Como funcionam os grupos de estudo
+Wake up, it is time to study	Acorde, é hora de estudar
+Your place goes to someone else tomorrow	Amanhã seu lugar vai para outra pessoa
+No daily goal	Sem meta diária
+Lamp off since {1}	Lâmpada apagada desde {1}
+Studying for {1}	Estudando há {1}
+Wake up {1}	Acordar {1}
+Sent. It is seen the next time the phone is used, or within about an hour.	Enviado. Será visto na próxima vez que o celular for usado, ou em cerca de uma hora.
+This lamp is lit. Nobody is woken up during study time.	Esta lâmpada está acesa. Ninguém é acordado durante o estudo.
+Does not want to be woken up	Não quer ser acordado
+Woken up already. Again in {1}	Já foi acordado. De novo em {1}
+Once in 3 hours, and never during study time	Uma vez a cada 3 horas, e nunca durante o estudo
+Challenge: more hours this week	Desafio: mais horas nesta semana
+Study together in a room	Estudar juntos em uma sala
+See everything	Ver tudo
+Your lamp is lit while you study: people in this group see it, for how long, and when your day began. They do not see what you study. You can switch this off under What I share.	Sua lâmpada fica acesa enquanto você estuda: as pessoas do grupo veem isso, há quanto tempo e quando seu dia começou. Não veem o que você estuda. Você pode desligar isso em O que eu compartilho.
+Other apps are locked while you study. Pause to use the phone.	Os outros apps ficam bloqueados enquanto você estuda. Pause para usar o celular.
+Name, exam or city	Nome, exame ou cidade
+6h a day or more	6h por dia ou mais
+Hindi	Hindi
+Has places	Tem vagas
+No group fits yet	Nenhum grupo encontrado ainda
+Be the first: create one, and others who prepare for the same exam can find it.	Seja o primeiro: crie um, e quem se prepara para o mesmo exame poderá encontrá-lo.
+Try other words, or take a filter away.	Tente outras palavras ou tire um filtro.
+There are more. Type a word to find the right one.	Há mais. Digite uma palavra para achar o certo.
+You are in it	Você está nele
+average	média
+Members averaged {1} last week	Média dos membros na semana passada: {1}
+The goal of each member	A meta de cada membro
+A mission for every day	Uma missão para cada dia
+{1} of {2} members	{1} de {2} membros
+1 is studying now	1 está estudando agora
+{1} are studying now	{1} estão estudando agora
+{1} days without study	{1} dias sem estudo
+Then your place goes to someone else	Então seu lugar vai para outra pessoa
+Members see your name, your study time and when you start. They never see your apps, phone number or email.	Os membros veem seu nome, seu tempo de estudo e quando você começa. Nunca veem seus apps, telefone ou e-mail.
+You have asked already. The owner has to accept you.	Você já pediu. O dono precisa aceitar você.
+Join the group	Entrar no grupo
+Your request was sent. You are in when the owner accepts it.	Pedido enviado. Você entra quando o dono aceitar.
+The name or the text	O nome ou o texto
+Rude or unsafe	Grosseiro ou inseguro
+Not a study group	Não é um grupo de estudo
+Thank you. We look at it.	Obrigado. Vamos verificar.
+You guide the others and are in no ranking	Você guia os outros e não está em nenhuma classificação
+Create the group	Criar o grupo
+Nobody can find it	Ninguém pode encontrá-lo
+Shown under Find a group	Aparece em Encontrar um grupo
+Shown under Find a group, until it is full	Aparece em Encontrar um grupo até ficar cheio
+You today	Você hoje
+You this week	Você nesta semana
+You this month	Você neste mês
+Only a few people are in this ranking so far	Ainda há poucas pessoas nesta classificação
+Longer than {1} of 100 people who prepare for {2}	Mais que {1} de cada 100 pessoas que se preparam para {2}
+Longest today	Mais tempo hoje
+Longest this week	Mais tempo nesta semana
+Longest this month	Mais tempo neste mês
+Hidden name	Nome oculto
+Report this name?	Denunciar este nome?
+If several people report it, it is hidden from everyone.	Se várias pessoas denunciarem, ele é ocultado para todos.
+You are in it. Others see your nickname, never your name or your groups.	Você está nela. Os outros veem seu apelido, nunca seu nome ou seus grupos.
+Off until you turn it on. Others see a nickname, never your name or your groups.	Desligado até você ligar. Os outros veem um apelido, nunca seu nome ou seus grupos.
+Take part	Participar
+Leave the ranking	Sair da classificação
+Leave the ranking?	Sair da classificação?
+Your nickname and your numbers in it are deleted.	Seu apelido e seus números nela são apagados.
+Change nickname	Mudar apelido
+Your nickname	Seu apelido
+You are ranked with everyone who prepares for	Você é classificado com todos que se preparam para
+Do not use your real name.	Não use seu nome verdadeiro.
+Nickname	Apelido
+State PSC	PSC estadual
+Banking	Bancos
+Railway	Ferrovia
+Teaching	Ensino
+Law	Direito
+{1} hours {2} min	{1} horas {2} min
+You are {1} today	Você está em {1} hoje
+Light your lamp	Acenda sua lâmpada
+Your time is added up by subject. The names of your subjects stay on this phone.	Seu tempo é somado por matéria. Os nomes das suas matérias ficam neste celular.
+Other apps are open	Os outros apps estão abertos
+Other apps are open while you pause	Os outros apps ficam abertos na pausa
+Other apps are locked	Os outros apps estão bloqueados
+Lock them and study without the phone	Bloqueie-os e estude sem o celular
+Calls and 1 allowed app still work	Ligações e 1 app permitido funcionam
+Calls and {1} allowed apps still work	Ligações e {1} apps permitidos funcionam
+Your groups do not see that you study. You can change it under What I share.	Seus grupos não veem que você estuda. Você pode mudar isso em O que eu compartilho.
+You are the first one now	Você é o primeiro agora
+are studying too	também estão estudando
+is studying too	também está estudando
+Lock other apps while you study?	Bloquear outros apps enquanto você estuda?
+Calls, your home screen and the apps you allow still work. A pause opens everything. Your groups see how much of your time was without the phone, never which apps you use.	Ligações, a tela inicial e os apps que você permitir continuam funcionando. A pausa abre tudo. Seus grupos veem quanto do seu tempo foi sem o celular, nunca quais apps você usa.
+Lock them	Bloquear
+Lock other apps	Bloquear outros apps
+While the timer runs. A pause opens them.	Enquanto o cronômetro corre. A pausa os abre.
+Allowed apps	Apps permitidos
+None besides calls	Nenhum além de ligações
+While you study	Enquanto você estuda
+Which apps do you need to study?	De quais apps você precisa para estudar?
+goal	meta
+{1} of {2} studying	{1} de {2} estudando

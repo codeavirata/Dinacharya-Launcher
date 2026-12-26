@@ -177,7 +177,8 @@ final class Kit {
                 final int at = i;
                 TextView t = Ui.label(c, names[i], 14, Ui.INK, true);
                 t.setGravity(Gravity.CENTER);
-                t.setMaxLines(2);
+                t.setMaxLines(Lang.tr(names[i]).indexOf(' ') > 0 ? 2 : 1);   // one word is never broken: with big letters it gets smaller
+                t.setAutoSizeTextTypeUniformWithConfiguration(9, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
                 t.setPadding(Ui.dp(c, 4), 0, Ui.dp(c, 4), 0);
                 t.setMinHeight(Ui.dp(c, 48));
                 t.setMinimumHeight(Ui.dp(c, 48));

@@ -41,6 +41,8 @@ public final class CircleRules {
             case "rest": return "Take some rest";
             case "thanks": return "Thank you";
             case "nudge": return "Time to study";
+            case "wake": return "Wake up, it is time to study";
+            case "idle": return "Your place goes to someone else tomorrow";
             case "lighter": return "Suggests a lighter day";
             case "together": return "Wants to study with you";
             default: return "";

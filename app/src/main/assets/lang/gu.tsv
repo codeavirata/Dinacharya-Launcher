@@ -3716,7 +3716,7 @@ Disciple mode: no way past	શિષ્ય મોડ: કોઈ રસ્તો 
 You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	30 સેકન્ડ રાહ જોઈને અને એક વાક્ય લખીને તમે લૉક તોડી શકો છો; શિષ્ય મોડનું લૉક તોડી શકાતું નથી.
 Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	મફત: એક લૉક જેમાં {1} ઍપ આવે છે, શિષ્ય મોડમાં પણ. Pro ઍપના મોટા જૂથ અને જોઈએ તેટલાં લૉક આપે છે.
 Groups	ગ્રુપ
-Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	સ્ટડી ગ્રુપ પ્લાનરમાં ચાલે છે, કારણ કે તે તમે આયોજન કરેલા દિવસોની રૅન્ક બનાવે છે. તમે સેટિંગ્સમાં સ્ટાઇલ બદલી શકો છો.
+Study groups are part of Planner. You can switch the style in Settings.	સ્ટડી ગ્રુપ પ્લાનરમાં ચાલે છે. તમે સેટિંગ્સમાં સ્ટાઇલ બદલી શકો છો.
 A strict slot or Monk mode is on. You can switch to Simple when it ends.	કડક સ્લૉટ અથવા મૉન્ક મોડ ચાલુ છે. તે પૂરો થાય ત્યારે તમે “સરળ” પર જઈ શકો છો.
 See my result	મારું પરિણામ જુઓ
 Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	મફત: 1 લૉક, {1} ઍપ અને શિષ્ય મોડ. Pro: મોટા જૂથ
@@ -3923,3 +3923,185 @@ Everything waits until the slot ends	સ્લૉટ પૂરો થાય ત�
 For all your groups	તમારા બધા ગ્રુપ માટે
 {1} days left	{1} દિવસ બાકી
 Goal	લક્ષ્ય
+Hall	હૉલ
+Attendance	હાજરી
+Day	દિવસ
+Month	મહિનો
+No lamp is lit	કોઈ લૅમ્પ ચાલુ નથી
+1 lamp is lit	1 લૅમ્પ ચાલુ છે
+{1} lamps are lit	{1} લૅમ્પ ચાલુ છે
+Not shared	શેર કર્યું નથી
+Open my timer	મારું ટાઇમર ખોલો
+Missions today	આજના મિશન
+{1} of {2} did it	{2} માંથી {1} એ કર્યું
+{1} today	આજે {1}
+Add a mission	મિશન ઉમેરો
+Something everyone does each day	જે બધા દરરોજ કરે
+Up to 4 for each day	દરેક દિવસ માટે 4 સુધી
+Not done after all	ખરેખર નથી થયું
+Light the lamp early	લૅમ્પ વહેલો ચાલુ કરો
+Study so many hours	આટલા કલાક ભણો
+Something of your own	તમારું પોતાનું કંઈક
+Lamp lit before	લૅમ્પ આ પહેલાં ચાલુ
+Lamp lit before {1}	{1} પહેલાં લૅમ્પ ચાલુ
+Study {1} hours	{1} કલાક ભણો
+Each person says when it is done.	દરેક જણ પોતે કહે કે થઈ ગયું.
+Write 2 answers	2 જવાબ લખો
+After	પછી
+Nobody is here yet	અહીં હજી કોઈ નથી
+Does not share the study time	અભ્યાસનો સમય શેર કરતા નથી
+Lamp not lit yet	લૅમ્પ હજી ચાલુ નથી થયો
+No study	અભ્યાસ નહીં
+{1}% phone-free	{1}% ફોન વગર
+Phone use not measured	ફોનનો ઉપયોગ મપાયો નથી
+{1} to {2} place.	{2} સ્થાનથી {1} દૂર.
+You are in front.	તમે સૌથી આગળ છો.
+The day ends at {1}, so a late night still counts for today.	દિવસ {1} વાગ્યે પૂરો થાય છે, એટલે મોડી રાત પણ આજમાં ગણાય છે.
+The week ends on Sunday night.	અઠવાડિયું રવિવારની રાતે પૂરું થાય છે.
+The month ends on its last night.	મહિનો તેની છેલ્લી રાતે પૂરો થાય છે.
+Under {1}	{1} થી ઓછું
+The small time is when the first lamp of the day was lit.	નાનો સમય એટલે દિવસનો પહેલો લૅમ્પ ક્યારે ચાલુ થયો.
+{1} missed the goal every day	{1} દરરોજ લક્ષ્ય ચૂક્યા
+Only the owner sees this	આ ફક્ત માલિક જુએ છે
+Send a note	નોંધ મોકલો
+Study this week, on average	આ અઠવાડિયાનો સરેરાશ અભ્યાસ
+No study yet this week	આ અઠવાડિયે હજી અભ્યાસ નથી
+{1} behind	{1} પાછળ
+Up early, no phone, or hours against one person	વહેલા ઊઠવું, ફોન વગર, અથવા એક જણ સામે કલાકો
+Which team studied longest this week	આ અઠવાડિયે કઈ ટીમ સૌથી વધુ ભણી
+Who got better, and who began early	કોણ આગળ વધ્યું અને કોણે વહેલું શરૂ કર્યું
+How everyone stands	બધાની સ્થિતિ
+Tap to light your lamp	લૅમ્પ ચાલુ કરવા ટૅપ કરો
+Study once and you stay in the group	એક વાર ભણો અને ગ્રુપમાં રહો
+The hall	અભ્યાસ હૉલ
+Daily goal for everyone	બધા માટે રોજનું લક્ષ્ય
+The attendance is measured by it	હાજરી આનાથી મપાય છે
+Who can find it	આને કોણ શોધી શકે
+Only with my code	ફક્ત મારા કોડથી
+Anyone, after I accept	કોઈ પણ, હું સ્વીકારું પછી
+Anyone	કોઈ પણ
+Not chosen	પસંદ કર્યું નથી
+What the group is about	ગ્રુપ શેના વિશે છે
+Shown before someone joins	જોડાતાં પહેલાં દેખાય છે
+Remove after {1} days without study	{1} દિવસ ન ભણે તો દૂર કરો
+They are warned the day before	એક દિવસ પહેલાં ચેતવણી મળે છે
+Show the group to everyone?	ગ્રુપ બધાને બતાવવું?
+People who prepare for the same exam can find its name, what it is about and how many study in it. Names of members are seen only by members.	એ જ પરીક્ષાની તૈયારી કરતા લોકો તેનું નામ, વિગત અને કેટલા લોકો ભણે છે તે જોઈ શકે છે. સભ્યોનાં નામ ફક્ત સભ્યો જુએ છે.
+When you study, what you expect, your city	તમે ક્યારે ભણો છો, શું અપેક્ષા છે, તમારું શહેર
+Others can wake me up	બીજા મને જગાડી શકે છે
+Once in 3 hours, never while I study	3 કલાકમાં એક વાર, ભણતી વખતે ક્યારેય નહીં
+For mentors and for challenges, with plan and focus	મેન્ટર અને પડકારો માટે, યોજના અને ફોકસ સાથે
+For the ranking, the attendance and our goal	રેન્કિંગ, હાજરી અને આપણા લક્ષ્ય માટે
+Lights your lamp while you study, and shows when your day began	ભણતી વખતે તમારો લૅમ્પ ચાલુ થાય છે, અને તમારો દિવસ ક્યારે શરૂ થયો તે દેખાય છે
+Which study time counts here?	અહીં કયો અભ્યાસ સમય ગણાય?
+The others see one time, not the subjects.	બીજાને એક જ સમય દેખાય છે, વિષયો નહીં.
+Tap a subject and your lamp is lit: the time runs, and your groups see that you study. A group ranks its people by the time they studied. Your syllabus, revision, tests and exams are under it; they are your own and stay on this phone.	કોઈ વિષય પર ટૅપ કરો અને તમારો લૅમ્પ ચાલુ થાય છે: સમય ચાલે છે અને તમારા ગ્રુપ જુએ છે કે તમે ભણો છો. ગ્રુપમાં રેન્ક અભ્યાસના સમયથી બને છે. નીચે તમારો સિલેબસ, રિવિઝન, ટેસ્ટ અને પરીક્ષાઓ છે; તે તમારાં પોતાનાં છે અને આ ફોન પર જ રહે છે.
+Find a group	ગ્રુપ શોધો
+Add your first subject	તમારો પહેલો વિષય ઉમેરો
+Another subject or a set time	બીજો વિષય અથવા નક્કી સમય
+Study with others	બીજા સાથે ભણો
+See whose lamp is lit, and who studied longest today.	જુઓ કોનો લૅમ્પ ચાલુ છે અને આજે કોણ સૌથી વધુ ભણ્યું.
+Others see your name, your study time and when you start. Never your apps, messages or location.	બીજા તમારું નામ, અભ્યાસનો સમય અને તમે ક્યારે શરૂ કરો છો તે જુએ છે. તમારી ઍપ, સંદેશા કે સ્થળ ક્યારેય નહીં.
+Find one for your exam, make your own, or type the code a friend sent you.	તમારી પરીક્ષાનું ગ્રુપ શોધો, પોતાનું બનાવો, અથવા મિત્રે મોકલેલો કોડ લખો.
+Ranking by exam	પરીક્ષા પ્રમાણે રેન્કિંગ
+You and everyone who prepares for the same exam	તમે અને એ જ પરીક્ષાની તૈયારી કરતા બધા
+How study groups work	અભ્યાસ ગ્રુપ કેવી રીતે કામ કરે છે
+Wake up, it is time to study	ઊઠો, ભણવાનો સમય થયો
+Your place goes to someone else tomorrow	કાલે તમારી જગ્યા બીજા કોઈને મળશે
+No daily goal	રોજનું લક્ષ્ય નથી
+Lamp off since {1}	{1} થી લૅમ્પ બંધ છે
+Studying for {1}	{1} થી ભણે છે
+Wake up {1}	{1} ને જગાડો
+Sent. It is seen the next time the phone is used, or within about an hour.	મોકલ્યું. ફોનનો આગલી વાર ઉપયોગ થાય ત્યારે, અથવા લગભગ એક કલાકમાં દેખાશે.
+This lamp is lit. Nobody is woken up during study time.	આ લૅમ્પ ચાલુ છે. ભણતી વખતે કોઈને જગાડાતું નથી.
+Does not want to be woken up	જગાડવામાં આવે એમ નથી ઇચ્છતા
+Woken up already. Again in {1}	પહેલેથી જગાડ્યા છે. ફરી {1} પછી
+Once in 3 hours, and never during study time	3 કલાકમાં એક વાર, અને ભણતી વખતે ક્યારેય નહીં
+Challenge: more hours this week	પડકાર: આ અઠવાડિયે વધુ કલાક
+Study together in a room	રૂમમાં સાથે ભણો
+See everything	બધું જુઓ
+Your lamp is lit while you study: people in this group see it, for how long, and when your day began. They do not see what you study. You can switch this off under What I share.	ભણતી વખતે તમારો લૅમ્પ ચાલુ રહે છે: ગ્રુપના લોકો તે, કેટલા સમયથી, અને તમારો દિવસ ક્યારે શરૂ થયો તે જુએ છે. તમે શું ભણો છો તે જોતા નથી. "હું શું શેર કરું છું" માં આ બંધ કરી શકો છો.
+Other apps are locked while you study. Pause to use the phone.	ભણતી વખતે બીજી ઍપ બંધ છે. ફોન વાપરવા ટાઇમર થોભાવો.
+Name, exam or city	નામ, પરીક્ષા અથવા શહેર
+6h a day or more	રોજ 6 કલાક કે વધુ
+Hindi	હિન્દી
+Has places	જગ્યા છે
+No group fits yet	હજી કોઈ ગ્રુપ મેળ ખાતું નથી
+Be the first: create one, and others who prepare for the same exam can find it.	પહેલ કરો: ગ્રુપ બનાવો, અને એ જ પરીક્ષાની તૈયારી કરતા બીજા તેને શોધી શકશે.
+Try other words, or take a filter away.	બીજા શબ્દો અજમાવો, અથવા એક ફિલ્ટર કાઢો.
+There are more. Type a word to find the right one.	હજી વધુ છે. સાચું શોધવા શબ્દ લખો.
+You are in it	તમે આમાં છો
+average	સરેરાશ
+Members averaged {1} last week	ગયા અઠવાડિયે સભ્યોની સરેરાશ {1}
+The goal of each member	દરેક સભ્યનું પોતાનું લક્ષ્ય
+A mission for every day	દરેક દિવસનું મિશન
+{1} of {2} members	{2} માંથી {1} સભ્યો
+1 is studying now	1 અત્યારે ભણે છે
+{1} are studying now	{1} અત્યારે ભણે છે
+{1} days without study	{1} દિવસ અભ્યાસ વગર
+Then your place goes to someone else	પછી તમારી જગ્યા બીજા કોઈને મળે છે
+Members see your name, your study time and when you start. They never see your apps, phone number or email.	સભ્યો તમારું નામ, અભ્યાસનો સમય અને તમે ક્યારે શરૂ કરો છો તે જુએ છે. તમારી ઍપ, ફોન નંબર કે ઇમેઇલ ક્યારેય જોતા નથી.
+You have asked already. The owner has to accept you.	તમે પહેલેથી પૂછ્યું છે. માલિકે સ્વીકારવાનું બાકી છે.
+Join the group	ગ્રુપમાં જોડાઓ
+Your request was sent. You are in when the owner accepts it.	વિનંતી મોકલી. માલિક સ્વીકારે એટલે તમે જોડાઈ જશો.
+The name or the text	નામ અથવા લખાણ
+Rude or unsafe	અસભ્ય અથવા અસુરક્ષિત
+Not a study group	અભ્યાસનું ગ્રુપ નથી
+Thank you. We look at it.	આભાર. અમે તપાસીશું.
+You guide the others and are in no ranking	તમે બીજાને માર્ગદર્શન આપો છો અને કોઈ રેન્કિંગમાં નથી
+Create the group	ગ્રુપ બનાવો
+Nobody can find it	કોઈ શોધી શકતું નથી
+Shown under Find a group	"ગ્રુપ શોધો" માં દેખાય છે
+Shown under Find a group, until it is full	"ગ્રુપ શોધો" માં દેખાય છે, જગ્યા હોય ત્યાં સુધી
+You today	આજે તમે
+You this week	આ અઠવાડિયે તમે
+You this month	આ મહિને તમે
+Only a few people are in this ranking so far	આ રેન્કિંગમાં હજી થોડા જ લોકો છે
+Longer than {1} of 100 people who prepare for {2}	{2} ની તૈયારી કરતા 100 માંથી {1} લોકોથી વધુ
+Longest today	આજે સૌથી વધુ
+Longest this week	આ અઠવાડિયે સૌથી વધુ
+Longest this month	આ મહિને સૌથી વધુ
+Hidden name	છુપાવેલું નામ
+Report this name?	આ નામની ફરિયાદ કરવી?
+If several people report it, it is hidden from everyone.	ઘણા લોકો ફરિયાદ કરે તો તે બધાથી છુપાઈ જાય છે.
+You are in it. Others see your nickname, never your name or your groups.	તમે આમાં છો. બીજા તમારું ઉપનામ જુએ છે, તમારું નામ કે ગ્રુપ ક્યારેય નહીં.
+Off until you turn it on. Others see a nickname, never your name or your groups.	તમે ચાલુ ન કરો ત્યાં સુધી બંધ. બીજા ઉપનામ જુએ છે, તમારું નામ કે ગ્રુપ ક્યારેય નહીં.
+Take part	ભાગ લો
+Leave the ranking	રેન્કિંગ છોડો
+Leave the ranking?	રેન્કિંગ છોડવું?
+Your nickname and your numbers in it are deleted.	તેમાંનું તમારું ઉપનામ અને આંકડા કાઢી નાખવામાં આવે છે.
+Change nickname	ઉપનામ બદલો
+Your nickname	તમારું ઉપનામ
+You are ranked with everyone who prepares for	તમારો રેન્ક એ બધા સાથે બને છે જે તૈયારી કરે છે:
+Do not use your real name.	તમારું સાચું નામ ન વાપરો.
+Nickname	ઉપનામ
+State PSC	રાજ્ય PSC
+Banking	બૅન્કિંગ
+Railway	રેલવે
+Teaching	શિક્ષણ
+Law	કાયદો
+{1} hours {2} min	{1} કલાક {2} મિનિટ
+You are {1} today	આજે તમે {1} છો
+Light your lamp	તમારો લૅમ્પ ચાલુ કરો
+Your time is added up by subject. The names of your subjects stay on this phone.	તમારો સમય વિષય પ્રમાણે ઉમેરાય છે. વિષયોનાં નામ આ ફોન પર જ રહે છે.
+Other apps are open	બીજી ઍપ ખુલ્લી છે
+Other apps are open while you pause	થોભો ત્યારે બીજી ઍપ ખુલ્લી છે
+Other apps are locked	બીજી ઍપ બંધ છે
+Lock them and study without the phone	તેમને બંધ કરો અને ફોન વગર ભણો
+Calls and 1 allowed app still work	કૉલ અને 1 માન્ય ઍપ ચાલે છે
+Calls and {1} allowed apps still work	કૉલ અને {1} માન્ય ઍપ ચાલે છે
+Your groups do not see that you study. You can change it under What I share.	તમારા ગ્રુપ જોતા નથી કે તમે ભણો છો. "હું શું શેર કરું છું" માં બદલી શકો છો.
+You are the first one now	અત્યારે તમે પહેલા છો
+are studying too	પણ ભણે છે
+is studying too	પણ ભણે છે
+Lock other apps while you study?	ભણતી વખતે બીજી ઍપ બંધ કરવી?
+Calls, your home screen and the apps you allow still work. A pause opens everything. Your groups see how much of your time was without the phone, never which apps you use.	કૉલ, હોમ સ્ક્રીન અને તમે માન્ય કરેલી ઍપ ચાલે છે. થોભાવવાથી બધું ખૂલે છે. તમારા ગ્રુપ જુએ છે કે કેટલો સમય ફોન વગર ગયો, કઈ ઍપ વાપરો છો તે ક્યારેય નહીં.
+Lock them	બંધ કરો
+Lock other apps	બીજી ઍપ બંધ કરો
+While the timer runs. A pause opens them.	ટાઇમર ચાલે ત્યાં સુધી. થોભાવવાથી ખૂલે છે.
+Allowed apps	માન્ય ઍપ
+None besides calls	કૉલ સિવાય કોઈ નહીં
+While you study	ભણતી વખતે
+Which apps do you need to study?	ભણવા માટે કઈ ઍપ જોઈએ?
+goal	લક્ષ્ય
+{1} of {2} studying	{2} માંથી {1} ભણે છે

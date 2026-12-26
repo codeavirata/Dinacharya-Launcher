@@ -39,7 +39,7 @@ public class MainActivity extends LangActivity {
     /** How the app is used (see {@link AppMode}): Simple has no Routine and no Insights tab. Read when the screen is made; a switch remakes it. */
     private int appMode = AppMode.ROUTINE;
     private static final String[] TAB_NAMES = {"Home", "Routine", "Groups", "Insights", "Backup", "Settings"};
-    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.PEOPLE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
+    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.LAMP, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
     static final int REQ_GOOGLE = 81;
     /** An extra other screens can send to open a page: "pro" opens the Dinacharya Pro page, "ready" shows the end-of-setup message. */
     static final String EXTRA_OPEN = "open";
@@ -242,7 +242,7 @@ public class MainActivity extends LangActivity {
         if (open.startsWith("circle")) {   // a circle's link, with its code after the slash
             go(TAB_CIRCLE);
             if (tab == TAB_CIRCLE) ((CirclePage) pages[TAB_CIRCLE]).offer(CircleClient.code(open));
-            else new DBuilder(this).setTitle("Study groups").setMessage("Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
+            else new DBuilder(this).setTitle("Study groups").setMessage("Study groups are part of Planner. You can switch the style in Settings.").setPositiveButton("OK", null).show();
         } else if ("pro".equals(open)) openPro();
         else if ("alarms".equals(open)) {
             go(TAB_SETTINGS);
