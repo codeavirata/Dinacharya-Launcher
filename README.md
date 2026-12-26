@@ -299,7 +299,7 @@ uninstall. It stops itself when you switch it off, when nothing is locked or pau
 name of the app in front is compared with your own list (nothing is saved or sent). The settings card, the Pro prompts and the
 text next to locks and pauses say whether it is on.
 
-### Disciple mode and Monk mode (Pro)
+### Disciple mode and Monk mode (free from version 139)
 
 A slot can be in **Disciple mode**: it has no break, no early finish, no change of plan, no swap, skip or day off, its app locks and
 pauses cannot be broken (no "Break the lock", no "Open anyway", the strong lock cannot be switched off), and neither the slot nor the
@@ -1943,19 +1943,24 @@ Android 8.0 or newer.
 
 **1.0, build 30:** the app's Google Play package name (`applicationId`) is now `app.dinacharya.launcher` (the code keeps its folders and `namespace`). The report-sharing provider uses the new name too, so the new app installs beside an older build. Nothing else changed.
 
-## Circle
+## Study groups (called Circle before version 139)
+
+On the screen this is **Study groups**, with the tab **Groups**; in the code, the server and the links it is still *circle*. `CircleClient.groups` puts the server's sentences into the new words.
+
+- **My own study** comes first on the tab and needs no account: `StudyData` (the rules, tested by `StudyDataTest`), `StudyStore` (keeps it, runs the timer with its notification, reminds of
+  revisions) and `StudyActivity` (timer, time by subject, exam countdown, syllabus, revision after 1, 3, 7 and 21 days, mock tests). It stays on the phone and goes into the person's own backup.
+- **A group has three parts** (`CircleActivity`): *Today* (who studies now, Start studying, my place, what is coming; for a mentor the board), *Ranking* (people or teams, then the challenges) and
+  *Group* (rooms, common time, what I share, members, and the settings or mentor tools for those who may use them). The ring of the day and the menu behind the three dots are gone.
+- **Start studying** is one timer: it counts by subject, and a group that may see it shows that the person studies, never what.
 
 Groups of people who know each other, ranked by the week's average of the app's daily score, with live study, rooms, teams, challenges and a mentor. The screens
 were drawn first (24 of them) and approved by the owner.
 
-- **Screens:** `CirclePage` (the tab: each circle with its small ring, and "For you"), `CircleActivity` (Today, Week, Challenges, Members, and a mentor's front
-  page), `CircleMoreActivity` (the pages behind it: live, rooms, common, person, result, task, notices, join, mine, share, timer), `CircleScreen` (what they
+- **Screens:** `CirclePage` (the tab: each circle with its small ring, and "For you"), `CircleActivity` (one group), `CircleMoreActivity` (the pages behind it: live, rooms, common, person, result, task, notices, join, mine, share, timer), `CircleScreen` (what they
   have in common), `CircleDraw` (everything that is drawn), `CircleKit` (rows, chips, buttons), `CircleRules` (the sums, tested without Android),
   `CircleLinkActivity` (`dinacharya://circle/CODE`, which the page `/c/CODE` of the server opens). A card on Home once the person is in a circle. Not in
-  Minimalist only.
-- **The ring:** up to 12 people have a face round it (`CircleRules.FACES`); in a bigger circle each person is one line, long for studying now and short for not
-  begun, so nothing depends on colour alone.
-- **Tabs:** Home, Routine, Circle, Insights, Settings. Backup is a page of Settings; Minimalist only keeps it on its bar (`AppMode`).
+  Simple.
+- **Tabs:** Home, Routine, Groups, Insights, Settings. Backup is a page of Settings; Simple keeps it on its bar (`AppMode`).
 - **Numbers:** `CircleClient.Day.of(report)` reads the score, its plan and focus parts and the minutes of study slots. `CircleStore` sends the last days
   again each time (when the app opens, about once an hour, after a day closes), so a day that could not be sent is made up later.
 - **Ranking:** the average of the daily scores since Monday or since joining. A finished day without numbers is 0; a day off or a paused day does not count.
@@ -1972,7 +1977,7 @@ were drawn first (24 of them) and approved by the owner.
   when it was made for our Google Cloud project. Nothing new is needed in Google Cloud beyond the Android client that Backup uses, but its **project
   number** must be in `server/wrangler.toml` (`GOOGLE_PROJECT`). It is 577670501709, the project "Dinacharya" that holds
   the Android clients. The Firebase project (344157082467) is another one and has no clients.
-  When the number is wrong the app says "Circle does not know this app yet" with the number that belongs there. Any other refusal ends with its reason in
+  When the number is wrong the app says "The server does not know this app yet" with the number that belongs there. Any other refusal ends with its reason in
   brackets: `token`, `google` (Google does not know the token), `audience`, `expired` or `person`.
 - **Live study:** `CircleLive` (what I am doing, its notification, telling the server), `LiveTimer` (the rounds of a session, the same rules as `phase()` on
   the server), the page `timer`. Off in every circle until "Studying now" is switched on there. The phone says how long it will last, so
