@@ -123,12 +123,12 @@ It describes the app on `theme_change`. Use it with the release that has the the
 The phone pictures are real screens of the app on an emulator, with a sample routine, a sample fortnight of reports and a sample app
 called Videos. Only the status bar is cut off. Alt text for each (max 140):
 
-1. Home screen showing the day as an arc, the time, the current slot Maths practice and the next slots
-2. Routine planner with a day in coloured time blocks from morning to afternoon
-3. Pause screen counting down before a distracting app opens, with a Go back button
-4. Alarm for a Deep work slot with buttons to start, continue, take a break, change the plan or skip
+1. Home screen with the time, the week and the slots of the day, the current slot Maths practice in blue
+2. Routine planner with the start of the day and the slots in coloured time blocks
+3. Alarm for a Deep work slot with buttons to start, continue, take a break, change the plan or skip
+4. Lock screen of a music app that stays shut until 8 PM, with a Go back button
 5. Monk mode focus screen with a burning candle timer that holds the phone for one hour
 6. Insights page with a daily score of 97 and a chart of time by activity
 7. Minimalist home screen with a clock, the weather and four app names on a calm wallpaper
-8. The same home screen in sun, in rain and at night, as its background follows the weather
+8. Study groups page with a study timer, exam countdown, syllabus, revision, mock tests and a group
 
