@@ -82,6 +82,6 @@ for (const [name, exam, goal, open_, about, lang, many, live] of [['Prelims 2027
 }
 real.exec('DELETE FROM boards'); real.prepare("UPDATE sessions SET seen = ?").run(clock);
 fs.writeFileSync('/tmp/circle.env', `ME=${me.s}\nMEID=${me.id}\nMEERA=${meera.s}\nCA=${a.circle}\nCB=${b.circle}\nCC=${c.circle}\nCD=${dd.circle}\nCE=${e.circle}\nCODE=${e.code}\nPUB=${pub['Prelims 2027, early birds']}\nASK=${pub['Answer writing circle']}\nKABIR=${kabir.id}\nPOOJA=${P.Pooja.id}\n`);
-http.createServer(async (q, r) => { let t = ''; for await (const x of q) t += x; const x = await handle(new Request('http://h' + q.url, { method: q.method, headers: q.headers, body: q.method === 'POST' ? t : undefined }), env);
+http.createServer(async (q, r) => { let t = ''; for await (const x of q) t += x; await new Promise(z => setTimeout(z, +process.env.DELAY || 0)); const x = await handle(new Request('http://h' + q.url, { method: q.method, headers: q.headers, body: q.method === 'POST' ? t : undefined }), env);
   if (q.url.endsWith('/week')) clock = Date.parse('2026-11-30T06:30:00Z');
   const y = await x.text(); console.log(q.url, x.status, x.status >= 400 ? y.slice(0, 200) : ''); r.writeHead(x.status, Object.fromEntries(x.headers)); r.end(y); }).listen(8787, () => console.log('up'));
