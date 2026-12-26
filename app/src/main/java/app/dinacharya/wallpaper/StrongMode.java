@@ -89,7 +89,7 @@ final class StrongMode {
     static void ensure(Context context) {
         final Context c = context.getApplicationContext();
         try {
-            if (state(c) == GuardRules.ON || zenWants(c)) {
+            if (state(c) == GuardRules.ON || zenWants(c) || StudyLock.wants(c)) {
                 if (running()) return;   // already looking at the screen: nothing to start
                 Intent i = new Intent(c, GuardService.class);
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
@@ -139,7 +139,7 @@ final class StrongMode {
     static void restartSoon(Context context) {
         final Context c = context.getApplicationContext();
         try {
-            if (state(c) != GuardRules.ON) return;
+            if (state(c) != GuardRules.ON && !StudyLock.wants(c)) return;
             AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return;
             PendingIntent pi = PendingIntent.getForegroundService(c, RESTART_CODE, new Intent(c, GuardService.class),
@@ -176,6 +176,16 @@ final class StrongMode {
             askNext(a);
         } catch (RuntimeException e) {
             CrashLog.note(a, "strong lock ask", e);
+        }
+    }
+
+    /** The same for the study lock, which needs both whatever else is locked. */
+    static void askBoth(Activity a) {
+        try {
+            Store.prefs(a).edit().putInt(PREF_CHAIN, GuardRules.missing(hasUsage(a), hasOverlay(a))).apply();
+            askNext(a);
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "study lock ask", e);
         }
     }
 

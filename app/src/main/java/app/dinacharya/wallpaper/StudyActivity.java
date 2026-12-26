@@ -33,8 +33,11 @@ public final class StudyActivity extends Activity {
     private Kit.Frame f;
     private LinearLayout box;
     private StudyData d;
-    private TextView clock;
-    private CircleDraw.Timer ring;
+    private TextView clock, day;
+    /** The page is the dark desk of a running timer. */
+    private boolean desk;
+    private LinearLayout with;
+    private long asked;
     /** Where topics are typed: it stays while the page around it is drawn again, so that the keyboard stays too. */
     private EditText typed;
     private String kept = "";
@@ -48,22 +51,15 @@ public final class StudyActivity extends Activity {
                 done(StudyStore.finish(StudyActivity.this));
                 return;
             }
-            clock.setText(clock(d.running == null || d.goal == 0 ? d.shown(now) : d.goal * 60000L - d.shown(now)));
-            if (ring != null) {
-                ring.part = d.goal > 0 ? d.shown(now) / (d.goal * 60000f) : d.shown(now) % 3600000L / 3600000f;
-                ring.invalidate();
-            }
+            clock.setText(HallKit.clock((int) (d.shown(now) / 1000)));
+            if (day != null) day.setText(ofDay());
+            if (now - asked > 120000L) others();
             if (d.running != null && !d.paused()) box.postDelayed(this, 1000 - d.shown(now) % 1000 + 5);
         }
     };
 
     static void open(Context c, String page) {
         c.startActivity(new Intent(c, StudyActivity.class).putExtra(EXTRA_PAGE, page));
-    }
-
-    static String clock(long ms) {
-        long s = Math.max(0, ms + 500) / 1000;
-        return s >= 3600 ? String.format(java.util.Locale.US, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) : String.format(java.util.Locale.US, "%02d:%02d", s / 60, s % 60);
     }
 
     @Override
@@ -129,6 +125,7 @@ public final class StudyActivity extends Activity {
     protected void onResume() {
         super.onResume();
         show();
+        StrongMode.afterReturn(this);
     }
 
     @Override
@@ -140,7 +137,8 @@ public final class StudyActivity extends Activity {
     private void show() {
         d = StudyStore.load(this);
         clock = null;
-        ring = null;
+        day = null;
+        with = null;
         box.removeCallbacks(tick);
         final int y = f.scroll.getScrollY();
         box.removeAllViews();
@@ -161,7 +159,10 @@ public final class StudyActivity extends Activity {
             case TESTS: tests(); break;
             case TIME: time(); break;
             case ADD: many(); break;
-            default: if (d.running == null) begin(); else timer();
+            default:
+                desk(d.running != null);
+                if (d.running == null) begin();
+                else timer();
         }
     }
 
@@ -273,7 +274,7 @@ public final class StudyActivity extends Activity {
             }));
         }
         box.addView(CircleKit.flow(this, time, 34), Ui.wide(this, 8));
-        CircleKit.foot(this, box, "Your time is added up by subject. It stays on this phone.");
+        CircleKit.foot(this, box, "Your time is added up by subject. The names of your subjects stay on this phone.");
         ((LinearLayout.LayoutParams) box.getChildAt(box.getChildCount() - 1).getLayoutParams()).topMargin = Ui.dp(this, 20);
         today();
         foot(Glyph.PLAY, "Start studying", () -> {
@@ -285,40 +286,216 @@ public final class StudyActivity extends Activity {
         });
     }
 
+    /** Starts at once with a subject and shows the timer: the play button of a subject on the Groups tab. */
+    static void start(Context c, String subject) {
+        StudyStore.start(c, subject, 0);
+        open(c, TIMER);
+    }
+
+    /** The page turns dark while the timer runs, in every theme, and gets its own look back after it. */
+    private void desk(boolean on) {
+        if (on == desk) return;
+        desk = on;
+        f.bar.setVisibility(on ? View.GONE : View.VISIBLE);
+        f.root.setBackground(on ? new android.graphics.drawable.ColorDrawable(NIGHT) : null);
+        Insets.bars(this, !on && !Ui.night);
+        f.foot.setPadding(Ui.dp(this, on ? 20 : 16), Ui.dp(this, 8), Ui.dp(this, on ? 20 : 16), Ui.dp(this, on ? 24 : 12));
+        box.setPadding(Ui.dp(this, on ? 20 : 16), Ui.dp(this, on ? 28 : 4), Ui.dp(this, on ? 20 : 16), Ui.dp(this, on ? 16 : 24));
+    }
+
+    private static final int NIGHT = 0xFF111318, CARD = 0xFF1D2027, CHALK = 0xFFE3E2E9, DIM = 0xFFC4C6D0, SKY = 0xFFA9C7FF;
+
+    private String ofDay() {
+        int today = StudyCount.mine(d, StudyCount.runDay(d), StudyCount.runDay(d));
+        return Lang.tr("Today") + " " + HallKit.clock(today) + " " + Lang.tr("of " + CircleRules.span(d.dayGoal));
+    }
+
+    private LinearLayout plate(float top) {
+        LinearLayout c = Kit.column(this);
+        c.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
+        c.setBackground(Ui.box(this, CARD, 0, 20));
+        box.addView(c, Ui.wide(this, top));
+        return c;
+    }
+
+    private View wide(int glyph, String label, int fill, int ink, Runnable act) {
+        LinearLayout b = Kit.line(this);
+        b.setGravity(Gravity.CENTER);
+        b.setMinimumHeight(Ui.dp(this, 60));
+        b.setBackground(Ui.pressable(this, fill, 0, 30, 0x30FFFFFF));
+        if (glyph >= 0) b.addView(new Glyph(this, glyph, ink), new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
+        TextView t = Ui.label(this, label, 16, ink, true);
+        t.setGravity(Gravity.CENTER);
+        b.addView(t, Kit.start(this, -2, -2, glyph >= 0 ? 8 : 0));
+        b.setContentDescription(Lang.tr(label));
+        b.setOnClickListener(v -> act.run());
+        Ui.springy(b);
+        return b;
+    }
+
+    /** The desk: the subject, the lamp with the time in its light, what is locked, who studies too, and two buttons. */
     private void timer() {
-        int type = d.running.isEmpty() ? Looks.STUDY : CircleKit.subject(d, d.running);
+        LinearLayout top = Kit.column(this);
+        top.setGravity(Gravity.CENTER_HORIZONTAL);
+        TextView s = CircleKit.own(this, d.running.isEmpty() ? Lang.tr("Study") : d.running, 15, 0xFFD6E3FF, true);
+        s.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        s.setGravity(Gravity.CENTER);
+        s.setMaxLines(1);
+        s.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        s.setMinHeight(Ui.dp(this, 36));
+        s.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
+        s.setBackground(Ui.box(this, 0xFF284777, 0, 18));
+        top.addView(s, new LinearLayout.LayoutParams(-2, -2));
+        box.addView(top, Ui.wide(this, 0));
+
         android.widget.FrameLayout r = new android.widget.FrameLayout(this);
-        ring = new CircleDraw.Timer(this);
-        ring.color = CircleKit.strong(type);
-        ring.ground = CircleKit.trace(type);
-        ring.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        r.addView(ring, new android.widget.FrameLayout.LayoutParams(-1, -2));
+        HallKit.Desk lamp = new HallKit.Desk(this);
+        lamp.lit = !d.paused();
+        r.addView(lamp, new android.widget.FrameLayout.LayoutParams(-1, -2));
         LinearLayout c = Kit.column(this);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView s = CircleKit.own(this, d.running.isEmpty() ? Lang.tr("Study") : d.running, 17, CircleKit.ink(type), true);
-        s.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        s.setMaxLines(2);
-        s.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        c.addView(s, Ui.wide(this, 0));
-        clock = Ui.display(this, "", 56, Ui.INK);
-        clock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 56);   // it has to fit into the ring
-        clock.setFontFeatureSettings("tnum");
-        clock.setSingleLine(true);
-        CircleKit.asTyped(clock);
+        float room = getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density - 40;
+        clock = HallKit.figures(this, "", Math.min(70, room / 5f), 0xFFFFFFFF);
         clock.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        c.addView(clock, Ui.wide(this, 2));
-        String under = d.paused() ? Lang.tr("Paused") : d.goal > 0 ? Lang.tr("Until") + " " + CircleLive.clock(this, d.endsAt()) : Lang.tr("Studying");
-        TextView u = CircleKit.own(this, under, 15, d.paused() ? Ui.AMBER : Ui.MUTED, d.paused());
-        u.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        c.addView(u, Ui.wide(this, 2));
-        r.addView(c, new android.widget.FrameLayout.LayoutParams(Ui.dp(this, 214), -2, Gravity.CENTER));
-        box.addView(r, Ui.wide(this, 20));
-        CircleKit.pair(this, box, Kit.answer(this, false, d.paused() ? Glyph.PLAY : Glyph.PAUSE, d.paused() ? "Go on" : "Pause", v -> {
+        c.addView(clock, Ui.wide(this, 0));
+        day = CircleKit.own(this, ofDay(), 15, 0xFFD9D2BA, false);
+        day.setFontFeatureSettings("tnum");
+        day.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        c.addView(day, Ui.wide(this, 6));
+        String more = d.paused() ? Lang.tr("Paused") : d.goal > 0 ? Lang.tr("Until") + " " + CircleLive.clock(this, d.endsAt()) : "";
+        if (!more.isEmpty()) {
+            TextView u = CircleKit.own(this, more, 15, d.paused() ? 0xFFF0C048 : 0xFFD9D2BA, d.paused());
+            u.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+            c.addView(u, Ui.wide(this, 4));
+        }
+        android.widget.FrameLayout.LayoutParams at = new android.widget.FrameLayout.LayoutParams(-1, -2);
+        at.topMargin = Ui.dp(this, 166);
+        r.addView(c, at);
+        box.addView(r, Ui.wide(this, 14));
+
+        LinearLayout l = plate(18), row = Kit.line(this);
+        boolean on = StudyLock.on(this) && StudyLock.may(this);
+        int n = StudyLock.allowed(this).size();
+        row.addView(new Glyph(this, on ? Glyph.LOCK : Glyph.UNLOCK, CHALK), new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
+        LinearLayout w = Kit.column(this);
+        w.addView(Ui.label(this, !on ? "Other apps are open" : d.paused() ? "Other apps are open while you pause" : "Other apps are locked", 15, CHALK, false), Ui.wide(this, 0));
+        w.addView(Ui.label(this, !on ? "Lock them and study without the phone" : n == 0 ? "Calls still work" : n == 1 ? "Calls and 1 allowed app still work" : "Calls and " + n + " allowed apps still work", 13, DIM, false), Ui.wide(this, 1));
+        row.addView(w, CircleKit.after(this, 12));
+        TextView change = Ui.label(this, on ? "Change" : "Lock", 14, SKY, true);
+        change.setGravity(Gravity.CENTER);
+        change.setMinHeight(Ui.dp(this, 48));
+        change.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 4), 0);
+        change.setOnClickListener(v -> {
+            if (on) lock();
+            else StudyLock.ask(this);
+        });
+        row.addView(change, Kit.start(this, -2, -2, 8));
+        l.setPadding(l.getPaddingLeft(), Ui.dp(this, 8), l.getPaddingRight(), Ui.dp(this, 8));
+        l.addView(row, Ui.wide(this, 0));
+
+        with = plate(10);
+        company();
+
+        LinearLayout two = Kit.line(this);
+        two.addView(wide(d.paused() ? Glyph.GO : Glyph.HOLD, d.paused() ? "Go on" : "Pause", 0xFF33415C, CHALK, () -> {
             StudyStore.pause(this, !d.paused());
             show();
-        }), Kit.answer(this, true, Glyph.CHECK, "Finish", v -> done(StudyStore.finish(this))), 28);
-        today();
+        }), Kit.grow());
+        LinearLayout.LayoutParams lp = Kit.grow();
+        lp.setMarginStart(Ui.dp(this, 10));
+        two.addView(wide(-1, "Finish", SKY, 0xFF00315F, () -> done(StudyStore.finish(this))), lp);
+        f.foot.setVisibility(View.VISIBLE);
+        f.foot.addView(two, Ui.wide(this, 0));
         tick.run();
+        if (!StudyLock.asked(this)) box.post(this::offerLock);
+    }
+
+    /** Who studies too, from the group with the most lamps lit. Nothing without a group. */
+    private void company() {
+        if (with == null) return;
+        with.removeAllViews();
+        CircleClient.Circle best = null;
+        boolean any = false;
+        for (CircleClient.Circle c : CircleStore.circles(this)) {
+            any = true;
+            if (c.shareLive && !c.paused && (best == null || c.live > best.live)) best = c;
+        }
+        with.setVisibility(any ? View.VISIBLE : View.GONE);
+        if (!any) return;
+        if (best == null) {
+            with.addView(Ui.label(this, "Your groups do not see that you study. You can change it under What I share.", 14, DIM, false), Ui.wide(this, 0));
+            return;
+        }
+        int lit = Math.min(best.of, best.studying + (d.running != null && !d.paused() ? 1 : 0)), more = best.studying - best.names.size();
+        String who = best.studying == 0 || best.names.isEmpty() ? Lang.tr(best.studying == 0 ? "You are the first one now" : best.studying == 1 ? "1 other is studying with you" : best.studying + " others are studying with you")
+                : more > 0 ? String.join(", ", best.names) + " " + Lang.tr("and " + more + " more") + " " + Lang.tr("are studying too") : HallKit.names(best.names) + " " + Lang.tr(best.studying == 1 ? "is studying too" : "are studying too");
+        with.addView(CircleKit.own(this, who, 15, CHALK, false), Ui.wide(this, 0));
+        LinearLayout r = Kit.line(this);
+        int all = Math.min(8, best.of), on = best.of <= 8 ? lit : lit == 0 ? 0 : Math.max(1, Math.round(lit * 8f / best.of));
+        for (int i = 0; i < all; i++) {
+            Glyph g = new Glyph(this, Glyph.LAMP, i < on ? 0xFFFFE08D : 0xFF9AA0AE);
+            int in = Ui.dp(this, 7);
+            g.setPadding(in, in, in, in);
+            g.setBackground(Ui.box(this, i < on ? 0xFF5B4300 : 0xFF2A2E37, 0, 11));
+            r.addView(g, Kit.start(this, Ui.dp(this, 34), Ui.dp(this, 34), i == 0 ? 0 : 8));
+        }
+        with.addView(r, Ui.wide(this, 12));
+    }
+
+    /** The groups are read again now and then while the timer is looked at. */
+    private void others() {
+        asked = System.currentTimeMillis();
+        if (!CircleStore.signedIn(this)) return;
+        CircleStore.ask(this, api -> CircleStore.sync(getApplicationContext()), r -> company());
+    }
+
+    /** Asked once, when a timer runs for the first time: nothing is locked without a yes. */
+    private void offerLock() {
+        if (isFinishing() || StudyLock.asked(this)) return;
+        new DBuilder(this).setTitle("Lock other apps while you study?").setMessage("Calls, your home screen and the apps you allow still work. A pause opens everything. Your groups see how much of your time was without the phone, never which apps you use.")
+                .setPositiveButton("Lock them", (x, y) -> {
+                    StudyLock.ask(this);
+                    show();
+                }).setNegativeButton("Not now", (x, y) -> StudyLock.set(this, false)).show();
+    }
+
+    private void lock() {
+        LinearLayout in = CircleKit.sheet(this);
+        CircleKit.toggle(this, in, "Lock other apps", "While the timer runs. A pause opens them.", true, on -> {
+            StudyLock.set(this, on);
+            show();
+        });
+        int n = StudyLock.allowed(this).size();
+        final android.app.AlertDialog[] dl = new android.app.AlertDialog[1];
+        CircleKit.tap(this, in, null, Lang.tr("Allowed apps"), Lang.tr(n == 0 ? "None besides calls" : n == 1 ? "1 app" : n + " apps"), Kit.chevron(this), () -> {
+            dl[0].dismiss();
+            allow();
+        });
+        dl[0] = new DBuilder(this).setTitle("While you study").setView(in).setPositiveButton("Close", null).show();
+    }
+
+    private void allow() {
+        final Context c = getApplicationContext();
+        new Thread(() -> {
+            List<AppEntry> apps = new AppSource(c).load();
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                java.util.Map<String, String> by = new java.util.LinkedHashMap<>();
+                for (AppEntry e : apps) if (!AppKey.pkg(e.key).equals(getPackageName())) by.putIfAbsent(AppKey.pkg(e.key), e.shown());
+                final List<String> keys = new ArrayList<>(by.keySet());
+                final java.util.Set<String> now = StudyLock.allowed(this);
+                final boolean[] on = new boolean[keys.size()];
+                for (int i = 0; i < on.length; i++) on[i] = now.contains(keys.get(i));
+                DBuilder b = new DBuilder(this);
+                b.setAppChoices(by.values().toArray(new String[0]), on, (x, i, yes) -> on[i] = yes);
+                b.setTitle("Which apps do you need to study?").setNegativeButton("Cancel", null).setPositiveButton("Save", (x, y) -> {
+                    java.util.Set<String> pick = new java.util.HashSet<>();
+                    for (int i = 0; i < on.length && pick.size() < StudyLock.MOST_APPS; i++) if (on[i]) pick.add(keys.get(i));
+                    StudyLock.allow(this, pick);
+                    show();
+                }).show();
+            });
+        }, "study-apps").start();
     }
 
     private void done(int min) {
@@ -409,7 +586,7 @@ public final class StudyActivity extends Activity {
     }
 
     private void exams() {
-        long t = StudyStore.today();
+        long t = StudyStore.date();
         List<StudyData.Exam> all = new ArrayList<>(d.exams);
         all.sort((a, b) -> (a.day < t) != (b.day < t) ? a.day < t ? 1 : -1 : Long.compare(a.day, b.day));
         if (all.isEmpty()) empty(Glyph.CALENDAR, Looks.MEAL, "How many days are left?", "Add your exam and its date. The days left show on the Groups tab.");
@@ -450,7 +627,7 @@ public final class StudyActivity extends Activity {
 
     /** Name and date in one sheet. */
     private void exam(final StudyData.Exam old) {
-        final long t = StudyStore.today(), first = old == null ? 0 : old.day;
+        final long t = StudyStore.date(), first = old == null ? 0 : old.day;
         final long[] day = {first};
         LinearLayout in = CircleKit.sheet(this);
         final EditText name = CircleKit.field(this, "Name of the exam", old == null ? "" : old.name, StudyData.NAME, false);
@@ -865,7 +1042,7 @@ public final class StudyActivity extends Activity {
     }
 
     private void test(final StudyData.Test old) {
-        final long[] day = {old == null ? StudyStore.today() : old.day};
+        final long[] day = {old == null ? StudyStore.date() : old.day};
         LinearLayout in = CircleKit.sheet(this);
         String of = old != null ? mark(old.of) : d.tests.isEmpty() ? "" : mark(d.tests.get(d.tests.size() - 1).of);
         final EditText name = CircleKit.field(this, "Name of the test", old == null ? "" : old.name, StudyData.NAME, false), got = CircleKit.field(this, "Your marks", old == null ? "" : mark(old.got), 8, false),
@@ -875,7 +1052,7 @@ public final class StudyActivity extends Activity {
         in.addView(name, Ui.wide(this, 4));
         CircleKit.pair(this, in, got, full, 10);
         final TextView[] when = new TextView[1];
-        when[0] = CircleKit.small(this, date(day[0]), v -> pickDay(day[0], 0, StudyStore.today(), x -> {
+        when[0] = CircleKit.small(this, date(day[0]), v -> pickDay(day[0], 0, StudyStore.date(), x -> {
             day[0] = x;
             when[0].setText(date(x));
         }));

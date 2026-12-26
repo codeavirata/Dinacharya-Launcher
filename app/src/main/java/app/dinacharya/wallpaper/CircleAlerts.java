@@ -73,7 +73,7 @@ final class CircleAlerts {
                 case "notice": return Lang.tr("Notice from") + " " + name;
                 case "challenge": return name + ": " + Lang.tr("a challenge for you");
                 case "asks": return Lang.tr(n == 1 ? "1 person asks to join" : n + " people ask to join");
-                default: return name + ": " + Lang.tr(kind.equals("note") ? "a note for you" : CircleRules.said(kind));
+                default: return (kind.equals("idle") ? text : name) + ": " + Lang.tr(kind.equals("note") ? "a note for you" : CircleRules.said(kind));
             }
         }
 
@@ -88,13 +88,15 @@ final class CircleAlerts {
         }
 
         boolean important() {
-            return type.equals("task") || type.equals("notice") || type.equals("asks") || type.equals("word") && (kind.equals("note") || kind.equals("nudge") || kind.equals("lighter"));
+            return type.equals("task") || type.equals("notice") || type.equals("asks") || type.equals("word") && (kind.equals("note") || kind.equals("nudge") || kind.equals("lighter") || kind.equals("wake") || kind.equals("idle"));
         }
     }
 
     private static String under(String kind) {
         switch (kind) {
             case "nudge": return "Your mentor is thinking of you";
+            case "wake": return "Tap to light your lamp";
+            case "idle": return "Study once and you stay in the group";
             case "lighter": return "Fewer study slots for tomorrow";
             case "together": return "Open a room and begin";
             default: return "A cheer from your group";
@@ -221,8 +223,8 @@ final class CircleAlerts {
             List<String> say = new ArrayList<>();
             if (cheers > 0) say.add(Lang.tr(cheers == 1 ? "1 cheer" : cheers + " cheers"));
             if (others > 0) say.add(Lang.tr(others == 1 ? "1 challenge" : others + " challenges"));
-            for (CircleClient.Circle x : CircleStore.circles(c)) if (!x.mentor && x.rank > 0 && level(c, x.id) != NONE) {
-                say.add(x.name + ": " + Lang.tr(CirclePage.status(x)));
+            for (CircleClient.Circle x : CircleStore.circles(c)) if (!x.mentor && x.place > 0 && x.day > 0 && level(c, x.id) != NONE) {
+                say.add(x.name + ": " + CirclePage.status(x));
                 break;
             }
             if (say.isEmpty()) return;

@@ -209,6 +209,11 @@
             android:label="Study groups"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
+            android:name=".HallActivity"
+            android:exported="false"
+            android:label="Study groups"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
             android:name=".CircleActivity"
             android:exported="false"
             android:label="Study groups"

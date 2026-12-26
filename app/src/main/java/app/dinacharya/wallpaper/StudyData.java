@@ -94,8 +94,10 @@ public final class StudyData {
     public final List<Exam> exams = new ArrayList<>();
     public final List<Subject> subjects = new ArrayList<>();
     public final List<Test> tests = new ArrayList<>();
-    /** Day, then subject, then minutes. */
+    /** Day, then subject, then seconds. */
     private final TreeMap<Long, Map<String, Integer>> time = new TreeMap<>();
+    /** What is known of a day beside its time: when the first study began (a minute of the day; over 1440 after midnight; -1 unknown), and the seconds other apps were open meanwhile (-1 not measured). */
+    private final TreeMap<Long, int[]> days = new TreeMap<>();
     /** The hour of the reminder for revisions, in minutes of the day; -1 when it is off. */
     public int remindAt = 480;
     /** Minutes of study a person wants each day. */
@@ -107,6 +109,8 @@ public final class StudyData {
     public long before;
     /** How long this run is meant to be, in minutes; 0 for no end. */
     public int goal;
+    /** The study day this run began on (-1 when an older version of the app started it). */
+    public long runDay = -1;
 
     static String clean(String s) {
         String t = s == null ? "" : s.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ').trim();
@@ -148,7 +152,7 @@ public final class StudyData {
         s.name = n;
         for (Map<String, Integer> day : time.values()) {
             Integer v = day.remove(old);
-            if (v != null) day.merge(n, v, (a, b) -> Math.min(1440, a + b));
+            if (v != null) day.merge(n, v, (a, b) -> Math.min(86400, a + b));
         }
         if (old.equals(running)) running = n;
     }
@@ -301,6 +305,7 @@ public final class StudyData {
         running = clean(subject);
         since = now;
         before = 0;
+        runDay = -1;
         goal = Math.max(0, Math.min(MOST_RUN, minutes));
     }
 
@@ -341,8 +346,9 @@ public final class StudyData {
     /** Ends the run and counts it for {@code day}; returns the minutes counted (a run under a minute counts nothing). */
     public int finish(long now, long day) {
         int min = (int) (shown(now) / 60000L);
-        if (running != null && min > 0) addTime(day, running, min);
+        if (running != null && min > 0) addSeconds(day, running, (int) (shown(now) / 1000L));
         running = null;
+        runDay = -1;
         since = 0;
         before = 0;
         goal = 0;
@@ -350,9 +356,45 @@ public final class StudyData {
     }
 
     public void addTime(long day, String subject, int minutes) {
-        if (minutes <= 0) return;
-        time.computeIfAbsent(day, k -> new LinkedHashMap<>()).merge(clean(subject), Math.min(minutes, 1440), (a, b) -> Math.min(1440, a + b));
+        addSeconds(day, subject, Math.min(minutes, 1440) * 60);
+    }
+
+    public void addSeconds(long day, String subject, int seconds) {
+        if (seconds <= 0) return;
+        time.computeIfAbsent(day, k -> new LinkedHashMap<>()).merge(clean(subject), Math.min(seconds, 86400), (a, b) -> Math.min(86400, a + b));
         while (!time.isEmpty() && time.firstKey() < time.lastKey() - KEEP_DAYS) time.pollFirstEntry();
+        while (!days.isEmpty() && days.firstKey() < time.lastKey() - KEEP_DAYS) days.pollFirstEntry();
+    }
+
+    /** Seconds of one subject on a day (all of them for null), without the run that goes on now. */
+    public int seconds(long day, String subject) {
+        Map<String, Integer> d = time.get(day);
+        if (d == null) return 0;
+        int n = 0;
+        for (Map.Entry<String, Integer> e : d.entrySet()) if (subject == null || e.getKey().equalsIgnoreCase(subject)) n += e.getValue();
+        return n;
+    }
+
+    /** The first study of a day began now, unless one began earlier. */
+    public void began(long day, int minute) {
+        int[] d = days.computeIfAbsent(day, k -> new int[]{-1, 0});
+        if (d[0] < 0) d[0] = minute;
+    }
+
+    /** Other apps were open for so long while a stretch was studied; -1 when the phone could not tell, and then the day is not measured. */
+    public void addAway(long day, int seconds) {
+        int[] d = days.computeIfAbsent(day, k -> new int[]{-1, 0});
+        d[1] = seconds < 0 || d[1] < 0 ? -1 : Math.min(86400, d[1] + seconds);
+    }
+
+    public int first(long day) {
+        int[] d = days.get(day);
+        return d == null ? -1 : d[0];
+    }
+
+    public int away(long day) {
+        int[] d = days.get(day);
+        return d == null ? -1 : d[1];
     }
 
     /** The minutes of the days from {@code from} to {@code to}, by subject, the most first. */
@@ -360,14 +402,15 @@ public final class StudyData {
         Map<String, Integer> sum = new LinkedHashMap<>();
         for (Map<String, Integer> d : time.subMap(from, true, to, true).values()) for (Map.Entry<String, Integer> e : d.entrySet()) sum.merge(e.getKey(), e.getValue(), Integer::sum);
         List<Map.Entry<String, Integer>> out = new ArrayList<>(sum.entrySet());
+        for (Map.Entry<String, Integer> e : out) e.setValue(e.getValue() / 60);
         out.sort((a, b) -> b.getValue() - a.getValue());
         return out;
     }
 
     public int minutes(long from, long to) {
         int n = 0;
-        for (Map.Entry<String, Integer> e : bySubject(from, to)) n += e.getValue();
-        return n;
+        for (Map<String, Integer> d : time.subMap(from, true, to, true).values()) for (int s : d.values()) n += s;
+        return n / 60;
     }
 
     /** Days in a row with study, up to today; a day that is not over yet does not break it. */
@@ -405,8 +448,9 @@ public final class StudyData {
         }
         for (Test t : tests) sb.append("M\t").append(t.name).append('\t').append(t.day).append('\t').append(t.got).append('\t').append(t.of).append('\n');
         for (Map.Entry<Long, Map<String, Integer>> d : time.entrySet()) for (Map.Entry<String, Integer> e : d.getValue().entrySet())
-            sb.append("H\t").append(e.getKey()).append('\t').append(d.getKey()).append('\t').append(e.getValue()).append('\n');
-        if (running != null) sb.append("R\t").append(running).append('\t').append(since).append('\t').append(before).append('\t').append(goal).append('\n');
+            sb.append("H\t").append(e.getKey()).append('\t').append(d.getKey()).append('\t').append(e.getValue() / 60).append('\t').append(e.getValue() % 60).append('\n');   // the seconds are of their own: an older app reads the minutes
+        for (Map.Entry<Long, int[]> d : days.entrySet()) sb.append("D\t").append(d.getKey()).append('\t').append(d.getValue()[0]).append('\t').append(d.getValue()[1]).append('\n');
+        if (running != null) sb.append("R\t").append(running).append('\t').append(since).append('\t').append(before).append('\t').append(goal).append('\t').append(runDay).append('\n');
         return sb.toString();
     }
 
@@ -433,13 +477,15 @@ public final class StudyData {
                         break;
                     }
                     case "M": d.tests.add(new Test(p[1], Long.parseLong(p[2]), Double.parseDouble(p[3]), Double.parseDouble(p[4]))); break;
-                    case "H": d.addTime(Long.parseLong(p[2]), p[1], Integer.parseInt(p[3])); break;
+                    case "H": d.addSeconds(Long.parseLong(p[2]), p[1], Integer.parseInt(p[3]) * 60 + (p.length > 4 ? Math.max(0, Math.min(59, Integer.parseInt(p[4]))) : 0)); break;
+                    case "D": d.days.put(Long.parseLong(p[1]), new int[]{Math.max(-1, Math.min(1679, Integer.parseInt(p[2]))), Math.max(-1, Math.min(86400, Integer.parseInt(p[3])))}); break;
                     case "R": {
                         long since = Math.max(0, Long.parseLong(p[2])), before = Math.max(0, Long.parseLong(p[3]));
                         d.running = clean(p[1]);
                         d.since = since;
                         d.before = before;
                         d.goal = p.length > 4 ? Math.max(0, Math.min(MOST_RUN, Integer.parseInt(p[4]))) : 0;
+                        d.runDay = p.length > 5 ? Long.parseLong(p[5]) : -1;
                         break;
                     }
                     default: break;

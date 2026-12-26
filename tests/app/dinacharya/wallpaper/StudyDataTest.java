@@ -91,6 +91,30 @@ public final class StudyDataTest {
         ok("nothing or rubbish: empty", StudyData.parse(null).subjects.isEmpty() && StudyData.parse("hello").exams.isEmpty());
         ok("one damaged line does not spoil the others", StudyData.parse("DINASTUDY1\nE\tA\tx\nE\tB\t5\nT\tlost\t1\t1\t1\nS\nM\t1\nS\tC\n").exams.size() == 1
                 && StudyData.parse("DINASTUDY1\nE\tA\tx\nS\nS\tC\n").subjects.size() == 1);
+        {
+            StudyData q = new StudyData();
+            q.start("Polity", 0, now);
+            q.runDay = d;
+            q.began(d, 348);
+            q.began(d, 600);
+            q.finish(now + 25 * m + 36000, d);
+            q.start("polity", 0, now);
+            q.finish(now + 61000, d);
+            q.addAway(d, 30);
+            q.addAway(d, 12);
+            StudyData r = StudyData.parse(q.serialize());
+            ok("seconds are kept", r.seconds(d, "POLITY") == 25 * 60 + 36 + 61 && r.seconds(d, null) == 1597 && r.minutes(d, d) == 26);
+            ok("when the day began and how long other apps were open", r.first(d) == 348 && r.away(d) == 42 && r.first(d + 1) == -1 && r.away(d + 1) == -1);
+            r.addAway(d, -1);
+            r.addAway(d, 5);
+            ok("a stretch that was not measured makes the day not measured", r.away(d) == -1);
+            ok("an older file is read", StudyData.parse("DINASTUDY1\nH\tHistory\t" + d + "\t10\nR\tHistory\t5\t0\t0\n").seconds(d, "History") == 600 && StudyData.parse("DINASTUDY1\nR\tHistory\t5\t0\t0\n").runDay == -1);
+            q.start("Maths", 50, now);
+            q.runDay = d;
+            ok("the day a run began on is kept", StudyData.parse(q.serialize()).runDay == d);
+            LiveTimer lt = new LiveTimer(0, 50, 10, 2);
+            ok("a room counts its study, not its breaks", lt.studied(0, 110 * m) == 100 * m && lt.studied(40 * m, 65 * m) == 15 * m && lt.studied(50 * m, 60 * m) == 0);
+        }
         s.addTime(d - 500, "Old", 5);
         s.addTime(d, "New", 5);
         ok("old minutes go", s.minutes(d - 600, d - 400) == 0);

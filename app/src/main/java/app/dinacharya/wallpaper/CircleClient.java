@@ -50,6 +50,9 @@ public final class CircleClient {
         public int members, rank, score, behind;
         /** How many others are studying live now, when the list was read. */
         public int studying;
+        /** By the time studied today: my place (0 without one) and my seconds; how many lamps are lit, of how many people; the names of some who study. */
+        public int place, day, live, of;
+        public List<String> names = new ArrayList<>();
         public boolean owner, shareScore, shareHours, shareLive, paused;
         /** This person guides the circle, and how the days of the others stand: on plan, behind, not begun, and how many need help. */
         public boolean mentor;
@@ -68,6 +71,8 @@ public final class CircleClient {
         /** Live study: "study", "break" or "", for how many seconds, and the minutes of study today. */
         public String live = "";
         public int secs, today;
+        /** Seconds studied today (-1: not shared), the minute the first study began (-1), how much of it without other apps in percent (-1: not measured), the place by time, and for how many seconds the lamp is off (0: not known). */
+        public int day, first = -1, clean = -1, place, off;
         /** The room this person sits in, or "". */
         public String room = "", team = "";
         public boolean mentor, star;
@@ -117,6 +122,8 @@ public final class CircleClient {
 
     private final Http http;
     private final String base, session, day;
+    /** The study day, which ends at four in the morning; "" when it is not told. */
+    public String studyDay = "";
 
     /** {@code session} is "" when nobody is signed in; {@code day} is the day it is for this person ("2026-12-24"). */
     public CircleClient(Http http, String base, String session, String day) {
@@ -133,7 +140,7 @@ public final class CircleClient {
             Map<String, String> h = new HashMap<>();
             h.put("Content-Type", "application/json");
             if (!session.isEmpty()) h.put("Authorization", "Bearer " + session);
-            Http.Resp r = http.send("POST", base + "/v1/circle/" + path, h, body(day, fields).getBytes(StandardCharsets.UTF_8));
+            Http.Resp r = http.send("POST", base + "/v1/circle/" + path, h, body(day, withStudyDay(fields)).getBytes(StandardCharsets.UTF_8));
             a.text = r.text();
             a.data = MiniJson.object(a.text);
             a.ok = r.code < 400 && a.yes("ok");
@@ -154,6 +161,14 @@ public final class CircleClient {
             a.error = DOWN;
         }
         return a;
+    }
+
+    private Object[] withStudyDay(Object[] fields) {
+        if (studyDay.isEmpty()) return fields;
+        Object[] all = java.util.Arrays.copyOf(fields, fields.length + 2);
+        all[fields.length] = "sday";
+        all[fields.length + 1] = studyDay;
+        return all;
     }
 
     static String body(String day, Object... fields) {
@@ -235,6 +250,11 @@ public final class CircleClient {
             c.shareHours = Boolean.TRUE.equals(m.get("shareHours"));
             c.shareLive = Boolean.TRUE.equals(m.get("shareLive"));
             c.studying = (int) MiniJson.num(m, "studying", 0);
+            c.place = (int) MiniJson.num(m, "place", 0);
+            c.day = (int) MiniJson.num(m, "day", -1);
+            c.live = (int) MiniJson.num(m, "live", 0);
+            c.of = (int) MiniJson.num(m, "n", c.members);
+            c.names = texts(m, "names");
             c.paused = Boolean.TRUE.equals(m.get("paused"));
             c.mentor = Boolean.TRUE.equals(m.get("mentor"));
             c.ok = (int) MiniJson.num(m, "ok", 0);
@@ -274,6 +294,11 @@ public final class CircleClient {
             p.live = str(m, "live");
             p.secs = (int) MiniJson.num(m, "secs", 0);
             p.today = (int) MiniJson.num(m, "today", 0);
+            p.day = (int) MiniJson.num(m, "day", p.today * 60);
+            p.first = (int) MiniJson.num(m, "first", -1);
+            p.clean = (int) MiniJson.num(m, "clean", -1);
+            p.place = (int) MiniJson.num(m, "place", 0);
+            p.off = (int) MiniJson.num(m, "off", 0);
             p.room = str(m, "room");
             p.team = str(m, "team");
             p.mentor = Boolean.TRUE.equals(m.get("mentor"));
@@ -357,7 +382,13 @@ public final class CircleClient {
                 p.live = n == null ? "" : n.live;
                 p.secs = n == null ? 0 : n.secs;
                 p.room = n == null ? "" : n.room;
-                if (n != null) p.today = n.today;
+                if (n == null) continue;
+                p.today = n.today;
+                p.day = n.day;
+                p.first = n.first;
+                p.clean = n.clean;
+                p.place = n.place;
+                p.off = n.off;
             }
         }
 
