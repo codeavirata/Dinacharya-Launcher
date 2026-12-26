@@ -30,21 +30,16 @@ up() { adb shell input swipe 540 1700 540 ${1:-700} 400; sleep 1.5; }
 T='<int name="share_usage" value="0" /><boolean name="alarms_worked_once" value="true" />'
 D2="<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"2\" />$T"
 S="<string name=\"study\">$(xml s)</string>"
-fresh "$D2"; tab $R; shot r_top 0; tapon "Start of day" 2; shot r_start 0; tapon "Start of day" 1
-up 900; shot r_line 0; tapon "Maths practice" 3; shot r_edit1 0; up 1000; shot r_edit2 0; tapon "Monk mode" 3; shot r_monk 0; tapon "Silent" 3; shot r_silent 0; bad routine
-fresh "<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" />$T$S"; tab $R; shot l_top 0; up 900; tapon "Maths practice" 3; up 1100; shot l_edit 0
-tab $G; shot g_out 0; for p in timer exams syllabus revise tests time; do go StudyActivity --es page $p; sleep 2; shot s_$p 0; done; go StudyActivity --es page subject --es subject Polity; sleep 2; shot s_subject 0
-go StudyActivity --es page timer; sleep 2; tapon "Start studying" 4; shot s_run 0; adb shell cmd statusbar expand-notifications; shot s_note 2; adb shell cmd statusbar collapse; tapon "Pause" 2; shot s_pause 0; bad study
-fresh "<int name=\"look_design\" value=\"3\" /><int name=\"look_mode\" value=\"1\" />$T$S"; tab $R; shot f_top 0; up 900; tapon "Maths practice" 3; up 1100; shot f_edit 0; tab $G; shot f_g 0; go StudyActivity --es page tests; sleep 2; shot f_tests 0
-fresh "<int name=\"look_design\" value=\"4\" /><int name=\"look_mode\" value=\"2\" />$T$S"; tab $R; shot t_top 0; up 900; tapon "Maths practice" 3; up 1100; shot t_edit 0; tab $G; shot t_g 0
-bad looks
+fresh "$D2$S"; tab $R; shot r_top 0; up 900; tapon "Maths practice" 3; up 1100; up 1300; shot r_edit 0; tapon "Emails" 2; bad routine
+go StudyActivity --es page tests; sleep 2; shot s_tests 0; go TourActivity; sleep 3; for i in 1 2 3 4 5 6 7 8 9; do case $i in 9) shot tour9 0;; esac; tapon "Next" 1; done
+for l in hi de ta ar; do put language "<string name=\"lang\">$l</string>"; adb shell am force-stop $P; tab $([ $l = ar ] && echo 755 || echo $R); up 900; tapon "Maths practice" 3; up 1100; shot ${l}_edit 0; tab $G; shot ${l}_g 0; go StudyActivity --es page timer; sleep 2; shot ${l}_timer 0; done; bad languages
 adb shell settings put global airplane_mode_on 0; adb shell cmd connectivity airplane-mode disable; adb shell svc wifi enable; adb shell svc data enable; sleep 5
 N=$(ls -d /opt/hostedtoolcache/node/2[2-9]*/x64/bin/node 2>/dev/null | tail -1); [ -z "$N" ] && N=$(which node); $N tt/circled.mjs > /tmp/circled.log 2>&1 & sleep 10; . /tmp/circle.env
 adb uninstall $P >/dev/null; adb shell "date 112712002026.00"; adb install out/circle.apk | tail -1
 fresh "<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" />$T$S"; put circle "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"
 tab $G; sleep 3; shot c_tab 0; up 700; shot c_tab2 0
 co() { adb shell am start -n $P/$C.CircleActivity --es circle $1 >/dev/null; sleep ${2:-4}; }
-w=1; for x in $CA $CC $CB; do adb shell am force-stop $P; co $x 6; shot c${w}_today 0; up 700; shot c${w}_today2 0; for q in Ranking Group; do tapon $q 3; shot c${w}_$q 0; up 500; shot c${w}_${q}2 0; done; w=$((w+1)); done; bad groups
+w=1; for x in $CA $CC $CB; do adb shell am force-stop $P; co $x 6; shot c${w}_today 0; up 700; shot c${w}_today2 0; for z in Ranking Group; do tapon $z 3; shot c${w}_$z 0; up 500; shot c${w}_${z}2 0; up 500; shot c${w}_${z}3 0; done; w=$((w+1)); done; bad groups
 say "server answers: $(grep -oE ' [0-9]{3} *$' /tmp/circled.log | sort | uniq -c | tr '\n' ' ')"
 adb shell cat $D/files/problems.log 2>/dev/null | cut -c1-300 | tail -30 | sed 's/^/@@LOG /'
 exit 0
