@@ -43,25 +43,17 @@ net() { adb shell settings put global airplane_mode_on 0; adb shell svc wifi ena
 
 L="<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" />$T"
 bring() { up 300; up 300; up 300; }
+stop() { adb shell am force-stop $P; sleep 1; }
 pick() { dump; o=$(python3 tt/ui.py "$1" last) && adb shell input tap $o || say "no $1"; sleep ${2:-3}; }
-fresh "$L$S"; adb shell "date 112712002026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1
-tab $G; shot out1 0; bring; shot out2 0; sign; adb shell am force-stop $P
-# ---- a syllabus: pasted, and typed fast
-fresh "$L"; st syllabus; tapon "Add a subject" 3; adb shell input text "Geography"; sleep 1; adb shell input keyevent 66; sleep 3; adb shell "input text 'Climate,%sRivers,%sSoils%s(Black,%sRed)'"; sleep 1; shot n_line 0; tapon "Add 3 topics" 3
-tapon "Add a topic" 2; for i in $(seq 1 25); do adb shell input text "Topic%s$i"; adb shell input keyevent 66; done; sleep 3; shot n_quick 0; adb shell input text "topic%s3"; adb shell input keyevent 66; sleep 1; shot n_twice 0
-adb shell cat $D/shared_prefs/dinacharya.xml > z.xml; say "topics saved: $(grep -oE '(#10;|^)T	' z.xml | wc -l) of 28"
-adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2; dump; say "asked before losing text: $(grep -c 'Leave without adding' u.xml)"
-bad "syllabus"
-# ---- what an owner does
-fresh "$L$S"; sign; co $CD 5 2; up 600; pick "Vikram"; bring; tapon "Remove from the group" 3; shot o_rem 0; tapon "Remove" 5; shot o_rem2 0
-more $CD gone; shot o_gone 0; tapon "Let back in" 4; shot o_gone2 0
-more $CD manage; tapon "Hand over" 3; tapon "Tara" 3; shot o_hand 0; adb shell input keyevent 4; sleep 1
-more $CD share; dump; a=$(python3 tt/ui.py "Daily score" | cut -d' ' -f2); b=$(python3 tt/ui.py "Study hours" | cut -d' ' -f2); adb shell input tap 960 $a; adb shell input tap 960 $b; sleep 6; shot o_share 0
-co $CD 4 2; up 600; dump; adb shell input tap 975 $(python3 tt/ui.py "Kabir" | cut -d' ' -f2); sleep 2; tapon "Make a mentor" 4; shot o_role 0; dump; adb shell input tap 975 $(python3 tt/ui.py "Kabir" | cut -d' ' -f2); sleep 2; tapon "Mark as a friend" 4; shot o_role2 0
-more $CD rooms; tapon "Open a room" 3; tapon "Open the room" 5; shot o_room 0; adb shell input keyevent 4
-more $CD manage; bring; tapon "Delete the group" 3; adb shell "input text 'RAS%sMains%scircle'"; sleep 1; shot o_del 0; pick "Delete the group" 6; shot o_end 0; co $CB 4; tapon "Notices" 3; tapon "Write a notice" 3; tapon "Send" 2; shot o_note 0; adb shell input keyevent 4; adb shell input keyevent 4
-more $CB manage; tapon "Hand over" 3; tapon "Anita" 3; tapon "Hand over" 1; pick "Hand over" 5; shot o_new 0
-bad "owner"; say "server: $(grep -oE ' [0-9]{3} *$' /tmp/circled.log | sort | uniq -c | tr '\n' ' ')"; grep -vE " 200 *$" /tmp/circled.log | sort | uniq -c | sort -rn | head -15 | sed 's/^/@@NOTE srv /'; grep -oE "circle/(remove|letback|gone|share|mentorset|star|room|disband|handover) [0-9]+" /tmp/circled.log | sort | uniq -c | sed 's/^/@@NOTE did /'
-for x in $CA $CC $CB; do co $x 3; for i in $(seq 1 110); do [ $((i%12)) = 0 ] && { case "$(top)" in $P/*) ;; *) co $x 2;; esac; }; case $((RANDOM%9)) in 0) adb shell input swipe 540 1700 540 700 200;; 1) adb shell input swipe 540 700 540 1700 200;; 2) [ $((RANDOM%3)) = 0 ] && adb shell input keyevent 4;; *) adb shell input tap $((RANDOM%1040+20)) $((RANDOM%2000+180));; esac; done; bad "random taps"; done
-fresh "$L$S"; for x in syllabus subject revise tests time timer exams; do st $x --es subject Polity; for i in $(seq 1 45); do case "$(top)" in $P/*) ;; *) st $x --es subject Polity;; esac; case $((RANDOM%9)) in 0) adb shell input swipe 540 1700 540 700 200;; 1) adb shell input swipe 540 700 540 1700 200;; *) adb shell input tap $((RANDOM%1040+20)) $((RANDOM%2000+180));; esac; done; bad "random taps $x"; done
+fresh "$L$S"; sign; adb shell "date 112712002026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; tab $G; shot g1 0; up 700; shot g2 0
+fresh "$L"; st syllabus; tapon "Add a subject" 3; adb shell input text "Geography"; sleep 1; adb shell input keyevent 66; sleep 3; for w in Climate Rivers Soils; do adb shell input text $w; adb shell input keyevent 66; done; tapon "Add 3 topics" 3
+tapon "Add a topic" 2; for i in $(seq 1 25); do adb shell input text "Topic%s$i"; adb shell input keyevent 66; done; sleep 3; adb shell cat $D/shared_prefs/dinacharya.xml > z.xml; say "topics saved: $(grep -oE 'Topic [0-9]+' z.xml | sort -u | wc -l) of 25, $(grep -oE 'Climate|Rivers|Soils' z.xml | sort -u | wc -l) of 3"
+adb shell input keyevent 4; sleep 1; adb shell input swipe 540 700 540 1900 200; adb shell input swipe 540 700 540 1900 200; adb shell input swipe 540 700 540 1900 200; sleep 1; shot n_all 0
+fresh "$L$S"; sign; co $CD 5 2; up 600; dump; adb shell input tap 1005 $(python3 tt/ui.py "Kabir" | cut -d' ' -f2); sleep 2; shot o_menu 0; tapon "Make a mentor" 5; shot o_role 0
+stop; co $CD 5 2; up 600; dump; adb shell input tap 1005 $(python3 tt/ui.py "Nisha" | cut -d' ' -f2); sleep 2; tapon "Mark as a friend" 5; shot o_role2 0
+stop; co $CB 4; tapon "Notices" 3; tapon "Write a notice" 3; tapon "Send" 2; shot o_note 0; adb shell input text "Test%son%sSunday"; tapon "Send" 4; shot o_note2 0
+stop; more $CB manage; tapon "Hand over" 3; shot o_pick 0; tapon "Anita" 3; tapon "Hand over" 5; shot o_new 0; stop; co $CB 5 2; shot o_new2 0; more $CB manage; bring; shot o_member 0; tapon "Leave the group" 3; shot o_leave 0
+stop; more $CD manage; bring; tapon "Leave the group" 3; shot o_leave2 0
+bad "owner"; grep -oE "circle/[a-z]+ [0-9]+" /tmp/circled.log | sort | uniq -c | sed 's/^/@@NOTE did /'; grep -vE " 200 *$" /tmp/circled.log | sort | uniq -c | sort -rn | head -15 | sed 's/^/@@NOTE srv /'
+put language '<string name="lang">ta</string>'; stop; tab $G; shot ta_g 0; co $CA 5 2; shot ta_grp 0; put language '<string name="lang">ru</string>'; stop; tab $G; shot ru_g 0; bad "lang"
 exit 0
