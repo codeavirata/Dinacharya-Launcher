@@ -258,7 +258,7 @@ final class HallKit {
         int v = CircleClient.num(m, "value");
         switch (CircleClient.str(m, "kind")) {
             case "early": return Lang.tr("Lamp lit before " + CircleKit.clock(c, v));
-            case "hours": return Lang.tr("Study " + hours(v));
+            case "hours": return Lang.tr("Study " + v / 60 + " hours");
             default: return CircleClient.str(m, "text");
         }
     }
@@ -353,7 +353,7 @@ final class HallKit {
                 if (s == 0) words(c, "0", x + cell / 2, HIGH / 2 + 4, 12 / scale(), Ui.MUTED, false);
                 else {
                     int f = i < first.length ? first[i] : -1;
-                    String hours = s < 3600 ? Math.max(1, s / 60) + "m" : String.format(java.util.Locale.US, s % 3600 < 180 ? "%.0fh" : "%.1fh", Math.floor(s / 360f) / 10);
+                    String hours = s < 3600 ? Math.max(1, s / 60) + "m" : String.format(java.util.Locale.US, s % 3600 < 360 ? "%.0fh" : "%.1fh", Math.floor(s / 360f) / 10);
                     words(c, hours, x + cell / 2, f < 0 ? HIGH / 2 + 5 : 20, 13 / scale(), ink, true, cell - 3);
                     if (f >= 0) words(c, f / 60 % 24 + ":" + (f % 60 < 10 ? "0" : "") + f % 60, x + cell / 2, 34, 11 / scale(), ink, false, cell - 3);
                 }

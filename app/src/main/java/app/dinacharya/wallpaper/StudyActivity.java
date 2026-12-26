@@ -432,12 +432,13 @@ public final class StudyActivity extends Activity {
         with.addView(CircleKit.own(this, who, 15, CHALK, false), Ui.wide(this, 0));
         LinearLayout r = Kit.line(this);
         int all = Math.min(8, best.of), on = best.of <= 8 ? lit : lit == 0 ? 0 : Math.max(1, Math.round(lit * 8f / best.of));
+        int side = Math.min(34, (getResources().getConfiguration().screenWidthDp - 72 - 7 * 6) / 8);   // eight of them fit beside each other on a narrow phone too
         for (int i = 0; i < all; i++) {
             Glyph g = new Glyph(this, Glyph.LAMP, i < on ? 0xFFFFE08D : 0xFF9AA0AE);
             int in = Ui.dp(this, 7);
             g.setPadding(in, in, in, in);
             g.setBackground(Ui.box(this, i < on ? 0xFF5B4300 : 0xFF2A2E37, 0, 11));
-            r.addView(g, Kit.start(this, Ui.dp(this, 34), Ui.dp(this, 34), i == 0 ? 0 : 8));
+            r.addView(g, Kit.start(this, Ui.dp(this, side), Ui.dp(this, side), i == 0 ? 0 : 6));
         }
         with.addView(r, Ui.wide(this, 12));
     }
