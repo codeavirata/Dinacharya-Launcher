@@ -191,7 +191,7 @@ final class CirclePage extends Page {
         t.setFontFeatureSettings("tnum");
         r.addView(t, Kit.start(a, -2, -2, 10));
         r.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 12, Ui.RIPPLE));
-        r.setContentDescription(color == 0 || time.isEmpty() ? name : Lang.tr("Study " + name) + ", " + time);
+        r.setContentDescription(color == 0 || time.isEmpty() ? name : Lang.tr("Start") + ", " + name + ", " + time);
         r.setOnClickListener(v -> then.run());
         into.addView(r, Ui.wide(a, 0));
     }
