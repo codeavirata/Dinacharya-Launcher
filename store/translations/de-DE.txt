@@ -67,10 +67,11 @@ Ihre Routine und Berichte bleiben auf Ihrem Handy, außer Sie sichern sie in Ihr
 Sie können jederzeit zu Ihrem alten Startbildschirm zurückkehren.
 
 WHAT'S NEW
-• Lernwerkzeuge: Timer nach Fach, Prüfungs-Countdown, Lehrplan, Wiederholung und Probetests
-• Lerngruppen: mit Freunden lernen, sehen, wer gerade lernt, und die Wochenrangliste verfolgen
-• Jüngermodus und Mönchsmodus kostenlos, 3 Apps sperrbar
-• Routine: klare Wahl für Wecker und Fokus jedes Slots, rote Linie für die Uhrzeit
-• Zwei Stile: Planer und Einfach
-• Eine Anmeldung für Backup und Gruppen
-• Feedback in den Einstellungen
+• Lernsaal: Sieh, wessen Lampe brennt
+• Rangliste nach Lernstunden: Tag, Woche, Monat
+• Anwesenheit und tägliche Missionen
+• Finde eine Gruppe für deine Prüfung
+• Rangliste nach Prüfung, mit Spitznamen
+• Lern-Timer, der andere Apps sperrt
+• Wecke ein Gruppenmitglied
+• Gruppe umbenennen, verwalten oder löschen

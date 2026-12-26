@@ -68,10 +68,11 @@ Rutinitas dan laporan tetap di ponsel, kecuali Anda mencadangkannya ke Google Dr
 Anda bisa kembali ke layar utama lama kapan saja.
 
 WHAT'S NEW
-• Alat belajar: timer per mata pelajaran, hitung mundur ujian, silabus, revisi, dan tryout
-• Grup belajar: belajar bersama teman, lihat siapa yang sedang belajar dan peringkat mingguan
-• Mode murid dan mode biksu gratis, dan 3 aplikasi bisa dikunci
-• Rutinitas: pilihan alarm dan fokus yang jelas di tiap slot, dan garis merah untuk waktu sekarang
-• Dua gaya: Perencana dan Sederhana
-• Satu login untuk cadangan dan grup
-• Kirim masukan dari Pengaturan
+• Aula belajar: lihat lampu siapa yang menyala
+• Peringkat menurut jam belajar: hari, minggu, bulan
+• Kehadiran dan misi harian
+• Cari grup untuk ujian Anda
+• Peringkat menurut ujian, dengan nama panggilan
+• Timer belajar yang mengunci aplikasi lain
+• Bangunkan anggota grup
+• Ubah nama, kelola, atau hapus grup Anda

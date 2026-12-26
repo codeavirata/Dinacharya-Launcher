@@ -65,10 +65,11 @@ Votre routine et vos rapports restent sur votre téléphone, sauf si vous les sa
 Vous pouvez revenir à votre ancien écran d'accueil à tout moment.
 
 WHAT'S NEW
-• Outils d'étude : minuteur par matière, compte à rebours d'examen, programme, révision et examens blancs
-• Groupes d'étude : étudiez entre amis, voyez qui étudie et le classement de la semaine
-• Modes disciple et moine gratuits, 3 applis verrouillables
-• Routine : alarme et concentration claires pour chaque créneau, ligne rouge de l'heure
-• Deux styles : Planificateur et Simple
-• Une seule connexion pour sauvegarde et groupes
-• Avis depuis les Paramètres
+• Salle d'étude : voyez quelles lampes sont allumées
+• Classement par heures d'étude : jour, semaine, mois
+• Présence et missions quotidiennes
+• Trouvez un groupe pour votre examen
+• Classement par examen, avec un pseudo
+• Minuteur qui bloque les autres applis
+• Réveillez un membre du groupe
+• Renommez, gérez ou supprimez votre groupe

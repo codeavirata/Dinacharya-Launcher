@@ -367,15 +367,13 @@ public final class HallActivity extends LangActivity {
         }, "join", byCode() ? "code" : "circle", what, "live", true, "score", false, "pro", CircleKit.pro(this));
     }
 
-    /** The new group is read, and the time of today is sent to it, before it opens. */
+    /** The new group opens at once; the list and the time of today go to the server behind it. */
     private void in(String id) {
-        note.setText("One moment\u2026");
-        CircleStore.ask(this, api -> CircleStore.sync(getApplicationContext()), r -> {
-            if (StudyStore.running(this)) StudyStore.tell(this);
-            group(id);
-            setResult(RESULT_OK);
-            finish();
-        });
+        CircleStore.syncSoon(this);
+        if (StudyStore.running(this)) StudyStore.tell(this);
+        group(id);
+        setResult(RESULT_OK);
+        finish();
     }
 
     private void report() {

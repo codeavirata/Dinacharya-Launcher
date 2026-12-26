@@ -120,15 +120,7 @@ abstract class CircleScreen extends LangActivity {
 
     /** Sends a change; then the list of circles is read again too, because Home and the Circle tab show it. */
     protected void change(Runnable after, String path, Object... fields) {
-        Object[] all = with(fields);
-        CircleStore.ask(this, api -> {
-            CircleClient.Answer r = api.call(path, all);
-            if (r.ok) CircleStore.sync(getApplicationContext());
-            return r;
-        }, r -> {
-            if (!r.ok) CircleKit.failed(this, r);
-            else if (after != null) after.run();
-        });
+        change(after, null, path, fields);
     }
 
     /** Reads the circle again. */
@@ -143,15 +135,65 @@ abstract class CircleScreen extends LangActivity {
     /** The same with what to do when it did not work: a switch that was moved has to go back. */
     protected void change(Runnable after, Runnable failed, String path, Object... fields) {
         Object[] all = with(fields);
-        CircleStore.ask(this, api -> {
-            CircleClient.Answer r = api.call(path, all);
-            if (r.ok) CircleStore.sync(getApplicationContext());
-            return r;
-        }, r -> {
+        // what can be known already is shown at once, and taken back if the server says no
+        final CircleClient.Open was = open;
+        final Map<String, Object> guess = was == null ? new HashMap<>() : guess(path, fields), old = new HashMap<>();
+        for (Map.Entry<String, Object> g : guess.entrySet()) old.put(g.getKey(), was.data.data.put(g.getKey(), g.getValue()));
+        if (guess.isEmpty()) note.setText("One moment\u2026");
+        else redraw();
+        CircleStore.ask(this, api -> api.call(path, all), r -> {
+            note.setText("");
             if (!r.ok) {
+                if (!guess.isEmpty()) {
+                    was.data.data.putAll(old);
+                    redraw();
+                }
                 CircleKit.failed(this, r);
                 if (failed != null) failed.run();
-            } else if (after != null) after.run();
+                return;
+            }
+            if (path.equals("leave") || path.equals("disband")) CircleStore.drop(this, id);
+            if (after != null) after.run();
+            CircleStore.syncSoon(this);
+        });
+    }
+
+    private static Map<String, Object> guess(String path, Object[] f) {
+        Map<String, Object> sent = new HashMap<>(), g = new HashMap<>();
+        for (int i = 0; i + 1 < f.length; i += 2) sent.put((String) f[i], f[i + 1]);
+        if (path.equals("rename")) g.put("name", String.valueOf(sent.get("name")).trim());
+        else if (path.equals("goal")) g.put("goal", ((Integer) sent.get("hours")) * 60);
+        else if (path.equals("hall")) for (String k : new String[]{"goal", "idle", "open", "exam", "about"}) {
+            if (sent.containsKey(k)) g.put(k.equals("goal") ? "dayGoal" : k, sent.get(k));
+        }
+        else if (path.equals("rules")) for (String k : new String[]{"ask", "invite", "size"}) {
+            if (sent.containsKey(k)) g.put(k, sent.get(k));
+        }
+        // a number read from the server is a Double (MiniJson), so a guessed one has to be too
+        for (Map.Entry<String, Object> e : g.entrySet()) if (e.getValue() instanceof Number) e.setValue(((Number) e.getValue()).doubleValue());
+        return g;
+    }
+
+    /** Draws the page from what is known, without asking the server. */
+    protected void redraw() {
+    }
+
+    /** A mission of today that is ticked or taken back: shown at once. */
+    protected void tick(Map<String, Object> m, boolean on) {
+        final Object was = m.put("mine", on);
+        final int n = CircleClient.num(m, "n");
+        m.put("n", (double) Math.max(0, n + (on ? 1 : -1)));
+        redraw();
+        Object[] all = with("id", CircleClient.str(m, "id"), "on", on);
+        CircleStore.ask(this, api -> api.call("missiondone", all), r -> {
+            if (r.ok) {
+                reread();
+                return;
+            }
+            m.put("mine", was);
+            m.put("n", (double) n);
+            redraw();
+            failed(r);
         });
     }
 

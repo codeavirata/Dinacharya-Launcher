@@ -87,7 +87,7 @@ final class CircleStore {
     }
 
     static CircleClient client(Context c) {
-        CircleClient api = new CircleClient(new Http.Url(8000, 12000), InviteClient.BASE, p(c).getString("session", ""), today(c));
+        CircleClient api = new CircleClient(new Http.Url(8000, 12000).keep(), InviteClient.BASE, p(c).getString("session", ""), today(c));
         api.studyDay = LocalDate.ofEpochDay(StudyStore.today()).toString();
         return api;
     }
@@ -111,6 +111,34 @@ final class CircleStore {
                 if (!a.isFinishing() && !a.isDestroyed()) then.accept(got);
             });
         }, "circle").start();
+    }
+
+    private static final java.util.concurrent.ExecutorService LATER = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private static final java.util.concurrent.atomic.AtomicBoolean QUEUED = new java.util.concurrent.atomic.AtomicBoolean();
+
+    /** {@link #sync} without anybody waiting for it: after a change the screen goes on at once. Asked again while one waits, it runs once. */
+    static void syncSoon(Context c) {
+        final Context app = c.getApplicationContext();
+        if (QUEUED.getAndSet(true)) return;
+        LATER.execute(() -> {
+            QUEUED.set(false);
+            try {
+                sync(app);
+            } catch (RuntimeException e) {
+                CrashLog.note(app, "circle sync", e);
+            }
+        });
+    }
+
+    /** Takes a circle that was left or deleted out of the list as last read, so it is not shown while the list is read again. */
+    static void drop(Context c, String id) {
+        try {
+            org.json.JSONObject all = new org.json.JSONObject(p(c).getString("state", ""));
+            org.json.JSONArray was = all.getJSONArray("circles"), now = new org.json.JSONArray();
+            for (int i = 0; i < was.length(); i++) if (!id.equals(was.getJSONObject(i).optString("id"))) now.put(was.getJSONObject(i));
+            p(c).edit().putString("state", all.put("circles", now).toString()).apply();
+        } catch (org.json.JSONException ignored) {
+        }
     }
 
     /** Sends the numbers of the last days if there is anybody to see them, then reads the circles again. Not on the main thread. */

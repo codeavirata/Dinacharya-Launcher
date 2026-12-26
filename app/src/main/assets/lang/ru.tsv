@@ -341,7 +341,7 @@ On these days	В эти дни
 Every day	Каждый день
 Weekdays	Будни
 Weekends	Выходные
-None	Никогда
+None	Нет
 Lock now for	Заблокировать сейчас на
 Unlock now	Разблокировать сейчас
 Without strict, you can still break a lock: wait 30 seconds and type a sentence. A strict lock cannot be broken, and cannot be changed while it holds. {1}	Без строгого режима блокировку всё же можно снять: подождите 30 секунд и введите предложение. Строгую блокировку снять нельзя, и изменить её, пока она действует, тоже. {1}
