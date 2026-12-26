@@ -157,8 +157,6 @@ public class ThemeActivity extends LangActivity {
             t.startTransition(200);
         }
         ground = now;
-        getWindow().setStatusBarColor(0);
-        getWindow().setNavigationBarColor(0);
         Insets.bars(this, !dark);
 
         final boolean own = LookStore.allowed(this, design);

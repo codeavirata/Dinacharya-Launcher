@@ -95,6 +95,17 @@ final class Insets {
         }
     }
 
+    /**
+     * The page runs under the bars of the phone. From Android 15 on every app is drawn like that and there is nothing to ask for; the bars themselves are
+     * see-through by the theme (styles.xml).
+     */
+    @SuppressWarnings("deprecation")
+    static void under(android.view.Window w) {
+        if (Build.VERSION.SDK_INT >= 35) return;
+        View d = w.getDecorView();
+        d.setSystemUiVisibility(d.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+    }
+
     /** Dark icons on the light bars, as the screens are light. */
     static void lightBars(Activity a) {
         bars(a, true);

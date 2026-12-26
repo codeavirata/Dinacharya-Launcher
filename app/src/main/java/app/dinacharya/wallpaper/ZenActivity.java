@@ -254,7 +254,7 @@ public class ZenActivity extends Activity {
         try {
             Window w = getWindow();
             if (Build.VERSION.SDK_INT >= 30) {
-                w.setDecorFitsSystemWindows(false);
+                Insets.under(w);
                 WindowInsetsController c = w.getInsetsController();
                 if (c != null) {
                     c.hide(WindowInsets.Type.systemBars());
