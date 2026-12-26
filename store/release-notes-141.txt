@@ -152,3 +152,14 @@ Novidades
 • Разбудите участника группы
 • Переименуйте группу, управляйте ею или удалите
 </ru-RU>
+<es-419>
+Novedades
+• Sala de estudio: mira qué lámparas están encendidas
+• Clasificación por horas de estudio: día, semana, mes
+• Asistencia y misiones diarias
+• Busca un grupo para tu examen
+• Clasificación por examen, con un apodo
+• Temporizador que bloquea otras apps
+• Despierta a un miembro del grupo
+• Cambia el nombre, gestiona o elimina tu grupo
+</es-419>
