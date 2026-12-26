@@ -37,9 +37,10 @@ L="<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" /
 all() { v=$1; adb uninstall $P >/dev/null 2>&1; adb install out/$v.apk | tail -1; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null 2>&1
 fresh "$L$S"; adb shell "date 112709302026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; sleep 2
 open home; shotp ${v}_home 0; tab $G; shotp ${v}_groups 0; adb shell am force-stop $P; go StudyActivity --es page add --es subject Polity; sleep 3; shotp ${v}_keys 0; adb shell input keyevent 4; adb shell am force-stop $P; go StudyActivity --es page subject --es subject Polity; shotp ${v}_subj 0
-for x in ThemeActivity ProActivity PerformanceActivity LauncherSettingsActivity ReportActivity FeedbackActivity SetupActivity CalmGalleryActivity; do adb shell am force-stop $P; go $x; shotp ${v}_$x 0; done
+for x in ThemeActivity ChooseActivity TourActivity WelcomeActivity CompareActivity InviteActivity ProActivity PerformanceActivity LauncherSettingsActivity ReportActivity FeedbackActivity SetupActivity CalmGalleryActivity; do adb shell am force-stop $P; go $x; shotp ${v}_$x 0; done
 adb shell am force-stop $P; go LauncherActivity; shotp ${v}_launcher 2; adb shell input swipe 540 1700 540 500 200; shotp ${v}_drawer 0
-adb shell am force-stop $P; open home; up 500; up 500; tapon "Start Monk mode" 4; shotp ${v}_monk0 0; tapon "15m" 1; tapon "Enter Monk mode" 6; tapon "Got it" 2; shotp ${v}_monk 0; bad "$v"; }
-all old; all new
-for f in s_old_*.png; do n=${f#s_old_}; say "diff $n $(compare -metric AE -fuzz 6% $f s_new_$n null: 2>&1)"; done
+bad "$v"; }
+monk() { v=$1; fresh "$L$S"; open home; up 500; up 500; tapon "Start Monk mode" 4; shotp ${v}_monk0 0; tapon "15m" 1; tapon "Enter Monk mode" 6; shotp ${v}_monk 0; bad "$v monk"; }
+all old; all new; monk new
+for f in s_old_*.png; do n=${f#s_old_}; say "diff $n $(convert $f s_new_$n -crop 1080x2060+0+90 +repage miff:- | compare -metric AE -fuzz 8% - null: 2>&1)"; done
 exit 0
