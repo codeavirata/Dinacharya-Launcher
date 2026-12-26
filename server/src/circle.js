@@ -322,7 +322,7 @@ export async function circle(path, b, req, env, now) {
     if (await one(db.prepare('SELECT 1 AS x FROM members WHERE circle = ? AND person = ?').bind(c.id, me.id))) return json({ ok: true, circle: c.id, name: c.name, already: true });
     if (!open && rule.until && rule.until < today) return bad('This code has ended. Ask for the new one.');
     const waits = !!(await one(db.prepare('SELECT 1 AS x FROM asks WHERE circle = ? AND person = ?').bind(c.id, me.id)));
-    if (path === 'look') return json({ ok: true, id: open ? c.id : '', name: c.name, owner: c.owner, members: c.n, ask: !!rule.ask, waits, ...(await card(x, c)) });
+    if (path === 'look') return json({ ok: true, id: open ? c.id : '', name: c.name, owner: open ? '' : c.owner, members: c.n, ask: !!rule.ask, waits, ...(await card(x, c)) });
     if (c.n >= c.size) return bad('This circle is full.');
     const full = await room();
     if (full) return full;

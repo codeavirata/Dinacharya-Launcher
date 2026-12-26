@@ -243,7 +243,7 @@ abstract class CircleScreen extends LangActivity {
         for (int i = 0; i < 7; i++) {
             min[i] = i < secs.length ? Math.max(0, secs[i]) / 60 : 0;
             top = Math.max(top, min[i]);
-            says[i] = min[i] < 60 ? min[i] + "m" : String.format(java.util.Locale.US, min[i] % 60 < 3 ? "%.0fh" : "%.1fh", Math.floor(min[i] / 6f) / 10);
+            says[i] = HallKit.brief(min[i]);
         }
         if (p.day >= 0) {
             CircleDraw.Columns c = new CircleDraw.Columns(this, min, top, today, 0, CircleKit.days(), 118);

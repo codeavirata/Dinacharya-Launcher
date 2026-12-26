@@ -279,6 +279,16 @@ final class HallKit {
         return h == 0 ? m + " min" : (h == 1 ? "1 hour" : h + " hours") + (m == 0 ? "" : " " + m + " min");
     }
 
+    /** "3.2h" or "40m", for a small place: where the word for hours is long, only the number. */
+    static String brief(int minutes) {
+        if (minutes < 60) {
+            String m = Lang.tr(minutes + "m");
+            return m.length() > 4 ? minutes + "m" : m;
+        }
+        String n = minutes % 60 < 6 || minutes >= 6000 ? String.valueOf(minutes / 60) : minutes / 60 + "." + minutes % 60 / 6, h = Lang.tr(n + "h");
+        return h.length() > n.length() + 2 ? n : h;
+    }
+
     /** "6h a day". */
     static String aDay(int minutes) {
         return Lang.tr(CircleRules.span(minutes) + " a day");
@@ -353,7 +363,7 @@ final class HallKit {
                 if (s == 0) words(c, "0", x + cell / 2, HIGH / 2 + 4, 12 / scale(), Ui.MUTED, false);
                 else {
                     int f = i < first.length ? first[i] : -1;
-                    String hours = s < 3600 ? Math.max(1, s / 60) + "m" : String.format(java.util.Locale.US, s % 3600 < 360 ? "%.0fh" : "%.1fh", Math.floor(s / 360f) / 10);
+                    String hours = brief(Math.max(1, s / 60));
                     words(c, hours, x + cell / 2, f < 0 ? HIGH / 2 + 5 : 20, 13 / scale(), ink, true, cell - 3);
                     if (f >= 0) words(c, f / 60 % 24 + ":" + (f % 60 < 10 ? "0" : "") + f % 60, x + cell / 2, 34, 11 / scale(), ink, false, cell - 3);
                 }

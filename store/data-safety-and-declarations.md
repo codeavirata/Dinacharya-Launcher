@@ -131,6 +131,14 @@ Only for people who sign in to Circle (`server/src/circle.js`). **With Circle in
 | App activity > Other user-generated content (notices, votes, tasks and notes that mentors and owners write) | Yes | No | **App functionality** | Optional |
 
 - "Shared" is No because the person chooses to show the numbers to the members of a circle. Read the form's definition again when you fill it.
+- **New with the study hall:** groups can be open to everyone (name, description, exam, goal and missions are then seen by people who are not members) and
+  there is a ranking by exam with nicknames. So the content that people make is public in part. In the data safety form:
+  "Personal info > Other info" (the nickname) and "App activity > Other user-generated content" (names, descriptions and missions of open groups) are
+  collected for **App functionality**, optional. In the content rating, users can share content **with people they do not know**; there is no chat, no pictures, no
+  camera. Words are checked for links, addresses, phone numbers and rude language, a group or a nickname can be reported, and three reports hide it.
+- The time of study is kept for 62 days (`KEEP_STUDY` in `server/src/hall.js`), the other daily numbers for 21.
+- **A group or nickname that was hidden:** if the reports were wrong, delete them and it is shown again:
+  `npx wrangler d1 execute dinacharya-invites --remote --command "DELETE FROM reports WHERE circle = 'THE ID'"` (for a nickname: `WHERE person = 'THE TAG'`).
 - The policy with "Circle", `terms.html` and `circle-delete.html` must be live first.
 - **Reports:** read them with
   `npx wrangler d1 execute dinacharya-invites --remote --command "SELECT * FROM reports ORDER BY created DESC LIMIT 50"` (from `server/`). Play expects

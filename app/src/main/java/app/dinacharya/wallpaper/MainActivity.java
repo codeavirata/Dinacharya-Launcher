@@ -242,7 +242,7 @@ public class MainActivity extends LangActivity {
         if (open.startsWith("circle")) {   // a circle's link, with its code after the slash
             go(TAB_CIRCLE);
             if (tab == TAB_CIRCLE) ((CirclePage) pages[TAB_CIRCLE]).offer(CircleClient.code(open));
-            else new DBuilder(this).setTitle("Study groups").setMessage("Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.").setPositiveButton("OK", null).show();
+            else new DBuilder(this).setTitle("Study groups").setMessage("Study groups are part of Planner. You can switch the style in Settings.").setPositiveButton("OK", null).show();
         } else if ("pro".equals(open)) openPro();
         else if ("alarms".equals(open)) {
             go(TAB_SETTINGS);

@@ -114,7 +114,7 @@ ok('only the open one is found', r.groups.length === 1 && r.groups[0].name === '
 const found = async (o) => (await post('find', o, guest)).groups.length;
 ok('by words, exam, goal and language', await found({ q: 'jaipur' }) === 1 && await found({ q: 'EARLY upsc' }) === 1 && await found({ q: 'zzz' }) === 0 && await found({ exam: 'ssc' }) === 0 && await found({ goal: 480 }) === 0 && await found({ goal: 360, lang: 'hi', free: true }) === 1 && await found({ lang: 'en' }) === 0 && await found({ q: "' OR 1=1 --" }) === 0);
 r = await post('look', { circle: g }, guest);
-ok('looked at before joining', r.about === 'We start before 6.\nJaipur' && r.owner === 'Boss' && r.id === g, r);
+ok('looked at before joining', r.about === 'We start before 6.\nJaipur' && r.owner === '' && r.id === g, r);
 ok('a group that is not public is not reached by its id', (await post('look', { circle: c }, guest)).status === 400 && (await post('join', { circle: c }, guest)).status === 400);
 ok('joined without a code', (await post('join', { circle: g, live: true, score: false }, guest)).ok && (await post('open', { circle: g }, guest)).people.length === 2 && real.prepare('SELECT COUNT(*) AS n FROM live_share WHERE circle = ? AND person = ?').get(g, guest.id).n === 1);
 ok('only the owner changes who can join', (await post('hall', { circle: g, open: 0 }, guest)).status === 403);
