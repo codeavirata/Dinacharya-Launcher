@@ -539,7 +539,7 @@ public final class StudyActivity extends Activity {
         int top = Math.max(60, d.dayGoal);
         for (int i = 0; i < 7; i++) {
             v[i] = d.minutes(monday + i, monday + i);
-            says[i] = v[i] < 60 ? v[i] + "m" : String.format(java.util.Locale.US, v[i] % 60 < 3 || v[i] >= 600 ? "%.0fh" : "%.1fh", v[i] / 60f);
+            says[i] = HallKit.brief(v[i]);
             top = Math.max(top, v[i]);
         }
         LinearLayout c = CircleKit.card(this, box, 8);

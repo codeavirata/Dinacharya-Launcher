@@ -554,7 +554,7 @@ public class CircleActivity extends CircleScreen {
         key.add(key(HallKit.Week.shade(goal * 40, goal), Lang.tr(CircleRules.span(goal * 2 / 3) + " to " + CircleRules.span(goal))));
         key.add(key(HallKit.Week.shade(60, goal), Lang.tr("Under " + CircleRules.span(goal * 2 / 3))));
         key.add(key(HallKit.Week.shade(0, goal), Lang.tr("None")));
-        LinearLayout k = CircleKit.flow(this, key, 44);
+        LinearLayout k = CircleKit.flow(this, key, 56);
         k.setPaddingRelative(Ui.dp(this, 6), 0, Ui.dp(this, 6), 0);
         box.addView(k, Ui.wide(this, 12));
         TextView small = Ui.label(this, "The small time is when the first lamp of the day was lit.", 13, Ui.MUTED, false);
@@ -566,9 +566,15 @@ public class CircleActivity extends CircleScreen {
             w.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
             l.addView(CircleKit.own(this, Lang.tr(name + " missed the goal every day"), 15, Ui.INK, true), plain());
             l.addView(CircleKit.quiet(this, Lang.tr(open.mentors.isEmpty() ? "Only the owner sees this" : "Only mentors and the owner see this")), Ui.wide(this, 2));
-            r.addView(l, Kit.grow());
-            r.addView(CircleKit.small(this, "Send a note", v -> note(pid, name)), Kit.start(this, -2, -2, 12));
-            w.addView(r, plain());
+            View send = CircleKit.small(this, "Send a note", v -> note(pid, name));
+            if (getResources().getConfiguration().fontScale > 1.15f) {   // big letters: the button goes under the words
+                w.addView(l, plain());
+                w.addView(send, Ui.wide(this, 10));
+            } else {
+                r.addView(l, Kit.grow());
+                r.addView(send, Kit.start(this, -2, -2, 12));
+                w.addView(r, plain());
+            }
         }
     }
 

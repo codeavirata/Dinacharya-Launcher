@@ -533,7 +533,7 @@ public final class HallActivity extends LangActivity {
         c.addView(CircleKit.own(this, Lang.tr(span == 0 ? "You today" : span == 1 ? "You this week" : "You this month") + ", " + Lang.tr(CircleRules.span(secs / 60)), 14, Ui.MUTED, false), Ui.wide(this, 0));
         TextView big = Ui.display(this, "", 24, Ui.INK);
         CircleKit.asTyped(big);
-        big.setText(r.yes("few") ? Lang.tr("Only a few people are in this ranking so far") : Lang.tr("Longer than " + r.num("better") + " of 100 people who prepare for " + who));
+        big.setText(secs == 0 ? Lang.tr(span == 0 ? "Not yet today" : span == 1 ? "No study yet this week" : "No study") : r.yes("few") ? Lang.tr("Only a few people are in this ranking so far") : Lang.tr("Longer than " + r.num("better") + " of 100 people who prepare for " + who));
         c.addView(big, Ui.wide(this, 2));
         int most = r.num("most");
         if (!r.yes("few")) c.addView(new HallKit.Hours(this, CircleClient.ints(r.data, "bins"), r.num("at"), Lang.tr("0h"), Lang.tr(most + "h")), Ui.wide(this, 16));

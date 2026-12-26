@@ -620,7 +620,7 @@ final class CircleKit {
     /** "2:30 PM" for a minute of the day. */
     static String clock(android.content.Context c, int minute) {
         int m = Math.floorMod(minute, 1440);
-        return java.time.LocalTime.of(m / 60, m % 60).format(java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.is24HourFormat(c) ? "H:mm" : "h:mm a", Lang.locale()));
+        return java.time.LocalTime.of(m / 60, m % 60).format(java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.is24HourFormat(c) ? "H:mm" : "h:mm a", Lang.locale())).replace(" am", " AM").replace(" pm", " PM");   // in small letters the "m" reads like minutes when a sentence is translated
     }
 
     static String date(String day, String pattern) {
