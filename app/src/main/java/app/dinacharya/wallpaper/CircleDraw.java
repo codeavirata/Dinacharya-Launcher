@@ -16,7 +16,7 @@ final class CircleDraw {
     private CircleDraw() {
     }
 
-    private static int base() {
+    static int base() {
         return Ui.night ? 0xFF111318 : 0xFFFFFFFF;
     }
 

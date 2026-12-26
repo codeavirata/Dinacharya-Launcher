@@ -80,7 +80,7 @@ final class CircleKit {
     }
 
     /** The same with a check: what {@code then} returns is shown under the field, and the sheet stays; null closes it. */
-    static void ask(Activity a, String title, String line, String hint, String now, int most, boolean code, String yes, java.util.function.Function<String, String> then) {
+    static android.app.AlertDialog ask(Activity a, String title, String line, String hint, String now, int most, boolean code, String yes, java.util.function.Function<String, String> then) {
         EditText e = field(a, hint, now, most, code);
         LinearLayout box = sheet(a);
         if (line != null) box.addView(Ui.label(a, line, 15, Ui.MUTED, false), Ui.wide(a, 0));
@@ -99,6 +99,7 @@ final class CircleKit {
         });
         e.setSelection(e.length());
         keyboard(e);
+        return d;
     }
 
     /** The place under the fields of a sheet that says what is missing. */
@@ -174,6 +175,18 @@ final class CircleKit {
         new DBuilder(a).setTitle(title).setMessage(line).setPositiveButton(yes, (d, w) -> then.run()).setNegativeButton("Cancel", null).show();
     }
 
+    /** The same for what takes something away: its button is red. */
+    static void sureRed(Activity a, String title, String line, String yes, Runnable then) {
+        red(a, new DBuilder(a).setTitle(title).setMessage(line).setPositiveButton(yes, (d, w) -> then.run()).setNegativeButton("Cancel", null).show());
+    }
+
+    static void red(Activity a, android.app.AlertDialog d) {
+        android.widget.Button b = d.getButton(android.app.AlertDialog.BUTTON_POSITIVE);
+        if (b == null) return;
+        b.setBackground(Ui.pressable(a, Ui.RED, 0, 25, Ui.RIPPLE));
+        b.setTextColor(android.graphics.Color.luminance(Ui.RED) > 0.3f ? 0xFF2B0B06 : 0xFFFFFFFF);
+    }
+
     /** What went wrong, and the way to Pro when that would help. */
     static void failed(Activity a, CircleClient.Answer r) {
         if (r.pro) {
@@ -227,6 +240,11 @@ final class CircleKit {
 
     static int strong(int type) {
         return Looks.strong(Ui.look, Ui.night, type);
+    }
+
+    /** The empty part of a ring or a bar in the colour of {@code type}: told from the full part in every theme. */
+    static int trace(int type) {
+        return DaySky.mix(CircleDraw.base(), strong(type), Ui.night ? 0.26f : 0.2f);
     }
 
     /** An icon on a tinted ground with soft corners. People are round; things are square. */
@@ -387,7 +405,7 @@ final class CircleKit {
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
         t.setMinWidth(Ui.dp(a, 72));
-        t.setMaxWidth(Ui.dp(a, 150));
+        t.setMaxWidth(Ui.dp(a, 190));
         int up = Ui.dp(a, 2);
         t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, main ? Ui.BTN : Ui.TONAL, 0, 22, Ui.RIPPLE), 0, up, 0, up));
         t.setPadding(Ui.dp(a, 18), up, Ui.dp(a, 18), up);   // after the ground, which has a padding of its own
