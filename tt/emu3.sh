@@ -22,7 +22,7 @@ allow() { adb shell appops set $P GET_USAGE_STATS allow; adb shell appops set $P
 adb logcat -b all -c
 
 # 1. a first install, walked through as a new person does, once for each style
-for style in "Minimalist with routine" "Minimalist only"; do k=$(echo $style | tr -dc 'A-Za-z'); say "== 1 first install: $style"; adb uninstall $P >/dev/null 2>&1; adb install out/new.apk 2>&1 | tail -1 | sed 's/^/@@NOTE /'
+for style in "Planner" "Simple"; do k=$(echo $style | tr -dc 'A-Za-z'); say "== 1 first install: $style"; adb uninstall $P >/dev/null 2>&1; adb install out/new.apk 2>&1 | tail -1 | sed 's/^/@@NOTE /'
 open_() { adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep ${1:-3}; }
 open_ 8; seen=""
 for i in $(seq 1 34); do dump; hit=""; tp=$(top)

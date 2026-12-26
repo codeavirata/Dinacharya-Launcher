@@ -29,6 +29,16 @@ adb shell input keyevent 223; sleep 2; adb shell dumpsys battery unplug; adb she
 for i in 1 2 3 4 5 6 7 8 9; do sleep 5; s=$(adb shell dumpsys activity services $P | grep -c "ServiceRecord.*AlarmService"); [ "$s" != 0 ] && break; done; say "alarm service running=$s after $((i*5+0)) s, now $(adb shell date +%H:%M:%S), top $(top)"
 shot alarm_rings 2; adb shell dumpsys notification | grep -c "pkg=$P" | sed 's/^/@@NOTE notifications /'; adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset; adb shell input keyevent 224; bad "real alarm"
 
+# 5b. the study timer ends by itself, the revision reminder, and a whole Monk run of a person without Pro
+tapon() { dump; z=$(python3 tt/ui.py "$1" 2>/dev/null) && adb shell input tap $z || say "no $1"; sleep ${2:-2}; }
+say "== 5b study"; NOW=$(adb shell date +%s | tr -d '\r')000; ST="$(xml s)R	Polity	$((NOW-1410000))	0	25&#10;"
+fresh "<int name=\"look_design\" value=\"1\" /><boolean name=\"alarms_worked_once\" value=\"true\" /><string name=\"study\">$ST</string>"; go MainActivity; sleep 5; adb shell input keyevent 3; say "study notification: $(adb shell dumpsys notification --noredact | grep -c 'study_now')"
+sleep 110; say "after its end: $(adb shell dumpsys notification --noredact | grep -A0 'android.title=' | tr -d '\r' | tr '\n' ' ' | cut -c1-300)"; adb shell cat $D/shared_prefs/dinacharya.xml | tr '\n' '~' | grep -o 'H	Polity	20784	[0-9]*' | sed 's/^/@@NOTE counted /'; adb shell cat $D/shared_prefs/dinacharya.xml | grep -c '^R	' | sed 's/^/@@NOTE still running /'
+adb shell dumpsys alarm | grep -c "study_remind" | sed 's/^/@@NOTE reminder alarms /'
+adb shell "date 112807582026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; go MainActivity; sleep 4; adb shell input keyevent 3; adb shell "date 112808012026.00"; sleep 60; say "revision: $(adb shell dumpsys notification --noredact | grep 'android.title=' | tr -d '\r' | tr '\n' ' ' | cut -c1-300)"; bad "study timer"
+say "== 5c monk without Pro"; adb shell am force-stop $P; adb shell pm clear $P >/dev/null; put dinacharya "$base<int name=\"look_design\" value=\"1\" /><boolean name=\"alarms_worked_once\" value=\"true\" />"; allow; go ZenActivity; sleep 3; tapon "15m" 1; shot monk_ask 0; tapon "Enter Monk mode" 5; shot monk_on 0; adb shell input keyevent 3; sleep 3; say "after Home: $(top)"; adb shell am start -n com.android.settings/.Settings >/dev/null 2>&1; sleep 3; say "after opening Settings: $(top)"
+sleep 905; shot monk_end 0; tapon "See my result" 4; shot monk_result 0; bad "monk without Pro"
+
 # 6. ten thousand random taps, in both kinds of home
 for m in routine simple; do say "== 6 random taps $m"; fresh "<int name=\"look_design\" value=\"1\" /><string name=\"app_mode\">$m</string>"; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null 2>&1; go MainActivity; sleep 3
 for seed in 11 22 33; do adb shell monkey -p $P -s $seed --throttle 40 --pct-syskeys 0 --pct-anyevent 0 --pct-appswitch 8 --pct-touch 58 --pct-motion 22 --pct-nav 6 --pct-majornav 6 --ignore-security-exceptions 2500 > m.txt 2>&1; tail -2 m.txt | tr '\n' ' ' | sed 's/^/@@NOTE monkey /'; echo; grep -m3 -E "^// (CRASH|NOT RESPONDING)" m.txt | sed 's/^/@@NOTE /'; adb shell am force-stop $P; bad "random taps $m $seed"; done; done

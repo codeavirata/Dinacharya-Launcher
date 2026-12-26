@@ -31,7 +31,7 @@ for i in $(seq 1 34); do dump; hit=""
 shot walkend 1; bad "first install"
 
 # 2. updates from the versions before
-for old in old104 old131; do
+for old in old131 old138; do
   say "== 2 update from $old"; adb uninstall $P >/dev/null; adb install out/$old.apk 2>&1 | tail -1 | sed 's/^/@@NOTE /'; put dinacharya "$base"; pro; allow
   go MainActivity; sleep 6; go LauncherActivity; sleep 4; [ $old = old131 ] && shot ${old}_before 1; bad "$old before the update"
   adb shell cat $D/shared_prefs/dinacharya.xml > before.xml
@@ -49,10 +49,11 @@ PY
 done
 
 # 3. every screen, in three looks
-fresh() { adb shell am force-stop $P; adb shell pm clear $P >/dev/null; put dinacharya "$base$1"; pro; allow; }
+fresh() { adb shell am force-stop $P; adb shell pm clear $P >/dev/null; put dinacharya "$base$1<string name=\"study\">$(xml s)</string>"; pro; allow; }
 MID=$(adb shell date +%s | tr -d '\r')000
-scr="MainActivity LauncherActivity LauncherSettingsActivity ChooseActivity ThemeActivity CalmGalleryActivity SetupActivity TourActivity ProActivity InviteActivity CircleActivity CompareActivity PerformanceActivity ReportActivity GuardActivity WelcomeActivity ZenActivity"
+scr="MainActivity LauncherActivity LauncherSettingsActivity ChooseActivity ThemeActivity CalmGalleryActivity SetupActivity TourActivity ProActivity InviteActivity CircleActivity CompareActivity PerformanceActivity ReportActivity GuardActivity WelcomeActivity ZenActivity FeedbackActivity StudyActivity"
 sweep() { for s in $scr; do go $s; sleep 2.5; [ "$2" = y ] && shot $1_$s 0; adb shell am force-stop $P; done; for t in home routine circle insights settings look alarms backup; do adb shell am start -n $P/$C.MainActivity --es open $t >/dev/null 2>&1; sleep 3; [ "$2" = y ] && shot $1_tab_$t 0; for k in 1 2 3; do adb shell input swipe 540 1700 540 500 300; done; sleep 1; done
+for pg in timer exams syllabus revise tests time subject; do adb shell am start -n $P/$C.StudyActivity --es page $pg --es subject Polity >/dev/null 2>&1; sleep 1.5; done
 for pg in live rooms common person result task notices join mine share timer; do adb shell am start -n $P/$C.CircleMoreActivity --es circle none --es page $pg >/dev/null 2>&1; sleep 1.5; done
 for k in 0 1 2 3; do adb shell am start -n $P/$C.AlarmActivity --ei kind $k --ei src 1 --es title Maths --ei blockKind 0 --es day 2026-11-27 --el slotStart $((MID-60000)) --el slotEnd $((MID+3600000)) --el time $MID >/dev/null 2>&1; sleep 2.5; [ "$2" = y ] && shot $1_alarm$k 0; adb shell am force-stop $P; done; bad "every screen, $1"; }
 say "== 3 screens"; fresh '<int name="look_design" value="1" /><int name="look_mode" value="1" />'; sweep light y

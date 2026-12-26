@@ -23,7 +23,7 @@ jobs:
         run: bash tt/static.sh
       - name: old versions
         run: |
-          for v in "a0b1afd old104" "7d5fb04 old131"; do set -- $v; git worktree add -f /tmp/$2 $1 -q; (cd /tmp/$2 && gradle assembleRelease --no-daemon -q 2>&1 | tail -5); cp /tmp/$2/app/build/outputs/apk/release/app-release.apk out/$2.apk; done
+          for v in "db10166 old138" "7d5fb04 old131"; do set -- $v; git worktree add -f /tmp/$2 $1 -q; (cd /tmp/$2 && gradle assembleRelease --no-daemon -q 2>&1 | tail -5); cp /tmp/$2/app/build/outputs/apk/release/app-release.apk out/$2.apk; done
       - name: a build that talks to the test server
         run: |
           sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
