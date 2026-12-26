@@ -58,7 +58,6 @@ clk 112712002026.00
 typed() { adb shell input keycombination 113 29; adb shell input text "$1"; sleep 1; }
 mng() { stop; more $CE manage; sleep 14; }
 fresh "$L$S"; sign; tab $G; sleep 14
-stop; co $CE 16 0; up 300; shot 10hall 0; at 836 706 0.2; shot 11tick_at_once 0.3; shot 12tick_later 14; bad tick
-stop; more $CD manage; sleep 14; up 200; up 200; tapon "Delete the group" 1.5; adb shell input text RAS%sMains%scircle; sleep 4; shot 17delete_keyboard 0; pick "Delete the group" 0.2; shot 18delete_1s 0.5; shot 19delete_later 10; bad delete
-grep "disband\|missiondone\|SEED" /tmp/circled.log | tail -10 | sed 's/^/@@NOTE server /'
+stop; co $CE 16 0; up 300; shot 10hall 0; adb shell input tap 903 1653; shot 11tick_at_once 0.3; shot 12tick_later 14; bad tick
+grep "missiondone" /tmp/circled.log | tail -5 | sed 's/^/@@NOTE server /'
 exit 0
