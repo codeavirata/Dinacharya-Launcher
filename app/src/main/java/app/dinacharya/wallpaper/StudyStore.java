@@ -142,6 +142,10 @@ final class StudyStore {
     }
 
     /** The groups that may see live study see that someone studies, never what. A session in a study room is left alone. */
+    static void tell(Context c) {   // a group was joined while the timer runs: its lamp is lit there too
+        tellGroups(c, load(c));
+    }
+
     private static void tellGroups(Context c, StudyData d) {
         try {
             if (!CircleStore.signedIn(c) || CircleLive.now(c) == CircleLive.TOGETHER) return;

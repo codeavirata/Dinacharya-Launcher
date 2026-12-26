@@ -1226,8 +1226,8 @@ final class HomePage extends Page {
         final CircleClient.Circle c = first;
         final boolean live = c.studying > 0 && CircleStore.fresh(a);
         LinearLayout list = Kit.column(a);
-        LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.PEOPLE, 2), live ? CircleClient.friends(c.studying) : CirclePage.status(c),
-                c.name + " \u00B7 " + Lang.tr(live ? CirclePage.status(c) : CircleClient.members(c.members)), Kit.chevron(a));
+        LinearLayout row = Kit.row(a, Kit.badge(a, Glyph.LAMP, 2), live ? CircleClient.friends(c.studying) : c.place > 0 && c.day > 0 ? "You are " + CircleRules.nth(c.place) + " today" : "Light your lamp",
+                c.name + " \u00B7 " + (live ? CirclePage.status(c) : Lang.tr(CircleClient.members(c.members))), Kit.chevron(a));
         CircleKit.asTyped(((LinearLayout) row.getChildAt(1)).getChildAt(1));
         row.setOnClickListener(v -> a.startActivity(new android.content.Intent(a, CircleActivity.class).putExtra(CircleScreen.EXTRA_ID, c.id)));
         list.addView(row, Ui.wide(a, 0));

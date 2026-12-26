@@ -159,7 +159,7 @@ final class CircleLive {
             int type = s.kind == Routine.TASK ? Looks.type(s.kind, s.sub) : -1;
             long now = System.currentTimeMillis();
             if (!s.onBreak && !s.waiting && (type == Looks.STUDY || type == Looks.AFFAIRS) && s.runEndMs - now > MIN) {
-                String subject = subject(d, s.title);
+                String subject = StudyCount.subjectOf(d, s);
                 if (d.running != null && d.running.equalsIgnoreCase(subject)) {
                     if (d.paused()) StudyStore.pause(c, false);
                     if (Math.abs(StudyStore.load(c).endsAt() - s.runEndMs) < MIN) return;
@@ -175,13 +175,6 @@ final class CircleLive {
         } catch (RuntimeException e) {
             CrashLog.note(c, "live slot", e);
         }
-    }
-
-    /** The subject a slot is about: one whose name is in the slot's, or the slot's own name. */
-    private static String subject(StudyData d, String title) {
-        String t = title == null ? "" : title.trim(), low = t.toLowerCase(java.util.Locale.ROOT);
-        for (String n : d.names()) if (!n.isEmpty() && low.contains(n.toLowerCase(java.util.Locale.ROOT))) return n;
-        return t;
     }
 
     /** Signed out, or nobody may see it any more. */

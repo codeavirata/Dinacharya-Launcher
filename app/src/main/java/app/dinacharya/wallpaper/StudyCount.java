@@ -52,6 +52,13 @@ final class StudyCount {
         return d.runDay >= 0 ? d.runDay : StudyStore.today();
     }
 
+    /** The subject a slot of the routine is about: one whose name is in the slot's, or the slot's own name. It stays on this phone. */
+    static String subjectOf(StudyData d, SlotNow s) {
+        String t = s.title == null ? "" : s.title.trim(), low = t.toLowerCase(java.util.Locale.ROOT);
+        for (String n : d.names()) if (!n.isEmpty() && low.contains(n.toLowerCase(java.util.Locale.ROOT))) return n;
+        return t;
+    }
+
     /** What is sent with a call. */
     static Map<String, Object> study(Context c) {
         StudyData d = StudyStore.load(c);
