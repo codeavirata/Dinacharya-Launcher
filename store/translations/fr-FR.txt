@@ -1,0 +1,74 @@
+APP NAME
+Dinacharya: Focus Launcher
+
+SHORT DESCRIPTION
+Launcher minimaliste et planning du jour : blocage d'applis, concentration.
+
+FULL DESCRIPTION
+Dinacharya est à la fois un launcher minimaliste et un planificateur de routine quotidienne. Il transforme l'écran d'accueil de votre Android en planificateur de journée : ce qu'il faut faire maintenant, le temps qu'il reste et la suite. Il met aussi en attente les applis qui distraient, pour réduire votre temps d'écran et en faire plus.
+
+La plupart des planificateurs vivent dans une appli qu'on oublie d'ouvrir. Ce launcher de concentration place votre plan là où vous regardez déjà : à chaque déverrouillage du téléphone.
+
+Écran d'accueil minimaliste
+• Épuré et sans distraction, sans icônes ni fil d'actualité
+• L'heure, la date et chaque créneau de votre journée, le créneau actuel en surbrillance
+• Toutes vos applis dans une simple liste de texte avec recherche
+• Votre journée peut aussi s'afficher sur l'écran de verrouillage, en fond d'écran animé
+
+Planificateur de routine quotidienne
+• Planifiez la journée en blocs de temps : études, travail, sport, repas et sommeil
+• Ajoutez des notes et des listes de tâches, glissez pour réorganiser
+• Routines distinctes pour le week-end ou un seul jour (Pro)
+
+Des alarmes qui demandent
+• Au début d'un créneau, choisissez : commencer maintenant, plus tard, continuer ou changer le plan
+• Une alarme de réveil et une question douce au coucher
+
+Mode concentration et blocage d'applis
+• Pause : une courte attente avant l'ouverture d'une appli qui distrait, pour pouvoir faire demi-tour
+• Blocage d'applis : verrouillez 3 applis aux heures choisies ou pendant l'étude. Groupes plus grands avec Pro
+• Mode disciple : aucun moyen de contourner les verrous avant la fin du créneau
+• Mode moine : un minuteur de concentration garde tout le téléphone jusqu'à 3 heures pour un travail en profondeur. Les appels fonctionnent toujours
+
+Outils d'étude
+• Un minuteur qui compte votre temps par matière
+• Compte à rebours d'examen, programme et examens blancs
+• Révision après 1, 3, 7 et 21 jours
+
+Groupes d'étude
+• Créez un groupe avec des amis, des camarades ou une classe
+• Voyez qui étudie en ce moment et rejoignez une salle d'étude avec manches chronométrées et pauses
+• Classement de la semaine, objectifs d'équipe et défis
+• Facultatif. Vous choisissez ce que chaque groupe voit, et il n'y a pas de chat ouvert
+
+Temps d'écran et habitudes
+• Un score par jour et un rapport enregistrable en PDF
+• Tendances hebdomadaires, objectifs et séries pour de meilleures habitudes (Pro)
+
+Juste un launcher simple ?
+Choisissez le style « Simple » : une horloge, quelques noms d'applis et un fond d'écran calme. Pas d'emploi du temps, pas d'alarmes.
+
+Pour qui
+• Étudiants qui préparent des examens et veulent un plan d'étude à suivre vraiment
+• Personnes en télétravail qui veulent mieux gérer leur temps
+• Tous ceux qui veulent une détox numérique sans renoncer au smartphone
+
+15 langues
+Français, anglais, hindi, espagnol, allemand et dix autres.
+
+Gratuit et Pro
+L'écran d'accueil, le planificateur, les alarmes, les tâches et le rapport du jour sont gratuits, ainsi que les modes disciple et moine, les outils d'étude et un groupe. Petites publicités sur certaines pages du tableau de bord et une courte après une séance de moine, jamais sur l'accueil, les alarmes ou les écrans de verrouillage. Pro, mensuel ou à vie en une fois, supprime les publicités et débloque tout ce qui est marqué Pro.
+
+Vos données
+Votre routine et vos rapports restent sur votre téléphone, sauf si vous les sauvegardez dans votre Google Drive ou partagez votre score. Groupes, météo et invitations sont facultatifs. Quelques chiffres d'usage anonymes (comme « configuration terminée ») vont à Firebase Analytics pour nous aider à améliorer l'appli ; vous pouvez les désactiver dans les Réglages. Le service d'accessibilité n'est pas utilisé. L'accès aux données d'utilisation et « affichage par-dessus les autres applis » servent uniquement au temps d'appli et aux verrous.
+
+Vous pouvez revenir à votre ancien écran d'accueil à tout moment.
+
+WHAT'S NEW
+• Outils d'étude : minuteur par matière, compte à rebours d'examen, programme, révision et examens blancs
+• Cercle devient Groupes d'étude, plus simple
+• Modes disciple et moine gratuits, 3 applis verrouillables
+• Routine : alarme et concentration claires pour chaque créneau, ligne rouge de l'heure
+• Deux styles : Planificateur et Simple
+• Une seule connexion pour sauvegarde et groupes
+• Avis depuis les Paramètres
