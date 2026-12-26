@@ -41,6 +41,12 @@ for x in ThemeActivity ChooseActivity TourActivity WelcomeActivity CompareActivi
 adb shell am force-stop $P; go LauncherActivity; shotp ${v}_launcher 2; adb shell input swipe 540 1700 540 500 200; shotp ${v}_drawer 0
 bad "$v"; }
 monk() { v=$1; fresh "$L$S"; open home; up 500; up 500; tapon "Start Monk mode" 4; shotp ${v}_monk0 0; tapon "15m" 1; tapon "Enter Monk mode" 6; shotp ${v}_monk 0; bad "$v monk"; }
-all old; all new; monk new
+
+kb() { adb shell dumpsys input_method | grep -c "mInputShown=true"; }
+keys() { v=$1; adb uninstall $P >/dev/null 2>&1; adb install out/$v.apk | tail -1; fresh "$L$S"; adb shell "date 112709302026.00"; open home
+for k in 1 2 3 4 5; do adb shell am force-stop $P; go StudyActivity --es page add --es subject Polity; sleep 4; say "$v add $k keyboard $(kb)"; done; [ "$(kb)" = 0 ] && adb shell input tap 540 700; sleep 2; say "$v add tapped $(kb)"; adb shell input text "Rivers"; sleep 1; shotp ${v}_keys 1
+adb shell am force-stop $P; go StudyActivity --es page subject --es subject Polity; sleep 4; tapon "Add a topic" 2; [ "$(kb)" = 0 ] && adb shell input tap 400 2050; sleep 2; say "$v quick $(kb)"; shotp ${v}_quick 1; adb shell input keyevent 4; adb shell am force-stop $P; go StudyActivity --es page syllabus; sleep 3; tapon "Add a subject" 4; say "$v sheet $(kb)"; shotp ${v}_sheet 0
+for x in SetupActivity FeedbackActivity InviteActivity CalmGalleryActivity TourActivity ProActivity ThemeActivity CompareActivity; do adb shell am force-stop $P; go $x; sleep 5; shotp ${v}_$x 0; done; bad $v; }
+keys old; keys new
 for f in s_old_*.png; do n=${f#s_old_}; say "diff $n $(convert $f s_new_$n -crop 1080x2060+0+90 +repage miff:- | compare -metric AE -fuzz 8% - null: 2>&1)"; done
 exit 0
