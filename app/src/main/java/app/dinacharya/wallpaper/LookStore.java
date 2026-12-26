@@ -135,7 +135,7 @@ final class LookStore {
         evening = null;
     }
 
-    /** Whether the person's day is in its last hour before Sleep, or in Sleep. Minimalist only has no day, so there it is never. */
+    /** Whether the person's day is in its last hour before Sleep, or in Sleep. Simple has no day, so there it is never. */
     private static boolean evening(Context c) {
         long now = System.currentTimeMillis();
         Evening e = evening;

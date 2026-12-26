@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 
-/** A small picture of the app's own pages in a theme, for the theme picker of Minimalist only (where the home screen is a calm wallpaper in any theme). */
+/** A small picture of the app's own pages in a theme, for the theme picker of Simple (where the home screen is a calm wallpaper in any theme). */
 final class LookSketch {
     private LookSketch() {
     }

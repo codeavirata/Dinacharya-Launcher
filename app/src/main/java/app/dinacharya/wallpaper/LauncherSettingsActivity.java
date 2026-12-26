@@ -842,7 +842,7 @@ public class LauncherSettingsActivity extends LangActivity {
                 : "Pick the apps that eat your time, then lock them for hours you choose, on the days you choose, or just for the next hour. ")
                 + (strongOn() ? "A locked app does not open until the lock ends. "
                 : "A locked app does not open from this home screen until the lock ends. ")
-                + "You can break a lock by waiting 30 seconds and typing a sentence; a strict lock (Pro) cannot be broken."), 4);
+                + "You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken."), 4);
         boolean h24 = false;
         try {
             h24 = Store.load(this).fmt24;
@@ -873,8 +873,7 @@ public class LauncherSettingsActivity extends LangActivity {
         addRow(c, add, 10);
         holdsEverywhere(c, lockHow);
         if (!Pro.get(this).owned()) {
-            addRow(c, note("Free: one lock that holds " + LockRules.FREE_GROUP_APPS + " app. Pro adds groups of apps, as many locks as you like, "
-                    + "and strict locks."), 6);
+            addRow(c, note("Free: one lock that holds " + DayPass.appCount(LockRules.FREE_GROUP_APPS) + ", also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like."), 6);
             addRow(c, Ui.button(this, "See Pro", true, v -> ProPrompt.open(this)), 8);
             LinearLayout offer = new LinearLayout(this);
             offer.setOrientation(LinearLayout.VERTICAL);

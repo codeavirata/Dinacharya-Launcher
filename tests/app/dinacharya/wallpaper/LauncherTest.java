@@ -320,13 +320,13 @@ public class LauncherTest {
         LauncherConfig.Group fg = fc.addGroup("Social");
         for (String a : new String[]{"a", "b", "c", "d"}) fc.setInGroup(fg, k(a), true);
         fg.days = LockRules.EVERY_DAY; fg.startMin = 0; fg.endMin = 0;
-        ok("free: a lock holds the first app only", LockRules.check(fc, k("a"), false, at(19, 10, 0), Z) != null
-                && LockRules.check(fc, k("b"), false, at(19, 10, 0), Z) == null
-                && LockRules.check(fc, k("c"), false, at(19, 10, 0), Z) == null && LockRules.check(fc, k("d"), false, at(19, 10, 0), Z) == null);
+        ok("free: a lock holds the first three apps only", LockRules.check(fc, k("a"), false, at(19, 10, 0), Z) != null
+                && LockRules.check(fc, k("b"), false, at(19, 10, 0), Z) != null
+                && LockRules.check(fc, k("c"), false, at(19, 10, 0), Z) != null && LockRules.check(fc, k("d"), false, at(19, 10, 0), Z) == null);
         ok("pro: a lock holds every app in the group", LockRules.check(fc, k("c"), true, at(19, 10, 0), Z) != null
                 && LockRules.check(fc, k("d"), true, at(19, 10, 0), Z) != null);
-        ok("held apps list: one for free, all for pro", LockRules.heldApps(fc, fg, false).size() == 1 && LockRules.heldApps(fc, fg, true).size() == 4
-                && LockRules.FREE_GROUP_APPS == 1 && LockRules.FREE_GROUPS == 1);
+        ok("held apps list: three for free, all for pro", LockRules.heldApps(fc, fg, false).size() == 3 && LockRules.heldApps(fc, fg, true).size() == 4
+                && LockRules.FREE_GROUP_APPS == 3 && LockRules.FREE_GROUPS == 1);
         ok("free: only today's report, no saved day", Limits.FREE_REPORT_DAYS == 0 && Limits.reportDays(false, 10) == 0 && Limits.reportDays(false, 2) == 0
                 && Limits.reportDays(false, 0) == 0 && Limits.reportDays(true, 10) == 10 && Limits.reportDays(true, 0) == 0);
         ok("the week view is part of pro", !Limits.weekAllowed(false) && Limits.weekAllowed(true));
@@ -458,14 +458,15 @@ public class LauncherTest {
                 && LockRules.active(lc, l2, DayPass.ALL));
         ok("a video for 'more apps in a lock' holds all four apps, and still not a second lock",
                 LockRules.heldApps(lc, l1, DayPass.bit(DayPass.LOCK_APPS)).size() == 4 && LockRules.heldApps(lc, l2, DayPass.bit(DayPass.LOCK_APPS)).isEmpty());
-        ok("free: a lock holds one app", LockRules.heldApps(lc, l1, DayPass.FREE).size() == 1);
-        ok("a pass for a second lock still holds only one app in each lock",
-                LockRules.heldApps(lc, l1, DayPass.bit(DayPass.LOCK_MORE)).size() == 1 && LockRules.heldApps(lc, l2, DayPass.bit(DayPass.LOCK_MORE)).size() == 1);
+        ok("free: a lock holds three apps", LockRules.heldApps(lc, l1, DayPass.FREE).size() == 3);
+        ok("Disciple mode is open to everybody, and nothing else is", DayPass.has(DayPass.ALWAYS, DayPass.LOCK_STRICT) && DayPass.count(DayPass.ALWAYS) == 1);
+        ok("a pass for a second lock still holds only three apps in each lock",
+                LockRules.heldApps(lc, l1, DayPass.bit(DayPass.LOCK_MORE)).size() == 3 && LockRules.heldApps(lc, l2, DayPass.bit(DayPass.LOCK_MORE)).size() == 3);
         LockRules.Hit hFree = LockRules.check(lc, k("a"), DayPass.FREE, at(19, 10, 0), Z);
         LockRules.Hit hStrict = LockRules.check(lc, k("a"), DayPass.bit(DayPass.LOCK_STRICT), at(19, 10, 0), Z);
         ok("a lock is strict only while 'strict locks' is open", hFree != null && !hFree.strict && hStrict != null && hStrict.strict
                 && !LockRules.check(lc, k("a"), DayPass.bit(DayPass.LOCK_MORE) | DayPass.bit(DayPass.LOCK_APPS), at(19, 10, 0), Z).strict);
-        ok("a video for strict locks does not lock a third app or a second lock", LockRules.check(lc, k("c"), DayPass.bit(DayPass.LOCK_STRICT), at(19, 10, 0), Z) == null
+        ok("a video for strict locks does not lock a fourth app or a second lock", LockRules.check(lc, k("d"), DayPass.bit(DayPass.LOCK_STRICT), at(19, 10, 0), Z) == null
                 && LockRules.check(lc, k("aa"), DayPass.bit(DayPass.LOCK_STRICT), at(19, 10, 0), Z) == null);
         ok("strictUntil finds a strict lock only with 'strict locks' open", LockRules.strictUntil(lc, DayPass.FREE, at(19, 10, 0), Z) == 0
                 && LockRules.strictUntil(lc, DayPass.bit(DayPass.LOCK_MORE), at(19, 10, 0), Z) == 0

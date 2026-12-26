@@ -40,8 +40,10 @@ public final class DayPass {
     public static final long MAX_MS = LENGTH_MS;
     /** Everything open: what Pro (the purchase) gives. */
     public static final int ALL = ((1 << (LAST + 1)) - 1) & ~1;
-    /** Nothing open: the free version. */
+    /** Nothing opened by a pass. */
     public static final int FREE = 0;
+    /** What everybody has, without Pro and without a pass: Disciple mode and Monk mode (strict locks). */
+    public static final int ALWAYS = 1 << LOCK_STRICT;
 
     private static String apps(int n) {
         return n + (n == 1 ? " app" : " apps");

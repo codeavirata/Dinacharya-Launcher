@@ -94,11 +94,11 @@ public class LockTypeTest {
         Set<String> hid = LockRules.hiddenNow(c, DayPass.ALL, now, Z, study);
         ok("a group that hides takes its locked apps out", hid.size() == 2 && hid.contains(ig) && hid.contains(yt) && !hid.contains(wa));
         ok("not locked, not hidden", LockRules.hiddenNow(c, DayPass.ALL, now, Z, LockRules.Slot.NONE).isEmpty());
-        ok("free: only the apps the lock really holds are hidden", LockRules.hiddenNow(c, DayPass.FREE, now, Z, study).size() == 1
+        ok("free: only the apps the lock really holds are hidden", LockRules.hiddenNow(c, DayPass.FREE, now, Z, study).size() == 2
                 && LockRules.hiddenNow(c, DayPass.FREE, now, Z, study).contains(ig));
         c.setInGroup(g, wa, true);
-        ok("free: the third app is not held, so not hidden", LockRules.hiddenNow(c, DayPass.FREE, now, Z, study).size() == 1
-                && !LockRules.hiddenNow(c, DayPass.FREE, now, Z, study).contains(wa) && LockRules.hiddenNow(c, DayPass.ALL, now, Z, study).contains(wa));
+        ok("free: the third app is held too", LockRules.hiddenNow(c, DayPass.FREE, now, Z, study).size() == 3
+                && LockRules.hiddenNow(c, DayPass.ALL, now, Z, study).contains(wa));
         c.setInGroup(g, wa, false);
         g.untilMs = at(23, 11, 30);
         ok("a hand-started lock hides too", LockRules.hiddenNow(c, DayPass.ALL, now, Z, LockRules.Slot.NONE).size() == 2);
