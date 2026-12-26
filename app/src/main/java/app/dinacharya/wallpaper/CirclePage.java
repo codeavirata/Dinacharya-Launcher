@@ -442,7 +442,7 @@ final class CirclePage extends Page {
             refresh();
         })));
         names.add("Delete my group account");
-        acts.add(() -> CircleKit.sure(a, "Delete your group account?", "You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.",
+        acts.add(() -> CircleKit.sureRed(a, "Delete your group account?", "You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.",
                 "Delete", () -> CircleStore.ask(a, api -> api.call("delete"), r -> {
                     if (r.ok) {
                         CircleStore.forget(a);

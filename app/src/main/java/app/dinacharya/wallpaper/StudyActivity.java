@@ -290,7 +290,7 @@ public final class StudyActivity extends Activity {
         android.widget.FrameLayout r = new android.widget.FrameLayout(this);
         ring = new CircleDraw.Timer(this);
         ring.color = CircleKit.strong(type);
-        ring.ground = CircleKit.ground(type);
+        ring.ground = CircleKit.trace(type);
         ring.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(ring, new android.widget.FrameLayout.LayoutParams(-1, -2));
         LinearLayout c = Kit.column(this);
@@ -345,7 +345,7 @@ public final class StudyActivity extends Activity {
             r.addView(CircleKit.own(this, e.getKey().isEmpty() ? Lang.tr("No subject") : e.getKey(), 15, Ui.INK, true), Kit.grow());
             r.addView(CircleKit.own(this, Lang.tr(CircleRules.span(e.getValue())), 14, Ui.MUTED, false), Kit.start(this, -2, -2, 12));
             c.addView(r, Ui.wide(this, first ? 0 : 16));
-            c.addView(new CircleDraw.Bar(this, e.getValue() / (float) top, CircleKit.strong(type), CircleKit.ground(type)), Ui.wide(this, 6));
+            c.addView(new CircleDraw.Bar(this, e.getValue() / (float) top, CircleKit.strong(type), CircleKit.trace(type)), Ui.wide(this, 6));
             first = false;
         }
     }
@@ -523,7 +523,7 @@ public final class StudyActivity extends Activity {
                 int type = CircleKit.subject(d, s.name), all = s.topics.size();
                 LinearLayout row = CircleKit.tap(this, l, CircleKit.tile(this, s.name, type, 40), s.name, count(s.doneCount(), all), all == 0 ? CircleKit.small(this, "Add", v -> openSubject(s.name, ADD))
                         : CircleKit.own(this, s.doneCount() * 100 / all + "%", 16, Ui.INK, true), () -> openSubject(s.name, SUBJECT));
-                if (all > 0) ((LinearLayout) row.getChildAt(1)).addView(new CircleDraw.Bar(this, s.doneCount() / (float) all, CircleKit.strong(type), CircleKit.ground(type), 6), Ui.wide(this, 8));
+                if (all > 0) ((LinearLayout) row.getChildAt(1)).addView(new CircleDraw.Bar(this, s.doneCount() / (float) all, CircleKit.strong(type), CircleKit.trace(type), 6), Ui.wide(this, 8));
                 row.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 14));
             }
         }
@@ -606,7 +606,7 @@ public final class StudyActivity extends Activity {
             f.foot.setVisibility(View.VISIBLE);
             final TextView found = CircleKit.own(this, "", 14, Ui.MUTED, false);
             found.setPaddingRelative(Ui.dp(this, 4), 0, 0, Ui.dp(this, 8));
-            found.setMaxLines(3);
+            found.setMaxLines(2);
             found.setEllipsize(android.text.TextUtils.TruncateAt.END);
             typed.addTextChangedListener(new android.text.TextWatcher() {
                 @Override
@@ -645,7 +645,7 @@ public final class StudyActivity extends Activity {
         final List<String> all = StudyData.topicsIn(typed.getText().toString());
         StudyData.Subject s = d.subject(at);
         int n = s == null ? all.size() : StudyData.fresh(s, all).size();
-        say.setText(all.isEmpty() ? "" : String.join(" \u2022 ", all.subList(0, Math.min(12, all.size()))) + (all.size() > 12 ? " \u2026" : ""));
+        say.setText(all.isEmpty() ? "" : String.join(" \u2022 ", all.subList(0, Math.min(30, all.size()))));
         say.setVisibility(all.isEmpty() ? View.GONE : View.VISIBLE);
         into.removeAllViews();
         into.addView(say, Ui.wide(this, 0));
@@ -676,7 +676,7 @@ public final class StudyActivity extends Activity {
             return;
         }
         LinearLayout c = CircleKit.card(this, box, 8), r = Kit.line(this);
-        r.addView(new CircleDraw.Ring(this, done / (float) all, CircleKit.strong(type), CircleKit.ground(type), 84, 9, done * 100 / all + "%", ""));
+        r.addView(new CircleDraw.Ring(this, done / (float) all, CircleKit.strong(type), CircleKit.trace(type), 84, 9, done * 100 / all + "%", ""));
         LinearLayout w = Kit.column(this);
         w.addView(CircleKit.own(this, count(done, all), 17, Ui.INK, true), Ui.wide(this, 0));
         int due = 0;
@@ -764,7 +764,7 @@ public final class StudyActivity extends Activity {
                 });
                 return null;
             });
-            else CircleKit.sure(this, "Delete this subject?", "Its topics and their revisions go too. The time you studied it stays.", "Delete", () -> {
+            else CircleKit.sureRed(this, "Delete this subject?", "Its topics and their revisions go too. The time you studied it stays.", "Delete", () -> {
                 StudyStore.edit(this, x -> x.subjects.remove(x.subject(at)));
                 finish();
             });

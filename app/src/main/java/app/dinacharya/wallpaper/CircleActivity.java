@@ -144,7 +144,7 @@ public class CircleActivity extends CircleScreen {
 
     private String under() {
         int n = open.people.size();
-        String s = Lang.tr(CircleClient.members(n));
+        String s = Lang.tr(CircleClient.members(everyone()));
         if (open.mentor) return Lang.tr("You are the mentor of " + n);
         if (!open.mentors.isEmpty()) s += ", " + Lang.tr("mentor") + " " + open.mentors.get(0).name;
         return s;
@@ -775,13 +775,11 @@ public class CircleActivity extends CircleScreen {
         final List<CircleClient.Person> who = new ArrayList<>();
         for (CircleClient.Person p : open.people) if (!p.me && p.study >= 0) who.add(p);
         who.sort((a, b) -> a.star != b.star ? a.star ? -1 : 1 : a.name.compareToIgnoreCase(b.name));
-        String[] names = new String[who.size()];
-        for (int i = 0; i < names.length; i++) names[i] = who.get(i).name;
-        if (names.length == 0) {
+        if (who.isEmpty()) {
             say("Nobody else shares study hours here.");
             return;
         }
-        new DBuilder(this).setTitle("With whom?").setItems(names, (d, w) -> begin("duel", "person", who.get(w).id)).setNegativeButton("Cancel", null).show();
+        choosePerson("With whom?", who, p -> begin("duel", "person", p.id));
     }
 
     private void begin(String kind, Object... more) {
@@ -794,7 +792,6 @@ public class CircleActivity extends CircleScreen {
 
     // ------------------------------------------------------------------ the members
 
-    /** Everything about the group itself: what it offers, its settings for those who may change them, and who is in it. */
     /** The group itself: what it is and who owns it, the things people do together, my own settings, and everybody in it. */
     private void group() {
         CircleClient.Person owner = null;
@@ -853,7 +850,7 @@ public class CircleActivity extends CircleScreen {
     private void members() {
         CircleKit.section(this, box, "Members", CircleKit.own(this, String.valueOf(open.people.size() + open.mentors.size()), 15, Ui.MUTED, true), 24);
         final LinearLayout list = Kit.column(this);
-        final EditText e = CircleKit.field(this, "Search " + CircleClient.members(open.people.size()), find, 24, false);
+        final EditText e = CircleKit.field(this, "Search " + CircleClient.members(open.people.size() + open.mentors.size()), find, 24, false);
         e.setBackground(Ui.box(this, CircleDraw.pale(), 0, 28));
         e.setCompoundDrawablesRelative(null, null, null, null);
         e.setTextSize(16);

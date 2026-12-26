@@ -266,21 +266,21 @@ abstract class CircleScreen extends LangActivity {
     protected void leave() {
         String line = !open.owner ? "Its people stop seeing your name and numbers at once. You can join again with the code."
                 : everyone() == 1 ? "You are the only one in it, so the group is deleted." : "You are the owner. A mentor, or whoever has been here longest, becomes the owner. To choose someone yourself, hand the group over first.";
-        CircleKit.sure(this, "Leave this group?", line, "Leave", () -> change(() -> away(null), "leave"));
+        CircleKit.sureRed(this, "Leave this group?", line, "Leave", () -> change(() -> away(null), "leave"));
     }
 
     /** Nobody deletes a group by a slip: its name has to be typed. */
     protected void deleteGroup() {
         final String name = open.data.str("name");
-        CircleKit.ask(this, "Delete this group?", Lang.tr("The group, its ranking, rooms, tasks and notices are deleted for all its members. This cannot be undone. To delete it, type its name:") + " " + name, "Name of the group", "", 40, false, "Delete the group", s -> {
+        CircleKit.red(this, CircleKit.ask(this, "Delete this group?", Lang.tr("The group, its ranking, rooms, tasks and notices are deleted for all its members. This cannot be undone. To delete it, type its name:") + " " + name, "Name of the group", "", 40, false, "Delete the group", s -> {
             if (!s.replaceAll("\\s+", " ").equalsIgnoreCase(name)) return "The name is not the same.";
             change(() -> away("The group is deleted"), "disband", "name", name);
             return null;
-        });
+        }));
     }
 
     protected void removePerson(CircleClient.Person p, Runnable then) {
-        CircleKit.sure(this, Lang.tr("Remove from the group") + ": " + p.name, "They leave at once and cannot join again with the code. You can let them back in under Removed people.", "Remove", () -> change(() -> {
+        CircleKit.sureRed(this, Lang.tr("Remove from the group") + ": " + p.name, "They leave at once and cannot join again with the code. You can let them back in under Removed people.", "Remove", () -> change(() -> {
             say("Removed from the group");
             then.run();
         }, "remove", "person", p.id));
@@ -313,7 +313,7 @@ abstract class CircleScreen extends LangActivity {
             acts.add(() -> removePerson(p, then));
         }
         names.add("Block");
-        acts.add(() -> CircleKit.sure(this, "Block this person?", "You will not see each other in any group. They are not told.", "Block", () -> change(then, "block", "person", p.id)));
+        acts.add(() -> CircleKit.sureRed(this, "Block this person?", "You will not see each other in any group. They are not told.", "Block", () -> change(then, "block", "person", p.id)));
         names.add("Report");
         acts.add(() -> CircleMoreActivity.report(this, p));
         new DBuilder(this).setTitle(p.name).setItems(names.toArray(new String[0]), (d, w) -> acts.get(w).run()).setNegativeButton("Cancel", null).show();
