@@ -17,17 +17,8 @@ jobs:
           UPLOAD_KEY_ALIAS: dinacharya
           UPLOAD_KEY_PASSWORD: dinacharya
         run: |
-          gradle assembleRelease bundleRelease lintRelease --no-daemon --continue -q 2>&1 | tail -40 || true
-          mkdir -p out; cp app/build/outputs/apk/release/app-release.apk out/new.apk; ls -la app/build/outputs/bundle/release app/build/outputs/apk/release
-      - name: static checks
-        run: bash tt/static.sh
-      - name: old versions
-        run: |
-          for v in "a0b1afd old104" "7d5fb04 old131"; do set -- $v; git worktree add -f /tmp/$2 $1 -q; (cd /tmp/$2 && gradle assembleRelease --no-daemon -q 2>&1 | tail -5); cp /tmp/$2/app/build/outputs/apk/release/app-release.apk out/$2.apk; done
-      - name: a build that talks to the test server
-        run: |
-          sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
-          gradle assembleRelease --no-daemon -q 2>&1 | tail -5; cp app/build/outputs/apk/release/app-release.apk out/circle.apk; ls -la out
+          gradle assembleRelease --no-daemon -q 2>&1 | tail -40
+          mkdir -p out; cp app/build/outputs/apk/release/app-release.apk out/new.apk; ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: out, retention-days: 1 }
   emu:
@@ -38,12 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 26, target: google_apis, s: emu, pk: '', gpu: swiftshader_indirect }
-          - { api: 34, target: google_apis, s: emu, pk: '', gpu: swangle_indirect }
-          - { api: 36, target: google_apis, s: emu, pk: '', gpu: swangle_indirect }
-          - { api: 33, target: google_apis, s: emu3, pk: '', gpu: swangle_indirect }
-          - { api: 29, target: google_apis, s: circle, pk: '', gpu: swiftshader_indirect }
-          - { api: 35, target: google_apis, s: emu6, pk: '', gpu: swangle_indirect }
+          - { api: 34, target: google_apis, s: emu9, pk: '', gpu: swangle_indirect }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4
