@@ -240,7 +240,7 @@ for (const path of ['signin', 'state', 'open', 'days', 'create', 'look', 'join',
   for (const v of evils) for (const b of [{ circle: v, person: v, code: v, name: v, days: v, day: v, why: v, token: v, state: v, left: v, study: v, rest: v, rounds: v, startIn: v }, { circle: c1, person: v, days: [v, { day: v, score: v }], name: v, day: v }]) { n++; if ((await post(path, b, again)).status >= 500) five++; }
 for (const raw of ['', '{', '[]', 'null', '"x"']) { n++; if ((await post('state', null, again, raw)).status >= 500) five++; }
 ok('hostile values never make it fail (' + n + ')', five === 0);
-ok('and every table is still there', real.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table'").get().n === 33);
+ok('and every table is still there', real.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table'").get().n === 43);
 
 let page = await handle(new Request('https://x.test/c/ABCD2345'), env);
 let html = await page.text();

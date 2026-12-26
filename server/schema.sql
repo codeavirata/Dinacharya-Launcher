@@ -265,3 +265,74 @@ CREATE TABLE IF NOT EXISTS boards (   -- the numbers of a circle as last worked 
   n      INTEGER NOT NULL,
   data   TEXT NOT NULL
 );
+
+
+-- Study halls (src/hall.js): what a study group is about, the time its people studied there, its daily missions, and the ranking of everyone who
+-- prepares for the same exam. Time is kept for 62 days, so that this month and the last one can be looked at.
+CREATE TABLE IF NOT EXISTS halls (
+  circle TEXT PRIMARY KEY,
+  exam   TEXT NOT NULL,        -- 'upsc', 'psc', ... or ''
+  goal   INTEGER NOT NULL,     -- minutes a day for each person, 0 for none
+  open   INTEGER NOT NULL,     -- 0: only with the code, 1: anyone, after the owner accepts, 2: anyone. 1 and 2 can be found.
+  about  TEXT NOT NULL,
+  lang   TEXT NOT NULL,        -- the language of the owner's app
+  idle   INTEGER NOT NULL,     -- days without study after which a person is taken out, 0 for never
+  swept  INTEGER NOT NULL      -- when that was last looked at
+);
+CREATE INDEX IF NOT EXISTS halls_open ON halls (open, exam);
+CREATE TABLE IF NOT EXISTS study_days (   -- the time of the subjects that count in this group; which subjects these are only the phone knows
+  circle TEXT NOT NULL,
+  person TEXT NOT NULL,
+  day    TEXT NOT NULL,        -- a study day goes from 4 in the morning to 4 in the morning
+  secs   INTEGER NOT NULL,     -- without the stretch that is running now
+  first  INTEGER NOT NULL,     -- the minute of the day the first study began, -1 when not shown
+  away   INTEGER NOT NULL,     -- seconds of it with other apps open, -1 when the phone does not measure it
+  PRIMARY KEY (circle, person, day)
+);
+CREATE INDEX IF NOT EXISTS study_days_day ON study_days (day);
+CREATE TABLE IF NOT EXISTS hushed (       -- the subject being studied now does not count in this group
+  circle TEXT NOT NULL,
+  person TEXT NOT NULL,
+  PRIMARY KEY (circle, person)
+);
+CREATE TABLE IF NOT EXISTS missions (
+  id      TEXT PRIMARY KEY,
+  circle  TEXT NOT NULL,
+  kind    TEXT NOT NULL,       -- 'early' (begun before value, a minute of the day), 'hours' (value minutes) or 'check' (each person says it is done)
+  value   INTEGER NOT NULL,
+  text    TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS missions_circle ON missions (circle);
+CREATE TABLE IF NOT EXISTS mission_done (
+  mission TEXT NOT NULL,
+  person  TEXT NOT NULL,
+  day     TEXT NOT NULL,
+  PRIMARY KEY (mission, day, person)
+);
+CREATE TABLE IF NOT EXISTS idle_told (    -- was warned on this day that the place goes to someone else
+  circle TEXT NOT NULL,
+  person TEXT NOT NULL,
+  day    TEXT NOT NULL,
+  PRIMARY KEY (circle, person)
+);
+CREATE TABLE IF NOT EXISTS quiet_people (person TEXT PRIMARY KEY);   -- does not want to be woken up
+CREATE TABLE IF NOT EXISTS exam_people (  -- only who asked to be in it. tag stands for the person there, so that nobody finds them in a group by it
+  person TEXT PRIMARY KEY,
+  exam   TEXT NOT NULL,
+  nick   TEXT NOT NULL,
+  tag    TEXT NOT NULL UNIQUE
+);
+CREATE INDEX IF NOT EXISTS exam_people_exam ON exam_people (exam);
+CREATE TABLE IF NOT EXISTS exam_days (
+  person TEXT NOT NULL,
+  day    TEXT NOT NULL,
+  secs   INTEGER NOT NULL,
+  PRIMARY KEY (person, day)
+);
+CREATE INDEX IF NOT EXISTS exam_days_day ON exam_days (day);
+CREATE TABLE IF NOT EXISTS exam_boards (
+  key  TEXT PRIMARY KEY,       -- 'upsc|2026-12-21|2026-12-27'
+  made INTEGER NOT NULL,
+  data TEXT NOT NULL
+);

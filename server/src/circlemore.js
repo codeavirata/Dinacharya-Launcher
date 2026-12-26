@@ -2,6 +2,7 @@
 // calls more() for every path it does not know itself. The same rules hold here: only a member reads a circle, nothing that is not shared is told,
 // people who blocked each other do not meet, and every SQL text is a fixed string.
 import { plusDays, monday, sessionEnd, liveNow, standing, rank, cleanName, contact } from './circle.js';
+import { todayStudy, stretch, clean, rankTime, hallFront, hallAway, hallOrphans, hallDisband, wakeable, askChanged, sweep } from './hall.js';
 
 const MIN = 60e3, DAY_MS = 86400e3;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -114,22 +115,29 @@ export async function seen(x, c, t, most) {
   const { all, db, me, now, today } = x, b = await board(x, c, most), lives = {}, hidden = { study: 0, rest: 0 };
   if (x.lives) Object.assign(lives, x.lives[c.id]);
   else for (const l of await all(db.prepare('SELECT s.person AS who, l.state, l.circle AS room, l.since, l.until, l.day, l.done, t.start, t.study, t.rest, t.rounds FROM live_share s JOIN live l ON l.person = s.person LEFT JOIN together t ON t.circle = l.circle WHERE s.circle = ?').bind(c.id))) lives[l.who] = l;
-  const own = b.people.find(p => p.id === me.id) || { team: '' };
+  const own = b.people.find(p => p.id === me.id) || { team: '' }, st = await todayStudy(x, c.id);
   const people = b.people.filter(p => !t.gone.has(p.id)).map(p => {
     const off = days(p.off).includes(today), l = lives[p.id];
     const o = { id: p.id, name: p.name, me: p.id === me.id, owner: p.id === c.owner, mentor: !!p.mentor, team: p.team, star: t.stars.has(p.id), score: p.score, plan: p.plan, focus: p.focus, study: p.study, up: p.up, run: p.run, w: p.w,
-      shares: !!p.s, paused: off, live: '', secs: 0, today: p.today, room: '' };
-    if (l && !off) {
+      shares: !!p.s, paused: off, live: '', secs: 0, today: p.today, room: '', first: -1, clean: -1, off: 0 };
+    const row = off ? null : st.rows[p.id];   // what the phone counted for this group; a phone with an older app sends none
+    let runs = 0;
+    if (l && !off && !st.hush[p.id]) {
       const n = liveNow(l, l.start ? l : null, now);
       if (o.me || p.see === 'all' || (p.see === 'team' && ((p.team && p.team === own.team) || t.fans.has(p.id)))) {
         o.live = n.on;
         o.secs = n.on ? Math.max(0, Math.round((now - n.since) / 1000)) : 0;
         o.today = Math.max(o.today, (l.day === today ? l.done : 0) + (n.on || l.day === today ? n.minutes : 0));
         if (n.on && l.state === 'together' && l.start) o.room = l.room;
+        if (l.day === x.sday) { runs = stretch(l, now); if (!n.on) o.off = Math.max(1, Math.round((now - (l.state === 'off' ? l.since : l.until)) / 1000)); }
       } else if (n.on) hidden[n.on === 'study' ? 'study' : 'rest']++;
     }
+    if (row) { o.day = row.secs + runs; o.first = row.first; o.clean = clean(row.secs, row.away); o.today = Math.round(o.day / 60); } else o.day = o.today * 60;
+    if (!p.h) { o.day = -1; o.first = -1; o.clean = -1; }
     return o;
   });
+  const places = Object.fromEntries(rankTime(people.filter(p => !p.mentor).map(p => ({ id: p.id, name: p.name, me: p.me, secs: Math.max(0, p.day) }))).map(p => [p.id, p.place]));
+  for (const p of people) p.place = p.day < 0 ? 0 : places[p.id] || 0;
   return { people: [...rank(people.filter(p => !p.mentor)), ...people.filter(p => p.mentor).map(p => ({ ...p, rank: 0 }))], hours: b.hours, hidden, raw: b.people };
 }
 
@@ -156,6 +164,7 @@ async function setMore(x, id, o) {
  */
 export async function goAway(x, person, id) {
   const { all, db } = x, run = (q) => q.bind(person, id).run();
+  await hallAway(x, person, id);
   await run(db.prepare('DELETE FROM boards WHERE circle IN (SELECT circle FROM members WHERE person = ?1 AND (?2 = \'\' OR circle = ?2))'));
   await run(db.prepare('DELETE FROM members WHERE person = ?1 AND (?2 = \'\' OR circle = ?2)'));
   await run(db.prepare('DELETE FROM live_share WHERE person = ?1 AND (?2 = \'\' OR circle = ?2)'));
@@ -184,10 +193,12 @@ export async function goAway(x, person, id) {
   await db.prepare('DELETE FROM teams WHERE circle NOT IN (SELECT id FROM circles)').run();
   await db.prepare('DELETE FROM asks WHERE circle NOT IN (SELECT id FROM circles)').run();
   await db.prepare('DELETE FROM circle_more WHERE circle NOT IN (SELECT id FROM circles)').run();
+  await hallOrphans(x);
 }
 /** Deletes a circle with everything in it, for everyone. One statement for each table, however many people are in it. */
 export async function disband(x, id) {
   const { db } = x;
+  await hallDisband(x, id);
   await db.prepare('DELETE FROM task_people WHERE task IN (SELECT id FROM tasks WHERE circle = ?1)').bind(id).run();
   await db.prepare('DELETE FROM notice_seen WHERE notice IN (SELECT id FROM notices WHERE circle = ?1)').bind(id).run();
   await db.prepare('DELETE FROM room_people WHERE room IN (SELECT id FROM rooms WHERE circle = ?1)').bind(id).run();
@@ -342,7 +353,7 @@ export async function forYou(x, t) {
 export async function front(x, c, s, t) {
   const { all, one, db, me, today } = x, m = await extra(x, c.id), r = await role(x, c.id, me.id), owner = c.owner === me.id, boss = owner || !!r.mentor;
   const asks = boss ? (await one(db.prepare('SELECT COUNT(*) AS n FROM asks WHERE circle = ?').bind(c.id))).n : 0;
-  return { mentor: !!r.mentor, boss, team: r.team, see: r.see, sharePlan: !!r.plan, shareSlots: !!r.slots, goal: m.goal, hours: s.hours, dateName: m.date_day >= today ? m.date_name : '', dateDay: m.date_day >= today ? m.date_day : '',
+  return { ...(await hallFront(x, c, s)), mentor: !!r.mentor, boss, team: r.team, see: r.see, sharePlan: !!r.plan, shareSlots: !!r.slots, goal: m.goal, hours: s.hours, dateName: m.date_day >= today ? m.date_name : '', dateDay: m.date_day >= today ? m.date_day : '',
     ask: !!m.ask, invite: !!m.invite, until: m.until, code: boss || m.invite ? c.code : '', asks, hidden: s.hidden.study, hiddenRest: s.hidden.rest,
     teams: await all(db.prepare('SELECT id, name, mentor FROM teams WHERE circle = ? ORDER BY rowid').bind(c.id)),
     tasks: (await taskList(x, c, t)).filter(k => k.due >= today || (boss && k.done < k.of)), rooms: (await roomList(x, c, t)).slice(0, 2), notices: await noticeList(x, c, t, 3),
@@ -375,7 +386,8 @@ export async function more(path, b, x) {
   switch (path) {
     case 'now': {   // only who is studying: asked every minute while the page is open
       const s = await seen(x, c, t, 600e3);
-      return json({ ok: true, hidden: s.hidden.study, hiddenRest: s.hidden.rest, people: s.people.filter(p => p.live || p.today > 0).map(p => ({ id: p.id, live: p.live, secs: p.secs, today: p.today, room: p.room })) });
+      await sweep(x, c, s);
+      return json({ ok: true, hidden: s.hidden.study, hiddenRest: s.hidden.rest, people: s.people.filter(p => p.live || p.today > 0 || p.off).map(p => ({ id: p.id, live: p.live, secs: p.secs, today: p.today, room: p.room, day: p.day, off: p.off, first: p.first, clean: p.clean, place: p.place })) });
     }
     case 'person': {
       const p = await member(b.person);
@@ -385,10 +397,10 @@ export async function more(path, b, x) {
       const f = q.plan ? rows.map(d => d.first).filter(v => v >= 0) : [];
       const todayRow = rows.find(d => d.day === today);
       const sent = await all(db.prepare('SELECT kind FROM words WHERE person = ? AND by = ? AND circle = ? AND day = ?').bind(p.id, me.id, c.id, today));
-      return json({ ok: true, person: o, first: f.length ? Math.round(f.reduce((a, v) => a + v, 0) / f.length) : -1, sent: sent.map(w => w.kind), mentorMe: !!r.mentor, slots: r.mentor && q.slots && todayRow ? todayRow.slots : '', sharesSlots: !!q.slots });
+      return json({ ok: true, person: o, first: f.length ? Math.round(f.reduce((a, v) => a + v, 0) / f.length) : -1, sent: sent.map(w => w.kind), mentorMe: !!r.mentor, slots: r.mentor && q.slots && todayRow ? todayRow.slots : '', sharesSlots: !!q.slots, wake: await wakeable(x, p.id) });
     }
     case 'word': {   // a cheer from anyone; a nudge, a note or a lighter day only from a mentor
-      const kind = CHEERS.includes(b.kind) || b.kind === 'together' ? b.kind : r.mentor && MENTOR_WORDS.includes(b.kind) ? b.kind : null;
+      const kind = CHEERS.includes(b.kind) || b.kind === 'together' ? b.kind : (r.mentor || (owner && b.kind === 'note')) && MENTOR_WORDS.includes(b.kind) ? b.kind : null;
       if (!kind) return bad(MENTOR_WORDS.includes(b.kind) ? NO : 'bad request', MENTOR_WORDS.includes(b.kind) ? 403 : 400);
       const text = kind === 'note' ? cleanText(b.text, 300) : kind === 'together' || kind === 'lighter' ? cleanName(b.text, 60) : '';
       if (kind === 'note' && !text) return bad('Write the note first.');
@@ -673,8 +685,9 @@ export async function more(path, b, x) {
       const a = await one(db.prepare('SELECT person, score, hours FROM asks WHERE circle = ? AND person = ?').bind(c.id, String(b.person || '')));
       if (!a) return json({ ok: true });
       if (b.yes === true) {
-        const q = await db.prepare('INSERT OR IGNORE INTO members (circle, person, joined, score, hours, paused) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE (SELECT COUNT(*) FROM members WHERE circle = ?1) < ?7').bind(c.id, a.person, today, a.score, a.hours, '', c.size).run();
+        const q = await db.prepare('INSERT OR IGNORE INTO members (circle, person, joined, score, hours, paused) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE (SELECT COUNT(*) FROM members WHERE circle = ?1) < ?7').bind(c.id, a.person, today, a.score & 1, a.hours, '', c.size).run();
         if (!q.meta || !q.meta.changes) return bad('This circle is full.');
+        if (a.score & 2) await db.prepare('INSERT OR IGNORE INTO live_share (circle, person) VALUES (?, ?)').bind(c.id, a.person).run();
         await stale(db, c.id);
       }
       await db.prepare('DELETE FROM asks WHERE circle = ? AND person = ?').bind(c.id, a.person).run();
@@ -686,6 +699,7 @@ export async function more(path, b, x) {
       if (typeof b.ask === 'boolean') o.ask = b.ask ? 1 : 0;
       if (typeof b.invite === 'boolean') o.invite = b.invite ? 1 : 0;
       if (Object.keys(o).length) await setMore(x, c.id, o);
+      if (o.ask !== undefined) await askChanged(x, c.id, !!o.ask);
       if (Number.isInteger(b.size)) {
         const n = (await one(db.prepare('SELECT COUNT(*) AS n FROM members WHERE circle = ?').bind(c.id))).n, most = b.pro === true ? x.most.pro : x.most.free;
         if (b.size > most) return bad('A circle you make holds ' + most + ' people.', 400, b.pro === true ? {} : { pro: true });
