@@ -31,9 +31,6 @@ T='<int name="share_usage" value="0" /><boolean name="alarms_worked_once" value=
 D2="<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"2\" />$T"
 S="<string name=\"study\">$(xml s)</string>"
 adb shell am force-stop $P; adb shell pm clear $P >/dev/null; put dinacharya "$base<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" />$T$S"; allow; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null 2>&1
-open home; up 500; up 500; tapon "Start Monk mode" 4; shot m_ask 0; tapon "15m" 1; tapon "Enter Monk mode" 6; shot m_on 0; say "running: $(top)"
-adb shell input keyevent 3; sleep 4; say "after Home: $(top)"; adb shell am start -n com.android.settings/.Settings >/dev/null 2>&1; sleep 5; say "after opening Settings: $(top)"; shot m_held 0
-sleep 870; for i in 1 2 3 4 5 6; do sleep 15; shot m_end$i 0; done; dump; tapon "See my result" 4; shot m_result 0; bad "monk without Pro"
-fresh "<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" />$T$S"; adb shell am force-stop $P; put pro ''; tab $R; up 900; tapon "Emails" 3; up 1100; up 1300; tapon "Monk mode" 3; shot m_free_slot 0; tapon "Emails" 1; bad "free slot"
-for l in ta hi; do put language "<string name=\"lang\">$l</string>"; adb shell am force-stop $P; tab $G; shot ${l}_g 0; go StudyActivity --es page timer; sleep 2; shot ${l}_timer 0; tab $R; up 900; tapon "Maths practice" 3; up 1100; shot ${l}_edit 0; done
+adb shell "date 112709302026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; open home; up 500; up 500; tapon "Start Monk mode" 4; tapon "15m" 1; tapon "Enter Monk mode" 6; tapon "Got it" 2; shot m_on 0
+sleep 860; for i in 1 2 3 4 5 6; do sleep 12; shot m_end$i 0; done; tapon "See my result" 4; shot m_result 0; say "$(top)"; bad "monk without Pro"; put language '<string name="lang">ta</string>'; adb shell am force-stop $P; tab $R; up 900; tapon "Maths practice" 3; up 1100; shot ta_edit 0
 exit 0
