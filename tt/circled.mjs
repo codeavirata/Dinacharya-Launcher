@@ -13,7 +13,7 @@ const early = D(18, [86, 86, 86, 86, 86]);
 for (const x of ['Asg', 'Meera', 'Kabir', 'Nisha', 'Rohan', 'Tara', 'Vikram', 'Arjun']) await enter(x);
 const [me, meera, kabir, nisha, rohan, tara, vikram, arjun] = Object.values(P);
 // 1. six friends with a mentor
-const a = await post('create', { name: 'UPSC 2027 friends', pro: true, mentor: true }, meera.s);
+const a = await post('create', { name: 'Guided by Meera', pro: true, mentor: true }, meera.s);
 for (const p of [me, kabir, nisha, rohan, tara, vikram]) await post('join', { code: a.code, pro: true }, p.s);
 // 2. an evening batch, whose mentor I am
 const b = await post('create', { name: 'Evening batch', pro: true, mentor: true }, me.s);
@@ -59,8 +59,29 @@ await post('notice', { circle: c.circle, title: 'Mock test 3 moves to Sunday, 13
 const nid = real.prepare('SELECT id FROM notices WHERE pinned = 1').get().id; crowd.slice(0, 71).forEach(p => real.prepare('INSERT INTO notice_seen VALUES (?, ?, -1)').run(nid, p.id)); for (let i = 0; i < 86; i++) await post('read', { circle: c.circle, id: v.id, pick: i < 50 ? 0 : i < 77 ? 1 : 2 }, crowd[i].s);
 await post('rules', { circle: c.circle, ask: true }, meera.s); for (const x of ['Harshad', 'Simran', 'Gurpreet', 'Nafisa']) { const p = await enter(x); await post('join', { code: c.code }, p.s); }
 const dd = await post('create', { name: 'RAS Mains circle', pro: true }, me.s); for (const p of [kabir, nisha, tara, vikram]) await post('join', { code: dd.code, pro: true }, p.s); for (const p of [me, kabir, nisha, tara, vikram]) await post('share', { circle: dd.circle, score: true, hours: true, live: true }, p.s); await post('days', { days: D(23, wk.Asg, { study: 216 }) }, me.s);
+
+// the study hall of the design: eight friends, I am the owner
+const hs = (all, first, away) => ({ days: all.map((v, i) => v < 0 ? null : ({ day: plus(-(all.length - 1 - i)), all: Math.round(v * 3600), first: first[i], away: Math.round(v * 3600 * (away ?? 3) / 100) })).filter(Boolean), hush: [] });
+const plus = (n) => new Date(Date.parse(T + 'T00:00:00Z') + n * 86400e3).toISOString().slice(0, 10);
+const e = await post('create', { name: 'UPSC 2027 friends', pro: true, exam: 'upsc', goal: 360, open: 0, idle: 5, live: true, score: false, lang: 'en' }, me.s);
+for (const p of [kabir, nisha, tara, rohan, vikram, meera, arjun]) await post('join', { code: e.code, pro: true, live: true, score: false }, p.s);
+real.prepare("UPDATE members SET joined = '2026-11-02' WHERE circle = ?").run(e.circle);
+const H5 = { Kabir: [[8.1, 7.4, 8, 7.7, 5.2], [310, 322, 305, 312, 308], 2], Nisha: [[6, 6.6, 3.2, 6.3, 4.1], [362, 358, 550, 365, 349], 5], Tara: [[2.1, 4.4, 5, 6.2, 2.9], [630, 485, 465, 410, 418], 9], Rohan: [[4.1, 0, 5.3, 4.8, 2.6], [495, -1, 450, 475, 580], 6], Vikram: [[3, 1.2, 0, 0, 1], [540, 850, -1, -1, 725], 28], Meera: [[5.4, 6.1, 6, 5, 4], [420, 400, 415, 432, 440], 1], Arjun: [[6, 6.2, 5.1, 0, 0], [380, 375, 408, -1, -1], 4] };
+for (const [k, [a, f, w]] of Object.entries(H5)) await post('study', { sday: T, study: hs(a, f, w) }, P[k].s);
+await post('live', { sday: T, state: 'study', left: 90, ago: 168, study: hs(H5.Kabir[0].map((v, i) => i === 4 ? 2.4 : v), H5.Kabir[1], 2) }, kabir.s); await post('live', { sday: T, state: 'study', left: 90, ago: 25, study: hs(...H5.Nisha) }, nisha.s); await post('live', { sday: T, state: 'study', left: 90, ago: 9, study: hs(...H5.Tara) }, tara.s); await post('live', { sday: T, state: 'break', left: 20, ago: 4, study: hs(...H5.Rohan) }, rohan.s);
+await post('mission', { circle: e.circle, kind: 'early', value: 360 }, me.s); await post('mission', { circle: e.circle, kind: 'check', text: 'Write 2 answers' }, me.s);
+const em = (await post('open', { circle: e.circle, sday: T }, me.s)).missions.find(m => m.kind === 'check').id; for (const p of [kabir, nisha, meera]) await post('missiondone', { circle: e.circle, id: em, sday: T }, p.s);
+await post('hall', { circle: e.circle, about: 'Prelims first. We light the lamp before 6.' }, me.s);
+// groups that can be found
+const pub = {}; let fx = 0;
+for (const [name, exam, goal, open_, about, lang, many, live] of [['Prelims 2027, early birds', 'upsc', 360, 2, 'We start before 6 in the morning and study 6 hours a day until Prelims. Serious people only.', 'en', 41, 17], ['Answer writing circle', 'upsc', 240, 1, 'Two answers every evening.', 'en', 12, 5], ['Night owls, Hindi medium', 'upsc', 300, 2, 'Jaipur', 'hi', 28, 11], ['RAS Mains, 8 hours a day', 'psc', 480, 2, '', 'hi', 23, 9]]) {
+  const boss = await enter('Host' + (++fx)), q = await post('create', { name, exam, goal, open: open_, about: '', lang, idle: 5, live: true, score: false, pro: true }, boss.s); await post('hall', { circle: q.circle, about }, boss.s); await post('rules', { circle: q.circle, size: 50, pro: true }, boss.s); pub[name] = q.circle;
+  if (name.startsWith('Prelims')) await post('mission', { circle: q.circle, kind: 'early', value: 360 }, boss.s);
+  for (let i = 1; i < many; i++) { const p = await enter('Guest ' + fx + '.' + i); await post('join', { circle: q.circle, live: true, score: false }, p.s); if (open_ === 1) await post('answer', { circle: q.circle, person: p.id, yes: true }, boss.s); await post('study', { sday: T, study: hs([goal / 60 + 0.8 + (i % 5) / 10 - 0.2, goal / 60 + 0.6], [340, 350], 3) }, p.s); if (i <= live) await post('live', { sday: T, state: 'study', left: 100, ago: i * 3 }, p.s);
+    if (fx === 1) await post('exam', { sday: T, exam: 'upsc', nick: ['Ananya_S', 'topper_in_making', 'Rituraj', 'Neel27'][i - 1] || 'reader' + i, study: hs([[11.7, 11.33, 10.96, 10.7][i - 1] || Math.abs((i * 37) % 90) / 11], [340], 3) }, p.s); }
+}
 real.exec('DELETE FROM boards'); real.prepare("UPDATE sessions SET seen = ?").run(clock);
-fs.writeFileSync('/tmp/circle.env', `ME=${me.s}\nMEERA=${meera.s}\nCA=${a.circle}\nCB=${b.circle}\nCC=${c.circle}\nCD=${dd.circle}\nKABIR=${kabir.id}\nPOOJA=${P.Pooja.id}\n`);
+fs.writeFileSync('/tmp/circle.env', `ME=${me.s}\nMEERA=${meera.s}\nCA=${a.circle}\nCB=${b.circle}\nCC=${c.circle}\nCD=${dd.circle}\nCE=${e.circle}\nCODE=${e.code}\nPUB=${pub['Prelims 2027, early birds']}\nASK=${pub['Answer writing circle']}\nKABIR=${kabir.id}\nPOOJA=${P.Pooja.id}\n`);
 http.createServer(async (q, r) => { let t = ''; for await (const x of q) t += x; const x = await handle(new Request('http://h' + q.url, { method: q.method, headers: q.headers, body: q.method === 'POST' ? t : undefined }), env);
   if (q.url.endsWith('/week')) clock = Date.parse('2026-11-30T06:30:00Z');
   const y = await x.text(); console.log(q.url, x.status, x.status >= 400 ? y.slice(0, 200) : ''); r.writeHead(x.status, Object.fromEntries(x.headers)); r.end(y); }).listen(8787, () => console.log('up'));
