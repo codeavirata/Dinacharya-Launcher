@@ -783,7 +783,6 @@ public class CircleActivity extends CircleScreen {
         if (!open.mentor) tap(l, Glyph.CALENDAR, "Find a common time", "When everyone has a study slot", () -> go("common"));
         tap(l, Glyph.EYE_OFF, "What I share", "Your score, your hours and when you study", () -> go("share"));
         tap(l, Glyph.BELL, "For me in this group", "Reminders and news, or leave the group", () -> go("mine"));
-        members();
         if (open.boss) {
             LinearLayout m = rows(24, open.mentor ? "Mentor tools" : "Manage the group");
             tap(m, Glyph.INVITE, "Who can join", "The code and the people who ask", () -> go("join"));
@@ -796,6 +795,7 @@ public class CircleActivity extends CircleScreen {
             }
         }
         box.addView(Kit.link(this, "Report this group", v -> CircleMoreActivity.report(this, null)), Ui.wrap(this, 12));
+        members();   // last: a group can have 150 people
     }
 
     private LinearLayout rows(float top) {

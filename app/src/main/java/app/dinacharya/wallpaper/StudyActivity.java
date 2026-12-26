@@ -182,7 +182,7 @@ public final class StudyActivity extends Activity {
         c.addView(Ui.label(this, "What will you study?", 17, Ui.INK, true), Ui.wide(this, 0));
         String[] pills = names.toArray(new String[names.size() + 1]);
         pills[names.size()] = "+ " + Lang.tr("Add a subject");
-        c.addView(CircleKit.wrapped(this, pills, i -> i < names.size() && names.get(i).equals(chosen), i -> {
+        c.addView(CircleKit.wrappedTyped(this, pills, i -> i < names.size() && names.get(i).equals(chosen), i -> {
             if (i < names.size()) {
                 chosen = chosen.equals(names.get(i)) ? "" : names.get(i);
                 show();
@@ -192,7 +192,7 @@ public final class StudyActivity extends Activity {
         final List<Integer> m = new ArrayList<>();
         final List<String> says = new ArrayList<>();
         m.add(0);
-        says.add("No limit");
+        says.add(Lang.tr("No limit"));
         long now = System.currentTimeMillis();
         try {
             SlotNow s = SlotNow.read(this);
@@ -210,7 +210,7 @@ public final class StudyActivity extends Activity {
         }
         c = CircleKit.card(this, box, 12);
         c.addView(Ui.label(this, "For how long?", 17, Ui.INK, true), Ui.wide(this, 0));
-        c.addView(CircleKit.wrapped(this, says.toArray(new String[0]), i -> m.get(i) == minutes || m.get(i) < 0 && minutes < 0, i -> {
+        c.addView(CircleKit.wrappedTyped(this, says.toArray(new String[0]), i -> m.get(i) == minutes || m.get(i) < 0 && minutes < 0, i -> {
             minutes = m.get(i);
             show();
         }), Ui.wide(this, 12));

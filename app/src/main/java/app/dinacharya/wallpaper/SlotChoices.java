@@ -80,9 +80,9 @@ final class SlotChoices {
             part.addView(new Glyph(c, ALERT_ICON[i], ink), new LinearLayout.LayoutParams(Ui.dp(c, 20), Ui.dp(c, 20)));
             TextView word = Ui.label(c, ALERT_WORD[i], 12, ink, on);
             word.setGravity(Gravity.CENTER);
-            word.setSingleLine(true);
+            word.setMaxLines(1);   // not a single line: that would never be made smaller
             word.setAutoSizeTextTypeUniformWithConfiguration(9, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-            LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(c, 18));
+            LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(c, 18 * Math.max(1, Math.min(1.5f, c.getResources().getConfiguration().fontScale))));
             wl.topMargin = Ui.dp(c, 3);
             part.addView(word, wl);
             say(part, Lang.tr(ALERT_WORD[i]) + ". " + Lang.tr(ALERT_SAYS[i]), on);
