@@ -71,10 +71,11 @@ Routine e report restano sul telefono, a meno che tu non li salvi nel tuo Google
 Puoi tornare alla vecchia Home in qualsiasi momento.
 
 WHAT'S NEW
-• Strumenti di studio: timer per materia, conto alla rovescia dell'esame, programma, ripasso e simulazioni
-• Gruppi di studio: studia con gli amici, guarda chi sta studiando e la classifica della settimana
-• Modalità discepolo e monaco gratis, e puoi bloccare 3 app
-• Routine: sveglia e concentrazione chiare per ogni slot, e una linea rossa per l'ora
-• Due stili: Agenda e Semplice
-• Un solo accesso per backup e gruppi
-• Invia commenti dalle Impostazioni
+• Sala studio: guarda quali lampade sono accese
+• Classifica per ore di studio: giorno, settimana, mese
+• Presenze e missioni quotidiane
+• Trova un gruppo per il tuo esame
+• Classifica per esame, con un soprannome
+• Timer che blocca le altre app
+• Sveglia un membro del gruppo
+• Rinomina, gestisci o elimina il tuo gruppo

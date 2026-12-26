@@ -69,10 +69,11 @@ Sua rotina e seus relatórios ficam no celular, a não ser que você faça backu
 Você pode voltar à sua tela inicial antiga quando quiser.
 
 WHAT'S NEW
-• Ferramentas de estudo: cronômetro por matéria, contagem para a prova, conteúdo, revisão e simulados
-• Grupos de estudo: estude com amigos, veja quem está estudando e a classificação da semana
-• Modo discípulo e modo monge grátis, e você pode bloquear 3 apps
-• Rotina: alarme e foco claros em cada bloco, e uma linha vermelha com a hora
-• Dois estilos: Planejador e Simples
-• Um só login para backup e grupos
-• Envie comentários pelas Configurações
+• Salão de estudo: veja quais lâmpadas estão acesas
+• Classificação por horas de estudo: dia, semana, mês
+• Presença e missões diárias
+• Encontre um grupo para seu exame
+• Classificação por exame, com apelido
+• Cronômetro que bloqueia outros apps
+• Acorde um membro do grupo
+• Renomeie, gerencie ou exclua seu grupo
