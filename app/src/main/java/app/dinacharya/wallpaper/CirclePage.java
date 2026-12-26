@@ -11,10 +11,10 @@ import java.util.List;
 
 /** The Groups tab: a person's own study first (it needs no account), then the study groups: the sign-in, the groups this person is in, and the ways to make or join one. */
 final class CirclePage extends Page {
-    private LinearLayout study, box;
+    private LinearLayout study, plan, box, page;
     private TextView note;
     private View person;
-    private boolean busy;
+    private boolean busy, every;
     /** When the server was last asked, on the phone's running clock; 0 for never. */
     private long asked;
     /** The code of a link that was opened before signing in: offered right after it. */
@@ -36,7 +36,10 @@ final class CirclePage extends Page {
         body.addView(Kit.head(a, Glyph.PEOPLE, "Study groups", "Alone or with people you know", helpAction("Study groups"), person).view, Ui.wide(a, 0));
         study = Kit.column(a);
         body.addView(study, Ui.wide(a, 0));
+        page = body;
+        plan = Kit.column(a);
         box = Kit.column(a);
+        body.addView(plan, Ui.wide(a, 0));
         body.addView(box, Ui.wide(a, 0));
         note = Ui.label(a, "", 14, Ui.MUTED, false);
         note.setPaddingRelative(a.dp(4), 0, 0, 0);
@@ -46,7 +49,7 @@ final class CirclePage extends Page {
     @Override
     void refresh() {
         if (!built()) return;
-        own();
+        if (busy || !CircleStore.signedIn(a)) own();
         if (busy) return;
         if (!CircleStore.signedIn(a)) {
             if (box.getChildCount() == 0 || box.getTag() != null) welcome();
@@ -63,6 +66,13 @@ final class CirclePage extends Page {
     /** Today against the daily goal, the one main button, and the four tools. All of it works without an account and without a network. */
     private void own() {
         study.removeAllViews();
+        plan.removeAllViews();
+        // for someone who is in a group the groups come first; alone, the own tools do
+        boolean first = CircleStore.signedIn(a) && !CircleStore.circles(a).isEmpty();
+        if (first != page.indexOfChild(box) < page.indexOfChild(plan)) {
+            page.removeView(plan);
+            page.addView(plan, first ? page.indexOfChild(box) + 1 : page.indexOfChild(box), Ui.wide(a, 0));
+        }
         StudyData d = StudyStore.load(a);
         long t = StudyStore.today(), now = System.currentTimeMillis();
         int day = java.time.LocalDate.ofEpochDay(t).getDayOfWeek().getValue() - 1;
@@ -112,8 +122,8 @@ final class CirclePage extends Page {
         int[] p = d.progress();
         int due = d.due(t).size(), left = e == null ? 0 : (int) (e.day - t);
         List<StudyData.Test> tests = d.testsByDay();
-        CircleKit.section(a, study, "Your preparation", null, 26);
-        LinearLayout l = CircleKit.list(a, study, 8);
+        CircleKit.section(a, plan, "Your preparation", null, 26);
+        LinearLayout l = CircleKit.list(a, plan, 8);
         tool(l, Glyph.CHECKLIST, Looks.EXERCISE, "Syllabus", p[1] == 0 ? Lang.tr("Add your topics") : Lang.tr(p[0] + " of " + p[1] + " topics done"), p[1] == 0 ? null : value(p[0] * 100 / p[1] + "%"), StudyActivity.SYLLABUS);
         tool(l, Glyph.SWAP, Looks.OWN, "Revision", Lang.tr(due == 0 ? "Nothing for today" : "Waiting for you today"), due == 0 ? null : CircleKit.tag(a, StudyStore.topics(due), Looks.OWN), StudyActivity.REVISE);
         tool(l, Glyph.CHART, Looks.STUDY, "Mock tests", tests.isEmpty() ? Lang.tr("Add your marks") : Lang.tr("Latest score"), tests.isEmpty() ? null : value(tests.get(tests.size() - 1).percent() + "%"), StudyActivity.TESTS);
@@ -216,6 +226,7 @@ final class CirclePage extends Page {
     }
 
     private void show() {
+        own();
         List<CircleClient.Circle> mine = CircleStore.circles(a);
         box.removeAllViews();
         box.setTag("in");
@@ -261,7 +272,7 @@ final class CirclePage extends Page {
         LinearLayout l = CircleKit.list(a, box, 8);
         int n = 0;
         for (final CircleAlerts.Item i : all) {
-            if (n++ >= 8) break;
+            if (n++ >= (every ? 20 : 3)) break;
             View end;
             if (!i.type.equals("word")) end = CircleKit.small(a, i.type.equals("notice") ? "Read" : i.type.equals("asks") ? "See" : "Open", v -> away(i));
             else if (i.kind.equals("note")) end = CircleKit.small(a, "Read", v -> note(i));
@@ -278,6 +289,10 @@ final class CirclePage extends Page {
             });
             CircleKit.item(a, l, i.by.isEmpty() ? null : CircleKit.face(a, i.by, i.name, 40), i.title(), i.line(a), end);
         }
+        if (all.size() > 3 && !every) box.addView(Kit.link(a, "Show " + (all.size() - 3) + " more", v -> {
+            every = true;
+            show();
+        }), Ui.wide(a, 2));
     }
 
     private void away(CircleAlerts.Item i) {
