@@ -17,12 +17,13 @@ jobs:
           UPLOAD_KEY_ALIAS: dinacharya
           UPLOAD_KEY_PASSWORD: dinacharya
         run: |
-          gradle assembleRelease --no-daemon -q 2>&1 | tail -20
-          mkdir -p out; cp app/build/outputs/apk/release/app-release.apk out/new.apk
-      - name: a build that talks to the test server
-        run: |
-          sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
-          gradle assembleRelease --no-daemon -q 2>&1 | tail -5; cp app/build/outputs/apk/release/app-release.apk out/circle.apk; ls -la out
+          mkdir -p out
+          gradle bundleRelease assembleRelease --no-daemon -q 2>&1 | tail -20
+          cp app/build/outputs/apk/release/app-release.apk out/new.apk; cp app/build/outputs/mapping/release/mapping.txt out/new.txt; cp app/build/outputs/bundle/release/app-release.aab new.aab
+          git fetch -q origin main; git worktree add -q ../old origin/main; (cd ../old; gradle bundleRelease assembleRelease --no-daemon -q 2>&1 | tail -20)
+          cp ../old/app/build/outputs/apk/release/app-release.apk out/old.apk; cp ../old/app/build/outputs/mapping/release/mapping.txt out/old.txt; cp ../old/app/build/outputs/bundle/release/app-release.aab old.aab
+          for b in old new; do echo "@@NOTE $b aab $(stat -c %s $b.aab)"; rm -rf x; mkdir x; unzip -q $b.aab 'BUNDLE-METADATA/*' -d x; for f in $(find x -name '*r8*.json' -o -name '*.json'); do echo "@@NOTE F $f"; head -c 6000 $f | sed 's/^/@@NOTE J /'; echo; done; done
+          python3 tt/dex.py out/old.apk out/old.txt out/new.apk out/new.txt
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: out, retention-days: 1 }
   emu:
@@ -33,8 +34,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 26, target: google_apis, s: emu11, pk: '', gpu: swangle_indirect }
-          - { api: 29, target: google_apis, s: emu11, pk: '', gpu: swangle_indirect }
+          - { api: 26, target: google_apis, s: emu13, pk: '', gpu: swangle_indirect }
+          - { api: 30, target: google_apis, s: emu13, pk: '', gpu: swangle_indirect }
+          - { api: 33, target: google_apis, s: emu13, pk: '', gpu: swangle_indirect }
+          - { api: 36, target: google_apis, s: emu13, pk: '', gpu: swangle_indirect }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4
