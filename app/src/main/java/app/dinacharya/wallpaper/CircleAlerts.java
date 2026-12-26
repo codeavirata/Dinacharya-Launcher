@@ -97,7 +97,7 @@ final class CircleAlerts {
             case "nudge": return "Your mentor is thinking of you";
             case "lighter": return "Fewer study slots for tomorrow";
             case "together": return "Open a room and begin";
-            default: return "A cheer from your circle";
+            default: return "A cheer from your group";
         }
     }
 
@@ -162,7 +162,7 @@ final class CircleAlerts {
     private static void show(Context c, int id, String title, String line, String circle) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        NotificationChannel ch = new NotificationChannel(CHANNEL, Lang.tr("News from your circles"), NotificationManager.IMPORTANCE_DEFAULT);
+        NotificationChannel ch = new NotificationChannel(CHANNEL, Lang.tr("News from your groups"), NotificationManager.IMPORTANCE_DEFAULT);
         ch.setShowBadge(true);
         nm.createNotificationChannel(ch);
         Intent i = new Intent(c, circle.isEmpty() ? MainActivity.class : CircleActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -226,7 +226,7 @@ final class CircleAlerts {
                 break;
             }
             if (say.isEmpty()) return;
-            show(c, NOTE + 81, Lang.tr("Your circles today"), String.join(" \u00B7 ", say), "");
+            show(c, NOTE + 81, Lang.tr("Your groups today"), String.join(" \u00B7 ", say), "");
             p(c).edit().putString("al_day", day).apply();
         }
     }

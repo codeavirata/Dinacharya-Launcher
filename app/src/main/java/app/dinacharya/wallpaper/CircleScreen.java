@@ -146,19 +146,21 @@ abstract class CircleScreen extends LangActivity {
 
     // ------------------------------------------------------------------ studying
 
-    /** Showing it is a choice of its own in each circle; asked the first time, never assumed. */
-    protected void allowed(Runnable then) {
+    /** Showing it is a choice of its own in each circle; asked the first time, never assumed. {@code without} runs after "Not now" (null: nothing does). */
+    protected void allowed(Runnable then, Runnable without) {
         if (open != null && open.data.yes("shareLive")) {
             askNotifications();
             then.run();
             return;
         }
-        CircleKit.sure(this, "Show when you study?", "People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.", "Show it",
-                () -> change(() -> {
+        new DBuilder(this).setTitle("Show when you study?")
+                .setMessage("People in this group will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.")
+                .setNegativeButton("Not now", without == null ? null : (d, w) -> without.run())
+                .setPositiveButton("Show it", (d, w) -> change(() -> {
                     askNotifications();
                     if (open != null) open.data.data.put("shareLive", true);
                     then.run();
-                }, "share", "score", open == null || open.data.yes("shareScore"), "hours", open == null || open.data.yes("shareHours"), "paused", open != null && open.data.yes("paused"), "live", true));
+                }, "share", "score", open == null || open.data.yes("shareScore"), "hours", open == null || open.data.yes("shareHours"), "paused", open != null && open.data.yes("paused"), "live", true)).show();
     }
 
     /** The running clock with its buttons, and the bell of a room, are notifications. */
@@ -168,32 +170,14 @@ abstract class CircleScreen extends LangActivity {
         }
     }
 
-    /** "Study now": how long, then the page with the timer. */
+    /** "Start studying": the one timer of the app. In a study room, or when a slot started live study by itself, the page of the room. */
     protected void study() {
-        if (CircleLive.now(this) != CircleLive.NONE) {
-            go("timer");
-            return;
+        if (StudyStore.running(this)) StudyActivity.open(this, StudyActivity.TIMER);
+        else if (CircleLive.now(this) != CircleLive.NONE) go("timer");
+        else {
+            Runnable timer = () -> StudyActivity.open(this, StudyActivity.TIMER);
+            allowed(timer, timer);
         }
-        allowed(() -> {
-            final long now = System.currentTimeMillis();
-            java.util.List<String> names = new java.util.ArrayList<>();
-            final java.util.List<Long> ends = new java.util.ArrayList<>();
-            SlotNow s = SlotNow.read(this);
-            int type = s.kind == Routine.TASK ? Looks.type(s.kind, s.sub) : -1;
-            if ((type == Looks.STUDY || type == Looks.AFFAIRS) && s.runEndMs - now > 5 * 60000L && s.runEndMs - now <= 240 * 60000L) {
-                names.add(Lang.tr("Until my slot ends") + ", " + CircleLive.clock(this, s.runEndMs));
-                ends.add(s.runEndMs);
-            }
-            for (int m : new int[]{25, 50, 90, 120, 180}) {
-                names.add(Lang.tr(m + " minutes"));
-                ends.add(now + m * 60000L);
-            }
-            new DBuilder(this).setTitle("How long will you study?").setItems(names.toArray(new String[0]), (d, w) -> {
-                CircleLive.study(this, ends.get(w), false);
-                CircleLive.tell(this);
-                go("timer");
-            }).setNegativeButton("Cancel", null).show();
-        });
     }
 
     // ------------------------------------------------------------------ rooms
@@ -212,7 +196,7 @@ abstract class CircleScreen extends LangActivity {
                 CircleLive.together(this, id, rid, t);
                 CircleLive.tell(this);
                 go("timer");
-            }, "roomgo", "room", rid));
+            }, "roomgo", "room", rid), null);   // people in a room see each other: without the yes nobody goes in
             return;
         }
         final boolean on = !CircleClient.yes(room, "me");

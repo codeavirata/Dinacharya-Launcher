@@ -138,7 +138,7 @@ public final class CircleClient {
             a.data = MiniJson.object(a.text);
             a.ok = r.code < 400 && a.yes("ok");
             if (a.ok) return a;
-            a.error = a.str("error");
+            a.error = groups(a.str("error"));
             a.signedOut = a.yes("signedOut");
             a.gone = a.yes("gone");
             a.pro = a.yes("pro");
@@ -209,6 +209,12 @@ public final class CircleClient {
         Object l = m.get(k);
         if (l instanceof List) for (Object o : (List<Object>) l) if (o instanceof Map) out.add((Map<String, Object>) o);
         return out;
+    }
+
+    /** The server still says circle, as in the versions of the app before 139; here it is a study group. */
+    static String groups(String s) {
+        return s.replace("Circle account", "group account").replace("to Circle again", "to study groups again").replaceAll("\\bCircle (is|does|works)\\b", "This $1")
+                .replaceAll("\\bcircles\\b", "groups").replaceAll("\\bcircle\\b", "group");
     }
 
     /** The circles in the text of a "state" answer (also one that was saved); empty for anything else. */

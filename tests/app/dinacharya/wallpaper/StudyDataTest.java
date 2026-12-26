@@ -1,0 +1,88 @@
+package app.dinacharya.wallpaper;
+
+public final class StudyDataTest {
+    static int fails;
+
+    static void ok(String what, boolean good) {
+        if (!good) {
+            fails++;
+            System.out.println("FAIL " + what);
+        }
+    }
+
+    public static void main(String[] x) {
+        long d = 20800;
+        StudyData s = new StudyData();
+        s.exams.add(new StudyData.Exam("Mains", d + 200));
+        s.exams.add(new StudyData.Exam("Prelims", d + 90));
+        s.exams.add(new StudyData.Exam("Old one", d - 3));
+        ok("the next exam is the nearest one that is not over", s.next(d).name.equals("Prelims") && s.next(d + 90).name.equals("Prelims") && s.next(d + 91).name.equals("Mains") && s.next(d + 201) == null);
+
+        StudyData.Subject p = s.addSubject(" Polity ");
+        ok("a subject once, whatever its capitals", s.addSubject("POLITY") == p && s.subjects.size() == 1 && s.addSubject("  ") == null);
+        ok("topics from lines, each once", StudyData.addTopics(p, "Preamble\nRights\n\nrights\nParliament") == 3 && StudyData.addTopics(p, "Courts, Rights") == 1 && p.topics.size() == 4);
+        StudyData.Topic t = p.topics.get(0);
+        StudyData.done(t, true, d);
+        ok("finished: the first revision is tomorrow", s.due(d).isEmpty() && s.due(d + 1).size() == 1 && s.nextDue(d) == d + 1);
+        StudyData.revised(t, d + 1);
+        ok("second on day 3", t.next == d + 3);
+        StudyData.revised(t, d + 3);
+        ok("third on day 7", t.next == d + 7);
+        StudyData.revised(t, d + 7);
+        ok("fourth on day 21", t.next == d + 21);
+        StudyData.revised(t, d + 21);
+        ok("then none", t.next == 0 && s.due(d + 500).isEmpty() && s.nextDue(d) == -1);
+        StudyData.done(t, true, d);
+        StudyData.revised(t, d + 5);
+        ok("revised late: the gap is kept", t.next == d + 7);
+        StudyData.later(t, d + 7);
+        ok("not today: tomorrow", s.due(d + 7).isEmpty() && s.due(d + 8).size() == 1);
+        StudyData.done(p.topics.get(1), true, d);
+        ok("the longest waiting first", s.due(d + 9).get(0).topic == p.topics.get(1));
+        ok("progress", s.progress()[0] == 2 && s.progress()[1] == 4);
+        StudyData.done(t, false, d);
+        ok("not finished after all", !t.isDone() && s.progress()[0] == 1);
+
+        long now = 1_800_000_000_000L, m = 60000;
+        s.start("Polity", 0, now);
+        s.pause(now + 10 * m);
+        ok("a pause does not count", s.paused() && s.shown(now + 30 * m) == 10 * m);
+        s.resume(now + 30 * m);
+        ok("and goes on after it", s.shown(now + 35 * m) == 15 * m);
+        ok("counted for the day", s.finish(now + 45 * m, d) == 25 && s.minutes(d, d) == 25 && s.running == null);
+        s.start("History", 0, now);
+        ok("a forgotten timer stops at four hours", s.finish(now + 900 * m, d) == 240 && s.bySubject(d, d).get(0).getKey().equals("History"));
+        s.start("History", 0, now);
+        ok("less than a minute counts nothing", s.finish(now + 30000, d) == 0 && s.minutes(d, d) == 265);
+        s.start("History", 50, now);
+        s.pause(now + 20 * m);
+        ok("no end while it is paused", s.endsAt() == 0 && !s.over(now + 900 * m));
+        s.resume(now + 30 * m);
+        ok("50 minutes end 10 minutes later after a pause of 10", s.endsAt() == now + 60 * m && !s.over(now + 59 * m) && s.over(now + 60 * m) && s.shown(now + 90 * m) == 50 * m);
+        s.finish(now + 90 * m, d + 1);
+        ok("and count 50", s.minutes(d + 1, d + 1) == 50 && s.goal == 0);
+        ok("subjects to choose from", s.names().size() == 2 && s.names().get(0).equals("Polity") && s.names().get(1).equals("History"));
+
+        s.rename(p, "Indian Polity");
+        ok("a new name keeps the time", s.names().get(0).equals("Indian Polity") && s.names().size() == 2 && s.minutes(d, d) == 265);
+
+        s.tests.add(new StudyData.Test("Mock 2", d + 5, 110.5, 200));
+        s.tests.add(new StudyData.Test("Mock 1", d, 90, 200));
+        ok("tests by day, in percent", s.testsByDay().get(0).name.equals("Mock 1") && s.testsByDay().get(1).percent() == 55 && new StudyData.Test("", 0, 5, 0).percent() == 0
+                && new StudyData.Test("", 0, -20, 100).percent() == 0);
+        s.start("Pol\tity\n", 0, now);
+        s.remindAt = -1;
+        StudyData.done(t, true, d);
+        String text = s.serialize();
+        StudyData b = StudyData.parse(text);
+        ok("saved and read back the same", b.serialize().equals(text) && b.running.equals("Pol ity") && b.since == now && b.remindAt == -1);
+        ok("nothing or rubbish: empty", StudyData.parse(null).subjects.isEmpty() && StudyData.parse("hello").exams.isEmpty());
+        ok("one damaged line does not spoil the others", StudyData.parse("DINASTUDY1\nE\tA\tx\nE\tB\t5\nT\tlost\t1\t1\t1\nS\nM\t1\nS\tC\n").exams.size() == 1
+                && StudyData.parse("DINASTUDY1\nE\tA\tx\nS\nS\tC\n").subjects.size() == 1);
+        s.addTime(d - 500, "Old", 5);
+        s.addTime(d, "New", 5);
+        ok("old minutes go", s.minutes(d - 600, d - 400) == 0);
+        System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
+        if (fails > 0) System.exit(1);
+    }
+}

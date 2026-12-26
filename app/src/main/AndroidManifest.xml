@@ -206,19 +206,19 @@
         <activity
             android:name=".CircleMoreActivity"
             android:exported="false"
-            android:label="Circle"
+            android:label="Study groups"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".CircleActivity"
             android:exported="false"
-            android:label="Circle"
+            android:label="Study groups"
             android:windowSoftInputMode="stateHidden|adjustResize" />
 
         <!-- A circle's link, dinacharya://circle/CODE: opens the Circle tab, which asks before anything is joined. -->
         <activity
             android:name=".CircleLinkActivity"
             android:exported="true"
-            android:label="Circle"
+            android:label="Study groups"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
@@ -237,8 +237,13 @@
         <activity
             android:name=".FeedbackActivity"
             android:exported="false"
-            android:label="Free and Pro" />
+            android:label="Send feedback" />
 
+        <!-- A person's own study: timer, exams, syllabus, revision, mock tests, time by subject. -->
+        <activity
+            android:name=".StudyActivity"
+            android:exported="false"
+            android:label="Study" />
         <activity
             android:name=".PerformanceActivity"
             android:exported="false"
@@ -345,6 +350,9 @@
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Live study: the buttons of its notification, and the turns between study and break in a session. -->
+        <receiver
+            android:name=".StudyStore$Buttons"
+            android:exported="false" />
         <receiver
             android:name=".CircleLive$Buttons"
             android:exported="false" />

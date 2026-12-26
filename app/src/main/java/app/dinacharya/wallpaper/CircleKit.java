@@ -113,7 +113,7 @@ final class CircleKit {
     static void failed(Activity a, CircleClient.Answer r) {
         if (r.pro) {
             new DBuilder(a).setTitle("Part of Pro")
-                    .setMessage("Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.")
+                    .setMessage("Without Pro you can be in one group, and a group you make holds 10 people. With Pro you can be in 10 groups, and a group you make holds 150.")
                     .setPositiveButton("See Pro", (d, w) -> ProPrompt.open(a)).setNegativeButton("Not now", null).show();
         } else {
             Lang.toast(a, r.error, android.widget.Toast.LENGTH_LONG).show();
