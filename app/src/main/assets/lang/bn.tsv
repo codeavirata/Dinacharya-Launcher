@@ -3716,7 +3716,7 @@ Disciple mode: no way past	শিষ্য মোড: কোনো উপায�
 You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	30 সেকেন্ড অপেক্ষা করে এবং একটি বাক্য লিখে আপনি লক ভাঙতে পারেন; শিষ্য মোডের লক ভাঙা যায় না।
 Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	ফ্রি: একটি লক যাতে {1} অ্যাপ ধরে, শিষ্য মোডেও। Pro-তে অ্যাপের বড় গ্রুপ এবং যত খুশি লক পাওয়া যায়।
 Groups	গ্রুপ
-Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	স্টাডি গ্রুপ প্ল্যানারে চলে, কারণ এগুলো আপনার পরিকল্পিত দিনের র‍্যাঙ্ক করে। সেটিংসে স্টাইল বদলাতে পারেন।
+Study groups are part of Planner. You can switch the style in Settings.	স্টাডি গ্রুপ প্ল্যানারে চলে। সেটিংসে স্টাইল বদলাতে পারেন।
 A strict slot or Monk mode is on. You can switch to Simple when it ends.	কড়া স্লট বা মঙ্ক মোড চালু আছে। এটি শেষ হলে আপনি “সরল”-এ যেতে পারবেন।
 See my result	আমার ফল দেখুন
 Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	ফ্রি: 1টি লক, {1} অ্যাপ এবং শিষ্য মোড। Pro: বড় গ্রুপ
@@ -3923,3 +3923,185 @@ Everything waits until the slot ends	স্লট শেষ না হওয়�
 For all your groups	আপনার সব গ্রুপের জন্য
 {1} days left	{1} দিন বাকি
 Goal	লক্ষ্য
+Hall	হল
+Attendance	উপস্থিতি
+Day	দিন
+Month	মাস
+No lamp is lit	কোনো বাতি জ্বলছে না
+1 lamp is lit	1টি বাতি জ্বলছে
+{1} lamps are lit	{1}টি বাতি জ্বলছে
+Not shared	শেয়ার করা নেই
+Open my timer	আমার টাইমার খুলুন
+Missions today	আজকের মিশন
+{1} of {2} did it	{2} জনের মধ্যে {1} জন করেছেন
+{1} today	আজ {1}
+Add a mission	মিশন যোগ করুন
+Something everyone does each day	যা সবাই প্রতিদিন করেন
+Up to 4 for each day	প্রতিদিনের জন্য 4টি পর্যন্ত
+Not done after all	আসলে করা হয়নি
+Light the lamp early	তাড়াতাড়ি বাতি জ্বালান
+Study so many hours	এত ঘণ্টা পড়ুন
+Something of your own	নিজের কিছু
+Lamp lit before	বাতি জ্বলবে এর আগে
+Lamp lit before {1}	{1}-এর আগে বাতি জ্বলবে
+Study {1} hours	{1} ঘণ্টা পড়ুন
+Each person says when it is done.	প্রত্যেকে নিজে জানান যে হয়ে গেছে।
+Write 2 answers	2টি উত্তর লিখুন
+After	পরে
+Nobody is here yet	এখানে এখনও কেউ নেই
+Does not share the study time	পড়ার সময় শেয়ার করেন না
+Lamp not lit yet	বাতি এখনও জ্বলেনি
+No study	পড়া হয়নি
+{1}% phone-free	{1}% ফোন ছাড়া
+Phone use not measured	ফোনের ব্যবহার মাপা হয়নি
+{1} to {2} place.	{2} স্থান থেকে {1} দূরে।
+You are in front.	আপনি সবার আগে।
+The day ends at {1}, so a late night still counts for today.	দিন শেষ হয় {1}-এ, তাই গভীর রাতও আজকের মধ্যে গোনা হয়।
+The week ends on Sunday night.	সপ্তাহ রবিবার রাতে শেষ হয়।
+The month ends on its last night.	মাস তার শেষ রাতে শেষ হয়।
+Under {1}	{1}-এর কম
+The small time is when the first lamp of the day was lit.	ছোট সময়টি হলো দিনের প্রথম বাতি জ্বলার সময়।
+{1} missed the goal every day	{1} প্রতিদিন লক্ষ্যে পৌঁছাননি
+Only the owner sees this	এটি শুধু মালিক দেখেন
+Send a note	নোট পাঠান
+Study this week, on average	এই সপ্তাহের গড় পড়া
+No study yet this week	এই সপ্তাহে এখনও পড়া হয়নি
+{1} behind	{1} পিছিয়ে
+Up early, no phone, or hours against one person	ভোরে ওঠা, ফোন ছাড়া, বা একজনের সঙ্গে ঘণ্টার লড়াই
+Which team studied longest this week	এই সপ্তাহে কোন দল সবচেয়ে বেশি পড়েছে
+Who got better, and who began early	কে এগিয়েছেন, কে ভোরে শুরু করেছেন
+How everyone stands	সবার অবস্থা
+Tap to light your lamp	বাতি জ্বালাতে ট্যাপ করুন
+Study once and you stay in the group	একবার পড়ুন, গ্রুপে থেকে যাবেন
+The hall	পড়ার হল
+Daily goal for everyone	সবার জন্য দৈনিক লক্ষ্য
+The attendance is measured by it	উপস্থিতি এই দিয়ে মাপা হয়
+Who can find it	কে এটি খুঁজে পাবেন
+Only with my code	শুধু আমার কোড দিয়ে
+Anyone, after I accept	যে কেউ, আমি মেনে নিলে
+Anyone	যে কেউ
+Not chosen	বাছা হয়নি
+What the group is about	গ্রুপটি কী নিয়ে
+Shown before someone joins	যোগ দেওয়ার আগে দেখানো হয়
+Remove after {1} days without study	{1} দিন না পড়লে সরিয়ে দিন
+They are warned the day before	আগের দিন সতর্ক করা হয়
+Show the group to everyone?	গ্রুপটি সবাইকে দেখাবেন?
+People who prepare for the same exam can find its name, what it is about and how many study in it. Names of members are seen only by members.	যাঁরা একই পরীক্ষার প্রস্তুতি নেন তাঁরা এর নাম, বিবরণ ও কতজন পড়ছেন তা দেখতে পাবেন। সদস্যদের নাম শুধু সদস্যরা দেখেন।
+When you study, what you expect, your city	কখন পড়েন, কী আশা করেন, আপনার শহর
+Others can wake me up	অন্যরা আমাকে জাগাতে পারেন
+Once in 3 hours, never while I study	3 ঘণ্টায় একবার, পড়ার সময় কখনও নয়
+For mentors and for challenges, with plan and focus	মেন্টর ও চ্যালেঞ্জের জন্য, পরিকল্পনা ও ফোকাসসহ
+For the ranking, the attendance and our goal	র‍্যাঙ্কিং, উপস্থিতি ও আমাদের লক্ষ্যের জন্য
+Lights your lamp while you study, and shows when your day began	পড়ার সময় আপনার বাতি জ্বলে, আর দিন কখন শুরু হয়েছে তা দেখায়
+Which study time counts here?	এখানে কোন পড়ার সময় গোনা হবে?
+The others see one time, not the subjects.	অন্যরা একটি সময় দেখেন, বিষয় নয়।
+Tap a subject and your lamp is lit: the time runs, and your groups see that you study. A group ranks its people by the time they studied. Your syllabus, revision, tests and exams are under it; they are your own and stay on this phone.	একটি বিষয়ে ট্যাপ করলেই আপনার বাতি জ্বলে: সময় চলে, আর আপনার গ্রুপ দেখে যে আপনি পড়ছেন। গ্রুপে র‍্যাঙ্ক হয় পড়ার সময় দিয়ে। নিচে আপনার সিলেবাস, রিভিশন, টেস্ট ও পরীক্ষা আছে; সেগুলো আপনার নিজের, এই ফোনেই থাকে।
+Find a group	গ্রুপ খুঁজুন
+Add your first subject	প্রথম বিষয় যোগ করুন
+Another subject or a set time	অন্য বিষয় বা নির্দিষ্ট সময়
+Study with others	অন্যদের সঙ্গে পড়ুন
+See whose lamp is lit, and who studied longest today.	দেখুন কার বাতি জ্বলছে, আর আজ কে সবচেয়ে বেশি পড়েছেন।
+Others see your name, your study time and when you start. Never your apps, messages or location.	অন্যরা আপনার নাম, পড়ার সময় ও কখন শুরু করেন তা দেখেন। আপনার অ্যাপ, বার্তা বা অবস্থান কখনও নয়।
+Find one for your exam, make your own, or type the code a friend sent you.	আপনার পরীক্ষার গ্রুপ খুঁজুন, নিজের তৈরি করুন, বা বন্ধুর পাঠানো কোড লিখুন।
+Ranking by exam	পরীক্ষা অনুযায়ী র‍্যাঙ্কিং
+You and everyone who prepares for the same exam	আপনি ও একই পরীক্ষার প্রস্তুতি নেওয়া সবাই
+How study groups work	স্টাডি গ্রুপ কীভাবে কাজ করে
+Wake up, it is time to study	উঠুন, পড়ার সময় হয়েছে
+Your place goes to someone else tomorrow	কাল আপনার জায়গা অন্য কেউ পাবেন
+No daily goal	দৈনিক লক্ষ্য নেই
+Lamp off since {1}	{1} থেকে বাতি নেভানো
+Studying for {1}	{1} ধরে পড়ছেন
+Wake up {1}	{1}-কে জাগান
+Sent. It is seen the next time the phone is used, or within about an hour.	পাঠানো হয়েছে। পরের বার ফোন ব্যবহারের সময়, বা প্রায় এক ঘণ্টার মধ্যে দেখা যাবে।
+This lamp is lit. Nobody is woken up during study time.	এই বাতি জ্বলছে। পড়ার সময় কাউকে জাগানো হয় না।
+Does not want to be woken up	জাগাতে দিতে চান না
+Woken up already. Again in {1}	আগেই জাগানো হয়েছে। আবার {1} পরে
+Once in 3 hours, and never during study time	3 ঘণ্টায় একবার, পড়ার সময় কখনও নয়
+Challenge: more hours this week	চ্যালেঞ্জ: এই সপ্তাহে বেশি ঘণ্টা
+Study together in a room	ঘরে একসঙ্গে পড়ুন
+See everything	সব দেখুন
+Your lamp is lit while you study: people in this group see it, for how long, and when your day began. They do not see what you study. You can switch this off under What I share.	পড়ার সময় আপনার বাতি জ্বলে: গ্রুপের লোকেরা তা, কতক্ষণ ধরে, আর আপনার দিন কখন শুরু হয়েছে তা দেখেন। কী পড়েন তা দেখেন না। "আমি যা শেয়ার করি"-তে এটি বন্ধ করতে পারেন।
+Other apps are locked while you study. Pause to use the phone.	পড়ার সময় অন্য অ্যাপ বন্ধ। ফোন ব্যবহার করতে টাইমার থামান।
+Name, exam or city	নাম, পরীক্ষা বা শহর
+6h a day or more	দিনে 6 ঘণ্টা বা বেশি
+Hindi	হিন্দি
+Has places	জায়গা আছে
+No group fits yet	এখনও কোনো গ্রুপ মেলেনি
+Be the first: create one, and others who prepare for the same exam can find it.	প্রথম হোন: একটি তৈরি করুন, একই পরীক্ষার প্রস্তুতি নেওয়া অন্যরা খুঁজে পাবেন।
+Try other words, or take a filter away.	অন্য শব্দ চেষ্টা করুন, বা একটি ফিল্টার সরান।
+There are more. Type a word to find the right one.	আরও আছে। ঠিকটি পেতে একটি শব্দ লিখুন।
+You are in it	আপনি এতে আছেন
+average	গড়
+Members averaged {1} last week	গত সপ্তাহে সদস্যদের গড় {1}
+The goal of each member	প্রত্যেক সদস্যের নিজের লক্ষ্য
+A mission for every day	প্রতিদিনের মিশন
+{1} of {2} members	{2} জনের মধ্যে {1} জন সদস্য
+1 is studying now	1 জন এখন পড়ছেন
+{1} are studying now	{1} জন এখন পড়ছেন
+{1} days without study	{1} দিন না পড়লে
+Then your place goes to someone else	তখন আপনার জায়গা অন্য কেউ পান
+Members see your name, your study time and when you start. They never see your apps, phone number or email.	সদস্যরা আপনার নাম, পড়ার সময় ও কখন শুরু করেন তা দেখেন। আপনার অ্যাপ, ফোন নম্বর বা ইমেল কখনও দেখেন না।
+You have asked already. The owner has to accept you.	আপনি আগেই অনুরোধ করেছেন। মালিককে মেনে নিতে হবে।
+Join the group	গ্রুপে যোগ দিন
+Your request was sent. You are in when the owner accepts it.	অনুরোধ পাঠানো হয়েছে। মালিক মেনে নিলে আপনি যোগ দেবেন।
+The name or the text	নাম বা লেখা
+Rude or unsafe	অভদ্র বা অনিরাপদ
+Not a study group	পড়ার গ্রুপ নয়
+Thank you. We look at it.	ধন্যবাদ। আমরা দেখব।
+You guide the others and are in no ranking	আপনি অন্যদের পথ দেখান, কোনো র‍্যাঙ্কিংয়ে নেই
+Create the group	গ্রুপ তৈরি করুন
+Nobody can find it	কেউ খুঁজে পাবে না
+Shown under Find a group	"গ্রুপ খুঁজুন"-এ দেখায়
+Shown under Find a group, until it is full	"গ্রুপ খুঁজুন"-এ দেখায়, যতক্ষণ জায়গা আছে
+You today	আজ আপনি
+You this week	এই সপ্তাহে আপনি
+You this month	এই মাসে আপনি
+Only a few people are in this ranking so far	এই র‍্যাঙ্কিংয়ে এখনও অল্প কয়েকজন আছেন
+Longer than {1} of 100 people who prepare for {2}	{2}-এর প্রস্তুতি নেওয়া 100 জনের মধ্যে {1} জনের চেয়ে বেশি
+Longest today	আজ সবচেয়ে বেশি
+Longest this week	এই সপ্তাহে সবচেয়ে বেশি
+Longest this month	এই মাসে সবচেয়ে বেশি
+Hidden name	লুকানো নাম
+Report this name?	এই নামটি রিপোর্ট করবেন?
+If several people report it, it is hidden from everyone.	কয়েকজন রিপোর্ট করলে এটি সবার কাছ থেকে লুকানো হয়।
+You are in it. Others see your nickname, never your name or your groups.	আপনি এতে আছেন। অন্যরা আপনার ডাকনাম দেখেন, আপনার নাম বা গ্রুপ কখনও নয়।
+Off until you turn it on. Others see a nickname, never your name or your groups.	আপনি চালু না করা পর্যন্ত বন্ধ। অন্যরা একটি ডাকনাম দেখেন, আপনার নাম বা গ্রুপ কখনও নয়।
+Take part	অংশ নিন
+Leave the ranking	র‍্যাঙ্কিং ছাড়ুন
+Leave the ranking?	র‍্যাঙ্কিং ছাড়বেন?
+Your nickname and your numbers in it are deleted.	এতে আপনার ডাকনাম ও সংখ্যা মুছে ফেলা হয়।
+Change nickname	ডাকনাম বদলান
+Your nickname	আপনার ডাকনাম
+You are ranked with everyone who prepares for	আপনার র‍্যাঙ্ক হয় তাঁদের সবার সঙ্গে যাঁরা প্রস্তুতি নেন:
+Do not use your real name.	আপনার আসল নাম ব্যবহার করবেন না।
+Nickname	ডাকনাম
+State PSC	রাজ্য PSC
+Banking	ব্যাঙ্কিং
+Railway	রেলওয়ে
+Teaching	শিক্ষকতা
+Law	আইন
+{1} hours {2} min	{1} ঘণ্টা {2} মিনিট
+You are {1} today	আজ আপনি {1}
+Light your lamp	আপনার বাতি জ্বালান
+Your time is added up by subject. The names of your subjects stay on this phone.	আপনার সময় বিষয় অনুযায়ী যোগ হয়। বিষয়ের নাম এই ফোনেই থাকে।
+Other apps are open	অন্য অ্যাপ খোলা
+Other apps are open while you pause	থামালে অন্য অ্যাপ খোলা থাকে
+Other apps are locked	অন্য অ্যাপ বন্ধ
+Lock them and study without the phone	সেগুলো বন্ধ করে ফোন ছাড়া পড়ুন
+Calls and 1 allowed app still work	কল ও 1টি অনুমোদিত অ্যাপ চলে
+Calls and {1} allowed apps still work	কল ও {1}টি অনুমোদিত অ্যাপ চলে
+Your groups do not see that you study. You can change it under What I share.	আপনার গ্রুপ দেখে না যে আপনি পড়ছেন। "আমি যা শেয়ার করি"-তে বদলাতে পারেন।
+You are the first one now	এখন আপনিই প্রথম
+are studying too	-ও পড়ছেন
+is studying too	-ও পড়ছেন
+Lock other apps while you study?	পড়ার সময় অন্য অ্যাপ বন্ধ করবেন?
+Calls, your home screen and the apps you allow still work. A pause opens everything. Your groups see how much of your time was without the phone, never which apps you use.	কল, হোম স্ক্রিন ও আপনার অনুমোদিত অ্যাপ চলে। থামালে সব খুলে যায়। আপনার গ্রুপ দেখে কতটা সময় ফোন ছাড়া কেটেছে, কোন অ্যাপ ব্যবহার করেন তা কখনও নয়।
+Lock them	বন্ধ করুন
+Lock other apps	অন্য অ্যাপ বন্ধ করুন
+While the timer runs. A pause opens them.	টাইমার চলার সময়। থামালে খুলে যায়।
+Allowed apps	অনুমোদিত অ্যাপ
+None besides calls	কল ছাড়া কিছু নয়
+While you study	পড়ার সময়
+Which apps do you need to study?	পড়ার জন্য কোন অ্যাপ দরকার?
+goal	লক্ষ্য
+{1} of {2} studying	{2} জনের মধ্যে {1} জন পড়ছেন

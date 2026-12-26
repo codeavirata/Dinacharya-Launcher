@@ -431,18 +431,8 @@ public class LauncherActivity extends LangActivity {
         th = LauncherTheme.of(this, cfg);
         Ui.mode(th.dark);   // the dialogs and cards built here wear the same glass
         Window w = getWindow();
-        if (Build.VERSION.SDK_INT >= 30) {
-            w.setDecorFitsSystemWindows(false);
-        } else {
-            w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-        }
-        w.setStatusBarColor(0);
-        w.setNavigationBarColor(0);
-        if (Build.VERSION.SDK_INT >= 29) {
-            w.setNavigationBarContrastEnforced(false);
-            w.setStatusBarContrastEnforced(false);
-        }
+        Insets.under(w);
+        if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);
         if (root == null) {
             root = new FrameLayout(this);
             setContentView(root);

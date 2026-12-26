@@ -1,11 +1,12 @@
 // Circle: small groups of people who know each other, ranked by the week's average of the app's own daily score.
 // A person signs in with Google once. The server asks Google whose token it is, keeps a one-way hash of the account's id, and hands out a session of
 // its own; the Google token is not kept, and neither is the email. What is stored: the name the person typed, which circles they are in, what they
-// chose to share, and at most three weeks of daily numbers. Nothing is listed or searchable: a circle is only reached with its code.
+// chose to share, and at most three weeks of daily numbers. A circle is only reached with its code, unless its owner chose that it can be found (hall.js).
 //
 // Every SQL text here is a fixed string with ? for each value (test/injection.test.mjs checks this file too).
 
 import { more, seen, ties, front, forYou, extra, role, setRole, goAway, disband, ahead, forgetAll, tidyMore, daysMore, stale } from './circlemore.js';
+import { hall, hallOf, readHall, saveStudy, aheadStudy, begin, card, findable, hallForget, setAsk } from './hall.js';
 
 export const FREE_MEMBERS = 10, PRO_MEMBERS = 150, FREE_CIRCLES = 1, PRO_CIRCLES = 10;
 export const KEEP_DAYS = 21;                    // daily numbers older than this are deleted
@@ -193,12 +194,13 @@ export async function circle(path, b, req, env, now) {
   if (now - me.seen > 86400e3) await db.prepare('UPDATE sessions SET seen = ? WHERE token = ?').bind(now, key).run();
 
   const today = realToday(b.day, now) ? b.day : text(now);
+  const sday = realToday(b.sday, now) ? b.sday : today;   // the study day, which ends at 4 in the morning
   // a circle this person is in, or null: every call about a circle goes through here first
   const mine = async () => typeof b.circle === 'string' ? one(db.prepare('SELECT c.id, c.name, c.code, c.owner, c.size, m.score AS s, m.hours AS h, m.paused, m.joined FROM members m JOIN circles c ON c.id = m.circle WHERE m.circle = ? AND m.person = ?').bind(b.circle, me.id)) : null;
   const GONE = 'You are not in this circle any more.';
 
   // what the second part (circlemore.js) needs to know
-  const x = { db, one, all, me, now, today, mine, json, bad, random, GONE, nameProblem, most: { free: FREE_MEMBERS, pro: PRO_MEMBERS } };
+  const x = { db, one, all, me, now, today, sday, mine, json, bad, random, GONE, nameProblem, most: { free: FREE_MEMBERS, pro: PRO_MEMBERS } };
   let tied = null;
   const knots = async () => (tied = tied || await ties(x));
 
@@ -206,12 +208,14 @@ export async function circle(path, b, req, env, now) {
 
   if (path === 'state') {   // the list of circles, and what this person shares in each
     await ahead(x);
+    await aheadStudy(x);
     const out = [], wd = (new Date(today + 'T00:00:00Z').getUTCDay() + 6) % 7;
     for (const c of await all(db.prepare('SELECT c.id, c.name, c.code, c.owner, c.size, m.score AS s, m.hours AS h, m.paused, m.joined FROM members m JOIN circles c ON c.id = m.circle WHERE m.person = ? ORDER BY m.joined, c.created').bind(me.id))) {
       const s = await seen(x, c, await knots(), 300e3), t = s.people.filter(p => !p.mentor), own = s.people.find(p => p.me), all7 = s.raw.filter(p => !p.mentor);
       const ahead = own && own.rank > 1 ? t.filter(p => p.rank > 0 && p.score > own.score).pop() : null;
       const st = (k) => all7.filter(p => p.st === k).length;
       out.push({ mentor: !!(own && own.mentor), ok: st('ok'), late: st('behind'), none: st('none') + st('away') + st('hidden'), need: st('away') + st('behind'), hidden: s.hidden.study,
+        place: own ? own.place || 0 : 0, day: own ? own.day : -1, live: t.filter(p => p.live === 'study').length + s.hidden.study, n: t.length, names: t.filter(p => !p.me && p.live === 'study').sort((a, q) => q.secs - a.secs).slice(0, 3).map(p => p.name),
         ring: t.slice(0, 12).map(p => ({ on: p.live, part: p.plan >= 0 ? Math.max(8, p.w && p.w[wd] >= 0 ? p.plan : 0) : 0 })),
         id: c.id, name: c.name, members: s.people.length, owner: c.owner === me.id, rank: own ? own.rank : 0, score: own ? own.score : -1,
         ahead: ahead ? ahead.name : '', behind: ahead ? ahead.score - own.score : 0, shareScore: !!c.s, shareHours: !!c.h, shareLive: x.shows.has(c.id), studying: t.filter(p => !p.me && p.live === 'study').length, paused: list(c.paused).includes(today) });
@@ -251,6 +255,7 @@ export async function circle(path, b, req, env, now) {
   if (path === 'live') {   // the phone says: studying for so many minutes more, on a break, following the session of a circle, or finished
     const state = ['study', 'break', 'together', 'off'].includes(b.state) ? b.state : null;
     if (!state) return bad('bad request');
+    if (b.study) await saveStudy(x, b.study);   // what was counted up to this moment; the stretch that begins now is added while it runs
     const any = await one(db.prepare('SELECT 1 AS x FROM live_share WHERE person = ? LIMIT 1').bind(me.id));
     if (!any && state !== 'off') return json({ ok: true, shown: false });   // nobody may see it: nothing is kept
     const old = await one(db.prepare('SELECT l.state, l.since, l.until, l.day, l.done, t.start, t.study, t.rest, t.rounds FROM live l LEFT JOIN together t ON t.circle = l.circle WHERE l.person = ?').bind(me.id));
@@ -271,7 +276,7 @@ export async function circle(path, b, req, env, now) {
       until = now + left * MIN; since = Math.max(now - ago * MIN, old ? Math.min(now, old.until > now ? now : Math.max(old.until, old.since)) : 0);
     }
     await db.prepare('INSERT INTO live (person, state, circle, since, until, day, done) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(person) DO UPDATE SET state = excluded.state, circle = excluded.circle, since = excluded.since, until = excluded.until, day = excluded.day, done = excluded.done')
-      .bind(me.id, state, circleId, since, until, today, Math.min(1440, done)).run();
+      .bind(me.id, state, circleId, since, until, b.study ? sday : today, Math.min(1440, done)).run();
     await db.prepare('DELETE FROM live WHERE until < ?').bind(now - 2 * 86400e3).run();
     await db.prepare('DELETE FROM together WHERE start < ?').bind(now - 2 * 86400e3).run();
     return json({ ok: true, shown: state !== 'off' });
@@ -287,6 +292,8 @@ export async function circle(path, b, req, env, now) {
   if (path === 'create') {
     const name = cleanName(b.name, 40), wrong = nameProblem(b.name, name, 'the circle');
     if (wrong) return bad(wrong);
+    const words = readHall(b, name).wrong;
+    if (words) return bad(words);
     const full = await room();
     if (full) return full;
     const id = random(12);
@@ -294,7 +301,10 @@ export async function circle(path, b, req, env, now) {
       const code = [...crypto.getRandomValues(new Uint8Array(8))].map(x => CODE_CHARS[x % CODE_CHARS.length]).join('');
       if (await one(db.prepare('SELECT id FROM circles WHERE code = ?').bind(code))) continue;
       await db.prepare('INSERT INTO circles (id, name, code, owner, size, created) VALUES (?, ?, ?, ?, ?, ?)').bind(id, name, code, me.id, b.pro === true ? PRO_MEMBERS : FREE_MEMBERS, now).run();
-      await db.prepare('INSERT INTO members (circle, person, joined, score, hours, paused) VALUES (?, ?, ?, 1, 1, ?)').bind(id, me.id, today, '').run();
+      await db.prepare('INSERT INTO members (circle, person, joined, score, hours, paused) VALUES (?, ?, ?, ?, 1, ?)').bind(id, me.id, today, b.score === false ? 0 : 1, '').run();
+      await begin(x, id, b, name);
+      if (b.open > 0) await setAsk(x, id, b.open === 1);
+      if (b.live === true) await db.prepare('INSERT OR IGNORE INTO live_share (circle, person) VALUES (?, ?)').bind(id, me.id).run();
       if (b.mentor === true) await setRole(x, id, me.id, { mentor: 1 });
       return json({ ok: true, circle: id, code });
     }
@@ -303,27 +313,29 @@ export async function circle(path, b, req, env, now) {
 
   if (path === 'look' || path === 'join') {
     const code = normal(b.code);
-    const c = code.length === 8 ? await one(db.prepare('SELECT c.id, c.name, c.size, p.name AS owner, c.owner AS boss, (SELECT COUNT(*) FROM members m WHERE m.circle = c.id) AS n FROM circles c JOIN people p ON p.id = c.owner WHERE c.code = ?').bind(code)) : null;
+    const open = !code && await findable(x, b.circle);   // a group that can be found needs no code
+    const c = open || (code.length !== 8 ? null : await one(db.prepare('SELECT c.id, c.name, c.size, p.name AS owner, c.owner AS boss, (SELECT COUNT(*) FROM members m WHERE m.circle = c.id) AS n FROM circles c JOIN people p ON p.id = c.owner WHERE c.code = ?').bind(code)));
     // someone who was removed, or blocked by the owner, is told the same as for a code that does not exist
     const no = c && (await one(db.prepare('SELECT 1 AS x FROM removed WHERE circle = ? AND person = ?').bind(c.id, me.id)) || await one(db.prepare('SELECT 1 AS x FROM blocks WHERE person = ? AND other = ?').bind(c.boss, me.id)));
     if (!c || no) return bad('No circle has this code. Check it and try again.');
     const rule = await extra(x, c.id);
     if (await one(db.prepare('SELECT 1 AS x FROM members WHERE circle = ? AND person = ?').bind(c.id, me.id))) return json({ ok: true, circle: c.id, name: c.name, already: true });
-    if (rule.until && rule.until < today) return bad('This code has ended. Ask for the new one.');
+    if (!open && rule.until && rule.until < today) return bad('This code has ended. Ask for the new one.');
     const waits = !!(await one(db.prepare('SELECT 1 AS x FROM asks WHERE circle = ? AND person = ?').bind(c.id, me.id)));
-    if (path === 'look') return json({ ok: true, name: c.name, owner: c.owner, members: c.n, ask: !!rule.ask, waits });
+    if (path === 'look') return json({ ok: true, id: open ? c.id : '', name: c.name, owner: open ? '' : c.owner, members: c.n, ask: !!rule.ask, waits, ...(await card(x, c)) });
     if (c.n >= c.size) return bad('This circle is full.');
     const full = await room();
     if (full) return full;
     if (rule.ask) {
       if ((await one(db.prepare('SELECT COUNT(*) AS n FROM asks WHERE circle = ?').bind(c.id))).n >= 200) return bad('Many people are waiting already. Try again later.');
-      await db.prepare('INSERT OR IGNORE INTO asks (circle, person, score, hours, created) VALUES (?, ?, ?, ?, ?)').bind(c.id, me.id, b.score === false ? 0 : 1, b.hours === false ? 0 : 1, now).run();
+      await db.prepare('INSERT OR IGNORE INTO asks (circle, person, score, hours, created) VALUES (?, ?, ?, ?, ?)').bind(c.id, me.id, (b.score === false ? 0 : 1) + (b.live === true ? 2 : 0), b.hours === false ? 0 : 1, now).run();   // 2: shows when they study
       return json({ ok: true, asked: true, name: c.name });
     }
     // the count is asked again inside the same statement, so two people joining at once cannot go over the size
     const r = await db.prepare('INSERT OR IGNORE INTO members (circle, person, joined, score, hours, paused) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE (SELECT COUNT(*) FROM members WHERE circle = ?1) < ?7')
       .bind(c.id, me.id, today, b.score === false ? 0 : 1, b.hours === false ? 0 : 1, '', c.size).run();
     if (!r.meta || !r.meta.changes) return bad('This circle is full.');
+    if (b.live === true) await db.prepare('INSERT OR IGNORE INTO live_share (circle, person) VALUES (?, ?)').bind(c.id, me.id).run();
     await stale(db, c.id);
     return json({ ok: true, circle: c.id, name: c.name });
   }
@@ -356,6 +368,9 @@ export async function circle(path, b, req, env, now) {
       await db.prepare('UPDATE members SET score = ?, hours = ?, paused = ? WHERE circle = ? AND person = ?').bind(b.score === false ? 0 : 1, b.hours === false ? 0 : 1, off.join(','), c.id, me.id).run();
       if (b.live === true) await db.prepare('INSERT OR IGNORE INTO live_share (circle, person) VALUES (?, ?)').bind(c.id, me.id).run();
       if (b.live === false) await db.prepare('DELETE FROM live_share WHERE circle = ? AND person = ?').bind(c.id, me.id).run();
+      if (b.hours === false) await db.prepare('DELETE FROM study_days WHERE circle = ? AND person = ?').bind(c.id, me.id).run();
+      if (b.paused === true) await db.prepare('DELETE FROM study_days WHERE circle = ? AND person = ? AND day >= ?').bind(c.id, me.id, sday < today ? sday : today).run();
+      if (b.live === false) await db.prepare('UPDATE study_days SET first = -1 WHERE circle = ? AND person = ?').bind(c.id, me.id).run();
       if (typeof b.plan === 'boolean' || typeof b.slots === 'boolean') await setRole(x, c.id, me.id, { ...(typeof b.plan === 'boolean' ? { plan: b.plan ? 1 : 0 } : {}), ...(typeof b.slots === 'boolean' ? { slots: b.slots ? 1 : 0 } : {}) });
       await tidy();
       await stale(db, c.id);
@@ -416,7 +431,8 @@ export async function circle(path, b, req, env, now) {
     }
     if (path === 'rename') {
       const name = cleanName(b.name, 40), wrong = nameProblem(b.name, name, 'the circle');
-      if (wrong) return bad(wrong);
+      const public_ = wrong ? null : readHall({}, name, await hallOf(x, c.id)).wrong;
+      if (wrong || public_) return bad(wrong || public_);
       await db.prepare('UPDATE circles SET name = ? WHERE id = ?').bind(name, c.id).run();
       return json({ ok: true, name });
     }
@@ -447,6 +463,7 @@ export async function circle(path, b, req, env, now) {
   if (path === 'delete') {   // everything about this person goes; a report they made stays without their id until it is old
     await goAway(x, me.id, '');
     await forgetAll(x, me.id);
+    await hallForget(x, me.id);
     await db.prepare('DELETE FROM days WHERE person = ?').bind(me.id).run();
     await db.prepare('DELETE FROM live WHERE person = ?').bind(me.id).run();
     await db.prepare('DELETE FROM blocks WHERE person = ?1 OR other = ?1').bind(me.id).run();
@@ -457,5 +474,5 @@ export async function circle(path, b, req, env, now) {
     return json({ ok: true });
   }
 
-  return more(path, b, x);
+  return (await hall(path, b, x)) || more(path, b, x);
 }
