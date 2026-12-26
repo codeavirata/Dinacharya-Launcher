@@ -57,7 +57,9 @@ public class CircleMoreActivity extends CircleScreen {
             case "task": frame(b, Lang.tr("Give a task"), circle); break;
             case "notices": frame(b, Lang.tr("Notices"), circle); break;
             case "join": frame(b, Lang.tr("Who can join"), circle); break;
-            case "mine": frame(b, Lang.tr("For me in this group"), circle); break;
+            case "mine": frame(b, Lang.tr("Alerts and who sees me"), circle); break;
+            case "manage": frame(b, Lang.tr("Group settings"), circle); break;
+            case "gone": frame(b, Lang.tr("Removed people"), circle); break;
             case "timer": frame(b, "", ""); break;
             default:
                 page = "share";
@@ -104,6 +106,10 @@ public class CircleMoreActivity extends CircleScreen {
         }
         if (page.equals("mine")) mine();
         else if (page.equals("share")) share();
+        else if (page.equals("manage")) {
+            manage();
+            read(this::manage);
+        }
         else load();
         if (page.equals("live") || page.equals("rooms")) {
             box.removeCallbacks(tick);
@@ -139,13 +145,99 @@ public class CircleMoreActivity extends CircleScreen {
             case "result": result(); break;
             case "notices": notices(); break;
             case "join": join(); break;
+            case "gone": gone(); break;
             default:
         }
+    }
+
+    @Override
+    protected void reread() {
+        if (page.equals("manage")) read(this::manage);
+        else read(this::later);
     }
 
     private void later() {
         box.removeAllViews();
         load();
+    }
+
+    // ------------------------------------------------------------------ the settings of the group
+
+    /** Everything that can be set for a group, in one place. A member sees who owns it and the own settings; the owner sees all of it. */
+    private void manage() {
+        final int y = frame.scroll.getScrollY();
+        box.removeAllViews();
+        under(open.data.str("name"));
+        CircleClient.Person owner = null;
+        for (List<CircleClient.Person> l : java.util.Arrays.asList(open.mentors, open.people)) for (CircleClient.Person p : l) if (p.owner) owner = p;
+        final CircleClient.Person o = owner;
+        CircleKit.section(this, box, "About the group", null, 8);
+        LinearLayout a = CircleKit.list(this, box, 8);
+        Glyph pen = new Glyph(this, Glyph.EDIT, Ui.MUTED);
+        pen.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
+        if (open.owner) CircleKit.tap(this, a, CircleKit.icon(this, Glyph.PEOPLE, Looks.STUDY), Lang.tr("Name of the group"), open.data.str("name"), pen, this::rename);
+        else CircleKit.item(this, a, CircleKit.icon(this, Glyph.PEOPLE, Looks.STUDY), Lang.tr("Name of the group"), open.data.str("name"), null);
+        if (open.owner) CircleKit.tap(this, a, CircleKit.icon(this, Glyph.CROWN, Looks.AFFAIRS), Lang.tr("Owner"), Lang.tr("You"), CircleKit.small(this, "Hand over", v -> handOver()), this::handOver);
+        else if (o != null) CircleKit.tap(this, a, CircleKit.icon(this, Glyph.CROWN, Looks.AFFAIRS), Lang.tr("Owner"), o.name, Kit.chevron(this), () -> person(o));
+
+        if (open.boss) {
+            CircleKit.section(this, box, "People", null, 24);
+            LinearLayout p = CircleKit.list(this, box, 8);
+            CircleKit.tap(this, p, CircleKit.icon(this, Glyph.PERSON, Looks.STUDY), Lang.tr("Members"), Lang.tr(open.owner ? "Remove someone, or change a role" : "Everyone in this group"), value(String.valueOf(everyone())), () -> manyPeople());
+            if (open.owner) CircleKit.tap(this, p, Glyph.STAR, Looks.OWN, "Add a mentor", "Guides the others and is in no ranking", this::addMentor);
+            int asks = open.data.num("asks");
+            CircleKit.tap(this, p, CircleKit.icon(this, Glyph.INVITE, Looks.EXERCISE), Lang.tr("Who can join"), Lang.tr("The code, the rules and the people who ask"), asks > 0 ? CircleKit.tag(this, String.valueOf(asks), Looks.AFFAIRS) : Kit.chevron(this), () -> go("join"));
+            if (open.people.size() >= 10) CircleKit.tap(this, p, Glyph.LAYERS, Looks.NIGHT, "Teams", "Equal teams, ranked against each other", this::teamsDialog);
+            if (open.owner) CircleKit.tap(this, p, Glyph.LOCK, Looks.REST, "Removed people", "Let someone back in", () -> go("gone"));
+
+            CircleKit.section(this, box, "Study plan", null, 24);
+            LinearLayout g = CircleKit.list(this, box, 8);
+            int goal = open.data.num("goal") / 60;
+            CircleKit.tap(this, g, CircleKit.icon(this, Glyph.TARGET, Looks.EXERCISE), Lang.tr("Goal for this group"), Lang.tr("Hours of study each week, everyone together"), goal > 0 ? value(Lang.tr(goal + "h")) : Kit.chevron(this), this::goalDialog);
+            String date = open.data.str("dateName");
+            CircleKit.tap(this, g, CircleKit.icon(this, Glyph.CALENDAR, Looks.MEAL), Lang.tr("A date to work for"), date.isEmpty() ? Lang.tr("Everyone sees how many days are left") : date + ", " + CircleKit.date(open.data.str("dateDay"), "d MMMM"), Kit.chevron(this), this::dateDialog);
+        }
+
+        CircleKit.section(this, box, "Only for me", null, 24);
+        LinearLayout m = CircleKit.list(this, box, 8);
+        CircleKit.tap(this, m, Glyph.EYE_OFF, Looks.STUDY, "What I share", "Your score, your hours and when you study", () -> go("share"));
+        CircleKit.tap(this, m, Glyph.BELL, Looks.MEAL, "Alerts and who sees me", "For this group", () -> go("mine"));
+
+        LinearLayout z = CircleKit.list(this, box, 24);
+        CircleKit.danger(this, z, Glyph.EXIT, "Leave the group", null, this::leave);
+        if (open.owner) CircleKit.danger(this, z, Glyph.TRASH, "Delete the group", "For all its members. This cannot be undone.", this::deleteGroup);
+        else CircleKit.danger(this, z, Glyph.FLAG, "Report this group", null, () -> report(this, null));
+        if (y > 0) frame.scroll.post(() -> frame.scroll.scrollTo(0, y));
+    }
+
+    private TextView value(String text) {
+        TextView t = CircleKit.own(this, text, 16, Ui.INK, true);
+        t.setMaxLines(1);
+        return t;
+    }
+
+    /** The members are listed on the page of the group. */
+    private void manyPeople() {
+        startActivity(new android.content.Intent(this, CircleActivity.class).putExtra(EXTRA_ID, id).putExtra("page", 2).addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
+    /** The people the owner took out, who cannot come back with the code. */
+    private void gone() {
+        List<Map<String, Object>> who = maps(data, "people");
+        if (who.isEmpty()) {
+            CircleKit.empty(this, box, Glyph.CHECK_ROUND, Looks.EXERCISE, "Nobody is removed", "Someone you remove cannot join again with the code. You can let them back in here.", 8);
+            return;
+        }
+        LinearLayout l = CircleKit.list(this, box, 8);
+        for (Map<String, Object> m : who) {
+            final String pid = CircleClient.str(m, "id"), name = CircleClient.str(m, "name");
+            CircleKit.item(this, l, CircleKit.face(this, pid, name, 40), name, Lang.tr("Cannot join with the code"), CircleKit.small(this, "Let back in", v -> change(() -> {
+                say("They can join again with the code.");
+                later();
+            }, "letback", "person", pid)));
+        }
+        CircleKit.foot(this, box, "Nobody is put back by this. The person joins again with the code of the group.");
+        ((LinearLayout.LayoutParams) box.getChildAt(box.getChildCount() - 1).getLayoutParams()).topMargin = Ui.dp(this, 12);
     }
 
     // ------------------------------------------------------------------ who studies now
@@ -174,7 +266,7 @@ public class CircleMoreActivity extends CircleScreen {
         if (!near.isEmpty()) faces(teams ? "My team and friends" : "Friends", Ui.label(this, String.valueOf(near.size()), 13, Ui.MUTED, false), near, gone, 200, 0, 12);
         if (!far.isEmpty() || every && open.hidden > 0) faces(near.isEmpty() ? "Everyone" : "Others", Ui.label(this, "Longest first", 13, Ui.MUTED, false), far, gone, all ? 200 : 12, every ? open.hidden : 0, 16);
         if (!rest.isEmpty() || every && open.hiddenRest > 0) faces("On a break", Ui.label(this, CircleClient.members(rest.size() + (every ? open.hiddenRest : 0)).replace("members", "people").replace("member", "person"), 13, Ui.MUTED, false), rest, gone, all ? 200 : 8, every ? open.hiddenRest : 0, 16);
-        if (box.getChildCount() == 1) box.addView(CircleKit.words(this, "Nobody is studying here now", "Be the first. The others see it."), Ui.wide(this, 16));
+        if (box.getChildCount() == 1) CircleKit.empty(this, box, Glyph.TIMER, Looks.STUDY, "Nobody is studying here now", "Be the first. The others see it.", 16);
         if (CircleLive.now(this) == CircleLive.NONE && !StudyStore.running(this)) box.addView(Kit.answer(this, true, -1, "Start studying", v -> study()), Ui.wide(this, 16));
     }
 
@@ -314,7 +406,7 @@ public class CircleMoreActivity extends CircleScreen {
             planned = true;
             room(r, false);
         }
-        if (list.isEmpty()) box.addView(CircleKit.words(this, "No room is open", "A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time."), Ui.wide(this, 8));
+        if (list.isEmpty()) CircleKit.empty(this, box, Glyph.TIMER, Looks.EXERCISE, "No room is open", "A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.", 8);
         box.addView(Kit.answer(this, list.isEmpty(), -1, "Open a room", v -> newRoom()), Ui.wide(this, 16));
         CircleKit.foot(this, box, "There is no talking and no chat in a room.");
     }
@@ -333,7 +425,7 @@ public class CircleMoreActivity extends CircleScreen {
         h.setGravity(Gravity.TOP);
         LinearLayout w = Kit.column(this);
         w.addView(CircleKit.own(this, CircleClient.str(r, "name"), now ? 22 : 18, Ui.INK, false), plain());
-        w.addView(CircleKit.quiet(this, now ? Lang.tr(here == 1 ? "1 person is in it" : here + " people are in it") : when(r)), Ui.wide(this, 2));
+        w.addView(CircleKit.quiet(this, now ? Lang.tr(here == 0 ? "Nobody yet" : here == 1 ? "1 person is in it" : here + " people are in it") : when(r)), Ui.wide(this, 2));
         h.addView(w, Kit.grow());
         h.addView(CircleKit.small(this, in ? "My timer" : now ? "Join" : me ? "I cannot come" : "I am coming", now, v -> {
             if (in) go("timer");
@@ -376,13 +468,52 @@ public class CircleMoreActivity extends CircleScreen {
         return each + ", " + Lang.tr(t.rounds == 1 ? "1 round" : t.rounds + " rounds");
     }
 
+    /** Name, time and length of a room in one sheet. */
     private void newRoom() {
-        CircleKit.type(this, "Open a room", null, "Name of the room", Lang.tr("Silent hall"), 40, false, "Continue", name -> {
-            if (name.isEmpty()) return;
-            new DBuilder(this).setTitle("When?").setItems(new String[]{"Now", "Once, at a time I choose", "Every day", "Every week on this day"}, (d, w) -> {
-                if (w == 0) kind(name, 0, 0);
-                else pickTime((start) -> kind(name, w == 1 ? 0 : w == 2 ? 1 : 7, start));
-            }).setNegativeButton("Cancel", null).show();
+        final int[][] kinds = {{50, 10, 2}, {50, 10, 4}, {25, 5, 4}, {90, 15, 2}, {45, 0, 1}};
+        final int[] at = {0, 0, 0};   // when, how long, and in how many minutes it begins
+        LinearLayout in = CircleKit.sheet(this);
+        final EditText name = CircleKit.field(this, "Name of the room", Lang.tr("Silent hall"), 40, false);
+        in.addView(name, Ui.wide(this, 4));
+        final LinearLayout more = Kit.column(this);
+        in.addView(more, Ui.wide(this, 8));
+        final Runnable[] draw = new Runnable[1];
+        draw[0] = () -> {
+            more.removeAllViews();
+            more.addView(CircleKit.head(this, "When?", null), Ui.wide(this, 8));
+            String[] w = {"Now", "Once", "Every day", "Every week on this day"};
+            more.addView(CircleKit.wrapped(this, w, i -> i == at[0], i -> {
+                if (i == 0) {
+                    at[0] = 0;
+                    draw[0].run();
+                } else pickTime(start -> {
+                    at[0] = i;
+                    at[2] = start;
+                    draw[0].run();
+                });
+            }), Ui.wide(this, 6));
+            if (at[0] > 0) more.addView(CircleKit.quiet(this, Lang.tr("Begins at") + " " + CircleLive.clock(this, System.currentTimeMillis() + at[2] * 60000L)), Ui.wide(this, 6));
+            more.addView(CircleKit.head(this, "How long?", null), Ui.wide(this, 16));
+            LinearLayout l = Kit.column(this);
+            for (int i = 0; i < kinds.length; i++) {
+                final int k = i;
+                LiveTimer t = new LiveTimer(0, kinds[i][0], kinds[i][1], kinds[i][2]);
+                Kit.Dot dot = new Kit.Dot(this);
+                dot.set(i == at[1]);
+                CircleKit.tap(this, l, dot, Lang.tr(CircleRules.span((int) ((t.end() - t.start) / 60000))), rounds(t), null, () -> {
+                    at[1] = k;
+                    draw[0].run();
+                }).setSelected(i == at[1]);
+            }
+            more.addView(l, plain());
+        };
+        draw[0].run();
+        TextView wrong = CircleKit.wrong(this, in);
+        CircleKit.stay(new DBuilder(this).setTitle("Open a room").setView(in).setNegativeButton("Cancel", null).setPositiveButton("Open the room", null).show(), wrong, () -> {
+            String n = name.getText().toString().trim();
+            if (n.isEmpty()) return "Type a name for the room.";
+            make(n, at[0] == 2 ? 1 : at[0] == 3 ? 7 : 0, at[0] == 0 ? 0 : at[2], kinds[at[1]]);
+            return null;
         });
     }
 
@@ -394,13 +525,6 @@ public class CircleMoreActivity extends CircleScreen {
             if (!t.isAfter(n)) t = t.plusDays(1);
             then.accept(LiveTimer.minutesLeft(t.toInstant().toEpochMilli(), System.currentTimeMillis()));
         }, n.plusHours(1).getHour(), 0, android.text.format.DateFormat.is24HourFormat(this)).show();
-    }
-
-    private void kind(String name, int every, int startIn) {
-        final int[][] kinds = {{50, 10, 2}, {50, 10, 4}, {25, 5, 4}, {90, 15, 2}, {45, 0, 1}};
-        String[] names = new String[kinds.length];
-        for (int i = 0; i < kinds.length; i++) names[i] = rounds(new LiveTimer(0, kinds[i][0], kinds[i][1], kinds[i][2]));
-        new DBuilder(this).setTitle("How long?").setItems(names, (d, w) -> make(name, every, startIn, kinds[w])).setNegativeButton("Cancel", null).show();
     }
 
     private void make(String name, int every, int startIn, int[] k) {
@@ -423,7 +547,7 @@ public class CircleMoreActivity extends CircleScreen {
 
     private void common() {
         if (!data.yes("share")) {
-            box.addView(CircleKit.words(this, "See when the others study", "The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours."), Ui.wide(this, 8));
+            CircleKit.empty(this, box, Glyph.CALENDAR, Looks.OWN, "See when the others study", "The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.", 8);
             box.addView(Kit.answer(this, true, -1, "Share my study hours", v -> change(() -> read(this::later), "share", "score", open.data.yes("shareScore"), "hours", open.data.yes("shareHours"), "paused", open.data.yes("paused"), "plan", true)), Ui.wide(this, 16));
             return;
         }
@@ -522,10 +646,14 @@ public class CircleMoreActivity extends CircleScreen {
         fact(r, p.run > 0 ? String.valueOf(p.run) : "\u2013", "days in a row");
         fact(r, first >= 0 ? CircleKit.clock(this, first).replaceAll("[^0-9:]", "") : "\u2013", "usual start");
         f.addView(r, plain());
-        if (mentor || p.mentor || open == null || open.mentor) return;
+        if (mentor || p.mentor || open == null || open.mentor) {
+            control();
+            return;
+        }
         boolean duel = p.study >= 0 && open.data.yes("shareHours");
         if (duel) box.addView(Kit.answer(this, true, -1, Lang.tr("Challenge") + " " + p.name, v -> CircleKit.sure(this, "Who studies more hours this week?", "Both see the hours of the other. It begins when the other accepts, and ends on Sunday.", "Ask", () -> change(() -> say("Sent. It begins when the other accepts."), "challenge", "kind", "duel", "person", p.id))), Ui.wide(this, 16));
         box.addView(Kit.answer(this, false, -1, "Ask to study together", v -> word(p, "together", "It is asked. Open a room so that you can meet.")), Ui.wide(this, 8));
+        control();
     }
 
     private void fact(LinearLayout into, String v, String t) {
@@ -618,34 +746,28 @@ public class CircleMoreActivity extends CircleScreen {
         if (!sent.contains("nudge")) box.addView(Kit.link(this, "Nudge", x -> word(p, "nudge", "Sent")), Ui.wide(this, 4));
     }
 
-    /** What can be done about another person. */
     private void about() {
         final CircleClient.Person p = open == null ? null : open.find(who);
-        if (p == null) return;
-        List<String> names = new ArrayList<>();
-        List<Runnable> acts = new ArrayList<>();
-        names.add(p.star ? "Not a friend any more" : "Mark as a friend");
-        acts.add(() -> ask(r -> p.star = !p.star, "star", "person", p.id, "on", !p.star));
-        List<Map<String, Object>> teams = maps(open.data, "teams");
-        if (open.boss && !p.mentor && !teams.isEmpty()) {
-            names.add("Move to another team");
-            acts.add(() -> {
-                String[] t = new String[teams.size()];
-                for (int i = 0; i < t.length; i++) t[i] = CircleClient.str(teams.get(i), "name");
-                new DBuilder(this).setTitle("Which team?").setItems(t, (d, w) -> change(() -> read(this::load), "teams", "person", p.id, "team", CircleClient.str(teams.get(w), "id"))).setNegativeButton("Cancel", null).show();
-            });
-        }
-        if (open.owner) {
-            names.add(p.mentor ? "Not a mentor any more" : "Make a mentor");
-            acts.add(() -> change(() -> read(this::load), "mentorset", "person", p.id, "on", !p.mentor));
-            names.add("Remove from the group");
-            acts.add(() -> CircleKit.sure(this, "Remove this person?", "They cannot join this group again, even with a new code.", "Remove", () -> change(this::finish, "remove", "person", p.id)));
-        }
-        names.add("Block");
-        acts.add(() -> CircleKit.sure(this, "Block this person?", "You will not see each other in any group. They are not told.", "Block", () -> change(this::finish, "block", "person", p.id)));
-        names.add("Report");
-        acts.add(() -> report(this, p));
-        new DBuilder(this).setItems(names.toArray(new String[0]), (d, w) -> acts.get(w).run()).setNegativeButton("Cancel", null).show();
+        if (p != null) personMenu(p, this::looked);
+    }
+
+    /** After a change: the group is read again; the page closes when the person is not in it any more. */
+    private void looked() {
+        read(() -> {
+            if (open.find(who) == null) finish();
+            else load();
+        });
+    }
+
+    /** For the owner: what can be changed about this person, in plain sight at the foot of the page. */
+    private void control() {
+        final CircleClient.Person p = open == null || !open.owner ? null : open.find(who);
+        if (p == null || p.me) return;
+        CircleKit.section(this, box, "Manage this person", null, 24);
+        LinearLayout l = CircleKit.list(this, box, 8);
+        CircleKit.tap(this, l, Glyph.STAR, Looks.OWN, p.mentor ? "Not a mentor any more" : "Make a mentor", p.mentor ? "Joins the ranking like everyone else" : "Guides the others and is in no ranking", () -> change(this::looked, "mentorset", "person", p.id, "on", !p.mentor));
+        CircleKit.tap(this, l, Glyph.CROWN, Looks.AFFAIRS, "Make the owner", "You hand the group over and stay in it", () -> makeOwner(p, this::looked));
+        CircleKit.danger(this, l, Glyph.TRASH, "Remove from the group", null, () -> removePerson(p, this::looked));
     }
 
     static void report(CircleScreen a, CircleClient.Person p) {
@@ -661,7 +783,7 @@ public class CircleMoreActivity extends CircleScreen {
     private void result() {
         String span = CircleKit.date(data.str("from"), "d MMM") + " \u2013 " + CircleKit.date(data.str("to"), "d MMM");
         if (!data.yes("any")) {
-            box.addView(CircleKit.words(this, "Nothing to show yet", "The result of a week is here from Monday on."), Ui.wide(this, 16));
+            CircleKit.empty(this, box, Glyph.CHART, Looks.STUDY, "Nothing to show yet", "The result of a week is here from Monday on.", 16);
             return;
         }
         int rank = data.num("rank"), of = data.num("of"), total = CircleRules.hours(data.num("total")), goal = data.num("goal") / 60, study = data.num("study");
@@ -845,7 +967,7 @@ public class CircleMoreActivity extends CircleScreen {
         List<Map<String, Object>> list = maps(data, "notices");
         int of = data.num("of");
         if (boss) box.addView(Kit.answer(this, true, -1, "Write a notice", v -> write()), Ui.wide(this, 8));
-        if (list.isEmpty()) box.addView(CircleKit.words(this, "No notices yet", "A mentor can tell everyone something here, or ask for a vote."), Ui.wide(this, 16));
+        if (list.isEmpty()) CircleKit.empty(this, box, Glyph.BELL, Looks.MEAL, "No notices yet", "A mentor can tell everyone something here, or ask for a vote.", 16);
         for (final Map<String, Object> n : list) {
             final String nid = CircleClient.str(n, "id");
             LinearLayout c = CircleKit.card(this, box, 16);
@@ -903,6 +1025,9 @@ public class CircleMoreActivity extends CircleScreen {
         }
     }
 
+    /** What was typed stays until it is sent, also when the server could not be reached. */
+    private String[] draft = {"", "", ""};
+
     private void write() {
         LinearLayout in = CircleKit.sheet(this);
         final EditText title = CircleKit.field(this, "In one line", "", 90, false), body = CircleKit.lines(this, "More about it, if needed", 600, 2), options = CircleKit.lines(this, "For a vote: one answer on each line", 250, 2);
@@ -911,11 +1036,23 @@ public class CircleMoreActivity extends CircleScreen {
         in.addView(options, Ui.wide(this, 10));
         final android.widget.Switch pin = Ui.toggle(this, "Keep on top", false, null);
         in.addView(pin, Ui.wide(this, 6));
-        new DBuilder(this).setTitle("Write a notice").setView(in).setNegativeButton("Cancel", null).setPositiveButton("Send", (d, w) -> {
+        title.setText(draft[0]);
+        body.setText(draft[1]);
+        options.setText(draft[2]);
+        TextView wrong = CircleKit.wrong(this, in);
+        CircleKit.stay(new DBuilder(this).setTitle("Write a notice").setView(in).setNegativeButton("Cancel", null).setPositiveButton("Send", null).show(), wrong, () -> {
+            draft = new String[]{title.getText().toString().trim(), body.getText().toString().trim(), options.getText().toString().trim()};
+            if (draft[0].isEmpty()) return "Write the first line.";
             List<String> o = new ArrayList<>();
-            for (String s : options.getText().toString().split("\n")) if (!s.trim().isEmpty()) o.add(s.trim());
-            ask(r -> later(), "notice", "title", title.getText().toString().trim(), "body", body.getText().toString().trim(), "options", o, "pinned", pin.isChecked());
-        }).show();
+            for (String s : draft[2].split("\n")) if (!s.trim().isEmpty()) o.add(s.trim());
+            if (o.size() == 1) return "A vote needs two answers or more.";
+            ask(r -> {
+                draft = new String[]{"", "", ""};
+                later();
+            }, "notice", "title", draft[0], "body", draft[1], "options", o, "pinned", pin.isChecked());
+            return null;
+        });
+        CircleKit.keyboard(title);
     }
 
     // ------------------------------------------------------------------ who can join
@@ -940,17 +1077,7 @@ public class CircleMoreActivity extends CircleScreen {
                 draw();
             }), plain());
         }
-        if (open.owner) {
-            LinearLayout c = CircleKit.card(this, box, asks.isEmpty() ? 8 : 16);
-            c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), Ui.dp(this, 8));
-            c.addView(CircleKit.head(this, "Rules", null), plain());
-            LinearLayout l = Kit.column(this);
-            c.addView(l, plain());
-            CircleKit.toggle(this, l, "Ask me first", "A mentor or you accept each new person", open.data.yes("ask"), on -> change(null, "rules", "ask", on));
-            CircleKit.toggle(this, l, "Members may invite", "They see the code and can share it", open.data.yes("invite"), on -> change(null, "rules", "invite", on));
-            CircleKit.item(this, l, null, Lang.tr("Size limit"), Lang.tr(open.people.size() + open.mentors.size() + " people now, mentors too"), CircleKit.small(this, String.valueOf(open.data.num("size")), v -> size()));
-        }
-        LinearLayout c = CircleKit.card(this, box, 16);
+        LinearLayout c = CircleKit.card(this, box, asks.isEmpty() ? 8 : 16);
         c.addView(CircleKit.head(this, "Code", null), plain());
         final String code = open.data.str("code");
         String until = open.data.str("until");
@@ -967,6 +1094,13 @@ public class CircleMoreActivity extends CircleScreen {
         c.addView(r, Ui.wide(this, 6));
         c.addView(Kit.answer(this, true, Glyph.SHARE, "Share", v -> CircleActivity.send(this, code)), Ui.wide(this, 14));
         CircleKit.foot(this, box, "A new code stops the old one and its links. People you removed cannot come back with it.");
+        if (open.owner) {
+            CircleKit.section(this, box, "Rules", null, 24);
+            LinearLayout l = CircleKit.list(this, box, 8);
+            CircleKit.toggle(this, l, "Ask me first", "A mentor or you accept each new person", open.data.yes("ask"), on -> change(this::reread, this::draw, "rules", "ask", on));
+            CircleKit.toggle(this, l, "Members may invite", "They see the code and can share it", open.data.yes("invite"), on -> change(this::reread, this::draw, "rules", "invite", on));
+            CircleKit.item(this, l, null, Lang.tr("Size limit"), Lang.tr(open.people.size() + open.mentors.size() + " people now, mentors too"), CircleKit.small(this, String.valueOf(open.data.num("size")), v -> size()));
+        }
     }
 
     private void size() {
@@ -981,10 +1115,8 @@ public class CircleMoreActivity extends CircleScreen {
     private void mine() {
         box.removeAllViews();
         String see = open.data.str("see");
-        LinearLayout a = CircleKit.card(this, box, 8);
-        a.setPadding(a.getPaddingLeft(), a.getPaddingTop(), a.getPaddingRight(), Ui.dp(this, 8));
-        a.addView(CircleKit.head(this, "Who sees me studying", null), plain());
-        LinearLayout l = Kit.column(this);
+        CircleKit.section(this, box, "Who sees me studying", null, 8);
+        LinearLayout a = CircleKit.list(this, box, 8), l = Kit.column(this);
         a.addView(l, plain());
         CircleKit.choice(this, l, "My team and friends", "Best for a big group. Friends are the people you marked.", see.equals("team"), () -> see("team"));
         CircleKit.choice(this, l, "Everyone", "All members of this group", see.equals("all"), () -> see("all"));
@@ -992,19 +1124,16 @@ public class CircleMoreActivity extends CircleScreen {
         if (!open.data.yes("shareLive")) a.addView(Ui.label(this, "Studying now is switched off for this group under What I share.", 13, Ui.AMBER, false), Ui.wide(this, 4));
 
         final int level = CircleAlerts.level(this, id);
-        LinearLayout b = CircleKit.card(this, box, 16);
-        b.setPadding(b.getPaddingLeft(), b.getPaddingTop(), b.getPaddingRight(), Ui.dp(this, 8));
-        b.addView(CircleKit.head(this, "Alerts", null), plain());
-        LinearLayout m = Kit.column(this);
-        b.addView(m, plain());
+        CircleKit.section(this, box, "Alerts", null, 24);
+        LinearLayout m = CircleKit.list(this, box, 8);
         CircleKit.choice(this, m, "Important only", "Notices, tasks, notes and rooms I joined", level == CircleAlerts.IMPORTANT, () -> level(CircleAlerts.IMPORTANT));
         CircleKit.choice(this, m, "Everything", "Also cheers and challenges", level == CircleAlerts.ALL, () -> level(CircleAlerts.ALL));
         CircleKit.choice(this, m, "Nothing", "I look in the app myself", level == CircleAlerts.NONE, () -> level(CircleAlerts.NONE));
 
-        LinearLayout c = CircleKit.card(this, box, 16);
-        c.setPadding(c.getPaddingLeft(), Ui.dp(this, 4), c.getPaddingRight(), Ui.dp(this, 4));
-        CircleKit.toggle(this, c, "One summary a day", "At 9 in the evening, for everything else. For all your groups.", CircleAlerts.summary(this), on -> CircleAlerts.setSummary(this, on));
-        CircleKit.toggle(this, c, "Quiet while I study", "Everything waits until the slot ends. For all your groups.", CircleAlerts.quiet(this), on -> CircleAlerts.setQuiet(this, on));
+        CircleKit.section(this, box, "For all your groups", null, 24);
+        LinearLayout c = CircleKit.list(this, box, 8);
+        CircleKit.toggle(this, c, "One summary a day", "At 9 in the evening, for everything else", CircleAlerts.summary(this), on -> CircleAlerts.setSummary(this, on));
+        CircleKit.toggle(this, c, "Quiet while I study", "Everything waits until the slot ends", CircleAlerts.quiet(this), on -> CircleAlerts.setQuiet(this, on));
         box.addView(Kit.answer(this, false, -1, "What I share", v -> go("share")), Ui.wide(this, 16));
     }
 
@@ -1023,50 +1152,43 @@ public class CircleMoreActivity extends CircleScreen {
     private void share() {
         box.removeAllViews();
         final boolean score = open.data.yes("shareScore"), hours = open.data.yes("shareHours"), paused = open.data.yes("paused"), live = open.data.yes("shareLive"), plan = open.data.yes("sharePlan"), slots = open.data.yes("shareSlots");
-        LinearLayout c = CircleKit.card(this, box, 8);
-        c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), Ui.dp(this, 8));
-        c.addView(CircleKit.head(this, "With everyone here", null), plain());
-        LinearLayout l = Kit.column(this);
-        c.addView(l, plain());
-        CircleKit.toggle(this, l, "Daily score", "Used for the ranking, with plan and focus", score, on -> set("score", on, "hours", hours, "paused", paused));
-        CircleKit.toggle(this, l, "Study hours", "Counts towards our goal", hours, on -> set("score", score, "hours", on, "paused", paused));
+        CircleKit.section(this, box, "With everyone here", null, 8);
+        LinearLayout l = CircleKit.list(this, box, 8);
+        CircleKit.toggle(this, l, "Daily score", "Used for the ranking, with plan and focus", score, on -> set("score", on));
+        CircleKit.toggle(this, l, "Study hours", "Counts towards our goal", hours, on -> set("hours", on));
         CircleKit.toggle(this, l, "Studying now", "Shows you in the ring while you study live", live, on -> {
             if (!on && CircleLive.now(this) != CircleLive.NONE && others() == 0) CircleLive.finish(this);
-            set("score", score, "hours", hours, "paused", paused, "live", on);
+            set("live", on);
         });
-        CircleKit.toggle(this, l, "When I study", "Only the hours, to find a common time, and when your day begins", plan, on -> set("score", score, "hours", hours, "paused", paused, "plan", on));
-        LinearLayout m = CircleKit.card(this, box, 16);
-        m.setPadding(m.getPaddingLeft(), m.getPaddingTop(), m.getPaddingRight(), Ui.dp(this, 8));
+        CircleKit.toggle(this, l, "When I study", "Only the hours, to find a common time, and when your day begins", plan, on -> set("plan", on));
         String name = open.mentors.size() == 1 ? open.mentors.get(0).name : "";
-        m.addView(CircleKit.own(this, name.isEmpty() ? Lang.tr("With the mentors only") : Lang.tr("Only with") + " " + name, 16, Ui.INK, true), plain());
-        LinearLayout n = Kit.column(this);
-        m.addView(n, plain());
-        CircleKit.toggle(this, n, "Which slots I kept", "The times of your study slots, so that a mentor can help", slots, on -> set("score", score, "hours", hours, "paused", paused, "slots", on));
+        CircleKit.section(this, box, name.isEmpty() ? Lang.tr("With the mentors only") : Lang.tr("Only with") + " " + name, null, 24);
+        LinearLayout n = CircleKit.list(this, box, 8);
+        CircleKit.toggle(this, n, "Which slots I kept", "The times of your study slots, so that a mentor can help", slots, on -> set("slots", on));
         if (live) {
-            LinearLayout self = CircleKit.card(this, box, 16);
-            self.setPadding(self.getPaddingLeft(), Ui.dp(this, 4), self.getPaddingRight(), Ui.dp(this, 4));
+            LinearLayout self = CircleKit.list(this, box, 12);
             CircleKit.toggle(this, self, "Start live study by itself", "When you tap Start now on a study slot, until the slot ends. For all your groups.", CircleLive.auto(this), on -> {
                 CircleLive.setAuto(this, on);
                 if (on) askNotifications();
             });
         }
         box.addView(CircleKit.words(this, "Never shared", "What your slots are called, your notes, apps, messages, location, email or phone number."), Ui.wide(this, 16));
-        box.addView(Kit.answer(this, false, -1, paused ? "Share again today" : "Pause sharing for today", v -> set("score", score, "hours", hours, "paused", !paused)), Ui.wide(this, 16));
-        TextView leave = Ui.label(this, "Leave the group", 16, Ui.RED, true);
-        leave.setGravity(Gravity.CENTER);
-        leave.setMinHeight(Ui.dp(this, 56));
-        leave.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 28, Ui.RIPPLE));
-        leave.setOnClickListener(v -> CircleKit.sure(this, "Leave this group?", "Its people stop seeing your name and numbers at once. You can join again with the code.", "Leave", () -> change(() -> {
-            SEEN.remove(id);
-            startActivity(new android.content.Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, "circle").addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP));
-            finish();
-        }, "leave")));
-        box.addView(leave, Ui.wide(this, 4));
+        box.addView(Kit.answer(this, false, -1, paused ? "Share again today" : "Pause sharing for today", v -> set("paused", !paused)), Ui.wide(this, 16));
     }
 
-    private void set(Object... fields) {
-        change(() -> read(this::share), "share", fields);
+    /** Changes one thing. The rest is sent as it is now, also when two switches are moved one right after the other. */
+    private void set(String key, boolean on) {
+        open.data.data.put(key.equals("paused") ? "paused" : "share" + Character.toUpperCase(key.charAt(0)) + key.substring(1), on);
+        final int turn = ++moved;
+        List<Object> f = new ArrayList<>(java.util.Arrays.asList("score", open.data.yes("shareScore"), "hours", open.data.yes("shareHours"), "paused", open.data.yes("paused")));
+        if (!key.equals("score") && !key.equals("hours") && !key.equals("paused")) f.addAll(java.util.Arrays.asList(key, on));
+        Runnable again = () -> {
+            if (turn == moved) read(this::share);
+        };
+        change(again, again, "share", f.toArray());
     }
+
+    private int moved;
 
     /** How many other circles may see that I study. */
     private int others() {

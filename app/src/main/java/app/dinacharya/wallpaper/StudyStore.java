@@ -32,6 +32,14 @@ final class StudyStore {
         remindLater(c, d);
     }
 
+    /** Changes what is saved now. A page never saves the copy it was drawn from: the timer, a reminder or another page may have changed it since. */
+    static synchronized StudyData edit(Context c, java.util.function.Consumer<StudyData> change) {
+        StudyData d = load(c);
+        change.accept(d);
+        save(c, d);
+        return d;
+    }
+
     static long today() {
         return LocalDate.now(Store.zone()).toEpochDay();
     }
@@ -42,7 +50,7 @@ final class StudyStore {
 
     // ------------------------------------------------------------------ the timer
 
-    static void start(Context c, String subject, int minutes) {
+    static synchronized void start(Context c, String subject, int minutes) {
         StudyData d = load(c);
         long now = System.currentTimeMillis();
         if (d.running != null) d.finish(now, today());
@@ -52,7 +60,7 @@ final class StudyStore {
         follow(c, d);
     }
 
-    static void pause(Context c, boolean on) {
+    static synchronized void pause(Context c, boolean on) {
         StudyData d = load(c);
         if (d.running == null || on == d.paused()) return;
         if (on) d.pause(System.currentTimeMillis());
@@ -63,7 +71,7 @@ final class StudyStore {
     }
 
     /** Ends the run and counts its minutes; returns them. */
-    static int finish(Context c) {
+    static synchronized int finish(Context c) {
         StudyData d = load(c);
         if (d.running == null) return 0;
         long now = System.currentTimeMillis(), last = d.endsAt() > 0 && d.endsAt() < now ? d.endsAt() : now;   // a run that ended last night counts for last night

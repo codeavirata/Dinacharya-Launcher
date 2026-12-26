@@ -185,6 +185,29 @@ export async function goAway(x, person, id) {
   await db.prepare('DELETE FROM asks WHERE circle NOT IN (SELECT id FROM circles)').run();
   await db.prepare('DELETE FROM circle_more WHERE circle NOT IN (SELECT id FROM circles)').run();
 }
+/** Deletes a circle with everything in it, for everyone. One statement for each table, however many people are in it. */
+export async function disband(x, id) {
+  const { db } = x;
+  await db.prepare('DELETE FROM task_people WHERE task IN (SELECT id FROM tasks WHERE circle = ?1)').bind(id).run();
+  await db.prepare('DELETE FROM notice_seen WHERE notice IN (SELECT id FROM notices WHERE circle = ?1)').bind(id).run();
+  await db.prepare('DELETE FROM room_people WHERE room IN (SELECT id FROM rooms WHERE circle = ?1)').bind(id).run();
+  await db.prepare('DELETE FROM challenge_people WHERE challenge IN (SELECT id FROM challenges WHERE circle = ?1 OR other = ?1)').bind(id).run();
+  await db.prepare('DELETE FROM together WHERE circle = ?1 OR circle IN (SELECT id FROM rooms WHERE circle = ?1)').bind(id).run();
+  await db.prepare('DELETE FROM challenges WHERE circle = ?1 OR other = ?1').bind(id).run();
+  await db.prepare('DELETE FROM tasks WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM notices WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM rooms WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM words WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM teams WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM asks WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM boards WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM live_share WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM member_more WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM removed WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM circle_more WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM members WHERE circle = ?1').bind(id).run();
+  await db.prepare('DELETE FROM circles WHERE id = ?1').bind(id).run();
+}
 /** The rest of a person, when the account is deleted. */
 export async function forgetAll(x, person) {
   const { db } = x;

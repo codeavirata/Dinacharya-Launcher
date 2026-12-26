@@ -69,7 +69,7 @@ Puedes volver a tu pantalla de inicio anterior en cualquier momento.
 
 WHAT'S NEW
 • Herramientas de estudio: temporizador por materia, cuenta atrás del examen, temario, repaso y simulacros
-• Círculo ahora es Grupos de estudio, con un diseño más simple
+• Grupos de estudio: estudia con amigos, mira quién estudia ahora y la clasificación semanal
 • Modo discípulo y modo monje gratis, y puedes bloquear 3 apps
 • Rutina: alarma y concentración claras en cada bloque, y una línea roja con la hora
 • Dos estilos: Planificador y Simple
