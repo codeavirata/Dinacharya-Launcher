@@ -46,11 +46,11 @@ bring() { up 300; up 300; up 300; }
 stop() { adb shell am force-stop $P; sleep 1; }
 pick() { dump; o=$(python3 tt/ui.py "$1" last) && adb shell input tap $o || say "no $1"; sleep ${2:-3}; }
 fresh "$L$S"; sign; adb shell "date 112712002026.00"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; tab $G; shot g1 0; up 700; shot g2 0
-fresh "$L"; st syllabus; tapon "Add a subject" 3; adb shell input text "Geography"; sleep 1; adb shell input keyevent 66; sleep 3; for w in Climate Rivers Soils; do adb shell input text $w; adb shell input keyevent 66; done; tapon "Add 3 topics" 3
-tapon "Add a topic" 2; for i in $(seq 1 25); do adb shell input text "Topic%s$i"; adb shell input keyevent 66; done; sleep 3; adb shell cat $D/shared_prefs/dinacharya.xml > z.xml; say "topics saved: $(grep -oE 'Topic [0-9]+' z.xml | sort -u | wc -l) of 25, $(grep -oE 'Climate|Rivers|Soils' z.xml | sort -u | wc -l) of 3"
-adb shell input keyevent 4; sleep 1; adb shell input swipe 540 700 540 1900 200; adb shell input swipe 540 700 540 1900 200; adb shell input swipe 540 700 540 1900 200; sleep 1; shot n_all 0
-fresh "$L$S"; sign; co $CD 5 2; up 600; dump; adb shell input tap 937 $(python3 tt/ui.py "Kabir" | cut -d' ' -f2); sleep 2; shot o_menu 0; tapon "Make a mentor" 5; shot o_role 0
-stop; co $CD 5 2; up 600; dump; adb shell input tap 937 $(python3 tt/ui.py "Nisha" | cut -d' ' -f2); sleep 2; tapon "Mark as a friend" 5; shot o_role2 0
-bad "owner"; grep -oE "circle/[a-z]+ [0-9]+" /tmp/circled.log | sort | uniq -c | sed 's/^/@@NOTE did /'; grep -vE " 200 *$" /tmp/circled.log | sort | uniq -c | sort -rn | head -15 | sed 's/^/@@NOTE srv /'
-put language '<string name="lang">ta</string>'; stop; tab $G; shot ta_g 0; co $CA 5 2; shot ta_grp 0; fresh "$L$S"; sign; put language '<string name="lang">ar</string>'; stop; tab $G; shot ar_g 0; bad "lang"
+fresh "$L"; st syllabus; tapon "Add a subject" 3; adb shell input text "Geography"; sleep 1; adb shell input keyevent 66; sleep 3; for w in Climate Rivers Soils; do adb shell input text $w; adb shell input keyevent 66; done; sleep 1; shot m1 0; tapon "Add 3 topics" 4; shot m2 0; say "$(top)"; dump; grep -o 'EditText[^>]*' u.xml | cut -c1-200 | sed 's/^/@@NOTE e /'
+o=$(python3 - <<'Q'
+import re
+x=open('u.xml',encoding='utf8').read(); m=re.search(r'<node [^>]*EditText[^>]*>',x); b=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',m.group(0)).group(1)))) if m else [400,0,400,4000]
+print((b[0]+b[2])//2,(b[1]+b[3])//2)
+Q
+); adb shell input tap $o; sleep 2; for i in $(seq 1 25); do adb shell input text "Topic%s$i"; adb shell input keyevent 66; done; sleep 3; shot m3 0; adb shell cat $D/shared_prefs/dinacharya.xml > z.xml; say "topics saved: $(grep -oE 'Topic [0-9]+' z.xml | sort -u | wc -l) of 25, $(grep -oE 'Climate|Rivers|Soils' z.xml | sort -u | wc -l) of 3"; bad "syllabus"
 exit 0
