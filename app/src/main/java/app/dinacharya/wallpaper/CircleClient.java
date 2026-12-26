@@ -213,7 +213,7 @@ public final class CircleClient {
 
     /** The server still says circle, as in the versions of the app before 139; here it is a study group. */
     static String groups(String s) {
-        return s.replace("Circle account", "group account").replace("to Circle again", "to study groups again").replaceAll("\\bCircle (is|does|works)\\b", "This $1")
+        return s.replace("Circle is not open yet", "Study groups are not open yet").replace("Circle does not know", "The server does not know").replace("sign in to Circle again", "sign in again")
                 .replaceAll("\\bcircles\\b", "groups").replaceAll("\\bcircle\\b", "group");
     }
 

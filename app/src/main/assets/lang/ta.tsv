@@ -31,7 +31,7 @@ It will take more time	இன்னும் நேரம் ஆகும்
 Remind me again after how long?	எவ்வளவு நேரம் கழித்து மீண்டும் நினைவூட்டவா?
 or type minutes	அல்லது நிமிடங்களை உள்ளிடுங்கள்
 {1} min	{1} நிமிடம்
-Remind me	நினைவூட்டு
+Remind me	எனக்கு நினைவூட்டு
 Pick between 1 and 360 minutes	1 முதல் 360 நிமிடங்களுக்குள் தேர்ந்தெடுங்கள்
 I will ask again at {1}	{1} மணிக்கு மீண்டும் கேட்கப்படும்
 Going to sleep at {1}	உறங்கும் நேரம்: {1}
@@ -3071,47 +3071,45 @@ Orange	ஆரஞ்சு
 Slate	சிலேட்
 Navy	கருநீலம்
 Colours the buttons and the tabs of the app.	ஆப்ஸின் பொத்தான்கள், தாவல்களின் நிறத்தை மாற்றும்.
-Circle	வட்டம்
 Study with people you know	தெரிந்தவர்களுடன் படியுங்கள்
-A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	வட்டம் என்பது உங்களுக்குத் தெரிந்தவர்களின் சிறிய குழு. அனைவரின் தினசரி மதிப்பெண்ணை வைத்து வாரத்தை வரிசைப்படுத்தும், ஒவ்வொரு திங்களும் புதிதாகத் தொடங்கும். குறியீடு இல்லாமல் யாரும் வட்டத்தைக் கண்டுபிடிக்க முடியாது.
 See who used the week best	வாரத்தை யார் சிறப்பாகப் பயன்படுத்தினார் என்று பாருங்கள்
 Everyone is ranked by their daily score, and each Monday starts fresh.	அனைவரும் தினசரி மதிப்பெண்ணால் வரிசைப்படுத்தப்படுவர், ஒவ்வொரு திங்களும் புதிதாகத் தொடங்கும்.
 You choose what others see	மற்றவர்கள் எதைப் பார்க்கலாம் என்பதை நீங்களே முடிவு செய்கிறீர்கள்
 Your name, your daily score and your study hours. You can switch each one off.	உங்கள் பெயர், தினசரி மதிப்பெண், படிப்பு நேரம். ஒவ்வொன்றையும் நிறுத்தலாம்.
 Never shared	ஒருபோதும் பகிரப்படாது
 Your apps, messages, location, email or phone number.	உங்கள் ஆப்ஸ், செய்திகள், இருப்பிடம், மின்னஞ்சல் அல்லது தொலைபேசி எண்.
-Your name in circles	வட்டங்களில் உங்கள் பெயர்
+Your name in groups	குழுக்களில் உங்கள் பெயர்
 Continue with Google	Google மூலம் தொடரவும்
 By continuing you agree to the terms and the privacy policy.	தொடர்வதன் மூலம் விதிமுறைகளையும் தனியுரிமைக் கொள்கையையும் ஏற்கிறீர்கள்.
 Terms	விதிமுறைகள்
 Privacy policy	தனியுரிமைக் கொள்கை
 Type your name first.	முதலில் உங்கள் பெயரை எழுதுங்கள்.
-You are not in a circle yet	நீங்கள் இன்னும் எந்த வட்டத்திலும் இல்லை
-Make one and send its code to your friends, or type the code a friend sent you.	ஒன்றை உருவாக்கி அதன் குறியீட்டை நண்பர்களுக்கு அனுப்புங்கள், அல்லது நண்பர் அனுப்பிய குறியீட்டை எழுதுங்கள்.
-Create a circle	வட்டத்தை உருவாக்கு
+You are not in a group yet	நீங்கள் இன்னும் எந்த குழுவிலும் இல்லை
+Make one and send its code to your friends, or type the code a friend sent you.	ஒரு குழுவை உருவாக்கி அதன் குறியீட்டை நண்பர்களுக்கு அனுப்புங்கள், அல்லது நண்பர் அனுப்பிய குறியீட்டை எழுதுங்கள்.
+Create a group	குழுவை உருவாக்கு
 Join with a code	குறியீட்டால் சேர்
-Your Circle account	உங்கள் வட்டக் கணக்கு
+Your group account	உங்கள் குழுக் கணக்கு
 Sharing is paused for today	இன்றைக்கு பகிர்வு நிறுத்தப்பட்டுள்ளது
 You do not share your score here	இங்கே உங்கள் மதிப்பெண்ணை நீங்கள் பகிர்வதில்லை
 No score yet this week	இந்த வாரம் இன்னும் மதிப்பெண் இல்லை
-Name of the circle	வட்டத்தின் பெயர்
+Name of the group	குழுவின் பெயர்
 A code has 8 letters and numbers	குறியீட்டில் 8 எழுத்துகளும் எண்களும் இருக்கும்
 Sign in first. Then you can join.	முதலில் உள்நுழையுங்கள். பிறகு சேரலாம்.
 Owner	உரிமையாளர்
 People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	இதில் உள்ளவர்கள் உங்கள் பெயர், திட்டம் மற்றும் ஃபோகஸுடன் தினசரி மதிப்பெண், படிப்பு நேரம் ஆகியவற்றைப் பார்ப்பார்கள். இதை எப்போது வேண்டுமானாலும் மாற்றலாம்.
-Join this circle?	இந்த வட்டத்தில் சேரவா?
+Join this group?	இந்த குழுவில் சேரவா?
 Join	சேர்
 Change your name	உங்கள் பெயரை மாற்று
 Blocked people	தடுக்கப்பட்டவர்கள்
-Sign out of Circle	வட்டத்திலிருந்து வெளியேறு
-Sign out of Circle?	வட்டத்திலிருந்து வெளியேறவா?
-You stay in your circles, but this phone sends nothing until you sign in again.	நீங்கள் உங்கள் வட்டங்களில் தொடர்வீர்கள், ஆனால் மீண்டும் உள்நுழையும் வரை இந்த ஃபோன் எதையும் அனுப்பாது.
-Delete my Circle account	என் வட்டக் கணக்கை நீக்கு
-Delete your Circle account?	உங்கள் வட்டக் கணக்கை நீக்கவா?
-You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	நீங்கள் எல்லா வட்டங்களிலிருந்தும் விலகுவீர்கள், உங்கள் பெயரும் எல்லா எண்களும் சர்வரிலிருந்து நீக்கப்படும். இதை மீட்க முடியாது. இந்த ஃபோனில் உள்ள உங்கள் வழக்கம் அப்படியே இருக்கும்.
-Your Circle account is deleted	உங்கள் வட்டக் கணக்கு நீக்கப்பட்டது
+Sign out of study groups	குழுவிலிருந்து வெளியேறு
+Sign out of study groups?	குழுவிலிருந்து வெளியேறவா?
+You stay in your groups, but this phone sends nothing until you sign in again.	நீங்கள் உங்கள் குழுக்களில் தொடர்வீர்கள், ஆனால் மீண்டும் உள்நுழையும் வரை இந்த ஃபோன் எதையும் அனுப்பாது.
+Delete my group account	என் குழுக் கணக்கை நீக்கு
+Delete your group account?	உங்கள் குழுக் கணக்கை நீக்கவா?
+You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	நீங்கள் எல்லா குழுக்களிலிருந்தும் விலகுவீர்கள், உங்கள் பெயரும் எல்லா எண்களும் சர்வரிலிருந்து நீக்கப்படும். இதை மீட்க முடியாது. இந்த ஃபோனில் உள்ள உங்கள் வழக்கம் அப்படியே இருக்கும்.
+Your group account is deleted	உங்கள் குழுக் கணக்கு நீக்கப்பட்டது
 You have not blocked anyone	நீங்கள் யாரையும் தடுக்கவில்லை
-You and a blocked person do not see each other in any circle. Tap a name to unblock.	நீங்களும் தடுக்கப்பட்டவரும் எந்த வட்டத்திலும் ஒருவரையொருவர் பார்க்க முடியாது. தடையை நீக்க பெயரைத் தட்டவும்.
+You and a blocked person do not see each other in any group. Tap a name to unblock.	நீங்களும் தடுக்கப்பட்டவரும் எந்த குழுவிலும் ஒருவரையொருவர் பார்க்க முடியாது. தடையை நீக்க பெயரைத் தட்டவும்.
 Ranking	தரவரிசை
 Members	உறுப்பினர்கள்
 What I share	நான் பகிர்வது
@@ -3131,24 +3129,24 @@ Does not share the score	மதிப்பெண்ணைப் பகிர்
 Up {1} from last week	கடந்த வாரத்தை விட {1} அதிகம்
 Plan {1}%	திட்டம் {1}%
 Focus {1}%	ஃபோகஸ் {1}%
-Code of this circle	இந்த வட்டத்தின் குறியீடு
+Code of this group	இந்த குழுவின் குறியீடு
 Anyone with this code can join, so send it only to people you know.	இந்தக் குறியீடு உள்ள எவரும் சேரலாம், எனவே தெரிந்தவர்களுக்கு மட்டும் அனுப்புங்கள்.
 room for {1}	{1} பேருக்கு இடம்
 {1}h {2}m of study this week	இந்த வாரம் {1} மணி {2} நிமிடம் படிப்பு
 Your daily score and study hours	உங்கள் தினசரி மதிப்பெண்ணும் படிப்பு நேரமும்
-Change the name of the circle	வட்டத்தின் பெயரை மாற்று
+Change the name of the group	குழுவின் பெயரை மாற்று
 Make a new code	புதிய குறியீட்டை உருவாக்கு
 The old code stops working	பழைய குறியீடு இனி வேலை செய்யாது
 Make a new code?	புதிய குறியீட்டை உருவாக்கவா?
 The old code and its links stop working. Everyone who has joined stays.	பழைய குறியீடும் அதன் இணைப்புகளும் வேலை செய்யாது. ஏற்கெனவே சேர்ந்தவர்கள் தொடர்வார்கள்.
-Report this circle	இந்த வட்டத்தைப் புகாரளி
-Join my circle in Dinacharya with the code {1}	Dinacharya இல் என் வட்டத்தில் சேருங்கள், குறியீடு {1}
-Remove from the circle	வட்டத்திலிருந்து நீக்கு
+Report this group	இந்த குழுவைப் புகாரளி
+Join my group in Dinacharya with the code {1}	Dinacharya இல் என் குழுவில் சேருங்கள், குறியீடு {1}
+Remove from the group	குழுவிலிருந்து நீக்கு
 Remove this person?	இவரை நீக்கவா?
-They cannot join this circle again, even with a new code.	புதிய குறியீட்டாலும் இவர் மீண்டும் இந்த வட்டத்தில் சேர முடியாது.
+They cannot join this group again, even with a new code.	புதிய குறியீட்டாலும் இவர் மீண்டும் இந்த குழுவில் சேர முடியாது.
 Block	தடு
 Block this person?	இவரைத் தடுக்கவா?
-You will not see each other in any circle. They are not told.	நீங்கள் எந்த வட்டத்திலும் ஒருவரையொருவர் பார்க்க மாட்டீர்கள். இது அவருக்குத் தெரிவிக்கப்படாது.
+You will not see each other in any group. They are not told.	நீங்கள் எந்த குழுவிலும் ஒருவரையொருவர் பார்க்க மாட்டீர்கள். இது அவருக்குத் தெரிவிக்கப்படாது.
 Report	புகாரளி
 What is wrong?	என்ன தவறு?
 The name is not acceptable	பெயர் ஏற்கத்தக்கதல்ல
@@ -3156,13 +3154,11 @@ Rude or unkind	மரியாதையற்ற அல்லது மோசம
 Pretends to be someone else	வேறொருவர் போல் நடிக்கிறார்
 Something else	வேறு ஏதோ
 Thank you. Your report was sent.	நன்றி. உங்கள் புகார் அனுப்பப்பட்டது.
-Everyone in the circle sees it, with plan and focus	வட்டத்தில் அனைவரும் திட்டம், ஃபோகஸுடன் பார்ப்பார்கள்
 Study hours	படிப்பு நேரம்
-Everyone in the circle sees them	வட்டத்தில் அனைவரும் பார்ப்பார்கள்
 Share again today	இன்று மீண்டும் பகிர்
 Pause sharing for today	இன்றைக்கு பகிர்வதை நிறுத்து
-Leave the circle	வட்டத்தை விட்டு விலகு
-Leave this circle?	இந்த வட்டத்தை விட்டு விலகவா?
+Leave the group	குழுவை விட்டு விலகு
+Leave this group?	இந்த குழுவை விட்டு விலகவா?
 Its people stop seeing your name and numbers at once. You can join again with the code.	இதில் உள்ளவர்களுக்கு உங்கள் பெயரும் எண்களும் உடனே மறைந்துவிடும். குறியீட்டால் மீண்டும் சேரலாம்.
 Leave	விலகு
 Could not reach the server. Check your connection and try again.	சர்வரை அணுக முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.
@@ -3173,16 +3169,14 @@ You are {1}th this week	இந்த வாரம் நீங்கள் {1}�
 You are number {1} this week	இந்த வாரம் உங்கள் இடம் {1}
 1 member	1 உறுப்பினர்
 {1} members	{1} உறுப்பினர்கள்
-Circle is not open yet.	வட்டம் இன்னும் திறக்கப்படவில்லை.
-Please sign in to Circle again.	வட்டத்தில் மீண்டும் உள்நுழையுங்கள்.
-You can be in one circle without Pro.	Pro இல்லாமல் ஒரு வட்டத்தில் இருக்கலாம்.
-No circle has this code. Check it and try again.	இந்தக் குறியீட்டில் வட்டம் இல்லை. சரிபார்த்து மீண்டும் முயலுங்கள்.
-This circle is full.	இந்த வட்டம் நிறைந்துவிட்டது.
-Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	திங்கள் முதல், அல்லது நீங்கள் சேர்ந்த நாள் முதல், உங்கள் தினசரி மதிப்பெண்களின் சராசரியே உங்கள் இடம். மதிப்பெண் அனுப்பப்படாத நாள் 0 எனக் கணக்கிடப்படும். விடுமுறை நாளும், பகிர்வை நிறுத்திய நாளும் கணக்கில் வராது.\n\nஒவ்வொரு மதிப்பெண்ணும் அவரவர் ஃபோனிலிருந்து வருகிறது, எனவே நம்பகமானவர்களுடன் வட்டம் சிறப்பாகச் செயல்படும்.
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Pro இல்லாமல் ஒரு வட்டத்தில் இருக்கலாம், நீங்கள் உருவாக்கும் வட்டத்தில் 10 பேர் இருக்கலாம். Pro உடன் 10 வட்டங்களில் இருக்கலாம், நீங்கள் உருவாக்கும் வட்டத்தில் 50 பேர் இருக்கலாம்.
-Type a name for the circle.	வட்டத்துக்கு ஒரு பெயர் எழுதுங்கள்.
-Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	வட்டம் வழக்கத்துடன் மினிமலிஸ்ட் பாணியில் செயல்படும், ஏனெனில் நீங்கள் திட்டமிடும் நாட்களை அது வரிசைப்படுத்துகிறது. அமைப்புகளில் பாணியை மாற்றலாம்.
-Circle does not know this app yet. Tell the developer this number: {1}	வட்டம் இந்த ஆப்பை இன்னும் அறியவில்லை. டெவலப்பரிடம் இந்த எண்ணைச் சொல்லுங்கள்: {1}
+Study groups are not open yet.	படிப்புக் குழுக்கள் இன்னும் திறக்கப்படவில்லை.
+Please sign in again.	மீண்டும் உள்நுழையுங்கள்.
+You can be in one group without Pro.	Pro இல்லாமல் ஒரு குழுவில் இருக்கலாம்.
+No group has this code. Check it and try again.	இந்தக் குறியீட்டில் குழு இல்லை. சரிபார்த்து மீண்டும் முயலுங்கள்.
+This group is full.	இந்த குழு நிறைந்துவிட்டது.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a group works best with people you trust.	திங்கள் முதல், அல்லது நீங்கள் சேர்ந்த நாள் முதல், உங்கள் தினசரி மதிப்பெண்களின் சராசரியே உங்கள் இடம். மதிப்பெண் அனுப்பப்படாத நாள் 0 எனக் கணக்கிடப்படும். விடுமுறை நாளும், பகிர்வை நிறுத்திய நாளும் கணக்கில் வராது.\n\nஒவ்வொரு மதிப்பெண்ணும் அவரவர் ஃபோனிலிருந்து வருகிறது, எனவே நம்பகமானவர்களுடன் குழு சிறப்பாகச் செயல்படும்.
+Type a name for the group.	குழுவுக்கு ஒரு பெயர் எழுதுங்கள்.
+The server does not know this app yet. Tell the developer this number: {1}	சர்வர் இந்த ஆப்பை இன்னும் அறியவில்லை. டெவலப்பரிடம் இந்த எண்ணைச் சொல்லுங்கள்: {1}
 Live	நேரலை
 Studying now	இப்போது படிக்கிறார்
 Nobody is studying now	இப்போது யாரும் படிக்கவில்லை
@@ -3196,7 +3190,6 @@ Join live study	நேரலைப் படிப்பில் சேர்
 Back to study	படிப்புக்குத் திரும்பு
 Not studying	படிக்கவில்லை
 Show when you study?	நீங்கள் படிக்கும்போது காட்டவா?
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	நீங்கள் படிப்பதையும் எவ்வளவு நேரமாக என்பதையும் இந்த வட்டத்தில் உள்ளவர்கள் பார்ப்பார்கள். என்ன படிக்கிறீர்கள் என்று தெரியாது. உறுப்பினர்கள், நான் பகிர்வது பகுதியில் இதை நிறுத்தலாம்.
 Show it	காட்டு
 Until my slot ends	என் ஸ்லாட் முடியும் வரை
 How long will you study?	எவ்வளவு நேரம் படிப்பீர்கள்?
@@ -3211,7 +3204,6 @@ You will be reminded when it begins	தொடங்கும்போது ந�
 Join this session	இந்த அமர்வில் சேர்
 Call it off	அமர்வை ரத்து செய்
 Call this session off?	இந்த அமர்வை ரத்து செய்யவா?
-It ends for everyone in the circle.	வட்டத்தில் அனைவருக்கும் இது முடிந்துவிடும்.
 {1} min study	{1} நிமி. படிப்பு
 {1} min break	{1} நிமி. இடைவேளை
 1 round	1 சுற்று
@@ -3220,19 +3212,18 @@ When does it begin?	எப்போது தொடங்கும்?
 In 10 minutes	10 நிமிடங்களில்
 In 30 minutes	30 நிமிடங்களில்
 At a time	குறிப்பிட்ட நேரத்தில்
-Everyone in the circle sees when you study live	நீங்கள் நேரலையில் படிக்கும்போது வட்டத்தில் அனைவரும் பார்ப்பார்கள்
 Start live study by itself	நேரலைப் படிப்பு தானாகத் தொடங்கட்டும்
-When you tap Start now on a study slot, until the slot ends. For all your circles.	படிப்பு ஸ்லாட்டில் இப்போதே தொடங்கு தட்டும்போது, ஸ்லாட் முடியும் வரை. உங்கள் எல்லா வட்டங்களுக்கும்.
+When you tap Start now on a study slot, until the slot ends. For all your groups.	படிப்பு ஸ்லாட்டில் இப்போதே தொடங்கு தட்டும்போது, ஸ்லாட் முடியும் வரை. உங்கள் எல்லா குழுக்களுக்கும்.
 Live study	நேரலைப் படிப்பு
 Studying live	நேரலையில் படிக்கிறீர்கள்
-Your circle sees this until	உங்கள் வட்டம் இதைப் பார்க்கும் நேரம் வரை:
+Your group sees this until	உங்கள் குழு இதைப் பார்க்கும் நேரம் வரை:
 Study together begins now	ஒன்றாகப் படிப்பு இப்போது தொடங்குகிறது
 The session is over	அமர்வு முடிந்தது
 Well done. You studied together.	நன்று. ஒன்றாகப் படித்தீர்கள்.
 Time for a break	இடைவேளை நேரம்
 This session is over.	இந்த அமர்வு முடிந்துவிட்டது.
 This session has not begun yet.	இந்த அமர்வு இன்னும் தொடங்கவில்லை.
-A session is already planned in this circle.	இந்த வட்டத்தில் ஏற்கெனவே ஓர் அமர்வு திட்டமிடப்பட்டுள்ளது.
+A session is already planned in this group.	இந்த குழுவில் ஏற்கெனவே ஓர் அமர்வு திட்டமிடப்பட்டுள்ளது.
 Invite	அழை
 Notices	அறிவிப்புகள்
 Challenges	சவால்கள்
@@ -3276,7 +3267,7 @@ This week’s goal	இந்த வார இலக்கு
 You made it together.	நீங்கள் சேர்ந்து சாதித்துவிட்டீர்கள்.
 {1} hours to go by Sunday.	ஞாயிறுக்குள் இன்னும் {1} மணிநேரம்.
 That is {1} hours each.	அதாவது ஒவ்வொருவருக்கும் {1} மணிநேரம்.
-Goal for this circle	இந்த வட்டத்தின் இலக்கு
+Goal for this group	இந்த குழுவின் இலக்கு
 Hours of study each week, everyone together. 0 takes the goal away.	அனைவரும் சேர்ந்து வாரத்தில் படிக்கும் மணிநேரம். 0 என்றால் இலக்கு நீங்கும்.
 Type a number.	ஒரு எண்ணை எழுதுங்கள்.
 {1} days in a row	தொடர்ந்து {1} நாட்கள்
@@ -3310,13 +3301,13 @@ Start a challenge	சவாலைத் தொடங்கு
 Finished	முடிந்தவை
 Up before	இதற்கு முன் எழுதல்:
 No phone in study slots	படிப்பு ஸ்லாட்டில் ஃபோன் இல்லை
-Our circle and	நம் வட்டமும்
+Our group and	நம் குழுவும்
 Day {1} of 7	7 இல் நாள் {1}
 Until Sunday	ஞாயிறு வரை
-Waiting for the owner of the other circle	மற்ற வட்டத்தின் உரிமையாளருக்காகக் காத்திருக்கிறது
-They ask your circle for a challenge	அவர்கள் உங்கள் வட்டத்தைச் சவாலுக்கு அழைக்கிறார்கள்
+Waiting for the owner of the other group	மற்ற குழுவின் உரிமையாளருக்காகக் காத்திருக்கிறது
+They ask your group for a challenge	அவர்கள் உங்கள் குழுவைச் சவாலுக்கு அழைக்கிறார்கள்
 Average score of everyone who shares it	பகிரும் அனைவரின் சராசரி மதிப்பெண்
-Our circle	நம் வட்டம்
+Our group	நம் குழு
 Who studies more hours this week	இந்த வாரம் யார் அதிக மணிநேரம் படிக்கிறார்
 You are asked: who studies more hours this week?	உங்களைக் கேட்கிறார்கள்: இந்த வாரம் யார் அதிக மணிநேரம் படிக்கிறார்?
 Waiting for an answer	பதிலுக்காகக் காத்திருக்கிறது
@@ -3335,7 +3326,7 @@ Before	இதற்கு முன்:
 When does the first slot begin?	முதல் ஸ்லாட் எப்போது தொடங்குகிறது?
 No phone in study slots, for 7 days	7 நாட்கள் படிப்பு ஸ்லாட்டில் ஃபோன் இல்லை
 You and one person: hours this week	நீங்களும் ஒருவரும்: இந்த வார மணிநேரம்
-Against another circle	வேறொரு வட்டத்துக்கு எதிராக
+Against another group	வேறொரு குழுவுக்கு எதிராக
 Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	அதன் குறியீட்டை எழுதுங்கள். அதன் உரிமையாளர் ஏற்க வேண்டும். ஒவ்வொரு தரப்பும் மற்றதன் பெயரையும் சராசரி மதிப்பெண்ணையும் மட்டுமே பார்க்கும்.
 Ask them	அவர்களைக் கேள்
 Nobody else shares study hours here.	இங்கே வேறு யாரும் படிப்பு மணிநேரத்தைப் பகிரவில்லை.
@@ -3347,7 +3338,7 @@ Friends {1}	நண்பர்கள் {1}
 {1} people ask to join	{1} பேர் சேரக் கேட்கிறார்கள்
 Only mentors and the owner see this	இதை வழிகாட்டிகளும் உரிமையாளரும் மட்டுமே பார்ப்பார்கள்
 Mentors	வழிகாட்டிகள்
-Mentor, owner of the circle	வழிகாட்டி, வட்டத்தின் உரிமையாளர்
+Mentor, owner of the group	வழிகாட்டி, குழுவின் உரிமையாளர்
 Mentor	வழிகாட்டி
 mentor	வழிகாட்டி
 Nobody here	இங்கே யாரும் இல்லை
@@ -3398,7 +3389,7 @@ No teams	அணிகள் வேண்டாம்
 There are too few people for teams.	அணிகளுக்குப் போதுமான நபர்கள் இல்லை.
 Mix everyone into equal teams	அனைவரையும் சம அணிகளாகக் கலக்கு
 A date to work for	தயாராக ஒரு தேதி
-For me in this circle	இந்த வட்டத்தில் எனக்காக
+For me in this group	இந்த குழுவில் எனக்காக
 Everyone sees how many days are left. Leave it empty to take it away.	இன்னும் எத்தனை நாட்கள் என்று அனைவரும் பார்ப்பார்கள். நீக்க காலியாக விடுங்கள்.
 Mock test, exam…	மாதிரித் தேர்வு, தேர்வு…
 Works until	இந்தத் தேதி வரை செல்லும்:
@@ -3424,14 +3415,14 @@ No ring. Shows how much it was today.	வளையம் இல்லை. இன
 You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	நேரலையில் படிக்கும்போது மட்டும், அதுவும் நீங்கள் அனுமதித்தால் மட்டுமே காட்டப்படுவீர்கள். எந்தப் பாடம் அல்லது ஆப் என்பதை யாரும் பார்க்க மாட்டார்கள்.
 Until	அதுவரை:
 Well done	நன்று
-This sitting is over. Your circle sees the study of today.	இந்த அமர்வு முடிந்தது. இன்றைய படிப்பை உங்கள் வட்டம் பார்க்கும்.
+This sitting is over. Your group sees the study of today.	இந்த அமர்வு முடிந்தது. இன்றைய படிப்பை உங்கள் குழு பார்க்கும்.
 Study again	மீண்டும் படி
-Back to the circle	வட்டத்துக்குத் திரும்பு
+Back to the group	குழுவுக்குத் திரும்பு
 You are the first one today	இன்று நீங்களே முதலாமவர்
 1 other is studying with you	இன்னும் 1 நபர் உங்களுடன் படிக்கிறார்
 {1} others are studying with you	இன்னும் {1} பேர் உங்களுடன் படிக்கிறார்கள்
-Your circle sees you with a ring and the time. Cheers wait until you finish.	உங்கள் வட்டம் உங்களை வளையத்துடனும் நேரத்துடனும் பார்க்கும். நீங்கள் முடிக்கும் வரை பாராட்டுகள் காத்திருக்கும்.
-This circle does not see that you study. You can change it under What I share.	நீங்கள் படிப்பதை இந்த வட்டம் பார்க்காது. "நான் பகிர்வது" என்பதில் மாற்றலாம்.
+Your group sees you with a ring and the time. Cheers wait until you finish.	உங்கள் குழு உங்களை வளையத்துடனும் நேரத்துடனும் பார்க்கும். நீங்கள் முடிக்கும் வரை பாராட்டுகள் காத்திருக்கும்.
+This group does not see that you study. You can change it under What I share.	நீங்கள் படிப்பதை இந்த குழு பார்க்காது. "நான் பகிர்வது" என்பதில் மாற்றலாம்.
 No room is open	எந்த அறையும் திறந்திருக்கவில்லை
 A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	அறையில் படிப்புச் சுற்றுகளும் இடையே இடைவேளைகளும் உண்டு. அதில் உள்ள அனைவரும் ஒரே நேரத்தில் படித்து ஓய்வெடுப்பார்கள்.
 Open a room	அறையைத் திற
@@ -3452,7 +3443,7 @@ When?	எப்போது?
 Once, at a time I choose	ஒரு முறை, நான் தேர்வு செய்யும் நேரத்தில்
 Every week on this day	ஒவ்வொரு வாரமும் இந்த நாளில்
 Every week	ஒவ்வொரு வாரமும்
-The room is planned. Everyone in the circle sees it.	அறை திட்டமிடப்பட்டது. வட்டத்தில் அனைவரும் அதைப் பார்ப்பார்கள்.
+The room is planned. Everyone in the group sees it.	அறை திட்டமிடப்பட்டது. குழுவில் அனைவரும் அதைப் பார்ப்பார்கள்.
 See when the others study	மற்றவர்கள் எப்போது படிக்கிறார்கள் என்று பாருங்கள்
 The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	ஆப் உங்கள் நேரங்களை ஒப்பிட்டு சேர்ந்து படிக்க சிறந்த நேரத்தைக் கண்டறியும். நேரம் மட்டுமே பகிரப்படும், ஸ்லாட்டின் பெயர் ஒருபோதும் இல்லை. உங்கள் நேரத்தைப் பகிரும்போது மற்றவர்களின் நேரத்தைப் பார்க்கலாம்.
 Share my study hours	என் படிப்பு நேரத்தைப் பகிர்
@@ -3464,7 +3455,7 @@ Plan it	திட்டமிடு
 No time on this day suits two of you. Try another day.	இந்த நாளில் உங்களில் இருவருக்குப் பொருந்தும் நேரம் இல்லை. வேறு நாளைப் பாருங்கள்.
 Only the hours are shown here, never what a slot is called. Each person can switch this off.	இங்கே நேரம் மட்டுமே காட்டப்படும், ஸ்லாட்டின் பெயர் ஒருபோதும் இல்லை. ஒவ்வொருவரும் இதை அணைக்கலாம்.
 Plan a room?	அறையைத் திட்டமிடவா?
-Everyone in the circle sees it and can say that they are coming.	வட்டத்தில் அனைவரும் அதைப் பார்த்து வருவதாகச் சொல்லலாம்.
+Everyone in the group sees it and can say that they are coming.	குழுவில் அனைவரும் அதைப் பார்த்து வருவதாகச் சொல்லலாம்.
 Shares the kept slots with you	கடைப்பிடித்த ஸ்லாட்டுகளை உங்களுடன் பகிர்கிறார்
 Does not share the kept slots	கடைப்பிடித்த ஸ்லாட்டுகளைப் பகிரவில்லை
 Studying for	படிக்கும் நேரம்:
@@ -3572,20 +3563,20 @@ It works for 7 days	இது 7 நாட்கள் செல்லும்
 It works until I change it	நான் மாற்றும் வரை செல்லும்
 A new code stops the old one and its links. People you removed cannot come back with it.	புதிய குறியீடு பழையதையும் அதன் இணைப்புகளையும் நிறுத்தும். நீங்கள் நீக்கியவர்கள் இதைக் கொண்டு திரும்ப வர முடியாது.
 Who sees me studying	நான் படிப்பதை யார் பார்ப்பார்கள்
-Best for a big circle. Friends are the people you marked.	பெரிய வட்டத்துக்குச் சிறந்தது. நண்பர்கள் என்பவர்கள் நீங்கள் குறித்தவர்கள்.
-All members of this circle	இந்த வட்டத்தின் அனைத்து உறுப்பினர்களும்
+Best for a big group. Friends are the people you marked.	பெரிய குழுவுக்குச் சிறந்தது. நண்பர்கள் என்பவர்கள் நீங்கள் குறித்தவர்கள்.
+All members of this group	இந்த குழுவின் அனைத்து உறுப்பினர்களும்
 Nobody	யாரும் இல்லை
 You still count as one who studies, without a name	படிப்போரின் எண்ணிக்கையில் இருப்பீர்கள், பெயர் இல்லாமல்
-Studying now is switched off for this circle under What I share.	"நான் பகிர்வது" என்பதில் இந்த வட்டத்துக்கு "இப்போது படிக்கிறார்" அணைக்கப்பட்டுள்ளது.
+Studying now is switched off for this group under What I share.	"நான் பகிர்வது" என்பதில் இந்த குழுவுக்கு "இப்போது படிக்கிறார்" அணைக்கப்பட்டுள்ளது.
 Alerts	எச்சரிக்கைகள்
 Important only	முக்கியமானவை மட்டும்
 Notices, tasks, notes and rooms I joined	அறிவிப்புகள், பணிகள், குறிப்புகள், நான் சேர்ந்த அறைகள்
 Also cheers and challenges	பாராட்டுகளும் சவால்களும் கூட
 I look in the app myself	நானே ஆப்பில் பார்ப்பேன்
 One summary a day	நாளுக்கு ஒரு சுருக்கம்
-At 9 in the evening, for everything else. For all your circles.	மற்ற அனைத்துக்கும் இரவு 9 மணிக்கு. உங்கள் எல்லா வட்டங்களுக்கும்.
+At 9 in the evening, for everything else. For all your groups.	மற்ற அனைத்துக்கும் இரவு 9 மணிக்கு. உங்கள் எல்லா குழுக்களுக்கும்.
 Quiet while I study	படிக்கும்போது அமைதி
-Everything waits until the slot ends. For all your circles.	ஸ்லாட் முடியும் வரை அனைத்தும் காத்திருக்கும். உங்கள் எல்லா வட்டங்களுக்கும்.
+Everything waits until the slot ends. For all your groups.	ஸ்லாட் முடியும் வரை அனைத்தும் காத்திருக்கும். உங்கள் எல்லா குழுக்களுக்கும்.
 With everyone here	இங்குள்ள அனைவருடனும்
 Used for the ranking, with plan and focus	தரவரிசைக்கு, திட்டமும் ஃபோகஸும் சேர்த்து
 Counts towards our goal	நம் இலக்கில் சேரும்
@@ -3597,7 +3588,7 @@ Only with	இவருடன் மட்டும்:
 Which slots I kept	நான் கடைப்பிடித்த ஸ்லாட்டுகள்
 The times of your study slots, so that a mentor can help	உங்கள் படிப்பு ஸ்லாட்டுகளின் நேரங்கள், வழிகாட்டி உதவுவதற்காக
 What your slots are called, your notes, apps, messages, location, email or phone number.	உங்கள் ஸ்லாட்டுகளின் பெயர்கள், குறிப்புகள், ஆப்கள், செய்திகள், இருப்பிடம், மின்னஞ்சல் அல்லது ஃபோன் எண்.
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	நீங்கள் படிப்பதையும் எவ்வளவு நேரம் என்பதையும் இந்த வட்டத்தில் உள்ளவர்கள் பார்ப்பார்கள். எதைப் படிக்கிறீர்கள் என்பதைப் பார்க்க மாட்டார்கள். "நான் பகிர்வது" என்பதில் இதை அணைக்கலாம்.
+People in this group will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	நீங்கள் படிப்பதையும் எவ்வளவு நேரம் என்பதையும் இந்த குழுவில் உள்ளவர்கள் பார்ப்பார்கள். எதைப் படிக்கிறீர்கள் என்பதைப் பார்க்க மாட்டார்கள். "நான் பகிர்வது" என்பதில் இதை அணைக்கலாம்.
 You are not coming any more	நீங்கள் இனி வரவில்லை
 1 person is going	1 நபர் வருகிறார்
 {1} people are going	{1} பேர் வருகிறார்கள்
@@ -3626,13 +3617,13 @@ a note for you	உங்களுக்கு ஒரு குறிப்பு
 Your mentor is thinking of you	உங்கள் வழிகாட்டி உங்களை நினைக்கிறார்
 Fewer study slots for tomorrow	நாளைக்குக் குறைவான படிப்பு ஸ்லாட்டுகள்
 Open a room and begin	ஒரு அறையைத் திறந்து தொடங்குங்கள்
-A cheer from your circle	உங்கள் வட்டத்திலிருந்து ஒரு பாராட்டு
-News from your circles	உங்கள் வட்டங்களின் செய்திகள்
+A cheer from your group	உங்கள் குழுவிலிருந்து ஒரு பாராட்டு
+News from your groups	உங்கள் குழுக்களின் செய்திகள்
 1 cheer	1 பாராட்டு
 {1} cheers	{1} பாராட்டுகள்
 1 challenge	1 சவால்
 {1} challenges	{1} சவால்கள்
-Your circles today	இன்று உங்கள் வட்டங்கள்
+Your groups today	இன்று உங்கள் குழுக்கள்
 Tomorrow is light already.	நாளை ஏற்கனவே இலகுவாக உள்ளது.
 take tomorrow a little easier. These slots would be free:	நாளை சற்று இலகுவாக வையுங்கள். இந்த ஸ்லாட்டுகள் காலியாக இருக்கும்:
 Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	நாளை மட்டுமே மாறும். உங்கள் வழக்கம் அப்படியே இருக்கும், வழக்கம் தாவலில் எந்த ஸ்லாட்டையும் திரும்பக் கொண்டுவரலாம்.
@@ -3656,7 +3647,7 @@ The room is closed	அறை மூடப்பட்டது
 {1}nd	{1}வது
 {1}rd	{1}வது
 {1}th	{1}வது
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Pro இல்லாமல் நீங்கள் ஒரு வட்டத்தில் இருக்கலாம், நீங்கள் உருவாக்கும் வட்டத்தில் 10 பேர் வரை இருக்கலாம். Pro உடன் நீங்கள் 10 வட்டங்களில் இருக்கலாம், நீங்கள் உருவாக்கும் வட்டத்தில் 150 பேர் வரை இருக்கலாம்.
+Without Pro you can be in one group, and a group you make holds 10 people. With Pro you can be in 10 groups, and a group you make holds 150.	Pro இல்லாமல் நீங்கள் ஒரு குழுவில் இருக்கலாம், நீங்கள் உருவாக்கும் குழுவில் 10 பேர் வரை இருக்கலாம். Pro உடன் நீங்கள் 10 குழுக்களில் இருக்கலாம், நீங்கள் உருவாக்கும் குழுவில் 150 பேர் வரை இருக்கலாம்.
 On plan	திட்டப்படி
 Behind	பின்னால்
 Not started	தொடங்கவில்லை
@@ -3667,3 +3658,174 @@ See	பார்
 {1} days	{1} நாட்கள்
 {1} hours	{1} மணிநேரம்
 {1} people now, mentors too	இப்போது {1} பேர், வழிகாட்டிகளும் சேர்த்து
+Planner	திட்டமிடல்
+You are signed out of your study groups too, and stay a member.	உங்கள் படிப்புக் குழுக்களிலிருந்தும் வெளியேறிவிட்டீர்கள், உறுப்பினராகத் தொடர்வீர்கள்.
+A clock, your apps and your day	கடிகாரம், உங்கள் ஆப்ஸ், உங்கள் நாள்
+A clock and your apps	கடிகாரம், உங்கள் ஆப்ஸ்
+Group	குழு
+Open the timer	டைமரைத் திற
+Start studying	படிக்கத் தொடங்கு
+Send the code to your friends.	குறியீட்டை நண்பர்களுக்கு அனுப்புங்கள்.
+Study at the same time with one timer	ஒரே டைமருடன் ஒரே நேரத்தில் படியுங்கள்
+When everyone has a study slot	அனைவருக்கும் படிப்பு ஸ்லாட் இருக்கும் நேரம்
+Your score, your hours and when you study	உங்கள் மதிப்பெண், உங்கள் மணிநேரம், எப்போது படிக்கிறீர்கள்
+Reminders and news, or leave the group	நினைவூட்டல்கள், செய்திகள், அல்லது குழுவை விட்டு விலகுதல்
+Mentor tools	வழிகாட்டிக் கருவிகள்
+Manage the group	குழுவை நிர்வகி
+The code and the people who ask	குறியீடும், சேரக் கேட்பவர்களும்
+Hours of study each week, everyone together	வாரந்தோறும் படிப்பு மணிநேரம், அனைவரும் சேர்ந்து
+Everyone sees how many days are left	எத்தனை நாட்கள் உள்ளன என்பதை அனைவரும் பார்ப்பார்கள்
+Equal teams, ranked against each other	சம அணிகள், ஒன்றுக்கொன்று தரவரிசை
+Guides the others and is in no ranking	மற்றவர்களுக்கு வழிகாட்டுவார், தரவரிசையில் இருக்க மாட்டார்
+Be the first. The others see it.	நீங்களே முதலில் தொடங்குங்கள். மற்றவர்கள் அதைப் பார்ப்பார்கள்.
+Start studying counts your time by subject. The four tools under it are your own and stay on this phone. A study group is a small group of people you know: it ranks the week by everyone's daily score, and nobody can find it without its code.	“படிக்கத் தொடங்கு” உங்கள் நேரத்தைப் பாடவாரியாகக் கணக்கிடும். அதன் கீழுள்ள நான்கு கருவிகளும் உங்களுடையவை, இந்த ஃபோனிலேயே இருக்கும். படிப்புக் குழு என்பது உங்களுக்குத் தெரிந்தவர்களின் சிறிய குழு: அனைவரின் தினசரி மதிப்பெண்ணால் வாரத் தரவரிசை செய்யும், குறியீடு இல்லாமல் யாரும் அதைக் கண்டுபிடிக்க முடியாது.
+Study groups	படிப்புக் குழுக்கள்
+Alone or with people you know	தனியாக அல்லது தெரிந்தவர்களுடன்
+Your groups	உங்கள் குழுக்கள்
+Studied today	இன்று படித்தது
+By subject	பாடவாரியாக
+Exam countdown	தேர்வுக்கு மீதமுள்ள நாட்கள்
+Add your exam	உங்கள் தேர்வைச் சேருங்கள்
+Syllabus	பாடத்திட்டம்
+Add your topics	உங்கள் தலைப்புகளைச் சேருங்கள்
+{1}% done	{1}% முடிந்தது
+Nothing for today	இன்றைக்கு எதுவும் இல்லை
+Mock tests	மாதிரித் தேர்வுகள்
+Add your marks	உங்கள் மதிப்பெண்களைச் சேருங்கள்
+Latest	சமீபத்தியது
+Study with your friends	நண்பர்களுடன் படியுங்கள்
+See who is studying now and who used the week best.	இப்போது யார் படிக்கிறார்கள், வாரத்தை யார் சிறப்பாகப் பயன்படுத்தினார்கள் என்று பாருங்கள்.
+Continue as	இந்தப் பெயரில் தொடர்க:
+Others see your name, daily score and study hours. Never your apps, messages or location.	மற்றவர்கள் உங்கள் பெயர், தினசரி மதிப்பெண், படிப்பு நேரத்தைப் பார்ப்பார்கள். உங்கள் ஆப்ஸ், செய்திகள் அல்லது இருப்பிடத்தை ஒருபோதும் அல்ல.
+Routine and alarms	வழக்கமும் அலாரங்களும்
+Design	வடிவமைப்பு
+Easier to understand	புரிந்துகொள்ள எளிது
+Alarms on time	நேரத்துக்கு அலாரங்கள்
+Battery use	பேட்டரி பயன்பாடு
+More features	மேலும் அம்சங்கள்
+Translation	மொழிபெயர்ப்பு
+Something is broken	ஏதோ வேலை செய்யவில்லை
+It goes only to the developer, by email. You see everything before it is sent.	இது மின்னஞ்சல் வழியாக டெவலப்பருக்கு மட்டுமே செல்லும். அனுப்பும் முன் அனைத்தையும் பார்ப்பீர்கள்.
+What do you like?	உங்களுக்கு என்ன பிடிக்கும்?
+What should be better?	எது சிறப்பாக வேண்டும்?
+Your comment	உங்கள் கருத்து
+Tell us in your own words	உங்கள் சொற்களில் சொல்லுங்கள்
+Tick something or write a comment first.	முதலில் ஏதாவது தேர்வு செய்யுங்கள் அல்லது கருத்து எழுதுங்கள்.
+No email app on this phone. The address and the message were copied:	இந்த ஃபோனில் மின்னஞ்சல் ஆப் இல்லை. முகவரியும் செய்தியும் நகலெடுக்கப்பட்டன:
+Disciple mode: no way past	சீடர் பயன்முறை: வழியே இல்லை
+You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	30 வினாடிகள் காத்திருந்து ஒரு வாக்கியம் எழுதி பூட்டைத் திறக்கலாம்; சீடர் பயன்முறையில் உள்ள பூட்டைத் திறக்க முடியாது.
+Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	இலவசம்: {1} ஆப்ஸ் கொள்ளும் ஒரு பூட்டு, சீடர் பயன்முறையிலும். Pro ஆப்ஸின் பெரிய குழுக்களையும் விரும்பும் அளவு பூட்டுகளையும் தரும்.
+Groups	குழுக்கள்
+Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	படிப்புக் குழுக்கள் “திட்டமிடல்” பாணியில் இயங்கும், ஏனெனில் நீங்கள் திட்டமிட்ட நாட்களை அவை தரவரிசைப்படுத்தும். அமைப்புகளில் பாணியை மாற்றலாம்.
+A strict slot or Monk mode is on. You can switch to Simple when it ends.	கடுமையான ஸ்லாட் அல்லது மாங்க் பயன்முறை இயக்கத்தில் உள்ளது. அது முடிந்ததும் “எளிமை”க்கு மாறலாம்.
+See my result	என் முடிவைப் பார்
+Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	இலவசம்: 1 பூட்டு, {1} ஆப்ஸ், சீடர் பயன்முறை. Pro: பெரிய குழுக்கள்
+Disciple mode: locked apps stay shut until the slot ends	சீடர் பயன்முறை: ஸ்லாட் முடியும் வரை பூட்டிய ஆப்ஸ் மூடியே இருக்கும்
+Monk mode: holds the whole phone, calls still work	மாங்க் பயன்முறை: முழு ஃபோனையும் நிறுத்தும், அழைப்புகள் வேலை செய்யும்
+After a Monk session	மாங்க் அமர்வுக்குப் பிறகு
+One short ad	ஒரு சிறிய விளம்பரம்
+No ad	விளம்பரம் இல்லை
+Focus modes	கவனப் பயன்முறைகள்
+Disciple mode and Monk mode are free	சீடர், மாங்க் பயன்முறைகள் இலவசம்
+Study groups with friends, rooms, ranking and challenges	நண்பர்களுடன் படிப்புக் குழுக்கள், அறைகள், தரவரிசை, சவால்கள்
+Exam countdown, syllabus, revision and mock tests	தேர்வு நாட்கணக்கு, பாடத்திட்டம், மறுபார்வை, மாதிரித் தேர்வுகள்
+Alarm when it starts	தொடங்கும்போது அலாரம்
+Focus during this slot	இந்த ஸ்லாட்டின்போது கவனம்
+Same as every slot of this type	இந்த வகை ஒவ்வொரு ஸ்லாட்டையும் போல
+Only for this slot	இந்த ஸ்லாட்டுக்கு மட்டும்
+Not the wake-up alarm	எழுப்பும் அலாரம் அல்ல
+This is the wake-up alarm	இது எழுப்பும் அலாரம்
+The wake-up alarm has to be the first alarm of the day. Turn the alarms of the slots before it off first.	எழுப்பும் அலாரம் நாளின் முதல் அலாரமாக இருக்க வேண்டும். முதலில் அதற்கு முந்தைய ஸ்லாட்களின் அலாரங்களை அணையுங்கள்.
+What you like and what should be better	உங்களுக்கு என்ன பிடிக்கும், எது சிறப்பாக வேண்டும்
+Switch to Simple?	“எளிமை”க்கு மாறவா?
+Switch to Planner?	“திட்டமிடல்”க்கு மாறவா?
+Rings and asks you to start	ஒலித்து, தொடங்கச் சொல்லும்
+Vibrates and asks you to start	அதிர்ந்து, தொடங்கச் சொல்லும்
+Asks you to start, without sound	ஒலியின்றித் தொடங்கச் சொல்லும்
+No alarm for this slot	இந்த ஸ்லாட்டுக்கு அலாரம் இல்லை
+No strict lock	கடுமையான பூட்டு இல்லை
+Locked apps stay shut until it ends	முடியும் வரை பூட்டிய ஆப்ஸ் மூடியே இருக்கும்
+Holds the whole phone, calls still work	முழு ஃபோனையும் நிறுத்தும், அழைப்புகள் வேலை செய்யும்
+Study time	படிப்பு நேரம்
+What will you study?	என்ன படிப்பீர்கள்?
+Add a subject	பாடத்தைச் சேர்
+No limit	வரம்பு இல்லை
+For how long?	எவ்வளவு நேரம்?
+Your time is added up by subject. It stays on this phone.	உங்கள் நேரம் பாடவாரியாகக் கூட்டப்படும். இது இந்த ஃபோனிலேயே இருக்கும்.
+Go on	தொடர்
+Pause	இடைநிறுத்து
+Less than a minute is not counted.	ஒரு நிமிடத்துக்குக் குறைவானது கணக்கில் வராது.
+No subject	பாடம் இல்லை
+Time by subject	பாடவாரியாக நேரம்
+Last 30 days	கடந்த 30 நாட்கள்
+Nothing yet. Start studying, and your time shows here.	இன்னும் எதுவும் இல்லை. படிக்கத் தொடங்குங்கள், உங்கள் நேரம் இங்கே தெரியும்.
+How many days are left?	எத்தனை நாட்கள் உள்ளன?
+Add your exam and its date. The days left show on the Groups tab.	உங்கள் தேர்வையும் அதன் தேதியையும் சேருங்கள். மீதமுள்ள நாட்கள் “குழுக்கள்” தாவலில் தெரியும்.
+Over	முடிந்தது
+day left	நாள் உள்ளது
+days left	நாட்கள் உள்ளன
+Change the name	பெயரை மாற்று
+Change the date	தேதியை மாற்று
+Name of the exam	தேர்வின் பெயர்
+Exam	தேர்வு
+Add an exam	தேர்வைச் சேர்
+Choose the date	தேதியைத் தேர்ந்தெடு
+Subject	பாடம்
+No topics yet	இன்னும் தலைப்புகள் இல்லை
+{1} of {2} topics done	{2} இல் {1} தலைப்புகள் முடிந்தன
+See how much is done	எவ்வளவு முடிந்தது என்று பாருங்கள்
+Add your subjects, then the topics of each one. Tick a topic when you finish it.	உங்கள் பாடங்களையும், பிறகு ஒவ்வொன்றின் தலைப்புகளையும் சேருங்கள். தலைப்பை முடித்ததும் அதைக் குறியிடுங்கள்.
+All subjects	எல்லாப் பாடங்களும்
+Add the topics	தலைப்புகளைச் சேருங்கள்
+Write or paste them, one on each line. You can paste a whole syllabus.	அவற்றை எழுதுங்கள் அல்லது ஒட்டுங்கள், ஒரு வரிக்கு ஒன்று. முழுப் பாடத்திட்டத்தையும் ஒட்டலாம்.
+Revised 4 times	4 முறை மறுபார்வை செய்யப்பட்டது
+To revise today	இன்று மறுபார்வை செய்ய வேண்டும்
+Next revision	அடுத்த மறுபார்வை
+Not done	முடியவில்லை
+Add topics	தலைப்புகளைச் சேர்
+One topic on each line	ஒரு வரிக்கு ஒரு தலைப்பு
+Name of the topic	தலைப்பின் பெயர்
+Topic	தலைப்பு
+Name of the subject	பாடத்தின் பெயர்
+Delete this subject?	இந்தப் பாடத்தை நீக்கவா?
+Its topics and their revisions go too. The time you studied it stays.	அதன் தலைப்புகளும் மறுபார்வைகளும் நீங்கும். படித்த நேரம் இருக்கும்.
+Nothing to revise yet	மறுபார்வைக்கு இன்னும் எதுவும் இல்லை
+Tick a topic in your syllabus. It comes back here after 1, 3, 7 and 21 days, so that you remember it.	உங்கள் பாடத்திட்டத்தில் ஒரு தலைப்பைக் குறியிடுங்கள். நீங்கள் நினைவில் வைத்திருக்க, அது 1, 3, 7, 21 நாட்களுக்குப் பிறகு இங்கே திரும்பி வரும்.
+All done for today	இன்றைக்கு எல்லாம் முடிந்தது
+The next topics are below.	அடுத்த தலைப்புகள் கீழே உள்ளன.
+Revision {1} of {2}	மறுபார்வை {1}, மொத்தம் {2}
+Revised	மறுபார்வை முடிந்தது
+Remind me tomorrow	நாளை நினைவூட்டு
+Once a day, when a topic is due	நாளுக்கு ஒருமுறை, தலைப்பு மீதமிருக்கும்போது
+Time of the reminder	நினைவூட்டல் நேரம்
+Open the syllabus	பாடத்திட்டத்தைத் திற
+Watch your score grow	உங்கள் மதிப்பெண் உயர்வதைப் பாருங்கள்
+Add the marks of each mock test. The chart shows how you improve.	ஒவ்வொரு மாதிரித் தேர்வின் மதிப்பெண்களையும் சேருங்கள். நீங்கள் எப்படி முன்னேறுகிறீர்கள் என்பதை விளக்கப்படம் காட்டும்.
+Best	சிறந்தது
+Average	சராசரி
+Add a mock test	மாதிரித் தேர்வைச் சேர்
+Name of the test	தேர்வின் பெயர்
+Your marks	உங்கள் மதிப்பெண்கள்
+Out of	மொத்த மதிப்பெண்கள்
+Type your marks and the full marks.	உங்கள் மதிப்பெண்களையும் மொத்த மதிப்பெண்களையும் எழுதுங்கள்.
+Study timer	படிப்பு டைமர்
+1 topic to revise	1 தலைப்பு மறுபார்வைக்கு
+{1} topics to revise	{1} தலைப்புகள் மறுபார்வைக்கு
+Study with your group	உங்கள் குழுவுடன் படியுங்கள்
+Shut the apps that eat your time for the hours you choose, or while an activity such as Study is on. A locked app shows when it opens again, and breaking a lock takes half a minute and a typed sentence. Free: one lock with three apps. Pro: bigger groups, and as many locks as you like.	உங்கள் நேரத்தை விழுங்கும் ஆப்ஸை நீங்கள் தேர்ந்தெடுக்கும் மணிநேரத்துக்கு, அல்லது படிப்பு போன்ற செயல் நடக்கும்போது மூடுங்கள். பூட்டிய ஆப் மீண்டும் எப்போது திறக்கும் என்று காட்டும், பூட்டைத் திறக்க அரை நிமிடமும் எழுதிய ஒரு வாக்கியமும் ஆகும். இலவசம்: மூன்று ஆப்ஸுடன் ஒரு பூட்டு. Pro: பெரிய குழுக்கள், விரும்பும் அளவு பூட்டுகள்.
+For a slot that matters. Disciple mode keeps your locked apps shut until the slot ends, with no way past. Monk mode holds the whole phone while a candle, an hourglass or a timer runs; phone calls still work. Both are free: pick one on any slot of your routine, or start Monk mode from Home.	முக்கியமான ஸ்லாட்டுக்கு. சீடர் பயன்முறை ஸ்லாட் முடியும் வரை பூட்டிய ஆப்ஸை மூடியே வைத்திருக்கும், வழியே இல்லை. மாங்க் பயன்முறை மெழுகுவர்த்தி, மணல் கடிகாரம் அல்லது டைமர் ஓடும் வரை முழு ஃபோனையும் நிறுத்தும்; அழைப்புகள் வேலை செய்யும். இரண்டும் இலவசம்: உங்கள் வழக்கத்தின் எந்த ஸ்லாட்டிலும் ஒன்றைத் தேர்ந்தெடுங்கள், அல்லது முகப்பிலிருந்து மாங்க் பயன்முறையைத் தொடங்குங்கள்.
+Make a study group with friends, classmates or a coaching batch. See who is studying now, join a study room, and follow the ranking of the week. You choose what others see. The exam countdown, the syllabus, revision and mock tests are for you alone.	நண்பர்கள், வகுப்புத் தோழர்கள் அல்லது பயிற்சி வகுப்புடன் படிப்புக் குழுவை உருவாக்குங்கள். இப்போது யார் படிக்கிறார்கள் என்று பாருங்கள், படிப்பு அறையில் சேருங்கள், வாரத் தரவரிசையைப் பின்தொடருங்கள். மற்றவர்கள் எதைப் பார்க்கலாம் என்பதை நீங்களே தேர்வு செய்கிறீர்கள். தேர்வு நாட்கணக்கு, பாடத்திட்டம், மறுபார்வை, மாதிரித் தேர்வுகள் உங்களுக்கு மட்டுமே.
+{1} locked apps	{1} ஆப்ஸ் பூட்டப்பட்டன
+{1}h {2}m left	{1}ம {2}நி மீதம்
+Calls still work	அழைப்புகள் வேலை செய்யும்
+locked apps	பூட்டிய ஆப்ஸ்
+stay shut	மூடியே இருக்கும்
+the whole phone	முழு ஃபோனும்
+is held	நிறுத்தப்படும்
+Both are free	இரண்டும் இலவசம்
+with breaks	இடைவேளைகளுடன்
+of the week	வாரத்தின்
+and mock tests	மாதிரித் தேர்வுகளும்
+Your time is up and your phone is open again.	உங்கள் நேரம் முடிந்தது, உங்கள் ஃபோன் மீண்டும் திறந்துள்ளது.
+A short ad comes first. Pro has no ads.	முதலில் ஒரு சிறிய விளம்பரம் வரும். Pro இல் விளம்பரங்கள் இல்லை.
+Disciple mode and Monk mode	சீடர் பயன்முறையும் மாங்க் பயன்முறையும்
