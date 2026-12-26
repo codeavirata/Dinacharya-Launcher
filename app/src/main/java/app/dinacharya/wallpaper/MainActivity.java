@@ -39,7 +39,7 @@ public class MainActivity extends LangActivity {
     /** How the app is used (see {@link AppMode}): Simple has no Routine and no Insights tab. Read when the screen is made; a switch remakes it. */
     private int appMode = AppMode.ROUTINE;
     private static final String[] TAB_NAMES = {"Home", "Routine", "Groups", "Insights", "Backup", "Settings"};
-    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.PEOPLE, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
+    private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.LAMP, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
     static final int REQ_GOOGLE = 81;
     /** An extra other screens can send to open a page: "pro" opens the Dinacharya Pro page, "ready" shows the end-of-setup message. */
     static final String EXTRA_OPEN = "open";

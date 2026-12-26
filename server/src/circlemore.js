@@ -2,7 +2,7 @@
 // calls more() for every path it does not know itself. The same rules hold here: only a member reads a circle, nothing that is not shared is told,
 // people who blocked each other do not meet, and every SQL text is a fixed string.
 import { plusDays, monday, sessionEnd, liveNow, standing, rank, cleanName, contact } from './circle.js';
-import { todayStudy, stretch, clean, rankTime, hallFront, hallAway, hallDisband, wakeable, askChanged, sweep } from './hall.js';
+import { todayStudy, stretch, clean, rankTime, hallFront, hallAway, hallDisband, wakeable, askChanged, sweep, weekOf } from './hall.js';
 
 const MIN = 60e3, DAY_MS = 86400e3;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -58,12 +58,16 @@ async function make(x, c) {
   const { all, db, today } = x, week = monday(today), before = plusDays(week, -7);
   const people = await all(db.prepare('SELECT p.id, p.name, m.score AS s, m.hours AS h, m.paused, m.joined, COALESCE(o.mentor, 0) AS mentor, COALESCE(o.team, ?2) AS team, COALESCE(o.see, ?3) AS see, COALESCE(o.plan, 0) AS pl, COALESCE(o.slots, 0) AS sl, COALESCE(r.run, 0) AS run FROM members m JOIN people p ON p.id = m.person LEFT JOIN member_more o ON o.circle = m.circle AND o.person = m.person LEFT JOIN people_more r ON r.person = m.person WHERE m.circle = ?1').bind(c.id, '', 'all'));
   const rows = await all(db.prepare('SELECT d.person, d.day, d.score, d.plan, d.focus, d.study FROM members m JOIN days d ON d.person = m.person WHERE m.circle = ? AND d.day >= ? AND d.day <= ?').bind(c.id, before, today));
-  const by = {}, hours = [0, 0, 0, 0, 0, 0, 0];
+  const by = {}, hours = [0, 0, 0, 0, 0, 0, 0], timed = {};
   for (const r of rows) (by[r.person] = by[r.person] || {})[r.day] = r;
+  // the time of the study timer stands for the study slots of a day, on every day a phone sent it
+  if (x.boards && !x.timed) x.timed = await all(db.prepare('SELECT s.circle, s.person, s.day, s.secs FROM members m JOIN study_days s ON s.circle = m.circle WHERE m.person = ? AND s.day >= ?').bind(x.me.id, before));   // for the list of all circles, once
+  for (const r of x.timed || await all(db.prepare('SELECT circle, person, day, secs FROM study_days WHERE circle = ? AND day >= ?').bind(c.id, before))) if (r.circle === c.id) (timed[r.person] = timed[r.person] || {})[r.day] = Math.round(r.secs / 60);
   const out = people.map(p => {
-    const got = by[p.id] || {}, off = days(p.paused);
+    const got = by[p.id] || {}, off = days(p.paused), mine = timed[p.id] || {};
+    const min = (d) => off.includes(d) || d < p.joined ? 0 : mine[d] !== undefined ? mine[d] : got[d] ? got[d].study : 0;
     const w = standing(got, p.joined > week ? p.joined : week, today, off);
-    const o = { id: p.id, name: p.name, mentor: p.mentor, team: p.team, see: p.see, s: p.s, h: p.h, pl: p.pl, sl: p.sl, joined: p.joined, off: p.paused, last: Object.keys(got).sort().pop() || '',
+    const o = { id: p.id, name: p.name, mentor: p.mentor, team: p.team, see: p.see, s: p.s, h: p.h, pl: p.pl, sl: p.sl, joined: p.joined, off: p.paused, last: [...Object.keys(got), ...Object.keys(mine).filter(d => mine[d] > 0)].sort().pop() || '',
       score: -1, plan: -1, focus: -1, study: -1, up: 0, today: 0, run: p.s ? p.run : 0, w: [] };
     if (p.s) {
       Object.assign(o, { score: w.score, plan: w.plan, focus: w.focus });
@@ -71,11 +75,11 @@ async function make(x, c) {
       for (let i = 0; i < 7; i++) { const r = got[plusDays(week, i)]; o.w.push(r && !off.includes(r.day) ? r.score : -1); }
     }
     if (p.h) {
-      o.study = w.study;
-      if (got[today] && !off.includes(today)) o.today = got[today].study;
-      if (!p.mentor) for (let i = 0; i < 7; i++) { const r = got[plusDays(week, i)]; if (r && r.day >= p.joined && !off.includes(r.day)) hours[i] += r.study; }
+      o.study = 0;
+      for (let i = 0; i < 7; i++) { const v = min(plusDays(week, i)); o.study += v; if (!p.mentor) hours[i] += v; }
+      if (!off.includes(today)) o.today = min(today);
     }
-    o.st = dayState(p.last ? p : { ...p, last: o.last }, off.includes(today) ? null : got[today], today);
+    o.st = dayState(p.last ? p : { ...p, last: o.last }, off.includes(today) ? null : got[today] ? { ...got[today], study: Math.max(got[today].study, mine[today] || 0) } : mine[today] > 0 ? { score: -1, plan: -1, study: mine[today] } : null, today);
     return o;
   });
   return { people: out, hours };
@@ -300,6 +304,10 @@ async function challengeList(x, c, s, t) {
   const rows = await all(db.prepare('SELECT d.person, d.day, d.focus, d.study, COALESCE(e.first, -1) AS first FROM members m JOIN days d ON d.person = m.person LEFT JOIN days_more e ON e.person = d.person AND e.day = d.day WHERE m.circle = ? AND d.day >= ? AND d.day <= ?').bind(c.id, plusDays(today, -21), today));
   const at = {};
   for (const r of rows) (at[r.person] = at[r.person] || {})[r.day] = r;
+  for (const r of await all(db.prepare('SELECT person, day, secs, first FROM study_days WHERE circle = ? AND day >= ?').bind(c.id, plusDays(today, -21)))) {
+    const o = (at[r.person] = at[r.person] || {})[r.day] || { person: r.person, day: r.day, focus: -1, first: -1 };
+    at[r.person][r.day] = { ...o, study: Math.round(r.secs / 60), first: r.first >= 0 && (o.first < 0 || r.first < o.first) ? r.first : o.first };
+  }
   const may = Object.fromEntries(s.raw.map(p => [p.id, p]));
   for (const k of list) {
     const o = { id: k.id, kind: k.kind, goal: k.goal, from: k.from_day, to: k.to_day, over: k.to_day < today, own: k.by === me.id && k.circle === c.id, joined: false, asked: false };
@@ -396,7 +404,7 @@ export async function more(path, b, x) {
       const f = q.plan ? rows.map(d => d.first).filter(v => v >= 0) : [];
       const todayRow = rows.find(d => d.day === today);
       const sent = await all(db.prepare('SELECT kind FROM words WHERE person = ? AND by = ? AND circle = ? AND day = ?').bind(p.id, me.id, c.id, today));
-      return json({ ok: true, person: o, first: f.length ? Math.round(f.reduce((a, v) => a + v, 0) / f.length) : -1, sent: sent.map(w => w.kind), mentorMe: !!r.mentor, slots: r.mentor && q.slots && todayRow ? todayRow.slots : '', sharesSlots: !!q.slots, wake: await wakeable(x, p.id) });
+      return json({ ok: true, person: o, first: f.length ? Math.round(f.reduce((a, v) => a + v, 0) / f.length) : -1, sent: sent.map(w => w.kind), mentorMe: !!r.mentor, slots: r.mentor && q.slots && todayRow ? todayRow.slots : '', sharesSlots: !!q.slots, wake: await wakeable(x, p.id), d: await weekOf(x, c.id, o) });
     }
     case 'word': {   // a cheer from anyone; a nudge, a note or a lighter day only from a mentor
       const kind = CHEERS.includes(b.kind) || b.kind === 'together' ? b.kind : (r.mentor || (owner && b.kind === 'note')) && MENTOR_WORDS.includes(b.kind) ? b.kind : null;

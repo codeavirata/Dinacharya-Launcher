@@ -72,11 +72,12 @@ export async function saveStudy(x, study) {
     for (const d of good) {
       if (d.day < m.joined || String(m.paused).split(',').includes(d.day)) continue;
       const v = d.in && typeof d.in === 'object' && num(d.in[m.circle], 0, 86400) ? Math.min(d.in[m.circle], d.all) : d.all;
-      rows.push({ c: m.circle, d: d.day, s: v, f: m.live && num(d.first, 0, 1439) ? d.first : -1, a: num(d.away, 0, 86400) ? Math.min(d.away, v) : -1 });
+      rows.push({ c: m.circle, d: d.day, s: v, f: m.live && num(d.first, 0, 1679) ? d.first : -1, a: num(d.away, 0, 86400) ? Math.min(d.away, v) : -1 });
     }
   }
   if (rows.length) await db.prepare('INSERT INTO study_days (circle, person, day, secs, first, away) SELECT json_extract(j.value, ?3), ?1, json_extract(j.value, ?4), json_extract(j.value, ?5), json_extract(j.value, ?6), json_extract(j.value, ?7) FROM json_each(?2) j WHERE 1 ON CONFLICT(circle, person, day) DO UPDATE SET secs = excluded.secs, first = excluded.first, away = excluded.away')
     .bind(me.id, JSON.stringify(rows), '$.c', '$.d', '$.s', '$.f', '$.a').run();
+  if (rows.length) await db.prepare('DELETE FROM boards WHERE n <= 20 AND circle IN (SELECT circle FROM members WHERE person = ?)').bind(me.id).run();
   if (Array.isArray(study.hush)) {
     await db.prepare('DELETE FROM hushed WHERE person = ?').bind(me.id).run();
     const off = mine.map(m => m.circle).filter(c => study.hush.includes(c));
@@ -112,6 +113,13 @@ async function past(x, id, from, to) {
   for (const r of await all(db.prepare('SELECT person, day, secs, first, away FROM study_days WHERE circle = ? AND day >= ? AND day <= ? AND day < ?').bind(id, from, to, x.sday))) put(r.person, r.day, r);
   for (const r of await all(db.prepare('SELECT d.person, d.day, d.study, m.paused FROM members m JOIN days d ON d.person = m.person WHERE m.circle = ? AND m.hours = 1 AND d.day >= m.joined AND d.day >= ? AND d.day <= ? AND d.day < ? AND d.study > 0').bind(id, from, to, x.sday)))
     if (!(out[r.person] || {})[r.day] && !String(r.paused).split(',').includes(r.day)) put(r.person, r.day, { secs: r.study * 60, first: -1, away: -1 });
+  return out;
+}
+
+/** The seconds of the days of this week of one person, -1 for days to come. */
+export async function weekOf(x, id, p) {
+  const from = monday(x.sday), got = (await past(x, id, from, plusDays(from, 6)))[p.id] || {}, out = [];
+  for (let i = 0; i < 7; i++) { const d = plusDays(from, i); out.push(d > x.sday ? -1 : d === x.sday ? Math.max(0, p.day) : got[d] ? got[d].secs : 0); }
   return out;
 }
 

@@ -27,6 +27,13 @@ final class Shapes {
         SHAPES.put(Glyph.TRASH, "PM4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5");
         SHAPES.put(Glyph.FLAG, "PM6 21V4M6 4.5h11.5l-2.5 4 2.5 4H6");
         SHAPES.put(Glyph.EXIT, "PM14 4H6v16h8M10.5 12H20M16.5 8.5 20 12l-3.5 3.5");
+        SHAPES.put(Glyph.LAMP, "PM7 11.5 9.2 4h5.6l2.2 7.5z|PM12 11.5V19M8.5 19.5h7");
+        SHAPES.put(Glyph.CUP, "PM5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v2M12 3v2");
+        SHAPES.put(Glyph.EYE, "PM3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12z|C12 12 2.5");
+        SHAPES.put(Glyph.BEFORE, "PM14.5 6l-6 6 6 6");
+        SHAPES.put(Glyph.AFTER, "PM9.5 6l6 6-6 6");
+        SHAPES.put(Glyph.GO, "SM8 5.5v13l11-6.5z");
+        SHAPES.put(Glyph.HOLD, "SM7 5h3.5v14H7z|SM13.5 5H17v14h-3.5z");
         SHAPES.put(Glyph.UNLOCK, "R5 11 14 9 2.5|PM8 11V7.5a4 4 0 0 1 7.7-1.5");
         SHAPES.put(Glyph.CANDLE, "R8.5 11 7 9.5 1|PM12 11V9|PM12 2.5c1.6 1.8 2.4 2.9 2.4 4.1a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.3 2.4-4.1z|PM5 20.5h14");
         SHAPES.put(Glyph.SHIELD, "PM12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z");
@@ -117,6 +124,9 @@ final class Shapes {
                 break;
             case 'F':
                 dots.addCircle(r.next(), r.next(), r.next(), Path.Direction.CW);
+                break;
+            case 'S':   // a solid shape
+                path(r, dots);
                 break;
             default:
                 path(r, lines);

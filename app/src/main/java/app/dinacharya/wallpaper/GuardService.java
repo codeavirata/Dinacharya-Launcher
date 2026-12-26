@@ -260,7 +260,8 @@ public class GuardService extends Service {
         lastBeat = now;
         refreshConfig(now);
         final boolean zen = ZenStore.running(this);   // Zen Space holds the whole phone: it needs the watcher even when no lock is set
-        if ((cfgOk && !GuardRules.shouldRun(cfg) && !zen) || !StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
+        final boolean study = StudyLock.holds(this);   // the study timer runs and holds the other apps
+        if ((cfgOk && !GuardRules.shouldRun(cfg) && !zen && !study) || !StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
             main.post(this::stopSelf);   // switched off by hand, nothing locked or paused any more, or a permission was taken away
             return 5000L;
         }
@@ -275,6 +276,7 @@ public class GuardService extends Service {
         }
         readEvents(now);
         if (zen) return zenStep(now);
+        if (study && studyStep(now)) return 500L;
         GuardLoop.Out out = loop.look(cfg, front.front(), coverPackage, safeSet(now), getPackageName(), Pro.open(this), now,
                 Store.zone(), tracker, env);
         if (out.dropCover) main.post(this::removeCover);
@@ -315,6 +317,32 @@ public class GuardService extends Service {
             return 400L;
         }
         return 700L;
+    }
+
+    private Set<String> studyApps = new HashSet<>();
+    private long studyAppsAt, lastStudyBack;
+
+    /** An app that is not allowed while the timer runs is in front: back to the timer. False when the app in front may stay. */
+    private boolean studyStep(long now) {
+        String f = front.front();
+        if (f.isEmpty() || GuardRules.isSafe(f, safeSet(now))) return false;
+        if (now - studyAppsAt > 3000L) {
+            studyApps = StudyLock.allowed(this);
+            studyAppsAt = now;
+        }
+        if (studyApps.contains(f)) return false;
+        if (now - lastStudyBack > 1500L) {
+            lastStudyBack = now;
+            main.post(() -> {
+                try {
+                    startActivity(new Intent(this, StudyActivity.class).putExtra(StudyActivity.EXTRA_PAGE, StudyActivity.TIMER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+                    Lang.toast(this, "Other apps are locked while you study. Pause to use the phone.", android.widget.Toast.LENGTH_SHORT).show();
+                } catch (RuntimeException e) {
+                    CrashLog.note(this, "study back", e);
+                }
+            });
+        }
+        return true;
     }
 
     private String cover() {

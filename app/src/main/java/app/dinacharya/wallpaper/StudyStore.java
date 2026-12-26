@@ -13,7 +13,7 @@ import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.List;
 
-/** Keeps {@link StudyData} on the phone, runs the study timer with its notification, and reminds of revisions once a day. Nothing of it is sent anywhere. */
+/** Keeps {@link StudyData} on the phone, runs the study timer with its notification, and reminds of revisions once a day. The names of subjects never leave the phone (see {@link StudyCount}). */
 final class StudyStore {
     static final String KEY = "study";
     private static final String CH_NOW = "study_now", CH_REMIND = "study_remind";
@@ -40,8 +40,52 @@ final class StudyStore {
         return d;
     }
 
+    /** A study day goes from four in the morning to four in the morning, so that a late night counts for the day it belongs to. */
+    static final int DAY_BEGINS = 4;
+
+    static long day(long ms) {
+        return java.time.Instant.ofEpochMilli(ms).atZone(Store.zone()).minusHours(DAY_BEGINS).toLocalDate().toEpochDay();
+    }
+
     static long today() {
+        return day(System.currentTimeMillis());
+    }
+
+    /** The day of the calendar, for the dates of exams and tests. */
+    static long date() {
         return LocalDate.now(Store.zone()).toEpochDay();
+    }
+
+    /** The minute of the study day a moment is at: half past midnight is 1470, because it comes after the evening. */
+    private static int minute(long ms) {
+        java.time.ZonedDateTime t = java.time.Instant.ofEpochMilli(ms).atZone(Store.zone());
+        return t.getHour() * 60 + t.getMinute() + (t.getHour() < DAY_BEGINS ? 1440 : 0);
+    }
+
+    /** A stretch of study is over: how long other apps were open in it is looked up away from the screen, and the groups hear of it. */
+    private static void stretch(Context context, long from, long to, long day) {
+        final Context c = context.getApplicationContext();
+        new Thread(() -> {
+            try {
+                if (to - from < 60000) return;
+                int away = StudyLock.away(c, from, to);
+                edit(c, d -> d.addAway(day, away));
+                CircleLive.count(c);
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "study stretch", e);
+            }
+        }, "study-stretch").start();
+    }
+
+    /** Study in a room of a group, which has a timer of its own, counts like any other. */
+    static void counted(Context c, long from, long to, int seconds) {
+        if (seconds < 60) return;
+        long day = day(from);
+        edit(c, d -> {
+            d.began(day, minute(from));
+            d.addSeconds(day, "", seconds);
+        });
+        stretch(c, from, to, day);
     }
 
     static boolean running(Context c) {
@@ -53,8 +97,12 @@ final class StudyStore {
     static synchronized void start(Context c, String subject, int minutes) {
         StudyData d = load(c);
         long now = System.currentTimeMillis();
-        if (d.running != null) d.finish(now, today());
+        if (d.running != null) finish(c);
+        if (CircleLive.now(c) == CircleLive.TOGETHER) CircleLive.finish(c);   // one timer at a time
+        d = load(c);
         d.start(subject, minutes, now);
+        d.runDay = today();
+        d.began(d.runDay, minute(now));
         save(c, d);
         tellGroups(c, d);
         follow(c, d);
@@ -63,10 +111,19 @@ final class StudyStore {
     static synchronized void pause(Context c, boolean on) {
         StudyData d = load(c);
         if (d.running == null || on == d.paused()) return;
-        if (on) d.pause(System.currentTimeMillis());
-        else d.resume(System.currentTimeMillis());
+        long now = System.currentTimeMillis(), from = d.since;
+        if (!on && StudyCount.runDay(d) != today()) {   // it goes on on another day: what was studied stays with its own day
+            String subject = d.running;
+            int left = d.goal > 0 ? (int) Math.max(1, d.goal - d.shown(now) / 60000) : 0;
+            finish(c);
+            start(c, subject, left);
+            return;
+        }
+        if (on) d.pause(now);
+        else d.resume(now);
         save(c, d);
         tellGroups(c, d);
+        if (on) stretch(c, from, now, StudyCount.runDay(d));
         follow(c, d);
     }
 
@@ -75,9 +132,11 @@ final class StudyStore {
         StudyData d = load(c);
         if (d.running == null) return 0;
         long now = System.currentTimeMillis(), last = d.endsAt() > 0 && d.endsAt() < now ? d.endsAt() : now;   // a run that ended last night counts for last night
-        int min = d.finish(now, java.time.Instant.ofEpochMilli(last).atZone(Store.zone()).toLocalDate().toEpochDay());
+        long from = d.since, day = d.runDay >= 0 ? d.runDay : day(last);
+        int min = d.finish(now, day);
         save(c, d);
         tellGroups(c, d);
+        if (from > 0) stretch(c, from, last, day);
         follow(c, d);
         return min;
     }
@@ -85,7 +144,11 @@ final class StudyStore {
     /** The groups that may see live study see that someone studies, never what. A session in a study room is left alone. */
     private static void tellGroups(Context c, StudyData d) {
         try {
-            if (!CircleStore.signedIn(c) || !CircleLive.shown(c) || CircleLive.now(c) == CircleLive.TOGETHER) return;
+            if (!CircleStore.signedIn(c) || CircleLive.now(c) == CircleLive.TOGETHER) return;
+            if (!CircleLive.shown(c)) {   // nobody sees it live, but the time counts
+                CircleLive.count(c);
+                return;
+            }
             if (d.running == null) CircleLive.finish(c);
             else if (d.paused()) CircleLive.rest(c);
             else CircleLive.study(c, d.endsAt(), false);
@@ -97,6 +160,7 @@ final class StudyStore {
 
     /** The notification and the alarm at the end follow what the timer does. */
     private static void follow(Context c, StudyData d) {
+        StudyLock.follow(c, d);
         try {
             wake(c, END, d.endsAt(), true);
             NotificationManager nm = c.getSystemService(NotificationManager.class);

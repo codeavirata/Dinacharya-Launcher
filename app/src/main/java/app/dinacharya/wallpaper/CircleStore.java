@@ -87,7 +87,9 @@ final class CircleStore {
     }
 
     static CircleClient client(Context c) {
-        return new CircleClient(new Http.Url(8000, 12000), InviteClient.BASE, p(c).getString("session", ""), today(c));
+        CircleClient api = new CircleClient(new Http.Url(8000, 12000), InviteClient.BASE, p(c).getString("session", ""), today(c));
+        api.studyDay = LocalDate.ofEpochDay(StudyStore.today()).toString();
+        return api;
     }
 
     /** Runs a call away from the screen, then {@code then} on it, unless the screen has closed. A session that has ended is forgotten here, once. */
@@ -114,7 +116,9 @@ final class CircleStore {
     /** Sends the numbers of the last days if there is anybody to see them, then reads the circles again. Not on the main thread. */
     static CircleClient.Answer sync(Context c) {
         CircleClient api = client(c);
+        CircleLive.ensure(c);
         CircleLive.push(api, c);
+        if (StudyCount.wanted(c)) api.call("study", "study", StudyCount.study(c));
         List<CircleClient.Circle> mine = circles(c);
         boolean seen = false;
         for (CircleClient.Circle x : mine) seen |= (x.shareScore || x.shareHours) && !x.paused;

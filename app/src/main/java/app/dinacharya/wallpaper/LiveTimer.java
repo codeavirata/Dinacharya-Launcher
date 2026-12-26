@@ -36,6 +36,16 @@ public final class LiveTimer {
         return now < at ? at : at + rest * MIN;
     }
 
+    /** Milliseconds of study in its rounds between two moments; the breaks do not count. */
+    public long studied(long from, long to) {
+        long sum = 0;
+        for (int i = 0; i < rounds; i++) {
+            long a = start + i * (study + rest) * MIN;
+            sum += Math.max(0, Math.min(to, a + study * MIN) - Math.max(from, a));
+        }
+        return sum;
+    }
+
     /** Which round it is, from 1. */
     public int round(long now) {
         if (now < start) return 1;
