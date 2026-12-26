@@ -101,7 +101,7 @@ final class CirclePage extends Page {
         w.addView(Ui.label(a, "Today", 14, Ui.MUTED, false), Ui.wide(a, 0));
         clock = HallKit.figures(a, HallKit.clock(today), 46, Ui.INK);
         w.addView(clock, Ui.wide(a, 4));
-        r.addView(w, Kit.grow());
+        r.addView(w, new LinearLayout.LayoutParams(-2, -2));   // the time is always shown whole; the words beside it take what is left
         LinearLayout g = Kit.column(a);
         g.setGravity(android.view.Gravity.END);
         TextView goal = CircleKit.own(a, Lang.tr("Goal") + " " + Lang.tr(CircleRules.span(d.dayGoal)), 14, Ui.MUTED, false);
@@ -116,7 +116,9 @@ final class CirclePage extends Page {
         g.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 10, Ui.RIPPLE));
         g.setContentDescription(Lang.tr("Daily goal") + ", " + Lang.tr(CircleRules.span(d.dayGoal)));
         g.setOnClickListener(v -> StudyActivity.open(a, StudyActivity.TIME));
-        r.addView(g, Kit.start(a, -2, -2, 12));
+        LinearLayout.LayoutParams rest = new LinearLayout.LayoutParams(0, -2, 1f);
+        rest.setMarginStart(a.dp(12));
+        r.addView(g, rest);
         c.addView(r, Ui.wide(a, 0));
         LinearLayout.LayoutParams bar = Ui.wide(a, 12);
         bar.setMarginStart(a.dp(4));
