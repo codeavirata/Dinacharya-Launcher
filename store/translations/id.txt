@@ -1,0 +1,77 @@
+APP NAME
+Dinacharya: Focus Launcher
+
+SHORT DESCRIPTION
+Launcher minimalis & perencana harian: blokir aplikasi, fokus, waktu layar.
+
+FULL DESCRIPTION
+Dinacharya adalah launcher minimalis sekaligus perencana rutinitas harian. Layar utama Android Anda menjadi perencana hari: apa yang dikerjakan sekarang, berapa lama lagi, dan apa berikutnya. Aplikasi yang mengganggu dibuat menunggu, jadi waktu layar berkurang dan Anda tetap produktif.
+
+Kebanyakan perencana ada di aplikasi yang lupa Anda buka. Launcher fokus ini menaruh rencana di tempat yang selalu Anda lihat, setiap kali membuka kunci ponsel.
+
+Layar utama minimalis
+• Bersih dan bebas gangguan, tanpa ikon dan tanpa feed
+• Jam, tanggal, dan setiap slot hari Anda, dengan slot saat ini disorot
+• Semua aplikasi dalam daftar teks sederhana dengan pencarian
+• Hari Anda juga bisa tampil di layar kunci sebagai wallpaper animasi
+
+Perencana rutinitas harian
+• Rencanakan hari dalam blok waktu: belajar, kerja, olahraga, makan, dan tidur
+• Tambahkan catatan dan daftar tugas, geser untuk mengurutkan
+• Rutinitas terpisah untuk akhir pekan atau satu hari (Pro)
+
+Alarm yang bertanya
+• Saat slot dimulai, pilih: mulai sekarang, mulai nanti, lanjutkan, atau ubah rencana
+• Alarm bangun dan pertanyaan lembut menjelang tidur
+
+Mode fokus dan pemblokir aplikasi
+• Jeda: menunggu sebentar sebelum aplikasi yang mengganggu terbuka, agar Anda bisa berbalik
+• Pemblokir aplikasi: kunci 3 aplikasi pada jam pilihan Anda atau saat belajar. Kelompok lebih besar dengan Pro
+• Batas waktu harian untuk aplikasi yang menyita waktu (Pro)
+• Mode murid: tidak ada jalan melewati kunci sampai slot selesai
+• Mode biksu: timer fokus yang menahan seluruh ponsel untuk kerja mendalam, hingga 3 jam. Panggilan telepon tetap berfungsi
+
+Alat belajar
+• Timer yang menjumlahkan waktu per mata pelajaran
+• Hitung mundur ujian, silabus, dan nilai tryout dengan grafik
+• Pengingat revisi setelah 1, 3, 7, dan 21 hari
+
+Grup belajar
+• Buat grup dengan teman, teman sekelas, atau kelas bimbel
+• Lihat siapa yang sedang belajar, dan masuk ke ruang belajar dengan ronde dan jeda berwaktu
+• Peringkat mingguan, target tim, dan tantangan
+• Mentor bisa memberi tugas dan melihat siapa yang butuh bantuan
+• Opsional. Anda memilih apa yang dilihat tiap grup, dan tidak ada obrolan terbuka
+
+Waktu layar dan kebiasaan
+• Lihat waktu layar per aplikasi dan waktu Anda per kegiatan
+• Skor untuk setiap hari, dan laporan yang bisa disimpan sebagai PDF
+• Tren mingguan, target, dan rangkaian hari untuk kebiasaan yang lebih baik (Pro)
+
+Hanya ingin launcher minimalis?
+Pilih gaya "Sederhana": jam, beberapa nama aplikasi, dan wallpaper yang tenang. Tanpa jadwal dan tanpa alarm. Bisa diganti kapan saja.
+
+Dibuat untuk
+• Pelajar yang bersiap ujian dan butuh perencana belajar yang benar-benar diikuti
+• Orang yang bekerja dari rumah dan ingin manajemen waktu serta fokus yang lebih baik
+• Siapa pun yang ingin detoks digital dan launcher sederhana tanpa meninggalkan ponsel pintar
+
+15 bahasa
+Indonesia, Inggris, Hindi, Bengali, Gujarati, Marathi, Tamil, Telugu, Arab, Prancis, Jerman, Italia, Portugis, Rusia, dan Spanyol.
+
+Gratis dan Pro
+Layar utama, perencana, alarm, tugas, dan laporan hari ini gratis, begitu juga mode murid, mode biksu, alat belajar, dan satu grup. Ada iklan kecil di beberapa halaman dasbor dan satu iklan pendek setelah sesi biksu, tidak pernah di layar utama, alarm, atau layar kunci. Pro, bulanan atau sekali untuk selamanya, menghapus iklan dan membuka semua yang bertanda Pro.
+
+Data Anda
+Rutinitas dan laporan tetap di ponsel, kecuali Anda mencadangkannya ke Google Drive Anda sendiri atau membagikan skor. Grup, cuaca, dan undangan bersifat opsional dan hanya mengirim yang diperlukan. Beberapa angka penggunaan anonim (seperti "penyiapan selesai") dikirim ke Firebase Analytics untuk membantu kami memperbaiki aplikasi; Anda bisa mematikannya di Setelan. Layanan aksesibilitas tidak digunakan. Akses penggunaan dan "tampil di atas aplikasi lain" hanya untuk waktu aplikasi dan kunci.
+
+Anda bisa kembali ke layar utama lama kapan saja.
+
+WHAT'S NEW
+• Alat belajar: timer per mata pelajaran, hitung mundur ujian, silabus, revisi, dan tryout
+• Lingkaran kini menjadi Grup belajar, dengan desain lebih sederhana
+• Mode murid dan mode biksu gratis, dan 3 aplikasi bisa dikunci
+• Rutinitas: pilihan alarm dan fokus yang jelas di tiap slot, dan garis merah untuk waktu sekarang
+• Dua gaya: Perencana dan Sederhana
+• Satu login untuk cadangan dan grup
+• Kirim masukan dari Pengaturan

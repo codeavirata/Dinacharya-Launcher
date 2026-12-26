@@ -279,7 +279,12 @@ final class CircleKit {
     }
 
     static TextView pill(Activity a, String name, boolean on, View.OnClickListener click) {
-        TextView t = own(a, Lang.tr(name), 14, Ui.INK, true);
+        return typed(a, Lang.tr(name), on, click);
+    }
+
+    /** A chip whose words are in the person's language already, or were typed by a person. */
+    static TextView typed(Activity a, String name, boolean on, View.OnClickListener click) {
+        TextView t = own(a, name, 14, Ui.INK, true);
         t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
@@ -293,11 +298,16 @@ final class CircleKit {
 
     /** Chips that go on in the next line when there is no more room. */
     static View wrapped(Activity a, String[] names, java.util.function.IntPredicate on, java.util.function.IntConsumer pick) {
+        return wrappedTyped(a, Lang.tr(names), on, pick);
+    }
+
+    /** The same for {@code names} that are not to be translated (again). */
+    static View wrappedTyped(Activity a, String[] names, java.util.function.IntPredicate on, java.util.function.IntConsumer pick) {
         LinearLayout col = Kit.column(a), row = null;
         float room = a.getResources().getDisplayMetrics().widthPixels / a.getResources().getDisplayMetrics().density - 74, used = 0;
         for (int i = 0; i < names.length; i++) {
             final int k = i;
-            TextView t = pill(a, names[i], on.test(i), v -> pick.accept(k));
+            TextView t = typed(a, names[i], on.test(i), v -> pick.accept(k));
             t.measure(0, 0);
             float w = t.getMeasuredWidth() / a.getResources().getDisplayMetrics().density;
             if (row == null || used + 8 + w > room) {

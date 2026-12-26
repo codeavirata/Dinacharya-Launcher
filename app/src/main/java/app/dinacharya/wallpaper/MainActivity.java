@@ -917,8 +917,12 @@ public class MainActivity extends LangActivity {
             item.addView(pill, new LinearLayout.LayoutParams(dp(sun ? 48 : Kit.clean() ? 60 : 64), dp(sun ? 34 : 32)));
             TextView label = Ui.label(this, TAB_NAMES[i], 12, Ui.MUTED, false);
             label.setGravity(Gravity.CENTER);
-            label.setSingleLine(true);
-            item.addView(label, Ui.wrap(this, Kit.sunrise() ? 2 : 4));
+            label.setMaxLines(1);
+            label.setPadding(dp(1), 0, dp(1), 0);
+            label.setAutoSizeTextTypeUniformWithConfiguration(7, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);   // a long name gets smaller letters and never reaches the next one
+            LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(19 * Math.max(1, Math.min(1.5f, getResources().getConfiguration().fontScale))));
+            ll.topMargin = dp(Kit.sunrise() ? 1 : 3);
+            item.addView(label, ll);
             item.setOnClickListener(v -> go(t));
             if (!AppMode.shows(appMode, i)) item.setVisibility(View.GONE);   // Simple: no Routine, no Insights (the others share the bar)
             tabIcons[i] = g;
