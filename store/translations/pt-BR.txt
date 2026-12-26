@@ -70,7 +70,7 @@ Você pode voltar à sua tela inicial antiga quando quiser.
 
 WHAT'S NEW
 • Ferramentas de estudo: cronômetro por matéria, contagem para a prova, conteúdo, revisão e simulados
-• Círculo agora é Grupos de estudo, com design mais simples
+• Grupos de estudo: estude com amigos, veja quem está estudando e a classificação da semana
 • Modo discípulo e modo monge grátis, e você pode bloquear 3 apps
 • Rotina: alarme e foco claros em cada bloco, e uma linha vermelha com a hora
 • Dois estilos: Planejador e Simples

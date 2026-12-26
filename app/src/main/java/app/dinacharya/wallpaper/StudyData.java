@@ -18,7 +18,7 @@ public final class StudyData {
     public static final int MOST_RUN = 240;
     /** Minutes by subject are kept this many days. */
     public static final int KEEP_DAYS = 120;
-    public static final int MOST = 60, MOST_TOPICS = 300, NAME = 100;
+    public static final int MOST = 60, MOST_TOPICS = 500, NAME = 160;
 
     public static final class Exam {
         public String name;
@@ -98,6 +98,8 @@ public final class StudyData {
     private final TreeMap<Long, Map<String, Integer>> time = new TreeMap<>();
     /** The hour of the reminder for revisions, in minutes of the day; -1 when it is off. */
     public int remindAt = 480;
+    /** Minutes of study a person wants each day. */
+    public int dayGoal = 240;
 
     /** The timer: the subject it runs for (null when it does not run), when it went on (0 while it is paused) and what it had before that, in ms. */
     public String running;
@@ -151,20 +153,83 @@ public final class StudyData {
         if (old.equals(running)) running = n;
     }
 
-    /** Adds the topics written one on each line (or divided by commas on one line); returns how many were new. */
+    /**
+     * The topics in what a person typed or pasted: one on each line, without the numbers and bullets in front. A single line, or a line too long to be
+     * one topic, is divided at its semicolons, bullets or commas, but never inside brackets. The same topic twice counts once.
+     */
+    public static List<String> topicsIn(String text) {
+        List<String> out = new ArrayList<>();
+        if (text == null) return out;
+        String[] lines = text.replace('\u2028', '\n').replace('\u2029', '\n').split("[\\r\\n]+");
+        int filled = 0;
+        for (String l : lines) if (!l.trim().isEmpty()) filled++;
+        for (String l : lines) {
+            if (l.trim().isEmpty()) continue;
+            if (filled > 1 && l.trim().length() <= LONG) put(out, l);
+            else for (String part : divide(l)) put(out, part);
+        }
+        return out;
+    }
+
+    /** A line longer than this is a list, not one topic. */
+    private static final int LONG = 110;
+
+    private static List<String> divide(String line) {
+        char at = line.indexOf('\u2022') >= 0 ? '\u2022' : line.indexOf(';') >= 0 ? ';' : line.indexOf('|') >= 0 ? '|' : line.indexOf('\u0964') >= 0 ? '\u0964' : ',';
+        List<String> out = new ArrayList<>();
+        int deep = 0, from = 0;
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (c == '(' || c == '[') deep++;
+            else if (c == ')' || c == ']') deep = Math.max(0, deep - 1);
+            else if (deep == 0 && (c == at || at == ',' && c == '\u060C')) {
+                out.add(line.substring(from, i));
+                from = i + 1;
+            }
+        }
+        out.add(line.substring(from));
+        return out;
+    }
+
+    private static void put(List<String> out, String raw) {
+        String t = clean(raw.replaceFirst("^[\\s\\-\u2013\u2014*\u2022\u25CF\u25CB\u25AA\u25A0\u2023\u27A2\u2713#>]+", "").replaceFirst("^\\(?(\\d{1,3}(\\.\\d{1,3})*|[ivxIVX]{1,5}|[a-zA-Z])[.):]\\s+", "").replaceFirst("[\\s,;.\u0964]+$", ""));
+        if (t.isEmpty()) return;
+        for (String o : out) if (o.equalsIgnoreCase(t)) return;
+        out.add(t);
+    }
+
+    /** Those of {@code names} that the subject does not have yet. */
+    public static List<String> fresh(Subject s, List<String> names) {
+        List<String> out = new ArrayList<>();
+        for (String n : names) if (topic(s, n) == null) out.add(n);
+        return out;
+    }
+
+    /** Adds the topics in {@code text}; returns how many were new. */
     public static int addTopics(Subject s, String text) {
         int n = 0;
-        String[] parts = text == null ? new String[0] : text.contains("\n") ? text.split("\n") : text.split(",");
-        for (String p : parts) {
-            String name = clean(p);
-            if (name.isEmpty() || s.topics.size() >= MOST_TOPICS) continue;
-            boolean has = false;
-            for (Topic t : s.topics) if (t.name.equalsIgnoreCase(name)) has = true;
-            if (has) continue;
+        for (String name : fresh(s, topicsIn(text))) {
+            if (s.topics.size() >= MOST_TOPICS) break;
             s.topics.add(new Topic(name));
             n++;
         }
         return n;
+    }
+
+    public static Topic topic(Subject s, String name) {
+        if (s != null) for (Topic t : s.topics) if (t.name.equalsIgnoreCase(name)) return t;
+        return null;
+    }
+
+    /** The exam and the test that are the same as one read earlier: a page may hold an older copy. */
+    public Exam exam(Exam old) {
+        for (Exam e : exams) if (e.day == old.day && e.name.equals(old.name)) return e;
+        return null;
+    }
+
+    public Test test(Test old) {
+        for (Test t : tests) if (t.day == old.day && t.name.equals(old.name) && t.got == old.got && t.of == old.of) return t;
+        return null;
     }
 
     /** A topic is finished today (its revisions begin), or not finished after all. */
@@ -305,6 +370,17 @@ public final class StudyData {
         return n;
     }
 
+    /** Days in a row with study, up to today; a day that is not over yet does not break it. */
+    public int streak(long today) {
+        long d = minutes(today, today) > 0 ? today : today - 1;
+        int n = 0;
+        while (minutes(d, d) > 0) {
+            n++;
+            d--;
+        }
+        return n;
+    }
+
     /** The subjects to choose from for the timer: those of the syllabus, then others that have time. */
     public List<String> names() {
         List<String> out = new ArrayList<>();
@@ -321,7 +397,7 @@ public final class StudyData {
     // ------------------------------------------------------------------ as text
 
     public String serialize() {
-        StringBuilder sb = new StringBuilder(MAGIC).append("\nremind\t").append(remindAt).append('\n');
+        StringBuilder sb = new StringBuilder(MAGIC).append("\nremind\t").append(remindAt).append("\ngoal\t").append(dayGoal).append('\n');
         for (Exam e : exams) sb.append("E\t").append(e.name).append('\t').append(e.day).append('\n');
         for (Subject s : subjects) {
             sb.append("S\t").append(s.name).append('\n');
@@ -344,6 +420,7 @@ public final class StudyData {
             try {
                 switch (p[0]) {
                     case "remind": d.remindAt = Math.max(-1, Math.min(1439, Integer.parseInt(p[1]))); break;
+                    case "goal": d.dayGoal = Math.max(15, Math.min(1080, Integer.parseInt(p[1]))); break;
                     case "E": d.exams.add(new Exam(p[1], Long.parseLong(p[2]))); break;
                     case "S": at = d.addSubject(p[1]); break;
                     case "T": {

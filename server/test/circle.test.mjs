@@ -40,7 +40,7 @@ globalThis.fetch = async (url, init) => {
   if (google.down) return new Response('no', { status: 503 });
   if (google.noPost && init.method === 'POST') return new Response('no', { status: 404 });
   const t = decodeURIComponent(String(init.body || (String(url).split('?access_token=')[1] || '')).replace('access_token=', '')) || String((init.headers || {}).authorization).slice(7);
-  const id = { asg: '1001', kabir: '1002', nisha: '1003', tara: '1004', evil: '1005' }[t.split('-')[0]];
+  const id = { asg: '1001', kabir: '1002', nisha: '1003', tara: '1004', evil: '1005', boss: '1006', guest: '1007' }[t.split('-')[0]];
   if (!id) return new Response('{"error":"invalid_token"}', { status: 400 });
   if (String(url).includes('userinfo')) return new Response(JSON.stringify({ sub: '10000' + id }));
   return new Response(JSON.stringify({ aud: (t.includes('other') ? '999999999999' : t.includes('prefix') ? '3441570824671' : '344157082467') + (t.includes('legacy') ? '' : '-abc') + '.apps.googleusercontent.com', sub: t.includes('nosub') ? undefined : '10000' + id, expires_in: t.includes('old') ? '0' : '3000' }));
@@ -127,6 +127,27 @@ ok('only the owner can remove, rename or change the code', (await post('remove',
 const taraId = r.people.find(p => p.name === 'Tara').id, kabirId = r.people.find(p => p.name === 'Kabir').id;
 await post('remove', { circle: c1, person: taraId }, asg);
 ok('someone removed is out, and cannot come back with the code', (await post('open', { circle: c1 }, tara)).gone === true && (await post('join', { code }, tara)).status === 400);
+r = await post('gone', { circle: c1 }, asg);
+ok('the owner sees who was removed, nobody else does', r.people.length === 1 && r.people[0].name === 'Tara' && (await post('gone', { circle: c1 }, kabir)).status === 403);
+ok('and can let them back in', (await post('letback', { circle: c1, person: taraId }, kabir)).status === 403 && (await post('letback', { circle: c1, person: taraId }, asg)).ok && (await post('gone', { circle: c1 }, asg)).people.length === 0 && (await post('look', { code }, tara)).ok === true);
+ok('only the owner can hand a circle over, and only to a member', (await post('handover', { circle: c1, person: kabirId }, kabir)).status === 403 && (await post('handover', { circle: c1, person: taraId }, asg)).status === 400);
+await post('handover', { circle: c1, person: kabirId }, asg);
+ok('handed over', (await post('open', { circle: c1 }, asg)).owner === false && (await post('open', { circle: c1 }, kabir)).owner === true);
+await post('handover', { circle: c1, person: asgId }, kabir);
+{
+  const boss = await enter('boss', 'Boss'), guest = await enter('guest', 'Guest'), g = await post('create', { name: 'Short lived', pro: true }, boss), gc = (await post('open', { circle: g.circle }, boss)).code;
+  await post('join', { code: gc }, guest);
+  await post('notice', { circle: g.circle, title: 'Hello', body: '' }, boss);
+  await post('room', { circle: g.circle, name: 'Room', study: 25, rest: 5, rounds: 2, startIn: 5, every: 0 }, guest);
+  await post('share', { circle: g.circle, score: true, hours: true, live: true }, guest);
+  await post('date', { circle: g.circle, name: 'Exam', on: plusDays(today, 5) }, boss);
+  ok('a circle is deleted only by its owner, with its right name', (await post('disband', { circle: g.circle, name: 'Short lived' }, guest)).status === 403 && (await post('disband', { circle: g.circle, name: 'Other' }, boss)).status === 400 && (await post('open', { circle: g.circle }, guest)).ok);
+  await post('disband', { circle: g.circle, name: 'Short lived' }, boss);
+  const left = ['circles', 'members', 'rooms', 'notices', 'words', 'circle_more', 'member_more', 'live_share', 'boards', 'teams', 'asks', 'removed', 'together', 'tasks', 'challenges'].filter(t => JSON.stringify(real.prepare('SELECT * FROM ' + t).all()).includes(g.circle));
+  ok('then it is gone for everyone and leaves nothing' + left, left.length === 0 && (await post('open', { circle: g.circle }, guest)).gone === true && (await post('look', { code: gc }, guest)).status === 400);
+  await post('delete', {}, boss); await post('delete', {}, guest);
+}
+await post('remove', { circle: c1, person: taraId }, asg);
 r = await post('newcode', { circle: c1 }, asg);
 ok('an old code stops working', r.code !== code && (await post('look', { code }, tara)).status === 400);
 await post('block', { person: kabirId }, nisha);
@@ -215,7 +236,7 @@ ok('numbers older than three weeks are deleted', real.prepare('SELECT COUNT(*) A
 let five = 0, n = 0;
 const again = await enter('kabir', 'Kabir');
 const evils = ["' OR '1'='1", "'; DROP TABLE people; --", null, 5, [], {}, [['x']], '\u0000', 'a'.repeat(7000), '\ud800', true, -1, 1e999];
-for (const path of ['signin', 'state', 'open', 'days', 'create', 'look', 'join', 'name', 'share', 'leave', 'remove', 'newcode', 'rename', 'report', 'block', 'live', 'session', 'now', 'person', 'word', 'goal', 'date', 'see', 'common', 'rooms', 'room', 'roomoff', 'roomgo', 'notices', 'notice', 'read', 'noticeoff', 'tasks', 'task', 'taskdone', 'taskoff', 'challenges', 'challenge', 'challengejoin', 'result', 'mentor', 'teams', 'mentorset', 'asks', 'answer', 'rules', 'seen', 'star', 'nothing', '../state', "state'--"])
+for (const path of ['signin', 'state', 'open', 'days', 'create', 'look', 'join', 'name', 'share', 'leave', 'remove', 'newcode', 'rename', 'report', 'disband', 'handover', 'gone', 'letback', 'block', 'live', 'session', 'now', 'person', 'word', 'goal', 'date', 'see', 'common', 'rooms', 'room', 'roomoff', 'roomgo', 'notices', 'notice', 'read', 'noticeoff', 'tasks', 'task', 'taskdone', 'taskoff', 'challenges', 'challenge', 'challengejoin', 'result', 'mentor', 'teams', 'mentorset', 'asks', 'answer', 'rules', 'seen', 'star', 'nothing', '../state', "state'--"])
   for (const v of evils) for (const b of [{ circle: v, person: v, code: v, name: v, days: v, day: v, why: v, token: v, state: v, left: v, study: v, rest: v, rounds: v, startIn: v }, { circle: c1, person: v, days: [v, { day: v, score: v }], name: v, day: v }]) { n++; if ((await post(path, b, again)).status >= 500) five++; }
 for (const raw of ['', '{', '[]', 'null', '"x"']) { n++; if ((await post('state', null, again, raw)).status >= 500) five++; }
 ok('hostile values never make it fail (' + n + ')', five === 0);

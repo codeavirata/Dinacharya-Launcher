@@ -16,7 +16,7 @@ final class Glyph extends View {
             PLAY = 25, MOON = 26, SEARCH = 27, UPLOAD = 28, CLOUD_CHECK = 29, SPARK = 30, ALARM = 31, QUOTE = 32, PAUSE = 33, LIST = 34, CHEVRON_DOWN = 35, FLAME = 36, GRID = 37, WAND = 38, GIFT = 39, BACK = 40,
             COFFEE = 41, SWAP = 42, MORE = 43, EDIT = 44, PLUS = 45, SEND = 46,
             SUN = 47, ROWS = 48, SHARE = 49, CLOCK = 50, DOWNLOAD = 51, QR = 52, WALL = 53, PHONE = 54, EYE_OFF = 55, CHECK_ROUND = 56, SWIPE_UP = 57, LAYERS = 58, CALL = 59, CLIP = 60, PEOPLE = 61, PIN = 62, INVITE = 63,
-            VIBRATE = 64, MUTE = 65, BELL_OFF = 66, UNLOCK = 67, CANDLE = 68;
+            VIBRATE = 64, MUTE = 65, BELL_OFF = 66, UNLOCK = 67, CANDLE = 68, TRASH = 69, FLAG = 70, EXIT = 71;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path a = new Path();
