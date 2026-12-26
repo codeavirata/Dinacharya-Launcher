@@ -93,7 +93,9 @@ final class CircleKit {
         });
         e.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         e.setOnEditorActionListener((v, act, ev) -> {
-            if (act != android.view.inputmethod.EditorInfo.IME_ACTION_DONE) return false;
+            boolean enter = ev != null && ev.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER;   // some keyboards send the key itself
+            if (act != android.view.inputmethod.EditorInfo.IME_ACTION_DONE && !enter) return false;
+            if (enter && ev.getAction() != android.view.KeyEvent.ACTION_DOWN) return true;
             d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick();
             return true;
         });
