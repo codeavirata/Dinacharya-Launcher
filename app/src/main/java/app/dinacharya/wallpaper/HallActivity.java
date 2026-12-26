@@ -297,7 +297,7 @@ public final class HallActivity extends LangActivity {
         n.setPaddingRelative(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
         box.addView(n, Ui.wide(this, 0));
         String about = r.str("about");
-        TextView t = CircleKit.own(this, about.isEmpty() ? Lang.tr("Owner") + ": " + r.str("owner") : about, 15, Ui.MUTED, false);
+        TextView t = CircleKit.own(this, about.isEmpty() ? r.str("owner").isEmpty() ? Lang.tr(r.num("members") == 1 ? "1 member" : r.num("members") + " members") : Lang.tr("Owner") + ": " + r.str("owner") : about, 15, Ui.MUTED, false);
         t.setLineSpacing(Ui.dp(this, 2), 1f);
         t.setPaddingRelative(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
         box.addView(t, Ui.wide(this, 6));
