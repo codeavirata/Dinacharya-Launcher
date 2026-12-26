@@ -70,7 +70,7 @@ public final class CircleTest {
 
         // answers that say no
         a = with(400, "{\"ok\":false,\"error\":\"This circle is full.\"}", "s").call("join");
-        ok("a refusal has its sentence", !a.ok && !a.network && a.error.equals("This circle is full."));
+        ok("a refusal has its sentence", !a.ok && !a.network && a.error.equals("This group is full."));
         a = with(401, "{\"ok\":false,\"error\":\"x\",\"signedOut\":true}", "s").call("state");
         ok("an ended session is told", a.signedOut && !a.ok);
         a = with(400, "{\"ok\":false,\"error\":\"x\",\"pro\":true}", "s").call("create");

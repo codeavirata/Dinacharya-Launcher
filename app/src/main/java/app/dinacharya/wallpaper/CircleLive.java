@@ -217,7 +217,7 @@ final class CircleLive {
             NotificationManager nm = c.getSystemService(NotificationManager.class);
             if (nm == null) return;
             int is = now(c);
-            if (is == NONE) {
+            if (is == NONE || is != TOGETHER && StudyStore.running(c)) {   // the study timer has its own, with the subject and the same buttons
                 nm.cancel(NOTE_NOW);
                 return;
             }
@@ -233,7 +233,7 @@ final class CircleLive {
                 b.setContentText(Lang.tr("Round " + t.round(now) + " of " + t.rounds));
             } else {
                 b.setWhen(p(c).getLong("lv_from", now));
-                b.setContentText(Lang.tr("Your circle sees this until") + " " + clock(c, end));
+                b.setContentText(Lang.tr("Your group sees this until") + " " + clock(c, end));
                 b.addAction(rest ? button(c, "Back to study", BACK) : button(c, "Take a break", REST));
             }
             b.setContentTitle(Lang.tr(rest ? "On a break" : "Studying live"));
