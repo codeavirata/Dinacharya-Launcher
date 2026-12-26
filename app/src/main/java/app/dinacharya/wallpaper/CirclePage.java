@@ -394,7 +394,7 @@ final class CirclePage extends Page {
     private void seen(CircleAlerts.Item i) {
         CircleStore.ask(a, api -> {
             CircleClient.Answer r = api.call("seen", "id", i.id);
-            if (r.ok) CircleStore.sync(a.getApplicationContext());
+            if (r.ok) CircleStore.syncSoon(a);
             return r;
         }, r -> {
             if (r.ok) show();
