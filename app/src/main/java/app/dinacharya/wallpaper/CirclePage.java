@@ -80,7 +80,7 @@ final class CirclePage extends Page {
         int today = d.minutes(t, t) + (on ? (int) (d.shown(now) / 60000) : 0), run = d.streak(t);
         LinearLayout c = CircleKit.card(a, study, 14);
         LinearLayout r = Kit.line(a);
-        View ring = new CircleDraw.Ring(a, today / (float) d.dayGoal, CircleDraw.full(), CircleDraw.pale(), 124, 11, Lang.tr(CircleRules.span(today)), Lang.tr("of " + CircleRules.span(d.dayGoal)));
+        View ring = new CircleDraw.Ring(a, today / (float) d.dayGoal, CircleDraw.full(), CircleDraw.pale(), 124, 11, Lang.tr(CircleRules.span(today)), Lang.tr("Goal") + " " + Lang.tr(CircleRules.span(d.dayGoal)));
         r.addView(ring);
         LinearLayout w = Kit.column(a);
         w.addView(CircleKit.own(a, on ? d.running.isEmpty() ? Lang.tr("Study") : d.running : Lang.tr("Studied today"), 15, Ui.MUTED, false), Ui.wide(a, 0));

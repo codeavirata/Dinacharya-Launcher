@@ -840,6 +840,9 @@ public class CircleActivity extends CircleScreen {
         TextView n = Ui.label(this, name, 13, Ui.INK, true);
         n.setGravity(Gravity.CENTER);
         n.setMaxLines(2);
+        float room = getResources().getDisplayMetrics().widthPixels / 4f - Ui.dp(this, 14), wide = 0;
+        for (String w : Lang.tr(name).split(" ")) wide = Math.max(wide, n.getPaint().measureText(w));
+        if (wide > room) n.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, n.getTextSize() * Math.max(0.7f, room / wide));   // a word is never cut in two
         t.addView(n, Ui.wide(this, 8));
         t.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 16, Ui.RIPPLE));
         t.setContentDescription(Lang.tr(name));

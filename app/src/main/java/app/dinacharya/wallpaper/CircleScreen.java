@@ -253,6 +253,7 @@ abstract class CircleScreen extends LangActivity {
             say("Only you are here so far");
             return;
         }
+        who.sort((a, b) -> a.mentor != b.mentor ? a.mentor ? -1 : 1 : a.name.compareToIgnoreCase(b.name));
         choosePerson("Who becomes the owner?", who, p -> makeOwner(p, this::reread));
     }
 
