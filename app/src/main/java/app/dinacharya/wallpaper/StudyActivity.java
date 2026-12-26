@@ -652,8 +652,8 @@ public final class StudyActivity extends Activity {
         View b = Kit.answer(this, true, Glyph.PLUS, n == 0 ? "Add topics" : n == 1 ? "Add 1 topic" : "Add " + n + " topics", v -> {
             if (add(typed.getText().toString(), false)) {
                 typed.setText("");
-                finish();
                 if (!getIntent().getBooleanExtra("back", false)) openSubject(at, SUBJECT);
+                finish();
             }
         });
         b.setAlpha(all.isEmpty() ? 0.5f : 1f);
