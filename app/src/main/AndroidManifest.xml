@@ -243,7 +243,8 @@
         <activity
             android:name=".StudyActivity"
             android:exported="false"
-            android:label="Study" />
+            android:label="Study"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".PerformanceActivity"
             android:exported="false"

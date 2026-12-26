@@ -36,18 +36,11 @@ final class CirclePage extends Page {
         body.addView(Kit.head(a, Glyph.PEOPLE, "Study groups", "Alone or with people you know", helpAction("Study groups"), person).view, Ui.wide(a, 0));
         study = Kit.column(a);
         body.addView(study, Ui.wide(a, 0));
-        body.addView(heading("Your groups"), Ui.wide(a, 28));
         box = Kit.column(a);
         body.addView(box, Ui.wide(a, 0));
         note = Ui.label(a, "", 14, Ui.MUTED, false);
         note.setPaddingRelative(a.dp(4), 0, 0, 0);
         body.addView(note, Ui.wide(a, 12));
-    }
-
-    private TextView heading(String text) {
-        TextView t = Ui.label(a, text, 17, Ui.INK, true);
-        t.setPaddingRelative(a.dp(4), 0, 0, 0);
-        return t;
     }
 
     @Override
@@ -67,62 +60,78 @@ final class CirclePage extends Page {
 
     // ------------------------------------------------------------------ my own study
 
-    /** The one main thing to do here, and the four tools. All of it works without an account and without a network. */
+    /** Today against the daily goal, the one main button, and the four tools. All of it works without an account and without a network. */
     private void own() {
         study.removeAllViews();
         StudyData d = StudyStore.load(a);
-        long t = StudyStore.today(), now = System.currentTimeMillis(), monday = t - (java.time.LocalDate.ofEpochDay(t).getDayOfWeek().getValue() - 1);
+        long t = StudyStore.today(), now = System.currentTimeMillis();
+        int day = java.time.LocalDate.ofEpochDay(t).getDayOfWeek().getValue() - 1;
         boolean on = d.running != null && !d.over(now);
+        int today = d.minutes(t, t) + (on ? (int) (d.shown(now) / 60000) : 0), run = d.streak(t);
         LinearLayout c = CircleKit.card(a, study, 14);
         LinearLayout r = Kit.line(a);
+        View ring = new CircleDraw.Ring(a, today / (float) d.dayGoal, CircleDraw.full(), CircleDraw.pale(), 124, 11, Lang.tr(CircleRules.span(today)), Lang.tr("of " + CircleRules.span(d.dayGoal)));
+        r.addView(ring);
         LinearLayout w = Kit.column(a);
-        w.addView(CircleKit.quiet(a, on ? d.running.isEmpty() ? Lang.tr("Study") : d.running : Lang.tr("Studied today")), Ui.wide(a, 0));
+        w.addView(CircleKit.own(a, on ? d.running.isEmpty() ? Lang.tr("Study") : d.running : Lang.tr("Studied today"), 15, Ui.MUTED, false), Ui.wide(a, 0));
         if (on && !d.paused()) {
             android.widget.Chronometer k = new android.widget.Chronometer(a);
             k.setBase(android.os.SystemClock.elapsedRealtime() + (d.goal > 0 ? d.endsAt() - now : -d.shown(now)));
             k.setCountDown(d.goal > 0);
-            k.setTextSize(34);
+            k.setTextSize(32);
             k.setTypeface(Ui.head());
             k.setTextColor(Ui.TEAL_DARK);
             k.setIncludeFontPadding(false);
             CircleKit.asTyped(k);
             k.start();
             w.addView(k, Ui.wide(a, 4));
-        } else w.addView(Ui.display(a, on ? StudyActivity.clock(d.shown(now)) : Lang.tr(CircleRules.span(d.minutes(t, t))), 34, Ui.INK), Ui.wide(a, 2));
-        r.addView(w, Kit.grow());
-        r.addView(CircleKit.small(a, "By subject", v -> StudyActivity.open(a, StudyActivity.TIME)));
+            w.addView(CircleKit.quiet(a, d.goal > 0 ? Lang.tr("Until") + " " + CircleLive.clock(a, d.endsAt()) : Lang.tr("Studying")), Ui.wide(a, 4));
+        } else {
+            int gone = d.dayGoal - today;
+            String say = on ? Lang.tr("Paused") : today == 0 ? Lang.tr("Start your first session") : gone > 0 ? Lang.tr(CircleRules.span(gone)) + " " + Lang.tr("to go") : Lang.tr("Goal reached");
+            w.addView(CircleKit.own(a, say, 20, Ui.INK, true), Ui.wide(a, 2));
+            if (run > 1) w.addView(CircleKit.own(a, Lang.tr(run + " days in a row"), 14, Ui.TEAL_DARK, true), Ui.wide(a, 6));
+        }
+        r.addView(w, CircleKit.after(a, 20));
         c.addView(r, Ui.wide(a, 0));
-        c.addView(CircleKit.quiet(a, on ? d.paused() ? Lang.tr("Paused") : d.goal > 0 ? Lang.tr("Until") + " " + CircleLive.clock(a, d.endsAt()) : Lang.tr("Studying")
-                : Lang.tr("This week") + ": " + Lang.tr(CircleRules.span(d.minutes(monday, t)))), Ui.wide(a, 2));
-        c.addView(Kit.answer(a, true, on ? Glyph.TIMER : Glyph.PLAY, on ? "Open the timer" : "Start studying", v -> StudyActivity.open(a, StudyActivity.TIMER)), Ui.wide(a, 16));
+        c.addView(Kit.answer(a, true, on ? Glyph.TIMER : Glyph.PLAY, on ? "Open the timer" : "Start studying", v -> StudyActivity.open(a, StudyActivity.TIMER)), Ui.wide(a, 18));
+
+        int[] v = new int[7];
+        for (int i = 0; i < 7; i++) v[i] = i == day ? today : d.minutes(t - day + i, t - day + i);
+        int week = 0;
+        for (int x : v) week += x;
+        c = CircleKit.card(a, study, 10);
+        c.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(12));
+        c.addView(CircleKit.head(a, "This week", CircleKit.own(a, Lang.tr(CircleRules.span(week)), 15, Ui.INK, true)), Ui.wide(a, 0));
+        c.addView(new CircleDraw.Days(a, v, d.dayGoal, day, CircleKit.days()), Ui.wide(a, 12));
+        c.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
+        c.setContentDescription(Lang.tr("This week") + ", " + Lang.tr(CircleRules.span(week)) + ", " + Lang.tr("Time by subject"));
+        c.setOnClickListener(x -> StudyActivity.open(a, StudyActivity.TIME));
 
         StudyData.Exam e = d.next(t);
         int[] p = d.progress();
-        int due = d.due(t).size();
-        java.util.List<StudyData.Test> tests = d.testsByDay();
-        int left = e == null ? 0 : (int) (e.day - t);
-        CircleKit.pair(a, study, tool(Glyph.CALENDAR, "Exam countdown", e == null ? Lang.tr("Add your exam") : e.name + " \u00B7 " + Lang.tr(left == 0 ? "Today" : left == 1 ? "Tomorrow" : left + " days"), StudyActivity.EXAMS),
-                tool(Glyph.CHECKLIST, "Syllabus", p[1] == 0 ? Lang.tr("Add your topics") : Lang.tr(p[0] * 100 / p[1] + "% done"), StudyActivity.SYLLABUS), 10);
-        CircleKit.pair(a, study, tool(Glyph.SWAP, "Revision", due == 0 ? Lang.tr("Nothing for today") : StudyStore.topics(due), StudyActivity.REVISE),
-                tool(Glyph.CHART, "Mock tests", tests.isEmpty() ? Lang.tr("Add your marks") : Lang.tr("Latest") + ": " + tests.get(tests.size() - 1).percent() + "%", StudyActivity.TESTS), 8);
+        int due = d.due(t).size(), left = e == null ? 0 : (int) (e.day - t);
+        List<StudyData.Test> tests = d.testsByDay();
+        CircleKit.section(a, study, "Your preparation", null, 26);
+        LinearLayout l = CircleKit.list(a, study, 8);
+        tool(l, Glyph.CHECKLIST, Looks.EXERCISE, "Syllabus", p[1] == 0 ? Lang.tr("Add your topics") : Lang.tr(p[0] + " of " + p[1] + " topics done"), p[1] == 0 ? null : value(p[0] * 100 / p[1] + "%"), StudyActivity.SYLLABUS);
+        tool(l, Glyph.SWAP, Looks.OWN, "Revision", Lang.tr(due == 0 ? "Nothing for today" : "Waiting for you today"), due == 0 ? null : CircleKit.tag(a, StudyStore.topics(due), Looks.OWN), StudyActivity.REVISE);
+        tool(l, Glyph.CHART, Looks.STUDY, "Mock tests", tests.isEmpty() ? Lang.tr("Add your marks") : Lang.tr("Latest score"), tests.isEmpty() ? null : value(tests.get(tests.size() - 1).percent() + "%"), StudyActivity.TESTS);
+        tool(l, Glyph.CALENDAR, Looks.MEAL, "Exam countdown", e == null ? Lang.tr("Add your exam") : e.name, e == null ? null : value(Lang.tr(left == 0 ? "Today" : left == 1 ? "Tomorrow" : left + " days")), StudyActivity.EXAMS);
     }
 
-    /** One tool: its icon, its name and the one number that matters. {@code line} is in the person's language already. */
-    private View tool(int glyph, String name, String line, String page) {
-        LinearLayout c = Kit.card(a);
-        int in = a.dp(16);
-        c.setPadding(in, in, in, in);
-        Glyph g = new Glyph(a, glyph, Ui.TEAL_DARK);
-        c.addView(g, new LinearLayout.LayoutParams(a.dp(24), a.dp(24)));
-        c.addView(Ui.label(a, name, 15, Ui.INK, true), Ui.wide(a, 12));
-        TextView t = CircleKit.quiet(a, line);
+    private View value(String s) {
+        TextView t = CircleKit.own(a, s, 16, Ui.INK, true);
+        t.setMaxLines(1);
+        return t;
+    }
+
+    /** One tool: its icon, its name, what it says now and the one number that matters. {@code line} is in the person's language already. */
+    private void tool(LinearLayout into, int glyph, int type, String name, String line, View end, String page) {
+        LinearLayout r = CircleKit.tap(a, into, CircleKit.icon(a, glyph, type), Lang.tr(name), line, end == null ? Kit.chevron(a) : end, () -> StudyActivity.open(a, page));
+        TextView t = (TextView) ((LinearLayout) r.getChildAt(1)).getChildAt(1);
         t.setMaxLines(2);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        c.addView(t, Ui.wide(a, 2));
-        c.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
-        c.setContentDescription(Lang.tr(name) + ", " + line);
-        c.setOnClickListener(v -> StudyActivity.open(a, page));
-        return c;
     }
 
     /** Nothing here depends on Pro or on ads until a button is tapped, so their news changes nothing. */
@@ -141,20 +150,21 @@ final class CirclePage extends Page {
         box.setTag(null);
         person.setVisibility(View.GONE);
         note.setText("");
-        LinearLayout c = CircleKit.card(a, box, 12);
-        c.addView(Ui.label(a, "Study with your friends", 20, Ui.INK, true), Ui.wide(a, 0));
-        c.addView(Ui.label(a, "See who is studying now and who used the week best.", 15, Ui.MUTED, false), Ui.wide(a, 4));
+        CircleKit.section(a, box, "Your groups", null, 26);
+        LinearLayout c = CircleKit.empty(a, box, Glyph.PEOPLE, Looks.STUDY, "Study with your friends", "See who is studying now and who used the week best.", 8);
         AccountStore acc = new AccountStore(a);
         String first = acc.firstName();
         c.addView(Kit.answer(a, true, -1, first.isEmpty() ? "Continue with Google" : Lang.tr("Continue as") + " " + first, v -> {
             if (!first.isEmpty()) signIn(first);
             else CircleKit.type(a, "Your name in groups", null, "Name", "", 24, false, "Continue", this::signIn);
-        }), Ui.wide(a, 16));
-        c.addView(Ui.label(a, "Others see your name, daily score and study hours. Never your apps, messages or location.", 13, Ui.MUTED, false), Ui.wide(a, 12));
+        }), Ui.wide(a, 20));
+        TextView see = Ui.label(a, "Others see your name, daily score and study hours. Never your apps, messages or location.", 13, Ui.MUTED, false);
+        see.setGravity(android.view.Gravity.CENTER);
+        c.addView(see, Ui.wide(a, 14));
         LinearLayout links = Kit.line(a);
         links.addView(Kit.link(a, "Terms", v -> CircleKit.web(a, "terms.html")));
         links.addView(Kit.link(a, "Privacy policy", v -> CircleKit.web(a, "privacy.html")));
-        c.addView(links, Ui.wide(a, 0));
+        c.addView(links, new LinearLayout.LayoutParams(-2, -2));
         c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), a.dp(4));
     }
 
@@ -210,26 +220,32 @@ final class CirclePage extends Page {
         box.removeAllViews();
         box.setTag("in");
         person.setVisibility(View.VISIBLE);
-        for (CircleClient.Circle c : mine) box.addView(circle(c), Ui.wide(a, 12));
-        if (mine.isEmpty() && CircleStore.known(a)) {
-            box.addView(CircleKit.words(a, "You are not in a group yet", "Make one and send its code to your friends, or type the code a friend sent you."), Ui.wide(a, 12));
-        }
         forYou(mine);
-        CircleKit.pair(a, box, Kit.answer(a, true, -1, "Create a group", v -> create()), Kit.answer(a, false, -1, "Join with a code", v -> join()), 20);
+        CircleKit.section(a, box, "Your groups", null, 26);
+        if (mine.isEmpty() && CircleStore.known(a)) CircleKit.empty(a, box, Glyph.PEOPLE, Looks.STUDY, "You are not in a group yet", "Make one and send its code to your friends, or type the code a friend sent you.", 8);
+        for (int i = 0; i < mine.size(); i++) box.addView(circle(mine.get(i)), Ui.wide(a, i == 0 ? 8 : 10));
+        CircleKit.pair(a, box, Kit.answer(a, false, Glyph.PLUS, "Create a group", v -> create()), Kit.answer(a, false, Glyph.INVITE, "Join with a code", v -> join()), 14);
     }
 
-    /** One circle: its small ring, who studies now, and my place in it or, for a mentor, who needs help. */
+    /** One circle: its small ring, my role in it, who studies now, and my place or, for a mentor, who needs help. */
     private View circle(CircleClient.Circle c) {
         LinearLayout card = Kit.card(a);
+        card.setPadding(a.dp(16), a.dp(16), a.dp(12), a.dp(16));
         LinearLayout r = Kit.line(a);
         r.addView(new CircleDraw.Mini(a, c));
         LinearLayout w = Kit.column(a);
-        w.addView(CircleKit.own(a, c.name, 18, Ui.INK, false), Ui.wide(a, 0));
+        LinearLayout h = Kit.line(a);
+        TextView n = CircleKit.own(a, c.name, 17, Ui.INK, true);
+        n.setMaxLines(2);
+        n.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        h.addView(n, new LinearLayout.LayoutParams(0, -2, 1f));
+        if (c.owner || c.mentor) h.addView(CircleKit.tag(a, Lang.tr(c.owner ? "Owner" : "Mentor"), Looks.AFFAIRS), Kit.start(a, -2, -2, 8));
+        w.addView(h, Ui.wide(a, 0));
         boolean live = c.studying > 0 && CircleStore.fresh(a);
-        w.addView(CircleKit.quiet(a, c.mentor ? Lang.tr("You are the mentor of " + Math.max(0, c.ok + c.late + c.none)) : Lang.tr(live ? c.studying + " studying now" : CircleClient.members(c.members))), Ui.wide(a, 2));
-        w.addView(CircleKit.own(a, Lang.tr(!c.mentor ? status(c) : c.need == 0 ? "Everyone is on the way" : c.need == 1 ? "1 person needs you today" : c.need + " people need you today"), 13, Ui.TEAL_DARK, true), Ui.wide(a, 2));
+        w.addView(CircleKit.own(a, c.mentor ? Lang.tr("You are the mentor of " + Math.max(0, c.ok + c.late + c.none)) : Lang.tr(CircleClient.members(c.members)) + (live ? ", " + Lang.tr(c.studying + " studying now") : ""), 14, Ui.MUTED, false), Ui.wide(a, 3));
+        w.addView(CircleKit.own(a, Lang.tr(!c.mentor ? status(c) : c.need == 0 ? "Everyone is on the way" : c.need == 1 ? "1 person needs you today" : c.need + " people need you today"), 14, Ui.TEAL_DARK, true), Ui.wide(a, 3));
         r.addView(w, CircleKit.after(a, 16));
-        r.addView(Kit.chevron(a));
+        r.addView(Kit.chevron(a), Kit.start(a, a.dp(22), a.dp(22), 4));
         card.addView(r, Ui.wide(a, 0));
         card.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
         card.setOnClickListener(v -> open(c.id));
@@ -241,11 +257,8 @@ final class CirclePage extends Page {
     private void forYou(List<CircleClient.Circle> mine) {
         List<CircleAlerts.Item> all = CircleAlerts.read(a);
         if (all.isEmpty()) return;
-        LinearLayout c = CircleKit.card(a, box, 20);
-        c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), Ui.dp(a, 8));
-        c.addView(CircleKit.head(a, "For you", null), Ui.wide(a, 0));
-        LinearLayout l = Kit.column(a);
-        c.addView(l, Ui.wide(a, 0));
+        CircleKit.section(a, box, "For you", null, 26);
+        LinearLayout l = CircleKit.list(a, box, 8);
         int n = 0;
         for (final CircleAlerts.Item i : all) {
             if (n++ >= 8) break;
@@ -326,26 +339,27 @@ final class CirclePage extends Page {
             });
         };
         draw[0].run();
-        new DBuilder(a).setTitle("Create a group").setView(in).setNegativeButton("Cancel", null).setPositiveButton("Create", (d, w) -> {
+        TextView wrong = CircleKit.wrong(a, in);
+        CircleKit.stay(new DBuilder(a).setTitle("Create a group").setView(in).setNegativeButton("Cancel", null).setPositiveButton("Create", null).show(), wrong, () -> {
             String name = e.getText().toString().trim();
-            if (name.isEmpty()) {
-                a.toastText("Type a name for the group.");
-                return;
-            }
+            if (name.isEmpty()) return "Type a name for the group.";
             CircleStore.ask(a, api -> api.call("create", "name", name, "pro", CircleKit.pro(a), "mentor", guide[0]), r -> {
                 if (r.ok) {
                     reload();
                     open(r.str("circle"));
                 } else problem(r);
             });
-        }).show();
+            return null;
+        });
+        CircleKit.keyboard(e);
     }
 
     private void join() {
-        CircleKit.type(a, "Join with a code", null, "Code", "", 60, true, "Continue", typed -> {
+        CircleKit.ask(a, "Join with a code", null, "Code", "", 60, true, "Continue", typed -> {
             String code = CircleClient.code(typed);
-            if (code.isEmpty()) a.toastText("A code has 8 letters and numbers");
-            else offer(code);
+            if (code.isEmpty()) return "A code has 8 letters and numbers";
+            offer(code);
+            return null;
         });
     }
 

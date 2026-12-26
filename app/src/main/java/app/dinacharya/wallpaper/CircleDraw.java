@@ -339,7 +339,11 @@ final class CircleDraw {
         private final int color, ground;
 
         Bar(Context c, float part, int color, int ground) {
-            super(c, 10);
+            this(c, part, color, ground, 10);
+        }
+
+        Bar(Context c, float part, int color, int ground, float high) {
+            super(c, high);
             this.part = Math.max(0, Math.min(1, part));
             this.color = color;
             this.ground = ground;
@@ -349,9 +353,93 @@ final class CircleDraw {
         @Override
         void art(Canvas c, float w, float h) {
             boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
-            bar(c, 0, 0, w, h, 5, ground);
-            float l = part == 0 ? 0 : Math.max(10, w * part);
-            if (l > 0) bar(c, rtl ? w - l : 0, 0, rtl ? w : l, h, 5, color);
+            bar(c, 0, 0, w, h, h / 2, ground);
+            float l = part == 0 ? 0 : Math.max(h, w * part);
+            if (l > 0) bar(c, rtl ? w - l : 0, 0, rtl ? w : l, h, h / 2, color);
+        }
+    }
+
+    /** How much of something is done: a ring with words in it. */
+    static final class Ring extends Art {
+        private final float part, d, thick;
+        private final int color, ground;
+        private final String big, small;
+
+        Ring(Context c, float part, int color, int ground, float d, float thick, String big, String small) {
+            super(c, d);
+            this.part = Math.max(0, Math.min(1, part));
+            this.color = color;
+            this.ground = ground;
+            this.d = d;
+            this.thick = thick;
+            this.big = big;
+            this.small = small;
+            setContentDescription(small.isEmpty() ? big : big + " " + small);
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            setMeasuredDimension(Ui.dp(getContext(), d), Ui.dp(getContext(), d));
+        }
+
+        @Override
+        void art(Canvas c, float w, float h) {
+            float x = w / 2, rad = (d - thick) / 2;
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(thick);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            arc(c, p, r, x, x, rad, 0, 360, ground);
+            if (part > 0) arc(c, p, r, x, x, rad, 0, Math.max(2, 360 * part), color);
+            p.setStrokeCap(Paint.Cap.BUTT);
+            if (small.isEmpty()) words(c, big, x, x + d * 0.09f, d * 0.25f / scale(), Ui.INK, true, d - 2 * thick - 4);
+            else {
+                words(c, big, x, x + d * 0.045f, d * 0.19f / scale(), Ui.INK, true, d - 2 * thick - 8);
+                words(c, small, x, x + d * 0.18f, 12, Ui.MUTED, false, d - 2 * thick - 18);
+            }
+        }
+    }
+
+    /** The seven days of this week: how much of the daily goal each one has. */
+    static final class Days extends Art {
+        private final int[] v;
+        private final int goal, now;
+        private final String[] days;
+
+        Days(Context c, int[] v, int goal, int now, String[] days) {
+            super(c, 54);
+            this.v = v;
+            this.goal = Math.max(1, goal);
+            this.now = now;
+            this.days = days;
+        }
+
+        @Override
+        void art(Canvas c, float w, float h) {
+            boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
+            for (int i = 0; i < 7; i++) {
+                float x = w / 7 * ((rtl ? 6 - i : i) + 0.5f), part = Math.min(1f, v[i] / (float) goal);
+                if (part >= 1) {
+                    p.setStyle(Paint.Style.FILL);
+                    p.setColor(full());
+                    c.drawCircle(x, 15, 14, p);
+                    p.setStyle(Paint.Style.STROKE);
+                    p.setStrokeWidth(2.2f);
+                    p.setStrokeCap(Paint.Cap.ROUND);
+                    p.setStrokeJoin(Paint.Join.ROUND);
+                    p.setColor(Ui.SURFACE);
+                    c.drawLine(x - 5, 15.5f, x - 1.4f, 19, p);
+                    c.drawLine(x - 1.4f, 19, x + 5.2f, 11.4f, p);
+                } else {
+                    p.setStyle(Paint.Style.STROKE);
+                    p.setStrokeWidth(4);
+                    p.setStrokeCap(Paint.Cap.ROUND);
+                    arc(c, p, r, x, 15, 12, 0, 360, pale());
+                    if (part > 0) arc(c, p, r, x, 15, 12, 0, Math.max(12, 360 * part), full());
+                }
+                p.setStrokeCap(Paint.Cap.BUTT);
+                p.setStyle(Paint.Style.FILL);
+                words(c, days[i], x, 48, 12, i == now ? Ui.INK : Ui.MUTED, i == now);
+            }
         }
     }
 
@@ -565,6 +653,7 @@ final class CircleDraw {
         float part;
         String big = "", line = "";
         boolean rest;
+        int color = full(), ground = pale();
 
         Timer(Context c) {
             super(c, 280);
@@ -576,8 +665,10 @@ final class CircleDraw {
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(10);
             p.setStrokeCap(Paint.Cap.ROUND);
-            arc(c, p, r, x, y, 130, 0, 360, pale());
-            if (part > 0) arc(c, p, r, x, y, 130, 0, 360 * Math.min(1f, part), rest ? CircleDraw.rest() : full());
+            arc(c, p, r, x, y, 130, 0, 360, ground);
+            if (part > 0) arc(c, p, r, x, y, 130, 0, 360 * Math.min(1f, part), rest ? CircleDraw.rest() : color);
+            p.setStrokeCap(Paint.Cap.BUTT);
+            if (big.isEmpty()) return;
             p.setTypeface(Ui.head());
             words(c, big, x, y + 16, (big.length() > 5 ? 52 : 66) / scale(), Ui.INK, false);
             words(c, line, x, y + 46, 15, Ui.MUTED, false, 200);
