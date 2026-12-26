@@ -559,7 +559,7 @@ public final class StudyActivity extends Activity {
             number(r, best + "%", "Best");
             number(r, Math.round(sum / (float) all.size()) + "%", "Average");
             c.addView(r, Ui.wide(this, 0));
-            if (all.size() > 1) c.addView(new Line(this, all.subList(Math.max(0, all.size() - 12), all.size())), Ui.wide(this, 16));
+            if (all.size() > 1) c.addView(new Line(this, new ArrayList<>(all.subList(Math.max(0, all.size() - 12), all.size()))), Ui.wide(this, 16));
             c = CircleKit.card(this, box, 12);
             c.setPadding(c.getPaddingLeft(), Ui.dp(this, 6), c.getPaddingRight(), Ui.dp(this, 6));
             LinearLayout l = Kit.column(this);

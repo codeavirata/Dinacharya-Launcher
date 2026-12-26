@@ -3067,47 +3067,45 @@ Orange	Oranye
 Slate	Abu-abu
 Navy	Biru tua
 Colours the buttons and the tabs of the app.	Mewarnai tombol dan tab aplikasi.
-Circle	Lingkaran
 Study with people you know	Belajar bersama orang yang Anda kenal
-A circle is a small group of people you know. It ranks the week by everyone's daily score, and each Monday starts fresh. Nobody can find a circle without its code.	Lingkaran adalah grup kecil berisi orang yang Anda kenal. Peringkat mingguan dibuat dari skor harian semua orang, dan setiap Senin dimulai dari awal. Tidak ada yang bisa menemukan lingkaran tanpa kodenya.
 See who used the week best	Lihat siapa yang paling baik memakai minggu ini
 Everyone is ranked by their daily score, and each Monday starts fresh.	Semua orang diperingkat menurut skor harian, dan setiap Senin dimulai dari awal.
 You choose what others see	Anda memilih yang dilihat orang lain
 Your name, your daily score and your study hours. You can switch each one off.	Nama, skor harian, dan jam belajar Anda. Masing-masing bisa dimatikan.
 Never shared	Tidak pernah dibagikan
 Your apps, messages, location, email or phone number.	Aplikasi, pesan, lokasi, email, atau nomor telepon Anda.
-Your name in circles	Nama Anda di lingkaran
+Your name in groups	Nama Anda di grup
 Continue with Google	Lanjutkan dengan Google
 By continuing you agree to the terms and the privacy policy.	Dengan melanjutkan, Anda menyetujui ketentuan dan kebijakan privasi.
 Terms	Ketentuan
 Privacy policy	Kebijakan privasi
 Type your name first.	Tulis nama Anda dulu.
-You are not in a circle yet	Anda belum berada di lingkaran mana pun
-Make one and send its code to your friends, or type the code a friend sent you.	Buat satu dan kirim kodenya ke teman, atau tulis kode yang dikirim teman.
-Create a circle	Buat lingkaran
+You are not in a group yet	Anda belum berada di grup mana pun
+Make one and send its code to your friends, or type the code a friend sent you.	Buat grup dan kirim kodenya ke teman, atau ketik kode yang dikirim teman.
+Create a group	Buat grup
 Join with a code	Gabung dengan kode
-Your Circle account	Akun Lingkaran Anda
+Your group account	Akun grup Anda
 Sharing is paused for today	Berbagi dijeda untuk hari ini
 You do not share your score here	Anda tidak membagikan skor di sini
 No score yet this week	Belum ada skor minggu ini
-Name of the circle	Nama lingkaran
+Name of the group	Nama grup
 A code has 8 letters and numbers	Kode terdiri dari 8 huruf dan angka
 Sign in first. Then you can join.	Masuk dulu. Setelah itu Anda bisa bergabung.
 Owner	Pemilik
 People in it will see your name, your daily score with plan and focus, and your study hours. You can change this at any time.	Anggotanya akan melihat nama Anda, skor harian dengan rencana dan fokus, serta jam belajar Anda. Anda bisa mengubahnya kapan saja.
-Join this circle?	Gabung ke lingkaran ini?
+Join this group?	Gabung ke grup ini?
 Join	Gabung
 Change your name	Ubah nama Anda
 Blocked people	Orang yang diblokir
-Sign out of Circle	Keluar dari akun Lingkaran
-Sign out of Circle?	Keluar dari akun Lingkaran?
-You stay in your circles, but this phone sends nothing until you sign in again.	Anda tetap di lingkaran Anda, tetapi ponsel ini tidak mengirim apa pun sampai Anda masuk lagi.
-Delete my Circle account	Hapus akun Lingkaran saya
-Delete your Circle account?	Hapus akun Lingkaran Anda?
-You leave every circle, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Anda keluar dari semua lingkaran, dan nama serta semua angka Anda dihapus dari server. Ini tidak bisa dibatalkan. Rutinitas di ponsel ini tetap ada.
-Your Circle account is deleted	Akun Lingkaran Anda telah dihapus
+Sign out of study groups	Keluar dari grup belajar
+Sign out of study groups?	Keluar dari grup belajar?
+You stay in your groups, but this phone sends nothing until you sign in again.	Anda tetap di grup Anda, tetapi ponsel ini tidak mengirim apa pun sampai Anda masuk lagi.
+Delete my group account	Hapus akun grup saya
+Delete your group account?	Hapus akun grup Anda?
+You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.	Anda keluar dari semua grup, dan nama serta semua angka Anda dihapus dari server. Ini tidak bisa dibatalkan. Rutinitas di ponsel ini tetap ada.
+Your group account is deleted	Akun grup Anda telah dihapus
 You have not blocked anyone	Anda belum memblokir siapa pun
-You and a blocked person do not see each other in any circle. Tap a name to unblock.	Anda dan orang yang diblokir tidak saling melihat di lingkaran mana pun. Ketuk nama untuk membuka blokir.
+You and a blocked person do not see each other in any group. Tap a name to unblock.	Anda dan orang yang diblokir tidak saling melihat di grup mana pun. Ketuk nama untuk membuka blokir.
 Ranking	Peringkat
 Members	Anggota
 What I share	Yang saya bagikan
@@ -3127,24 +3125,24 @@ Does not share the score	Tidak membagikan skor
 Up {1} from last week	Naik {1} dari minggu lalu
 Plan {1}%	Rencana {1}%
 Focus {1}%	Fokus {1}%
-Code of this circle	Kode lingkaran ini
+Code of this group	Kode grup ini
 Anyone with this code can join, so send it only to people you know.	Siapa pun yang punya kode ini bisa bergabung, jadi kirim hanya ke orang yang Anda kenal.
 room for {1}	muat {1} orang
 {1}h {2}m of study this week	{1} jam {2} menit belajar minggu ini
 Your daily score and study hours	Skor harian dan jam belajar Anda
-Change the name of the circle	Ubah nama lingkaran
+Change the name of the group	Ubah nama grup
 Make a new code	Buat kode baru
 The old code stops working	Kode lama tidak berlaku lagi
 Make a new code?	Buat kode baru?
 The old code and its links stop working. Everyone who has joined stays.	Kode lama dan tautannya tidak berlaku lagi. Yang sudah bergabung tetap di sini.
-Report this circle	Laporkan lingkaran ini
-Join my circle in Dinacharya with the code {1}	Gabung ke lingkaran saya di Dinacharya dengan kode {1}
-Remove from the circle	Keluarkan dari lingkaran
+Report this group	Laporkan grup ini
+Join my group in Dinacharya with the code {1}	Gabung ke grup saya di Dinacharya dengan kode {1}
+Remove from the group	Keluarkan dari grup
 Remove this person?	Keluarkan orang ini?
-They cannot join this circle again, even with a new code.	Dia tidak bisa bergabung lagi ke lingkaran ini, juga dengan kode baru.
+They cannot join this group again, even with a new code.	Dia tidak bisa bergabung lagi ke grup ini, juga dengan kode baru.
 Block	Blokir
 Block this person?	Blokir orang ini?
-You will not see each other in any circle. They are not told.	Kalian tidak akan saling melihat di lingkaran mana pun. Dia tidak diberi tahu.
+You will not see each other in any group. They are not told.	Kalian tidak akan saling melihat di grup mana pun. Dia tidak diberi tahu.
 Report	Laporkan
 What is wrong?	Apa yang salah?
 The name is not acceptable	Namanya tidak pantas
@@ -3152,13 +3150,11 @@ Rude or unkind	Kasar atau tidak baik
 Pretends to be someone else	Berpura-pura menjadi orang lain
 Something else	Hal lain
 Thank you. Your report was sent.	Terima kasih. Laporan Anda terkirim.
-Everyone in the circle sees it, with plan and focus	Semua anggota melihatnya, dengan rencana dan fokus
 Study hours	Jam belajar
-Everyone in the circle sees them	Semua anggota melihatnya
 Share again today	Bagikan lagi hari ini
 Pause sharing for today	Jeda berbagi untuk hari ini
-Leave the circle	Tinggalkan lingkaran
-Leave this circle?	Tinggalkan lingkaran ini?
+Leave the group	Tinggalkan grup
+Leave this group?	Tinggalkan grup ini?
 Its people stop seeing your name and numbers at once. You can join again with the code.	Anggotanya langsung tidak melihat nama dan angka Anda. Anda bisa bergabung lagi dengan kodenya.
 Leave	Tinggalkan
 Could not reach the server. Check your connection and try again.	Server tidak bisa dihubungi. Periksa koneksi Anda lalu coba lagi.
@@ -3169,16 +3165,14 @@ You are {1}th this week	Anda di posisi ke-{1} minggu ini
 You are number {1} this week	Minggu ini Anda di posisi ke-{1}
 1 member	1 anggota
 {1} members	{1} anggota
-Circle is not open yet.	Lingkaran belum dibuka.
-Please sign in to Circle again.	Silakan masuk ke Lingkaran lagi.
-You can be in one circle without Pro.	Tanpa Pro Anda bisa berada di satu lingkaran.
-No circle has this code. Check it and try again.	Tidak ada lingkaran dengan kode ini. Periksa lalu coba lagi.
-This circle is full.	Lingkaran ini sudah penuh.
-Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a circle works best with people you trust.	Posisi Anda adalah rata-rata skor harian sejak Senin, atau sejak hari Anda bergabung. Hari tanpa skor terkirim dihitung 0. Hari libur, dan hari saat Anda menjeda berbagi, tidak dihitung.\n\nSetiap skor berasal dari ponsel orang itu sendiri, jadi lingkaran paling cocok dengan orang yang Anda percaya.
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 50.	Tanpa Pro Anda bisa berada di satu lingkaran, dan lingkaran yang Anda buat memuat 10 orang. Dengan Pro Anda bisa berada di 10 lingkaran, dan lingkaran yang Anda buat memuat 50 orang.
-Type a name for the circle.	Tulis nama untuk lingkaran.
-Circle works in Minimalist with routine, because it ranks the days you plan. You can switch the style in Settings.	Lingkaran berjalan di Minimalis dengan rutinitas, karena memeringkat hari yang Anda rencanakan. Gaya bisa diganti di Pengaturan.
-Circle does not know this app yet. Tell the developer this number: {1}	Lingkaran belum mengenal aplikasi ini. Beri tahu pengembang nomor ini: {1}
+Study groups are not open yet.	Grup belajar belum dibuka.
+Please sign in again.	Silakan masuk lagi.
+You can be in one group without Pro.	Tanpa Pro Anda bisa berada di satu grup.
+No group has this code. Check it and try again.	Tidak ada grup dengan kode ini. Periksa lalu coba lagi.
+This group is full.	Grup ini sudah penuh.
+Your place is the average of your daily scores since Monday, or since the day you joined. A day that sent no score counts as 0. A day off, and a day you paused sharing, do not count.\n\nEach score comes from that person's own phone, so a group works best with people you trust.	Posisi Anda adalah rata-rata skor harian sejak Senin, atau sejak hari Anda bergabung. Hari tanpa skor terkirim dihitung 0. Hari libur, dan hari saat Anda menjeda berbagi, tidak dihitung.\n\nSetiap skor berasal dari ponsel orang itu sendiri, jadi grup paling cocok dengan orang yang Anda percaya.
+Type a name for the group.	Tulis nama untuk grup.
+The server does not know this app yet. Tell the developer this number: {1}	Server belum mengenal aplikasi ini. Beri tahu pengembang nomor ini: {1}
 Live	Langsung
 Studying now	Sedang belajar
 Nobody is studying now	Tidak ada yang sedang belajar
@@ -3192,7 +3186,6 @@ Join live study	Ikut belajar langsung
 Back to study	Kembali belajar
 Not studying	Tidak sedang belajar
 Show when you study?	Tampilkan saat Anda belajar?
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under Members, What I share.	Orang di lingkaran ini akan melihat bahwa Anda sedang belajar dan sudah berapa lama. Mereka tidak melihat apa yang Anda pelajari. Anda bisa mematikannya di Anggota, Yang saya bagikan.
 Show it	Tampilkan
 Until my slot ends	Sampai slot saya selesai
 How long will you study?	Berapa lama Anda akan belajar?
@@ -3207,7 +3200,6 @@ You will be reminded when it begins	Anda akan diingatkan saat dimulai
 Join this session	Ikuti sesi ini
 Call it off	Batalkan sesi
 Call this session off?	Batalkan sesi ini?
-It ends for everyone in the circle.	Sesi berakhir untuk semua orang di lingkaran.
 {1} min study	{1} mnt belajar
 {1} min break	{1} mnt istirahat
 1 round	1 putaran
@@ -3216,19 +3208,18 @@ When does it begin?	Kapan dimulai?
 In 10 minutes	10 menit lagi
 In 30 minutes	30 menit lagi
 At a time	Pada jam tertentu
-Everyone in the circle sees when you study live	Semua anggota melihat saat Anda belajar langsung
 Start live study by itself	Mulai belajar langsung otomatis
-When you tap Start now on a study slot, until the slot ends. For all your circles.	Saat Anda mengetuk Mulai sekarang pada slot belajar, sampai slot selesai. Untuk semua lingkaran Anda.
+When you tap Start now on a study slot, until the slot ends. For all your groups.	Saat Anda mengetuk Mulai sekarang pada slot belajar, sampai slot selesai. Untuk semua grup Anda.
 Live study	Belajar langsung
 Studying live	Sedang belajar langsung
-Your circle sees this until	Lingkaran Anda melihat ini sampai:
+Your group sees this until	Grup Anda melihat ini sampai:
 Study together begins now	Belajar bersama dimulai sekarang
 The session is over	Sesi selesai
 Well done. You studied together.	Bagus. Kalian belajar bersama.
 Time for a break	Waktunya istirahat
 This session is over.	Sesi ini sudah selesai.
 This session has not begun yet.	Sesi ini belum dimulai.
-A session is already planned in this circle.	Sudah ada sesi yang direncanakan di lingkaran ini.
+A session is already planned in this group.	Sudah ada sesi yang direncanakan di grup ini.
 Invite	Undang
 Notices	Pengumuman
 Challenges	Tantangan
@@ -3272,7 +3263,7 @@ This week’s goal	Target minggu ini
 You made it together.	Kalian berhasil bersama.
 {1} hours to go by Sunday.	{1} jam lagi sampai Minggu.
 That is {1} hours each.	Itu {1} jam per orang.
-Goal for this circle	Target untuk lingkaran ini
+Goal for this group	Target untuk grup ini
 Hours of study each week, everyone together. 0 takes the goal away.	Jam belajar per minggu, semua digabung. 0 menghapus target.
 Type a number.	Ketik angka.
 {1} days in a row	{1} hari berturut-turut
@@ -3306,13 +3297,13 @@ Start a challenge	Mulai tantangan
 Finished	Selesai
 Up before	Bangun sebelum
 No phone in study slots	Tanpa ponsel di slot belajar
-Our circle and	Lingkaran kita dan
+Our group and	Grup kita dan
 Day {1} of 7	Hari {1} dari 7
 Until Sunday	Sampai Minggu
-Waiting for the owner of the other circle	Menunggu pemilik lingkaran lain
-They ask your circle for a challenge	Mereka menantang lingkaran Anda
+Waiting for the owner of the other group	Menunggu pemilik grup lain
+They ask your group for a challenge	Mereka menantang grup Anda
 Average score of everyone who shares it	Skor rata-rata semua yang membagikannya
-Our circle	Lingkaran kita
+Our group	Grup kita
 Who studies more hours this week	Siapa belajar lebih lama minggu ini
 You are asked: who studies more hours this week?	Anda ditanya: siapa belajar lebih lama minggu ini?
 Waiting for an answer	Menunggu jawaban
@@ -3331,7 +3322,7 @@ Before	Sebelum
 When does the first slot begin?	Kapan slot pertama dimulai?
 No phone in study slots, for 7 days	Tanpa ponsel di slot belajar, selama 7 hari
 You and one person: hours this week	Anda dan satu orang: jam minggu ini
-Against another circle	Melawan lingkaran lain
+Against another group	Melawan grup lain
 Type its code. Its owner has to accept. Each side sees only the name and the average score of the other.	Ketik kodenya. Pemiliknya harus menerima. Setiap pihak hanya melihat nama dan skor rata-rata pihak lain.
 Ask them	Tanya mereka
 Nobody else shares study hours here.	Belum ada orang lain yang membagikan jam belajar di sini.
@@ -3343,7 +3334,7 @@ Friends {1}	Teman {1}
 {1} people ask to join	{1} orang minta bergabung
 Only mentors and the owner see this	Hanya mentor dan pemilik yang melihat ini
 Mentors	Mentor
-Mentor, owner of the circle	Mentor, pemilik lingkaran
+Mentor, owner of the group	Mentor, pemilik grup
 Mentor	Mentor
 mentor	mentor
 Nobody here	Tidak ada siapa pun di sini
@@ -3394,7 +3385,7 @@ No teams	Tanpa tim
 There are too few people for teams.	Orangnya terlalu sedikit untuk dibuat tim.
 Mix everyone into equal teams	Acak semua ke tim yang seimbang
 A date to work for	Tanggal yang dituju
-For me in this circle	Untuk saya di lingkaran ini
+For me in this group	Untuk saya di grup ini
 Everyone sees how many days are left. Leave it empty to take it away.	Semua orang melihat sisa harinya. Kosongkan untuk menghapusnya.
 Mock test, exam…	Tryout, ujian…
 Works until	Berlaku sampai
@@ -3420,14 +3411,14 @@ No ring. Shows how much it was today.	Tanpa cincin. Menunjukkan berapa lama hari
 You are shown only while you study live, and only if you allow it. Nobody sees which subject or app.	Anda hanya terlihat saat belajar langsung, dan hanya jika Anda mengizinkan. Tidak ada yang melihat mata pelajaran atau aplikasinya.
 Until	Sampai
 Well done	Bagus sekali
-This sitting is over. Your circle sees the study of today.	Sesi ini selesai. Lingkaran Anda melihat belajar hari ini.
+This sitting is over. Your group sees the study of today.	Sesi ini selesai. Grup Anda melihat belajar hari ini.
 Study again	Belajar lagi
-Back to the circle	Kembali ke lingkaran
+Back to the group	Kembali ke grup
 You are the first one today	Anda yang pertama hari ini
 1 other is studying with you	1 orang lain belajar bersama Anda
 {1} others are studying with you	{1} orang lain belajar bersama Anda
-Your circle sees you with a ring and the time. Cheers wait until you finish.	Lingkaran Anda melihat Anda dengan cincin dan waktu. Semangat menunggu sampai Anda selesai.
-This circle does not see that you study. You can change it under What I share.	Lingkaran ini tidak melihat bahwa Anda belajar. Anda bisa mengubahnya di “Yang saya bagikan”.
+Your group sees you with a ring and the time. Cheers wait until you finish.	Grup Anda melihat Anda dengan cincin dan waktu. Semangat menunggu sampai Anda selesai.
+This group does not see that you study. You can change it under What I share.	Grup ini tidak melihat bahwa Anda belajar. Anda bisa mengubahnya di “Yang saya bagikan”.
 No room is open	Tidak ada ruang yang buka
 A room has rounds of study with breaks between them. Everyone in it studies and rests at the same time.	Ruang berisi ronde belajar dengan istirahat di antaranya. Semua orang belajar dan istirahat pada waktu yang sama.
 Open a room	Buka ruang
@@ -3448,7 +3439,7 @@ When?	Kapan?
 Once, at a time I choose	Sekali, pada waktu yang saya pilih
 Every week on this day	Setiap minggu di hari ini
 Every week	Setiap minggu
-The room is planned. Everyone in the circle sees it.	Ruang sudah dijadwalkan. Semua orang di lingkaran melihatnya.
+The room is planned. Everyone in the group sees it.	Ruang sudah dijadwalkan. Semua orang di grup melihatnya.
 See when the others study	Lihat kapan yang lain belajar
 The app compares your hours and finds the best time together. Only the hours are shared, never what a slot is called. You see the hours of others when you share yours.	Aplikasi membandingkan waktu kalian dan mencari waktu bersama terbaik. Hanya waktunya yang dibagikan, tidak pernah nama slotnya. Anda melihat waktu orang lain jika membagikan waktu Anda.
 Share my study hours	Bagikan waktu belajar saya
@@ -3460,7 +3451,7 @@ Plan it	Jadwalkan
 No time on this day suits two of you. Try another day.	Tidak ada waktu di hari ini yang cocok untuk dua dari kalian. Coba hari lain.
 Only the hours are shown here, never what a slot is called. Each person can switch this off.	Di sini hanya waktunya yang tampil, tidak pernah nama slotnya. Setiap orang bisa mematikannya.
 Plan a room?	Jadwalkan ruang?
-Everyone in the circle sees it and can say that they are coming.	Semua orang di lingkaran melihatnya dan bisa bilang akan datang.
+Everyone in the group sees it and can say that they are coming.	Semua orang di grup melihatnya dan bisa bilang akan datang.
 Shares the kept slots with you	Membagikan slot yang dijalankan kepada Anda
 Does not share the kept slots	Tidak membagikan slot yang dijalankan
 Studying for	Sudah belajar
@@ -3568,20 +3559,20 @@ It works for 7 days	Berlaku 7 hari
 It works until I change it	Berlaku sampai saya mengubahnya
 A new code stops the old one and its links. People you removed cannot come back with it.	Kode baru menghentikan kode lama dan tautannya. Orang yang Anda keluarkan tidak bisa kembali dengan kode itu.
 Who sees me studying	Siapa yang melihat saya belajar
-Best for a big circle. Friends are the people you marked.	Paling cocok untuk lingkaran besar. Teman adalah orang yang Anda tandai.
-All members of this circle	Semua anggota lingkaran ini
+Best for a big group. Friends are the people you marked.	Paling cocok untuk grup besar. Teman adalah orang yang Anda tandai.
+All members of this group	Semua anggota grup ini
 Nobody	Tidak ada
 You still count as one who studies, without a name	Anda tetap dihitung sebagai yang belajar, tanpa nama
-Studying now is switched off for this circle under What I share.	“Sedang belajar” dimatikan untuk lingkaran ini di “Yang saya bagikan”.
+Studying now is switched off for this group under What I share.	“Sedang belajar” dimatikan untuk grup ini di “Yang saya bagikan”.
 Alerts	Pemberitahuan
 Important only	Hanya yang penting
 Notices, tasks, notes and rooms I joined	Pengumuman, tugas, catatan, dan ruang yang saya ikuti
 Also cheers and challenges	Juga semangat dan tantangan
 I look in the app myself	Saya melihat sendiri di aplikasi
 One summary a day	Satu ringkasan sehari
-At 9 in the evening, for everything else. For all your circles.	Pukul 9 malam, untuk semua yang lain. Untuk semua lingkaran Anda.
+At 9 in the evening, for everything else. For all your groups.	Pukul 9 malam, untuk semua yang lain. Untuk semua grup Anda.
 Quiet while I study	Hening saat saya belajar
-Everything waits until the slot ends. For all your circles.	Semuanya menunggu sampai slot berakhir. Untuk semua lingkaran Anda.
+Everything waits until the slot ends. For all your groups.	Semuanya menunggu sampai slot berakhir. Untuk semua grup Anda.
 With everyone here	Dengan semua orang di sini
 Used for the ranking, with plan and focus	Dipakai untuk peringkat, dengan rencana dan fokus
 Counts towards our goal	Dihitung untuk target kita
@@ -3593,7 +3584,7 @@ Only with	Hanya dengan
 Which slots I kept	Slot mana yang saya jalankan
 The times of your study slots, so that a mentor can help	Waktu slot belajar Anda, agar mentor bisa membantu
 What your slots are called, your notes, apps, messages, location, email or phone number.	Nama slot, catatan, aplikasi, pesan, lokasi, email, atau nomor telepon Anda.
-People in this circle will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Orang di lingkaran ini akan melihat bahwa Anda belajar, dan berapa lama. Mereka tidak melihat apa yang Anda pelajari. Anda bisa mematikannya di “Yang saya bagikan”.
+People in this group will see that you are studying, and for how long. They do not see what you study. You can switch this off under What I share.	Orang di grup ini akan melihat bahwa Anda belajar, dan berapa lama. Mereka tidak melihat apa yang Anda pelajari. Anda bisa mematikannya di “Yang saya bagikan”.
 You are not coming any more	Anda tidak jadi datang
 1 person is going	1 orang datang
 {1} people are going	{1} orang datang
@@ -3622,13 +3613,13 @@ a note for you	catatan untuk Anda
 Your mentor is thinking of you	Mentor Anda memikirkan Anda
 Fewer study slots for tomorrow	Slot belajar lebih sedikit untuk besok
 Open a room and begin	Buka ruang dan mulai
-A cheer from your circle	Semangat dari lingkaran Anda
-News from your circles	Kabar dari lingkaran Anda
+A cheer from your group	Semangat dari grup Anda
+News from your groups	Kabar dari grup Anda
 1 cheer	1 semangat
 {1} cheers	{1} semangat
 1 challenge	1 tantangan
 {1} challenges	{1} tantangan
-Your circles today	Lingkaran Anda hari ini
+Your groups today	Grup Anda hari ini
 Tomorrow is light already.	Besok sudah ringan.
 take tomorrow a little easier. These slots would be free:	besok santai sedikit. Slot berikut akan kosong:
 Only tomorrow changes. Your routine stays as it is, and you can bring a slot back in the Routine tab.	Hanya besok yang berubah. Rutinitas Anda tetap sama, dan Anda bisa mengembalikan slot di tab Rutinitas.
@@ -3652,7 +3643,7 @@ The room is closed	Ruang ditutup
 {1}nd	Ke-{1}
 {1}rd	Ke-{1}
 {1}th	Ke-{1}
-Without Pro you can be in one circle, and a circle you make holds 10 people. With Pro you can be in 10 circles, and a circle you make holds 150.	Tanpa Pro Anda bisa berada di satu lingkaran, dan lingkaran yang Anda buat memuat 10 orang. Dengan Pro Anda bisa berada di 10 lingkaran, dan lingkaran yang Anda buat memuat 150.
+Without Pro you can be in one group, and a group you make holds 10 people. With Pro you can be in 10 groups, and a group you make holds 150.	Tanpa Pro Anda bisa berada di satu grup, dan grup yang Anda buat memuat 10 orang. Dengan Pro Anda bisa berada di 10 grup, dan grup yang Anda buat memuat 150.
 On plan	Sesuai rencana
 Behind	Tertinggal
 Not started	Belum mulai
@@ -3663,3 +3654,174 @@ See	Lihat
 {1} days	{1} hari
 {1} hours	{1} jam
 {1} people now, mentors too	{1} orang sekarang, termasuk mentor
+Planner	Perencana
+You are signed out of your study groups too, and stay a member.	Anda juga keluar dari grup belajar Anda, dan tetap menjadi anggota.
+A clock, your apps and your day	Jam, aplikasi Anda, dan hari Anda
+A clock and your apps	Jam dan aplikasi Anda
+Group	Grup
+Open the timer	Buka timer
+Start studying	Mulai belajar
+Send the code to your friends.	Kirim kodenya ke teman Anda.
+Study at the same time with one timer	Belajar di waktu yang sama dengan satu timer
+When everyone has a study slot	Saat semua punya slot belajar
+Your score, your hours and when you study	Skor Anda, jam Anda, dan kapan Anda belajar
+Reminders and news, or leave the group	Pengingat dan kabar, atau keluar dari grup
+Mentor tools	Alat mentor
+Manage the group	Kelola grup
+The code and the people who ask	Kode dan orang yang meminta bergabung
+Hours of study each week, everyone together	Jam belajar tiap minggu, semua bersama
+Everyone sees how many days are left	Semua melihat berapa hari lagi
+Equal teams, ranked against each other	Tim yang setara, diperingkat satu sama lain
+Guides the others and is in no ranking	Membimbing yang lain dan tidak masuk peringkat
+Be the first. The others see it.	Jadilah yang pertama. Yang lain akan melihatnya.
+Start studying counts your time by subject. The four tools under it are your own and stay on this phone. A study group is a small group of people you know: it ranks the week by everyone's daily score, and nobody can find it without its code.	“Mulai belajar” menghitung waktu Anda per mata pelajaran. Empat alat di bawahnya hanya milik Anda dan tetap di ponsel ini. Grup belajar adalah kelompok kecil orang yang Anda kenal: grup memberi peringkat mingguan dari skor harian semua orang, dan tidak ada yang bisa menemukannya tanpa kode.
+Study groups	Grup belajar
+Alone or with people you know	Sendiri atau dengan orang yang Anda kenal
+Your groups	Grup Anda
+Studied today	Belajar hari ini
+By subject	Per mata pelajaran
+Exam countdown	Hitung mundur ujian
+Add your exam	Tambahkan ujian Anda
+Syllabus	Silabus
+Add your topics	Tambahkan topik Anda
+{1}% done	{1}% selesai
+Nothing for today	Tidak ada untuk hari ini
+Mock tests	Tryout
+Add your marks	Tambahkan nilai Anda
+Latest	Terbaru
+Study with your friends	Belajar bersama teman
+See who is studying now and who used the week best.	Lihat siapa yang sedang belajar dan siapa yang paling baik memakai minggu ini.
+Continue as	Lanjut sebagai
+Others see your name, daily score and study hours. Never your apps, messages or location.	Orang lain melihat nama, skor harian, dan jam belajar Anda. Tidak pernah aplikasi, pesan, atau lokasi Anda.
+Routine and alarms	Rutinitas dan alarm
+Design	Desain
+Easier to understand	Lebih mudah dipahami
+Alarms on time	Alarm tepat waktu
+Battery use	Pemakaian baterai
+More features	Lebih banyak fitur
+Translation	Terjemahan
+Something is broken	Ada yang rusak
+It goes only to the developer, by email. You see everything before it is sent.	Ini hanya dikirim ke pengembang lewat email. Anda melihat semuanya sebelum dikirim.
+What do you like?	Apa yang Anda suka?
+What should be better?	Apa yang perlu lebih baik?
+Your comment	Komentar Anda
+Tell us in your own words	Ceritakan dengan kata-kata Anda
+Tick something or write a comment first.	Centang sesuatu atau tulis komentar dulu.
+No email app on this phone. The address and the message were copied:	Tidak ada aplikasi email di ponsel ini. Alamat dan pesannya disalin:
+Disciple mode: no way past	Mode murid: tidak ada jalan lewat
+You can break a lock by waiting 30 seconds and typing a sentence; a lock in Disciple mode cannot be broken.	Anda bisa membuka kunci dengan menunggu 30 detik dan mengetik satu kalimat; kunci dalam mode murid tidak bisa dibuka.
+Free: one lock that holds {1} apps, also in Disciple mode. Pro adds bigger groups of apps and as many locks as you like.	Gratis: satu kunci berisi {1} aplikasi, juga dalam mode murid. Pro menambah grup aplikasi yang lebih besar dan kunci sebanyak yang Anda mau.
+Groups	Grup
+Study groups work in Planner, because they rank the days you plan. You can switch the style in Settings.	Grup belajar berjalan di Perencana, karena memberi peringkat pada hari yang Anda rencanakan. Anda bisa mengganti gaya di Pengaturan.
+A strict slot or Monk mode is on. You can switch to Simple when it ends.	Slot ketat atau mode biksu sedang aktif. Anda bisa beralih ke “Sederhana” saat selesai.
+See my result	Lihat hasil saya
+Free: 1 lock, {1} apps and Disciple mode. Pro: bigger groups	Gratis: 1 kunci, {1} aplikasi, dan mode murid. Pro: grup lebih besar
+Disciple mode: locked apps stay shut until the slot ends	Mode murid: aplikasi terkunci tetap tertutup sampai slot berakhir
+Monk mode: holds the whole phone, calls still work	Mode biksu: menahan seluruh ponsel, panggilan tetap berfungsi
+After a Monk session	Setelah sesi biksu
+One short ad	Satu iklan pendek
+No ad	Tanpa iklan
+Focus modes	Mode fokus
+Disciple mode and Monk mode are free	Mode murid dan mode biksu gratis
+Study groups with friends, rooms, ranking and challenges	Grup belajar dengan teman, ruang, peringkat, dan tantangan
+Exam countdown, syllabus, revision and mock tests	Hitung mundur ujian, silabus, revisi, dan tryout
+Alarm when it starts	Alarm saat mulai
+Focus during this slot	Fokus selama slot ini
+Same as every slot of this type	Sama dengan semua slot jenis ini
+Only for this slot	Hanya untuk slot ini
+Not the wake-up alarm	Bukan alarm bangun
+This is the wake-up alarm	Ini alarm bangun
+The wake-up alarm has to be the first alarm of the day. Turn the alarms of the slots before it off first.	Alarm bangun harus menjadi alarm pertama hari itu. Matikan dulu alarm slot sebelumnya.
+What you like and what should be better	Apa yang Anda suka dan apa yang perlu lebih baik
+Switch to Simple?	Beralih ke “Sederhana”?
+Switch to Planner?	Beralih ke “Perencana”?
+Rings and asks you to start	Berdering dan meminta Anda mulai
+Vibrates and asks you to start	Bergetar dan meminta Anda mulai
+Asks you to start, without sound	Meminta Anda mulai, tanpa suara
+No alarm for this slot	Tanpa alarm untuk slot ini
+No strict lock	Tanpa kunci ketat
+Locked apps stay shut until it ends	Aplikasi terkunci tetap tertutup sampai selesai
+Holds the whole phone, calls still work	Menahan seluruh ponsel, panggilan tetap berfungsi
+Study time	Waktu belajar
+What will you study?	Apa yang akan Anda pelajari?
+Add a subject	Tambah mata pelajaran
+No limit	Tanpa batas
+For how long?	Berapa lama?
+Your time is added up by subject. It stays on this phone.	Waktu Anda dijumlahkan per mata pelajaran. Tetap di ponsel ini.
+Go on	Lanjutkan
+Pause	Jeda
+Less than a minute is not counted.	Kurang dari satu menit tidak dihitung.
+No subject	Tanpa mata pelajaran
+Time by subject	Waktu per mata pelajaran
+Last 30 days	30 hari terakhir
+Nothing yet. Start studying, and your time shows here.	Belum ada. Mulai belajar, dan waktu Anda muncul di sini.
+How many days are left?	Berapa hari lagi?
+Add your exam and its date. The days left show on the Groups tab.	Tambahkan ujian dan tanggalnya. Sisa hari tampil di tab Grup.
+Over	Selesai
+day left	hari lagi
+days left	hari lagi
+Change the name	Ubah nama
+Change the date	Ubah tanggal
+Name of the exam	Nama ujian
+Exam	Ujian
+Add an exam	Tambah ujian
+Choose the date	Pilih tanggal
+Subject	Mata pelajaran
+No topics yet	Belum ada topik
+{1} of {2} topics done	{1} dari {2} topik selesai
+See how much is done	Lihat berapa yang sudah selesai
+Add your subjects, then the topics of each one. Tick a topic when you finish it.	Tambahkan mata pelajaran, lalu topik masing-masing. Centang topik saat selesai.
+All subjects	Semua mata pelajaran
+Add the topics	Tambahkan topiknya
+Write or paste them, one on each line. You can paste a whole syllabus.	Tulis atau tempel, satu per baris. Anda bisa menempel seluruh silabus.
+Revised 4 times	Sudah direvisi 4 kali
+To revise today	Direvisi hari ini
+Next revision	Revisi berikutnya
+Not done	Belum selesai
+Add topics	Tambah topik
+One topic on each line	Satu topik per baris
+Name of the topic	Nama topik
+Topic	Topik
+Name of the subject	Nama mata pelajaran
+Delete this subject?	Hapus mata pelajaran ini?
+Its topics and their revisions go too. The time you studied it stays.	Topik dan revisinya ikut terhapus. Waktu belajarnya tetap ada.
+Nothing to revise yet	Belum ada yang direvisi
+Tick a topic in your syllabus. It comes back here after 1, 3, 7 and 21 days, so that you remember it.	Centang topik di silabus Anda. Topik itu kembali ke sini setelah 1, 3, 7, dan 21 hari, agar Anda ingat.
+All done for today	Semua selesai untuk hari ini
+The next topics are below.	Topik berikutnya ada di bawah.
+Revision {1} of {2}	Revisi {1} dari {2}
+Revised	Sudah direvisi
+Remind me tomorrow	Ingatkan saya besok
+Once a day, when a topic is due	Sekali sehari, saat ada topik
+Time of the reminder	Waktu pengingat
+Open the syllabus	Buka silabus
+Watch your score grow	Lihat skor Anda naik
+Add the marks of each mock test. The chart shows how you improve.	Tambahkan nilai tiap tryout. Grafik menunjukkan kemajuan Anda.
+Best	Terbaik
+Average	Rata-rata
+Add a mock test	Tambah tryout
+Name of the test	Nama tryout
+Your marks	Nilai Anda
+Out of	Nilai penuh
+Type your marks and the full marks.	Ketik nilai Anda dan nilai penuh.
+Study timer	Timer belajar
+1 topic to revise	1 topik untuk direvisi
+{1} topics to revise	{1} topik untuk direvisi
+Study with your group	Belajar bersama grup Anda
+Shut the apps that eat your time for the hours you choose, or while an activity such as Study is on. A locked app shows when it opens again, and breaking a lock takes half a minute and a typed sentence. Free: one lock with three apps. Pro: bigger groups, and as many locks as you like.	Tutup aplikasi yang memakan waktu Anda pada jam pilihan Anda, atau selama aktivitas seperti Belajar. Aplikasi terkunci menunjukkan kapan terbuka lagi, dan membuka kunci perlu setengah menit dan satu kalimat yang diketik. Gratis: satu kunci dengan tiga aplikasi. Pro: grup lebih besar dan kunci sebanyak yang Anda mau.
+For a slot that matters. Disciple mode keeps your locked apps shut until the slot ends, with no way past. Monk mode holds the whole phone while a candle, an hourglass or a timer runs; phone calls still work. Both are free: pick one on any slot of your routine, or start Monk mode from Home.	Untuk slot yang penting. Mode murid menjaga aplikasi terkunci tetap tertutup sampai slot berakhir, tanpa jalan lewat. Mode biksu menahan seluruh ponsel selama lilin, jam pasir, atau timer berjalan; panggilan tetap berfungsi. Keduanya gratis: pilih satu di slot mana pun dalam rutinitas Anda, atau mulai mode biksu dari Beranda.
+Make a study group with friends, classmates or a coaching batch. See who is studying now, join a study room, and follow the ranking of the week. You choose what others see. The exam countdown, the syllabus, revision and mock tests are for you alone.	Buat grup belajar dengan teman, teman sekelas, atau kelas bimbel. Lihat siapa yang sedang belajar, masuk ke ruang belajar, dan ikuti peringkat minggu ini. Anda memilih apa yang dilihat orang lain. Hitung mundur ujian, silabus, revisi, dan tryout hanya untuk Anda.
+{1} locked apps	{1} aplikasi terkunci
+{1}h {2}m left	sisa {1} j {2} mnt
+Calls still work	Panggilan tetap berfungsi
+locked apps	aplikasi terkunci
+stay shut	tetap tertutup
+the whole phone	seluruh ponsel
+is held	ditahan
+Both are free	Keduanya gratis
+with breaks	dengan jeda
+of the week	minggu ini
+and mock tests	dan tryout
+Your time is up and your phone is open again.	Waktu Anda habis dan ponsel Anda terbuka lagi.
+A short ad comes first. Pro has no ads.	Ada iklan pendek dulu. Pro tanpa iklan.
+Disciple mode and Monk mode	Mode murid dan mode biksu

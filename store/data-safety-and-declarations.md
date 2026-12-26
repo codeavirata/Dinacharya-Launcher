@@ -25,7 +25,7 @@ stays on the phone or in the user's own Drive.
 
 **Account creation (same step of the form):** this version has Circle, so the app **does** let people make an account. Tick **OAuth**
 (Google sign-in), and give `https://dinacharya.codeavirata.in/circle-delete.html` as the address where an account can be deleted. The
-account can also be deleted inside the app: Circle > Your Circle account > Delete my Circle account.
+account can also be deleted inside the app: Groups > Your group account > Delete my group account.
 
 ### Data the Google Mobile Ads (AdMob) SDK handles in the free version
 
@@ -106,7 +106,12 @@ for the weather there. The server code does not store it (`server/src/index.js`,
   release notes before every update of the ad library. Also check in AdMob that no setting uses location data for this app.
 - The privacy policy with "Sun and weather" (24 December 2026) must be live before a version with this permission is sent for review.
 
-### Circle (optional feature, in the version of December 2026 for the first time: all of this belongs to that release)
+### Study tools (from version 139)
+
+The study timer, exam dates, syllabus, revisions, mock test marks and the time by subject are kept on the phone only (`StudyStore`). They go nowhere except into the
+person's own Drive backup, like the routine. Nothing new to declare. The feedback page opens the person's own email app; nothing is sent by the app itself.
+
+### Study groups, called Circle before version 139 (optional feature)
 
 Only for people who sign in to Circle (`server/src/circle.js`). **With Circle in the app, several older answers in this file are no longer right:**
 
@@ -179,7 +184,7 @@ holds are the invite records described above.
 
 ## 2. Ads (App content > Ads)
 
-**Does your app contain ads?** Yes.
+**Does your app contain ads?** Yes. Banners on some dashboard pages, videos a person chooses to watch, and (from version 139) one full-screen ad after a Monk session has ended, in the free version only.
 
 ## 3. Advertising ID (App content > Advertising ID)
 
@@ -205,7 +210,7 @@ to suit them (child-directed or under-age-of-consent ad settings).
 
 | Form | Suggested answer |
 | --- | --- |
-| App access | **Some functions need a sign-in.** Add an instruction: "Everything works without an account except two optional parts: Circle (study groups) and the Drive backup. Both use Sign in with Google: open the Circle tab, type any name and tap Continue with Google. Any Google account works, there is no user name or password of our own." |
+| App access | **Some functions need a sign-in.** Add an instruction: "Everything works without an account except two optional parts: Groups (study groups, called Circle before version 139) and the Drive backup. Both use Sign in with Google: open the Circle tab, type any name and tap Continue with Google. Any Google account works, there is no user name or password of our own." |
 | Government apps | No |
 | Financial features | None. (Buying Pro through Google Play is not a financial feature.) |
 | Health apps | The app plans sleep and rest times but does not track or give health advice. Read Google's current list of health features and tick **None** only if none apply. |
