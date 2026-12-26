@@ -1,0 +1,44 @@
+DINASTUDY1
+remind	480
+E	UPSC Prelims	20968
+E	RAS Mains	20826
+S	Polity
+T	Making of the Constitution	20778	2	20784
+T	Preamble	20779	1	20784
+T	Fundamental Rights	20780	2	20787
+T	Directive Principles	20781	1	20788
+T	President and Governor	0	0	0
+T	Parliament	0	0	0
+T	Supreme Court	0	0	0
+T	Panchayati Raj	0	0	0
+S	History
+T	Indus Valley	20778	2	20784
+T	Vedic Age	20779	1	20784
+T	Mauryan Empire	20780	2	20787
+T	Gupta Period	0	0	0
+T	Delhi Sultanate	0	0	0
+T	Mughal Empire	0	0	0
+S	Maths
+T	Percentage	20778	2	20784
+T	Ratio	0	0	0
+T	Time and work	0	0	0
+T	Profit and loss	0	0	0
+M	Mock test 1	20744	86.0	200.0
+M	Mock test 2	20751	94.0	200.0
+M	Mock test 3	20758	91.0	200.0
+M	Mock test 4	20765	108.0	200.0
+M	Mock test 5	20772	117.0	200.0
+M	Mock test 6	20779	121.0	200.0
+H	Polity	20780	95
+H	History	20780	60
+H	Maths	20780	40
+H	Polity	20781	120
+H	History	20781	45
+H	Polity	20782	80
+H	History	20782	70
+H	Maths	20782	55
+H	Polity	20783	150
+H	History	20783	30
+H	Maths	20783	45
+H	Polity	20784	65
+H	History	20784	40

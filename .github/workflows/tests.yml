@@ -19,6 +19,10 @@ jobs:
         run: |
           gradle assembleRelease --no-daemon -q 2>&1 | tail -40
           mkdir -p out; cp app/build/outputs/apk/release/app-release.apk out/new.apk; ls -la out
+      - name: a build that talks to the test server
+        run: |
+          sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
+          gradle assembleRelease --no-daemon -q 2>&1 | tail -5; cp app/build/outputs/apk/release/app-release.apk out/circle.apk; ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: out, retention-days: 1 }
   emu:
