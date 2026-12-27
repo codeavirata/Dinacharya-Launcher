@@ -127,6 +127,47 @@ final class StudyStore {
         follow(c, d);
     }
 
+    private static final String HOLD = "study_hold", LOOK = "study_visual";
+
+    /** The picture of the running timer: the desk's lamp ({@link ZenRules#VIS_TIMER}), the hourglass or the candle. */
+    static int look(Context c) {
+        return ZenRules.visual(Store.prefs(c).getInt(LOOK, ZenRules.VIS_TIMER));
+    }
+
+    static void look(Context c, int visual) {
+        Store.prefs(c).edit().putInt(LOOK, ZenRules.visual(visual)).apply();
+    }
+
+    /** Whether this Monk mode run is the study timer's own. */
+    static boolean isHold(Context c, ZenRules.State s) {
+        return s != null && s.key != null && s.key.equals(Store.prefs(c).getString(HOLD, null));
+    }
+
+    /** Whether the running timer holds the whole phone now: no pause and no finish until its time is up. */
+    static boolean held(Context c) {
+        return isHold(c, ZenStore.live(c));
+    }
+
+    /** Monk mode for what is left of the timer. False when it may not start: no set time, paused, over 3 hours, or too soon after the last one. */
+    static synchronized boolean hold(Context c) {
+        StudyData d = load(c);
+        long left = d.endsAt() - System.currentTimeMillis();
+        if (d.running == null || d.paused() || left < MonkPlan.RUN_MIN_MS || left > ZenRules.MAX_MS || !ZenGate.mayStartNow(c)) return false;
+        long now = ZenClock.now(c);
+        boolean mute = ZenStore.mute(c) && ZenMute.hasAccess(c);
+        String day = java.time.Instant.ofEpochMilli(now).atZone(Store.zone()).toLocalDate().toString();
+        ZenRules.State s = ZenRules.beginManual(day, d.running.isEmpty() ? Lang.tr("Study") : d.running, now, left, look(c), ZenStore.sound(c), ZenStore.volume(c), mute);
+        s.startElapsed = android.os.SystemClock.elapsedRealtime();
+        s.startBoot = ZenClock.bootId(c);
+        if (mute) s.prevFilter = ZenMute.on(c);
+        Store.prefs(c).edit().putString(HOLD, s.key).apply();
+        ZenStore.save(c, s);
+        StrongMode.ensureForZen(c);
+        SlotNow.changed();
+        follow(c, d);   // the notification loses its Pause and Finish
+        return true;
+    }
+
     /** Ends the run and counts its minutes; returns them. */
     static synchronized int finish(Context c) {
         StudyData d = load(c);
@@ -183,8 +224,10 @@ final class StudyStore {
                 b.setShowWhen(true).setUsesChronometer(true).setWhen(d.goal > 0 ? d.endsAt() : now - d.shown(now)).setChronometerCountDown(d.goal > 0);
                 b.setContentText(d.goal > 0 ? Lang.tr("Until") + " " + CircleLive.clock(c, d.endsAt()) : Lang.tr("Studying"));
             }
-            b.addAction(button(c, d.paused() ? "Go on" : "Pause", d.paused() ? RESUME : PAUSE));
-            b.addAction(button(c, "Finish", FINISH));
+            if (!held(c)) {
+                b.addAction(button(c, d.paused() ? "Go on" : "Pause", d.paused() ? RESUME : PAUSE));
+                b.addAction(button(c, "Finish", FINISH));
+            }
             nm.notify(NOTE_NOW, b.build());
         } catch (RuntimeException e) {
             CrashLog.note(c, "study note", e);
@@ -265,6 +308,7 @@ final class StudyStore {
             Context c = context.getApplicationContext();
             String what = intent == null || intent.getAction() == null ? "" : intent.getAction();
             try {
+                if ((PAUSE.equals(what) || FINISH.equals(what)) && held(c)) return;   // a held timer runs to its end
                 if (PAUSE.equals(what)) pause(c, true);
                 else if (RESUME.equals(what)) pause(c, false);
                 else if (FINISH.equals(what)) finish(c);
