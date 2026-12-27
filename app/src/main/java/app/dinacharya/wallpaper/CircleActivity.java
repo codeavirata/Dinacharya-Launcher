@@ -147,6 +147,11 @@ public class CircleActivity extends CircleScreen {
         load();
     }
 
+    @Override
+    protected void redraw() {
+        show();
+    }
+
     private void load() {
         read(() -> {
             readAt = System.currentTimeMillis();
@@ -355,7 +360,7 @@ public class CircleActivity extends CircleScreen {
                 g.setContentDescription(Lang.tr("Done"));
                 end = g;
             } else if (kind.equals("hours")) end = CircleKit.own(this, CircleClient.num(m, "part") + "%", 15, Ui.INK, true);
-            else if (kind.equals("check")) end = CircleKit.small(this, "Done", v -> ask(r -> load(), "missiondone", "id", mid, "on", true));
+            else if (kind.equals("check")) end = CircleKit.small(this, "Done", v -> tick(m, true));
             LinearLayout r = HallKit.fact(this, c, HallKit.missionGlyph(m), HallKit.missionType(m), HallKit.mission(this, m), under, end, 60);
             if (open.boss || ok && kind.equals("check")) {
                 r.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 12, Ui.RIPPLE));
@@ -375,7 +380,7 @@ public class CircleActivity extends CircleScreen {
         List<Runnable> acts = new ArrayList<>();
         if (mine) {
             names.add("Not done after all");
-            acts.add(() -> ask(r -> load(), "missiondone", "id", mid, "on", false));
+            acts.add(() -> tick(m, false));
         }
         if (open.boss) {
             names.add("Take it away");

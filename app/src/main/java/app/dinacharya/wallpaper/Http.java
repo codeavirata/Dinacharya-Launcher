@@ -41,9 +41,18 @@ public interface Http {
             this.readMs = readMs;
         }
 
+        private boolean keep;
+
+        /** Leaves the connection open after an answer, so that the next call needs no new handshake. */
+        public Url keep() {
+            keep = true;
+            return this;
+        }
+
         @Override
         public Resp send(String method, String url, Map<String, String> headers, byte[] body) throws IOException {
             HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            boolean whole = false;
             try {
                 c.setRequestMethod(method);
                 c.setConnectTimeout(connectMs);
@@ -66,9 +75,10 @@ public interface Http {
                     while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
                     in.close();
                 }
+                whole = in != null;
                 return new Resp(code, bo.toByteArray());
             } finally {
-                c.disconnect();
+                if (!keep || !whole) c.disconnect();
             }
         }
     }

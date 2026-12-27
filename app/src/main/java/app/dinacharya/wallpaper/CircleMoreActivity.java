@@ -157,6 +157,12 @@ public class CircleMoreActivity extends CircleScreen {
         else read(this::later);
     }
 
+    @Override
+    protected void redraw() {
+        if (page.equals("manage")) manage();
+        else if (data != null) draw();
+    }
+
     private void later() {
         box.removeAllViews();
         load();

@@ -97,13 +97,14 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
 ## "What's new" (max 500)
 
-    • Study tools: timer by subject, exam countdown, syllabus tracker, revision reminders and mock test scores
-    • Study groups: study with friends, see who is studying now and follow the weekly ranking
-    • Disciple mode and Monk mode are now free, and you can lock 3 apps
-    • Clearer alarm and focus choices for each slot, and a red line for the current time
-    • Two styles: Planner and Simple
-    • One Google sign-in for backup and groups
-    • Send feedback from Settings
+    • Study hall: see whose lamp is lit
+    • Ranking by study hours: day, week, month
+    • Attendance and daily missions
+    • Find a group for your exam
+    • Ranking by exam, with a nickname
+    • Study timer that locks other apps
+    • Wake up a group member
+    • Rename, manage or delete your group
 
 ## Contact details (Play Console asks for these)
 
