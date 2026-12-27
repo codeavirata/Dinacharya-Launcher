@@ -31,12 +31,12 @@ down() { adb shell input swipe 540 700 540 1700 300; sleep 1; }
 tapon() { dump; q=$(python3 tt/ui.py "$1" 2>/dev/null) && adb shell input tap $q || say "no $1"; sleep ${2:-2}; }
 notes() { say "notification $1: $(adb shell dumpsys notification --noredact | grep -A40 "pkg=$P" | grep -E 'android.title=|"Pause"|"Finish"|actions=' | tr -s ' ' | tr '\n' ' ' | head -c 300)"; }
 # free
-fresh; open; study; tapon "2 min"; tapon "Start studying" 4; shot 01free_timer; up; shot 02free_more; tapon "Monk hold" 3; shot 03free_pro; say "top $(top)"; bad free
+fresh; open; study; tapon "2 min"; tapon "Start studying" 4; tapon "Not now" 2; shot 01free_timer; up; shot 02free_more; tapon "Monk hold" 3; shot 03free_pro; say "top $(top)"; bad free
 # pro
-fresh y; open; study; shot 04begin; tapon "50 min"; tapon "Start studying" 4; shot 05timer; up; shot 06looks; tapon "Candle" 3; down; shot 07candle; up; tapon "Hourglass" 3; down; shot 08hourglass
+fresh y; open; study; shot 04begin; tapon "50 min"; tapon "Start studying" 4; tapon "Not now" 2; shot 05timer; up; shot 06looks; tapon "Candle" 3; down; shot 07candle; up; tapon "Hourglass" 3; down; shot 08hourglass
 tapon "Pause" 3; shot 09paused_hourglass; up; shot 10paused_hold; down; tapon "Go on" 3; notes before; tapon "Finish" 3; bad looks
 # hold, 2 minutes
-study; tapon "2 min"; tapon "Start studying" 3; up; tapon "Candle" 3; up; tapon "Monk hold" 2; shot 11ask; tapon "Start Monk hold" 5; shot 12held; say "top $(top)"; notes held
+study; tapon "2 min"; tapon "Start studying" 3; tapon "Not now" 2; up; tapon "Candle" 3; up; tapon "Monk hold" 2; shot 11ask; tapon "Start Monk hold" 5; shot 12held; say "top $(top)"; notes held
 adb shell input keyevent 4; sleep 2; say "after back $(top)"; adb shell input keyevent 3; sleep 4; say "after home $(top)"; shot 13after_home
 study; say "after opening study $(top)"; adb shell am start -n com.android.settings/.Settings >/dev/null 2>&1; sleep 6; say "after settings $(top)"
 adb shell am force-stop $P; sleep 5; adb shell input keyevent 3; sleep 6; say "after kill $(top)"; shot 14after_kill

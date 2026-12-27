@@ -428,7 +428,7 @@ public final class StudyActivity extends Activity {
     }
 
     private void looks() {
-        CircleKit.section(this, box, "Look", null, 14);
+        box.addView(Ui.label(this, "Look", 15, CHALK, true), Ui.wide(this, 14));
         LinearLayout seg = Kit.line(this);
         seg.setBackground(Ui.box(this, CARD, 0, 28));
         int in = Ui.dp(this, 4), now = StudyStore.look(this);
