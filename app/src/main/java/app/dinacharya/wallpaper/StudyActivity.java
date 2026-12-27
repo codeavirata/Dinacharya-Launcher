@@ -459,7 +459,7 @@ public final class StudyActivity extends Activity {
         s.setTextColor(CHALK);
         l.addView(s, Ui.wide(this, 0));
         l.addView(Ui.label(this, "Only calls work", 13, DIM, false), Ui.wide(this, 2));
-        l.addView(Ui.label(this, can ? "Up to 3 hours · Pro" : d.paused() ? "Go on to use it" : "Set a time of up to 3 hours to use it", 13, DIM, false), Ui.wide(this, 1));
+        l.addView(Ui.label(this, can ? "Up to 3 hours" : d.paused() ? "Go on to use it" : "Set a time of up to 3 hours to use it", 13, DIM, false), Ui.wide(this, 1));
         s.setEnabled(can);
         s.setOnCheckedChangeListener((b, on) -> {
             if (!on) return;
