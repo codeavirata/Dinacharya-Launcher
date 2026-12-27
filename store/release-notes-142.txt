@@ -1,0 +1,180 @@
+<en-US>
+What's new
+• Faster group actions: changes show at once
+• Study hall: see whose lamp is lit
+• Ranking by study hours: day, week, month
+• Attendance and daily missions
+• Find a group for your exam
+• Ranking by exam, with a nickname
+• Study timer that locks other apps
+• Wake up a group member
+• Rename, manage or delete your group
+</en-US>
+<hi-IN>
+नया क्या है
+• ग्रुप अब तेज़: बदलाव तुरंत दिखते हैं
+• पढ़ाई हॉल: देखें किसका लैंप जल रहा है
+• पढ़ाई के घंटों से रैंकिंग: दिन, सप्ताह, महीना
+• हाज़िरी और रोज़ के मिशन
+• अपनी परीक्षा का ग्रुप खोजें
+• परीक्षा के अनुसार रैंकिंग, उपनाम के साथ
+• दूसरे ऐप लॉक करने वाला स्टडी टाइमर
+• ग्रुप के सदस्य को जगाएँ
+• ग्रुप का नाम बदलें, संभालें या हटाएँ
+</hi-IN>
+<bn-BD>
+নতুন কী
+• গ্রুপ এখন দ্রুত: বদল সঙ্গে সঙ্গে দেখা যায়
+• পড়ার হল: কার বাতি জ্বলছে দেখুন
+• পড়ার ঘণ্টা অনুযায়ী র‍্যাঙ্কিং: দিন, সপ্তাহ, মাস
+• উপস্থিতি ও প্রতিদিনের মিশন
+• আপনার পরীক্ষার গ্রুপ খুঁজুন
+• পরীক্ষা অনুযায়ী র‍্যাঙ্কিং, ডাকনাম দিয়ে
+• অন্য অ্যাপ লক করা স্টাডি টাইমার
+• গ্রুপের সদস্যকে জাগান
+• গ্রুপের নাম বদলান, পরিচালনা করুন বা মুছুন
+</bn-BD>
+<gu>
+નવું શું છે
+• ગ્રુપ હવે ઝડપી: ફેરફાર તરત દેખાય છે
+• સ્ટડી હોલ: કોનો લેમ્પ ચાલુ છે તે જુઓ
+• અભ્યાસના કલાકો પ્રમાણે રેન્કિંગ: દિવસ, અઠવાડિયું, મહિનો
+• હાજરી અને રોજના મિશન
+• તમારી પરીક્ષાનું ગ્રુપ શોધો
+• પરીક્ષા પ્રમાણે રેન્કિંગ, ઉપનામ સાથે
+• બીજી ઍપ લૉક કરતું સ્ટડી ટાઇમર
+• ગ્રુપના સભ્યને જગાડો
+• ગ્રુપનું નામ બદલો, સંભાળો અથવા કાઢી નાખો
+</gu>
+<mr-IN>
+नवीन काय आहे
+• ग्रुप आता जलद: बदल लगेच दिसतात
+• अभ्यास हॉल: कोणाचा दिवा पेटला आहे ते पाहा
+• अभ्यासाच्या तासांनुसार क्रमवारी: दिवस, आठवडा, महिना
+• हजेरी आणि रोजची मिशन
+• तुमच्या परीक्षेचा ग्रुप शोधा
+• परीक्षेनुसार क्रमवारी, टोपणनावासह
+• इतर अ‍ॅप्स लॉक करणारा अभ्यास टायमर
+• ग्रुपमधील सदस्याला जागे करा
+• ग्रुपचे नाव बदला, सांभाळा किंवा हटवा
+</mr-IN>
+<ta-IN>
+புதியவை
+• குழு செயல்கள் வேகம்: மாற்றங்கள் உடனே தெரியும்
+• படிப்பு அரங்கம்: யாருடைய விளக்கு எரிகிறது என்று பாருங்கள்
+• படிப்பு நேரத் தரவரிசை: நாள், வாரம், மாதம்
+• வருகை மற்றும் தினசரிப் பணிகள்
+• உங்கள் தேர்வுக்கான குழுவைக் கண்டறியுங்கள்
+• தேர்வு வாரியாகத் தரவரிசை, புனைப்பெயருடன்
+• மற்ற ஆப்ஸைப் பூட்டும் படிப்பு டைமர்
+• குழு உறுப்பினரை எழுப்புங்கள்
+• குழுவின் பெயரை மாற்றலாம், நிர்வகிக்கலாம், நீக்கலாம்
+</ta-IN>
+<te-IN>
+కొత్తగా ఏముంది
+• గ్రూపులు ఇప్పుడు వేగంగా: మార్పులు వెంటనే కనిపిస్తాయి
+• స్టడీ హాల్: ఎవరి దీపం వెలుగుతోందో చూడండి
+• చదివిన గంటల ర్యాంకింగ్: రోజు, వారం, నెల
+• హాజరు, రోజువారీ మిషన్లు
+• మీ పరీక్షకు గ్రూపును కనుగొనండి
+• పరీక్ష వారీగా ర్యాంకింగ్, మారుపేరుతో
+• ఇతర యాప్‌లను లాక్ చేసే స్టడీ టైమర్
+• గ్రూపు సభ్యుడిని నిద్రలేపండి
+• గ్రూపు పేరు మార్చండి, నిర్వహించండి లేదా తొలగించండి
+</te-IN>
+<ar>
+ما الجديد
+• المجموعات أسرع: تظهر التغييرات فورًا
+• قاعة الدراسة: شاهد مصباح مَن مضاء
+• الترتيب حسب ساعات الدراسة: اليوم والأسبوع والشهر
+• الحضور والمهام اليومية
+• ابحث عن مجموعة لامتحانك
+• الترتيب حسب الامتحان، بلقب
+• مؤقّت دراسة يقفل التطبيقات الأخرى
+• أيقظ عضوًا في المجموعة
+• غيّر اسم مجموعتك أو أدرها أو احذفها
+</ar>
+<fr-FR>
+Nouveautés
+• Groupes plus rapides : changements visibles aussitôt
+• Salle d'étude : voyez quelles lampes sont allumées
+• Classement par heures d'étude : jour, semaine, mois
+• Présence et missions quotidiennes
+• Trouvez un groupe pour votre examen
+• Classement par examen, avec un pseudo
+• Minuteur qui bloque les autres applis
+• Réveillez un membre du groupe
+• Renommez, gérez ou supprimez votre groupe
+</fr-FR>
+<de-DE>
+Neu in dieser Version
+• Schnellere Gruppen: Änderungen sofort sichtbar
+• Lernsaal: Sieh, wessen Lampe brennt
+• Rangliste nach Lernstunden: Tag, Woche, Monat
+• Anwesenheit und tägliche Missionen
+• Finde eine Gruppe für deine Prüfung
+• Rangliste nach Prüfung, mit Spitznamen
+• Lern-Timer, der andere Apps sperrt
+• Wecke ein Gruppenmitglied
+• Gruppe umbenennen, verwalten oder löschen
+</de-DE>
+<id>
+Yang baru
+• Grup lebih cepat: perubahan langsung terlihat
+• Aula belajar: lihat lampu siapa yang menyala
+• Peringkat menurut jam belajar: hari, minggu, bulan
+• Kehadiran dan misi harian
+• Cari grup untuk ujian Anda
+• Peringkat menurut ujian, dengan nama panggilan
+• Timer belajar yang mengunci aplikasi lain
+• Bangunkan anggota grup
+• Ubah nama, kelola, atau hapus grup Anda
+</id>
+<it-IT>
+Novità
+• Gruppi più veloci: modifiche subito visibili
+• Sala studio: guarda quali lampade sono accese
+• Classifica per ore di studio: giorno, settimana, mese
+• Presenze e missioni quotidiane
+• Trova un gruppo per il tuo esame
+• Classifica per esame, con un soprannome
+• Timer che blocca le altre app
+• Sveglia un membro del gruppo
+• Rinomina, gestisci o elimina il tuo gruppo
+</it-IT>
+<pt-BR>
+Novidades
+• Grupos mais rápidos: mudanças aparecem na hora
+• Salão de estudo: veja quais lâmpadas estão acesas
+• Classificação por horas de estudo: dia, semana, mês
+• Presença e missões diárias
+• Encontre um grupo para seu exame
+• Classificação por exame, com apelido
+• Cronômetro que bloqueia outros apps
+• Acorde um membro do grupo
+• Renomeie, gerencie ou exclua seu grupo
+</pt-BR>
+<ru-RU>
+Что нового
+• Группы быстрее: изменения видны сразу
+• Учебный зал: смотрите, чья лампа горит
+• Рейтинг по часам учёбы: день, неделя, месяц
+• Посещаемость и ежедневные задания
+• Найдите группу для своего экзамена
+• Рейтинг по экзамену, с псевдонимом
+• Таймер учёбы блокирует другие приложения
+• Разбудите участника группы
+• Переименуйте группу, управляйте ею или удалите
+</ru-RU>
+<es-419>
+Novedades
+• Grupos más rápidos: los cambios se ven al instante
+• Sala de estudio: mira qué lámparas están encendidas
+• Clasificación por horas de estudio: día, semana, mes
+• Asistencia y misiones diarias
+• Busca un grupo para tu examen
+• Clasificación por examen, con un apodo
+• Temporizador que bloquea otras apps
+• Despierta a un miembro del grupo
+• Cambia el nombre, gestiona o elimina tu grupo
+</es-419>
