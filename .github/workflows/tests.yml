@@ -20,7 +20,7 @@ jobs:
           mkdir -p out
           gradle bundleRelease assembleRelease --no-daemon -q 2>&1 | tail -20
           cp app/build/outputs/apk/release/app-release.apk out/new.apk; cp app/build/outputs/mapping/release/mapping.txt out/new.txt; cp app/build/outputs/bundle/release/app-release.aab new.aab
-          sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
+          sed -i 's/new int\[\]{25, 50, 90, 120, 180}/new int[]{2, 50, 90, 120, 180}/' app/src/main/java/app/dinacharya/wallpaper/StudyActivity.java; sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
           gradle assembleRelease --no-daemon -q 2>&1 | tail -5; cp app/build/outputs/apk/release/app-release.apk out/circle.apk; ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: out, retention-days: 1 }
@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, target: google_apis, s: emu18, pk: '', gpu: swangle_indirect }
+          - { api: 34, target: google_apis, s: emu19, pk: '', gpu: swangle_indirect }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4

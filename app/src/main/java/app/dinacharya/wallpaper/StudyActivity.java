@@ -124,6 +124,7 @@ public final class StudyActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (StudyStore.held(this)) startActivity(ZenActivity.intent(this));   // the hold has its own screen, without Pause or Finish
         show();
         StrongMode.afterReturn(this);
     }
@@ -372,8 +373,11 @@ public final class StudyActivity extends Activity {
         at.topMargin = Ui.dp(this, 166);
         r.addView(c, at);
         box.addView(r, Ui.wide(this, 14));
+        picture(r, lamp, at);
+        looks();
+        hold();
 
-        LinearLayout l = plate(18), row = Kit.line(this);
+        LinearLayout l = plate(10), row = Kit.line(this);
         boolean on = StudyLock.on(this) && StudyLock.may(this);
         int n = StudyLock.allowed(this).size();
         row.addView(new Glyph(this, on ? Glyph.LOCK : Glyph.UNLOCK, CHALK), new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
@@ -408,6 +412,81 @@ public final class StudyActivity extends Activity {
         f.foot.addView(two, Ui.wide(this, 0));
         tick.run();
         if (!StudyLock.asked(this)) box.post(this::offerLock);
+    }
+
+    /** Hourglass and candle stand where the lamp is, with the time under them; they need a set time. */
+    private void picture(android.widget.FrameLayout r, View lamp, android.widget.FrameLayout.LayoutParams at) {
+        int look = StudyStore.look(this);
+        if (look == ZenRules.VIS_TIMER || d.goal <= 0) return;
+        r.removeView(lamp);
+        ZenViews.Base v = (ZenViews.Base) ZenViews.create(this, look);
+        long shown = d.shown(System.currentTimeMillis()), from = ZenClock.now(this) - shown;
+        v.setSpan(from, from + d.goal * 60000L);
+        if (d.paused()) v.setFixed(Math.min(1f, shown / (d.goal * 60000f)));
+        r.addView(v, 0, new android.widget.FrameLayout.LayoutParams(-1, Ui.dp(this, 240)));
+        at.topMargin = Ui.dp(this, 246);
+    }
+
+    private void looks() {
+        CircleKit.section(this, box, "Look", null, 14);
+        LinearLayout seg = Kit.line(this);
+        seg.setBackground(Ui.box(this, CARD, 0, 28));
+        int in = Ui.dp(this, 4), now = StudyStore.look(this);
+        seg.setPadding(in, in, in, in);
+        for (int i = 0; i < ZenRules.VIS_NAMES.length; i++) {
+            final int vis = i;
+            TextView t = Ui.label(this, ZenRules.VIS_NAMES[i], 14, i == now ? 0xFF2A1800 : CHALK, true);
+            t.setGravity(Gravity.CENTER);
+            t.setMinHeight(Ui.dp(this, 48));
+            if (i == now) t.setBackground(Ui.box(this, 0xFFFFB454, 0, 24));
+            t.setSelected(i == now);
+            t.setOnClickListener(v -> {
+                StudyStore.look(this, vis);
+                show();
+            });
+            seg.addView(t, Kit.grow());
+        }
+        box.addView(seg, Ui.wide(this, 8));
+        if (now != ZenRules.VIS_TIMER && d.goal <= 0) box.addView(Ui.label(this, "Set a time to see this look.", 13, DIM, false), Ui.wide(this, 8));
+    }
+
+    /** The switch that turns the rest of this timer into a Monk mode run. */
+    private void hold() {
+        LinearLayout l = plate(10);
+        long left = d.endsAt() - System.currentTimeMillis();
+        boolean can = d.goal > 0 && !d.paused() && left >= MonkPlan.RUN_MIN_MS && left <= ZenRules.MAX_MS;
+        android.widget.Switch s = Ui.toggle(this, "Monk hold", false, null);
+        s.setTextColor(CHALK);
+        l.addView(s, Ui.wide(this, 0));
+        l.addView(Ui.label(this, "Only calls work", 13, DIM, false), Ui.wide(this, 2));
+        l.addView(Ui.label(this, can ? "Up to 3 hours · Pro" : d.paused() ? "Go on to use it" : "Set a time of up to 3 hours to use it", 13, DIM, false), Ui.wide(this, 1));
+        s.setEnabled(can);
+        s.setOnCheckedChangeListener((b, on) -> {
+            if (!on) return;
+            b.setChecked(false);
+            askHold();
+        });
+    }
+
+    private void askHold() {
+        if (!ZenGate.pro(this)) {
+            ProPrompt.show(this, DayPass.LOCK_STRICT, "Monk mode", Ui.dialogTheme(), this::askHold);
+            return;
+        }
+        if (!StudyLock.may(this)) {
+            StrongMode.askBoth(this);
+            return;
+        }
+        if (!ZenGate.mayStartNow(this)) {
+            Lang.toast(this, "A new Monk mode can start 10 minutes after the last one ends.", android.widget.Toast.LENGTH_LONG).show();
+            return;
+        }
+        new android.app.AlertDialog.Builder(this, Ui.dialogTheme()).setTitle(Lang.tr("Monk hold"))
+                .setMessage(Lang.tr("Locked until") + " " + CircleLive.clock(this, d.endsAt()) + "\n\n" + Lang.tr("There is no way out before then, and no Pause. Calls and emergency calls always work."))
+                .setPositiveButton(Lang.tr("Start Monk hold"), (x, y) -> {
+                    if (StudyStore.hold(this)) startActivity(ZenActivity.intent(this));
+                    else show();
+                }).setNegativeButton(Lang.tr("Not now"), null).show();
     }
 
     /** Who studies too, from the group with the most lamps lit. Nothing without a group. */

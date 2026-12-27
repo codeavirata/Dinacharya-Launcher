@@ -796,7 +796,7 @@ public class ZenActivity extends Activity {
         root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Insets.pad(col);
 
-        col.addView(pillTag("Monk mode"), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        col.addView(pillTag(StudyStore.isHold(this, st) ? "Monk hold" : "Monk mode"), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         titleText = tv(slotName(st.title, st.kind), 26f, ink, false);
         titleText.setTypeface(Ui.head());
         titleText.setGravity(Gravity.CENTER);
@@ -823,6 +823,7 @@ public class ZenActivity extends Activity {
                 if (visual == vis) return;
                 visual = vis;
                 st.visual = vis;
+                if (StudyStore.isHold(this, st)) StudyStore.look(this, vis);
                 ZenStore.save(this, st);
                 ZenStore.choose(this, visual, soundId, volume, mute);
                 buildLive();
@@ -851,6 +852,8 @@ public class ZenActivity extends Activity {
         soundPanel.addView(soundControls());
         col.addView(soundPanel, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
 
+        if (StudyStore.isHold(this, st)) company(col);
+
         // no exit: what holds, and the one thing that is always open
         TextView lock = tv(Tr.t("Locked until") + " " + clock(st.endMs) + " \u00B7 " + Tr.t("calls always work"), 14f, soft, false);
         lock.setGravity(Gravity.CENTER);
@@ -867,6 +870,20 @@ public class ZenActivity extends Activity {
         emergency.setOnClickListener(v -> emergencyCall());
         col.addView(emergency, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12));
         hideBars();
+    }
+
+    /** On a study hold: who studies too, from the group with the most lamps lit. */
+    private void company(LinearLayout col) {
+        CircleClient.Circle best = null;
+        for (CircleClient.Circle c : CircleStore.circles(this)) if (c.shareLive && !c.paused && !c.names.isEmpty() && c.studying > 0 && (best == null || c.live > best.live)) best = c;
+        if (best == null) return;
+        TextView t = tv("", 14f, soft, false);
+        int more = best.studying - best.names.size();
+        t.setText(more > 0 ? String.join(", ", best.names) + " " + Lang.tr("and " + more + " more") + " " + Lang.tr("are studying too")
+                : HallKit.names(best.names) + " " + Lang.tr(best.studying == 1 ? "is studying too" : "are studying too"));
+        Lang.keep(t);
+        t.setGravity(Gravity.CENTER);
+        col.addView(t, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 10));
     }
 
     private void drawPicture() {
