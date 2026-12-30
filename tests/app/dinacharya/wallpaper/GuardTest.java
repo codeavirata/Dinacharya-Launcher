@@ -363,6 +363,28 @@ public class GuardTest {
         // 6. the strong lock switched off by hand holds nothing here: the service is simply not running (shouldRun false)
         ok("no strict lock: the watcher does not run, so nothing is held outside the home screen", !GuardRules.shouldRun(locked(false)));
 
+        // ---------- a slot in Disciple mode lets no app open
+        LauncherConfig bare = new LauncherConfig();
+        LockRules.Slot calm = new LockRules.Slot(Routine.TASK, "Study", now + 60 * MIN).startedAt(now - MIN), hard = new LockRules.Slot(Routine.TASK, "Study", now + 60 * MIN).startedAt(now - MIN).strictly(true);
+        ok("disciple: an app in no group is held until the slot ends, with no way past", GuardRules.decide(bare, "x.app", true, DayPass.ALWAYS, Routine.TASK, 0, now, Z, null, hard).type == GuardRules.LOCK
+                && LockRules.check(bare, "x.app/.M#0", DayPass.ALWAYS, now, Z, hard).strict && LockRules.check(bare, "x.app/.M#0", DayPass.ALWAYS, now, Z, hard).untilMs == now + 60 * MIN);
+        ok("disciple: a normal slot, a slot that is over and no slot hold nothing", GuardRules.decide(bare, "x.app", true, DayPass.ALWAYS, Routine.TASK, 0, now, Z, null, calm) == GuardRules.NO
+                && LockRules.disciple(hard, DayPass.ALWAYS, now + 60 * MIN) == null && LockRules.disciple(LockRules.Slot.NONE, DayPass.ALWAYS, now) == null);
+        final LockRules.Slot[] at = {hard};
+        GuardLoop.Env hall = new GuardLoop.Env() {
+            public int slotKind() { return Routine.TASK; }
+            public long usedToday(String pkg) { return 0; }
+            public LockRules.Slot lockSlot() { return at[0]; }
+        };
+        GuardLoop dl = new GuardLoop();
+        GuardLoop.Out dg = dl.look(bare, "x.app", "", GuardRules.alwaysSafe(), "own", DayPass.ALWAYS, now, Z, new GuardRules.Tracker(), hall);
+        ok("disciple: the watcher holds an app also when no lock is set at all", dg.present && dg.verdict.type == GuardRules.LOCK);
+        dg = dl.look(bare, "com.android.dialer", "", GuardRules.alwaysSafe(), "own", DayPass.ALWAYS, now + 500, Z, new GuardRules.Tracker(), hall);
+        ok("disciple: the phone is never held", !dg.present);
+        at[0] = calm;
+        dg = new GuardLoop().look(bare, "x.app", "", GuardRules.alwaysSafe(), "own", DayPass.ALWAYS, now, Z, new GuardRules.Tracker(), hall);
+        ok("disciple: in a normal slot the watcher holds nothing", !dg.present);
+
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
         if (fails > 0) System.exit(1);
     }

@@ -45,10 +45,19 @@ public class App extends Application {
 
             @Override
             public void onActivityCreated(Activity a, Bundle b) {
+                if ((a instanceof CircleScreen || a instanceof HallActivity) && !CircleStore.pro(a)) {   // study groups are part of Pro: the Groups tab says so
+                    a.startActivity(new android.content.Intent(a, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, "circle").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+                    a.finish();
+                }
             }
 
             @Override
             public void onActivityResumed(Activity a) {
+                try {
+                    StudyLock.keep(a);
+                } catch (RuntimeException e) {
+                    CrashLog.note(a, "study keep", e);
+                }
             }
 
             @Override

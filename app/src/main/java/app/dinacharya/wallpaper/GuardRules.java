@@ -164,7 +164,10 @@ public final class GuardRules {
                                  long nowMs, ZoneId zone, Tracker tracker, LockRules.Slot slot) {
         if (pkg == null || pkg.isEmpty()) return NO;
         List<String> keys = keysOf(c, pkg);
-        if (keys.isEmpty()) return NO;
+        if (keys.isEmpty()) {   // in no group and with no pause: only a slot in Disciple mode holds it
+            LockRules.Hit all = LockRules.disciple(slot, open, nowMs);
+            return all == null ? NO : new Verdict(LOCK, pkg, all, null);
+        }
         boolean passed = tracker != null && tracker.isPassed(pkg, nowMs);
 
         // A lock holds the app for as long as it lasts. One that was broken stays broken while the app is in use, a strict one never is.

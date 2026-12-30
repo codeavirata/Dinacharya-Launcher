@@ -1683,6 +1683,7 @@ final class RoutinePage extends Page {
         b.focus = mode;
         drawFocus(into, b);
         rowsChanged();
+        if (mode == FocusMode.STRICT || mode == FocusMode.ZEN) StrongMode.offerForSlot(a);   // without the two permissions it holds on the home screen only
     }
 
     /**
