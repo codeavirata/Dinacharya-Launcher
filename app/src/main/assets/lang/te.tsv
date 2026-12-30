@@ -4105,11 +4105,34 @@ While you study	చదువుతున్నప్పుడు
 Which apps do you need to study?	చదవడానికి ఏ యాప్‌లు కావాలి?
 goal	లక్ష్యం
 {1} of {2} studying	{2} మందిలో {1} మంది చదువుతున్నారు
-Monk hold	మంక్ హోల్డ్
+Monk hold	మాంక్ హోల్డ్
 Only calls work	కాల్స్ మాత్రమే పనిచేస్తాయి
 Up to 3 hours	3 గంటల వరకు
 Set a time of up to 3 hours to use it	వాడటానికి 3 గంటల వరకు సమయం పెట్టండి
 Go on to use it	వాడటానికి కొనసాగించండి
 Set a time to see this look.	ఈ రూపం చూడటానికి సమయం పెట్టండి.
-Start Monk hold	మంక్ హోల్డ్ ప్రారంభించు
+Start Monk hold	మాంక్ హోల్డ్ ప్రారంభించు
 There is no way out before then, and no Pause. Calls and emergency calls always work.	అంతకు ముందు బయటకు రాలేరు, విరామం కూడా లేదు. కాల్స్, అత్యవసర కాల్స్ ఎప్పుడూ పనిచేస్తాయి.
+Tap a slot to open and edit it. Hold it to move it.	స్లాట్ తెరిచి మార్చడానికి ట్యాప్ చేయండి. కదిలించడానికి నొక్కి పట్టుకోండి.
+The timer stopped because you left it. Open it to go on.	మీరు బయటకు వెళ్ళడంతో టైమర్ ఆగింది. కొనసాగించడానికి తెరవండి.
+Pause or finish to leave the timer.	టైమర్ వదలడానికి విరామం ఇవ్వండి లేదా ముగించండి.
+The timer stopped while you were away.	మీరు లేనప్పుడు టైమర్ ఆగి ఉంది.
+Only this timer and your allowed apps	ఈ టైమర్, మీరు అనుమతించిన యాప్‌లు మాత్రమే
+Two permissions are needed to send you back from other apps	ఇతర యాప్‌ల నుండి వెనక్కి తేవడానికి రెండు అనుమతులు కావాలి
+Disciple mode: no app is allowed, calls still work	శిష్య మోడ్: ఏ యాప్ పనిచేయదు, కాల్స్ పనిచేస్తాయి
+Leave it, and the timer stops. Calls always work.	బయటకు వెళ్తే టైమర్ ఆగుతుంది. కాల్స్ ఎప్పుడూ పనిచేస్తాయి.
+You pick the time, 3 hours at most	సమయం మీరే ఎంచుకోండి, గరిష్ఠంగా 3 గంటలు
+Until this timer ends	ఈ టైమర్ ముగిసే వరకు
+Hold the phone for how long?	ఫోన్‌ను ఎంతసేపు లాక్ చేయాలి?
+Start Monk mode?	మాంక్ మోడ్ ప్రారంభించాలా?
+Monk mode never lasts more than 3 hours.	మాంక్ మోడ్ ఎప్పుడూ 3 గంటలకు మించి ఉండదు.
+Other group	వేరే గ్రూప్
+Whose lamps do you want to see?	ఎవరి దీపాలు చూడాలి?
+No app opens until it ends, calls still work	ముగిసే వరకు ఏ యాప్ తెరుచుకోదు, కాల్స్ పనిచేస్తాయి
+See whose lamp is lit, and who studied longest today. Study groups are part of Pro; your own study stays free.	ఎవరి దీపం వెలుగుతోందో, ఈరోజు ఎవరు ఎక్కువ చదివారో చూడండి. స్టడీ గ్రూపులు Proలో భాగం; మీ సొంత చదువు ఉచితమే.
+You are still a member of your groups. They open again with Pro.	మీరు ఇంకా మీ గ్రూపుల సభ్యులే. Proతో అవి మళ్ళీ తెరుచుకుంటాయి.
+Study timer, with your allowed apps only	స్టడీ టైమర్, అనుమతించిన యాప్‌లతో మాత్రమే
+Self study is free. Pro: study groups	సొంత చదువు ఉచితం. Pro: స్టడీ గ్రూపులు
+Disciple mode: no app opens until the slot ends	శిష్య మోడ్: స్లాట్ ముగిసే వరకు ఏ యాప్ తెరుచుకోదు
+For a slot that matters. Disciple mode keeps your locked apps shut until the slot ends, with no way past. Monk mode holds the whole phone while a candle, an hourglass or a timer runs; phone calls still work. Both are free: pick one on any slot of your routine, or start Monk mode from Home. In Disciple mode no app opens at all until then.	ముఖ్యమైన స్లాట్ కోసం. శిష్య మోడ్ స్లాట్ ముగిసే వరకు లాక్ చేసిన యాప్‌లను మూసి ఉంచుతుంది, దారి ఉండదు. మాంక్ మోడ్ కొవ్వొత్తి, ఇసుక గడియారం లేదా టైమర్ నడిచేంత వరకు ఫోన్ మొత్తాన్ని ఆపి ఉంచుతుంది; ఫోన్ కాల్స్ పనిచేస్తాయి. రెండూ ఉచితం: మీ దినచర్యలో ఏ స్లాట్‌లోనైనా ఒకదాన్ని ఎంచుకోండి, లేదా హోమ్ నుండి మాంక్ మోడ్‌ను ప్రారంభించండి. శిష్య మోడ్‌లో అప్పటి వరకు ఏ యాప్ తెరుచుకోదు.
+Make a study group with friends, classmates or a coaching batch. See who is studying now, join a study room, and follow the ranking of the week. You choose what others see. The exam countdown, the syllabus, revision and mock tests are for you alone. Study groups are part of Pro; your own study stays free.	స్నేహితులు, సహపాఠులు లేదా కోచింగ్ బ్యాచ్‌తో స్టడీ గ్రూప్ చేయండి. ఇప్పుడు ఎవరు చదువుతున్నారో చూడండి, చదువు గదిలో చేరండి, వారం ర్యాంకింగ్‌ను చూడండి. ఇతరులు ఏమి చూడాలో మీరే నిర్ణయిస్తారు. పరీక్ష కౌంట్‌డౌన్, సిలబస్, పునశ్చరణ, మాక్ టెస్టులు మీ కోసం మాత్రమే. స్టడీ గ్రూపులు Proలో భాగం; మీ సొంత చదువు ఉచితమే.

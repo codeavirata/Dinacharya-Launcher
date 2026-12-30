@@ -36,6 +36,19 @@ final class Strict {
         return modes(c, b)[0];
     }
 
+    /** Whether any slot of today's routine (or of yesterday's, whose night may still go on) is strict. */
+    static boolean today(Context c) {
+        try {
+            if (Modes.simple(c)) return false;
+            Routine r = Store.load(c);
+            java.time.LocalDate d = java.time.LocalDate.now(Store.zone());
+            for (Routine day : new Routine[]{r.forDay(d), r.forDay(d.minusDays(1))}) for (Routine.Block b : day.blocks) if (of(c, b)) return true;
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "strict today", e);
+        }
+        return false;
+    }
+
     /** True when the slot going on is strict. */
     static boolean now(Context c) {
         return SlotNow.read(c).strict;

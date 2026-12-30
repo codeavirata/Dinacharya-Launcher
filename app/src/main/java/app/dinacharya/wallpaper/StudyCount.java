@@ -114,7 +114,7 @@ final class StudyCount {
 
     /** Whether anybody may see any of it; without that nothing is sent. */
     static boolean wanted(Context c) {
-        if (!CircleStore.signedIn(c)) return false;
+        if (!CircleStore.on(c)) return false;
         if (exam(c)) return true;
         for (CircleClient.Circle g : CircleStore.circles(c)) if (g.shareHours) return true;
         return false;

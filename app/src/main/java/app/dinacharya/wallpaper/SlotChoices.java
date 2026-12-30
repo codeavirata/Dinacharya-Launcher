@@ -21,7 +21,7 @@ final class SlotChoices {
 
     /** The modes in the order they are shown. */
     private static final int[] MODES = {FocusMode.NORMAL, FocusMode.STRICT, FocusMode.ZEN};
-    private static final String[] MODE_SAYS = {"No strict lock", "Locked apps stay shut until it ends", "Holds the whole phone, calls still work"};
+    private static final String[] MODE_SAYS = {"No strict lock", "No app opens until it ends, calls still work", "Holds the whole phone, calls still work"};
 
     private SlotChoices() {
     }

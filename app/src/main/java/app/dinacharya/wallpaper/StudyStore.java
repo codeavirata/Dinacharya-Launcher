@@ -97,6 +97,7 @@ final class StudyStore {
     static synchronized void start(Context c, String subject, int minutes) {
         StudyData d = load(c);
         long now = System.currentTimeMillis();
+        left(c, 0);
         if (d.running != null) finish(c);
         if (CircleLive.now(c) == CircleLive.TOGETHER) CircleLive.finish(c);   // one timer at a time
         d = load(c);
@@ -108,8 +109,50 @@ final class StudyStore {
         follow(c, d);
     }
 
-    static synchronized void pause(Context c, boolean on) {
+    /** For how long a timer that was left waits, still holding the phone, before it is an ordinary paused one. */
+    static final long LEFT_MS = 10 * 60000L;
+    private static final long TELL_MS = 20000L;
+    private static final String LEFT = "study_left";
+
+    /** When the running timer was left for something that is not allowed (it stands still since then); 0 when it was not. */
+    static long leftAt(Context c) {
+        return Store.prefs(c).getLong(LEFT, 0);
+    }
+
+    private static void left(Context c, long at) {
+        if (leftAt(c) != at) Store.prefs(c).edit().putLong(LEFT, at).commit();
+    }
+
+    /** The person went to something that is not allowed: the timer stands still. The groups hear of it only when it lasts. */
+    static synchronized void leave(final Context c) {
         StudyData d = load(c);
+        if (d.running == null || d.paused() || held(c) || d.over(System.currentTimeMillis())) return;
+        final long now = System.currentTimeMillis();
+        left(c, now);
+        turn(c, d, true, false);
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            if (leftAt(c) == now) tellGroups(c, load(c));
+        }, TELL_MS);
+    }
+
+    /** Back at the timer: it goes on by itself, unless it was left for long. Returns for how long it stood still, in ms (0: it was not left). */
+    static synchronized long back(Context c) {
+        long at = leftAt(c), gone = System.currentTimeMillis() - at;
+        if (at == 0) return 0;
+        left(c, 0);
+        StudyData d = load(c);
+        if (d.running == null || !d.paused()) return 0;
+        if (gone >= 0 && gone < LEFT_MS) turn(c, d, false, gone >= TELL_MS);
+        else follow(c, d);
+        return Math.max(1, gone);
+    }
+
+    static synchronized void pause(Context c, boolean on) {
+        left(c, 0);
+        turn(c, load(c), on, true);
+    }
+
+    private static void turn(Context c, StudyData d, boolean on, boolean tell) {
         if (d.running == null || on == d.paused()) return;
         long now = System.currentTimeMillis(), from = d.since;
         if (!on && StudyCount.runDay(d) != today()) {   // it goes on on another day: what was studied stays with its own day
@@ -122,7 +165,7 @@ final class StudyStore {
         if (on) d.pause(now);
         else d.resume(now);
         save(c, d);
-        tellGroups(c, d);
+        if (tell) tellGroups(c, d);
         if (on) stretch(c, from, now, StudyCount.runDay(d));
         follow(c, d);
     }
@@ -148,11 +191,20 @@ final class StudyStore {
         return isHold(c, ZenStore.live(c));
     }
 
-    /** Monk mode for what is left of the timer. False when it may not start: no set time, paused, over 3 hours, or too soon after the last one. */
-    static synchronized boolean hold(Context c) {
+    /**
+     * Monk mode for {@code minutes} from now (3 hours at most, whatever is asked for): the timer is set to end with it. False when it may not start:
+     * no timer, a paused one, or too soon after the last run.
+     */
+    static synchronized boolean hold(Context c, int minutes) {
         StudyData d = load(c);
-        long left = d.endsAt() - System.currentTimeMillis();
-        if (d.running == null || d.paused() || left < MonkPlan.RUN_MIN_MS || left > ZenRules.MAX_MS || !ZenGate.mayStartNow(c)) return false;
+        long at = System.currentTimeMillis();
+        if (d.running == null || d.paused() || !ZenGate.mayStartNow(c)) return false;
+        int m = Math.max(MonkPlan.RUN_MIN, Math.min(MonkPlan.RUN_MAX, minutes));
+        d.goal = Math.max(1, Math.min(StudyData.MOST_RUN, (int) ((d.shown(at) + m * 60000L) / 60000L)));
+        long left = Math.min(ZenRules.MAX_MS, d.endsAt() - at);
+        if (left < MonkPlan.RUN_MIN_MS / 2) return false;
+        save(c, d);
+        tellGroups(c, d);
         long now = ZenClock.now(c);
         boolean mute = ZenStore.mute(c) && ZenMute.hasAccess(c);
         String day = java.time.Instant.ofEpochMilli(now).atZone(Store.zone()).toLocalDate().toString();
@@ -171,6 +223,7 @@ final class StudyStore {
     /** Ends the run and counts its minutes; returns them. */
     static synchronized int finish(Context c) {
         StudyData d = load(c);
+        left(c, 0);
         if (d.running == null) return 0;
         long now = System.currentTimeMillis(), last = d.endsAt() > 0 && d.endsAt() < now ? d.endsAt() : now;   // a run that ended last night counts for last night
         long from = d.since, day = d.runDay >= 0 ? d.runDay : day(last);
@@ -189,7 +242,7 @@ final class StudyStore {
 
     private static void tellGroups(Context c, StudyData d) {
         try {
-            if (!CircleStore.signedIn(c) || CircleLive.now(c) == CircleLive.TOGETHER) return;
+            if (!CircleStore.on(c) || CircleLive.now(c) == CircleLive.TOGETHER) return;
             if (!CircleLive.shown(c)) {   // nobody sees it live, but the time counts
                 CircleLive.count(c);
                 return;
@@ -219,7 +272,8 @@ final class StudyStore {
             Notification.Builder b = new Notification.Builder(c, CH_NOW).setSmallIcon(R.drawable.ic_stat).setOngoing(true).setOnlyAlertOnce(true)
                     .setCategory(Notification.CATEGORY_PROGRESS).setContentIntent(open(c, StudyActivity.TIMER))
                     .setContentTitle(d.running.isEmpty() ? Lang.tr("Study") : d.running);
-            if (d.paused()) b.setShowWhen(false).setContentText(Lang.tr("Paused") + " \u00B7 " + Lang.tr(CircleRules.span((int) (d.shown(now) / 60000))));
+            if (d.paused() && leftAt(c) > 0) b.setShowWhen(false).setContentText(Lang.tr("The timer stopped because you left it. Open it to go on."));
+            else if (d.paused()) b.setShowWhen(false).setContentText(Lang.tr("Paused") + " \u00B7 " + Lang.tr(CircleRules.span((int) (d.shown(now) / 60000))));
             else {
                 b.setShowWhen(true).setUsesChronometer(true).setWhen(d.goal > 0 ? d.endsAt() : now - d.shown(now)).setChronometerCountDown(d.goal > 0);
                 b.setContentText(d.goal > 0 ? Lang.tr("Until") + " " + CircleLive.clock(c, d.endsAt()) : Lang.tr("Studying"));

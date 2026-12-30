@@ -67,10 +67,15 @@ final class CirclePage extends Page {
     @Override
     void refresh() {
         if (!built()) return;
-        if (busy || !CircleStore.signedIn(a)) own();
+        open = CircleStore.pro(a);
+        if (busy || !open || !CircleStore.signedIn(a)) own();
         if (busy) return;
+        if (!open) {
+            locked();
+            return;
+        }
         if (!CircleStore.signedIn(a)) {
-            if (box.getChildCount() == 0 || box.getTag() != null) welcome();
+            if (box.getChildCount() == 0 || !"welcome".equals(box.getTag())) welcome();
             return;
         }
         show();
@@ -212,9 +217,36 @@ final class CirclePage extends Page {
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
     }
 
-    /** Nothing here depends on Pro or on ads until a button is tapped, so their news changes nothing. */
+    /** Study groups came with Pro, or went with it. */
     @Override
     void monetizationChanged() {
+        if (built() && open != CircleStore.pro(a)) refresh();
+    }
+
+    /** Whether the groups were open when the page was last drawn. */
+    private boolean open;
+
+    /** Without Pro: what a group is, and that it is part of Pro. A member can still sign out or delete the account here. */
+    private void locked() {
+        box.removeAllViews();
+        box.setTag("locked");
+        search.setVisibility(View.GONE);
+        person.setVisibility(CircleStore.signedIn(a) ? View.VISIBLE : View.GONE);
+        note.setText("");
+        LinearLayout t = Kit.line(a);
+        t.addView(Ui.proPill(a), new LinearLayout.LayoutParams(-2, -2));
+        CircleKit.section(a, box, "Your groups", t, 26);
+        LinearLayout c = CircleKit.empty(a, box, Glyph.LAMP, Looks.MEAL, "Study with others", "See whose lamp is lit, and who studied longest today. Study groups are part of Pro; your own study stays free.", 8);
+        c.addView(Kit.answer(a, true, -1, "See Pro", v -> unlock(this::refresh)), Ui.wide(a, 20));
+        if (CircleStore.signedIn(a)) {
+            TextView still = Ui.label(a, "You are still a member of your groups. They open again with Pro.", 13, Ui.MUTED, false);
+            still.setGravity(android.view.Gravity.CENTER);
+            c.addView(still, Ui.wide(a, 14));
+        }
+    }
+
+    private void unlock(Runnable then) {
+        a.requirePro(DayPass.GROUPS, "Study groups", then);
     }
 
     @Override
@@ -225,7 +257,7 @@ final class CirclePage extends Page {
     /** One short card: what a group is, the sign-in, and what the others see. The name comes from the Google account and can be changed later. */
     private void welcome() {
         box.removeAllViews();
-        box.setTag(null);
+        box.setTag("welcome");
         person.setVisibility(View.GONE);
         search.setVisibility(View.GONE);
         note.setText("");
@@ -420,6 +452,13 @@ final class CirclePage extends Page {
     void offer(final String code) {
         if (code.isEmpty()) return;
         waiting = code;
+        if (!CircleStore.pro(a)) {
+            unlock(() -> {
+                refresh();
+                offer(code);
+            });
+            return;
+        }
         if (!CircleStore.signedIn(a)) {
             a.toastText("Sign in first. Then you can join.");
             return;
@@ -442,7 +481,7 @@ final class CirclePage extends Page {
         acts.add(() -> CircleKit.type(a, "Your name in groups", null, "Name", CircleStore.name(a), 24, false, "Save", name -> CircleStore.ask(a, api -> api.call("name", "name", name), r -> {
             if (r.ok) {
                 CircleStore.setName(a, r.str("name"));
-                show();
+                refresh();
             } else problem(r);
         })));
         names.add("How study groups work");

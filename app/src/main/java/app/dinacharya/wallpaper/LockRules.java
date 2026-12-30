@@ -291,7 +291,21 @@ public final class LockRules {
         return check(c, appKey, open, nowMs, zone, Slot.NONE);
     }
 
-    /** Same, with the slot going on (locks by activity type count). */
+    /** What holds every app while a slot in Disciple mode goes on: it is no group of the person's. */
+    public static final LauncherConfig.Group DISCIPLE = new LauncherConfig.Group("Disciple mode");
+    static {
+        DISCIPLE.strict = true;
+    }
+
+    /** The lock of a slot in Disciple mode, which lets no app open (calls and the phone's own screens are never asked about here), or null. */
+    public static Hit disciple(Slot slot, int open, long nowMs) {
+        if (slot == null || !slot.strict || slot.kind < 0 || slot.endMs <= nowMs || !DayPass.has(open, DayPass.LOCK_STRICT)) return null;
+        Hit h = new Hit(DISCIPLE, slot.endMs, true, typeName(LauncherConfig.typeKey(slot.kind, slot.sub)));
+        h.startMs = slot.startMs;
+        return h;
+    }
+
+    /** Same, with the slot going on (locks by activity type count). A slot in Disciple mode holds every app, in a group or not. */
     public static Hit check(LauncherConfig c, String appKey, int open, long nowMs, ZoneId zone, Slot slot) {
         Hit best = null;
         for (LauncherConfig.Group g : c.groups) {
@@ -311,7 +325,8 @@ public final class LockRules {
                 best.startMs = byLibrary || byType ? slot.startMs : windowStart(g.days, g.startMin, g.endMin, nowMs, zone);
             }
         }
-        return best;
+        Hit all = disciple(slot, open, nowMs);
+        return all != null && (best == null || !best.strict || best.untilMs < all.untilMs) ? all : best;
     }
 
     /**

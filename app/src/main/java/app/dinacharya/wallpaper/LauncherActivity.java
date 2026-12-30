@@ -1013,7 +1013,7 @@ public class LauncherActivity extends LangActivity {
             // A locked group comes first: it holds the app until its time is over.
             refreshNow();
             LockRules.Hit lock = LockRules.check(cfg, e.key, Pro.open(this), System.currentTimeMillis(), Store.zone(), now.lock);
-            if (lock != null) {
+            if (lock != null && !(lock.group == LockRules.DISCIPLE && phoneApp(e.pkg))) {   // calls work in Disciple mode too
                 closeOverlay();
                 showLock(e, lock);
                 return;
@@ -1032,6 +1032,17 @@ public class LauncherActivity extends LangActivity {
         closeOverlay();
         if (d == null || d.type == FocusRules.ALLOW) launchNow(e);
         else showPause(e, d);
+    }
+
+    /** The phone app and the system's own: they are never held. */
+    private boolean phoneApp(String pkg) {
+        if (GuardRules.alwaysSafe().contains(pkg)) return true;
+        try {
+            android.content.pm.ResolveInfo dial = getPackageManager().resolveActivity(new Intent(Intent.ACTION_DIAL), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+            return dial != null && dial.activityInfo != null && pkg.equals(dial.activityInfo.packageName);
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     private void launchNow(AppEntry e) {
@@ -1598,6 +1609,7 @@ public class LauncherActivity extends LangActivity {
             for (LauncherConfig.Group g : cfg.groups) {
                 if (LockRules.groupLocked(g, t, Store.zone(), now.lock)) lockedKeys.addAll(LockRules.heldApps(cfg, g, open));
             }
+            if (LockRules.disciple(now.lock, open, t) != null) for (AppEntry e : apps) if (!phoneApp(e.pkg) && !getPackageName().equals(e.pkg)) lockedKeys.add(e.key);
             // A group set to hide its apps takes them out of the list and out of search while its lock holds.
             keepOut.addAll(LockRules.hiddenNow(cfg, open, t, Store.zone(), now.lock));
             if (drawerFluid) {

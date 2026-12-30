@@ -126,15 +126,16 @@ public final class PlanTable {
         out.add(new Group("Locks", "Free: " + locks(LockRules.FREE_GROUPS) + ", " + apps(LockRules.FREE_GROUP_APPS) + " and Disciple mode. Pro: bigger groups", lock));
 
         List<Row> focus = new ArrayList<>();
-        focus.add(both("Disciple mode: locked apps stay shut until the slot ends"));
+        focus.add(both("Disciple mode: no app opens until the slot ends"));
         focus.add(both("Monk mode: holds the whole phone, calls still work"));
         focus.add(differ("After a Monk session", "One short ad", "No ad"));
         out.add(new Group("Focus modes", "Disciple mode and Monk mode are free", focus));
 
         List<Row> study = new ArrayList<>();
-        study.add(both("Study groups with friends, rooms, ranking and challenges"));
+        study.add(both("Study timer, with your allowed apps only"));
+        study.add(proOnly("Study groups with friends, rooms, ranking and challenges"));
         study.add(both("Exam countdown, syllabus, revision and mock tests"));
-        out.add(new Group("Study", "All free", study));
+        out.add(new Group("Study", "Self study is free. Pro: study groups", study));
 
         List<Row> more = new ArrayList<>();
         more.add(differ("Routines", "One routine", "Weekday, weekend and one-day routines"));

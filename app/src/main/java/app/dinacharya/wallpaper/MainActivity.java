@@ -1377,6 +1377,7 @@ public class MainActivity extends LangActivity {
             toastText("Could not save. Please try again.");
         }
         AlarmScheduler.reschedule(this);
+        StrongMode.ensure(this);   // a slot may have been put in Disciple mode, or taken out of it
         extras.routineChanged();
         DriveJob.changedSoon(this);
     }

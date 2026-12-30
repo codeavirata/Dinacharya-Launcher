@@ -500,7 +500,7 @@ public class ZenActivity extends Activity {
         Lang.keep(info);
         info.setGravity(Gravity.CENTER);
         f.foot.addView(info, Ui.wide(this, 0));
-        f.foot.addView(Kit.answer(this, true, Glyph.SEND, "Enter Monk mode", v -> enter(n)), Ui.wide(this, 10));   // n is null when the person started it from the Home tab
+        f.foot.addView(Kit.answer(this, true, Glyph.SEND, "Enter Monk mode", v -> sure(n)), Ui.wide(this, 10));   // n is null when the person started it from the Home tab
         f.foot.addView(Kit.link(this, "Not now", v -> notNow()), Ui.wide(this, 2));
         hideBars();
     }
@@ -735,6 +735,14 @@ public class ZenActivity extends Activity {
     // ------------------------------------------------------------------ 2. while it runs
 
     /** "Enter Monk mode": it begins now, and lasts to the end of the slot, or for the length chosen, 3 hours at most. */
+    /** The last question before a hold that nothing can end: for how long and until when, never more than 3 hours. */
+    private void sure(final SlotNow n) {
+        long now = now(), end = n != null ? ZenRules.endMs(now, n.endMs) : MonkPlan.endOf(now, manualMs);
+        new DBuilder(this).setTitle("Start Monk mode?")
+                .setMessage(length(end - now) + ", " + Lang.tr("until") + " " + clock(end) + ".\n\n" + Lang.tr("There is no way out before then, and no Pause. Calls and emergency calls always work.") + " " + Lang.tr("Monk mode never lasts more than 3 hours."))
+                .setPositiveButton("Start", (d, w) -> enter(n)).setNegativeButton("Not now", null).show();
+    }
+
     private void enter(SlotNow n) {
         long now = now();
         if (!MonkPlan.mayStart(now, ZenStore.running(this), ZenStore.lastEnd(this))) {   // the rest after the last run is not over, or one is going
