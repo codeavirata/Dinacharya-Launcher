@@ -57,16 +57,11 @@ final class RoutinePage extends Page {
     private DayLine rowsBox;
     private LinearLayout typesBox;
     private RowDragger dragger;
-    /** Per row: start time, end time, length. Filled every time the rows are built. */
-    private final List<TextView[]> rowLabels = new ArrayList<>();
-    /** Puts the times on each row, in the order of the rows, when the times of the day change. */
-    private final List<java.util.function.Consumer<Routine.Slot>> rowTimes = new ArrayList<>();
-    /** The part of each row that stands for the slot's time (see {@link DayLine}). */
-    private final List<View> rowBlocks = new ArrayList<>();
-    /** Redraws the short line of each slot card (and shows or hides its details), in the order of the cards. */
-    private final List<Runnable> rowRefresh = new ArrayList<>();
-    /** The slots whose details (type, length, alarm, more) are open. They stay open while the list is rebuilt. */
-    private final java.util.Set<Routine.Block> openRows = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+    /** The rows as they are drawn now, one for each slot that is shown. They are brought up to date in place ({@link #updateTimes}). */
+    private final List<Row> rows = new ArrayList<>();
+    /** The one slot whose settings are open (null for none), and its place, by which it is found again when the routine was read anew. */
+    private Routine.Block openRow;
+    private int openAt = -1;
     private boolean busy;
 
     RoutinePage(MainActivity host) {
@@ -278,12 +273,17 @@ final class RoutinePage extends Page {
             TextView slots = Ui.eyebrow(a, "Slots");
             slots.setPaddingRelative(dp(6), 0, 0, 0);
             body.addView(slots, wide(20));
-            TextView how = label("Tap a slot for its name, type, length and alarm. Hold it to move it.", 12, Ui.MUTED, false);
-            how.setPaddingRelative(dp(6), 0, 0, 0);
-            body.addView(how, wide(2));
         }
+        LinearLayout how = row();
+        how.setPaddingRelative(dp(6), 0, 0, 0);
+        how.addView(new Glyph(a, Glyph.EDIT, Ui.MUTED), new LinearLayout.LayoutParams(dp(16), dp(16)));
+        TextView says = label("Tap a slot to open and edit it. Hold it to move it.", 13, Ui.MUTED, false);
+        LinearLayout.LayoutParams hl2 = Kit.grow();
+        hl2.setMarginStart(dp(8));
+        how.addView(says, hl2);
+        body.addView(how, wide(Kit.twilight() ? 2 : 18));
         rowsBox = new DayLine(a, this::tick);
-        body.addView(rowsBox, wide(Kit.twilight() ? 8 : 16));
+        body.addView(rowsBox, wide(8));
         a.mark("slots", rowsBox);
         dragger = new RowDragger(rowsBox, scroll, dp(rowGap()), dp(80), dp(30), (from, to) -> moveSlot(from, to));
         LinearLayout add = row();
@@ -428,17 +428,8 @@ final class RoutinePage extends Page {
         Routine.Schedule sc = sched().compute();
         int was = nowMinute, is = nowIn(sched(), sc);
         if (was == is && is >= 0) return;
-        if (slotAt(sc, was) != slotAt(sc, is) && openRows.isEmpty()) {
-            rebuildRows();
-            return;
-        }
         nowMinute = is;
-        rowsBox.move(is >= 0 ? is : clockIn(sc), is >= 0);
-    }
-
-    private static int slotAt(Routine.Schedule sc, int minute) {
-        for (int i = 0; i < sc.slots.size(); i++) if (minute >= sc.slots.get(i).start && minute < sc.slots.get(i).end) return i;
-        return -1;
+        updateTimes(sc);   // in place: the row of the next slot is lit, and the one going on says how long is left
     }
 
     @Override
@@ -517,6 +508,7 @@ final class RoutinePage extends Page {
                 if (sel == idx) return;
                 a.flushSave();
                 sel = idx;
+                openRow = null;
                 refresh();
             });
             c.setOnLongClickListener(v -> {
@@ -535,6 +527,7 @@ final class RoutinePage extends Page {
                 if (sel == idx) return;
                 a.flushSave();
                 sel = idx;
+                openRow = null;
                 refresh();
             });
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(WRAP, WRAP);
@@ -1127,14 +1120,12 @@ final class RoutinePage extends Page {
 
     private void rebuildRows() {
         rowsBox.removeAllViews();
-        rowLabels.clear();
-        rowRefresh.clear();
-        rowTimes.clear();
-        rowBlocks.clear();
+        rows.clear();
         Routine r = sched();
         Routine.Schedule sc = r.compute();
         rowLocks = locks();
         nowMinute = nowIn(r, sc);
+        findOpen(r);
         java.util.List<Routine.Slot> shown = new ArrayList<>();
         for (Routine.Slot sl : sc.slots) if (!sl.block.quiet) shown.add(sl);
         int count = shown.size();
@@ -1142,8 +1133,7 @@ final class RoutinePage extends Page {
         for (int i = 0; i < r.blocks.size(); i++) {
             if (r.blocks.get(i).quiet) continue;   // the hidden Free time of an empty day is not drawn
             final int index = i;
-            Routine.Slot slot = at < count ? shown.get(at) : null;
-            SwipeRow row = new SwipeRow(a, buildRow(r, i, slot, at, count));
+            SwipeRow row = new SwipeRow(a, buildRow(r, i, shown.get(at), at, count));
             row.setListener(new SwipeRow.Listener() {
                 @Override
                 public void onSwipedLeft() {
@@ -1163,9 +1153,21 @@ final class RoutinePage extends Page {
         rebuildTypes();
     }
 
-    /** Rebuilds after the current touch or selection has finished. */
-    private void rebuildSoon() {
-        rowsBox.post(() -> a.routineChanged());
+    /** The open slot among the blocks of now: the routine can have been read again (an undo, a refused change), which makes new blocks. */
+    private void findOpen(Routine r) {
+        if (openRow == null) return;
+        for (int i = 0; i < r.blocks.size(); i++) if (r.blocks.get(i) == openRow) {
+            openAt = i;
+            return;
+        }
+        openRow = openAt >= 0 && openAt < r.blocks.size() && !r.blocks.get(openAt).quiet ? r.blocks.get(openAt) : null;
+    }
+
+    /** Something about a slot was changed in its settings: every row, the times and the start card say so at once, and nothing is built again. */
+    private void rowsChanged() {
+        refreshStart();
+        a.previewChanged();
+        a.persistSoon();
     }
 
     /** The name of a slot, as a field you can type in. */
@@ -1189,6 +1191,7 @@ final class RoutinePage extends Page {
                 if (!s.trim().isEmpty() && main().renameSlot(b.kind, goalSlot[0], s) > 0) goalSlot[0] = s;
                 a.persistSoon();
                 a.previewChanged();
+                updateTimes(sched().compute());   // the row above says the new name while it is being typed
             }
         });
         return title;
@@ -1219,140 +1222,257 @@ final class RoutinePage extends Page {
     /** How tall the block of a slot is, in dp: as long as the slot, but never too small to touch nor so tall that the night fills the page. */
     private static float blockDp(int mins, boolean night) {
         if (Kit.sunrise()) return Math.max(44, Math.min(96, mins * 0.6f));
-        return Math.max(40, Math.min(night ? 150 : 400, mins * 1.02f - 3));
+        return Math.max(54, Math.min(night ? 150 : 400, mins * 1.02f - 3));   // room for the name and, under it, from when to when
     }
 
     private static String typeOf(Routine.Block b) {
         return b.sub.isEmpty() || Routine.isOther(b.sub) ? Lang.tr(Routine.KIND_NAMES[b.kind]) : b.sub;
     }
 
+    /** One slot on the page: what is drawn for it, and how it is brought up to date without being built again. */
+    private final class Row {
+        final Routine.Block b;
+        final int place, count;
+        final LinearLayout whole = column(), open = column();
+        /** The part that is tapped to open the settings and held to move the slot; it also stands for the slot's time. */
+        final LinearLayout head = row();
+        /** Points down while the settings are closed and up while they are open. */
+        final Glyph arrow = new Glyph(a, Glyph.CHEVRON_DOWN, Ui.MUTED);
+        TextView time, mins, len;
+        Routine.Slot slot;
+        private String drawn = "";
+
+        Row(Routine.Block b, int place, int count) {
+            this.b = b;
+            this.place = place;
+            this.count = count;
+            arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        boolean on() {
+            return slot != null && nowMinute >= slot.start && nowMinute < slot.end;
+        }
+
+        /** Puts what the slot is now on the row; does nothing when the row says it already. */
+        void show(Routine.Slot now) {
+            slot = now;
+            boolean on = on(), sun = Kit.sunrise(), h24 = main().fmt24;
+            String at = Routine.formatTime(slot.start, h24);
+            if (time != null) time.setText(at.replace(' ', '\n'));   // the letters under the digits
+            if (len != null) len.setText(Routine.formatDuration(b.mins));
+            float h = Kit.twilight() ? 72 : blockDp(b.mins, b.kind == Routine.SLEEP);
+            boolean[] held = typeFocus(rowLocks, b);
+            int mode = SlotChoices.modeIcon(FocusMode.strict(b.focus, held[0], true), FocusMode.zen(b.focus, held[0], held[1], true));
+            int bell = a.routine().alarmOn && b.alert != Routine.ALERT_NONE ? b.wake ? Glyph.SUNRISE : SlotChoices.alertIcon(b.alert) : -1;
+            String left = on && sun ? Routine.formatDuration(slot.end - nowMinute) + " left" : "";
+            boolean tall = h >= (sun ? 60 : 76) && b.note != null && !b.note.trim().isEmpty();
+            String says = nameOf(b) + '\n' + b.kind + '\n' + typeOf(b) + '\n' + range(slot) + '\n' + b.mins + '\n' + on + '\n' + left + '\n' + mode + '\n' + bell + '\n' + (tall ? b.note : "");
+            head.setMinimumHeight(dp(h));
+            if (Kit.clean()) {   // the words at the top of a tall block, and clear of the red line where it runs
+                float line0 = on ? (nowMinute - slot.start) / (float) Math.max(1, slot.end - slot.start) * h : -100;
+                int top = line0 > 0 && line0 < 40 && h >= line0 + 52 ? (int) line0 + 8 : 8;
+                head.setGravity(Gravity.TOP);
+                head.setPaddingRelative(dp(12), dp(top), dp(10), dp(4));
+            }
+            if (says.equals(drawn)) return;
+            drawn = says;
+            final int type = Looks.type(b.kind, b.sub);
+            int ink = Ui.INK;
+            head.removeAllViews();
+            LinearLayout words = column();
+            if (Kit.twilight()) {
+                head.addView(Kit.typeBadge(a, type));
+                words.addView(label(nameOf(b), 16, Ui.INK, on), wide(0));
+                words.addView(label(range(slot) + " \u00B7 " + typeOf(b) + (on ? " \u00B7 " + Lang.tr("Now") : ""), 14, Ui.MUTED, false), wide(0));
+                LinearLayout.LayoutParams wl = Kit.grow();
+                wl.setMarginStart(dp(16));
+                head.addView(words, wl);
+            } else {
+                int ground = !on ? Looks.ground(Ui.look, Ui.night, type) : sun ? (Ui.night ? Looks.sunOf(Ui.look).rowNight : Looks.sunOf(Ui.look).row) : Looks.strong(Ui.look, Ui.night, type);
+                ink = !on ? Looks.words(Ui.look, Ui.night, type) : sun ? (Ui.night ? Looks.sunOf(Ui.look).ink : Looks.sunOf(Ui.look).onRow) : Ui.night ? 0xFF111318 : 0xFFFFFFFF;
+                float r0 = sun ? 20 : 10;
+                head.setBackground(Kit.touch(a, Kit.corners(a, ground, r0, r0, r0, r0), r0, r0, r0, r0, 0x33000000));
+                words.addView(line(nameOf(b), sun ? 15 : 14, ink, true), wide(0));
+                if (!sun) words.addView(line(range(slot), 12, ink, false), wide(1));
+                else if (on) words.addView(line(Lang.tr(typeOf(b)) + " \u00B7 " + Lang.tr(left), 13, ink, false), wide(0));
+                if (tall) words.addView(line(b.note.trim(), 12, ink, false), wide(0));
+                head.addView(words, Kit.grow());
+            }
+            if (mode >= 0) {   // Disciple mode or Monk mode
+                Glyph hold = new Glyph(a, mode, Kit.twilight() ? Ui.MUTED : ink);
+                hold.setContentDescription(Lang.tr(mode == Glyph.CANDLE ? "Monk mode" : "Disciple mode"));
+                head.addView(hold, Kit.start(a, dp(16), dp(16), 8));
+            }
+            if (bell >= 0) {   // while alarms are on: which slots ring
+                Glyph g = new Glyph(a, bell, Kit.twilight() ? Ui.MUTED : ink);
+                g.setContentDescription(Lang.tr(b.wake ? "Wake-up" : SlotChoices.alertWord(b.alert)));
+                head.addView(g, Kit.start(a, dp(16), dp(16), 8));
+            }
+            if (!Kit.twilight()) head.addView(label(Routine.formatDuration(b.mins), sun ? 13 : 12, ink, false), Kit.start(a, WRAP, WRAP, 8));
+            arrow.setColor(Kit.twilight() ? Ui.MUTED : ink);
+            head.addView(arrow, Kit.start(a, dp(20), dp(20), Kit.twilight() ? 12 : 6));
+            speak();
+        }
+
+        private TextView line(String text, float sp, int color, boolean bold) {
+            TextView t = Ui.label(a, text, sp, color, bold);
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            return t;
+        }
+
+        void speak() {
+            head.setContentDescription(nameOf(b) + ", " + range(slot) + ", " + Lang.tr(b == openRow ? "details shown. Tap to hide." : "details hidden. Tap to show."));
+        }
+
+        /** Makes the settings under the row; again when what they offer has changed. */
+        void editor() {
+            open.removeAllViews();
+            len = addEditor(sched(), b, open);
+        }
+
+        /** Opens or closes the settings: they grow and shrink, and the arrow turns. */
+        void fold(boolean on, boolean slowly) {
+            if (on && open.getChildCount() == 0) editor();
+            speak();
+            if (slowly) arrow.animate().rotation(on ? 180 : 0).setDuration(FOLD_MS).start();
+            else arrow.setRotation(on ? 180 : 0);
+            if (open.getTag() instanceof android.animation.Animator) ((android.animation.Animator) open.getTag()).cancel();
+            final ViewGroup.LayoutParams lp = open.getLayoutParams();
+            if (!slowly || whole.getWidth() == 0) {
+                lp.height = WRAP;
+                open.setVisibility(on ? View.VISIBLE : View.GONE);
+                return;
+            }
+            int from = open.getVisibility() == View.VISIBLE ? open.getHeight() : 0, to = 0;
+            if (on) {
+                int side = Kit.twilight() ? 0 : dp(editorSide());
+                open.measure(View.MeasureSpec.makeMeasureSpec(whole.getWidth() - side, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                to = open.getMeasuredHeight();
+            }
+            lp.height = Math.max(1, from);
+            open.setVisibility(View.VISIBLE);
+            final android.animation.ValueAnimator move = android.animation.ValueAnimator.ofInt(from, to).setDuration(FOLD_MS);
+            move.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
+            move.addUpdateListener(v -> {
+                lp.height = Math.max(1, (int) v.getAnimatedValue());
+                open.requestLayout();
+            });
+            move.addListener(new android.animation.AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(android.animation.Animator x) {
+                    open.setTag(null);
+                    lp.height = WRAP;
+                    open.setVisibility(b == openRow ? View.VISIBLE : View.GONE);
+                    open.requestLayout();
+                }
+            });
+            open.setTag(move);
+            move.start();
+        }
+    }
+
+    private static final long FOLD_MS = 220;
+
+    private static float editorSide() {
+        return Kit.sunrise() ? 54 : DayLine.SIDE;
+    }
+
+    /** Opens the settings of one slot, or closes them when they are open. Only one slot is open at a time: the one before it closes with it. */
+    private void toggle(final Row row) {
+        final Row before = rowOf(openRow);
+        final boolean on = row.b != openRow;
+        View typing = rowsBox.findFocus();
+        if (typing != null) {   // what was being typed is in the routine already; its keyboard goes with its slot
+            typing.clearFocus();
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) a.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null) im.hideSoftInputFromWindow(rowsBox.getWindowToken(), 0);
+        }
+        openRow = on ? row.b : null;
+        openAt = on ? place(row.b) : -1;
+        // While one closes above and the other opens, the row that was tapped stays under the finger.
+        final int[] at = new int[2];
+        row.head.getLocationOnScreen(at);
+        final int y = at[1];
+        final android.view.ViewTreeObserver.OnPreDrawListener stay = () -> {
+            row.head.getLocationOnScreen(at);
+            if (at[1] != y) scroll.scrollBy(0, at[1] - y);
+            return true;
+        };
+        rowsBox.getViewTreeObserver().addOnPreDrawListener(stay);
+        if (before != null && before != row) before.fold(false, true);
+        row.fold(on, true);
+        rowsBox.postDelayed(() -> {
+            rowsBox.getViewTreeObserver().removeOnPreDrawListener(stay);
+            if (on && row.b == openRow) reveal(row);
+        }, FOLD_MS + 60);
+    }
+
+    /** Scrolls so far that the open settings are seen, but never so far that their slot goes off the top. */
+    private void reveal(Row row) {
+        int[] me = new int[2], page = new int[2];
+        row.whole.getLocationOnScreen(me);
+        scroll.getLocationOnScreen(page);
+        int under = me[1] + row.whole.getHeight() + dp(12) - (page[1] + scroll.getHeight()), room = me[1] - page[1] - dp(12);
+        if (under > 0 && room > 0) scroll.smoothScrollBy(0, Math.min(under, room));
+    }
+
+    private Row rowOf(Routine.Block b) {
+        if (b != null) for (Row r : rows) if (r.b == b) return r;
+        return null;
+    }
+
+    /** Where a slot is in the routine now: the hidden Free time can come and go above Sleep while a length is changed. */
+    private int place(Routine.Block b) {
+        List<Routine.Block> all = sched().blocks;
+        for (int i = 0; i < all.size(); i++) if (all.get(i) == b) return i;
+        return -1;
+    }
+
     /**
-     * One slot. Sunrise: its time at the side and a block in the colour of its kind, as tall as it is long. Clean: a block of the calendar
-     * ({@link DayLine} draws the hours). Twilight: a row of the list. A tap opens its settings under it; holding it moves it.
+     * One slot. Sunrise: when it starts at the side and a block in the colour of its kind, as tall as it is long. Clean: a block of the calendar
+     * ({@link DayLine} draws the hours) with its own times on it. Twilight: a row of the list. A tap opens its settings under it; holding it moves it.
      */
     private View buildRow(final Routine r, final int index, Routine.Slot slot, int place, int count) {
-        final Routine.Block b = r.blocks.get(index);
-        final boolean on = slot != null && nowMinute >= slot.start && nowMinute < slot.end;
-        final int type = Looks.type(b.kind, b.sub);
-        LinearLayout whole = column();
-        final View touch;
+        final Row row = new Row(r.blocks.get(index), place, count);
+        final LinearLayout head = row.head;
         if (Kit.twilight()) {
-            LinearLayout line = row();
-            line.setMinimumHeight(dp(72));
-            line.setPaddingRelative(dp(14), dp(8), dp(4), dp(8));
-            line.addView(Kit.typeBadge(a, type));
-            LinearLayout words = column();
-            words.addView(label(nameOf(b), 16, Ui.INK, on), wide(0));
-            final TextView meta = label("", 14, Ui.MUTED, false);
-            words.addView(meta, wide(0));
-            LinearLayout.LayoutParams wl = Kit.grow();
-            wl.setMarginStart(dp(16));
-            line.addView(words, wl);
-            final View more = Kit.action(a, Glyph.MORE, "More: add below, note, duplicate, delete", null);
-            more.setOnClickListener(v -> showMenu(more, b, index));
-            line.addView(more);
-            whole.setBackground(ends(place, count));
-            line.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Ui.RIPPLE), null, ends(place, count)));
-            whole.addView(line, wide(0));
-            rowBlocks.add(line);
-            rowTimes.add(s -> meta.setText(range(s) + " \u00B7 " + typeOf(b) + (on ? " \u00B7 " + Lang.tr("Now") : "")));
-            touch = line;
+            head.setPaddingRelative(dp(14), dp(8), dp(14), dp(8));
+            row.whole.setBackground(ends(place, count));
+            head.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Ui.RIPPLE), null, ends(place, count)));
+            row.whole.addView(head, wide(0));
         } else {
             LinearLayout line = new LinearLayout(a);
             line.setOrientation(LinearLayout.HORIZONTAL);
             final boolean sun = Kit.sunrise();
-            int ground = !on ? Looks.ground(Ui.look, Ui.night, type) : sun ? (Ui.night ? Looks.sunOf(Ui.look).rowNight : Looks.sunOf(Ui.look).row) : Looks.strong(Ui.look, Ui.night, type);
-            int ink = !on ? Looks.words(Ui.look, Ui.night, type) : sun ? (Ui.night ? Looks.sunOf(Ui.look).ink : Looks.sunOf(Ui.look).onRow) : Ui.night ? 0xFF111318 : 0xFFFFFFFF;
-            final TextView time = label("", 13, Ui.MUTED, false);
-            time.setGravity(Gravity.END);
-            time.setPadding(0, dp(9), 0, 0);
             if (sun) {
-                line.addView(time, new LinearLayout.LayoutParams(dp(44), WRAP));
+                row.time = label("", 13, Ui.MUTED, false);
+                row.time.setGravity(Gravity.END);
+                row.time.setPadding(0, dp(6), 0, 0);
+                line.addView(row.time, new LinearLayout.LayoutParams(dp(44), WRAP));
+                head.setPaddingRelative(dp(16), dp(4), dp(12), dp(4));
             }
-            final LinearLayout block = row();
-            final float r0 = sun ? 20 : 10;
-            block.setBackground(Kit.touch(a, Kit.corners(a, ground, r0, r0, r0, r0), r0, r0, r0, r0, 0x33000000));
-            block.setPaddingRelative(dp(sun ? 16 : 12), dp(sun ? 4 : 0), dp(sun ? 16 : 12), dp(sun ? 4 : 0));
-            LinearLayout words = column();
-            TextView name = label(nameOf(b), sun ? 15 : 14, ink, true);
-            name.setSingleLine(true);
-            name.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            words.addView(name, wide(0));
-            if (on && sun) {
-                String left = Routine.formatDuration(slot.end - nowMinute) + " left";
-                words.addView(label(Lang.tr(typeOf(b)) + " \u00B7 " + Lang.tr(left), 13, ink, false), wide(0));
-            }
-            if (b.note != null && !b.note.trim().isEmpty() && blockDp(b.mins, false) >= 60) {
-                TextView note = label(b.note.trim(), 12, ink, false);
-                note.setSingleLine(true);
-                note.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                words.addView(note, wide(0));
-            }
-            block.addView(words, Kit.grow());
-            boolean[] held = typeFocus(rowLocks, b);
-            int mode = SlotChoices.modeIcon(FocusMode.strict(b.focus, held[0], true), FocusMode.zen(b.focus, held[0], held[1], true));
-            if (mode >= 0) {   // Disciple mode or Monk mode
-                Glyph hold = new Glyph(a, mode, ink);
-                hold.setContentDescription(Lang.tr(mode == Glyph.CANDLE ? "Monk mode" : "Disciple mode"));
-                block.addView(hold, Kit.start(a, dp(16), dp(16), 8));
-            }
-            if (a.routine().alarmOn && b.alert != Routine.ALERT_NONE) {   // while alarms are on: which slots ring
-                Glyph bell = new Glyph(a, b.wake ? Glyph.SUNRISE : SlotChoices.alertIcon(b.alert), ink);
-                bell.setContentDescription(Lang.tr(b.wake ? "Wake-up" : SlotChoices.alertWord(b.alert)));
-                block.addView(bell, Kit.start(a, dp(16), dp(16), 8));
-            }
-            final TextView mins = label("", sun ? 13 : 12, ink, false);
-            block.addView(mins, Kit.start(a, WRAP, WRAP, 8));
             LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(0, WRAP, 1f);
             bl.setMarginStart(dp(sun ? 10 : DayLine.SIDE));
-            line.addView(block, bl);
-            whole.addView(line, wide(0));
-            rowBlocks.add(block);
-            rowTimes.add(s -> {
-                time.setText(Routine.formatTime(s.start, main().fmt24).replaceAll("[  ]?[AaPp][Mm]$", ""));
-                mins.setText(Routine.formatDuration(s.block.mins));
-                float h = blockDp(s.block.mins, s.block.kind == Routine.SLEEP);
-                block.setMinimumHeight(dp(h));
-                if (!sun) {   // Clean: the words at the top of a tall block, and clear of the red line where it runs
-                    float line0 = on ? (nowMinute - s.start) / (float) Math.max(1, s.end - s.start) * h : -100;
-                    boolean tall = h > 48;
-                    int top = !tall ? 0 : line0 > 0 && line0 < 32 && h >= 62 ? (int) line0 + 8 : 8;
-                    block.setGravity(tall ? Gravity.TOP : Gravity.CENTER_VERTICAL);
-                    block.setPaddingRelative(dp(12), dp(top), dp(12), 0);
-                }
-            });
-            touch = block;
+            line.addView(head, bl);
+            row.whole.addView(line, wide(0));
         }
         if (place == 0) {   // for the guided walkthrough
-            a.mark("firstslot", touch);
-            a.mark("grip", touch);
-            a.mark("alarm", touch);
+            a.mark("firstslot", head);
+            a.mark("grip", head);
+            a.mark("alarm", head);
         }
-
-        final LinearLayout open = column();
         LinearLayout.LayoutParams ol = wide(Kit.twilight() ? 0 : 4);
-        if (!Kit.twilight()) ol.setMarginStart(dp(Kit.sunrise() ? 54 : DayLine.SIDE));
-        whole.addView(open, ol);
-        final TextView len = new TextView(a);
-        final TextView[] labels = {new TextView(a), new TextView(a), len};
-        final Runnable draw = () -> {
-            boolean shown = openRows.contains(b);
-            if (shown && open.getChildCount() == 0) labels[2] = addEditor(r, b, index, open);   // made the first time it is opened
-            open.setVisibility(shown ? View.VISIBLE : View.GONE);
-            touch.setContentDescription(nameOf(b) + ", " + Lang.tr(shown ? "details shown. Tap to hide." : "details hidden. Tap to show."));
-        };
-        draw.run();
-        touch.setClickable(true);
-        touch.setFocusable(true);
-        touch.setOnClickListener(v -> {
-            if (!openRows.remove(b)) openRows.add(b);
-            draw.run();
-            updateTimes(sched().compute());
-        });
-        holdToMove(touch, index);
-        rowRefresh.add(draw);
-        rowLabels.add(labels);
-        return whole;
+        if (!Kit.twilight()) ol.setMarginStart(dp(editorSide()));
+        row.whole.addView(row.open, ol);
+        row.show(slot);
+        row.fold(row.b == openRow, false);
+        head.setClickable(true);
+        head.setFocusable(true);
+        head.setOnClickListener(v -> toggle(row));
+        holdToMove(head, index);
+        rows.add(row);
+        return row.whole;
     }
 
     /** The ground of row {@code place} of {@code count}: the first and the last are round at their end. */
@@ -1397,7 +1517,7 @@ final class RoutinePage extends Page {
     }
 
     /** What opens under a slot: its name and menu, its type and length, what its alarm does and how firmly it holds. Returns the label of the length. */
-    private TextView addEditor(final Routine r, final Routine.Block b, final int index, LinearLayout into) {
+    private TextView addEditor(final Routine r, final Routine.Block b, LinearLayout into) {
         LinearLayout card = column();
         card.setPadding(dp(14), dp(6), dp(14), dp(14));
         if (!Kit.twilight()) card.setBackground(Kit.corners(a, Ui.SURFACE, 20, 20, 20, 20));
@@ -1408,7 +1528,7 @@ final class RoutinePage extends Page {
         title.setPadding(0, 0, dp(4), 0);
         top.addView(title, new LinearLayout.LayoutParams(0, WRAP, 1f));
         final View more = Kit.action(a, Glyph.MORE, "More: add below, note, duplicate, delete", null);
-        more.setOnClickListener(v -> showMenu(more, b, index));
+        more.setOnClickListener(v -> showMenu(more, b, place(b)));
         LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(dp(48), dp(48));
         ml.setMarginEnd(dp(-10));
         top.addView(more, ml);
@@ -1460,9 +1580,9 @@ final class RoutinePage extends Page {
                 b.kind = position;
                 if (b.sub.isEmpty() || main().findSub(b.kind, b.sub) == null) b.sub = Routine.OTHER;
                 SlotOps.normalizeAnchor(r, oldStart);
-                a.persist();
-                a.previewChanged();
-                rebuildSoon();
+                Row row = rowOf(b);
+                if (row != null) rowsBox.post(row::editor);   // the types to pick from are those of the new kind; after this touch has finished
+                rowsChanged();
             }
         });
         l2.addView(boxed(kind), new LinearLayout.LayoutParams(0, WRAP, 1f));
@@ -1511,9 +1631,7 @@ final class RoutinePage extends Page {
             b.setAlert(alert);
             main().normalizeWake();   // the start-of-day alarm stays the first alert of the day
             drawAlarm(into, b);
-            a.persist();   // saves now and sets the alarm from what was saved (the alarm is read from the saved routine, not from this screen)
-            a.previewChanged();
-            rebuildSoon();
+            rowsChanged();   // the alarm is set from what is saved, a moment later
         }), wide(0));
         TextView says = SlotChoices.over(a, SlotChoices.alertSays(b, off));
         says.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -1553,10 +1671,9 @@ final class RoutinePage extends Page {
 
     private void setFocus(LinearLayout into, Routine.Block b, int mode) {
         b.focus = mode;
-        a.persist();
-        a.previewChanged();
         drawFocus(into, b);
-        rebuildSoon();
+        rowsChanged();
+        if (mode == FocusMode.STRICT || mode == FocusMode.ZEN) StrongMode.offerForSlot(a);   // without the two permissions it holds on the home screen only
     }
 
     /**
@@ -1597,17 +1714,16 @@ final class RoutinePage extends Page {
             a.toastText("The wake-up alarm has to be the first alarm of the day. Turn the alarms of the slots before it off first.");
             return;
         }
-        a.persist();
-        rebuildSoon();
+        Row row = rowOf(b);
+        if (row != null && row.open.getChildCount() > 0) row.editor();
+        rowsChanged();
     }
 
     private void stepMinutes(Routine.Block b, int delta) {
         int next = SlotOps.stepped(b.mins, delta);
         if (next == b.mins) return;
         applyLength(b, next);
-        a.persistSoon();
-        refreshStart();
-        a.previewChanged();
+        rowsChanged();
     }
 
     private void askMinutes(final Routine.Block b) {
@@ -1715,8 +1831,9 @@ final class RoutinePage extends Page {
                 String pick = opts.get(position).name;
                 if (pick.equalsIgnoreCase(b.sub)) return;
                 b.sub = pick;
-                a.persistSoon();
-                a.previewChanged();
+                Row row = rowOf(b);
+                if (row != null) rowsBox.post(row::editor);   // what the slot follows is said by its type
+                rowsChanged();
             }
         });
     }
@@ -1767,6 +1884,7 @@ final class RoutinePage extends Page {
                 refresh();
                 return;
             }
+            if (openRow != null && place(openRow) < 0) openRow = null;
             changed();
             a.undoable(msg, snap);
         };
@@ -2104,21 +2222,15 @@ final class RoutinePage extends Page {
 
     // ------------------------------------------------------------------ times
 
+    /** Every row says what its slot is now: its time, its name, its colour, whether it is going on. Only the rows that changed are drawn again. */
     private void updateTimes(Routine.Schedule sc) {
-        boolean h24 = main().fmt24;
-        int shown = 0;   // the rows drawn: every slot but the hidden Free time
-        for (int i = 0; i < sc.slots.size() && shown < rowLabels.size(); i++) {
-            Routine.Slot s = sc.slots.get(i);
-            if (s.block.quiet) continue;
-            TextView[] t = rowLabels.get(shown++);
-            t[0].setText(Routine.formatTime(s.start, h24));
-            t[1].setText("to " + Routine.formatTime(s.end, h24));
-            t[2].setText(Routine.formatDuration(s.block.mins));
-            if (shown - 1 < rowTimes.size()) rowTimes.get(shown - 1).accept(s);
-        }
         List<Routine.Slot> seen = new ArrayList<>();
         for (Routine.Slot sl : sc.slots) if (!sl.block.quiet) seen.add(sl);
-        rowsBox.set(seen, rowBlocks, nowMinute >= 0 ? nowMinute : clockIn(sc), nowMinute >= 0, h24);
-        for (Runnable r : rowRefresh) r.run();
+        List<View> blocks = new ArrayList<>();
+        for (int i = 0; i < seen.size() && i < rows.size(); i++) {
+            rows.get(i).show(seen.get(i));
+            blocks.add(rows.get(i).head);
+        }
+        rowsBox.set(seen, blocks, nowMinute >= 0 ? nowMinute : clockIn(sc), nowMinute >= 0, main().fmt24);
     }
 }

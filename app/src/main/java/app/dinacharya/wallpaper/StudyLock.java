@@ -12,12 +12,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The phone while the study timer runs: other apps are sent back to the timer, except calls, the phone's own screens and the apps a person allowed.
- * A pause opens the phone. It is a choice, asked once and never assumed, and it needs the same two permissions as the strong lock, whose watcher
- * ({@link GuardService}) does the work. It also counts how long other apps were open meanwhile; which apps these were is not kept.
+ * The phone while the study timer runs: only the timer, calls and the apps the person allowed. Everything else is sent back to the timer, and the
+ * timer stops for as long as something else is open. It can be broken at any time: a pause or the end of the timer opens the phone. It needs the
+ * same two permissions as the strong lock, whose watcher ({@link GuardService}) does the work; without them the timer still stops when it is left
+ * ({@link StudyActivity}). It also counts how long other apps were open meanwhile; which apps these were is not kept.
  */
 final class StudyLock {
-    private static final String ON = "study_lock", ALLOWED = "study_lock_apps", UNTIL = "study_lock_until";
+    private static final String ALLOWED = "study_lock_apps", UNTIL = "study_lock_until";
     static final int MOST_APPS = 40;
 
     private StudyLock() {
@@ -25,20 +26,6 @@ final class StudyLock {
 
     private static SharedPreferences p(Context c) {
         return Store.prefs(c);
-    }
-
-    /** Whether the person was asked already. */
-    static boolean asked(Context c) {
-        return p(c).contains(ON);
-    }
-
-    static boolean on(Context c) {
-        return p(c).getBoolean(ON, false);
-    }
-
-    static void set(Context c, boolean on) {
-        p(c).edit().putBoolean(ON, on).apply();
-        follow(c, StudyStore.load(c));
     }
 
     static boolean may(Context c) {
@@ -53,11 +40,32 @@ final class StudyLock {
         p(c).edit().putStringSet(ALLOWED, new HashSet<>(packages)).apply();
     }
 
-    /** The timer began, stopped or was paused: the watcher starts or stops with it. */
+    /** What may be open now besides calls: the apps the person allowed, and none of them while a slot in Disciple mode is going on. */
+    static Set<String> allowedNow(Context c) {
+        return Strict.now(c) ? new HashSet<>() : allowed(c);
+    }
+
+    /** The timer began, stopped or was paused: the watcher starts or stops with it. A timer that was only left still holds the phone for a while. */
     static void follow(Context c, StudyData d) {
-        long until = on(c) && d.running != null && !d.paused() ? d.endsAt() : 0;
+        long left = StudyStore.leftAt(c), until = d.running == null ? 0 : !d.paused() ? d.endsAt() : left > 0 ? left + StudyStore.LEFT_MS : 0;
         if (p(c).getLong(UNTIL, 0) != until) p(c).edit().putLong(UNTIL, until).apply();
         StrongMode.ensure(c);
+    }
+
+    /** One of the app's own screens came to the front while the timer runs: only the timer, an alarm and the lock screens may. */
+    static void keep(Activity a) {
+        if (a instanceof StudyActivity && ((StudyActivity) a).isTimer() || a instanceof ZenActivity || a instanceof AlarmActivity || a instanceof GuardActivity) return;
+        if (!holds(a) || ZenStore.running(a)) return;
+        a.startActivity(timer(a));
+    }
+
+    static Intent timer(Context c) {
+        return new Intent(c, StudyActivity.class).putExtra(StudyActivity.EXTRA_PAGE, StudyActivity.TIMER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+    }
+
+    /** The system's own screens that may come up over the timer: the Settings are not among them. */
+    static boolean system(String pkg) {
+        return !"com.android.settings".equals(pkg) && GuardRules.alwaysSafe().contains(pkg);
     }
 
     /** Whether other apps are held now. Cheap: it is asked a few times a second. */
@@ -71,7 +79,6 @@ final class StudyLock {
 
     /** One permission after the other, each explained first; {@link StrongMode#afterReturn} goes on with the second. */
     static void ask(Activity a) {
-        set(a, true);
         if (!may(a)) StrongMode.askBoth(a);
     }
 

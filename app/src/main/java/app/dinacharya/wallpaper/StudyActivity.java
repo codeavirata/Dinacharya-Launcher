@@ -30,6 +30,8 @@ public final class StudyActivity extends Activity {
 
     private String page = TIMER, at = "", chosen;
     private int minutes, look, most = 60;
+    /** An allowed app was opened from here: the timer goes on. */
+    private boolean out;
     private Kit.Frame f;
     private LinearLayout box;
     private StudyData d;
@@ -53,7 +55,8 @@ public final class StudyActivity extends Activity {
             }
             clock.setText(HallKit.clock((int) (d.shown(now) / 1000)));
             if (day != null) day.setText(ofDay());
-            if (now - asked > 120000L) others();
+            for (Object[] o : lit) ((TextView) o[0]).setText(HallKit.clock(sitting((CircleClient.Person) o[1])));
+            if (now - asked > 60000L) others();
             if (d.running != null && !d.paused()) box.postDelayed(this, 1000 - d.shown(now) % 1000 + 5);
         }
     };
@@ -96,6 +99,10 @@ public final class StudyActivity extends Activity {
 
     /** Topics that were typed and not added are not thrown away without a word. */
     private void back() {
+        if (desk && isTimer() && d.running != null && !d.paused()) {   // the timer is not put aside: a pause or its end opens the phone
+            say("Pause or finish to leave the timer.");
+            return;
+        }
         if (asking || typed == null || typed.getText().toString().trim().isEmpty()) {
             finish();
             return;
@@ -124,8 +131,41 @@ public final class StudyActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (StudyStore.held(this)) startActivity(ZenActivity.intent(this));   // the hold has its own screen, without Pause or Finish
+        out = false;
+        if (isTimer()) {
+            long gone = StudyStore.back(this);
+            if (gone > 3000) say("The timer stopped while you were away.");
+        }
         show();
         StrongMode.afterReturn(this);
+    }
+
+    boolean isTimer() {
+        return page.equals(TIMER);
+    }
+
+    /**
+     * The timer was left. With the two permissions the watcher knows what is in front and decides; without them the timer stops, unless the screen
+     * went off, a call came, an allowed app was opened from here or another screen of the app (an alarm) is up.
+     */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!isTimer() || out || isChangingConfigurations() || StudyLock.may(this)) return;
+        final Context c = getApplicationContext();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            try {
+                if (App.inFront()) return;
+                android.os.PowerManager pm = c.getSystemService(android.os.PowerManager.class);
+                android.app.KeyguardManager km = c.getSystemService(android.app.KeyguardManager.class);
+                android.media.AudioManager am = c.getSystemService(android.media.AudioManager.class);
+                if (pm != null && !pm.isInteractive() || km != null && km.isKeyguardLocked() || am != null && am.getMode() != android.media.AudioManager.MODE_NORMAL) return;
+                StudyStore.leave(c);
+            } catch (RuntimeException e) {
+                CrashLog.note(c, "study left", e);
+            }
+        }, 900);
     }
 
     @Override
@@ -372,29 +412,14 @@ public final class StudyActivity extends Activity {
         at.topMargin = Ui.dp(this, 166);
         r.addView(c, at);
         box.addView(r, Ui.wide(this, 14));
-
-        LinearLayout l = plate(18), row = Kit.line(this);
-        boolean on = StudyLock.on(this) && StudyLock.may(this);
-        int n = StudyLock.allowed(this).size();
-        row.addView(new Glyph(this, on ? Glyph.LOCK : Glyph.UNLOCK, CHALK), new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
-        LinearLayout w = Kit.column(this);
-        w.addView(Ui.label(this, !on ? "Other apps are open" : d.paused() ? "Other apps are open while you pause" : "Other apps are locked", 15, CHALK, false), Ui.wide(this, 0));
-        w.addView(Ui.label(this, !on ? "Lock them and study without the phone" : n == 0 ? "Calls still work" : n == 1 ? "Calls and 1 allowed app still work" : "Calls and " + n + " allowed apps still work", 13, DIM, false), Ui.wide(this, 1));
-        row.addView(w, CircleKit.after(this, 12));
-        TextView change = Ui.label(this, on ? "Change" : "Lock", 14, SKY, true);
-        change.setGravity(Gravity.CENTER);
-        change.setMinHeight(Ui.dp(this, 48));
-        change.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 4), 0);
-        change.setOnClickListener(v -> {
-            if (on) lock();
-            else StudyLock.ask(this);
-        });
-        row.addView(change, Kit.start(this, -2, -2, 8));
-        l.setPadding(l.getPaddingLeft(), Ui.dp(this, 8), l.getPaddingRight(), Ui.dp(this, 8));
-        l.addView(row, Ui.wide(this, 0));
-
-        with = plate(10);
+        picture(r, lamp, at);
+        with = Kit.column(this);
+        box.addView(with, Ui.wide(this, 6));
         company();
+        looks();
+        hold();
+
+        apps();
 
         LinearLayout two = Kit.line(this);
         two.addView(wide(d.paused() ? Glyph.GO : Glyph.HOLD, d.paused() ? "Go on" : "Pause", 0xFF33415C, CHALK, () -> {
@@ -407,72 +432,252 @@ public final class StudyActivity extends Activity {
         f.foot.setVisibility(View.VISIBLE);
         f.foot.addView(two, Ui.wide(this, 0));
         tick.run();
-        if (!StudyLock.asked(this)) box.post(this::offerLock);
     }
 
+    /** Hourglass and candle stand where the lamp is, with the time under them; they need a set time. */
+    private void picture(android.widget.FrameLayout r, View lamp, android.widget.FrameLayout.LayoutParams at) {
+        int look = StudyStore.look(this);
+        if (look == ZenRules.VIS_TIMER || d.goal <= 0) return;
+        r.removeView(lamp);
+        ZenViews.Base v = (ZenViews.Base) ZenViews.create(this, look);
+        long shown = d.shown(System.currentTimeMillis()), from = ZenClock.now(this) - shown;
+        v.setSpan(from, from + d.goal * 60000L);
+        if (d.paused()) v.setFixed(Math.min(1f, shown / (d.goal * 60000f)));
+        r.addView(v, 0, new android.widget.FrameLayout.LayoutParams(-1, Ui.dp(this, 240)));
+        at.topMargin = Ui.dp(this, 246);
+    }
+
+    private void looks() {
+        box.addView(Ui.label(this, "Look", 15, CHALK, true), Ui.wide(this, 14));
+        LinearLayout seg = Kit.line(this);
+        seg.setBackground(Ui.box(this, CARD, 0, 28));
+        int in = Ui.dp(this, 4), now = StudyStore.look(this);
+        seg.setPadding(in, in, in, in);
+        for (int i = 0; i < ZenRules.VIS_NAMES.length; i++) {
+            final int vis = i;
+            TextView t = Ui.label(this, ZenRules.VIS_NAMES[i], 14, i == now ? 0xFF2A1800 : CHALK, true);
+            t.setGravity(Gravity.CENTER);
+            t.setMinHeight(Ui.dp(this, 48));
+            if (i == now) t.setBackground(Ui.box(this, 0xFFFFB454, 0, 24));
+            t.setSelected(i == now);
+            t.setOnClickListener(v -> {
+                StudyStore.look(this, vis);
+                show();
+            });
+            seg.addView(t, Kit.grow());
+        }
+        box.addView(seg, Ui.wide(this, 8));
+        if (now != ZenRules.VIS_TIMER && d.goal <= 0) box.addView(Ui.label(this, "Set a time to see this look.", 13, DIM, false), Ui.wide(this, 8));
+    }
+
+    /** What may be opened while the timer runs, each a tap away, and nothing else. */
+    private void apps() {
+        LinearLayout l = plate(10), row = Kit.line(this);
+        l.setPadding(l.getPaddingLeft(), Ui.dp(this, 8), l.getPaddingRight(), Ui.dp(this, 8));
+        final boolean may = StudyLock.may(this), strict = Strict.now(this);
+        final List<String> all = new ArrayList<>(StudyLock.allowed(this));
+        java.util.Collections.sort(all);
+        row.addView(new Glyph(this, may ? Glyph.LOCK : Glyph.UNLOCK, CHALK), new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
+        LinearLayout w = Kit.column(this);
+        w.addView(Ui.label(this, d.paused() ? "Other apps are open while you pause" : "Only this timer and your allowed apps", 15, CHALK, false), Ui.wide(this, 0));
+        w.addView(Ui.label(this, !may ? "Two permissions are needed to send you back from other apps" : strict ? "Disciple mode: no app is allowed, calls still work" : "Leave it, and the timer stops. Calls always work.", 13, DIM, false), Ui.wide(this, 1));
+        row.addView(w, CircleKit.after(this, 12));
+        TextView change = Ui.label(this, may ? "Change" : "Allow", 14, SKY, true);
+        change.setGravity(Gravity.CENTER);
+        change.setMinHeight(Ui.dp(this, 48));
+        change.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 4), 0);
+        change.setOnClickListener(v -> {
+            if (may) allow();
+            else StudyLock.ask(this);
+        });
+        row.addView(change, Kit.start(this, -2, -2, 8));
+        l.addView(row, Ui.wide(this, 0));
+        if (strict || all.isEmpty()) return;
+        android.widget.HorizontalScrollView s = new android.widget.HorizontalScrollView(this);
+        s.setHorizontalScrollBarEnabled(false);
+        LinearLayout icons = Kit.line(this);
+        android.content.pm.PackageManager pm = getPackageManager();
+        for (final String pkg : all) {
+            final Intent go = pm.getLaunchIntentForPackage(pkg);
+            if (go == null) continue;
+            try {
+                android.widget.ImageView i = new android.widget.ImageView(this);
+                i.setImageDrawable(pm.getApplicationIcon(pkg));
+                i.setContentDescription(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)));
+                int in = Ui.dp(this, 5);
+                i.setPadding(in, in, in, in);
+                i.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 14, 0x30FFFFFF));
+                i.setOnClickListener(v -> {
+                    out = true;
+                    try {
+                        startActivity(go);
+                    } catch (RuntimeException e) {
+                        out = false;
+                        say("That app could not be opened.");
+                    }
+                });
+                icons.addView(i, Kit.start(this, Ui.dp(this, 50), Ui.dp(this, 50), icons.getChildCount() == 0 ? 0 : 6));
+            } catch (android.content.pm.PackageManager.NameNotFoundException gone) {
+                // the app was removed from the phone since it was allowed
+            }
+        }
+        if (icons.getChildCount() == 0) return;
+        s.addView(icons);
+        l.addView(s, Ui.wide(this, 6));
+    }
+
+    /** The switch that holds the whole phone in Monk mode for a time that is picked, 3 hours at most. */
+    private void hold() {
+        LinearLayout l = plate(10);
+        android.widget.Switch s = Ui.toggle(this, "Monk hold", false, null);
+        s.setTextColor(CHALK);
+        l.addView(s, Ui.wide(this, 0));
+        l.addView(Ui.label(this, "Only calls work", 13, DIM, false), Ui.wide(this, 2));
+        l.addView(Ui.label(this, d.paused() ? "Go on to use it" : "You pick the time, 3 hours at most", 13, DIM, false), Ui.wide(this, 1));
+        s.setEnabled(!d.paused());
+        s.setOnCheckedChangeListener((b, on) -> {
+            if (!on) return;
+            b.setChecked(false);
+            askHold();
+        });
+    }
+
+    /** First for how long, then whether it is really meant. */
+    private void askHold() {
+        if (!StudyLock.may(this)) {
+            StrongMode.askBoth(this);
+            return;
+        }
+        if (!ZenGate.mayStartNow(this)) {
+            say("A new Monk mode can start 10 minutes after the last one ends.");
+            return;
+        }
+        final long now = System.currentTimeMillis();
+        final int left = d.goal > 0 ? (int) ((d.endsAt() - now + 59999) / 60000) : 0;
+        final List<Integer> m = new ArrayList<>();
+        final List<String> says = new ArrayList<>();
+        if (left > 0 && left <= MonkPlan.RUN_MAX) {
+            m.add(left);
+            says.add(Lang.tr("Until this timer ends") + ", " + CircleLive.clock(this, d.endsAt()));
+        }
+        for (int x : new int[]{25, 50, 90, 120, MonkPlan.RUN_MAX}) if (x != left && d.shown(now) / 60000 + x <= StudyData.MOST_RUN) {
+            m.add(x);
+            says.add(Lang.tr(x + " minutes"));
+        }
+        DBuilder b = new DBuilder(this);
+        b.setMenu(says.toArray(new String[0]), -1, (dl, i) -> sureHold(m.get(i)));
+        b.setTitle("Hold the phone for how long?").setNegativeButton("Not now", null).show();
+    }
+
+    private void sureHold(final int m) {
+        long end = System.currentTimeMillis() + m * 60000L;
+        new DBuilder(this).setTitle("Start Monk mode?")
+                .setMessage(Lang.tr("Until") + " " + CircleLive.clock(this, end) + "\n\n" + Lang.tr("There is no way out before then, and no Pause. Calls and emergency calls always work.") + " " + Lang.tr("Monk mode never lasts more than 3 hours."))
+                .setPositiveButton("Start", (x, y) -> {
+                    if (StudyStore.hold(this, m)) startActivity(ZenActivity.intent(this));
+                    else show();
+                }).setNegativeButton("Not now", null).show();
+    }
+
+    /** The time under each lit lamp, with the person it belongs to; it counts up while the timer is looked at. */
+    private final List<Object[]> lit = new ArrayList<>();
+    private String group = "";
+    private long readAt;
+
+    private int sitting(CircleClient.Person p) {
+        if (p.me) return (int) (d.shown(System.currentTimeMillis()) / 1000);
+        return p.secs + (int) ((System.currentTimeMillis() - readAt) / 1000);
+    }
+
+    /** The people of a group at their places, each with a lamp and the time of now or of today: one's own first, then those who study. Nothing without a group. */
     /** Who studies too, from the group with the most lamps lit. Nothing without a group. */
     private void company() {
         if (with == null) return;
         with.removeAllViews();
-        CircleClient.Circle best = null;
-        boolean any = false;
-        for (CircleClient.Circle c : CircleStore.circles(this)) {
-            any = true;
-            if (c.shareLive && !c.paused && (best == null || c.live > best.live)) best = c;
+        lit.clear();
+        final List<CircleClient.Circle> mine = CircleStore.circles(this);
+        if (mine.isEmpty()) return;
+        CircleClient.Circle at = null;
+        if (group.isEmpty()) group = Store.prefs(this).getString("study_group", "");
+        for (CircleClient.Circle c : mine) if (c.id.equals(group)) at = c;
+        if (at == null) for (CircleClient.Circle c : mine) if (at == null || c.live > at.live) at = c;
+        group = at.id;
+        LinearLayout h = Kit.line(this);
+        h.setMinimumHeight(Ui.dp(this, 48));
+        h.addView(CircleKit.own(this, at.name, 15, CHALK, true), Kit.grow());
+        CircleClient.Open all = CircleScreen.SEEN.get(at.id);
+        if (mine.size() > 1) {
+            TextView other = Ui.label(this, "Other group", 14, SKY, true);
+            other.setGravity(Gravity.CENTER);
+            other.setMinHeight(Ui.dp(this, 48));
+            other.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 4), 0);
+            other.setOnClickListener(v -> {
+                String[] names = new String[mine.size()];
+                int now = -1;
+                for (int i = 0; i < names.length; i++) {
+                    names[i] = mine.get(i).name;
+                    if (mine.get(i).id.equals(group)) now = i;
+                }
+                DBuilder b = new DBuilder(this);
+                b.setMenu(names, now, (dl, i) -> {
+                    group = mine.get(i).id;
+                    Store.prefs(this).edit().putString("study_group", group).apply();
+                    company();
+                    others();
+                });
+                b.setTitle("Whose lamps do you want to see?").setNegativeButton("Cancel", null).show();
+            });
+            h.addView(other, Kit.start(this, -2, -2, 8));
         }
-        with.setVisibility(any ? View.VISIBLE : View.GONE);
-        if (!any) return;
-        if (best == null) {
-            with.addView(Ui.label(this, "Your groups do not see that you study. You can change it under What I share.", 14, DIM, false), Ui.wide(this, 0));
-            return;
-        }
-        int lit = Math.min(best.of, best.studying + (d.running != null && !d.paused() ? 1 : 0)), more = best.studying - best.names.size();
-        String who = best.studying == 0 || best.names.isEmpty() ? Lang.tr(best.studying == 0 ? "You are the first one now" : best.studying == 1 ? "1 other is studying with you" : best.studying + " others are studying with you")
-                : more > 0 ? String.join(", ", best.names) + " " + Lang.tr("and " + more + " more") + " " + Lang.tr("are studying too") : HallKit.names(best.names) + " " + Lang.tr(best.studying == 1 ? "is studying too" : "are studying too");
-        with.addView(CircleKit.own(this, who, 15, CHALK, false), Ui.wide(this, 0));
-        LinearLayout r = Kit.line(this);
-        int all = Math.min(8, best.of), on = best.of <= 8 ? lit : lit == 0 ? 0 : Math.max(1, Math.round(lit * 8f / best.of));
-        int side = Math.min(34, (getResources().getConfiguration().screenWidthDp - 72 - 7 * 6) / 8);   // eight of them fit beside each other on a narrow phone too
-        for (int i = 0; i < all; i++) {
-            Glyph g = new Glyph(this, Glyph.LAMP, i < on ? 0xFFFFE08D : 0xFF9AA0AE);
-            int in = Ui.dp(this, 7);
-            g.setPadding(in, in, in, in);
-            g.setBackground(Ui.box(this, i < on ? 0xFF5B4300 : 0xFF2A2E37, 0, 11));
-            r.addView(g, Kit.start(this, Ui.dp(this, side), Ui.dp(this, side), i == 0 ? 0 : 6));
-        }
-        with.addView(r, Ui.wide(this, 12));
+        with.addView(h, Ui.wide(this, 0));
+        if (all == null) return;   // it is being read
+        if (readAt == 0) readAt = System.currentTimeMillis();
+        List<CircleClient.Person> who = new ArrayList<>(all.mentors);
+        who.addAll(all.people);
+        for (CircleClient.Person p : who) if (p.me) p.live = d.paused() ? "break" : "study";
+        who.sort((x, y) -> x.me != y.me ? x.me ? -1 : 1 : HallKit.state(x) != HallKit.state(y) ? HallKit.state(x) - HallKit.state(y) : HallKit.state(x) == HallKit.LIT ? y.secs - x.secs : y.day - x.day);
+        List<View> cells = new ArrayList<>();
+        for (CircleClient.Person p : who) if (cells.size() < 40) cells.add(seat(p));
+        CircleKit.grid(this, with, cells, 4, 8);
     }
 
-    /** The groups are read again now and then while the timer is looked at. */
+    /** One place on the dark desk: a lit lamp, a cup on a break, or a dark lamp. */
+    private View seat(CircleClient.Person p) {
+        int s = HallKit.state(p);
+        LinearLayout t = Kit.column(this);
+        t.setGravity(Gravity.CENTER_HORIZONTAL);
+        Glyph g = new Glyph(this, s == HallKit.REST ? Glyph.CUP : Glyph.LAMP, s == HallKit.LIT ? 0xFFFFE08D : s == HallKit.REST ? 0xFFFFB782 : 0xFF9AA0AE);
+        int in = Ui.dp(this, 12);
+        g.setPadding(in, in, in, in);
+        g.setBackground(Ui.box(this, s == HallKit.LIT ? 0xFF5B4300 : s == HallKit.REST ? 0xFF4F2A12 : 0xFF2A2E37, 0, 16));
+        t.addView(g, new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)));
+        String under = s == HallKit.LIT ? HallKit.clock(sitting(p)) : s == HallKit.REST ? Lang.tr("On a break") : p.day > 0 ? Lang.tr(HallKit.hm(p.day) + " today") : Lang.tr(p.day < 0 ? "Not shared" : "Not yet");
+        TextView n = CircleKit.own(this, p.me ? Lang.tr("You") : p.name, 13, CHALK, true), u = CircleKit.own(this, under, 12, s == HallKit.LIT ? 0xFFFFE08D : DIM, false);
+        u.setFontFeatureSettings("tnum");
+        for (TextView v : new TextView[]{n, u}) {
+            v.setSingleLine(true);
+            v.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            v.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        }
+        t.addView(n, Ui.wide(this, 6));
+        t.addView(u, Ui.wide(this, 0));
+        if (s == HallKit.LIT) lit.add(new Object[]{u, p});
+        return t;
+    }
+
+    /** The people of the group are read now and then while the timer is looked at: all of them the first time, then only who studies now. */
     private void others() {
         asked = System.currentTimeMillis();
-        if (!CircleStore.signedIn(this)) return;
-        CircleStore.ask(this, api -> CircleStore.sync(getApplicationContext()), r -> company());
-    }
-
-    /** Asked once, when a timer runs for the first time: nothing is locked without a yes. */
-    private void offerLock() {
-        if (isFinishing() || StudyLock.asked(this)) return;
-        new DBuilder(this).setTitle("Lock other apps while you study?").setMessage("Calls, your home screen and the apps you allow still work. A pause opens everything. Your groups see how much of your time was without the phone, never which apps you use.")
-                .setPositiveButton("Lock them", (x, y) -> {
-                    StudyLock.ask(this);
-                    show();
-                }).setNegativeButton("Not now", (x, y) -> StudyLock.set(this, false)).show();
-    }
-
-    private void lock() {
-        LinearLayout in = CircleKit.sheet(this);
-        CircleKit.toggle(this, in, "Lock other apps", "While the timer runs. A pause opens them.", true, on -> {
-            StudyLock.set(this, on);
-            show();
+        if (group.isEmpty() || CircleStore.circles(this).isEmpty()) return;
+        final String id = group;
+        final CircleClient.Open was = CircleScreen.SEEN.get(id);
+        CircleStore.ask(this, api -> api.call(was == null ? "open" : "now", "circle", id), r -> {
+            if (!r.ok) return;
+            if (was == null) CircleScreen.SEEN.put(id, new CircleClient.Open(r));
+            else was.live(r);
+            readAt = System.currentTimeMillis();
+            company();
         });
-        int n = StudyLock.allowed(this).size();
-        final android.app.AlertDialog[] dl = new android.app.AlertDialog[1];
-        CircleKit.tap(this, in, null, Lang.tr("Allowed apps"), Lang.tr(n == 0 ? "None besides calls" : n == 1 ? "1 app" : n + " apps"), Kit.chevron(this), () -> {
-            dl[0].dismiss();
-            allow();
-        });
-        dl[0] = new DBuilder(this).setTitle("While you study").setView(in).setPositiveButton("Close", null).show();
     }
 
     private void allow() {

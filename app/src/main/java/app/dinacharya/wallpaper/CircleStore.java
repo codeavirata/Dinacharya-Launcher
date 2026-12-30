@@ -37,6 +37,16 @@ final class CircleStore {
         return !p(c).getString("session", "").isEmpty();
     }
 
+    /** Whether study groups are open to this person: they are part of Pro (the study of one's own is free). */
+    static boolean pro(Context c) {
+        return Pro.has(c, DayPass.GROUPS);
+    }
+
+    /** Signed in, and groups are open. Without Pro nothing is sent and nothing of the groups is shown; the person stays a member. */
+    static boolean on(Context c) {
+        return signedIn(c) && pro(c);
+    }
+
     static String name(Context c) {
         return p(c).getString("name", "");
     }
@@ -59,7 +69,7 @@ final class CircleStore {
 
     /** The circles as they were last known; empty when signed out. */
     static List<CircleClient.Circle> circles(Context c) {
-        return signedIn(c) ? CircleClient.circles(p(c).getString("state", "")) : Collections.emptyList();
+        return on(c) ? CircleClient.circles(p(c).getString("state", "")) : Collections.emptyList();
     }
 
     /** True once the list of circles has been read after signing in. */
@@ -243,7 +253,7 @@ final class CircleStore {
     static void opened(Activity a, Runnable then) {
         final Context c = a.getApplicationContext();
         long gone = System.currentTimeMillis() - p(c).getLong("sent", 0);
-        if (!signedIn(c) || sending || (gone >= 0 && gone < EVERY_MS)) return;
+        if (!on(c) || sending || (gone >= 0 && gone < EVERY_MS)) return;
         sending = true;
         new Thread(() -> {
             try {
@@ -296,7 +306,7 @@ final class CircleStore {
             final Context c = getApplicationContext();
             new Thread(() -> {
                 try {
-                    if (signedIn(c)) sync(c);
+                    if (on(c)) sync(c);
                 } catch (RuntimeException e) {
                     CrashLog.note(c, "circle job", e);
                 }

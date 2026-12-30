@@ -261,7 +261,7 @@ public class GuardService extends Service {
         refreshConfig(now);
         final boolean zen = ZenStore.running(this);   // Zen Space holds the whole phone: it needs the watcher even when no lock is set
         final boolean study = StudyLock.holds(this);   // the study timer runs and holds the other apps
-        if ((cfgOk && !GuardRules.shouldRun(cfg) && !zen && !study) || !StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
+        if ((cfgOk && !GuardRules.shouldRun(cfg) && !zen && !study && !strictDay(now)) || !StrongMode.hasUsage(this) || !StrongMode.hasOverlay(this)) {
             main.post(this::stopSelf);   // switched off by hand, nothing locked or paused any more, or a permission was taken away
             return 5000L;
         }
@@ -322,27 +322,39 @@ public class GuardService extends Service {
     private Set<String> studyApps = new HashSet<>();
     private long studyAppsAt, lastStudyBack;
 
-    /** An app that is not allowed while the timer runs is in front: back to the timer. False when the app in front may stay. */
+    /** Something that is not allowed while the timer runs is in front: the timer stops and comes back. False when what is in front may stay. */
     private boolean studyStep(long now) {
         String f = front.front();
-        if (f.isEmpty() || GuardRules.isSafe(f, safeSet(now))) return false;
+        if (f.isEmpty() || StudyLock.system(f) || ZenRules.allowed(f, getPackageName(), zenPhone(now))) return false;
         if (now - studyAppsAt > 3000L) {
-            studyApps = StudyLock.allowed(this);
+            studyApps = StudyLock.allowedNow(this);
             studyAppsAt = now;
         }
         if (studyApps.contains(f)) return false;
         if (now - lastStudyBack > 1500L) {
             lastStudyBack = now;
+            StudyStore.leave(this);
             main.post(() -> {
                 try {
-                    startActivity(new Intent(this, StudyActivity.class).putExtra(StudyActivity.EXTRA_PAGE, StudyActivity.TIMER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
-                    Lang.toast(this, "Other apps are locked while you study. Pause to use the phone.", android.widget.Toast.LENGTH_SHORT).show();
+                    startActivity(StudyLock.timer(this));
                 } catch (RuntimeException e) {
                     CrashLog.note(this, "study back", e);
                 }
             });
         }
         return true;
+    }
+
+    private boolean strictDay;
+    private long strictDayAt;
+
+    /** Whether some slot of today is in Disciple mode: no app opens during it, so the screen has to be watched. Looked up once a minute. */
+    private boolean strictDay(long now) {
+        if (strictDayAt == 0 || now - strictDayAt > 60000L) {
+            strictDay = Strict.today(this);
+            strictDayAt = now;
+        }
+        return strictDay;
     }
 
     private String cover() {
