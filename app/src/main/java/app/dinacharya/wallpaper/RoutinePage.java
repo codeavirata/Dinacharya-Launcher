@@ -428,18 +428,8 @@ final class RoutinePage extends Page {
         Routine.Schedule sc = sched().compute();
         int was = nowMinute, is = nowIn(sched(), sc);
         if (was == is && is >= 0) return;
-        if (slotAt(sc, was) != slotAt(sc, is)) {   // the next slot has begun: its row is lit, in place
-            nowMinute = is;
-            updateTimes(sc);
-            return;
-        }
         nowMinute = is;
-        rowsBox.move(is >= 0 ? is : clockIn(sc), is >= 0);
-    }
-
-    private static int slotAt(Routine.Schedule sc, int minute) {
-        for (int i = 0; i < sc.slots.size(); i++) if (minute >= sc.slots.get(i).start && minute < sc.slots.get(i).end) return i;
-        return -1;
+        updateTimes(sc);   // in place: the row of the next slot is lit, and the one going on says how long is left
     }
 
     @Override
