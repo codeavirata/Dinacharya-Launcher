@@ -37,7 +37,7 @@ clk() { adb shell "date $1"; adb shell am broadcast -a android.intent.action.TIM
 # seek WHAT up|down: scrolls until the slot is on the screen
 seek() { for z in 1 2 3 4 5 6 7 8 9; do dump; q=$(python3 tt/ui.py "$1" 2>/dev/null); y=${q#* }; if [ -n "$q" ] && [ "$y" -gt 330 ] && [ "$y" -lt 1750 ]; then return 0; fi; if [ "$2" = down ]; then adb shell input swipe 540 700 540 1300 500; else adb shell input swipe 540 1500 540 900 500; fi; sleep 1; done; say "not found: $1"; return 1; }
 row() { say "$1: $(grep -oE 'content-desc="[^"]*'"$2"'[^"]*"' u.xml | head -2 | tr '\n' ' ')"; }
-for look in 1 0 2 3; do
+for look in 0 1; do
   L="<int name=\"look_design\" value=\"$look\" /><int name=\"look_mode\" value=\"1\" /><int name=\"share_usage\" value=\"0\" /><boolean name=\"alarms_worked_once\" value=\"true\" />"
   fresh y; rt; up; shot ${look}a_list 1
   seek "Lunch" && tapon "Lunch" 2; shot ${look}b_open 0; dump; count "look $look first"; row "look $look first" Lunch
