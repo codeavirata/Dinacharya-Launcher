@@ -255,7 +255,7 @@ public final class StudyActivity extends Activity {
         c.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(this, on ? CircleKit.ground(type) : Ui.SURFACE, on ? CircleKit.strong(type) : CircleKit.edge(), CircleKit.chipR(), Ui.RIPPLE), 0, up, 0, up));
         c.setPadding(Ui.dp(this, 12), up, Ui.dp(this, 14), up);
         View dot = new View(this);
-        dot.setBackground(Ui.box(this, CircleKit.strong(type), 0, 5));
+        dot.setBackground(Ui.box(this, on ? CircleKit.ink(type) : CircleKit.strong(type), 0, 5));   // seen on its own colour too
         c.addView(dot, new LinearLayout.LayoutParams(Ui.dp(this, 10), Ui.dp(this, 10)));
         TextView t = CircleKit.own(this, name, 14, on ? CircleKit.ink(type) : Ui.INK, true);
         t.setMaxLines(1);
