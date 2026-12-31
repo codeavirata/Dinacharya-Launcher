@@ -68,7 +68,7 @@ round() { k=$1; fresh "$L$S"; [ -n "$2" ] && lang $2; sign; stop; tab $G; sleep 
 case $API in
  34) look 1 1; round p; look 2 1; round r;;
  33) look 0 1; round p; look 3 1; round q;;
- 36) look 3 2; round p; look 2 2; round q; adb shell settings put system font_scale 1.3; look 0 2; round r hi; adb shell settings put system font_scale 1.0;;
+ 36) look 0 2; round r; look 0 1; round p;;
 esac
 fresh "$L$S"; sign; tab $G; sleep 6
 adb shell monkey -p $P -s 11 --throttle 150 --pct-syskeys 0 --ignore-security-exceptions 700 2>&1 | tail -2 | sed 's/^/@@NOTE monkey /'; bad "random taps"

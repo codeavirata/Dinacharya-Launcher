@@ -156,7 +156,7 @@ final class HallKit {
 
     /** What is picked stands out of its ground, by day and by night. */
     private static int thumb() {
-        return Ui.night ? DaySky.mix(CircleDraw.base(), Ui.TEAL, 0.42f) : 0xFFFFFFFF;
+        return Ui.night ? DaySky.mix(CircleKit.calm(), Ui.TEAL_DARK, 0.26f) : 0xFFFFFFFF;
     }
 
     /** Joined choices of one width, the one that is on raised. {@code names} are in the person's language already. */

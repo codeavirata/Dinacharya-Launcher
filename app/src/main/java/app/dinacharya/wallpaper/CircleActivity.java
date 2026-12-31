@@ -486,7 +486,7 @@ public class CircleActivity extends CircleScreen {
         TextView u = CircleKit.own(this, Lang.tr(say), 12, Ui.MUTED, false);
         w.addView(u, Ui.wide(this, 3));
         r.addView(w, CircleKit.after(this, 12));
-        r.setBackground(Ui.pressable(this, me ? DaySky.mix(CircleDraw.base(), Ui.TEAL, Ui.night ? 0.2f : 0.11f) : 0x00FFFFFF, 0, 14, Ui.RIPPLE));
+        r.setBackground(Ui.pressable(this, me ? CircleKit.calm() : 0x00FFFFFF, 0, 14, Ui.RIPPLE));
         CircleClient.Person p = open.find(pid);
         if (!me && p != null) r.setOnClickListener(x -> member(p));
         into.addView(r, plain());
