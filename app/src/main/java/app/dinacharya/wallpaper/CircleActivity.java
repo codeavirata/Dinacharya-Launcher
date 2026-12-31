@@ -542,7 +542,7 @@ public class CircleActivity extends CircleScreen {
             }
             if (own > 0 && !me && missed == null && past >= 3 && under == past && CircleClient.yes(m, "hours")) missed = m;
             if (shown++ >= (show > 0 ? 200 : 30)) continue;
-            HallKit.Week v = new HallKit.Week(this, CircleKit.brief(CircleClient.person(m)), me, d, f, goal);
+            HallKit.Week v = new HallKit.Week(this, CircleKit.narrow(CircleClient.person(m)), me, d, f, goal);
             StringBuilder say = new StringBuilder(CircleKit.name(CircleClient.person(m)));
             for (int i = 0; i < d.length; i++) if (d[i] >= 0) say.append(", ").append(CircleKit.days()[i]).append(' ').append(Lang.tr(CircleRules.span(d[i] / 60)));
             v.setContentDescription(say);

@@ -47,6 +47,11 @@ final class CircleKit {
         return p.me ? Lang.tr("You") : p.tag.isEmpty() ? p.name : p.name + " " + p.tag.substring(0, 3);
     }
 
+    /** For a column that would cut the ID off: "K. 7K4" where two people are called Kabir. */
+    static String narrow(CircleClient.Person p) {
+        return p.me || p.tag.isEmpty() ? brief(p) : CircleClient.initial(p.name) + ". " + p.tag.substring(0, 3);
+    }
+
     /** Makes the ID behind a name small and quiet. */
     static void quietTag(TextView t, CircleClient.Person p) {
         String all = t.getText().toString(), id = CircleClient.spaced(p.tag);
