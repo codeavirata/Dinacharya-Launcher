@@ -73,11 +73,9 @@ now; net; adb shell ping -c1 -W5 google.com 2>&1 | grep -c "1 received" | sed 's
 IN=756
 IN=756
 run() { N0=$(adb shell date +%s | tr -d '\r')000; RS="<string name=\"study\">$(xml s)R	Polity	$((N0-50*60000))	0	0&#10;</string>"; }
-now; net; look 1 1; run; fresh "$L$RS"; stop; go StudyActivity --es page timer; sleep 25; shot s1 0; at 720 912 5; shot s2 0; sleep 4; shot s3 0; say "top $(top)"
+now; net; look 1 1; run; fresh "$L$RS"; stop; open home; sleep 12; say "home $(top)"; shot s0 0; go StudyActivity --es page timer; sleep 25; shot s1 0; at 720 912 5; shot s2 0; sleep 4; shot s3 0; say "top $(top)"
 at 500 $BY 3; say "top $(top)"; sleep 5; shot s4 0; say "top $(top)"; sleep 8; shot s5 0
 for z in 1 2 3 4; do case "$(top)" in *StudyActivity) break;; esac; dump; o=$(python3 tt/ui.py "Close" 2>/dev/null) && adb shell input tap $o || { case $z in 1) adb shell input tap 80 165;; 2) adb shell input tap 1010 165;; *) adb shell input keyevent 4;; esac; }; sleep 4; done; shot s6 0; say "after closing $(top)"
 adb shell cat $D/shared_prefs/ads.xml | grep full_at | sed 's/^ */@@NOTE /'; bad study
-now; look 1 1; fresh "$L$S"; stop; open home; adb shell input tap $IN 2150; sleep 6; up 600; up 600; sleep 7; shot i1 0
-stop; open home; adb shell input tap $IN 2150; sleep 4; tapon Analytics 5; shot n0 0; for z in 1 2 3 4 5 6; do up 500; done; sleep 7; shot n1 0; up 300; shot n2 0; tapon Reports 5; for z in 1 2 3 4 5; do up 500; done; sleep 7; shot n3 0
-stop; tab $G; sleep 5; up 600; up 400; sleep 8; shot g1 0; up 500; shot g2 0; bad tabs
+now; look 1 1; fresh "$L$S"; stop; open home; adb shell input tap $IN 2150; sleep 4; tapon Reports 5; shot r0 0; for z in 1 2 3 4 5; do up 500; done; sleep 7; shot r1 0; bad reports
 exit 0
