@@ -152,7 +152,7 @@ final class ReportsTab {
         root.addView(a.note("Today's report is free. The saved days and their export are part of Pro."), Ui.wide(a, 10));
         LinearLayout holder = new LinearLayout(a);
         holder.setOrientation(LinearLayout.VERTICAL);
-        ProPrompt.addOffer(a, holder, 6, this::redraw);
+        ProPrompt.addOffer(a, DayPass.bit(DayPass.REPORT_DAYS), holder, 6, this::redraw);
         root.addView(holder, Ui.wide(a, 0));
     }
 

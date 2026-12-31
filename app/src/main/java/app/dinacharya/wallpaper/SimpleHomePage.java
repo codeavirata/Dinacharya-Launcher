@@ -18,6 +18,7 @@ final class SimpleHomePage extends Page {
     private PosterView preview;
     private LinearLayout monkBox;
     private AdSlot adSlot;
+    private android.view.View removeAds;
 
     SimpleHomePage(MainActivity host) {
         super(host);
@@ -74,6 +75,8 @@ final class SimpleHomePage extends Page {
         monkBox = new LinearLayout(a);
         monkBox.setOrientation(LinearLayout.VERTICAL);
         body.addView(monkBox, Ui.wide(a, 4));
+        adSlot = new AdSlot(a, AdSlot.FLOW, R.string.admob_banner_id, 0);
+        body.addView(adSlot, Ui.wide(a, 0));
 
         body.addView(Kit.over(a, "How it works"), Ui.wide(a, 24));
         LinearLayout how = Kit.column(a);
@@ -84,8 +87,8 @@ final class SimpleHomePage extends Page {
         Kit.dressRows(how);
         body.addView(how, Ui.wide(a, 10));
 
-        adSlot = new AdSlot(a, R.string.admob_banner_id, a::openPro);
-        body.addView(adSlot, Ui.wide(a, 16));
+        removeAds = AdSlot.removeAds(a, a::openPro);
+        body.addView(removeAds, Ui.wide(a, 16));
         a.addFooter(body);
     }
 
@@ -99,6 +102,8 @@ final class SimpleHomePage extends Page {
         preview.invalidate();
         MonkRow.fill(a, monkBox);
         refreshSetup();
+        adSlot.refresh();
+        removeAds.setVisibility(Ads.wanted(a) ? android.view.View.VISIBLE : android.view.View.GONE);
     }
 
     /** What is still needed for this to be the home screen: shown only while something is missing. */

@@ -59,9 +59,9 @@ public class PerformanceActivity extends LangActivity {
         body.setOrientation(LinearLayout.VERTICAL);
         sv.addView(body, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        adSlot = new AdSlot(this, R.string.admob_banner_performance_id, () -> ProPrompt.open(this));
+        adSlot = new AdSlot(this, AdSlot.FOOT, R.string.admob_banner_performance_id, 0);
         LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        ap.setMargins(Ui.dp(this, 12), Ui.dp(this, 4), Ui.dp(this, 12), Ui.dp(this, 8));
+        ap.topMargin = Ui.dp(this, 8);
         root.addView(adSlot, ap);
         Insets.pad(root);
         setContentView(root);
@@ -207,7 +207,7 @@ public class PerformanceActivity extends LangActivity {
         t.setLineSpacing(0, 1.15f);
         card.addView(t, Ui.wide(this, 8));
         card.addView(Ui.button(this, "See Pro", true, v -> ProPrompt.open(this)), Ui.wide(this, 14));
-        ProPrompt.addOffer(this, card, 8, () -> select(tab));
+        ProPrompt.addOffer(this, DayPass.bit(item), card, 8, () -> select(tab));
         LinearLayout.LayoutParams lp = Ui.wide(this, 8);
         lp.leftMargin = Ui.dp(this, 14);
         lp.rightMargin = Ui.dp(this, 14);

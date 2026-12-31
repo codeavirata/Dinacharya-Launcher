@@ -621,7 +621,7 @@ final class ExtraSections {
         t.setLineSpacing(Ui.dp(a, 2), 1f);
         habitsBox.addView(t);
         habitsBox.addView(Ui.button(a, "See Pro", true, v -> ProPrompt.open(a)), Ui.wide(a, 12));
-        ProPrompt.addOffer(a, habitsBox, 8, this::refreshHabits);
+        ProPrompt.addOffer(a, DayPass.bit(DayPass.ANALYSIS), habitsBox, 8, this::refreshHabits);
         if (habitsPart != null) habitsPart.setSummary("Part of Pro");
     }
 

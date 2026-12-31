@@ -11,7 +11,9 @@ import java.util.List;
 
 /** The Groups tab: a person's own study first (it needs no account), then the study groups: the sign-in, the groups this person is in, and the ways to make or join one. */
 final class CirclePage extends Page {
-    private LinearLayout study, box, plan;
+    private LinearLayout study, box, weekBox, plan;
+    /** Between the week and the tools, for those without Pro; none while study time runs. */
+    private AdSlot adSlot;
     private TextView note, clock;
     private View person, search;
     private boolean busy, every;
@@ -56,11 +58,15 @@ final class CirclePage extends Page {
         study = Kit.column(a);
         body.addView(study, Ui.wide(a, 0));
         box = Kit.column(a);
+        weekBox = Kit.column(a);
         plan = Kit.column(a);
         body.addView(box, Ui.wide(a, 0));
         note = Ui.label(a, "", 14, Ui.MUTED, false);
         note.setPaddingRelative(a.dp(4), 0, 0, 0);
         body.addView(note, Ui.wide(a, 12));
+        body.addView(weekBox, Ui.wide(a, 0));
+        adSlot = new AdSlot(a, AdSlot.FLOW, R.string.admob_banner_groups_id, R.string.admob_native_groups_id);
+        body.addView(adSlot, Ui.wide(a, 0));
         body.addView(plan, Ui.wide(a, 0));
     }
 
@@ -89,6 +95,7 @@ final class CirclePage extends Page {
     /** Today in large figures against the daily goal, and a play button for each subject. All of it works without an account and without a network. */
     private void own() {
         study.removeAllViews();
+        weekBox.removeAllViews();
         plan.removeAllViews();
         StudyData d = StudyStore.load(a);
         long t = StudyStore.today(), now = System.currentTimeMillis();
@@ -149,7 +156,8 @@ final class CirclePage extends Page {
         int[] v = new int[7];
         for (int i = 0; i <= day; i++) v[i] = StudyCount.mine(d, t - day + i, t - day + i) / 60;
         int week = StudyCount.mine(d, t - day, t) / 60;
-        c = CircleKit.card(a, plan, 14);
+        adSlot.hold(d.running != null);
+        c = CircleKit.card(a, weekBox, 14);
         c.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(12));
         c.addView(CircleKit.head(a, "This week", CircleKit.own(a, Lang.tr(CircleRules.span(week)), 15, Ui.INK, true)), Ui.wide(a, 0));
         c.addView(new CircleDraw.Days(a, v, d.dayGoal, day, CircleKit.days()), Ui.wide(a, 12));
@@ -222,7 +230,9 @@ final class CirclePage extends Page {
     /** Study groups came with Pro, or went with it. */
     @Override
     void monetizationChanged() {
-        if (built() && open != CircleStore.pro(a)) refresh();
+        if (!built()) return;
+        if (open != CircleStore.pro(a)) refresh();
+        else adSlot.refresh();
     }
 
     /** Whether the groups were open when the page was last drawn. */
@@ -245,6 +255,11 @@ final class CirclePage extends Page {
             still.setGravity(android.view.Gravity.CENTER);
             c.addView(still, Ui.wide(a, 14));
         }
+    }
+
+    @Override
+    void destroy() {
+        if (adSlot != null) adSlot.release();
     }
 
     private void unlock(Runnable then) {

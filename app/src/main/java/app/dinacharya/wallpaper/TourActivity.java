@@ -284,7 +284,7 @@ public class TourActivity extends LangActivity {
                 + pay
                 + "It adds goals with their own to-dos, every saved day and the deeper analysis, more pauses and locks, more routines, "
                 + "every theme, and no ads."
-                + (VideoPass.offered(this) ? " Or watch " + VideoProgress.NEED + " short videos and everything in Pro is open for a day. "
+                + (VideoPass.offered(this) ? " Or watch " + VideoProgress.NEED + " short videos to open one Pro feature for a day. "
                 + "What you set up with it goes back to the free version when the day is up. The last screen shows it all side by side." : "");
     }
 
