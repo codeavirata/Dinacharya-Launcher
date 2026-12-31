@@ -20,9 +20,10 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * "Watch three short videos to use all of Pro for a day." The person chooses it (nothing plays by itself). Each video watched to the end
- * counts at once and is kept for the rest of the day, so stopping after one or two never loses them ({@link VideoProgress}); the third
- * opens everything in Pro for 24 hours ({@link DayPass}), and when the time is up it all closes again. The record is in {@link Pro}.
+ * "Watch two short videos to open this one feature for a day." The person chooses it (nothing plays by itself). Each video watched to the
+ * end counts at once and is kept for the rest of the day, so stopping after one never loses it ({@link VideoProgress}); the second opens the
+ * one thing that was asked for, for 24 hours ({@link DayPass}), and when the time is up it closes again. One thing is open at a time, and
+ * {@link DayPass#WEEK} can be opened in a week. The record is in {@link Pro}.
  *
  * Ad layers: the video is asked for from up to three AdMob ad units in turn, the best paying first ({@link AdLayers}), so each
  * video earns as much as it can and one is still found when the best price is not on offer. One ad is loaded ahead of time while
@@ -70,7 +71,7 @@ final class VideoPass {
         return PassReset.needsResetMask(mask) ? "What you set up with it goes back to the free version then, unless you get Pro." : "";
     }
 
-    /** What the running passes open and until when ("Everything in Pro: open until tomorrow 4:30 PM."), or an empty string. */
+    /** What the running passes open and until when ("Strict pauses: open until tomorrow 4:30 PM."), or an empty string. */
     static String line(Context c) {
         try {
             List<PassLedger.Entry> run = Pro.get(c).runningPasses();
@@ -89,9 +90,38 @@ final class VideoPass {
         }
     }
 
-    /** "Everything in Pro: open until tomorrow 4:30 PM." for one pass. */
+    /** What the running passes open and until when, without the note on what happens then; empty when none runs. */
+    static String openNow(Context c) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            for (PassLedger.Entry e : Pro.get(c).runningPasses()) sb.append(sb.length() == 0 ? "" : "\n").append(openLine(c, e));
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "open now", e);
+        }
+        return sb.toString();
+    }
+
+    /** Why nothing can be opened with videos right now, in words: something is open already, or the week's number is used up. Empty when it can. */
+    static String whyNot(Context c) {
+        try {
+            String open = openNow(c);
+            if (!open.isEmpty()) return open + "\nYou can open one feature at a time.";
+            long at = VideoProgress.nextAt(opens(c), System.currentTimeMillis());
+            if (at > 0) return "You have opened " + DayPass.WEEK + " features this week. You can open the next one from "
+                    + LockRules.untilText(at, System.currentTimeMillis(), Store.zone(), DateFormat.is24HourFormat(c)) + ".";
+        } catch (RuntimeException e) {
+            CrashLog.note(c, "video why not", e);
+        }
+        return "";
+    }
+
+    private static String opens(Context c) {
+        return c.getSharedPreferences("videos", Context.MODE_PRIVATE).getString("opens", "");
+    }
+
+    /** "Strict pauses: open until tomorrow 4:30 PM." for one pass. */
     private static String openLine(Context c, PassLedger.Entry e) {
-        String what = DayPass.maskName(e.mask);
+        String what = DayPass.count(e.mask) == 1 ? DayPass.shortName(DayPass.firstItem(e.mask)) : DayPass.maskName(e.mask);
         if (!what.isEmpty()) what = Character.toUpperCase(what.charAt(0)) + what.substring(1);
         return what + ": open until "
                 + LockRules.untilText(e.until, System.currentTimeMillis(), Store.zone(), DateFormat.is24HourFormat(c)) + ".";
@@ -125,7 +155,7 @@ final class VideoPass {
         }
     }
 
-    /** The videos watched towards the next pass today (0 to 2). */
+    /** The videos watched towards the next pass today (0 or 1). */
     static int counted(Context c) {
         try {
             SharedPreferences p = c.getSharedPreferences("videos", Context.MODE_PRIVATE);
@@ -280,6 +310,8 @@ final class VideoPass {
     /** The videos one choice asks for, and how far it has got. */
     private static final class Run {
         final Activity a;
+        /** The one thing the videos open. */
+        final int item;
         final int need;
         final Runnable done;
         int earned;
@@ -288,13 +320,14 @@ final class VideoPass {
         /** The ad network said this video was watched to the end. */
         boolean rewardThis;
         boolean over;
-        /** The third video was watched and everything in Pro was opened. */
+        /** The last video was watched and the thing was opened. */
         boolean opened;
         Chain chain = new Chain();
         AlertDialog wait;
 
-        Run(Activity a, int need, Runnable done) {
+        Run(Activity a, int item, int need, Runnable done) {
             this.a = a;
+            this.item = item;
             this.need = need;
             this.done = done;
         }
@@ -316,12 +349,13 @@ final class VideoPass {
     }
 
     /**
-     * Plays the videos still needed for the pass (up to three): each one watched to the end is counted at once, and the third opens
-     * everything in Pro for a day. {@code opened} (may be null) runs afterwards, on the main thread, when the pass was opened.
+     * Plays the videos still needed for the pass (up to two): each one watched to the end is counted at once, and the last opens
+     * {@code item} for a day. {@code opened} (may be null) runs afterwards, on the main thread, when it was opened.
      */
-    static void watch(final Activity a, final Runnable opened) {
+    static void watch(final Activity a, final int item, final Runnable opened) {
+        if (!DayPass.byVideo(item)) return;
         final Pro pro = Pro.get(a);
-        begin(new Run(a, VideoProgress.remaining(counted(a)), opened), pro);
+        begin(new Run(a, item, VideoProgress.remaining(counted(a)), opened), pro);
     }
 
     private static void begin(Run run, Pro pro) {
@@ -332,10 +366,9 @@ final class VideoPass {
                 say(a, "A video is already on its way.");
                 return;
             }
-            if (!pro.canStartPass()) {
-                // Nothing is asked of the person and nothing is given: it is open already.
-                String open = line(a);
-                say(a, open.isEmpty() ? "Everything is open already." : open);
+            String no = whyNot(a);
+            if (!pro.canStartPass() || !no.isEmpty()) {   // nothing is asked of the person and nothing is given
+                if (!no.isEmpty()) say(a, no);
                 return;
             }
             if (!AdLayers.underCap(shownToday(a))) {
@@ -484,7 +517,7 @@ final class VideoPass {
         });
     }
 
-    /** The video was watched to the end: counts it now, so nothing earned is ever lost; the third opens the pass. */
+    /** The video was watched to the end: counts it now, so nothing earned is ever lost; the last opens what was asked for. */
     private static void reward(Run run) {
         final Activity a = run.a;
         try {
@@ -492,7 +525,11 @@ final class VideoPass {
             int count = VideoProgress.after(counted(a));
             if (VideoProgress.earned(count)) {
                 keepCount(a, 0);
-                if (Pro.get(a).grantDay() != 0) run.opened = true;
+                if (Pro.get(a).grantPass(run.item)) {
+                    run.opened = true;
+                    a.getSharedPreferences("videos", Context.MODE_PRIVATE).edit()
+                            .putString("opens", VideoProgress.opened(opens(a), System.currentTimeMillis())).apply();
+                }
             } else {
                 keepCount(a, count);
             }
@@ -513,8 +550,8 @@ final class VideoPass {
             final int watched = VideoProgress.NEED - VideoProgress.remaining(counted(a));
             final int left = VideoProgress.remaining(counted(a));
             String title = "Video " + watched + " of " + VideoProgress.NEED + " watched";
-            String message = (left == 1 ? "Watch one more video to open everything in Pro for a day."
-                    : "Watch " + left + " more videos to open everything in Pro for a day.")
+            String message = (left == 1 ? "Watch one more video to open it for a day."
+                    : "Watch " + left + " more videos to open it for a day.")
                     + "\n\nOr stop here: the videos you watched today stay counted.";
             new DBuilder(a)
                     .setTitle(title)
@@ -552,7 +589,7 @@ final class VideoPass {
             }
             int left = VideoProgress.remaining(counted(a));
             say(a, VideoProgress.progressText(VideoProgress.NEED - left) + ". "
-                    + (left == 1 ? "One more opens everything in Pro for a day." : left + " more open everything in Pro for a day."));
+                    + (left == 1 ? "One more opens it for a day." : left + " more open it for a day."));
         } catch (RuntimeException e) {
             CrashLog.note(a, "video finish", e);
         }

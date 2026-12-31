@@ -41,6 +41,7 @@ final class HomePage extends Page {
     private LinearLayout goalsBox;
     private LinearLayout circleBox;
     private AdSlot adSlot;
+    private View removeAds;
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
@@ -89,6 +90,8 @@ final class HomePage extends Page {
         body.addView(nextBox, Ui.wide(a, 0));
         libraryBox = Kit.column(a);
         body.addView(libraryBox, Ui.wide(a, 0));
+        adSlot = new AdSlot(a, AdSlot.FLOW, R.string.admob_banner_id, 0);   // a natural gap: the day is above it, the settings of the day below
+        body.addView(adSlot, Ui.wide(a, 0));
         alarmBox = Kit.column(a);
         body.addView(alarmBox, Ui.wide(a, 0));
         monkBox = Kit.column(a);
@@ -127,8 +130,8 @@ final class HomePage extends Page {
 
         // Once in a while, after the app has been in use for some days: the way to rate it on Google Play.
 
-        adSlot = new AdSlot(a, R.string.admob_banner_id, a::openPro);
-        body.addView(adSlot, Ui.wide(a, 16));
+        removeAds = AdSlot.removeAds(a, a::openPro);
+        body.addView(removeAds, Ui.wide(a, 16));
 
         a.addFooter(body);
     }
@@ -152,6 +155,7 @@ final class HomePage extends Page {
         refreshGoals();
         body.postDelayed(() -> RateApp.askIfDue(a), 2500);
         adSlot.refresh();
+        removeAds.setVisibility(Ads.wanted(a) ? View.VISIBLE : View.GONE);
         scroll.removeCallbacks(tick);
         scroll.postDelayed(tick, 60000L - (System.currentTimeMillis() % 60000L) + 200L);
     }

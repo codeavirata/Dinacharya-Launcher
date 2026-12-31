@@ -125,6 +125,7 @@ public class AlarmActivity extends LangActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (Kit.clean()) Ui.mode(true);   // the line above took the colours of the app, light by day
         onScreen = true;
         AlarmService.questionShown(this);   // the question is here, so the alarm's notification stops being a banner
     }
@@ -239,6 +240,7 @@ public class AlarmActivity extends LangActivity {
     // ------------------------------------------------------------------ which question
 
     private void handle(Intent intent) {
+        if (Kit.clean()) Ui.mode(true);   // the page may be made again for a second alarm, after another screen set its own colours
         ev = AlarmScheduler.read(intent);
         if (ev == null) {
             finish();

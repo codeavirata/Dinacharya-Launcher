@@ -39,7 +39,9 @@ final class InsightsPage extends Page {
     private ReportsTab reports;
     private int generation;
 
-    private AdSlot adSlot;
+    /** One in the first tab, between the day and its slots; the other at the end of the two other tabs. Only one is ever on the screen. */
+    private AdSlot adSlot, adEnd;
+    private View removeAds;
 
     InsightsPage(MainActivity host) {
         super(host);
@@ -48,6 +50,7 @@ final class InsightsPage extends Page {
     @Override
     void destroy() {
         if (adSlot != null) adSlot.release();
+        if (adEnd != null) adEnd.release();
     }
 
     @Override
@@ -67,12 +70,15 @@ final class InsightsPage extends Page {
         analyticsWrap.setOrientation(LinearLayout.VERTICAL);
         final LinearLayout reportsWrap = new LinearLayout(a);
         reportsWrap.setOrientation(LinearLayout.VERTICAL);
+        final LinearLayout endBox = Kit.column(a);
+        endBox.setVisibility(View.GONE);
         if (Ui.modern) {   // "Today so far", "Analytics" (the charts) and "Reports" (the saved days) as three tabs under the title
             Kit.Tabs tabs = new Kit.Tabs(a, new String[]{"Today so far", "Analytics", "Reports"});
             tabs.setListener(i -> {
                 live.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
                 analyticsWrap.setVisibility(i == 1 ? View.VISIBLE : View.GONE);
                 reportsWrap.setVisibility(i == 2 ? View.VISIBLE : View.GONE);
+                endBox.setVisibility(i == 0 ? View.GONE : View.VISIBLE);
             });
             LinearLayout.LayoutParams tl = Ui.wide(a, Kit.sunrise() ? 40 : 0);
             if (!Kit.sunrise()) {   // the line under the tabs runs from edge to edge
@@ -94,6 +100,8 @@ final class InsightsPage extends Page {
         goalsBox = new LinearLayout(a);
         goalsBox.setOrientation(LinearLayout.VERTICAL);
         stack.addView(goalsBox, Ui.wide(a, 0));
+        adSlot = new AdSlot(a, AdSlot.FLOW, R.string.admob_banner_insights_id, R.string.admob_native_insights_id);
+        stack.addView(adSlot, Ui.wide(a, 0));
         slotsBox = new LinearLayout(a);
         slotsBox.setOrientation(LinearLayout.VERTICAL);
         stack.addView(slotsBox, Ui.wide(a, 0));
@@ -104,10 +112,13 @@ final class InsightsPage extends Page {
         typesBox.setOrientation(LinearLayout.VERTICAL);
         stack.addView(typesBox, Ui.wide(a, 0));
         a.extras.buildHabits(stack);
-        adSlot = new AdSlot(a, R.string.admob_banner_insights_id, a::openPro);
-        body.addView(adSlot, Ui.wide(a, 16));
         analytics = new AnalyticsTab(a, Ui.modern ? analyticsWrap : body);
         reports = new ReportsTab(a, Ui.modern ? reportsWrap : body);
+        adEnd = new AdSlot(a, AdSlot.FLOW, R.string.admob_banner_insights_id, R.string.admob_native_insights_id);
+        endBox.addView(adEnd, Ui.wide(a, 0));
+        body.addView(endBox, Ui.wide(a, 0));
+        removeAds = AdSlot.removeAds(a, a::openPro);
+        body.addView(removeAds, Ui.wide(a, 16));
         a.addFooter(body);
     }
 
@@ -120,7 +131,9 @@ final class InsightsPage extends Page {
     void refresh() {
         if (!built()) return;
         final int gen = ++generation;
-        if (adSlot != null) adSlot.refresh();
+        adSlot.refresh();
+        adEnd.refresh();
+        removeAds.setVisibility(Ads.wanted(a) ? View.VISIBLE : View.GONE);
         final Context app = a.getApplicationContext();
         final Routine m = a.routine();
         if (m.pruneGoals(LocalDate.now(Store.zone()))) a.persist();   // one-day goals of days gone by

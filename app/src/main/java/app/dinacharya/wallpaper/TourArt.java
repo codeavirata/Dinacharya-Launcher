@@ -495,7 +495,7 @@ final class TourArt extends View {
                 text(free[i], l1 + 16 * d, y + i * step, 13 * d, MUTED, 0, false, false);
                 text(pro[i], l2 + 16 * d, y + i * step, 13 * d, WHITE, 0, false, false);
             }
-            text("Monthly or once, or 3 short videos for a day", w / 2, bottom + 22 * d, 12 * d, MUTED, 1, false, false);
+            text("Monthly or once, or 2 videos for one feature", w / 2, bottom + 22 * d, 12 * d, MUTED, 1, false, false);
         }
 
         void wallpaper() {

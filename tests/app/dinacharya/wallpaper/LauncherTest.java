@@ -367,8 +367,8 @@ public class LauncherTest {
         ok("one video at a time", !DayPass.canStart(DayPass.PAUSE_STRICT, t0, t1, t0 + 5000) && DayPass.canStart(DayPass.PAUSE_STRICT, t0, t1, t1)
                 && DayPass.canStart(DayPass.NONE, 0, 0, t0));
 
-        // ---------- the offer: 3 videos = everything in Pro for a day
-        ok("the offer: three videos, a day, everything", DayPass.VIDEOS == 3 && DayPass.LENGTH_MS == 24L * 3600000L && DayPass.MAX_MS == DayPass.LENGTH_MS
+        // ---------- the offer: 2 videos = the one thing asked for, for a day (an older pass may still hold everything)
+        ok("the offer: two videos, a day", DayPass.VIDEOS == 2 && DayPass.LENGTH_MS == 24L * 3600000L && DayPass.MAX_MS == DayPass.LENGTH_MS
                 && DayPass.count(DayPass.ALL) == 22);
         int pauseGroup = DayPass.bit(DayPass.PAUSE_APPS) | DayPass.bit(DayPass.PAUSE_STRICT) | DayPass.bit(DayPass.PAUSE_LIMIT) | DayPass.bit(DayPass.PAUSE_PLAYFUL);
         ok("the groups: the pauses are four items, the reports three", DayPass.areaMask(DayPass.AREA_PAUSES) == pauseGroup
