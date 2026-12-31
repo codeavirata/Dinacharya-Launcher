@@ -43,6 +43,7 @@ final class Cloud {
         AccountStore a = new AccountStore(c);
         synchronized (LOCK) {
             if (!a.signedIn()) return new Outcome(false, 0, "Not signed in to Google.", true);
+            if (!a.drive()) return new Outcome(false, 0, "Google Drive was not allowed at the sign-in, so there is no place for the backup.", true);
             try {
                 Map<String, byte[]> files = BackupData.collect(c);
                 CloudBackup.Result r = CloudBackup.backUp(drive(c), files, BackupData.info(c, files));
@@ -70,7 +71,7 @@ final class Cloud {
      */
     static boolean autoAllowed(Context context) {
         AccountStore a = new AccountStore(context);
-        return a.signedIn() && !a.holdAuto() && (a.lastOk() > 0 || a.restoreAsked());
+        return a.signedIn() && a.drive() && !a.holdAuto() && (a.lastOk() > 0 || a.restoreAsked());
     }
 
     /** A background backup made because something changed. */

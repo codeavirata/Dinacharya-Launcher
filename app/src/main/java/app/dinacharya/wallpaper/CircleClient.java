@@ -25,6 +25,8 @@ public final class CircleClient {
         public boolean gone;
         /** Pro would allow it. */
         public boolean pro;
+        /** The server is older than the app and does not know this call. */
+        public boolean unknown;
         /** The account is new here and has to give a name. */
         public boolean needName;
         public String error = "";
@@ -75,6 +77,9 @@ public final class CircleClient {
         public int day, first = -1, clean = -1, place, off;
         /** The room this person sits in, or "". */
         public String room = "", team = "";
+        /** The symbol ("" for the first letter of the name), the colour (-1: one that is made from the id) and the member ID, which comes only where names are the same. */
+        public String face = "", tag = "";
+        public int tint = -1;
         public boolean mentor, star;
         /** Days in a row, and the scores from Monday on (-1 for none). */
         public int run;
@@ -124,6 +129,8 @@ public final class CircleClient {
     private final String base, session, day;
     /** The study day, which ends at four in the morning; "" when it is not told. */
     public String studyDay = "";
+    /** Minutes that this place is ahead of UTC. */
+    public int zone;
 
     /** {@code session} is "" when nobody is signed in; {@code day} is the day it is for this person ("2026-12-24"). */
     public CircleClient(Http http, String base, String session, String day) {
@@ -146,7 +153,8 @@ public final class CircleClient {
             a.ok = r.code < 400 && a.yes("ok");
             if (a.ok) return a;
             a.error = groups(a.str("error"));
-            if (r.code == 404 && a.error.equals("not found")) a.error = "This is not possible yet. Try again in a few days.";   // a server older than the app
+            a.unknown = r.code == 404 && a.error.equals("not found");
+            if (a.unknown) a.error = "This is not possible yet. Try again in a few days.";   // a server older than the app
             a.signedOut = a.yes("signedOut");
             a.gone = a.yes("gone");
             a.pro = a.yes("pro");
@@ -165,9 +173,11 @@ public final class CircleClient {
 
     private Object[] withStudyDay(Object[] fields) {
         if (studyDay.isEmpty()) return fields;
-        Object[] all = java.util.Arrays.copyOf(fields, fields.length + 2);
+        Object[] all = java.util.Arrays.copyOf(fields, fields.length + 4);
         all[fields.length] = "sday";
         all[fields.length + 1] = studyDay;
+        all[fields.length + 2] = "tz";
+        all[fields.length + 3] = zone;
         return all;
     }
 
@@ -277,10 +287,41 @@ public final class CircleClient {
         return out;
     }
 
+    /** How the people look who were read while the app runs: most answers tell only the id and the name. */
+    private static final Map<String, Person> LOOKS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Gives a person the symbol, the colour and the ID that were read before. */
+    static Person look(Person p) {
+        Person was = LOOKS.get(p.id);
+        if (was == null) return p;
+        p.face = was.face;
+        p.tint = was.tint;
+        p.tag = was.tag;
+        return p;
+    }
+
+    /** "7K4 P2M" is read more easily than "7K4P2M". */
+    public static String spaced(String tag) {
+        return tag == null || tag.length() != 6 ? "" : tag.substring(0, 3) + " " + tag.substring(3);
+    }
+
+    /** A member ID in what was typed, or "". */
+    public static String tag(String typed) {
+        String t = typed == null ? "" : typed.toUpperCase(java.util.Locale.ROOT).replaceAll("[^A-Z0-9]", "");
+        return t.length() == 6 ? t : "";
+    }
+
     static Person person(Map<String, Object> m) {
             Person p = new Person();
             p.id = str(m, "id");
             p.name = str(m, "name");
+            if (m.containsKey("owner") || m.containsKey("face")) {   // from the answers that tell all of a person
+                p.face = str(m, "face");
+                p.tag = str(m, "tag");
+                p.tint = (int) MiniJson.num(m, "tint", -1);
+                if (LOOKS.size() > 3000) LOOKS.clear();
+                LOOKS.put(p.id, p);
+            } else look(p);
             p.me = Boolean.TRUE.equals(m.get("me"));
             p.owner = Boolean.TRUE.equals(m.get("owner"));
             p.shares = Boolean.TRUE.equals(m.get("shares"));
@@ -345,6 +386,10 @@ public final class CircleClient {
         /** People who study or rest and let nobody here see who they are. */
         public final int hidden, hiddenRest;
         public final int[] hours;
+        /** The mark of the last short answer; sent back, the server needs to say only that nothing has changed. */
+        public String mark = "";
+        /** When this was read: the clocks of those who study go on from here. */
+        public long at = System.currentTimeMillis();
 
         public Open(Answer a) {
             data = a;
@@ -375,6 +420,9 @@ public final class CircleClient {
 
         /** Who studies now is asked more often than the rest: the short answer is written into this one. */
         public void live(Answer now) {
+            mark = now.str("sig");
+            if (now.yes("same")) return;   // only the clock went on
+            at = System.currentTimeMillis();
             Map<String, Person> by = new HashMap<>();
             for (Person p : CircleClient.people(now, "people")) by.put(p.id, p);
             for (List<Person> l : new List[]{people, mentors}) for (Person p : l) {

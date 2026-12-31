@@ -29,7 +29,7 @@ final class CirclePdf {
         final String day = CircleStore.today(a);
         final String[] head = {Lang.tr("Name"), Lang.tr("Team"), Lang.tr("This week"), Lang.tr("Hours"), Lang.tr("Score"), Lang.tr("Change")};
         final String title = open.data.str("name"), under = Lang.tr("Week until") + " " + CircleKit.date(day, "d MMMM yyyy") + ", " + Lang.tr(CircleClient.members(list.size()));
-        final String foot = Lang.tr("Made on your phone by Dinacharya: Focus Launcher");
+        final String foot = Lang.tr("Made on your phone by Dinacharya Minimalist Launcher");
         new Thread(() -> {
             try {
                 File dir = new File(a.getCacheDir(), "shared");

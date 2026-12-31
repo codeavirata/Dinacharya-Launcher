@@ -209,11 +209,11 @@ export async function handle(req, env) {
   if ((req.method === 'GET' || req.method === 'HEAD') && env.ASSETS && typeof env.ASSETS.fetch === 'function') return env.ASSETS.fetch(req);
   if (req.method !== 'POST') return bad('not found', 404);
   const strict = url.pathname === '/v1/redeem' || url.pathname === '/v1/check'   // those that tell whether a code exists
-    || url.pathname === '/v1/circle/look' || url.pathname === '/v1/circle/join' || url.pathname === '/v1/circle/signin';
+    || url.pathname === '/v1/circle/look' || url.pathname === '/v1/circle/join' || url.pathname === '/v1/circle/signin' || url.pathname === '/v1/circle/invite';
   if (await limited(req, env, strict ? 'STRICT' : 'LIMITER', url.pathname)) return bad('Too many tries. Please wait a minute and try again.', 429);
   if (url.pathname === '/v1/weather') return weather(await body(req), now);   // knows nothing about the person: no device, and nothing is stored
   if (url.pathname.startsWith('/v1/circle/')) {
-    const cb = await body(req, 8000);   // a Google token alone can be 2000 letters
+    const cb = await body(req, 16000);   // a Google token alone can be 2000 letters; the days of someone in ten groups are about 8000
     return cb ? circle(url.pathname.slice(11), cb, req, env, now) : bad('bad request');
   }
   const db = env.DB;

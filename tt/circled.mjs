@@ -80,8 +80,19 @@ for (const [name, exam, goal, open_, about, lang, many, live] of [['Prelims 2027
   for (let i = 1; i < many; i++) { const p = await enter('Guest ' + fx + '.' + i); await post('join', { circle: q.circle, live: true, score: false }, p.s); if (open_ === 1) await post('answer', { circle: q.circle, person: p.id, yes: true }, boss.s); await post('study', { sday: T, study: hs([goal / 60 + 0.8 + (i % 5) / 10 - 0.2, goal / 60 + 0.6], [340, 350], 3) }, p.s); if (i <= live) await post('live', { sday: T, state: 'study', left: 100, ago: i * 3 }, p.s);
     if (fx === 1) await post('exam', { sday: T, exam: 'upsc', nick: ['Ananya_S', 'topper_in_making', 'Rituraj', 'Neel27'][i - 1] || 'reader' + i, study: hs([[11.7, 11.33, 10.96, 10.7][i - 1] || Math.abs((i * 37) % 90) / 11], [340], 3) }, p.s); }
 }
+// profiles, the same name twice, an invitation by ID and somebody who asks to join
+const face = (p, face, tint, exam = '') => post('profile', { face, tint, exam }, p.s);
+await face(kabir, 'm', 1); await face(nisha, 'f', 2); await face(rohan, 'book', 4); await face(tara, 'f', 5); await face(vikram, 'star', 0); await face(meera, 'f', 3); await face(P.Pooja, 'moon', 2); await face(P.Sahil, 'm', 5);
+const twin = async (name, look, tint) => { const r = await post('signin', { token: 'token-abcdefghijklmnopqrst-' + (++n), name }), p = { s: r.session, id: r.id, name }; await face(p, look, tint); return p; };
+const k2 = await twin('Kabir', '', -1), p2 = await twin('Pooja', 'f', 0);
+await post('join', { code: e.code, live: true, score: false, pro: true }, k2.s); await post('study', { sday: T, study: hs([2.4, 3], [380], 2) }, k2.s);
+await post('join', { code: b.code, live: true, pro: true }, p2.s);
+await post('rules', { circle: b.circle, ask: true }, me.s); const asker = await twin('Ananya', 'f', 4); await post('join', { code: b.code, pro: true }, asker.s);
+const club = await post('create', { name: 'Essay club', exam: 'upsc', goal: 180, pro: true, live: true, score: false }, P.Pooja.s);
+await post('invite', { circle: club.circle, tag: (await post('profile', {}, me.s)).tag }, P.Pooja.s);
+const free = await twin('Ishita', 'f', 1), freeTag = (await post('profile', {}, free.s)).tag;
 real.exec('DELETE FROM boards'); real.prepare("UPDATE sessions SET seen = ?").run(clock);
-fs.writeFileSync('/tmp/circle.env', `ME=${me.s}\nMEID=${me.id}\nMEERA=${meera.s}\nCA=${a.circle}\nCB=${b.circle}\nCC=${c.circle}\nCD=${dd.circle}\nCE=${e.circle}\nCODE=${e.code}\nPUB=${pub['Prelims 2027, early birds']}\nASK=${pub['Answer writing circle']}\nKABIR=${kabir.id}\nPOOJA=${P.Pooja.id}\n`);
+fs.writeFileSync('/tmp/circle.env', `ME=${me.s}\nMEID=${me.id}\nMEERA=${meera.s}\nCA=${a.circle}\nCB=${b.circle}\nCC=${c.circle}\nCD=${dd.circle}\nCE=${e.circle}\nCODE=${e.code}\nPUB=${pub['Prelims 2027, early birds']}\nASK=${pub['Answer writing circle']}\nKABIR=${kabir.id}\nPOOJA=${P.Pooja.id}\nFREE=${freeTag}\nKTWO=${k2.id}\n`);
 http.createServer(async (q, r) => { let t = ''; for await (const x of q) t += x; await new Promise(z => setTimeout(z, +process.env.DELAY || 0)); const x = await handle(new Request('http://h' + q.url, { method: q.method, headers: q.headers, body: q.method === 'POST' ? t : undefined }), env);
   if (q.url.endsWith('/week')) clock = Date.parse('2026-11-30T06:30:00Z');
   const y = await x.text(); console.log(q.url, x.status, y.slice(0, 120)); r.writeHead(x.status, Object.fromEntries(x.headers)); r.end(y); }).listen(8787, () => console.log('up'));

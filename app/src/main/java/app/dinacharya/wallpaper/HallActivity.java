@@ -355,7 +355,7 @@ public final class HallActivity extends LangActivity {
             final String id = r.str("circle");
             StudyCount.choose(this, id, count);
             in(id);
-        }, "join", byCode() ? "code" : "circle", what, "live", true, "score", false, "pro", CircleKit.pro(this));
+        }, "join", byCode() ? "code" : "circle", what, "live", ProfileStore.live(this), "hours", ProfileStore.hours(this), "score", false, "pro", CircleKit.pro(this));
     }
 
     /** The new group opens at once; the list and the time of today go to the server behind it. */
@@ -476,7 +476,7 @@ public final class HallActivity extends LangActivity {
             return;
         }
         busy = true;
-        ask(r -> in(r.str("circle")), "create", "name", name, "exam", exam, "goal", goal, "open", open, "idle", idle ? 5 : 0, "mentor", guide, "live", true, "score", false, "lang", Lang.current(), "pro", CircleKit.pro(this));
+        ask(r -> in(r.str("circle")), "create", "name", name, "exam", exam, "goal", goal, "open", open, "idle", idle ? 5 : 0, "mentor", guide, "live", ProfileStore.live(this), "score", false, "lang", Lang.current(), "pro", CircleKit.pro(this));
         note.setTextColor(Ui.RED);
         f.scroll.smoothScrollTo(0, 0);
     }

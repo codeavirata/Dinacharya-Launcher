@@ -225,6 +225,10 @@ final class SettingsPage extends Page {
         int mode = simple ? AppMode.SIMPLE : AppMode.ROUTINE;
         groups.clear();
         turn = 0;
+        LinearLayout who = group(plain ? null : "Account");
+        boolean in = new AccountStore(a).signedIn() || CircleStore.signedIn(a);
+        String called = in ? ProfileStore.name(a) : "";
+        row(who, Glyph.PERSON, in ? "My profile" : "Sign in", in ? "Your account, on any phone" : "Your backup and your study groups, on any phone", called.isEmpty() ? null : called, () -> ProfileActivity.open(a));
         LinearLayout style = group(plain ? null : "Style");
         style.setTag(0);
         row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A clock and your apps" : "A clock, your apps and your day"), null, this::chooseStyle);
@@ -244,7 +248,7 @@ final class SettingsPage extends Page {
         } catch (RuntimeException ignored) {
             // not known: shown as not set
         }
-        row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya: Focus Launcher" : "Not set", def ? V_PLAIN : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
+        row(home, Glyph.HOME, "Home app", null, def ? "Dinacharya Minimalist Launcher" : "Not set", def ? V_PLAIN : V_AMBER, openHome(LauncherSettingsActivity.SEC_HOME, "home"));
         if (simple) row(home, Glyph.PALETTE, "Wallpaper", null, calmName(), this::openCalm);
         if (simple) row(home, Glyph.PERSON, "Home screen apps", "The apps you name on your home screen", null, openHome(LauncherSettingsActivity.SEC_HOME, "names"));
         row(home, Glyph.SWAP, "Shortcut", "What swiping left and right opens", null, openHome(LauncherSettingsActivity.SEC_HOME, "swipes"));
@@ -921,7 +925,7 @@ final class SettingsPage extends Page {
         accessBtn.setVisibility(ok || !on ? View.GONE : View.VISIBLE);
         accessNote.setVisibility(on ? View.VISIBLE : View.GONE);
         accessNote.setText(ok ? "Phone use is read on this phone only. Nothing is sent anywhere."
-                : "To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.");
+                : "To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.");
     }
 
     private void openUsageAccess() {
@@ -1086,7 +1090,7 @@ final class SettingsPage extends Page {
             try {
                 a.startActivity(new Intent(Settings.ACTION_SETTINGS));
             } catch (RuntimeException e2) {
-                a.toastText("Open the phone's Settings, then Apps, Dinacharya: Focus Launcher");
+                a.toastText("Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher");
             }
         }
     }
@@ -1122,7 +1126,7 @@ final class SettingsPage extends Page {
         rep.addView(a.note(crash == null && notes.isEmpty()
                 ? "No problems have been written down. If something goes wrong, the details are kept here so you can send them."
                 : "Some problems were written down. Email them to the developer, or copy them."), Ui.wide(a, 4));
-        rep.addView(Ui.button(a, "Email problem report", true, v -> mail("Dinacharya: Focus Launcher problem report",
+        rep.addView(Ui.button(a, "Email problem report", true, v -> mail("Dinacharya Minimalist Launcher problem report",
                 "What went wrong (optional):\n\n\n" + reportText(crash, notes))), Ui.wide(a, 10));
         rep.addView(Ui.button(a, "Copy problem report", false, v -> {
             String text = reportText(crash, notes);
@@ -1160,13 +1164,13 @@ final class SettingsPage extends Page {
     /** Where feedback and problem reports go. */
     static final String SUPPORT_EMAIL = "codeavirata.support@gmail.com";
 
-    /** "Dinacharya: Focus Launcher 1.0 (build 86) on Android 14 (Google Pixel 6), language hi": what the developer needs to know first. */
+    /** "Dinacharya Minimalist Launcher 1.0 (build 86) on Android 14 (Google Pixel 6), language hi": what the developer needs to know first. */
     private String deviceLine() {
         return deviceLine(a);
     }
 
     static String deviceLine(Context a) {
-        return "Dinacharya: Focus Launcher " + buildName(a) + " on Android " + Build.VERSION.RELEASE + " (" + Build.MANUFACTURER + " " + Build.MODEL + ")"
+        return "Dinacharya Minimalist Launcher " + buildName(a) + " on Android " + Build.VERSION.RELEASE + " (" + Build.MANUFACTURER + " " + Build.MODEL + ")"
                 + ", language " + Lang.current();
     }
 
@@ -1318,7 +1322,7 @@ final class SettingsPage extends Page {
 
     private void about() {
         header("About");
-        LinearLayout card = Ui.section(a, body, "Dinacharya: Focus Launcher", null);
+        LinearLayout card = Ui.section(a, body, "Dinacharya Minimalist Launcher", null);
         card.addView(Ui.label(a, "Version " + buildName(a), 15, Ui.INK, true), Ui.wide(a, 6));
         card.addView(a.note("A minimal home screen that is your daily routine, with alarms for every slot, weekday and weekend routines, "
                 + "daily goals and reports, and a Google Drive backup. Dinacharya means “daily routine”."), Ui.wide(a, 6));

@@ -95,7 +95,7 @@ final class DayCard {
         p.setColor(accent);
         p.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         p.setTextSize(52);
-        c.drawText("Dinacharya: Focus Launcher", 80, H - 140, p);
+        c.drawText("Dinacharya Minimalist Launcher", 80, H - 140, p);
         p.setColor(fade(ink, 0.6f));
         p.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         p.setTextSize(34);

@@ -209,6 +209,11 @@
             android:label="Study groups"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="My profile"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
             android:name=".HallActivity"
             android:exported="false"
             android:label="Study groups"
@@ -386,7 +391,7 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
-        <!-- Dinacharya: Focus Launcher's live wallpaper: your day on the home screen, the lock screen and in recent apps. The launcher asks
+        <!-- Dinacharya Minimalist Launcher's live wallpaper: your day on the home screen, the lock screen and in recent apps. The launcher asks
              Android to put it in place; the person confirms once on Android's own preview screen. -->
         <service
             android:name=".PosterWallpaperService"

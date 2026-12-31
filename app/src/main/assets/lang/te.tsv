@@ -58,9 +58,9 @@ No battery limits	బ్యాటరీ పరిమితులు లేవు
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	యాప్‌ను ఫోన్ నిద్రపుచ్చకుండా ఆపుతుంది. యాప్ సమాచార పేజీలో బ్యాటరీని “పరిమితి లేదు”కి సెట్ చేయండి.
 Allow background activity	బ్యాక్‌గ్రౌండ్ కార్యకలాపానికి అనుమతించండి
 Some phones stop apps unless you allow this in their own settings.	కొన్ని ఫోన్‌లు వాటి స్వంత సెట్టింగ్‌లలో అనుమతించకపోతే యాప్‌లను ఆపేస్తాయి.
-Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Dinacharya: Focus Launcherను కనుగొని ఆటో-స్టార్ట్ లేదా బ్యాక్‌గ్రౌండ్ కార్యకలాపానికి అనుమతించండి.
+Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Dinacharya Minimalist Launcherను కనుగొని ఆటో-స్టార్ట్ లేదా బ్యాక్‌గ్రౌండ్ కార్యకలాపానికి అనుమతించండి.
 Open Battery, and choose Unrestricted or Allow background activity.	బ్యాటరీని తెరిచి, “పరిమితి లేదు” లేదా “బ్యాక్‌గ్రౌండ్ కార్యకలాపానికి అనుమతించండి” ఎంచుకోండి.
-Open Settings, Apps, Dinacharya: Focus Launcher, Battery	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya: Focus Launcher, బ్యాటరీ తెరవండి
+Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya Minimalist Launcher, బ్యాటరీ తెరవండి
 Alarms	అలారాలు
 Rings when a slot of your day starts	మీ రోజులో స్లాట్ మొదలైనప్పుడు మోగుతుంది
 Missed alarms	మిస్ అయిన అలారాలు
@@ -176,10 +176,10 @@ Daily	ప్రతి రోజు
 Weekly	ప్రతి వారం
 Monthly	ప్రతి నెల
 Let Dinacharya run in the background	Dinacharyaను బ్యాక్‌గ్రౌండ్‌లో నడవనివ్వండి
-So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	అలారాలు ఎప్పుడూ ఆలస్యం కాకుండా ఉండటానికి, Dinacharya: Focus Launcher బ్యాటరీ వినియోగాన్ని “పరిమితి లేదు”కి సెట్ చేయండి (కొన్ని ఫోన్‌లలో “ఆప్టిమైజ్ చేయవద్దు” లేదా “పరిమితులు లేవు” అని ఉంటుంది).\n\n1. కింద “యాప్ సమాచారం తెరవండి” నొక్కండి.\n2. బ్యాటరీ (లేదా “యాప్ బ్యాటరీ వినియోగం”) నొక్కండి.\n3. “పరిమితి లేదు” ఎంచుకోండి.\n\nఫిల్టర్‌ను “అన్ని యాప్‌లు”కి మార్చే వరకు Android సాధారణ బ్యాటరీ జాబితాలో Dinacharya: Focus Launcher కనిపించదు.
+So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	అలారాలు ఎప్పుడూ ఆలస్యం కాకుండా ఉండటానికి, Dinacharya Minimalist Launcher బ్యాటరీ వినియోగాన్ని “పరిమితి లేదు”కి సెట్ చేయండి (కొన్ని ఫోన్‌లలో “ఆప్టిమైజ్ చేయవద్దు” లేదా “పరిమితులు లేవు” అని ఉంటుంది).\n\n1. కింద “యాప్ సమాచారం తెరవండి” నొక్కండి.\n2. బ్యాటరీ (లేదా “యాప్ బ్యాటరీ వినియోగం”) నొక్కండి.\n3. “పరిమితి లేదు” ఎంచుకోండి.\n\nఫిల్టర్‌ను “అన్ని యాప్‌లు”కి మార్చే వరకు Android సాధారణ బ్యాటరీ జాబితాలో Dinacharya Minimalist Launcher కనిపించదు.
 Open app info	యాప్ సమాచారం తెరవండి
 Battery list	బ్యాటరీ జాబితా
-Switch the filter to All apps, then find Dinacharya: Focus Launcher.	ఫిల్టర్‌ను “అన్ని యాప్‌లు”కి మార్చి, ఆపై Dinacharya: Focus Launcher కోసం వెతకండి.
+Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	ఫిల్టర్‌ను “అన్ని యాప్‌లు”కి మార్చి, ఆపై Dinacharya Minimalist Launcher కోసం వెతకండి.
 Not signed in to Google.	Googleలో సైన్ ఇన్ కాలేదు.
 Could not reach Google Drive{1}	Google డ్రైవ్‌ను చేరుకోలేకపోయాం{1}
 Backup failed: {1}	బ్యాకప్ విఫలమైంది: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	\n\nAndroid 
 Test alarm set	పరీక్ష అలారం సెట్ అయింది
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	ఇది 10 సెకన్లలో మోగుతుంది. నిజంగా ఎలా ఉంటుందో చూడటానికి, ఇప్పుడే పవర్ బటన్ నొక్కి ఫోన్‌ను లాక్ చేయండి.{1}
 Could not open that screen	ఆ స్క్రీన్‌ను తెరవలేకపోయాం
-Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya: Focus Launcher, అలారాలు మరియు రిమైండర్లు తెరవండి
-Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya: Focus Launcher, నోటిఫికేషన్‌లు తెరవండి
-Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya: Focus Launcher తెరిచి, ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లకు అనుమతించండి
+Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya Minimalist Launcher, అలారాలు మరియు రిమైండర్లు తెరవండి
+Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya Minimalist Launcher, నోటిఫికేషన్‌లు తెరవండి
+Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	సెట్టింగ్‌లు, యాప్‌లు, Dinacharya Minimalist Launcher తెరిచి, ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లకు అనుమతించండి
 Choose Alerting, and allow pop-up on screen.	“అలర్టింగ్” ఎంచుకుని, స్క్రీన్‌పై పాప్-అప్‌కు అనుమతించండి.
 Alarms are off, so nothing is set in Android.	అలారాలు ఆఫ్‌లో ఉన్నాయి, కాబట్టి Androidలో ఏదీ సెట్ చేయలేదు.
 Set in Android for {1}	Androidలో {1}కి సెట్ చేయబడింది
@@ -764,7 +764,7 @@ That report is no longer on the phone	ఆ నివేదిక ఇక ఫోన
 In your Google Drive backup.	మీ Google Drive బ్యాకప్‌లో.
 Goes into your Google Drive backup next time it runs.	తర్వాతిసారి బ్యాకప్ నడిచినప్పుడు మీ Google Drive బ్యాకప్‌లోకి వెళ్తుంది.
 Tip: sign in under Backup to keep every day in your Google Drive.	సూచన: ప్రతి రోజును మీ Google Drive లో ఉంచడానికి బ్యాకప్‌లో సైన్ ఇన్ చేయండి.
-Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	మీ ఫోన్‌లో Dinacharya: Focus Launcher ద్వారా తయారు చేయబడింది  ·  పేజీ {1}/{2}
+Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	మీ ఫోన్‌లో Dinacharya Minimalist Launcher ద్వారా తయారు చేయబడింది  ·  పేజీ {1}/{2}
 Time by activity type, so far	ఇప్పటివరకు కార్యకలాప రకం వారీగా సమయం
 Time by activity type	కార్యకలాప రకం వారీగా సమయం
 Suggestions for tomorrow	రేపటి కోసం సూచనలు
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	శ్రద్ధ అవసరం:
 Days with a score of 70 or more: {1} of {2}.	70 లేదా అంతకంటే ఎక్కువ స్కోర్ ఉన్న రోజులు: {2} లో {1}.
 Habits appear after a few answered days.	కొన్ని రోజులు సమాధానం ఇచ్చాక అలవాట్లు కనిపిస్తాయి.
 Suggestions	సూచనలు
-Open Settings, Apps, Dinacharya: Focus Launcher	సెట్టింగ్‌లు, తర్వాత యాప్‌లు, తర్వాత Dinacharya: Focus Launcher తెరవండి
+Open Settings, Apps, Dinacharya Minimalist Launcher	సెట్టింగ్‌లు, తర్వాత యాప్‌లు, తర్వాత Dinacharya Minimalist Launcher తెరవండి
 Android is holding this setting back	Android ఈ సెట్టింగ్‌ను ఆపివేసింది
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Google Play బదులు ఫైల్ నుండి ఇన్‌స్టాల్ చేసిన యాప్‌కు Android కొన్ని స్విచ్‌లను లాక్ చేస్తుంది. ఇది ఒకసారి చేసే అన్‌లాక్:\n\n1. కింద “యాప్ సమాచారం తెరవండి” నొక్కండి.\n2. పైన కుడివైపు ⋮ మెనూ నొక్కండి.\n3. “పరిమితం చేసిన సెట్టింగ్‌లను అనుమతించండి” ఎంచుకుని మీ PIN లేదా వేలిముద్రతో నిర్ధారించండి.\n4. వెనక్కి వెళ్లి వినియోగ యాక్సెస్‌ను ఆన్ చేయండి.\n\n⋮ లో ఈ ఎంపిక ఇంకా కనిపించకపోతే, ముందుగా వినియోగ యాక్సెస్‌ను ఒకసారి ఆన్ చేయడానికి ప్రయత్నించండి: అప్పుడు Android దాన్ని చూపిస్తుంది.
 Teal	టీల్
@@ -1009,7 +1009,7 @@ Space at bottom	కింద ఖాళీ
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	మీ లాక్ స్క్రీన్‌పై పెద్ద గడియారం కనిపిస్తే పైన ఖాళీ పెంచండి, యాప్ డాక్ కోసం కింద ఖాళీ.
 The {1} colours	{1} రంగులు
 Phone use is read on this phone only. Nothing is sent anywhere.	స్క్రీన్ టైమ్ ఈ ఫోన్‌లో మాత్రమే చదవబడుతుంది. ఏదీ ఎక్కడికీ పంపబడదు.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	స్క్రీన్ టైమ్ చూపించడానికి Android కు మీ అనుమతి కావాలి. బటన్‌ను నొక్కండి, జాబితాలో Dinacharya: Focus Launcher ను కనుగొని ఆన్ చేయండి.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	స్క్రీన్ టైమ్ చూపించడానికి Android కు మీ అనుమతి కావాలి. బటన్‌ను నొక్కండి, జాబితాలో Dinacharya Minimalist Launcher ను కనుగొని ఆన్ చేయండి.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	యాప్‌కు మద్దతు ఇచ్చినందుకు ధన్యవాదాలు.
 This phone	ఈ ఫోన్
@@ -1018,7 +1018,7 @@ The alarm question, also on the lock screen.	అలారం ప్రశ్న,
 Rings at the exact minute a slot starts.	స్లాట్ మొదలయ్యే సరిగ్గా అదే నిమిషంలో మోగుతుంది.
 Keeps alarms and backups on time on phones that stop apps.	యాప్‌లను ఆపేసే ఫోన్‌లలో అలారాలను మరియు బ్యాకప్‌లను సమయానికి ఉంచుతుంది.
 {1} Not allowed yet.	{1} ఇంకా అనుమతి లేదు.
-Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	ఫోన్ సెట్టింగ్‌లు తెరవండి, తర్వాత యాప్‌లు, Dinacharya: Focus Launcher
+Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	ఫోన్ సెట్టింగ్‌లు తెరవండి, తర్వాత యాప్‌లు, Dinacharya Minimalist Launcher
 Help	సహాయం
 Quick guide	త్వరిత గైడ్
 Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya మీ హోమ్ స్క్రీన్: దానిపై యాప్‌లు ఉండవు, మీ రోజు మాత్రమే, మీరు ఉన్న స్లాట్ హైలైట్ చేయబడి ఉంటుంది. డాష్‌బోర్డ్ తెరవడానికి మీ రోజును నొక్కండి, అన్ని యాప్‌ల కోసం పైకి స్వైప్ చేయండి, నోటిఫికేషన్‌ల కోసం కిందికి, దాని సెట్టింగ్‌ల కోసం నొక్కి పట్టుకోండి. సెట్టింగ్‌లు > హోమ్ స్క్రీన్‌లో మిగతావి ఉన్నాయి, టూర్ చూడండి అన్నీ చూపిస్తుంది.
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	ఉచితం, మరింత కావాల�
 Your day is the wallpaper	మీ రోజే వాల్‌పేపర్
 Last check	చివరి తనిఖీ
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	ఐకాన్‌లు లేవు, గందరగోళం లేదు. మీ హోమ్ స్క్రీన్ మొత్తం మీ రోజే: సమయం, తేదీ మరియు ప్రతి స్లాట్, మీరు ఉన్న స్లాట్ హైలైట్ చేయబడి.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	ప్రతి యాప్, మీ రోజు యొక్క మృదువైన మసక మీద సాదా జాబితాగా. వెతకడానికి టైప్ చేయండి. ఒక అక్షరానికి దూకడానికి A నుండి Z పట్టీపై జరపండి. ఒక యాప్‌ను నొక్కి పట్టుకుని విరామం జోడించవచ్చు, దాచవచ్చు, లేదా దాని సమాచారాన్ని తెరవవచ్చు. Dinacharya: Focus Launcher కూడా జాబితాలో ఉంది: డాష్‌బోర్డ్ కోసం దాన్ని నొక్కండి.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	ప్రతి యాప్, మీ రోజు యొక్క మృదువైన మసక మీద సాదా జాబితాగా. వెతకడానికి టైప్ చేయండి. ఒక అక్షరానికి దూకడానికి A నుండి Z పట్టీపై జరపండి. ఒక యాప్‌ను నొక్కి పట్టుకుని విరామం జోడించవచ్చు, దాచవచ్చు, లేదా దాని సమాచారాన్ని తెరవవచ్చు. Dinacharya Minimalist Launcher కూడా జాబితాలో ఉంది: డాష్‌బోర్డ్ కోసం దాన్ని నొక్కండి.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	డాష్‌బోర్డ్ తెరవడానికి మీ రోజును నొక్కండి. నోటిఫికేషన్‌ల కోసం కిందికి స్వైప్ చేయండి. కెమెరా కోసం ఎడమకు మరియు ఫోన్ కోసం కుడికి స్వైప్ చేయండి: రెండింటినీ మీరు ఏ యాప్‌కైనా మార్చవచ్చు. సెట్టింగ్‌ల కోసం ఎక్కడైనా నొక్కి పట్టుకోండి.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	మీ లేచే సమయాన్ని సెట్ చేసి రోజును స్లాట్‌లుగా మలచండి: చదువు, విశ్రాంతి, భోజనాలు మరియు మరిన్ని. వారపు రోజులకు ఒక దినచర్యను, వారాంతాలకు లేదా పరీక్ష రోజులకు ఇతరాలను ఉంచండి. వాటిని మార్చడానికి డాష్‌బోర్డ్ తెరవండి.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	ప్రతి స్లాట్ మొదలైనప్పుడు మోగి ఒక ప్రశ్న అడగవచ్చు: కొనసాగాలా, లేదా ప్రణాళిక మార్చాలా? నిద్ర సమయంలో మీరు ఎప్పుడు నిద్రపోయారో అడుగుతుంది, మీకు ఇంకా సమయం కావాలంటే నిద్రలో దాని ఖరీదు ఎంతో చెబుతుంది. ప్రశ్న దానంతట అదే వస్తుంది, ఫోన్‌ను మేల్కొలిపినప్పుడు లేదా హోమ్ స్క్రీన్‌కు తిరిగి వచ్చినప్పుడు మళ్లీ వస్తుంది.
@@ -1250,7 +1250,7 @@ Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.
 What you set up with it goes back to the free version when the time is up.	దీనితో మీరు సెట్ చేసినవి సమయం ముగియగానే ఉచిత వెర్షన్‌కు తిరిగి వెళ్తాయి.
 Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	మీరు ఏ యాప్‌లను ఎంతసేపు వాడారో Dinacharya చదువుతుంది, తద్వారా హోమ్ స్క్రీన్‌పై మరియు మీ నివేదికలలో ఫోన్ సమయాన్ని చూపగలదు, మరియు హోమ్ స్క్రీన్‌పై మీరు సెట్ చేసిన ఏ రోజువారీ యాప్ పరిమితికైనా నిమిషాలను లెక్కించగలదు.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	ఇది ఈ ఫోన్‌లో మాత్రమే చదవబడుతుంది. ఇది డెవలపర్‌కు లేదా మరెవరికీ పంపబడదు. మీరు Google Drive బ్యాకప్‌ను ఆన్ చేస్తే, మీరు సేవ్ చేసిన నివేదికలు (ఎక్కువగా వాడిన యాప్‌ల పేర్లతో సహా) మీ సొంత Drive లోని మీ ప్రైవేట్ స్థలానికి వెళ్తాయి, వేరే ఎక్కడికీ వెళ్లవు.
-Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	తర్వాత Android సెట్టింగ్‌లు తెరుచుకుంటాయి. జాబితాలో Dinacharya: Focus Launcher ను కనుగొని ఆన్ చేయండి. మీరు దాన్ని అక్కడ ఎప్పుడైనా ఆఫ్ చేయవచ్చు.
+Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	తర్వాత Android సెట్టింగ్‌లు తెరుచుకుంటాయి. జాబితాలో Dinacharya Minimalist Launcher ను కనుగొని ఆన్ చేయండి. మీరు దాన్ని అక్కడ ఎప్పుడైనా ఆఫ్ చేయవచ్చు.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	స్విచ్ బూడిద రంగులో ఉంటే (“Restricted setting”), ఒక్కసారి అన్‌లాక్ కోసం “బూడిద రంగులో ఉందా?” ను నొక్కండి.
 {1} is open now.	{1} ఇప్పుడు తెరిచి ఉంది.
 Watch one more video to keep {1} open for 3 days.	{1} ను 3 రోజులు తెరిచి ఉంచడానికి ఇంకో వీడియో చూడండి.
@@ -3638,7 +3638,7 @@ Time to study	చదువుకునే సమయం
 Suggests a lighter day	తేలికైన రోజు సూచిస్తున్నారు
 Wants to study with you	మీతో చదవాలనుకుంటున్నారు
 Week until	ఈ తేదీ వరకు వారం:
-Made on your phone by Dinacharya: Focus Launcher	Dinacharya: Focus Launcher ద్వారా మీ ఫోన్‌లో తయారైంది
+Made on your phone by Dinacharya Minimalist Launcher	Dinacharya Minimalist Launcher ద్వారా మీ ఫోన్‌లో తయారైంది
 Could not make the PDF.	PDF తయారు చేయలేకపోయాం.
 studying now	ఇప్పుడు చదువుతున్నారు
 The room is open now	గది ఇప్పుడు తెరిచి ఉంది

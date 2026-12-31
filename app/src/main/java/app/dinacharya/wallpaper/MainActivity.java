@@ -40,7 +40,6 @@ public class MainActivity extends LangActivity {
     private int appMode = AppMode.ROUTINE;
     private static final String[] TAB_NAMES = {"Home", "Routine", "Groups", "Insights", "Backup", "Settings"};
     private static final int[] TAB_ICONS = {Glyph.HOME, Glyph.ROUTINE, Glyph.LAMP, Glyph.CHART, Glyph.CLOUD, Glyph.GEAR};
-    static final int REQ_GOOGLE = 81;
     /** An extra other screens can send to open a page: "pro" opens the Dinacharya Pro page, "ready" shows the end-of-setup message. */
     static final String EXTRA_OPEN = "open";
     /** Set once the guided walkthrough has been finished or skipped. */
@@ -127,7 +126,6 @@ public class MainActivity extends LangActivity {
         }
     };
 
-    private PickerAuth.Callback googleCallback;
     private final Pro.Listener proListener = this::monetizationChanged;
     /** The count of pass resets this screen has taken into account (see {@link PassSettle}). */
     private int passEpoch;
@@ -243,6 +241,9 @@ public class MainActivity extends LangActivity {
             go(TAB_CIRCLE);
             if (tab == TAB_CIRCLE) ((CirclePage) pages[TAB_CIRCLE]).offer(CircleClient.code(open));
             else new DBuilder(this).setTitle("Study groups").setMessage("Study groups are part of Planner. You can switch the style in Settings.").setPositiveButton("OK", null).show();
+        } else if ("backup".equals(open) || "restore".equals(open)) {
+            go(TAB_BACKUP);
+            if ("restore".equals(open)) ((BackupPage) pages[TAB_BACKUP]).lookForRestore(true);
         } else if ("pro".equals(open)) openPro();
         else if ("alarms".equals(open)) {
             go(TAB_SETTINGS);
@@ -708,54 +709,6 @@ public class MainActivity extends LangActivity {
             }, 1500);
             return;
         }
-        if (requestCode != REQ_GOOGLE) return;
-        PickerAuth.Callback cb = googleCallback;
-        googleCallback = null;
-        if (cb == null) return;
-        // Even when Google's screen reports "cancelled", its answer often carries the real error code; read it.
-        if (data != null) {
-            try {
-                String token = PickerAuth.finish(this, data);
-                if (token != null && !token.isEmpty()) {
-                    cb.token(token);
-                    return;
-                }
-            } catch (Exception e) {
-                CrashLog.note(this, "Google sign-in (result " + resultCode + ")", e);
-                cb.failed(PickerAuth.explain(e), true);
-                return;
-            }
-        }
-        CrashLog.note(this, "Google sign-in", new IllegalStateException("closed with result " + resultCode
-                + (data == null ? ", no data" : ", no token")));
-        cb.failed(PickerAuth.CLOSED + "\n\n(Result " + resultCode + (data == null ? ", no details from Google)" : ")"), true);
-    }
-
-    /** Opens Google's account list. The answer comes back to {@code cb}. */
-    void signInWithGoogle(PickerAuth.Callback cb) {
-        signIn(PickerAuth.request(), cb);
-    }
-
-    /** For Circle: only who the person is. The token this gives cannot open the backup, so it is safe to show to the server. */
-    void signInToCircle(PickerAuth.Callback cb) {
-        signIn(PickerAuth.whoOnly(this), cb);
-    }
-
-    private void signIn(com.google.android.gms.auth.api.identity.AuthorizationRequest what, PickerAuth.Callback cb) {
-        googleCallback = cb;
-        PickerAuth.begin(this, what, REQ_GOOGLE, new PickerAuth.Callback() {
-            @Override
-            public void token(String accessToken) {
-                googleCallback = null;
-                cb.token(accessToken);
-            }
-
-            @Override
-            public void failed(String message, boolean useCodeInstead) {
-                googleCallback = null;
-                cb.failed(message, useCodeInstead);
-            }
-        });
     }
 
     /** The Home tab of the way the app is used: the day (Routine) or the calm wallpaper (Simple). */

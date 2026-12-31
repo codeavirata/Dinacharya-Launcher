@@ -25,20 +25,50 @@ final class CircleKit {
     }
 
     private static int type(CircleClient.Person p) {
-        return p.me ? Looks.STUDY : TURN[Math.floorMod(p.id.hashCode(), TURN.length)];
+        return p.tint >= 0 ? TURN[p.tint % TURN.length] : p.me ? Looks.STUDY : TURN[Math.floorMod(p.id.hashCode(), TURN.length)];
     }
 
     /** The colour of a person's round mark, always the same for the same person, and of the letter on it. */
     static int ground(CircleClient.Person p) {
-        return p.me ? Ui.BTN : Looks.ground(Ui.look, Ui.night, type(p));
+        return p.me && p.tint < 0 ? Ui.BTN : Looks.ground(Ui.look, Ui.night, type(p));
     }
 
     static int letter(CircleClient.Person p) {
-        return p.me ? Ui.BTN_INK : Looks.words(Ui.look, Ui.night, type(p));
+        return p.me && p.tint < 0 ? Ui.BTN_INK : Looks.words(Ui.look, Ui.night, type(p));
     }
 
-    /** The round mark of a person: the first letter of the name, always in the same colour for the same person. */
+    /** "You", or the name; with the member ID after it where somebody else here has the same name. */
+    static String name(CircleClient.Person p) {
+        return p.me ? Lang.tr("You") : p.tag.isEmpty() ? p.name : p.name + "  " + CircleClient.spaced(p.tag);
+    }
+
+    /** The same where there is little room: the first half of the ID is enough to tell two people apart. */
+    static String brief(CircleClient.Person p) {
+        return p.me ? Lang.tr("You") : p.tag.isEmpty() ? p.name : p.name + " " + p.tag.substring(0, 3);
+    }
+
+    /** Makes the ID behind a name small and quiet. */
+    static void quietTag(TextView t, CircleClient.Person p) {
+        String all = t.getText().toString(), id = CircleClient.spaced(p.tag);
+        if (p.me || id.isEmpty() || !all.endsWith(id)) return;
+        android.text.SpannableString s = new android.text.SpannableString(all);
+        int from = all.length() - id.length();
+        s.setSpan(new android.text.style.RelativeSizeSpan(0.8f), from, all.length(), 0);
+        s.setSpan(new android.text.style.ForegroundColorSpan(Ui.MUTED), from, all.length(), 0);
+        t.setText(s);
+    }
+
+    /** The round mark of a person: the symbol or the first letter of the name, always in the same colour for the same person. */
     static View mark(Activity a, CircleClient.Person p) {
+        if (ProfileStore.glyph(p.face) >= 0) {
+            Glyph g = new Glyph(a, ProfileStore.glyph(p.face), letter(p));
+            int in = Ui.dp(a, 9);
+            g.setPadding(in, in, in, in);
+            g.setBackground(Ui.box(a, ground(p), 0, 22));
+            g.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, 44), Ui.dp(a, 44)));
+            g.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            return g;
+        }
         TextView t = Ui.label(a, CircleClient.initial(p.name), 16, letter(p), true);
         t.setGravity(Gravity.CENTER);
         t.setBackground(Ui.box(a, ground(p), 0, 22));
@@ -599,7 +629,7 @@ final class CircleKit {
         CircleClient.Person p = new CircleClient.Person();
         p.id = id;
         p.name = name;
-        return face(a, p, d);
+        return face(a, CircleClient.look(p), d);
     }
 
     /** A face over a name and a line: one place in a grid. */
@@ -608,7 +638,7 @@ final class CircleKit {
         t.setGravity(Gravity.CENTER_HORIZONTAL);
         t.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 4));
         t.addView(new CircleDraw.Face(a, p, 48), new LinearLayout.LayoutParams(-2, -2));
-        TextView n = own(a, p.me ? Lang.tr("You") : p.name, 13, Ui.INK, true);
+        TextView n = own(a, brief(p), 13, Ui.INK, true);
         TextView s = own(a, line, 12, "study".equals(p.live) ? Ui.TEAL_DARK : "break".equals(p.live) ? Ui.AMBER : Ui.MUTED, false);
         for (TextView v : new TextView[]{n, s}) {
             v.setSingleLine(true);
@@ -622,7 +652,7 @@ final class CircleKit {
         t.addView(n, Ui.wide(a, 2));
         t.addView(s, Ui.wide(a, 0));
         t.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 16, Ui.RIPPLE));
-        t.setContentDescription((p.me ? Lang.tr("You") : p.name) + ", " + line);
+        t.setContentDescription(name(p) + ", " + line);
         t.setOnClickListener(click);
         return t;
     }

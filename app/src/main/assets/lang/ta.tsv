@@ -58,9 +58,9 @@ No battery limits	பேட்டரி கட்டுப்பாடுகள�
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	ஆப்ஸை ஃபோன் உறங்க வைப்பதைத் தடுக்கும். ஆப் தகவல் பக்கத்தில் பேட்டரியை “கட்டுப்பாடற்றது” என அமையுங்கள்.
 Allow background activity	பின்னணிச் செயல்பாட்டை அனுமதி
 Some phones stop apps unless you allow this in their own settings.	சில ஃபோன்கள் தங்கள் சொந்த அமைப்புகளில் அனுமதிக்காவிட்டால் ஆப்ஸை நிறுத்திவிடும்.
-Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Dinacharya: Focus Launcher-ஐக் கண்டுபிடித்து தானாகத் தொடங்குதல் அல்லது பின்னணிச் செயல்பாட்டை அனுமதிக்கவும்.
+Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Dinacharya Minimalist Launcher-ஐக் கண்டுபிடித்து தானாகத் தொடங்குதல் அல்லது பின்னணிச் செயல்பாட்டை அனுமதிக்கவும்.
 Open Battery, and choose Unrestricted or Allow background activity.	பேட்டரியைத் திறந்து “கட்டுப்பாடற்றது” அல்லது “பின்னணிச் செயல்பாட்டை அனுமதி” என்பதைத் தேர்ந்தெடுங்கள்.
-Open Settings, Apps, Dinacharya: Focus Launcher, Battery	அமைப்புகள், ஆப்ஸ், Dinacharya: Focus Launcher, பேட்டரி என்பதைத் திறக்கவும்
+Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	அமைப்புகள், ஆப்ஸ், Dinacharya Minimalist Launcher, பேட்டரி என்பதைத் திறக்கவும்
 Alarms	அலாரங்கள்
 Rings when a slot of your day starts	உங்கள் நாளின் ஸ்லாட் தொடங்கும்போது ஒலிக்கும்
 Missed alarms	தவறவிட்ட அலாரங்கள்
@@ -176,10 +176,10 @@ Daily	தினமும்
 Weekly	வாரந்தோறும்
 Monthly	மாதந்தோறும்
 Let Dinacharya run in the background	Dinacharya பின்னணியில் இயங்கட்டும்
-So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	அலாரங்கள் ஒருபோதும் தாமதமாகாமல் இருக்க, Dinacharya: Focus Launcher-இன் பேட்டரி பயன்பாட்டை “கட்டுப்பாடற்றது” என அமையுங்கள் (சில ஃபோன்களில் “மேம்படுத்த வேண்டாம்” அல்லது “கட்டுப்பாடு இல்லை” என்று இருக்கும்).\n\n1. கீழே “ஆப் தகவலைத் திற” என்பதைத் தட்டவும்.\n2. பேட்டரி (அல்லது “ஆப் பேட்டரி பயன்பாடு”) என்பதைத் தட்டவும்.\n3. “கட்டுப்பாடற்றது” என்பதைத் தேர்ந்தெடுக்கவும்.\n\nAndroid-இன் பொதுவான பேட்டரிப் பட்டியலில் வடிகட்டியை “எல்லா ஆப்ஸ்” என மாற்றும் வரை Dinacharya: Focus Launcher தெரியாது.
+So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	அலாரங்கள் ஒருபோதும் தாமதமாகாமல் இருக்க, Dinacharya Minimalist Launcher-இன் பேட்டரி பயன்பாட்டை “கட்டுப்பாடற்றது” என அமையுங்கள் (சில ஃபோன்களில் “மேம்படுத்த வேண்டாம்” அல்லது “கட்டுப்பாடு இல்லை” என்று இருக்கும்).\n\n1. கீழே “ஆப் தகவலைத் திற” என்பதைத் தட்டவும்.\n2. பேட்டரி (அல்லது “ஆப் பேட்டரி பயன்பாடு”) என்பதைத் தட்டவும்.\n3. “கட்டுப்பாடற்றது” என்பதைத் தேர்ந்தெடுக்கவும்.\n\nAndroid-இன் பொதுவான பேட்டரிப் பட்டியலில் வடிகட்டியை “எல்லா ஆப்ஸ்” என மாற்றும் வரை Dinacharya Minimalist Launcher தெரியாது.
 Open app info	ஆப் தகவலைத் திற
 Battery list	பேட்டரிப் பட்டியல்
-Switch the filter to All apps, then find Dinacharya: Focus Launcher.	வடிகட்டியை “எல்லா ஆப்ஸ்” என மாற்றி, பிறகு Dinacharya: Focus Launcher-ஐத் தேடுங்கள்.
+Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	வடிகட்டியை “எல்லா ஆப்ஸ்” என மாற்றி, பிறகு Dinacharya Minimalist Launcher-ஐத் தேடுங்கள்.
 Not signed in to Google.	Google-இல் உள்நுழையவில்லை.
 Could not reach Google Drive{1}	Google Drive-ஐ அடைய முடியவில்லை{1}
 Backup failed: {1}	காப்புப்பிரதி தோல்வி: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	\n\nAndroid 
 Test alarm set	சோதனை அலாரம் அமைக்கப்பட்டது
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	இது 10 விநாடிகளில் ஒலிக்கும். உண்மையில் எப்படி இருக்கும் என்று பார்க்க, இப்போதே பவர் பொத்தானை அழுத்தி ஃபோனைப் பூட்டுங்கள்.{1}
 Could not open that screen	அந்தத் திரையைத் திறக்க முடியவில்லை
-Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	அமைப்புகள், ஆப்ஸ், Dinacharya: Focus Launcher, அலாரங்கள் மற்றும் நினைவூட்டல்கள் என்பதைத் திறக்கவும்
-Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	அமைப்புகள், ஆப்ஸ், Dinacharya: Focus Launcher, அறிவிப்புகள் என்பதைத் திறக்கவும்
-Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	அமைப்புகள், ஆப்ஸ், Dinacharya: Focus Launcher என்பதைத் திறந்து, முழுத்திரை அறிவிப்புகளை அனுமதிக்கவும்
+Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	அமைப்புகள், ஆப்ஸ், Dinacharya Minimalist Launcher, அலாரங்கள் மற்றும் நினைவூட்டல்கள் என்பதைத் திறக்கவும்
+Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	அமைப்புகள், ஆப்ஸ், Dinacharya Minimalist Launcher, அறிவிப்புகள் என்பதைத் திறக்கவும்
+Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	அமைப்புகள், ஆப்ஸ், Dinacharya Minimalist Launcher என்பதைத் திறந்து, முழுத்திரை அறிவிப்புகளை அனுமதிக்கவும்
 Choose Alerting, and allow pop-up on screen.	“எச்சரிக்கை” என்பதைத் தேர்ந்தெடுத்து, திரையில் பாப்-அப்பை அனுமதிக்கவும்.
 Alarms are off, so nothing is set in Android.	அலாரங்கள் அணைக்கப்பட்டுள்ளன, எனவே Android-இல் எதுவும் அமைக்கப்படவில்லை.
 Set in Android for {1}	Android-இல் {1}க்கு அமைக்கப்பட்டுள்ளது
@@ -764,7 +764,7 @@ That report is no longer on the phone	அந்த அறிக்கை இன�
 In your Google Drive backup.	உங்கள் Google Drive காப்புப்பிரதியில்.
 Goes into your Google Drive backup next time it runs.	அடுத்த முறை காப்புப்பிரதி இயங்கும்போது உங்கள் Google Drive காப்புப்பிரதியில் சேரும்.
 Tip: sign in under Backup to keep every day in your Google Drive.	குறிப்பு: ஒவ்வொரு நாளையும் உங்கள் Google Drive-இல் வைத்திருக்க காப்புப்பிரதியில் உள்நுழையுங்கள்.
-Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	உங்கள் ஃபோனில் Dinacharya: Focus Launcher உருவாக்கியது  ·  பக்கம் {1}/{2}
+Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	உங்கள் ஃபோனில் Dinacharya Minimalist Launcher உருவாக்கியது  ·  பக்கம் {1}/{2}
 Time by activity type, so far	இதுவரை செயல்பாட்டு வகை வாரியாக நேரம்
 Time by activity type	செயல்பாட்டு வகை வாரியாக நேரம்
 Suggestions for tomorrow	நாளைக்கான பரிந்துரைகள்
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	கவனம் தேவை: {1}, 
 Days with a score of 70 or more: {1} of {2}.	70 அல்லது அதற்கு மேல் மதிப்பெண் பெற்ற நாட்கள்: {2}ல் {1}.
 Habits appear after a few answered days.	சில நாட்கள் பதிலளித்த பிறகு பழக்கங்கள் தெரியும்.
 Suggestions	பரிந்துரைகள்
-Open Settings, Apps, Dinacharya: Focus Launcher	அமைப்புகள், பிறகு ஆப்கள், பிறகு Dinacharya: Focus Launcher என்பதைத் திறக்கவும்
+Open Settings, Apps, Dinacharya Minimalist Launcher	அமைப்புகள், பிறகு ஆப்கள், பிறகு Dinacharya Minimalist Launcher என்பதைத் திறக்கவும்
 Android is holding this setting back	Android இந்த அமைப்பைத் தடுத்து வைத்துள்ளது
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Google Play-க்குப் பதிலாக கோப்பிலிருந்து நிறுவிய ஆப்பின் சில சுவிட்ச்களை Android பூட்டி வைக்கும். இது ஒருமுறை மட்டும் செய்யும் திறப்பு:\n\n1. கீழே “ஆப் தகவலைத் திற” என்பதைத் தட்டுங்கள்.\n2. மேல் வலதுபுறம் ⋮ மெனுவைத் தட்டுங்கள்.\n3. “தடைசெய்யப்பட்ட அமைப்புகளை அனுமதி” என்பதைத் தேர்ந்தெடுத்து உங்கள் PIN அல்லது கைரேகையால் உறுதிப்படுத்துங்கள்.\n4. திரும்பிச் சென்று பயன்பாட்டு அணுகலை இயக்குங்கள்.\n\n⋮ இல் இந்தத் தேர்வு இன்னும் தெரியவில்லை என்றால், முதலில் பயன்பாட்டு அணுகலை ஒருமுறை இயக்கிப் பாருங்கள்: அப்போது Android அதைக் காட்டும்.
 Teal	டீல்
@@ -1009,7 +1009,7 @@ Space at bottom	கீழே உள்ள இடம்
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	உங்கள் பூட்டுத் திரையில் பெரிய கடிகாரம் தெரிந்தால் மேலே இடம் கூட்டுங்கள், ஆப் டாக்குக்குக் கீழே இடம்.
 The {1} colours	{1} நிறங்கள்
 Phone use is read on this phone only. Nothing is sent anywhere.	திரை நேரம் இந்த ஃபோனில் மட்டுமே படிக்கப்படுகிறது. எதுவும் எங்கும் அனுப்பப்படுவதில்லை.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	திரை நேரத்தைக் காட்ட Android க்கு உங்கள் சம்மதம் தேவை. பொத்தானைத் தட்டி, பட்டியலில் Dinacharya: Focus Launcher ஐக் கண்டுபிடித்து இயக்குங்கள்.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	திரை நேரத்தைக் காட்ட Android க்கு உங்கள் சம்மதம் தேவை. பொத்தானைத் தட்டி, பட்டியலில் Dinacharya Minimalist Launcher ஐக் கண்டுபிடித்து இயக்குங்கள்.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	ஆப்பை ஆதரித்ததற்கு நன்றி.
 This phone	இந்த ஃபோன்
@@ -1018,7 +1018,7 @@ The alarm question, also on the lock screen.	அலாரக் கேள்வ�
 Rings at the exact minute a slot starts.	ஸ்லாட் தொடங்கும் சரியான நிமிடத்தில் ஒலிக்கும்.
 Keeps alarms and backups on time on phones that stop apps.	ஆப்களை நிறுத்தும் ஃபோன்களில் அலாரங்களையும் காப்புப்பிரதிகளையும் சரியான நேரத்தில் வைத்திருக்கும்.
 {1} Not allowed yet.	{1} இன்னும் அனுமதிக்கப்படவில்லை.
-Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	ஃபோனின் அமைப்புகளைத் திறந்து, பிறகு ஆப்கள், Dinacharya: Focus Launcher
+Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	ஃபோனின் அமைப்புகளைத் திறந்து, பிறகு ஆப்கள், Dinacharya Minimalist Launcher
 Help	உதவி
 Quick guide	விரைவு வழிகாட்டி
 Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya உங்கள் முகப்புத் திரை: அதில் ஆப்கள் இல்லை, உங்கள் நாள் மட்டுமே, நீங்கள் இருக்கும் ஸ்லாட் சிறப்பிக்கப்பட்டிருக்கும். டாஷ்போர்டைத் திறக்க உங்கள் நாளைத் தட்டவும், எல்லா ஆப்களுக்கும் மேலே ஸ்வைப் செய்யவும், அறிவிப்புகளுக்குக் கீழே, அதன் அமைப்புகளுக்கு அழுத்திப் பிடிக்கவும். அமைப்புகள் > முகப்புத் திரையில் மற்றவை உள்ளன, சுற்றுப்பயணத்தைப் பாருங்கள் அனைத்தையும் காட்டும்.
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	இலவசம், மேலும் வேண�
 Your day is the wallpaper	உங்கள் நாளே வால்பேப்பர்
 Last check	கடைசிச் சரிபார்ப்பு
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	ஐகான்கள் இல்லை, குழப்பம் இல்லை. உங்கள் முழு முகப்புத் திரையும் உங்கள் நாளே: நேரம், தேதி மற்றும் ஒவ்வொரு ஸ்லாட்டும், நீங்கள் இருக்கும் ஸ்லாட் சிறப்பிக்கப்பட்டிருக்கும்.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	ஒவ்வொரு ஆப்பும், உங்கள் நாளின் மென்மையான மங்கலின் மேல் ஒரு எளிய பட்டியலாக. தேட தட்டச்சு செய்யுங்கள். ஒரு எழுத்துக்குத் தாவ A முதல் Z பட்டையில் சறுக்குங்கள். ஒரு ஆப்பை அழுத்திப் பிடித்து இடைநிறுத்தத்தைச் சேர்க்கலாம், மறைக்கலாம், அல்லது அதன் தகவலைத் திறக்கலாம். Dinacharya: Focus Launcher-உம் பட்டியலில் உள்ளது: டாஷ்போர்டுக்கு அதைத் தட்டுங்கள்.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	ஒவ்வொரு ஆப்பும், உங்கள் நாளின் மென்மையான மங்கலின் மேல் ஒரு எளிய பட்டியலாக. தேட தட்டச்சு செய்யுங்கள். ஒரு எழுத்துக்குத் தாவ A முதல் Z பட்டையில் சறுக்குங்கள். ஒரு ஆப்பை அழுத்திப் பிடித்து இடைநிறுத்தத்தைச் சேர்க்கலாம், மறைக்கலாம், அல்லது அதன் தகவலைத் திறக்கலாம். Dinacharya Minimalist Launcher-உம் பட்டியலில் உள்ளது: டாஷ்போர்டுக்கு அதைத் தட்டுங்கள்.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	டாஷ்போர்டைத் திறக்க உங்கள் நாளைத் தட்டுங்கள். அறிவிப்புகளுக்குக் கீழே ஸ்வைப் செய்யுங்கள். கேமராவுக்கு இடப்பக்கமும் ஃபோனுக்கு வலப்பக்கமும் ஸ்வைப் செய்யுங்கள்: இரண்டையும் எந்த ஆப்பாகவும் மாற்றலாம். அமைப்புகளுக்கு எங்கும் அழுத்திப் பிடியுங்கள்.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	உங்கள் எழும் நேரத்தை அமைத்து, நாளை ஸ்லாட்களாக வடிவமையுங்கள்: படிப்பு, ஓய்வு, உணவு மற்றும் பல. வார நாட்களுக்கு ஒரு வழக்கத்தையும், வார இறுதிகள் அல்லது தேர்வு நாட்களுக்கு மற்றவற்றையும் வைத்திருங்கள். அவற்றைத் திருத்த டாஷ்போர்டைத் திறங்கள்.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	ஒவ்வொரு ஸ்லாட்டும் தொடங்கும்போது ஒலித்து ஒரு கேள்வி கேட்கலாம்: தொடர்வதா, திட்டத்தை மாற்றுவதா? உறங்கும் நேரத்தில் நீங்கள் எப்போது உறங்கினீர்கள் என்று கேட்கும், உங்களுக்கு மேலும் நேரம் தேவைப்பட்டால் அது உறக்கத்தில் என்ன விலை என்று சொல்லும். கேள்வி தானாகவே வரும், ஃபோனை எழுப்பும்போதோ முகப்புத் திரைக்குத் திரும்பும்போதோ மீண்டும் வரும்.
@@ -1250,7 +1250,7 @@ Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.
 What you set up with it goes back to the free version when the time is up.	இதன் மூலம் நீங்கள் அமைத்தவை நேரம் முடிந்ததும் இலவசப் பதிப்புக்குத் திரும்பும்.
 Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	எந்த ஆப்களை எவ்வளவு நேரம் பயன்படுத்தினீர்கள் என்பதை Dinacharya படிக்கிறது, அப்போதுதான் முகப்புத் திரையிலும் உங்கள் அறிக்கைகளிலும் ஃபோன் நேரத்தைக் காட்ட முடியும், முகப்புத் திரையில் நீங்கள் அமைக்கும் எந்த தினசரி ஆப் வரம்புக்கும் நிமிடங்களை எண்ண முடியும்.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	இது இந்த ஃபோனில் மட்டுமே படிக்கப்படுகிறது. இது உருவாக்குநருக்கோ வேறு யாருக்குமோ அனுப்பப்படுவதில்லை. நீங்கள் Google Drive காப்புப்பிரதியை இயக்கினால், சேமிக்கப்பட்ட உங்கள் அறிக்கைகள் (அதிகம் பயன்படுத்திய ஆப்களின் பெயர்கள் உட்பட) உங்கள் சொந்த Drive இல் உள்ள தனிப்பட்ட இடத்திற்குச் செல்லும், வேறு எங்கும் செல்லாது.
-Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	அடுத்து Android இன் அமைப்புகள் திறக்கும். பட்டியலில் Dinacharya: Focus Launcher ஐக் கண்டுபிடித்து அதை இயக்குங்கள். அங்கே எப்போது வேண்டுமானாலும் அதை அணைக்கலாம்.
+Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	அடுத்து Android இன் அமைப்புகள் திறக்கும். பட்டியலில் Dinacharya Minimalist Launcher ஐக் கண்டுபிடித்து அதை இயக்குங்கள். அங்கே எப்போது வேண்டுமானாலும் அதை அணைக்கலாம்.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	சுவிட்ச் சாம்பல் நிறத்தில் இருந்தால் (“Restricted setting”), ஒருமுறை திறக்க “சாம்பல் நிறத்தில் உள்ளதா?” என்பதைத் தட்டவும்.
 {1} is open now.	{1} இப்போது திறந்திருக்கிறது.
 Watch one more video to keep {1} open for 3 days.	{1} ஐ 3 நாட்கள் திறந்து வைத்திருக்க இன்னும் ஒரு வீடியோவைப் பாருங்கள்.
@@ -3638,7 +3638,7 @@ Time to study	படிக்கும் நேரம்
 Suggests a lighter day	இலகுவான நாளைப் பரிந்துரைக்கிறார்
 Wants to study with you	உங்களுடன் படிக்க விரும்புகிறார்
 Week until	இந்தத் தேதி வரையிலான வாரம்:
-Made on your phone by Dinacharya: Focus Launcher	Dinacharya: Focus Launcher மூலம் உங்கள் ஃபோனில் உருவாக்கப்பட்டது
+Made on your phone by Dinacharya Minimalist Launcher	Dinacharya Minimalist Launcher மூலம் உங்கள் ஃபோனில் உருவாக்கப்பட்டது
 Could not make the PDF.	PDF உருவாக்க முடியவில்லை.
 studying now	இப்போது படிக்கிறார்கள்
 The room is open now	அறை இப்போது திறந்துள்ளது

@@ -82,7 +82,7 @@ final class AccountStore implements DeviceAuth.Kv {
 
     void forget() {
         p.edit().putString("method", "").putString("email", "").putString("name", "").putString("sub", "")
-                .putString("refresh", "").putString("access", "").putString("expiry", "0")
+                .putString("noDrive", "").putString("found", "").putString("refresh", "").putString("access", "").putString("expiry", "0")
                 .putString("lastOk", "0").putString("lastSize", "0").putString("error", "").apply();
     }
 
@@ -150,6 +150,24 @@ final class AccountStore implements DeviceAuth.Kv {
 
     void failed(String why) {
         put("error", why == null ? "Backup failed" : why);
+    }
+
+    /** Whether Google Drive was allowed at the sign-in. Without it there is an account and no backup. */
+    boolean drive() {
+        return !"1".equals(s("noDrive"));
+    }
+
+    void setDrive(boolean on) {
+        put("noDrive", on ? "" : "1");
+    }
+
+    /** The day ("2026-12-28") of a backup that was found at the sign-in and about which the person has not decided yet, or "". */
+    String found() {
+        return s("found");
+    }
+
+    void setFound(String day) {
+        put("found", day);
     }
 
     /** Remembers that the "restore your backup?" question was answered for this account. */
