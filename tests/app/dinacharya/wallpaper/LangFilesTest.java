@@ -97,16 +97,24 @@ public class LangFilesTest {
             "Set your day wallpaper",
             // build 24: slot goals with to-dos, the Free and Pro limits, the one video offer and the Free and Pro screen
             "Free and Pro",
-            "Watch 3 short videos and everything in Pro is open for 24 hours. Nothing is charged. When the day is up, what you set up with it goes back to the free version.",
-            "Watch 3 short videos",
-            "Watch 2 more videos to open everything in Pro for a day.",
-            "Watch one more video to open everything in Pro for a day.",
-            "1 more video",
-            "Watch 2 more videos: everything in Pro free for a day",
-            "Watch 1 more video: everything in Pro free for a day",
-            "Watch 3 videos: everything in Pro free for a day",
-            "2 more videos",
-            "2 of 3 videos watched today",
+            "Study groups are part of Pro, which also removes the ads.",
+            "Strict pauses are part of Pro, which also removes the ads.\n\nOr watch 2 short videos to open this one feature free for a day.",
+            "Watch 2 short videos to open this one feature free for a day.",
+            "Watch 2 videos: open it for a day",
+            "Watch 1 more video: open it for a day",
+            "One feature at a time, up to 3 a week. Only videos you watch to the end count. When the day is up, it closes again and what you set up with it goes back to the free version.",
+            "Try one feature free for a day",
+            "Pick one, then watch 2 short videos",
+            "Pick one, watch 2 short videos, and it is open for 24 hours. You can do this 3 times a week. Nothing is charged. When the day is up, what you set up with it goes back to the free version.",
+            "Which one do you want to open?",
+            "Watch one more video to open it for a day.\n\nOr stop here: the videos you watched today stay counted.",
+            "Video 1 of 2 watched",
+            "1 of 2 videos watched today. One more opens it for a day.",
+            "Strict pauses: open until tomorrow 4:30 PM.\nYou can open one feature at a time.",
+            "The Summit theme: open until tomorrow 4:30 PM.",
+            "You have opened 3 features this week. You can open the next one from Tue 6:00 PM.",
+            "Monthly or once, or 2 videos for one feature",
+            "Ad",
             "Everything in Pro: open until tomorrow 4:30 PM.",
             "Pauses: more than 1 app",
             "Locks: more than 1 app in a lock",
@@ -193,6 +201,7 @@ public class LangFilesTest {
             "Your monthly plan is active. It renews every month until you cancel it in Google Play.",
             "Free with small ads. Dinacharya Pro, monthly or for life, removes the ads and unlocks the extras.",
             "Strict pauses is part of Pro, which also removes the ads.",
+            "Study groups are part of Pro, which also removes the ads.",
             "Strict pauses is open now. To finish, you also need: Pause rules for more than 2 apps. It has its own video, or it is part of Pro, which also removes the ads.",
             "You have watched a lot of videos today. Try again tomorrow, or get Pro: it opens everything and removes the ads.",
             "If you buy lifetime, cancel the monthly plan in Google Play so it does not renew.",
@@ -409,6 +418,14 @@ public class LangFilesTest {
         while (lm.find()) if (!lm.group(1).equals("en")) offered.add(lm.group(1));
         ok("files: the picker offers " + offered, offered.equals(new HashSet<>(Arrays.asList(CODES))));
 
+        // every feature that videos can open, as the list names it and as the line about the running pass does
+        List<String> features = new ArrayList<>();
+        for (int it = DayPass.FIRST; it <= DayPass.LAST; it++) {
+            if (!DayPass.byVideo(it)) continue;
+            features.add(DayPass.title(it));
+            features.add(DayPass.shortName(it) + ": open until tomorrow 4:30 PM.");
+        }
+
         for (String code : CODES) {
             curCode = code;
             File f = new File(DIR, code + ".tsv");
@@ -436,7 +453,9 @@ public class LangFilesTest {
             Translator t = load(code);
             ok(code + ": 'Save' is translated", !t.translate("Save").equals("Save") && !t.translate("Save").isEmpty());
             int shown = 0;
-            for (String s : SAMPLES) {
+            List<String> all = new ArrayList<>(Arrays.asList(SAMPLES));
+            all.addAll(features);
+            for (String s : all) {
                 String out = t.translate(s);
                 List<String> left = leftover(out);
                 if (!left.isEmpty() || (out.equals(s) && !SAME_OK.contains(s))) {
@@ -444,7 +463,7 @@ public class LangFilesTest {
                     if (++shown > 5) break;
                 }
             }
-            if (shown == 0) ok(code + ": " + SAMPLES.length + " sentences come out with no English left", true);
+            if (shown == 0) ok(code + ": " + all.size() + " sentences come out with no English left", true);
             // build 87: a shared routine and a shared invite keep their code and link whole when the message is turned into the language
             Routine shareSample = Routine.sample();
             shareSample.name = "Weekdays";

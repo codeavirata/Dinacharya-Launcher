@@ -10,7 +10,7 @@
         (Monetize > Products > Subscriptions) with one auto-renewing base plan billed every month (Rs 49). It must match exactly.
 
         admob_app_id / admob_banner_id (Home) / admob_banner_insights_id / admob_banner_performance_id / admob_rewarded_id: these are the REAL ids from the AdMob account of
-        Code Avirata (app "Dinacharya: Focus Launcher", three Banner units, one per page, and three Rewarded units). They show real ads that pay.
+        Code Avirata (app "Dinacharya: Focus Launcher", three Banner units, one per page, two Native units, three Rewarded units and one Interstitial). They show real ads that pay.
         NEVER tap real ads on your own phone or let testers do it: that is invalid traffic and can get the AdMob
         account banned. To see ads safely on a phone, add it under AdMob > Settings > Test devices, or swap in
         Google's test ids: app ca-app-pub-3940256099942544~3347511713, banner ca-app-pub-3940256099942544/9214589741,
@@ -34,6 +34,11 @@
     <string name="admob_rewarded_id" translatable="false">ca-app-pub-2119750772553263/3101380363</string>
     <string name="admob_rewarded_id_2" translatable="false">ca-app-pub-2119750772553263/5672924579</string>
     <string name="admob_rewarded_id_3" translatable="false">ca-app-pub-2119750772553263/3046761230</string>
+    <!-- Native ads (format "Native", drawn as a card of the app) for Insights and the Groups tab, and a banner of its own for the Groups tab.
+         Empty: the page shows a banner instead, from its own unit or, for Groups, from the one of Home. -->
+    <string name="admob_native_insights_id" translatable="false">ca-app-pub-2119750772553263/6478452741</string>
+    <string name="admob_native_groups_id" translatable="false">ca-app-pub-2119750772553263/3852289402</string>
+    <string name="admob_banner_groups_id" translatable="false"></string>
     <!-- The one ad of the free version after Monk mode ("After Monk mode", format Interstitial). Empty: no such ad. -->
     <string name="admob_interstitial_id" translatable="false">ca-app-pub-2119750772553263/3356834496</string>
     <bool name="ads_enabled">true</bool>

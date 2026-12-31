@@ -3,13 +3,15 @@ package app.dinacharya.wallpaper;
 import java.time.ZoneId;
 
 /**
- * The video pass: watching three short videos opens everything in Pro for 24 hours, and then it all closes again. These are only the
- * rules (which items there are, whether a pass is running, how long is left); the phone keeps the record in {@link Pro}.
+ * The video pass: watching two short videos opens the one thing in Pro the person asked for, for 24 hours, and then it closes again. One
+ * is open at a time, and at most {@link #WEEK} in a week ({@link VideoProgress}). Study groups and an app without ads come only with Pro
+ * itself. These are only the rules (which items there are, whether a pass is running, how long is left); the phone keeps the record in
+ * {@link Pro}.
  *
  * An item is one single thing Pro adds: the saved days of the report, the week view, the deeper analysis (slot analysis, habits, phone use in
  * slots), pauses for more apps, strict pauses, daily limits, playful pauses, a second lock, more apps in a lock, strict locks, extra
- * routines, goals, or one colour look. The pass opens all of them at once; the rule classes ({@link FocusRules}, {@link LockRules}) still
- * ask for one item at a time, so each feature can be gated on its own.
+ * routines, goals, or one colour look. The rule classes ({@link FocusRules}, {@link LockRules}) ask for one item at a time, so each
+ * feature is gated on its own. A pass of an earlier version may still hold all of them until its day is up.
  *
  * A pass is the items it opens (a mask), the moment it started and the moment it ends. It only counts while "now" is inside that
  * window, and a window longer than a day is refused (so a record changed by hand does not open anything for good). An item that is
@@ -28,12 +30,15 @@ public final class DayPass {
             LOOK_SUNSET = 12, LOOK_OCEAN = 13, LOOK_GRAPHITE = 14,
             ANALYSIS = 15,
             DAY_SKY = 16, DAY_SCENIC = 17,
-            THEME_SUMMIT = 18, THEME_TWILIGHT = 19, THEME_SUNRISE = 20, THEME_COLOURS = 21;
-    public static final int FIRST = REPORT_DAYS, LAST = THEME_COLOURS;
+            THEME_SUMMIT = 18, THEME_TWILIGHT = 19, THEME_SUNRISE = 20, THEME_COLOURS = 21,
+            GROUPS = 22;
+    public static final int FIRST = REPORT_DAYS, LAST = GROUPS;
     /** How many videos earn a pass. */
-    public static final int VIDEOS = 3;
+    public static final int VIDEOS = 2;
+    /** How many things can be opened with videos in any seven days. */
+    public static final int WEEK = 3;
     /** The groups of items, as the Pro screen lists them. */
-    public static final int AREA_REPORTS = 0, AREA_PAUSES = 1, AREA_LOCKS = 2, AREA_ROUTINES = 3, AREA_GOALS = 4, AREA_LOOKS = 5;
+    public static final int AREA_REPORTS = 0, AREA_PAUSES = 1, AREA_LOCKS = 2, AREA_ROUTINES = 3, AREA_GOALS = 4, AREA_LOOKS = 5, AREA_GROUPS = 6;
     /** How long a pass lasts: one day. */
     public static final long LENGTH_MS = 24L * 3600000L;
     /** The longest a pass can last: the same day (a longer window in the record is not trusted). */
@@ -44,6 +49,14 @@ public final class DayPass {
     public static final int FREE = 0;
     /** What everybody has, without Pro and without a pass: Disciple mode and Monk mode (strict locks). */
     public static final int ALWAYS = 1 << LOCK_STRICT;
+
+    /** What videos can open, one at a time: everything but study groups (Pro only) and what everybody has anyway. */
+    public static final int BY_VIDEO = ALL & ~ALWAYS & ~(1 << GROUPS);
+
+    /** True when two videos can open {@code item} for a day. */
+    public static boolean byVideo(int item) {
+        return has(BY_VIDEO, item);
+    }
 
     private static String apps(int n) {
         return n + (n == 1 ? " app" : " apps");
@@ -77,6 +90,7 @@ public final class DayPass {
             "the Twilight theme",
             "the Sunrise theme",
             "every colour for your theme",
+            "study groups",
     };
     private static final String[] TITLE = {
             "",
@@ -101,13 +115,14 @@ public final class DayPass {
             "Looks: Twilight theme",
             "Looks: Sunrise theme",
             "Looks: every colour for your theme",
+            "Study groups: friends, rooms, ranking and challenges",
     };
     private static final String[] SHORT = {
             "", "Saved days", "Week view", "More paused apps", "Strict pauses", "Daily limits", "Playful pauses",
             "More locks", "More locked apps", "Strict locks", "Routines", "Goals", "Sunset look", "Ocean look", "Graphite look",
-            "Deeper analysis", "Day sky background", "Scenic background", "Summit theme", "Twilight theme", "Sunrise theme", "Theme colours",
+            "Deeper analysis", "Day sky background", "Scenic background", "Summit theme", "Twilight theme", "Sunrise theme", "Theme colours", "Study groups",
     };
-    private static final String[] AREA_NAME = {"Insights", "Pauses", "Locks", "Routines", "Goals", "Looks"};
+    private static final String[] AREA_NAME = {"Insights", "Pauses", "Locks", "Routines", "Goals", "Looks", "Study groups"};
 
     private DayPass() {
     }
@@ -140,6 +155,7 @@ public final class DayPass {
         if (item == ROUTINES) return AREA_ROUTINES;
         if (item == GOALS) return AREA_GOALS;
         if (item == ANALYSIS) return AREA_REPORTS;
+        if (item == GROUPS) return AREA_GROUPS;
         return AREA_LOOKS;
     }
 

@@ -63,6 +63,13 @@ final class DayLine extends LinearLayout {
         invalidate();
     }
 
+    /** The hours and the line of now are placed by the blocks, so they move with them while a slot opens or closes. */
+    @Override
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {
+        super.onLayout(changed, l, t, r, b);
+        invalidate();
+    }
+
     @Override
     public void onVisibilityAggregated(boolean seen) {
         super.onVisibilityAggregated(seen);
@@ -81,6 +88,8 @@ final class DayLine extends LinearLayout {
         for (int i = 0; i < slots.size() && i < blocks.size(); i++) {
             Routine.Slot s = slots.get(i);
             if (minute < s.start || minute > s.end || s.end <= s.start) continue;
+            // where one slot ends and the next begins, the minute is of the one that begins: the settings of the first may be open between them
+            if (minute == s.end && i + 1 < slots.size() && i + 1 < blocks.size() && slots.get(i + 1).start == minute) continue;
             View b = blocks.get(i);
             float top = 0;
             for (View v = b; v != null && v != this; v = v.getParent() instanceof View ? (View) v.getParent() : null) top += v.getTop();

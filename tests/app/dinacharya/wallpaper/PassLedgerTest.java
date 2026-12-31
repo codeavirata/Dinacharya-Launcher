@@ -45,7 +45,7 @@ public class PassLedgerTest {
         // ---------- the three-video pass opens everything, for one day
         PassLedger g = new PassLedger();
         int allOpened = g.add(DayPass.ALL, DayPass.LENGTH_MS, t, "all");
-        ok("all: the pass opens every item", allOpened == DayPass.ALL && g.open(t + 1) == DayPass.ALL && DayPass.count(g.open(t + 1)) == 21);
+        ok("all: the pass opens every item", allOpened == DayPass.ALL && g.open(t + 1) == DayPass.ALL && DayPass.count(g.open(t + 1)) == 22);
         ok("all: including the deeper analysis", DayPass.has(g.open(t + 1), DayPass.ANALYSIS) && DayPass.has(g.open(t + 1), DayPass.GOALS));
         ok("all: for a day, then everything shuts at once", g.open(t + DAY - 1) == DayPass.ALL && g.open(t + DAY) == DayPass.FREE
                 && g.nextEnd(t + 1) == t + DAY);
@@ -66,7 +66,7 @@ public class PassLedgerTest {
         // ---------- bad input opens nothing
         PassLedger b = new PassLedger();
         ok("refused: no items, items that do not exist, no time, more than three days",
-                b.add(0, DAY, t, "") == 0 && b.add(1, DAY, t, "") == 0 && b.add(1 << 22, DAY, t, "") == 0
+                b.add(0, DAY, t, "") == 0 && b.add(1, DAY, t, "") == 0 && b.add(1 << 23, DAY, t, "") == 0
                         && b.add(bit(DayPass.GOALS), 0, t, "") == 0 && b.add(bit(DayPass.GOALS), -5, t, "") == 0
                         && b.add(bit(DayPass.GOALS), DayPass.MAX_MS + 1, t, "") == 0 && b.size() == 0 && b.open(t) == 0);
         ok("refused: a pass cannot be given before it starts or after it ended (by hand)", PassLedger.parse("DINAPASSES1\n" + bit(DayPass.GOALS) + "\t" + (t + DAY) + "\t" + (t + 2 * DAY) + "\t")
@@ -114,19 +114,37 @@ public class PassLedgerTest {
         ok("words: everything is everything in Pro", DayPass.maskName(DayPass.ALL).equals("everything in Pro"));
         ok("words: one app is not 'apps'", DayPass.name(DayPass.PAUSE_APPS).equals("pauses for more than 1 app")
                 && DayPass.name(DayPass.LOCK_APPS).equals("more than 3 apps in a lock"));
-        ok("videos: three earn the pass", VideoProgress.NEED == 3 && DayPass.VIDEOS == 3);
+        ok("videos: two earn the pass", VideoProgress.NEED == 2 && DayPass.VIDEOS == 2);
         ok("videos: none counted at first, then one more each time", VideoProgress.counted("2026-10-26", 0, "2026-10-26") == 0
-                && VideoProgress.after(0) == 1 && VideoProgress.after(1) == 2 && !VideoProgress.earned(2) && VideoProgress.earned(VideoProgress.after(2)));
-        ok("videos: they count for the day they were watched", VideoProgress.counted("2026-10-26", 2, "2026-10-26") == 2
-                && VideoProgress.counted("2026-10-25", 2, "2026-10-26") == 0 && VideoProgress.counted(null, 2, "2026-10-26") == 0
-                && VideoProgress.counted("", 2, "2026-10-26") == 0);
-        ok("videos: a record by hand cannot hold three or more or less than none", VideoProgress.counted("d", 9, "d") == 2 && VideoProgress.counted("d", -4, "d") == 0);
-        ok("videos: what is left", VideoProgress.remaining(0) == 3 && VideoProgress.remaining(1) == 2 && VideoProgress.remaining(2) == 1
-                && VideoProgress.remaining(7) == 1 && VideoProgress.remaining(-1) == 3);
-        ok("videos: the button says how many are left", VideoProgress.buttonText(0).startsWith("Watch 3 videos")
-                && VideoProgress.buttonText(1).startsWith("Watch 2 more videos") && VideoProgress.buttonText(2).startsWith("Watch 1 more video:"));
-        ok("videos: the progress line", VideoProgress.progressText(0).isEmpty() && VideoProgress.progressText(1).equals("1 of 3 videos watched today")
-                && VideoProgress.progressText(2).equals("2 of 3 videos watched today"));
+                && VideoProgress.after(0) == 1 && !VideoProgress.earned(1) && VideoProgress.earned(VideoProgress.after(1)));
+        ok("videos: they count for the day they were watched", VideoProgress.counted("2026-10-26", 1, "2026-10-26") == 1
+                && VideoProgress.counted("2026-10-25", 1, "2026-10-26") == 0 && VideoProgress.counted(null, 1, "2026-10-26") == 0
+                && VideoProgress.counted("", 1, "2026-10-26") == 0);
+        ok("videos: a record by hand, or of the time when three were needed, cannot hold two or more or less than none",
+                VideoProgress.counted("d", 9, "d") == 1 && VideoProgress.counted("d", 2, "d") == 1 && VideoProgress.counted("d", -4, "d") == 0);
+        ok("videos: what is left", VideoProgress.remaining(0) == 2 && VideoProgress.remaining(1) == 1
+                && VideoProgress.remaining(7) == 1 && VideoProgress.remaining(-1) == 2);
+        ok("videos: the button says how many are left", VideoProgress.buttonText(0).equals("Watch 2 videos: open it for a day")
+                && VideoProgress.buttonText(1).equals("Watch 1 more video: open it for a day"));
+        ok("videos: the progress line", VideoProgress.progressText(0).isEmpty() && VideoProgress.progressText(1).equals("1 of 2 videos watched today"));
+
+        // ---- one thing at a time, three in a week, and what stays with Pro
+        long oneDay = 24L * 3600000L, w0 = 1700000000000L;
+        String rec = VideoProgress.opened("", w0);
+        ok("week: after one or two there is room", VideoProgress.nextAt("", w0) == 0 && VideoProgress.nextAt(rec, w0 + 1) == 0
+                && VideoProgress.nextAt(VideoProgress.opened(rec, w0 + oneDay), w0 + oneDay) == 0);
+        rec = VideoProgress.opened(VideoProgress.opened(rec, w0 + 2 * oneDay), w0 + 4 * oneDay);
+        ok("week: the fourth waits until the first is a week old", VideoProgress.nextAt(rec, w0 + 5 * oneDay) == w0 + 7 * oneDay
+                && VideoProgress.nextAt(rec, w0 + 7 * oneDay - 1) == w0 + 7 * oneDay && VideoProgress.nextAt(rec, w0 + 7 * oneDay) == 0);
+        rec = VideoProgress.opened(rec, w0 + 7 * oneDay);
+        ok("week: then the next waits for the second, and old times leave the record", VideoProgress.nextAt(rec, w0 + 7 * oneDay) == w0 + 9 * oneDay
+                && rec.split(",").length == 3);
+        ok("week: a clock that was wrong does not close it for good, a broken record counts for nothing",
+                VideoProgress.nextAt(VideoProgress.opened(VideoProgress.opened(VideoProgress.opened("", w0 + 400 * oneDay), w0 + 401 * oneDay), w0 + 402 * oneDay), w0) == 0
+                        && VideoProgress.nextAt("x,,9e9,-", w0) == 0 && VideoProgress.nextAt(null, w0) == 0);
+        ok("videos never open study groups, nor what is free anyway", !DayPass.byVideo(DayPass.GROUPS) && !DayPass.byVideo(DayPass.LOCK_STRICT)
+                && !DayPass.byVideo(DayPass.NONE) && DayPass.byVideo(DayPass.GOALS) && DayPass.byVideo(DayPass.THEME_COLOURS)
+                && DayPass.count(DayPass.BY_VIDEO) == DayPass.LAST - 2);
 
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
         if (fails > 0) System.exit(1);

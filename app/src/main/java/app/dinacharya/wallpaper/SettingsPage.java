@@ -1273,7 +1273,7 @@ final class SettingsPage extends Page {
                 "Language", () -> LanguageDialog.show(a, Ui.dialogTheme()));
         no = topic(card, parts, no, "Free and Pro",
                 "Free keeps the home screen, alarms, to-dos, today's report, one paused app and one locked app, with a small ad on some dashboard screens. Pro removes the ads and opens goals, every saved day, more pauses and locks, extra routines and all themes. "
-                        + "When it is offered, you can try Pro first: watch a few short videos and everything in Pro opens for a day. Set it up: the Pro card at the top of Settings.",
+                        + "When it is offered, you can try a Pro feature first: watch two short videos and it opens for a day. Study groups come only with Pro. Set it up: the Pro card at the top of Settings.",
                 "Pro", a::openPro);
         no = topic(card, parts, no, "Permissions and problem report",
                 "Alarms, the wallpaper and locks need a few permissions: notifications, exact alarms, the alarm screen over the lock screen, Usage access and Display over other apps. The checklist shows what is missing. "

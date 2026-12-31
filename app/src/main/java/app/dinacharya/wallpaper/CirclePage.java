@@ -11,7 +11,9 @@ import java.util.List;
 
 /** The Groups tab: a person's own study first (it needs no account), then the study groups: the sign-in, the groups this person is in, and the ways to make or join one. */
 final class CirclePage extends Page {
-    private LinearLayout study, box, plan;
+    private LinearLayout study, box, weekBox, plan;
+    /** Between the week and the tools, for those without Pro; none while study time runs. */
+    private AdSlot adSlot;
     private TextView note, clock;
     private View person, search;
     private boolean busy, every;
@@ -56,21 +58,30 @@ final class CirclePage extends Page {
         study = Kit.column(a);
         body.addView(study, Ui.wide(a, 0));
         box = Kit.column(a);
+        weekBox = Kit.column(a);
         plan = Kit.column(a);
         body.addView(box, Ui.wide(a, 0));
         note = Ui.label(a, "", 14, Ui.MUTED, false);
         note.setPaddingRelative(a.dp(4), 0, 0, 0);
         body.addView(note, Ui.wide(a, 12));
+        body.addView(weekBox, Ui.wide(a, 0));
+        adSlot = new AdSlot(a, AdSlot.FLOW, R.string.admob_banner_groups_id, R.string.admob_native_groups_id);
+        body.addView(adSlot, Ui.wide(a, 0));
         body.addView(plan, Ui.wide(a, 0));
     }
 
     @Override
     void refresh() {
         if (!built()) return;
-        if (busy || !CircleStore.signedIn(a)) own();
+        open = CircleStore.pro(a);
+        if (busy || !open || !CircleStore.signedIn(a)) own();
         if (busy) return;
+        if (!open) {
+            locked();
+            return;
+        }
         if (!CircleStore.signedIn(a)) {
-            if (box.getChildCount() == 0 || box.getTag() != null) welcome();
+            if (box.getChildCount() == 0 || !"welcome".equals(box.getTag())) welcome();
             return;
         }
         show();
@@ -84,6 +95,7 @@ final class CirclePage extends Page {
     /** Today in large figures against the daily goal, and a play button for each subject. All of it works without an account and without a network. */
     private void own() {
         study.removeAllViews();
+        weekBox.removeAllViews();
         plan.removeAllViews();
         StudyData d = StudyStore.load(a);
         long t = StudyStore.today(), now = System.currentTimeMillis();
@@ -134,8 +146,8 @@ final class CirclePage extends Page {
         }
         int n = 0;
         for (String s : names) if (n++ < 4) subject(c, d, s, t);
-        if (names.isEmpty()) play(c, Glyph.PLUS, CircleKit.strong(Looks.STUDY), Lang.tr("Add your first subject"), "", () -> StudyActivity.open(a, StudyActivity.TIMER));
-        else play(c, Glyph.PLUS, 0, Lang.tr("Another subject or a set time"), "", () -> StudyActivity.open(a, StudyActivity.TIMER));
+        if (names.isEmpty()) play(c, Glyph.PLUS, Ui.BTN, Ui.BTN_INK, Lang.tr("Add your first subject"), "", () -> StudyActivity.open(a, StudyActivity.TIMER));
+        else play(c, Glyph.PLUS, 0, 0, Lang.tr("Another subject or a set time"), "", () -> StudyActivity.open(a, StudyActivity.TIMER));
         clock.removeCallbacks(tick);
         if (d.running != null && !d.paused()) clock.postDelayed(tick, 1000);
 
@@ -144,7 +156,8 @@ final class CirclePage extends Page {
         int[] v = new int[7];
         for (int i = 0; i <= day; i++) v[i] = StudyCount.mine(d, t - day + i, t - day + i) / 60;
         int week = StudyCount.mine(d, t - day, t) / 60;
-        c = CircleKit.card(a, plan, 14);
+        adSlot.hold(d.running != null);
+        c = CircleKit.card(a, weekBox, 14);
         c.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(12));
         c.addView(CircleKit.head(a, "This week", CircleKit.own(a, Lang.tr(CircleRules.span(week)), 15, Ui.INK, true)), Ui.wide(a, 0));
         c.addView(new CircleDraw.Days(a, v, d.dayGoal, day, CircleKit.days()), Ui.wide(a, 12));
@@ -160,7 +173,7 @@ final class CirclePage extends Page {
         CircleKit.section(a, plan, "Your preparation", null, 26);
         LinearLayout l = CircleKit.list(a, plan, 8);
         tool(l, Glyph.CHECKLIST, Looks.EXERCISE, "Syllabus", p[1] == 0 ? Lang.tr("Add your topics") : Lang.tr(p[0] + " of " + p[1] + " topics done"), p[1] == 0 ? null : value(p[0] * 100 / p[1] + "%"), StudyActivity.SYLLABUS);
-        tool(l, Glyph.SWAP, Looks.OWN, "Revision", Lang.tr(due == 0 ? "Nothing for today" : "Waiting for you today"), due == 0 ? null : CircleKit.tag(a, StudyStore.topics(due), Looks.OWN), StudyActivity.REVISE);
+        tool(l, Glyph.SWAP, Looks.OWN, "Revision", Lang.tr(due == 0 ? "Nothing for today" : "Waiting for you today"), due == 0 ? null : CircleKit.tag(a, StudyStore.topics(due), Looks.STUDY), StudyActivity.REVISE);
         tool(l, Glyph.CHART, Looks.STUDY, "Mock tests", tests.isEmpty() ? Lang.tr("Add your marks") : Lang.tr("Latest score"), tests.isEmpty() ? null : value(tests.get(tests.size() - 1).percent() + "%"), StudyActivity.TESTS);
         tool(l, Glyph.CALENDAR, Looks.MEAL, "Exam countdown", e == null ? Lang.tr("Add your exam") : e.name, e == null ? null : value(Lang.tr(left == 0 ? "Today" : left == 1 ? "Tomorrow" : left + " days")), StudyActivity.EXAMS);
     }
@@ -169,21 +182,23 @@ final class CirclePage extends Page {
     private void subject(LinearLayout into, StudyData d, String s, long day) {
         boolean on = d.running != null && d.running.equalsIgnoreCase(s);
         int type = CircleKit.subject(d, s);
-        play(into, on && !d.paused() ? Glyph.LAMP : Glyph.GO, CircleKit.strong(type), s, HallKit.clock(StudyCount.mine(d, day, s)), () -> {
+        boolean runs = on && !d.paused();
+        int full = CircleKit.strong(type);   // filled while its time runs; a quiet tint of the same colour while it waits
+        play(into, runs ? Glyph.LAMP : Glyph.GO, runs ? full : CircleKit.ground(type), !runs ? CircleKit.ink(type) : android.graphics.Color.luminance(full) > 0.4f ? 0xFF16181D : 0xFFFFFFFF, s, HallKit.clock(StudyCount.mine(d, day, s)), () -> {
             if (on) StudyActivity.open(a, StudyActivity.TIMER);
             else StudyActivity.start(a, s);
         });
     }
 
-    /** {@code color} 0: a quiet ground, for what is not a subject. */
-    private void play(LinearLayout into, int glyph, int color, String name, String time, Runnable then) {
+    /** {@code color} 0: the quiet ground of every icon, for what is not a subject. */
+    private void play(LinearLayout into, int glyph, int color, int ink, String name, String time, Runnable then) {
         LinearLayout r = Kit.line(a);
         r.setMinimumHeight(a.dp(58));
         r.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
-        Glyph g = new Glyph(a, glyph, color == 0 ? Ui.INK : android.graphics.Color.luminance(color) > 0.4f ? 0xFF16181D : 0xFFFFFFFF);
-        int in = a.dp(10);
+        Glyph g = new Glyph(a, glyph, color == 0 ? CircleKit.accentOn(CircleKit.calm()) : ink);
+        int in = a.dp(11);
         g.setPadding(in, in, in, in);
-        g.setBackground(Ui.box(a, color == 0 ? Ui.TONAL : color, 0, 20));
+        g.setBackground(Ui.box(a, color == 0 ? CircleKit.calm() : color, 0, 20));
         r.addView(g, new LinearLayout.LayoutParams(a.dp(40), a.dp(40)));
         TextView n = CircleKit.own(a, name, 16, Ui.INK, false);
         n.setMaxLines(2);
@@ -206,15 +221,49 @@ final class CirclePage extends Page {
 
     /** One tool: its icon, its name, what it says now and the one number that matters. {@code line} is in the person's language already. */
     private void tool(LinearLayout into, int glyph, int type, String name, String line, View end, String page) {
-        LinearLayout r = CircleKit.tap(a, into, CircleKit.icon(a, glyph, type), Lang.tr(name), line, end == null ? Kit.chevron(a) : end, () -> StudyActivity.open(a, page));
+        LinearLayout r = CircleKit.tap(a, into, CircleKit.icon(a, glyph, type), Lang.tr(name), line, end == null ? Kit.chevron(a) : CircleKit.more(a, end), () -> StudyActivity.open(a, page));
         TextView t = (TextView) ((LinearLayout) r.getChildAt(1)).getChildAt(1);
         t.setMaxLines(2);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
     }
 
-    /** Nothing here depends on Pro or on ads until a button is tapped, so their news changes nothing. */
+    /** Study groups came with Pro, or went with it. */
     @Override
     void monetizationChanged() {
+        if (!built()) return;
+        if (open != CircleStore.pro(a)) refresh();
+        else adSlot.refresh();
+    }
+
+    /** Whether the groups were open when the page was last drawn. */
+    private boolean open;
+
+    /** Without Pro: what a group is, and that it is part of Pro. A member can still sign out or delete the account here. */
+    private void locked() {
+        box.removeAllViews();
+        box.setTag("locked");
+        search.setVisibility(View.GONE);
+        person.setVisibility(CircleStore.signedIn(a) ? View.VISIBLE : View.GONE);
+        note.setText("");
+        LinearLayout t = Kit.line(a);
+        t.addView(Ui.proPill(a), new LinearLayout.LayoutParams(-2, -2));
+        CircleKit.section(a, box, "Your groups", t, 26);
+        LinearLayout c = CircleKit.empty(a, box, Glyph.LAMP, Looks.MEAL, "Study with others", "See whose lamp is lit, and who studied longest today. Study groups are part of Pro; your own study stays free.", 8);
+        c.addView(CircleKit.answer(a, true, -1, "See Pro", v -> unlock(this::refresh)), Ui.wide(a, 20));
+        if (CircleStore.signedIn(a)) {
+            TextView still = Ui.label(a, "You are still a member of your groups. They open again with Pro.", 13, Ui.MUTED, false);
+            still.setGravity(android.view.Gravity.CENTER);
+            c.addView(still, Ui.wide(a, 14));
+        }
+    }
+
+    @Override
+    void destroy() {
+        if (adSlot != null) adSlot.release();
+    }
+
+    private void unlock(Runnable then) {
+        a.requirePro(DayPass.GROUPS, "Study groups", then);
     }
 
     @Override
@@ -225,7 +274,7 @@ final class CirclePage extends Page {
     /** One short card: what a group is, the sign-in, and what the others see. The name comes from the Google account and can be changed later. */
     private void welcome() {
         box.removeAllViews();
-        box.setTag(null);
+        box.setTag("welcome");
         person.setVisibility(View.GONE);
         search.setVisibility(View.GONE);
         note.setText("");
@@ -233,7 +282,7 @@ final class CirclePage extends Page {
         LinearLayout c = CircleKit.empty(a, box, Glyph.LAMP, Looks.MEAL, "Study with others", "See whose lamp is lit, and who studied longest today.", 8);
         AccountStore acc = new AccountStore(a);
         String first = acc.firstName();
-        c.addView(Kit.answer(a, true, -1, first.isEmpty() ? "Continue with Google" : Lang.tr("Continue as") + " " + first, v -> {
+        c.addView(CircleKit.answer(a, true, -1, first.isEmpty() ? "Continue with Google" : Lang.tr("Continue as") + " " + first, v -> {
             if (!first.isEmpty()) signIn(first);
             else CircleKit.type(a, "Your name in groups", null, "Name", "", 24, false, "Continue", this::signIn);
         }), Ui.wide(a, 20));
@@ -304,7 +353,7 @@ final class CirclePage extends Page {
         CircleKit.section(a, box, "Your groups", Kit.link(a, "Find a group", v -> HallActivity.open(a, HallActivity.FIND, null)), 14);
         if (mine.isEmpty() && CircleStore.known(a)) {
             LinearLayout c = CircleKit.empty(a, box, Glyph.LAMP, Looks.MEAL, "You are not in a group yet", "Find one for your exam, make your own, or type the code a friend sent you.", 2);
-            c.addView(Kit.answer(a, true, Glyph.SEARCH, "Find a group", v -> HallActivity.open(a, HallActivity.FIND, null)), Ui.wide(a, 20));
+            c.addView(CircleKit.answer(a, true, Glyph.SEARCH, "Find a group", v -> HallActivity.open(a, HallActivity.FIND, null)), Ui.wide(a, 20));
         }
         for (int i = 0; i < mine.size(); i++) box.addView(circle(mine.get(i)), Ui.wide(a, i == 0 ? 2 : 8));
         LinearLayout l = CircleKit.list(a, box, 8);
@@ -312,28 +361,21 @@ final class CirclePage extends Page {
         forYou(mine);
     }
 
-    /** One group: its name, my place today, and how many of its lamps are lit. */
+    /** One group: its name, how many study there now, my place today, and its places in one line. */
     private View circle(CircleClient.Circle c) {
         LinearLayout card = Kit.card(a);
-        card.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14));
-        LinearLayout h = Kit.line(a);
-        TextView n = CircleKit.own(a, c.name, 16, Ui.INK, true);
-        n.setMaxLines(2);
-        n.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        h.addView(n, Kit.grow());
-        h.addView(CircleKit.own(a, status(c), 14, Ui.TEAL_DARK, true), Kit.start(a, -2, -2, 8));
-        card.addView(h, Ui.wide(a, 0));
-        LinearLayout r = Kit.line(a);
+        card.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(16));
         boolean fresh = CircleStore.fresh(a);
         StudyData d = StudyStore.load(a);
         boolean me = d.running != null && !d.paused() && c.shareLive;
         int live = fresh ? Math.min(c.of, c.studying + (me ? 1 : 0)) : me ? 1 : 0;
-        r.addView(new HallKit.Lamps(a, live, c.of));
-        TextView s = CircleKit.own(a, fresh || me ? Lang.tr(live + " of " + c.of + " studying") : Lang.tr(CircleClient.members(c.members)), 13, Ui.MUTED, false);
-        s.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
-        r.addView(s, CircleKit.after(a, 10));
-        card.addView(r, Ui.wide(a, 10));
-        if (c.mentor && c.need > 0) card.addView(CircleKit.own(a, Lang.tr(c.need == 1 ? "1 person needs you today" : c.need + " people need you today"), 14, Ui.AMBER, true), Ui.wide(a, 8));
+        LinearLayout s = Kit.line(a);
+        s.addView(CircleKit.light(a, live > 0 ? HallKit.glow() : CircleKit.edge()));
+        s.addView(CircleKit.own(a, fresh || me ? Lang.tr(live + " of " + c.of + " studying") : Lang.tr(CircleClient.members(c.members)), 13, Ui.MUTED, false), CircleKit.after(a, 7));
+        boolean placed = !c.mentor && !c.paused && c.shareHours && c.place > 0 && c.day > 0;
+        CircleKit.group(a, card, c.name, s, placed || c.mentor ? CircleKit.tag(a, status(c), placed && c.place == 1 ? Looks.MEAL : Looks.STUDY) : CircleKit.quiet(a, status(c)));
+        card.addView(new HallKit.Lamps(a, live, c.of), Ui.wide(a, 14));
+        if (c.mentor && c.need > 0) card.addView(CircleKit.own(a, Lang.tr(c.need == 1 ? "1 person needs you today" : c.need + " people need you today"), 14, Ui.AMBER, true), Ui.wide(a, 10));
         card.setBackground(Ui.pressable(a, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
         card.setOnClickListener(v -> open(c.id));
         return card;
@@ -420,6 +462,13 @@ final class CirclePage extends Page {
     void offer(final String code) {
         if (code.isEmpty()) return;
         waiting = code;
+        if (!CircleStore.pro(a)) {
+            unlock(() -> {
+                refresh();
+                offer(code);
+            });
+            return;
+        }
         if (!CircleStore.signedIn(a)) {
             a.toastText("Sign in first. Then you can join.");
             return;
@@ -442,7 +491,7 @@ final class CirclePage extends Page {
         acts.add(() -> CircleKit.type(a, "Your name in groups", null, "Name", CircleStore.name(a), 24, false, "Save", name -> CircleStore.ask(a, api -> api.call("name", "name", name), r -> {
             if (r.ok) {
                 CircleStore.setName(a, r.str("name"));
-                show();
+                refresh();
             } else problem(r);
         })));
         names.add("How study groups work");

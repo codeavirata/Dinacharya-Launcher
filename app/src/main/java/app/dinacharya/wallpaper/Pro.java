@@ -314,21 +314,16 @@ final class Pro {
         }
     }
 
-    /** True when videos may be watched for a pass now: Pro is not owned and something in Pro is still closed. */
+    /** True when no pass of videos is in the way of a new one: Pro is not owned and none is running (one thing is open at a time). */
     boolean canStartPass() {
         try {
-            return !owned() && ledger().free(DayPass.ALL, now()) != 0;
+            return !owned() && ledger().open(now()) == DayPass.FREE;
         } catch (RuntimeException e) {
             return false;
         }
     }
 
-    /** Opens everything in Pro for a day, starting now (the reward for three videos). Returns the items it opened: 0 when nothing happened. */
-    int grantDay() {
-        return grant(DayPass.ALL, DayPass.LENGTH_MS);
-    }
-
-    /** Opens one {@code item} for a day, starting now, and nothing else. Returns false if it is open already. */
+    /** Opens one {@code item} for a day, starting now (the reward for the videos), and nothing else. Returns false if it is open already. */
     boolean grantPass(int item) {
         return DayPass.valid(item) && grantPass(DayPass.bit(item), DayPass.LENGTH_MS);
     }

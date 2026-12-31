@@ -90,10 +90,10 @@ public class CompareActivity extends LangActivity {
                 body.addView(small("Everything in this list is open for you, and there are no ads."), Ui.wide(this, 14));
             } else {
                 LinearLayout card = Kit.card(this);
-                card.addView(Ui.label(this, "Try Pro free for a day", 17, Ui.INK, true), Ui.wide(this, 0));
-                card.addView(small("Watch " + VideoProgress.NEED + " short videos and everything in Pro is open for 24 hours. Nothing is charged. "
+                card.addView(Ui.label(this, "Try one feature free for a day", 17, Ui.INK, true), Ui.wide(this, 0));
+                card.addView(small("Pick one, watch " + VideoProgress.NEED + " short videos, and it is open for 24 hours. You can do this " + DayPass.WEEK + " times a week. Nothing is charged. "
                         + "When the day is up, what you set up with it goes back to the free version."), Ui.wide(this, 4));
-                ProPrompt.addOffer(this, card, 12, this::render);
+                ProPrompt.addOffer(this, DayPass.BY_VIDEO, card, 12, this::render);
                 body.addView(card, Ui.wide(this, 14));
                 foot.addView(Kit.answer(this, true, -1, "See Pro", v -> ProPrompt.open(this)), Ui.wide(this, 0));
             }

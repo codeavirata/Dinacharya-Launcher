@@ -222,7 +222,7 @@ public class PlanScreenTest {
         ok("one pass opens the deeper analysis too", DayPass.has(DayPass.ALL, DayPass.ANALYSIS) && DayPass.has(DayPass.ALL, DayPass.GOALS)
                 && DayPass.has(DayPass.ALL, DayPass.REPORT_DAYS) && DayPass.has(DayPass.ALL, DayPass.REPORT_WEEK));
         ok("free opens nothing", DayPass.FREE == 0 && !DayPass.has(DayPass.FREE, DayPass.ANALYSIS));
-        ok("a pass lasts one day", DayPass.LENGTH_MS == 24L * 3600000L && DayPass.VIDEOS == 3 && VideoProgress.NEED == 3);
+        ok("a pass lasts one day", DayPass.LENGTH_MS == 24L * 3600000L && DayPass.VIDEOS == 2 && VideoProgress.NEED == 2 && DayPass.WEEK == 3);
 
         System.out.println(fails == 0 ? "ALL PASS" : fails + " FAILS");
         if (fails > 0) System.exit(1);

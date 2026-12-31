@@ -89,7 +89,7 @@ final class StrongMode {
     static void ensure(Context context) {
         final Context c = context.getApplicationContext();
         try {
-            if (state(c) == GuardRules.ON || zenWants(c) || StudyLock.wants(c)) {
+            if (state(c) == GuardRules.ON || zenWants(c) || StudyLock.wants(c) || strictWants(c)) {
                 if (running()) return;   // already looking at the screen: nothing to start
                 Intent i = new Intent(c, GuardService.class);
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
@@ -112,6 +112,18 @@ final class StrongMode {
         } catch (RuntimeException e) {
             return false;
         }
+    }
+
+    /** True when a slot of today is in Disciple mode, which lets no app open, and the watcher has what it needs. */
+    static boolean strictWants(Context c) {
+        return StudyLock.may(c) && Strict.today(c);
+    }
+
+    /** A slot was put in Disciple or Monk mode: asks for what is missing, unless the person just said "Not now". */
+    static void offerForSlot(Activity a) {
+        if (StudyLock.may(a)) return;
+        long last = Store.prefs(a).getLong(PREF_DECLINED, 0);
+        if (last == 0 || System.currentTimeMillis() - last >= GuardRules.OFFER_AGAIN_MS) askBoth(a);
     }
 
     /** Zen Space began or was found running: start the watcher (or keep it) for it. */
@@ -139,7 +151,7 @@ final class StrongMode {
     static void restartSoon(Context context) {
         final Context c = context.getApplicationContext();
         try {
-            if (state(c) != GuardRules.ON && !StudyLock.wants(c)) return;
+            if (state(c) != GuardRules.ON && !StudyLock.wants(c) && !strictWants(c)) return;
             AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return;
             PendingIntent pi = PendingIntent.getForegroundService(c, RESTART_CODE, new Intent(c, GuardService.class),

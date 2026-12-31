@@ -31,7 +31,7 @@ and a Google Drive backup come with it.
   core: the home screen, alarms, a to-do list for every slot, **today's report** (with a PDF), one pause rule for one app and one lock on one app.
   **Dinacharya Pro**, Rs 49 a month or Rs 499 once for life (both set in Play Console), removes the ads and unlocks **goals** (a goal for a slot of your
   routine, with its own to-dos), every saved day, the weekly view and the deeper analysis, any number of pauses and locks, locked groups, strict locks,
-  extra routines and colour themes. Anyone can open all of it for a day, free, by watching **three short videos**; when the day is over it closes again.
+  extra routines and colour themes. Anyone can open one feature for a day, free, by watching **two short videos** (three times a week); study groups come only with Pro.
   The **Free and Pro** screen (the last page of the tour, and a button on the Pro screen) shows the two side by side. See "Dinacharya Pro and ads" and "Earn from the app".
 
 The **dashboard** has five tabs at the bottom: **Home** (now and next, today's goals, a preview of the home screen),
@@ -964,8 +964,10 @@ real put-together sentences (the video buttons, reports, the Pro page) come out 
 
 **Free:** the home screen, the tour, one routine with every slot feature, alarms, bedtime flow, a **to-do list for every slot** (also repeating
 to-dos), **today's report** (score, phone use by hour and app, suggestions, and a PDF of it), backup and restore, the default Teal colours,
-a short pause for **one app** and one lock on **one app**. The free version shows one small banner ad at the bottom of the dashboard's
-**Home** and **Insights** tabs and of the report screen. There are never ads on the home screen, the all-apps list,
+a short pause for **one app** and one lock on **one app**. The free version shows one ad at a time on the
+**Home**, **Insights** and **Groups** tabs and on the report screen (see "Where the ads are"), and one short full-screen ad between "Well done" and the result after a run of Monk mode or a
+study session of 45 minutes or more (only after a tap on "See my result", never when none is ready, at most one in 45 minutes after study; the rule is
+`AdLayers.afterStudy`, tested). There are never ads on the home screen, the all-apps list,
 an alarm, the pause and lock screens or in a PDF.
 
 **Pro (through Google Play: Rs 49 a month, or Rs 499 once for life, as set in Play Console):** removes the ads, and adds
@@ -980,17 +982,24 @@ an alarm, the pause and lock screens or in a PDF.
 If someone had a second routine, goals, several paused or locked apps or a colour before, they keep them: nothing already made is taken away or
 deleted. What Free cannot use is kept and works again with Pro (the pause and lock rows say "needs Pro").
 
-**Try everything in Pro for a day, for three short videos.** Anyone who has not bought Pro can choose to watch **3 rewarded videos** (Google AdMob). The
-**third** opens **everything in Pro for 24 hours**: there is one offer, with one button, and no choosing of items. Each video watched to the end
-counts at once, so stopping after one or two keeps them for the rest of that day (a message between videos says how many are left and offers
-**Stop here**); the next morning the count starts again. A video that cannot be found never costs the ones already counted. The offer is made in
-the "Part of Pro" message that appears wherever a Pro item is tapped (under the Days and Week tabs and the analysis in Insights, in goals, and in the pause and lock sections
-of the home settings), on the **Pro screen** ("Try Pro free for a day") and on the last page of the tour. While the day runs, the Pro screen says
-"Everything in Pro: open until ..." and the offer is not shown again; when it is over, it is offered again. At most 12 videos a day are offered
-(`AdLayers.DAILY_CAP`). The rule classes take a mask with one bit per item (`DayPass.has(mask, item)`; the pass opens all 17 items: saved
-days, week view, deeper analysis, pauses for more apps, strict pauses, daily limits, playful pauses, more locks, more apps in a lock, strict
-locks, routines, goals, the three colour looks and the two backgrounds, Day sky and Scenic), so each feature is still gated on its own. Having Pro (the purchase) opens all of them for good.
-The offer disappears when Pro is bought or ads are off in the build (`ads_enabled`). Counting is in `VideoProgress.java` and the passes are kept in `PassLedger.java` (both tested).
+**Open one Pro feature for a day, for two short videos.** Anyone who has not bought Pro can choose to watch **2 rewarded videos** (Google AdMob).
+The second opens **the one feature that was asked for, for 24 hours**, and nothing else. **One feature is open at a time, and three can be opened in any
+seven days** (`DayPass.VIDEOS`, `DayPass.WEEK`). **Study groups and an app without ads come only with Pro**, never with videos (`DayPass.BY_VIDEO`).
+Each video watched to the end counts at once and stays counted for the rest of that day; a video that cannot be found never costs the ones already
+counted. The offer is made in the "Part of Pro" message wherever a Pro feature is tapped, under the locked parts of Insights and the pause and lock
+settings, and on the **Pro screen** and **Compare Free and Pro** ("Try one feature free for a day", which opens a list to pick from). When something is
+open already, or the three of the week are used, the same places say until when. At most 12 videos a day (`AdLayers.DAILY_CAP`). The rule classes take
+a mask with one bit per item (`DayPass.has(mask, item)`), so each feature is gated on its own; Pro (the purchase) opens all of them. Someone who had
+opened everything with the older three-video offer keeps it until that day is over. The offer disappears when Pro is bought or ads are off in the build
+(`ads_enabled`). Counting is in `VideoProgress.java` and the passes are kept in `PassLedger.java` (both tested).
+
+**Where the ads are** (`AdSlot.java`, `NativeAdCard.java`; free version only, one on a screen at a time). Home: a banner after "what comes next".
+Insights: a native ad between the day and its slots, and one at the end of the Analytics and Reports tabs. Groups: one between "This week" and "Your
+preparation", never while study time runs. The full report: a low banner at the foot. An ad in the flow of a page is asked for only when its place comes
+near the view, is as wide as the page with a height Google picks, rests while it is out of sight, and closes without a word when there is none. Native ads
+have units of their own (`admob_native_insights_id`, `admob_native_groups_id`, format **Native advanced** in AdMob); when one is empty, or has no ad to give, the
+page shows a banner.
+There are no ads on the launcher itself, the study timer, alarms, pause and lock screens, and no app open ad: a launcher comes to the front all day.
 
 **Ad layers (more earnings from the same video, without more videos).** `VideoPass` asks for the video from up to three AdMob
 **Rewarded** ad units in turn, **the best paying first** (`admob_rewarded_id`, then `_2`, then `_3`; set a high eCPM floor on
@@ -1034,8 +1043,8 @@ message says so otherwise, and **Settings > Copy problem report** shows the last
   Reports, Goals, Pauses, Locks, Routines and looks). A group shows what Free gives and what Pro adds, with a tick or a "Pro" mark on each line. The lines come
   from one table (`PlanTable.java`, tested), the same limits the app enforces, so the screen cannot say something the app does not do. Anyone who
   has Pro sees "You have Pro"; anyone else sees the free-day offer and **See Pro plans**.
-- Ads: the banner shows a status line ("Loading an ad…", or "No ad right now (code N)") instead of an empty gap,
-  retries every 45 seconds up to 6 times, and **Settings > Copy problem report** includes the ad and consent
+- Ads: when there is no ad, its place closes without a word and is tried again after a minute, then after longer waits, only while it
+  is near the view. **Settings > Copy problem report** includes the ad and consent
   status. A banner also sits at the bottom of the report screen (free only). Ads need a network connection and, where
   the law asks, the consent form answered; with the test IDs in `monetization.xml` Google serves test ads.
 - The app checks Google Play for the purchase each time it starts. If Google Play cannot be reached,

@@ -73,7 +73,9 @@ public final class GuardLoop {
                                  long now, ZoneId zone, GuardRules.Tracker tracker, Env env) {
         String f = front == null ? "" : front;
         String cover = coverPkg == null ? "" : coverPkg;
-        boolean worth = GuardRules.worthWatching(cfg);
+        LockRules.Slot slot = env.lockSlot();
+        boolean disciple = LockRules.disciple(slot, open, now) != null;
+        boolean worth = GuardRules.worthWatching(cfg) || disciple;
         if (lastFront == null || !f.equals(lastFront)) {
             lastFront = f;
             frontSince = now;
@@ -98,7 +100,6 @@ public final class GuardLoop {
 
         int kind = entered ? env.slotKind() : -1;
         long used = entered && GuardRules.needsUsage(cfg, f, open) ? env.usedToday(f) : 0;
-        LockRules.Slot slot = GuardRules.anyDuring(cfg) ? env.lockSlot() : LockRules.Slot.NONE;
         GuardRules.Verdict v = GuardRules.decide(cfg, f, entered, open, kind, used, now, zone, tracker, slot);
         if (v.type == GuardRules.NONE) return new Out(false, f, v, drop, GuardRules.pollMs(true, true, false, steady));
         pending = f;
