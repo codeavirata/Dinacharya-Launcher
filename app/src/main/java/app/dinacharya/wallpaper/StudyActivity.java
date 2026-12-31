@@ -90,6 +90,7 @@ public final class StudyActivity extends Activity {
                 : page.equals(TIME) ? "Study time" : page.equals(ADD) ? "Add topics" : "Study";
         View more = page.equals(SUBJECT) ? Kit.action(this, Glyph.MORE, "More", v -> subjectMenu()) : page.equals(TIMER) ? Kit.action(this, Glyph.CHART, "Study time", v -> open(this, TIME)) : null;
         f = Kit.frame(this, title, this::back, more);
+        CircleKit.dock(f);
         if (page.equals(SUBJECT)) CircleKit.asTyped(f.title);
         box = f.body;
         Insets.pad(f.root);
@@ -219,7 +220,7 @@ public final class StudyActivity extends Activity {
     /** The one main answer of a page, always in reach at its foot. */
     private void foot(int glyph, String label, Runnable act) {
         f.foot.setVisibility(View.VISIBLE);
-        f.foot.addView(Kit.answer(this, true, glyph, label, v -> act.run()), Ui.wide(this, 0));
+        f.foot.addView(CircleKit.answer(this, true, glyph, label, v -> act.run()), Ui.wide(this, 0));
     }
 
     private void empty(int glyph, int type, String title, String line) {
@@ -250,13 +251,13 @@ public final class StudyActivity extends Activity {
         LinearLayout c = Kit.line(this);
         c.setGravity(Gravity.CENTER);
         c.setMinimumHeight(Ui.dp(this, 48));
-        int up = Ui.dp(this, 2);
-        c.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(this, on ? CircleKit.ground(type) : Ui.SURFACE, on ? CircleKit.strong(type) : CircleDraw.faint(), 22, Ui.RIPPLE), 0, up, 0, up));
-        c.setPadding(Ui.dp(this, 14), up, Ui.dp(this, 16), up);
+        int up = Ui.dp(this, 4);
+        c.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(this, on ? CircleKit.ground(type) : Ui.SURFACE, on ? CircleKit.strong(type) : CircleKit.edge(), CircleKit.chipR(), Ui.RIPPLE), 0, up, 0, up));
+        c.setPadding(Ui.dp(this, 12), up, Ui.dp(this, 14), up);
         View dot = new View(this);
-        dot.setBackground(Ui.box(this, CircleKit.strong(type), 0, 5));
+        dot.setBackground(Ui.box(this, on ? CircleKit.ink(type) : CircleKit.strong(type), 0, 5));   // seen on its own colour too
         c.addView(dot, new LinearLayout.LayoutParams(Ui.dp(this, 10), Ui.dp(this, 10)));
-        TextView t = CircleKit.own(this, name, 15, on ? CircleKit.ink(type) : Ui.INK, true);
+        TextView t = CircleKit.own(this, name, 14, on ? CircleKit.ink(type) : Ui.INK, true);
         t.setMaxLines(1);
         t.setMaxWidth(Ui.dp(this, 240));
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -279,7 +280,7 @@ public final class StudyActivity extends Activity {
             chosen = n.equals(chosen) ? "" : n;
             show();
         }));
-        chips.add(CircleKit.typed(this, "+ " + Lang.tr("Add a subject"), false, v -> addSubject(name -> {
+        chips.add(CircleKit.adder(this, Lang.tr("Add a subject"), v -> addSubject(name -> {
             chosen = name;
             show();
         })));
@@ -317,7 +318,7 @@ public final class StudyActivity extends Activity {
         CircleKit.foot(this, box, "Your time is added up by subject. The names of your subjects stay on this phone.");
         ((LinearLayout.LayoutParams) box.getChildAt(box.getChildCount() - 1).getLayoutParams()).topMargin = Ui.dp(this, 20);
         today();
-        foot(Glyph.PLAY, "Start studying", () -> {
+        foot(Glyph.GO, "Start studying", () -> {
             if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
                 requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7);
             StudyStore.start(this, chosen, Math.abs(minutes));
@@ -339,6 +340,7 @@ public final class StudyActivity extends Activity {
         f.bar.setVisibility(on ? View.GONE : View.VISIBLE);
         f.root.setBackground(on ? new android.graphics.drawable.ColorDrawable(NIGHT) : null);
         Insets.bars(this, !on && !Ui.night);
+        ((View) f.root.getTag()).setBackgroundColor(on ? 0x24FFFFFF : Ui.LINE);
         f.foot.setPadding(Ui.dp(this, on ? 20 : 16), Ui.dp(this, 8), Ui.dp(this, on ? 20 : 16), Ui.dp(this, on ? 24 : 12));
         box.setPadding(Ui.dp(this, on ? 20 : 16), Ui.dp(this, on ? 28 : 4), Ui.dp(this, on ? 20 : 16), Ui.dp(this, on ? 16 : 24));
     }
@@ -361,10 +363,10 @@ public final class StudyActivity extends Activity {
     private View wide(int glyph, String label, int fill, int ink, Runnable act) {
         LinearLayout b = Kit.line(this);
         b.setGravity(Gravity.CENTER);
-        b.setMinimumHeight(Ui.dp(this, 60));
-        b.setBackground(Ui.pressable(this, fill, 0, 30, 0x30FFFFFF));
-        if (glyph >= 0) b.addView(new Glyph(this, glyph, ink), new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
-        TextView t = Ui.label(this, label, 16, ink, true);
+        b.setMinimumHeight(Ui.dp(this, 52));
+        b.setBackground(Ui.pressable(this, fill, 0, 26, 0x30FFFFFF));
+        if (glyph >= 0) b.addView(new Glyph(this, glyph, ink), new LinearLayout.LayoutParams(Ui.dp(this, 18), Ui.dp(this, 18)));
+        TextView t = Ui.label(this, label, 15, ink, true);
         t.setGravity(Gravity.CENTER);
         b.addView(t, Kit.start(this, -2, -2, glyph >= 0 ? 8 : 0));
         b.setContentDescription(Lang.tr(label));
@@ -769,7 +771,7 @@ public final class StudyActivity extends Activity {
         c = CircleKit.card(this, box, 12);
         if (by.isEmpty()) c.addView(Ui.label(this, "Nothing yet. Start studying, and your time shows here.", 15, Ui.MUTED, false), Ui.wide(this, 0));
         else bars(c, by);
-        foot(Glyph.PLAY, d.running == null ? "Start studying" : "Open the timer", () -> open(this, TIMER));
+        foot(Glyph.GO, d.running == null ? "Start studying" : "Open the timer", () -> open(this, TIMER));
     }
 
     private void goal() {
@@ -967,11 +969,11 @@ public final class StudyActivity extends Activity {
         Glyph g = new Glyph(this, Glyph.PLUS, Ui.BTN_INK);
         int in = Ui.dp(this, 16);
         g.setPadding(in, in, in, in);
-        g.setBackground(Ui.pressable(this, Ui.BTN, 0, 28, Ui.RIPPLE));
+        g.setBackground(Ui.pressable(this, Ui.BTN, 0, CircleKit.chipR() + 2, Ui.RIPPLE));
         g.setContentDescription(Lang.tr("Add"));
         g.setFocusable(true);
         g.setOnClickListener(v -> go.run());
-        r.addView(g, Kit.start(this, Ui.dp(this, 56), Ui.dp(this, 56), 10));
+        r.addView(g, Kit.start(this, Ui.dp(this, 54), Ui.dp(this, 54), 10));
         f.foot.setVisibility(View.VISIBLE);
         f.foot.addView(r, Ui.wide(this, 0));
     }
@@ -1032,7 +1034,7 @@ public final class StudyActivity extends Activity {
         say.setVisibility(all.isEmpty() ? View.GONE : View.VISIBLE);
         into.removeAllViews();
         into.addView(say, Ui.wide(this, 0));
-        View b = Kit.answer(this, true, Glyph.PLUS, n == 0 ? "Add topics" : n == 1 ? "Add 1 topic" : "Add " + n + " topics", v -> {
+        View b = CircleKit.answer(this, true, Glyph.PLUS, n == 0 ? "Add topics" : n == 1 ? "Add 1 topic" : "Add " + n + " topics", v -> {
             if (add(typed.getText().toString(), false)) {
                 typed.setText("");
                 if (!getIntent().getBooleanExtra("back", false)) openSubject(at, SUBJECT);
