@@ -329,6 +329,7 @@ final class CircleKit {
         if (glyph >= 0) b.addView(new Glyph(c, glyph, ink), new LinearLayout.LayoutParams(Ui.dp(c, 18), Ui.dp(c, 18)));
         TextView t = Ui.label(c, label, 15, ink, true);
         t.setMaxLines(2);
+        t.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);   // two lines of about the same length
         t.setGravity(Gravity.CENTER);
         b.addView(t, Kit.start(c, -2, -2, glyph >= 0 ? 8 : 0));
         return b;
