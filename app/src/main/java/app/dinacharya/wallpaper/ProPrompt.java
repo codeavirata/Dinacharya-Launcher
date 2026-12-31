@@ -4,8 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
-import android.view.Gravity;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -35,7 +33,7 @@ final class ProPrompt {
      */
     static void show(final Activity a, final int item, String what, int dialogTheme, final Runnable unlocked) {
         try {
-            String message = what + " is part of Pro, which also removes the ads.";
+            String message = what + (several(what) ? " are" : " is") + " part of Pro, which also removes the ads.";
             if (DayPass.valid(item) && VideoPass.offered(a) && Pro.get(a).canStartPass()) {
                 choose(a, "Part of Pro", message, dialogTheme, unlocked);
                 return;
@@ -51,9 +49,17 @@ final class ProPrompt {
         }
     }
 
+    /** Whether a feature is named in the plural, for the verb after it. */
+    static boolean several(String what) {
+        for (String s : new String[]{"Study groups", "Strict locks", "Playful pauses", "Pause rules", "Weekly, monthly and custom trends", "Weekday, weekend", "The saved days"}) if (what.startsWith(s)) return true;
+        return what.endsWith(" colours");
+    }
+
     /** The offer: three videos for a day of everything in Pro, with "See Pro" and "Not now" beside it. */
     static void choose(final Activity a, String title, String intro, int dialogTheme, final Runnable unlocked) {
+        final boolean was = Ui.night, dark = Ui.dialogDark(dialogTheme);
         try {
+            if (was != dark) Ui.mode(dark);   // the parts take the colours of the sheet, not those of the screen under it
             final AlertDialog.Builder b = new DBuilder(a, dialogTheme);
             final Context cx = b.getContext();
             final AlertDialog[] dlg = new AlertDialog[1];
@@ -61,37 +67,25 @@ final class ProPrompt {
             box.setOrientation(LinearLayout.VERTICAL);
             int side = Ui.dp(cx, 22);
             box.setPadding(side, Ui.dp(cx, 6), side, 0);
-            TextView msg = new TextView(cx);
-            msg.setText(intro + "\n\nOr watch " + VideoProgress.NEED + " short videos and use everything in Pro free for a day.");
-            msg.setTextSize(15);
+            TextView msg = Ui.label(cx, intro + "\n\nOr watch " + VideoProgress.NEED + " short videos and use everything in Pro free for a day.", 15, Ui.MUTED, false);
             msg.setLineSpacing(Ui.dp(cx, 2), 1f);
             box.addView(msg);
             int counted = VideoPass.counted(cx);
             if (counted > 0) {
-                TextView got = new TextView(cx);
-                got.setText(VideoProgress.progressText(counted));
-                got.setTextSize(13);
-                got.setAlpha(0.75f);
+                TextView got = Ui.label(cx, VideoProgress.progressText(counted), 13, Ui.INK, true);
                 LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
                 gp.topMargin = Ui.dp(cx, 8);
                 box.addView(got, gp);
             }
-            Button o = new Button(cx);
-            o.setAllCaps(false);
-            o.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-            o.setText(VideoProgress.buttonText(counted));
-            o.setOnClickListener(v -> {
+            android.view.View o = CircleKit.answer(cx, false, Glyph.PLAY, VideoProgress.buttonText(counted), v -> {
                 if (dlg[0] != null) dlg[0].dismiss();
                 VideoPass.watch(a, unlocked);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.topMargin = Ui.dp(cx, 10);
+            lp.topMargin = Ui.dp(cx, 16);
             box.addView(o, lp);
-            TextView note = new TextView(cx);
-            note.setText("Only the videos you watch to the end count, and the ones you watched today stay counted if you stop. "
-                    + "When the day is up, everything closes again and what you set up with Pro goes back to the free version.");
-            note.setTextSize(12);
-            note.setAlpha(0.75f);
+            TextView note = Ui.label(cx, "Only the videos you watch to the end count, and the ones you watched today stay counted if you stop. "
+                    + "When the day is up, everything closes again and what you set up with Pro goes back to the free version.", 12, Ui.MUTED, false);
             note.setLineSpacing(Ui.dp(cx, 2), 1f);
             LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             np.topMargin = Ui.dp(cx, 12);
@@ -106,6 +100,8 @@ final class ProPrompt {
             VideoPass.warm(a);   // the first video is fetched while the person reads
         } catch (RuntimeException e) {
             CrashLog.note(a, "pro choice", e);
+        } finally {
+            if (was != dark) Ui.mode(was);
         }
     }
 

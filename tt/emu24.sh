@@ -69,10 +69,9 @@ round() { k=$1; fresh "$L$S"; [ -n "$2" ] && lang $2; sign; stop; tab $G; sleep 
 look 1 1
 begin() { fresh "$L$S"; [ -n "$2" ] && { pro; stop; }; clk 112712002026.00; go StudyActivity --es page timer; sleep 3; tapon "$1" 1; tapon "Start studying" 5; }
 fin() { at 720 912 4; }
-begin "50 minutes"; clk 112712552026.00; sleep 5; shot 1timeup 0; say "top $(top)"; bad "time up, free"
-begin "50 minutes" y; clk 112712552026.00; sleep 3; shot 2timeup_pro 0; bad "time up, pro"
-begin "50 minutes"; adb shell input keyevent 26; sleep 3; clk 112712552026.00; sleep 8; adb shell input keyevent 224; adb shell wm dismiss-keyguard; sleep 4; shot 3screenoff 0; say "after the screen was off: $(top)"; bad "screen off"
-begin "No limit"; clk 112712502026.00; sleep 3; fin; shot 4finish 0; tapon "See my result" 4; adb shell input keyevent 4; sleep 2; shot 5back 0; bad "finish"
-begin "No limit"; clk 112712302026.00; sleep 3; fin; shot 6short 0; bad "30 min"
-adb shell monkey -p $P -s 5 --throttle 150 --pct-syskeys 0 --ignore-security-exceptions 600 2>&1 | tail -2 | sed 's/^/@@NOTE monkey /'; bad "random taps"
+pan() { fresh "$L$S"; [ -n "$2" ] && lang $2; stop; tab $G; sleep 2; up 900; tapon "$3" 4; shot $1 0; bad "panel $1"; }
+look 1 1; pan 1light "" "See Pro"; tapon "Not now" 2; say "after Not now: $(top)"
+look 1 2; pan 2dark "" "See Pro"
+look 0 1; pan 3warm "" "See Pro"
+look 1 1; pan 4hindi hi "Pro देखें"
 exit 0
