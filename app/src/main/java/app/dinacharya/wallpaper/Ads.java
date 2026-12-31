@@ -30,6 +30,8 @@ final class Ads {
     private ConsentInformation consent;
     private boolean started;
     private boolean initializing;
+    /** When {@link #resume} last asked for the state of the consent, 0 for never. */
+    private long asked;
     private volatile boolean ready;
     private Runnable onReady;
     private int retries;
@@ -89,11 +91,20 @@ final class Ads {
         }
     }
 
-    /** Starts the ads library without asking anything: only when an earlier answer allows ads. */
+    /**
+     * Starts the ads library on a screen other than the main one, without showing a form: only when an earlier answer allows ads. When the phone
+     * had closed the app and it came back on that screen, Google's consent library says "no" until it has been asked for its state once, so
+     * that is done first (at most once a minute). Whoever still has to answer sees the form on the main screen, and no ad before that.
+     */
     void resume(Activity a) {
         if (ready || initializing || !wanted(a)) return;
         try {
             if (consent == null) consent = UserMessagingPlatform.getConsentInformation(a);
+            long now = android.os.SystemClock.elapsedRealtime();
+            if (!started && (asked == 0 || now - asked > 60000L)) {
+                asked = now;
+                consent.requestConsentInfoUpdate(a, new ConsentRequestParameters.Builder().build(), () -> begin(a), error -> begin(a));
+            }
             begin(a);
         } catch (RuntimeException e) {
             CrashLog.note(a, "ads resume", e);
