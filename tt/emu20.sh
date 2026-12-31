@@ -37,20 +37,13 @@ clk() { adb shell "date $1"; adb shell am broadcast -a android.intent.action.TIM
 # seek WHAT up|down: scrolls until the slot is on the screen
 seek() { for z in 1 2 3 4 5 6 7 8 9; do dump; q=$(python3 tt/ui.py "$1" 2>/dev/null); y=${q#* }; if [ -n "$q" ] && [ "$y" -gt 330 ] && [ "$y" -lt 1750 ]; then return 0; fi; if [ "$2" = down ]; then adb shell input swipe 540 700 540 1300 500; else adb shell input swipe 540 1500 540 900 500; fi; sleep 1; done; say "not found: $1"; return 1; }
 row() { say "$1: $(grep -oE 'content-desc="[^"]*'"$2"'[^"]*"' u.xml | head -2 | tr '\n' ' ')"; }
-for look in 0 1; do
+rows() { adb logcat -d -v time | grep -E "ActivityTaskManager|ActivityManager|wm_|Relaunch|onConfigurationChanged|Config changes" | grep -iE "relaunch|config|died|kill|MainActivity|Force" | tail -${1:-25} | cut -c1-300 | sed 's/^/@@C /'; adb logcat -d -b events -v time | grep -E "wm_(relaunch|destroy|create|restart|on_create|on_destroy|new_intent)" | tail -14 | cut -c1-260 | sed 's/^/@@C ev /'; }
+for look in 0 1 1 1 2 3 1 1; do k=$((k+1))
   L="<int name=\"look_design\" value=\"$look\" /><int name=\"look_mode\" value=\"1\" /><int name=\"share_usage\" value=\"0\" /><boolean name=\"alarms_worked_once\" value=\"true\" />"
-  fresh y; rt; up; shot ${look}a_list 1
-  seek "Lunch" && tapon "Lunch" 2; shot ${look}b_open 0; dump; count "look $look first"; row "look $look first" Lunch
-  seek "Tea break" && tapon "Tea break" 2; shot ${look}c_second 0; dump; count "look $look second"; row "look $look second" "Tea break"
-  if [ $look = 1 ]; then
-    tapon "5 minutes longer" 1; tapon "5 minutes longer" 1; shot 1d_longer 0; dump; row "after 10 more minutes" "Tea break"; row "next slot" Revision
-    seek "Lunch" down; shot 1e_back 0; dump; count "back at the first slot"; row "first slot now" Lunch; seek "Tea break"
-    seek "Vibrate" && tapon "Vibrate" 2; shot 1f_vibrate 0; seek "Disciple mode" && tapon "Disciple mode" 3; shot 1g_disciple 0; sleep 3; shot 1h_after 0
-    say "saved $(adb shell cat $D/shared_prefs/dinacharya.xml | tr -d '\n' | sed 's/&#10;/\n/g' | grep -i 'tea break' | head -2 | sed 's/&#9;/ /g')"
-    adb shell input keyevent 3; sleep 3; clk 112715552026.00; sleep 5; adb shell input keyevent 3; sleep 4; shot 1i_home 0; say "top $(top)"
-    adb shell am start -n com.google.android.deskclock/com.android.deskclock.DeskClock >/dev/null 2>&1; sleep 8; say "clock app in Disciple slot: $(top)"; shot 1j_clock 0
-    adb shell am start -a android.intent.action.DIAL >/dev/null 2>&1; sleep 5; say "phone in Disciple slot: $(top)"; adb shell input keyevent 3; sleep 2; clk 112710462026.00
-  fi
-  bad "look $look"
+  fresh y; rt; up; adb logcat -b all -c
+  seek "Lunch" && tapon "Lunch" 2; dump; n=$(grep -c 'content-desc="Lunch[^"]*details shown' u.xml); say "try $k look $look: Lunch open $n"
+  [ "$n" = 0 ] && { shot fail$k 0; rows; }
+  sleep 6; dump; n=$(grep -c 'content-desc="Lunch[^"]*details shown' u.xml); say "try $k look $look: still open after 6 s $n"; adb logcat -d -b events | grep -cE "wm_relaunch.*MainActivity" | sed 's/^/@@NOTE relaunches /'
+  bad "try $k"
 done
 exit 0
