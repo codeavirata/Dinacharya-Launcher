@@ -15,7 +15,7 @@ xml() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/$/\&#10;/' tt/$1.txt | tr -d '\n'; }
 base="<boolean name=\"setup_done\" value=\"true\" /><boolean name=\"tour_done\" value=\"true\" /><boolean name=\"fluid_default_applied\" value=\"true\" /><boolean name=\"look_kept\" value=\"true\" /><string name=\"routine\">$(xml u)</string><string name=\"launcher\">$(xml n)</string>"
 pro() { put pro '<boolean name="pro" value="true" /><boolean name="proLife" value="true" />'; }
 go() { r=$(adb shell am start -W -n $P/$C.$1 "${@:2}" 2>&1); echo "$r" | grep -i "error\|exception" | head -3 | sed "s/^/@@NOTE start $1: /"; }
-dump() { rm -f u.xml; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml u.xml >/dev/null 2>&1; }
+dump() { rm -f u.xml; for z in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml 2>&1 | grep -q "dumped" && break; sleep 1; done; adb pull /sdcard/u.xml u.xml >/dev/null 2>&1; }
 top() { adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity|ResumedActivity" | grep -o "[a-z.]*/[A-Za-z.$]*" | head -1; }
 allow() { adb shell appops set $P GET_USAGE_STATS allow; adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell appops set $P SCHEDULE_EXACT_ALARM allow 2>/dev/null; adb shell appops set $P USE_FULL_SCREEN_INTENT allow 2>/dev/null; adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null; }
 adb logcat -b all -c
@@ -30,7 +30,7 @@ up() { adb shell input swipe 540 1600 540 700 400; sleep 1.5; }
 down() { adb shell input swipe 540 700 540 1700 300; sleep 1; }
 tapon() { dump; q=$(python3 tt/ui.py "$1" 2>/dev/null) && adb shell input tap $q || say "no $1"; sleep ${2:-2}; }
 last() { dump; q=$(python3 tt/ui.py "$1" last 2>/dev/null) && adb shell input tap $q || say "no $1"; sleep ${2:-2}; }
-rt() { adb shell am start -n $P/$C.MainActivity >/dev/null 2>&1; sleep 7; adb shell input tap 325 2150; sleep 4; }
+rt() { adb shell am start -n $P/$C.MainActivity >/dev/null 2>&1; sleep 7; for q in 1 2 3 4; do case "$(top)" in $P/*) break;; *) adb shell input keyevent 4; sleep 2;; esac; done; adb shell input tap 325 2150; sleep 4; }
 count() { dump; say "$1: open editors $(grep -o 'Alarm when it starts' u.xml | wc -l), slots shown open $(grep -o 'details shown' u.xml | wc -l)"; }
 clk() { adb shell "date $1"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; }
 for look in 1 0 2 3; do

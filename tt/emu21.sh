@@ -15,7 +15,7 @@ xml() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/$/\&#10;/' tt/$1.txt | tr -d '\n'; }
 base="<boolean name=\"setup_done\" value=\"true\" /><boolean name=\"tour_done\" value=\"true\" /><boolean name=\"fluid_default_applied\" value=\"true\" /><boolean name=\"look_kept\" value=\"true\" /><string name=\"routine\">$(xml u)</string><string name=\"launcher\">$(xml n)</string>"
 pro() { put pro '<boolean name="pro" value="true" /><boolean name="proLife" value="true" />'; }
 go() { r=$(adb shell am start -W -n $P/$C.$1 "${@:2}" 2>&1); echo "$r" | grep -i "error\|exception" | head -3 | sed "s/^/@@NOTE start $1: /"; }
-dump() { rm -f u.xml; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml u.xml >/dev/null 2>&1; }
+dump() { rm -f u.xml; for z in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml 2>&1 | grep -q "dumped" && break; sleep 1; done; adb pull /sdcard/u.xml u.xml >/dev/null 2>&1; }
 top() { adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity|ResumedActivity" | grep -o "[a-z.]*/[A-Za-z.$]*" | head -1; }
 allow() { adb shell appops set $P GET_USAGE_STATS allow; adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell appops set $P SCHEDULE_EXACT_ALARM allow 2>/dev/null; adb shell appops set $P USE_FULL_SCREEN_INTENT allow 2>/dev/null; adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null; }
 adb logcat -b all -c
@@ -35,7 +35,7 @@ CK=com.google.android.deskclock/com.android.deskclock.DeskClock
 S="$S<set name=\"study_lock_apps\"><string>com.google.android.deskclock</string></set>"
 sign() { put circle "<string name=\"session\">$ME</string><string name=\"name\">Asg</string>"; }
 state() { adb shell cat $D/shared_prefs/dinacharya.xml | tr -d '\n' | sed 's/&#10;/\n/g; s/&#9;/ /g' | grep -E '^R ' | head -1; }
-grp() { adb shell am start -n $P/$C.MainActivity --es open circle >/dev/null; sleep ${1:-8}; }
+grp() { adb shell am start -n $P/$C.MainActivity --es open circle >/dev/null; sleep ${1:-8}; for q in 1 2 3 4; do case "$(top)" in $P/*) break;; *) adb shell input keyevent 4; sleep 2;; esac; done; adb shell am start -n $P/$C.MainActivity --es open circle >/dev/null; sleep 5; }
 # without Pro: own study is free, groups are not
 fresh; sign; grp; up; shot 01free_groups 1; say "free top $(top)"
 adb shell am start -n $P/$C.CircleActivity --es circle $CA >/dev/null; sleep 5; say "group page without Pro: $(top)"
@@ -45,7 +45,7 @@ study; tapon "50 min"; tapon "Start studying" 4; shot 02free_timer 0; say "runni
 adb shell input keyevent 4; sleep 2; say "after back $(top)"; adb shell input keyevent 3; sleep 4; say "after home $(top)"; say "running $(state)"
 adb shell am start -n com.android.settings/.Settings >/dev/null 2>&1; sleep 5; say "after settings $(top)"
 adb shell am start -a android.intent.action.VIEW -d content://media/internal/images/media >/dev/null 2>&1; sleep 5; say "after another app $(top)"; say "running $(state)"
-up; tapon "Clock" 6; say "allowed app $(top)"; say "running $(state)"; study; say "back $(top)"
+up; up; tapon "Clock" 6; say "allowed app $(top)"; say "running $(state)"; study; say "back $(top)"
 adb shell am start -a android.intent.action.DIAL >/dev/null 2>&1; sleep 5; say "phone $(top)"; study
 adb shell am start -n $P/$C.ReportActivity >/dev/null 2>&1; sleep 4; say "another screen of the app $(top)"
 tapon "Pause" 3; adb shell input keyevent 3; sleep 4; say "paused, home $(top)"; adb shell am start -n com.android.settings/.Settings >/dev/null 2>&1; sleep 4; say "paused, settings $(top)"; bad leaving
@@ -55,6 +55,6 @@ adb shell input keyevent 26; sleep 4; say "screen off $(state)"; adb shell input
 # with Pro and a group
 fresh y; sign; grp 10; shot 05pro_groups 1; study; tapon "50 min"; tapon "Start studying" 8; shot 06members 0; up; shot 07members_more 0; tapon "Other group" 3; shot 08pick 0; tapon "Guided by Meera" 5; down; shot 09other 0; bad members
 # the hold
-up; up; tapon "Monk hold" 3; shot 10howlong 0; tapon "2 minutes" 3; shot 11sure 0; tapon "START" 6; tapon "Got it" 2; say "held $(top)"; shot 12held 1
+up; up; tapon "Monk hold" 3; shot 10howlong 0; tapon "2 minutes" 3; shot 11sure 0; tapon "Start" 6; tapon "Got it" 2; say "held $(top)"; shot 12held 1
 for i in 1 2; do adb shell input keyevent 4; sleep 1; done; adb shell am start -n $CK >/dev/null 2>&1; sleep 5; say "allowed app during the hold $(top)"; sleep 115; shot 13done 0; say "after the hold $(top) $(state)"; bad hold
 exit 0
