@@ -3,7 +3,7 @@
 Everything here is ready to paste into **Play Console > Grow > Store presence > Main store listing**.
 The same text without the Markdown is in `play-listing-text.txt`. Character limits are Google's.
 
-It is written for these searches: **focus launcher** (the name), **minimalist launcher**, **day planner**, **app blocker**, **focus mode** and
+It is written for these searches: **minimalist launcher** (the name), **day planner**, **app blocker**, **focus mode** and
 **screen time** (the short description), with routine planner, digital detox, study planner, timetable, time management and deep work in the
 long text where they are true. Don't add more repeats: Google treats long lists of search words as spam.
 
@@ -11,7 +11,7 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
 ## App name (max 30)
 
-    Dinacharya: Focus Launcher
+    Dinacharya Minimalist Launcher
 
 ## Short description (max 80)
 
@@ -21,7 +21,7 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
     Dinacharya is a minimalist launcher and daily routine planner in one. It turns your Android home screen into your day planner: what to do now, how long is left and what comes next. It also keeps distracting apps waiting, so you cut screen time and stay productive.
 
-    Most planners sit inside an app you forget to open. This focus launcher puts your plan where you already look, every time you unlock your phone.
+    Most planners sit inside an app you forget to open. This minimalist launcher puts your plan where you already look, every time you unlock your phone.
 
     Minimalist home screen
     • A clean, distraction-free home screen with no icons and no feed
@@ -32,8 +32,8 @@ It describes the app on `theme_change`. Use it with the release that has the the
     Daily routine planner
     • Plan your day in time blocks: study, work, exercise, meals and sleep
     • Use it as a study timetable, a work schedule or a morning routine
-    • Add notes and to-do lists, and drag to reorder
-    • Finish early, take a break or change the plan when the day changes
+    • Add notes and to-do lists
+    • Finish early, take a break or change the plan
     • Separate routines for weekends or a single day (Pro)
 
     Alarms that ask
@@ -53,7 +53,7 @@ It describes the app on `theme_change`. Use it with the release that has the the
     • Exam countdown, syllabus tracker and mock test scores with a chart
     • Revision reminders after 1, 3, 7 and 21 days
 
-    Study groups
+    Study groups (Pro)
     • Make a group with friends, classmates or a coaching batch
     • See who is studying now, and join a study room with timed rounds and breaks
     • A weekly ranking, team goals and challenges
@@ -80,10 +80,10 @@ It describes the app on `theme_change`. Use it with the release that has the the
     English, Hindi, Bengali, Gujarati, Marathi, Tamil, Telugu, Arabic, French, German, Indonesian, Italian, Portuguese, Russian and Spanish.
 
     Free and Pro
-    The home screen, planner, alarms, to-dos and today's report are free, and so are Disciple mode, Monk mode, study tools and one group. There are small ads on some dashboard pages and one short ad after a Monk session, never on the home screen, alarms or lock screens. Pro, monthly or once for life, removes the ads and opens everything marked Pro.
+    The home screen, planner, alarms, to-dos and today's report are free, and so are Disciple mode, Monk mode and study tools. Study groups are part of Pro. There are small ads on some dashboard pages and one short ad after a Monk session or a long study session, never on the home screen, alarms or lock screens. Pro, monthly or once for life, removes the ads and opens everything marked Pro.
 
     Your data
-    Your routine and reports stay on your phone unless you back them up to your own Google Drive or share your score. Study groups, weather and invites are optional and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics to help us improve the app; you can turn them off in Settings. No accessibility service is used. Usage access and "display over other apps" are only for app time and locks.
+    Your routine and reports stay on your phone unless you back them up to your own Google Drive or share your score. Study groups, weather and invites are optional and send only what they need. A few anonymous usage numbers (such as "setup finished") go to Firebase Analytics; you can turn them off in Settings. No accessibility service is used. Usage access and "display over other apps" are only for app time and locks.
 
     You can return to your old home screen at any time.
 

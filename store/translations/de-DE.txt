@@ -1,5 +1,5 @@
 APP NAME
-Dinacharya: Focus Launcher
+Dinacharya Minimalist Launcher
 
 SHORT DESCRIPTION
 Minimalistischer Launcher, Tagesplaner, App-Sperre, Fokusmodus.
@@ -17,8 +17,8 @@ Minimalistischer Startbildschirm
 
 Planer für Ihre Tagesroutine
 • Planen Sie den Tag in Zeitblöcken: Lernen, Arbeit, Sport, Essen und Schlaf
-• Notizen und To-do-Listen hinzufügen, per Ziehen neu ordnen
-• Eigene Routinen für Wochenenden oder einen einzelnen Tag (Pro)
+• Notizen und To-do-Listen hinzufügen
+• Routinen für Wochenenden oder einen Tag (Pro)
 
 Wecker, die nachfragen
 • Zum Start eines Blocks wählen Sie: jetzt starten, später starten, weitermachen oder Plan ändern
@@ -59,7 +59,7 @@ Für wen
 Deutsch, Englisch, Hindi, Französisch, Spanisch und zehn weitere.
 
 Kostenlos und Pro
-Startbildschirm, Planer, Wecker, To-dos und der Bericht von heute sind kostenlos, ebenso Jüngermodus, Mönchsmodus, Lernwerkzeuge und eine Gruppe. Auf einigen Dashboard-Seiten gibt es kleine Anzeigen und nach einer Mönchssitzung eine kurze Werbung, nie auf dem Startbildschirm, bei Weckern oder auf Sperrbildschirmen. Pro, monatlich oder einmalig für immer, entfernt die Werbung und schaltet alles frei, was mit Pro markiert ist.
+Startbildschirm, Planer, Wecker, To-dos und der Bericht von heute sind kostenlos, ebenso Jüngermodus, Mönchsmodus und Lernwerkzeuge. Lerngruppen gehören zu Pro. Auf einigen Dashboard-Seiten gibt es kleine Anzeigen und nach einer Mönchssitzung oder langen Lernsitzung eine kurze Werbung, nie auf dem Startbildschirm, bei Weckern oder auf Sperrbildschirmen. Pro, monatlich oder einmalig für immer, entfernt die Werbung und schaltet alles frei, was mit Pro markiert ist.
 
 Ihre Daten
 Ihre Routine und Berichte bleiben auf Ihrem Handy, außer Sie sichern sie in Ihrem eigenen Google Drive oder teilen Ihren Punktestand. Lerngruppen, Wetter und Einladungen sind optional und senden nur, was nötig ist. Einige anonyme Nutzungszahlen (etwa „Einrichtung abgeschlossen“) gehen an Firebase Analytics, damit wir die App verbessern können; Sie können sie in den Einstellungen abschalten. Der Bedienungshilfen-Dienst wird nicht verwendet. Nutzungszugriff und „Über anderen Apps anzeigen“ dienen nur der App-Zeit und den Sperren.

@@ -1,5 +1,5 @@
 APP NAME
-Dinacharya: Focus Launcher
+Dinacharya Minimalist Launcher
 
 SHORT DESCRIPTION
 Launcher minimalis & perencana harian: blokir aplikasi, fokus, waktu layar.
@@ -60,7 +60,7 @@ Dibuat untuk
 Indonesia, Inggris, Hindi, Bengali, Gujarati, Marathi, Tamil, Telugu, Arab, Prancis, Jerman, Italia, Portugis, Rusia, dan Spanyol.
 
 Gratis dan Pro
-Layar utama, perencana, alarm, tugas, dan laporan hari ini gratis, begitu juga mode murid, mode biksu, alat belajar, dan satu grup. Ada iklan kecil di beberapa halaman dasbor dan satu iklan pendek setelah sesi biksu, tidak pernah di layar utama, alarm, atau layar kunci. Pro, bulanan atau sekali untuk selamanya, menghapus iklan dan membuka semua yang bertanda Pro.
+Layar utama, perencana, alarm, tugas, dan laporan hari ini gratis, begitu juga mode murid, mode biksu, dan alat belajar. Grup belajar adalah bagian dari Pro. Ada iklan kecil di beberapa halaman dasbor dan satu iklan pendek setelah sesi biksu atau sesi belajar yang panjang, tidak pernah di layar utama, alarm, atau layar kunci. Pro, bulanan atau sekali untuk selamanya, menghapus iklan dan membuka semua yang bertanda Pro.
 
 Data Anda
 Rutinitas dan laporan tetap di ponsel, kecuali Anda mencadangkannya ke Google Drive Anda sendiri atau membagikan skor. Grup, cuaca, dan undangan bersifat opsional dan hanya mengirim yang diperlukan. Beberapa angka penggunaan anonim (seperti "penyiapan selesai") dikirim ke Firebase Analytics untuk membantu kami memperbaiki aplikasi; Anda bisa mematikannya di Setelan. Layanan aksesibilitas tidak digunakan. Akses penggunaan dan "tampil di atas aplikasi lain" hanya untuk waktu aplikasi dan kunci.

@@ -1,5 +1,5 @@
 APP NAME
-Dinacharya: Focus Launcher
+Dinacharya Minimalist Launcher
 
 SHORT DESCRIPTION
 Launcher minimalista e agenda do dia: bloqueio de apps, foco e tempo de tela.
@@ -18,7 +18,7 @@ Tela inicial minimalista
 
 Planejador de rotina diária
 • Planeje o dia em blocos de tempo: estudo, trabalho, exercício, refeições e sono
-• Adicione notas e listas de tarefas, e arraste para reordenar
+• Adicione notas e listas de tarefas
 • Rotinas separadas para fins de semana ou um único dia (Pro)
 
 Alarmes que perguntam
@@ -61,7 +61,7 @@ Feito para
 Português, inglês, hindi, bengali, guzerate, marata, tâmil, telugu, árabe, francês, alemão, indonésio, italiano, russo e espanhol.
 
 Grátis e Pro
-A tela inicial, a agenda, os alarmes, as tarefas e o relatório de hoje são grátis, e também os modos discípulo e monge, as ferramentas de estudo e um grupo. Há anúncios pequenos em algumas páginas do painel e um curto após uma sessão de monge, nunca na tela inicial, nos alarmes ou nas telas de bloqueio. O Pro, mensal ou uma vez para sempre, remove os anúncios e abre tudo o que está marcado como Pro.
+A tela inicial, a agenda, os alarmes, as tarefas e o relatório de hoje são grátis, e também os modos discípulo e monge e as ferramentas de estudo. Os grupos de estudo fazem parte do Pro. Há anúncios pequenos em algumas páginas do painel e um curto após uma sessão de monge ou uma longa sessão de estudo, nunca na tela inicial, nos alarmes ou nas telas de bloqueio. O Pro, mensal ou uma vez para sempre, remove os anúncios e abre tudo o que está marcado como Pro.
 
 Seus dados
 Sua rotina e seus relatórios ficam no celular, a não ser que você faça backup no seu próprio Google Drive ou compartilhe sua nota. Grupos, clima e convites são opcionais e enviam só o necessário. Alguns números de uso anônimos (como "configuração concluída") vão para o Firebase Analytics para nos ajudar a melhorar o app; você pode desativá-los nas Configurações. O serviço de acessibilidade não é usado. O acesso ao uso e a "sobreposição a outros apps" servem só para o tempo de apps e os bloqueios.
