@@ -15,6 +15,9 @@ public class AdLayersTest {
         AdLayers a = new AdLayers(Arrays.asList("top", "mid", "any"));
         ok("layers: three units, the best paying first", a.size() == 3 && a.id(0).equals("top") && a.id(2).equals("any") && a.id(3).isEmpty() && a.id(-1).isEmpty());
         ok("layers: all are asked in order when none has failed", Arrays.equals(a.plan(t), new int[]{0, 1, 2}));
+        ok("study: 45 minutes or more, and no full-screen ad in the 45 minutes before", AdLayers.afterStudy(45, 0, t) && AdLayers.afterStudy(200, t - 45 * MIN, t)
+                && !AdLayers.afterStudy(44, 0, t) && !AdLayers.afterStudy(0, 0, t) && !AdLayers.afterStudy(60, t - 44 * MIN, t));
+        ok("study: a time in the future (the clock was changed) does not keep the ad away for ever", AdLayers.afterStudy(60, t + 500 * MIN, t));
         AdLayers b = new AdLayers(Arrays.asList(" top ", "", null, "top", "mid", "  ", "mid"));
         ok("layers: blanks and repeats are dropped (one id used three times is one layer)", b.size() == 2 && b.id(0).equals("top") && b.id(1).equals("mid"));
         ok("layers: no ids at all means no layers and an empty plan", new AdLayers(null).size() == 0 && new AdLayers(null).plan(t).length == 0

@@ -965,7 +965,9 @@ real put-together sentences (the video buttons, reports, the Pro page) come out 
 **Free:** the home screen, the tour, one routine with every slot feature, alarms, bedtime flow, a **to-do list for every slot** (also repeating
 to-dos), **today's report** (score, phone use by hour and app, suggestions, and a PDF of it), backup and restore, the default Teal colours,
 a short pause for **one app** and one lock on **one app**. The free version shows one small banner ad at the bottom of the dashboard's
-**Home** and **Insights** tabs and of the report screen. There are never ads on the home screen, the all-apps list,
+**Home** and **Insights** tabs and of the report screen, and one short full-screen ad between "Well done" and the result after a run of Monk mode or a
+study session of 45 minutes or more (only after a tap on "See my result", never when none is ready, at most one in 45 minutes after study; the rule is
+`AdLayers.afterStudy`, tested). There are never ads on the home screen, the all-apps list,
 an alarm, the pause and lock screens or in a PDF.
 
 **Pro (through Google Play: Rs 49 a month, or Rs 499 once for life, as set in Play Console):** removes the ads, and adds

@@ -44,14 +44,22 @@ public final class StudyActivity extends Activity {
     private EditText typed;
     private String kept = "";
     private boolean asking;
+    /** The minutes and the subject of the session that just ended, while its "Well done" is shown (0: none). */
+    private int ended;
+    private String endedAs = "";
+    private long adAsked;
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
             if (clock == null) return;
             long now = System.currentTimeMillis();
             if (d.over(now)) {
-                done(StudyStore.finish(StudyActivity.this));
+                end();
                 return;
+            }
+            if (d.shown(now) >= (AdLayers.STUDY_MINUTES - 2) * 60000L && now - adAsked > 300000L) {   // a long session: the free version's one ad is made ready
+                adAsked = now;
+                MonkAd.warm(StudyActivity.this);
             }
             clock.setText(HallKit.clock((int) (d.shown(now) / 1000)));
             if (day != null) day.setText(ofDay());
@@ -84,6 +92,8 @@ public final class StudyActivity extends Activity {
             chosen = b.getString("chosen");
             minutes = b.getInt("minutes");
             look = b.getInt("look");
+            ended = b.getInt("ended");
+            endedAs = b.getString("endedAs", "");
             kept = b.getString("typed", "");
         }
         String title = page.equals(EXAMS) ? "Exam countdown" : page.equals(SYLLABUS) ? "Syllabus" : page.equals(SUBJECT) ? at : page.equals(REVISE) ? "Revision" : page.equals(TESTS) ? "Mock tests"
@@ -126,6 +136,8 @@ public final class StudyActivity extends Activity {
         out.putString("chosen", chosen);
         out.putInt("minutes", minutes);
         out.putInt("look", look);
+        out.putInt("ended", ended);
+        out.putString("endedAs", endedAs);
         if (typed != null) out.putString("typed", typed.getText().toString());
     }
 
@@ -189,8 +201,10 @@ public final class StudyActivity extends Activity {
         }
         if (y > 0) f.scroll.post(() -> f.scroll.scrollTo(0, y));
         if (d.over(System.currentTimeMillis())) {
-            StudyStore.finish(this);
+            String of = d.running;
+            int min = StudyStore.finish(this);
             d = StudyStore.load(this);
+            if (isTimer()) well(min, of);
         }
         switch (page) {
             case EXAMS: exams(); break;
@@ -202,7 +216,9 @@ public final class StudyActivity extends Activity {
             case ADD: many(); break;
             default:
                 desk(d.running != null);
-                if (d.running == null) begin();
+                if (d.running != null) ended = 0;
+                if (ended > 0) ended();
+                else if (d.running == null) begin();
                 else timer();
         }
     }
@@ -430,7 +446,7 @@ public final class StudyActivity extends Activity {
         }), Kit.grow());
         LinearLayout.LayoutParams lp = Kit.grow();
         lp.setMarginStart(Ui.dp(this, 10));
-        two.addView(wide(-1, "Finish", SKY, 0xFF00315F, () -> done(StudyStore.finish(this))), lp);
+        two.addView(wide(-1, "Finish", SKY, 0xFF00315F, this::end), lp);
         f.foot.setVisibility(View.VISIBLE);
         f.foot.addView(two, Ui.wide(this, 0));
         tick.run();
@@ -706,10 +722,64 @@ public final class StudyActivity extends Activity {
         }, "study-apps").start();
     }
 
-    private void done(int min) {
-        say(min > 0 ? Lang.tr("Well done") + ". " + Lang.tr(CircleRules.span(min)) : Lang.tr("Less than a minute is not counted."));
+    /** The timer is over: by a tap, or because its time is up. */
+    private void end() {
+        String of = d.running;
+        int min = StudyStore.finish(this);
         chosen = null;
+        if (well(min, of)) {
+            show();
+            return;
+        }
+        say(min > 0 ? Lang.tr("Well done") + ". " + Lang.tr(CircleRules.span(min)) : Lang.tr("Less than a minute is not counted."));
         show();
+    }
+
+    /** After a long session the free version says "Well done" on a page of its own; its button leads to the result, with one short ad between them. */
+    private boolean well(int min, String of) {
+        if (!MonkAd.afterStudy(this, min)) return false;
+        ended = min;
+        endedAs = of == null ? "" : of;
+        return true;
+    }
+
+    private void ended() {
+        LinearLayout c = Kit.column(this);
+        c.setGravity(Gravity.CENTER_HORIZONTAL);
+        c.setPadding(Ui.dp(this, 8), Ui.dp(this, 56), Ui.dp(this, 8), Ui.dp(this, 24));
+        c.addView(CircleKit.icon(this, Glyph.LAMP, Looks.MEAL, 80));
+        TextView t = Ui.display(this, "Well done.", 30, Ui.INK), h = CircleKit.own(this, Lang.tr(CircleRules.span(ended)), 22, Ui.TEAL_DARK, true), s = CircleKit.own(this, endedAs, 16, Ui.MUTED, false);
+        if (Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        t.setGravity(Gravity.CENTER);
+        h.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        s.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        s.setMaxLines(2);
+        s.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        c.addView(t, Ui.wide(this, 24));
+        c.addView(h, Ui.wide(this, 10));
+        if (!endedAs.isEmpty()) c.addView(s, Ui.wide(this, 4));
+        box.addView(c, Ui.wide(this, 0));
+        foot(Glyph.CHART, "See my result", () -> {
+            if (ended == 0) return;   // tapped twice
+            ended = 0;
+            MonkAd.show(this, () -> {
+                if (isFinishing() || isDestroyed()) return;
+                open(this, TIME);
+                show();
+            });
+        });
+        final TextView ad = Ui.label(this, "A short ad comes first. Pro has no ads.", 12, Ui.MUTED, false);
+        ad.setGravity(Gravity.CENTER);
+        f.foot.addView(ad, Ui.wide(this, 8));
+        final Runnable look = new Runnable() {   // said only when there is one
+            @Override
+            public void run() {
+                boolean there = MonkAd.ready(StudyActivity.this);
+                ad.setVisibility(there ? View.VISIBLE : View.INVISIBLE);
+                if (!there && ad.isAttachedToWindow()) ad.postDelayed(this, 300);
+            }
+        };
+        ad.post(look);
     }
 
     private void today() {
