@@ -21,7 +21,8 @@ allow() { adb shell appops set $P GET_USAGE_STATS allow; adb shell appops set $P
 adb logcat -b all -c
 adb install out/circle.apk | tail -1
 adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null 2>&1
-fresh() { adb shell am force-stop $P; adb shell pm clear $P >/dev/null; put dinacharya "$base$L$S"; [ -n "$1" ] && pro; allow; }
+NX=$(adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -v $P | grep -m1 -i launcher | tr -d ' \r'); say "other home $NX"
+fresh() { adb shell cmd package set-home-activity $NX >/dev/null 2>&1; adb shell input keyevent 3; sleep 2; adb shell am force-stop $P; adb shell pm clear $P >/dev/null; sleep 2; say "alive after clearing: $(adb shell pidof $P)"; put dinacharya "$base$L$S"; [ -n "$1" ] && pro; allow; adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null 2>&1; }
 L="<int name=\"look_design\" value=\"1\" /><int name=\"look_mode\" value=\"1\" /><int name=\"share_usage\" value=\"0\" /><boolean name=\"alarms_worked_once\" value=\"true\" />"
 S="<string name=\"study\">$(xml s)</string>"
 open() { adb shell am start -n $P/$C.MainActivity >/dev/null 2>&1; sleep 6; }
