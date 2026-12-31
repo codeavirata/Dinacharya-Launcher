@@ -221,13 +221,32 @@ final class StudyStore {
     }
 
     /** Ends the run and counts its minutes; returns them. */
+    /** The session that ended last, until a screen has said so: its time can also run out while no screen is there to see it. */
+    private static final String LAST = "study_last_run";
+
+    /** The minutes and the subject of a session that ended in the last half hour, once; null when there is none. */
+    static synchronized String[] ended(Context c) {
+        String s = Store.prefs(c).getString(LAST, null);
+        if (s == null) return null;
+        Store.prefs(c).edit().remove(LAST).apply();
+        String[] t = s.split("\t", 3);
+        try {
+            long ago = System.currentTimeMillis() - Long.parseLong(t[1]);
+            return ago < 0 || ago > 30L * 60000L ? null : new String[]{t[0], t[2]};
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     static synchronized int finish(Context c) {
         StudyData d = load(c);
         left(c, 0);
         if (d.running == null) return 0;
         long now = System.currentTimeMillis(), last = d.endsAt() > 0 && d.endsAt() < now ? d.endsAt() : now;   // a run that ended last night counts for last night
         long from = d.since, day = d.runDay >= 0 ? d.runDay : day(last);
+        String of = d.running;
         int min = d.finish(now, day);
+        if (min > 0) Store.prefs(c).edit().putString(LAST, min + "\t" + now + "\t" + of).apply();
         save(c, d);
         tellGroups(c, d);
         if (from > 0) stretch(c, from, last, day);
