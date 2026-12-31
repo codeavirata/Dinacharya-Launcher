@@ -12,7 +12,7 @@ import java.util.Map;
 final class ProfileStore {
     /** The symbols, as the server knows them; the first stands for the letter of the name. */
     static final String[] FACES = {"", "m", "f", "o", "book", "star", "sun", "moon", "fire", "cup", "goal", "lamp"};
-    static final String[] FACE_NAMES = {"Letter", "Male", "Female", "Other", "Book", "Star", "Sun", "Moon", "Flame", "Cup", "Target", "Lamp"};
+    static final String[] FACE_NAMES = {"Letter", "Male", "Female", "Other", "Book", "Star", "Sunshine", "Moon", "Flame", "Cup", "Target", "Lamp"};
     private static final int[] GLYPHS = {-1, Glyph.MAN, Glyph.WOMAN, Glyph.PERSON, Glyph.BOOK, Glyph.STAR, Glyph.SUN, Glyph.MOON, Glyph.FLAME, Glyph.CUP, Glyph.TARGET, Glyph.LAMP};
     static final int TINTS = 6;
 

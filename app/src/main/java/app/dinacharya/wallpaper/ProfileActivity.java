@@ -414,7 +414,7 @@ public final class ProfileActivity extends CircleScreen {
             else g.setStroke(Math.max(1, Ui.dp(this, 1)), CircleKit.edge());
             int in = Ui.dp(this, 8);
             dot.setBackground(new android.graphics.drawable.InsetDrawable(g, in));
-            dot.setContentDescription(Lang.tr("Colour") + " " + (i + 1) + (on ? ", " + Lang.tr("Selected") : ""));
+            dot.setContentDescription(Lang.tr("Colour") + " " + (i + 1));
             dot.setSelected(on);
             dot.setOnClickListener(v -> {
                 tint = tint == k ? -1 : k;
@@ -524,7 +524,7 @@ public final class ProfileActivity extends CircleScreen {
         n.setText(ProfileStore.name(this));
         h.addView(n, Ui.wide(this, 4));
         String e = HallKit.examName(ProfileStore.exam(this));
-        TextView u = CircleKit.own(this, e.isEmpty() ? acc.email() : Lang.tr("Preparing for") + " " + e, 15, Ui.MUTED, false);
+        TextView u = CircleKit.own(this, e.isEmpty() ? acc.email() : Lang.tr("Preparing for") + ": " + e, 15, Ui.MUTED, false);
         u.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         h.addView(u, Ui.wide(this, 2));
         box.addView(h, Ui.wide(this, 4));
@@ -532,7 +532,7 @@ public final class ProfileActivity extends CircleScreen {
         if (!acc.found().isEmpty()) {
             LinearLayout c = CircleKit.card(this, box, 16);
             c.addView(CircleKit.head(this, "A backup was found", null), Ui.wide(this, 0));
-            c.addView(CircleKit.quiet(this, Lang.tr("Made on") + " " + CircleKit.date(acc.found(), "d MMMM yyyy") + ". " + Lang.tr("It has your routine, settings and history.")), Ui.wide(this, 4));
+            c.addView(CircleKit.quiet(this, Lang.tr("Made on") + ": " + CircleKit.date(acc.found(), "d MMMM yyyy") + ". " + Lang.tr("It has your routine, settings and history.")), Ui.wide(this, 4));
             CircleKit.pair(this, c, CircleKit.answer(this, false, -1, "Not now", v -> {
                 acc.setFound("");
                 if (passing) finish();
@@ -553,7 +553,7 @@ public final class ProfileActivity extends CircleScreen {
 
         l = CircleKit.list(this, box, 12);
         final boolean on = acc.signedIn();
-        String said = !on ? "Off, tap to sign in" : !acc.drive() ? "Google Drive is not allowed yet" : acc.lastOk() > 0 ? "On" : "On, the first one comes soon";
+        String said = !on ? "Off, tap to sign in" : !acc.drive() ? "Google Drive is not allowed yet" : acc.lastOk() > 0 ? "On" : Cloud.autoAllowed(this) ? "On, the first one comes soon" : "Tap Back up now to make the first one.";
         CircleKit.tap(this, l, Glyph.CLOUD, Looks.STUDY, "Backup", said, () -> {
             if (!on || !acc.drive()) begin(true);
             else backup("backup");
