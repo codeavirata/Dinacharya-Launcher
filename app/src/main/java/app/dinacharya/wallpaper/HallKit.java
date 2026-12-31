@@ -165,7 +165,7 @@ final class HallKit {
         int in = Ui.dp(a, 3);
         r.setPadding(in, in, in, in);
         float out = Kit.sunrise() ? 25 : 14;
-        r.setBackground(Ui.box(a, CircleDraw.pale(), 0, out));
+        r.setBackground(Ui.box(a, CircleKit.calm(), 0, out));
         for (int i = 0; i < names.length; i++) {
             final int k = i;
             TextView t = CircleKit.own(a, names[i], 14, i == at ? Ui.INK : Ui.MUTED, true);

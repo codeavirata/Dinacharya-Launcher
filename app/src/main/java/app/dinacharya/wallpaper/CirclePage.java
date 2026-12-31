@@ -165,7 +165,7 @@ final class CirclePage extends Page {
         CircleKit.section(a, plan, "Your preparation", null, 26);
         LinearLayout l = CircleKit.list(a, plan, 8);
         tool(l, Glyph.CHECKLIST, Looks.EXERCISE, "Syllabus", p[1] == 0 ? Lang.tr("Add your topics") : Lang.tr(p[0] + " of " + p[1] + " topics done"), p[1] == 0 ? null : value(p[0] * 100 / p[1] + "%"), StudyActivity.SYLLABUS);
-        tool(l, Glyph.SWAP, Looks.OWN, "Revision", Lang.tr(due == 0 ? "Nothing for today" : "Waiting for you today"), due == 0 ? null : CircleKit.tag(a, StudyStore.topics(due), Looks.OWN), StudyActivity.REVISE);
+        tool(l, Glyph.SWAP, Looks.OWN, "Revision", Lang.tr(due == 0 ? "Nothing for today" : "Waiting for you today"), due == 0 ? null : CircleKit.tag(a, StudyStore.topics(due), Looks.STUDY), StudyActivity.REVISE);
         tool(l, Glyph.CHART, Looks.STUDY, "Mock tests", tests.isEmpty() ? Lang.tr("Add your marks") : Lang.tr("Latest score"), tests.isEmpty() ? null : value(tests.get(tests.size() - 1).percent() + "%"), StudyActivity.TESTS);
         tool(l, Glyph.CALENDAR, Looks.MEAL, "Exam countdown", e == null ? Lang.tr("Add your exam") : e.name, e == null ? null : value(Lang.tr(left == 0 ? "Today" : left == 1 ? "Tomorrow" : left + " days")), StudyActivity.EXAMS);
     }

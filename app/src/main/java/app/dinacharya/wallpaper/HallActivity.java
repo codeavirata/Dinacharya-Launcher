@@ -145,7 +145,7 @@ public final class HallActivity extends LangActivity {
     private void find() {
         box.removeAllViews();
         final EditText e = CircleKit.field(this, "Name, exam or city", typed, 40, false);
-        e.setBackground(Ui.box(this, CircleDraw.pale(), 0, 27));
+        CircleKit.finder(e);
         e.setTextSize(16);
         e.setPaddingRelative(Ui.dp(this, 18), 0, Ui.dp(this, 18), 0);
         e.setCompoundDrawablesRelative(sized(Glyph.SEARCH), null, null, null);
@@ -381,9 +381,6 @@ public final class HallActivity extends LangActivity {
     private void create() {
         box.removeAllViews();
         final EditText e = CircleKit.field(this, "Name of the group", name, 40, false);
-        e.setTextSize(17);
-        e.setBackground(Ui.box(this, Ui.SURFACE, Ui.MUTED, 8));
-        e.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
         e.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {
