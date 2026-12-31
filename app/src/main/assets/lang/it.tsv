@@ -58,9 +58,9 @@ No battery limits	Nessuna limitazione della batteria
 Stops the phone from putting the app to sleep. Set Battery to Unrestricted on the app info page.	Impedisce al telefono di sospendere l’app. Imposta la batteria su Senza limitazioni nella pagina info dell’app.
 Allow background activity	Consenti attività in background
 Some phones stop apps unless you allow this in their own settings.	Alcuni telefoni bloccano le app a meno che tu non lo consenta nelle loro impostazioni.
-Find Dinacharya: Focus Launcher and allow auto-start or background activity.	Trova Dinacharya: Focus Launcher e consenti l’avvio automatico o l’attività in background.
+Find Dinacharya Minimalist Launcher and allow auto-start or background activity.	Trova Dinacharya Minimalist Launcher e consenti l’avvio automatico o l’attività in background.
 Open Battery, and choose Unrestricted or Allow background activity.	Apri Batteria e scegli Senza limitazioni o Consenti attività in background.
-Open Settings, Apps, Dinacharya: Focus Launcher, Battery	Apri Impostazioni, App, Dinacharya: Focus Launcher, Batteria
+Open Settings, Apps, Dinacharya Minimalist Launcher, Battery	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Batteria
 Alarms	Allarmi
 Rings when a slot of your day starts	Suona quando inizia uno slot della tua giornata
 Missed alarms	Allarmi persi
@@ -176,10 +176,10 @@ Daily	Ogni giorno
 Weekly	Ogni settimana
 Monthly	Ogni mese
 Let Dinacharya run in the background	Consenti a Dinacharya di funzionare in background
-So alarms are never late, set Dinacharya: Focus Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya: Focus Launcher until you switch its filter to “All apps”.	Perché gli allarmi non siano mai in ritardo, imposta l’uso della batteria di Dinacharya: Focus Launcher su «Senza limitazioni» (su alcuni telefoni si legge «Non ottimizzare» o «Nessuna restrizione»).\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca Batteria (o «Utilizzo batteria app»).\n3. Scegli Senza limitazioni.\n\nL’elenco generale della batteria di Android nasconde Dinacharya: Focus Launcher finché non imposti il filtro su «Tutte le app».
+So alarms are never late, set Dinacharya Minimalist Launcher’s battery use to “Unrestricted” (some phones say “Don’t optimise” or “No restrictions”).\n\n1. Tap “Open app info” below.\n2. Tap Battery (or “App battery usage”).\n3. Choose Unrestricted.\n\nAndroid’s general battery list hides Dinacharya Minimalist Launcher until you switch its filter to “All apps”.	Perché gli allarmi non siano mai in ritardo, imposta l’uso della batteria di Dinacharya Minimalist Launcher su «Senza limitazioni» (su alcuni telefoni si legge «Non ottimizzare» o «Nessuna restrizione»).\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca Batteria (o «Utilizzo batteria app»).\n3. Scegli Senza limitazioni.\n\nL’elenco generale della batteria di Android nasconde Dinacharya Minimalist Launcher finché non imposti il filtro su «Tutte le app».
 Open app info	Apri info app
 Battery list	Elenco batteria
-Switch the filter to All apps, then find Dinacharya: Focus Launcher.	Imposta il filtro su Tutte le app, poi trova Dinacharya: Focus Launcher.
+Switch the filter to All apps, then find Dinacharya Minimalist Launcher.	Imposta il filtro su Tutte le app, poi trova Dinacharya Minimalist Launcher.
 Not signed in to Google.	Accesso a Google non eseguito.
 Could not reach Google Drive{1}	Impossibile raggiungere Google Drive{1}
 Backup failed: {1}	Backup non riuscito: {1}
@@ -275,9 +275,9 @@ Android is not allowing exact alarms, so it may come a little late.	Android non 
 Test alarm set	Sveglia di prova impostata
 It rings in 10 seconds. To try it as it will really be, press the power button now to lock the phone.{1}	Suona tra 10 secondi. Per provarla come sarà davvero, premi ora il tasto di accensione per bloccare il telefono.{1}
 Could not open that screen	Impossibile aprire quella schermata
-Open Settings, Apps, Dinacharya: Focus Launcher, Alarms and reminders	Apri Impostazioni, App, Dinacharya: Focus Launcher, Sveglie e promemoria
-Open Settings, Apps, Dinacharya: Focus Launcher, Notifications	Apri Impostazioni, App, Dinacharya: Focus Launcher, Notifiche
-Open Settings, Apps, Dinacharya: Focus Launcher, and allow full screen notifications	Apri Impostazioni, App, Dinacharya: Focus Launcher e consenti le notifiche a schermo intero
+Open Settings, Apps, Dinacharya Minimalist Launcher, Alarms and reminders	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Sveglie e promemoria
+Open Settings, Apps, Dinacharya Minimalist Launcher, Notifications	Apri Impostazioni, App, Dinacharya Minimalist Launcher, Notifiche
+Open Settings, Apps, Dinacharya Minimalist Launcher, and allow full screen notifications	Apri Impostazioni, App, Dinacharya Minimalist Launcher e consenti le notifiche a schermo intero
 Choose Alerting, and allow pop-up on screen.	Scegli Con avviso e consenti il pop-up sullo schermo.
 Alarms are off, so nothing is set in Android.	Le sveglie sono disattivate, quindi in Android non è impostato nulla.
 Set in Android for {1}	Impostata in Android per le {1}
@@ -764,7 +764,7 @@ That report is no longer on the phone	Quel rapporto non è più sul telefono
 In your Google Drive backup.	Nel tuo backup su Google Drive.
 Goes into your Google Drive backup next time it runs.	Andrà nel tuo backup su Google Drive alla prossima esecuzione.
 Tip: sign in under Backup to keep every day in your Google Drive.	Suggerimento: accedi in Backup per tenere ogni giorno nel tuo Google Drive.
-Made on your phone by Dinacharya: Focus Launcher  ·  page {1} of {2}	Creato sul tuo telefono da Dinacharya: Focus Launcher  ·  pagina {1} di {2}
+Made on your phone by Dinacharya Minimalist Launcher  ·  page {1} of {2}	Creato sul tuo telefono da Dinacharya Minimalist Launcher  ·  pagina {1} di {2}
 Time by activity type, so far	Tempo per tipo di attività, finora
 Time by activity type	Tempo per tipo di attività
 Suggestions for tomorrow	Suggerimenti per domani
@@ -828,7 +828,7 @@ Needs attention: {1}, kept {2}% of the time.	Richiede attenzione: {1}, rispettat
 Days with a score of 70 or more: {1} of {2}.	Giorni con un punteggio di 70 o più: {1} su {2}.
 Habits appear after a few answered days.	Le abitudini compaiono dopo alcuni giorni con risposte.
 Suggestions	Suggerimenti
-Open Settings, Apps, Dinacharya: Focus Launcher	Apri Impostazioni, App, Dinacharya: Focus Launcher
+Open Settings, Apps, Dinacharya Minimalist Launcher	Apri Impostazioni, App, Dinacharya Minimalist Launcher
 Android is holding this setting back	Android sta trattenendo questa impostazione
 Android locks some switches for an app that was installed from a file instead of Google Play. It is a one-time unlock:\n\n1. Tap “Open app info” below.\n2. Tap the ⋮ menu at the top right.\n3. Choose “Allow restricted settings” and confirm with your PIN or fingerprint.\n4. Go back and switch on Usage access.\n\nIf ⋮ does not show that choice yet, first try to switch Usage access on once: Android then shows it.	Android blocca alcuni interruttori per un’app installata da un file anziché da Google Play. È uno sblocco da fare una sola volta:\n\n1. Tocca «Apri info app» qui sotto.\n2. Tocca il menu ⋮ in alto a destra.\n3. Scegli «Consenti impostazioni limitate» e conferma con PIN o impronta.\n4. Torna indietro e attiva l’accesso ai dati di utilizzo.\n\nSe ⋮ non mostra ancora questa voce, prova prima ad attivare una volta l’accesso ai dati di utilizzo: Android la mostra a quel punto.
 Teal	Verde acqua
@@ -1009,7 +1009,7 @@ Space at bottom	Spazio in basso
 Add top space if your lock screen shows a big clock, and bottom space for the app dock.	Aggiungi spazio in alto se la tua schermata di blocco mostra un grande orologio, e in basso per il dock delle app.
 The {1} colours	I colori {1}
 Phone use is read on this phone only. Nothing is sent anywhere.	Il tempo di schermo viene letto solo su questo telefono. Non viene inviato nulla da nessuna parte.
-To show phone use, Android needs your OK. Tap the button, find Dinacharya: Focus Launcher in the list and switch it on.	Per mostrare il tempo di schermo, Android ha bisogno del tuo consenso. Tocca il pulsante, trova Dinacharya: Focus Launcher nell’elenco e attivalo.
+To show phone use, Android needs your OK. Tap the button, find Dinacharya Minimalist Launcher in the list and switch it on.	Per mostrare il tempo di schermo, Android ha bisogno del tuo consenso. Tocca il pulsante, trova Dinacharya Minimalist Launcher nell’elenco e attivalo.
 Dinacharya Pro ✓	Dinacharya Pro ✓
 Thank you for supporting the app.	Grazie per sostenere l’app.
 This phone	Questo telefono
@@ -1018,7 +1018,7 @@ The alarm question, also on the lock screen.	La domanda della sveglia, anche sul
 Rings at the exact minute a slot starts.	Suona al minuto esatto in cui inizia uno slot.
 Keeps alarms and backups on time on phones that stop apps.	Mantiene puntuali sveglie e backup sui telefoni che fermano le app.
 {1} Not allowed yet.	{1} Non ancora consentito.
-Open the phone's Settings, then Apps, Dinacharya: Focus Launcher	Apri le Impostazioni del telefono, poi App, Dinacharya: Focus Launcher
+Open the phone's Settings, then Apps, Dinacharya Minimalist Launcher	Apri le Impostazioni del telefono, poi App, Dinacharya Minimalist Launcher
 Help	Aiuto
 Quick guide	Guida rapida
 Dinacharya is your home screen: no apps on it, just your day, with the slot you are in highlighted. Tap your day to open the dashboard, swipe up for every app, down for notifications, press and hold for its settings. Settings > Home screen has the rest, and Take the tour shows it all.	Dinacharya è la tua schermata Home: nessuna app, solo la tua giornata, con lo slot in cui ti trovi evidenziato. Tocca la tua giornata per aprire la dashboard, scorri su per tutte le app, giù per le notifiche, tieni premuto per le sue impostazioni. Impostazioni > Schermata Home ha il resto, e Fai il giro guidato mostra tutto.
@@ -1094,7 +1094,7 @@ Free, and Pro if you want more	Gratis, e Pro se vuoi di più
 Your day is the wallpaper	La tua giornata è lo sfondo
 Last check	Ultimo controllo
 No icons and no clutter. Your whole home screen is your day: the time, the date and every slot, with the one you are in highlighted.	Niente icone e niente disordine. L’intera schermata Home è la tua giornata: l’ora, la data e ogni slot, con quello in cui ti trovi evidenziato.
-Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya: Focus Launcher is in the list too: tap it for the dashboard.	Tutte le app, in un semplice elenco su una sfocatura morbida della tua giornata. Scrivi per cercare. Scorri lungo la striscia dalla A alla Z per saltare a una lettera. Tieni premuta un’app per aggiungere una pausa, nasconderla o aprire le sue info. Anche Dinacharya: Focus Launcher è nell’elenco: toccalo per la dashboard.
+Every app, as a plain list over a soft blur of your day. Type to search. Slide along the A to Z strip to jump to a letter. Press and hold an app to add a pause, hide it, or open its info. Dinacharya Minimalist Launcher is in the list too: tap it for the dashboard.	Tutte le app, in un semplice elenco su una sfocatura morbida della tua giornata. Scrivi per cercare. Scorri lungo la striscia dalla A alla Z per saltare a una lettera. Tieni premuta un’app per aggiungere una pausa, nasconderla o aprire le sue info. Anche Dinacharya Minimalist Launcher è nell’elenco: toccalo per la dashboard.
 Tap your day to open the dashboard. Swipe down for notifications. Swipe left for the camera and right for the phone: you can change both to any app. Press and hold anywhere for settings.	Tocca la tua giornata per aprire la dashboard. Scorri giù per le notifiche. Scorri a sinistra per la fotocamera e a destra per il telefono: puoi cambiarli entrambi con qualsiasi app. Tieni premuto ovunque per le impostazioni.
 Set your wake-up time and shape the day into slots: Study, Rest, Meals and more. Keep one routine for weekdays and others for weekends or exam days. Open the dashboard to edit them.	Imposta l’ora della sveglia e dividi la giornata in slot: Studio, Riposo, Pasti e altro. Tieni una routine per i giorni feriali e altre per i fine settimana o i giorni d’esame. Apri la dashboard per modificarle.
 Each slot can ring when it starts and ask one question: carry on, or change the plan? At bedtime it asks when you went to sleep, and if you need more time it tells you what that costs in sleep. The question comes up by itself, and again when you wake the phone or come back to the home screen.	Ogni slot può suonare quando inizia e fare una domanda: continuare o cambiare il piano? All’ora di dormire chiede quando sei andato a letto, e se ti serve più tempo ti dice quanto costa in sonno. La domanda compare da sola, e di nuovo quando riattivi il telefono o torni alla schermata Home.
@@ -1250,7 +1250,7 @@ Tap “Watch videos” wherever you see “Part of Pro”, or on the Pro screen.
 What you set up with it goes back to the free version when the time is up.	Ciò che hai impostato con essa torna alla versione gratuita allo scadere del tempo.
 Dinacharya reads which apps you used and for how long, so it can show your phone time on the home screen and in your reports, and count the minutes for any daily app limit you set on the home screen.	Dinacharya legge quali app hai usato e per quanto tempo, così può mostrare il tuo tempo sul telefono nella schermata Home e nei rapporti, e contare i minuti di ogni limite giornaliero di un’app che imposti nella schermata Home.
 It is read on this phone only. It is not sent to the developer or to anyone else. If you turn on Google Drive backup, your saved reports (including the names of the apps you used most) go to your own private space in your own Drive, and nowhere else.	Viene letto solo su questo telefono. Non viene inviato allo sviluppatore né a nessun altro. Se attivi il backup su Google Drive, i tuoi rapporti salvati (inclusi i nomi delle app che hai usato di più) vanno nel tuo spazio privato nel tuo Drive, e da nessun’altra parte.
-Next, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.	Poi si aprono le impostazioni di Android. Trova Dinacharya: Focus Launcher nell’elenco e attivalo. Puoi disattivarlo da lì in qualsiasi momento.
+Next, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.	Poi si aprono le impostazioni di Android. Trova Dinacharya Minimalist Launcher nell’elenco e attivalo. Puoi disattivarlo da lì in qualsiasi momento.
 If the switch is greyed out (“Restricted setting”), tap “Greyed out?” for the one-time unlock.	Se l’interruttore è in grigio («Impostazione limitata»), tocca «In grigio?» per lo sblocco una tantum.
 {1} is open now.	{1} è aperto ora.
 Watch one more video to keep {1} open for 3 days.	Guarda ancora un video per tenere {1} aperto per 3 giorni.
@@ -3634,7 +3634,7 @@ Time to study	È ora di studiare
 Suggests a lighter day	Suggerisce un giorno più leggero
 Wants to study with you	Vuole studiare con te
 Week until	Settimana fino al
-Made on your phone by Dinacharya: Focus Launcher	Creato sul tuo telefono da Dinacharya: Focus Launcher
+Made on your phone by Dinacharya Minimalist Launcher	Creato sul tuo telefono da Dinacharya Minimalist Launcher
 Could not make the PDF.	Impossibile creare il PDF.
 studying now	studiano ora
 The room is open now	La stanza ora è aperta

@@ -48,7 +48,7 @@ public class LangFilesTest {
             "An app can still be opened from Recents or App info. Allow what Android asks for, and a lock holds wherever the app is opened from.",
             "Hold them everywhere",
             "Allow display over other apps?",
-            "To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app. Android asks you to allow this.\n\nNext, Android's settings open. Find Dinacharya: Focus Launcher in the list and switch it on. You can switch it off there at any time.",
+            "To hold a lock when an app is opened from Recents, App info or a notification, Dinacharya shows its lock screen in front of that app. Android asks you to allow this.\n\nNext, Android's settings open. Find Dinacharya Minimalist Launcher in the list and switch it on. You can switch it off there at any time.",
             "To hold a lock when an app is opened from Recents, App info or a notification, it also needs to see which app is in front. Only the name of that app is compared with your own list of locked apps. Nothing is saved or sent.",
             "On. Nothing is locked or paused yet, so nothing is being watched.",
             "Not holding yet: allow Usage access below.",

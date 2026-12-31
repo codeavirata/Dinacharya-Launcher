@@ -119,7 +119,7 @@ public class LauncherActivity extends LangActivity {
     private boolean quiet;
     private Now now = new Now();
     /**
-     * The day poster the launcher draws itself. It shows only while the Dinacharya: Focus Launcher live wallpaper is not the phone's
+     * The day poster the launcher draws itself. It shows only while the Dinacharya Minimalist Launcher live wallpaper is not the phone's
      * wallpaper yet; once it is, the wallpaper (which shows the same poster) is what is behind the screen.
      */
     private PosterView posterView;

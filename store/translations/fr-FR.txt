@@ -1,5 +1,5 @@
 APP NAME
-Dinacharya: Focus Launcher
+Dinacharya Minimalist Launcher
 
 SHORT DESCRIPTION
 Launcher minimaliste et planning du jour : blocage d'applis, concentration.
@@ -17,7 +17,7 @@ La plupart des planificateurs vivent dans une appli qu'on oublie d'ouvrir. Ce la
 
 Planificateur de routine quotidienne
 • Planifiez la journée en blocs de temps : études, travail, sport, repas et sommeil
-• Ajoutez des notes et des listes de tâches, glissez pour réorganiser
+• Ajoutez des notes et des listes de tâches
 • Routines distinctes pour le week-end ou un seul jour (Pro)
 
 Des alarmes qui demandent
@@ -57,7 +57,7 @@ Pour qui
 Français, anglais, hindi, espagnol, allemand et dix autres.
 
 Gratuit et Pro
-L'écran d'accueil, le planificateur, les alarmes, les tâches et le rapport du jour sont gratuits, ainsi que les modes disciple et moine, les outils d'étude et un groupe. Petites publicités sur certaines pages du tableau de bord et une courte après une séance de moine, jamais sur l'accueil, les alarmes ou les écrans de verrouillage. Pro, mensuel ou à vie en une fois, supprime les publicités et débloque tout ce qui est marqué Pro.
+L'écran d'accueil, le planificateur, les alarmes, les tâches et le rapport du jour sont gratuits, ainsi que les modes disciple et moine et les outils d'étude. Les groupes d'étude font partie de Pro. Petites publicités sur certaines pages du tableau de bord et une courte après une séance de moine ou une longue séance d'étude, jamais sur l'accueil, les alarmes ou les écrans de verrouillage. Pro, mensuel ou à vie en une fois, supprime les publicités et débloque tout ce qui est marqué Pro.
 
 Vos données
 Votre routine et vos rapports restent sur votre téléphone, sauf si vous les sauvegardez dans votre Google Drive ou partagez votre score. Groupes, météo et invitations sont facultatifs. Quelques chiffres d'usage anonymes (comme « configuration terminée ») vont à Firebase Analytics pour nous aider à améliorer l'appli ; vous pouvez les désactiver dans les Réglages. Le service d'accessibilité n'est pas utilisé. L'accès aux données d'utilisation et « affichage par-dessus les autres applis » servent uniquement au temps d'appli et aux verrous.
