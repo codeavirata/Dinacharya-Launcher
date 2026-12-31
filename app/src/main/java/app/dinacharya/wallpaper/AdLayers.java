@@ -26,9 +26,18 @@ public final class AdLayers {
     /** The most videos one person is asked to watch in a day: more than this is a sign something is wrong, and Pro is the better deal. */
     public static final int DAILY_CAP = 12;
 
+    /** A study session of at least this many minutes may be followed by one short ad, unless another full-screen ad was shown lately. */
+    public static final int STUDY_MINUTES = 45;
+    public static final long FULL_GAP_MS = 45L * 60000L;
+
     private final List<String> ids = new ArrayList<>();
     private final long[] skipUntil;
     private final int[] streak;
+
+    /** Whether one short ad may follow a study session of {@code minutes}; {@code last} is when a full-screen ad was shown before (0: never). */
+    public static boolean afterStudy(int minutes, long last, long now) {
+        return minutes >= STUDY_MINUTES && (last <= 0 || last > now || now - last >= FULL_GAP_MS);   // a time ahead of now: the clock was changed
+    }
 
     /** @param units the ad unit ids, the best paying first; blanks and repeats are dropped */
     public AdLayers(List<String> units) {
