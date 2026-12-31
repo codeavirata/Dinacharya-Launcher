@@ -201,10 +201,8 @@ public final class StudyActivity extends Activity {
         }
         if (y > 0) f.scroll.post(() -> f.scroll.scrollTo(0, y));
         if (d.over(System.currentTimeMillis())) {
-            String of = d.running;
-            int min = StudyStore.finish(this);
+            StudyStore.finish(this);
             d = StudyStore.load(this);
-            if (isTimer()) well(min, of);
         }
         switch (page) {
             case EXAMS: exams(); break;
@@ -217,6 +215,10 @@ public final class StudyActivity extends Activity {
             default:
                 desk(d.running != null);
                 if (d.running != null) ended = 0;
+                else if (ended == 0) {   // it ended while the screen was off
+                    String[] run = StudyStore.ended(this);
+                    if (run != null) well(Integer.parseInt(run[0]), run[1]);
+                }
                 if (ended > 0) ended();
                 else if (d.running == null) begin();
                 else timer();
@@ -724,10 +726,11 @@ public final class StudyActivity extends Activity {
 
     /** The timer is over: by a tap, or because its time is up. */
     private void end() {
-        String of = d.running;
-        int min = StudyStore.finish(this);
+        StudyStore.finish(this);
+        String[] run = StudyStore.ended(this);   // the bell of a set time may have ended it a moment before this screen did
+        int min = run == null ? 0 : Integer.parseInt(run[0]);
         chosen = null;
-        if (well(min, of)) {
+        if (run != null && well(min, run[1])) {
             show();
             return;
         }
@@ -739,7 +742,7 @@ public final class StudyActivity extends Activity {
     private boolean well(int min, String of) {
         if (!MonkAd.afterStudy(this, min)) return false;
         ended = min;
-        endedAs = of == null ? "" : of;
+        endedAs = of;
         return true;
     }
 
