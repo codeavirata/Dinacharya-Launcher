@@ -19,18 +19,11 @@ jobs:
         run: |
           mkdir -p out
           sed -i 's/box.postDelayed(this, 1000 - d.shown(now) % 1000 + 5)/box.postDelayed(this, 9000)/' app/src/main/java/app/dinacharya/wallpaper/StudyActivity.java; sed -i 's/h.postDelayed(this, 500L)/h.postDelayed(this, 9000L)/' app/src/main/java/app/dinacharya/wallpaper/ZenActivity.java; sed -i 's/new int\[\]{25, 50, 90, 120, MonkPlan/new int[]{2, 50, 90, 120, MonkPlan/' app/src/main/java/app/dinacharya/wallpaper/StudyActivity.java; sed -i 's/new int\[\]{25, 50, 90, 120, 180}/new int[]{2, 50, 90, 120, 180}/' app/src/main/java/app/dinacharya/wallpaper/StudyActivity.java; sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
-          sed -i 's/return ad != null && Ads.wanted(c) && .*/return Ads.wanted(c);/' app/src/main/java/app/dinacharya/wallpaper/MonkAd.java; grep -n 'return Ads.wanted(c);' app/src/main/java/app/dinacharya/wallpaper/MonkAd.java
           sed -i 's/        lastBanner = what;/        lastBanner = what; android.util.Log.i("DinaAd", what);/' app/src/main/java/app/dinacharya/wallpaper/Ads.java; sed -i 's/CrashLog.note(a, "native ad", e);/CrashLog.note(a, "native ad", e); android.util.Log.i("DinaAd", android.util.Log.getStackTraceString(e));/' app/src/main/java/app/dinacharya/wallpaper/AdSlot.java; echo '-keep class android.util.Log { *; }' >> app/proguard-rules.pro
           M=app/src/main/res/values/monetization.xml; G=ca-app-pub-3940256099942544
           sed -i "s|\(admob_app_id\"[^>]*>\)[^<]*|\1$G~3347511713|; s|\(admob_banner[a-z_]*id\"[^>]*>\)[^<]*|\1$G/9214589741|; s|\(admob_native[a-z_]*id\"[^>]*>\)[^<]*|\1$G/2247696110|; s|\(admob_rewarded_id[_0-9]*\"[^>]*>\)[^<]*|\1$G/5224354917|; s|\(admob_interstitial_id\"[^>]*>\)[^<]*|\1$G/1033173712|" $M; grep -n '<string name="admob' $M; ! grep -n '2119750772553263/' $M | grep '<string name' || exit 1
           gradle assembleRelease --no-daemon -q 2>&1 | tail -5; cp app/build/outputs/apk/release/app-release.apk out/circle.apk
-          python3 tt/fake.py; gradle assembleRelease --no-daemon -q 2>&1 | tail -5; cp app/build/outputs/apk/release/app-release.apk out/fake.apk; git checkout app/src/main/java/app/dinacharya/wallpaper/AdSlot.java app/src/main/java/app/dinacharya/wallpaper/NativeAdCard.java; rm app/src/main/java/app/dinacharya/wallpaper/FakeAd.java
-          python3 - <<'E'
-          import re
-          s=open('app/build.gradle').read(); n=s.count('        release {\n'); s=s.replace('        release {\n','        release {\n            debuggable true\n'); print('debuggable', n); open('app/build.gradle','w').write(s)
-          E
-          sed -i '/admob_native_insights_id/s|/2247696110|/1044960115|' app/src/main/res/values/monetization.xml
-          sed -i 's/        lastBanner = what;$/        lastBanner = what; android.util.Log.i("DinaAd", what);/' app/src/main/java/app/dinacharya/wallpaper/Ads.java; gradle assembleRelease --no-daemon -q 2>&1 | tail -5; cp app/build/outputs/apk/release/app-release.apk out/play.apk;  ls -la out
+          cp out/circle.apk out/new.apk; ls -la out
       - uses: actions/cache/save@v4
         with: { path: out, key: 'apks-${{ github.run_id }}' }
   emu:
@@ -41,8 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 36, target: google_apis_playstore, s: emu29, pk: '', gpu: swangle_indirect }
-          - { api: 34, target: google_apis_playstore, s: emu29, pk: '', gpu: swangle_indirect }
+          - { api: 34, target: google_apis, s: emu30, pk: '', gpu: swangle_indirect }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4
