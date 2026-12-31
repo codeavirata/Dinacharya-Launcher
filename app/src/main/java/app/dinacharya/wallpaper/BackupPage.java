@@ -316,11 +316,12 @@ final class BackupPage extends Page {
             lastLine.setText("Last backup: " + when(s.lastOk()));
             sizeLine.setText(s.lastOk() > 0 ? "Size: " + BackupPolicy.size(s.lastSize()) : (in ? "Tap Back up to make the first one." : "Sign in to start backing up."));
         }
+        sizeLine.setVisibility(in && !s.drive() ? View.GONE : View.VISIBLE);   // the line under it says what is missing
         String err = in && !s.drive() ? "Google Drive was not allowed at the sign-in, so there is no place for the backup." : s.lastError();
         errorLine.setText(err);
         errorLine.setVisibility(err.isEmpty() ? View.GONE : View.VISIBLE);
-        backupBtn.setEnabled(in && !working);
-        backupBtn.setAlpha(in && !working ? 1f : 0.5f);
+        backupBtn.setEnabled(in && s.drive() && !working);
+        backupBtn.setAlpha(in && s.drive() && !working ? 1f : 0.5f);
         backupBtn.setText(working ? "Working…" : Ui.modern ? "Back up now" : "Back up");
         progress.setVisibility(working ? View.VISIBLE : View.GONE);
         restoreBtn.setEnabled(in && !working);
