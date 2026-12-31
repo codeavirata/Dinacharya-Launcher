@@ -329,12 +329,12 @@ public class CircleActivity extends CircleScreen {
             LinearLayout.LayoutParams lp = Ui.wide(this, 10);
             lp.setMarginStart(Ui.dp(this, 8));
             lp.setMarginEnd(Ui.dp(this, 8));
-            c.addView(Kit.answer(this, false, Glyph.INVITE, "Invite", v -> invite()), lp);
+            c.addView(CircleKit.answer(this, false, Glyph.INVITE, "Invite", v -> invite()), lp);
         }
         missions();
         boolean on = StudyStore.running(this) || CircleLive.now(this) != CircleLive.NONE;
         frame.foot.setVisibility(View.VISIBLE);
-        frame.foot.addView(Kit.answer(this, true, on ? Glyph.CLOCK : Glyph.GO, on ? "Open my timer" : "Start studying", v -> study()), plain());
+        frame.foot.addView(CircleKit.answer(this, true, on ? Glyph.CLOCK : Glyph.GO, on ? "Open my timer" : "Start studying", v -> study()), plain());
         if (!running.isEmpty()) box.postDelayed(second, 1000);
     }
 
@@ -772,7 +772,7 @@ public class CircleActivity extends CircleScreen {
             }
         }
         if (n == 0) CircleKit.empty(this, box, Glyph.FLAME, Looks.AFFAIRS, "No challenge is running", "Start one: get up early together, study without the phone, or measure yourself with one person.", 8);
-        box.addView(Kit.answer(this, false, -1, "Start a challenge", v -> start()), Ui.wide(this, 16));
+        box.addView(CircleKit.answer(this, false, -1, "Start a challenge", v -> start()), Ui.wide(this, 16));
         if (over.isEmpty()) return;
         LinearLayout c = CircleKit.card(this, box, 20);
         c.addView(CircleKit.head(this, "Finished", null), plain());
@@ -881,13 +881,13 @@ public class CircleActivity extends CircleScreen {
         if (who.size() > 12) c.addView(Ui.label(this, "and " + (who.size() - 12) + " more", 13, Ui.MUTED, false), Ui.wide(this, 4));
         if (!open.mentor) {
             if (joined) c.addView(Kit.link(this, "Leave this challenge", v -> change(this::loadChallenges, "challengejoin", "id", kid, "on", false)), Ui.wrap(this, 4));
-            else c.addView(Kit.answer(this, false, -1, "Join in", v -> change(this::loadChallenges, "challengejoin", "id", kid, "on", true)), Ui.wide(this, 12));
+            else c.addView(CircleKit.answer(this, false, -1, "Join in", v -> change(this::loadChallenges, "challengejoin", "id", kid, "on", true)), Ui.wide(this, 12));
         }
     }
 
     private void decide(LinearLayout c, String kid, boolean asked) {
-        if (asked) CircleKit.pair(this, c, Kit.answer(this, false, -1, "No", v -> change(this::loadChallenges, "challengejoin", "id", kid, "on", false)),
-                Kit.answer(this, true, -1, "Accept", v -> change(this::loadChallenges, "challengejoin", "id", kid, "on", true)), 14);
+        if (asked) CircleKit.pair(this, c, CircleKit.answer(this, false, -1, "No", v -> change(this::loadChallenges, "challengejoin", "id", kid, "on", false)),
+                CircleKit.answer(this, true, -1, "Accept", v -> change(this::loadChallenges, "challengejoin", "id", kid, "on", true)), 14);
         else c.addView(Kit.link(this, "End this challenge", v -> CircleKit.sure(this, "End this challenge?", "It ends for both sides.", "End it", () -> change(this::loadChallenges, "challengejoin", "id", kid, "on", false))), Ui.wrap(this, 4));
     }
 
@@ -969,7 +969,7 @@ public class CircleActivity extends CircleScreen {
         coming();
         LinearLayout c = CircleKit.card(this, box, 16), r = Kit.line(this);
         String name = open.data.str("name");
-        r.addView(CircleKit.tile(this, name, Looks.STUDY, 60));
+        r.addView(CircleKit.tile(this, name, Looks.STUDY, 56));
         LinearLayout w = Kit.column(this);
         w.addView(CircleKit.own(this, name, 20, Ui.INK, true), plain());
         w.addView(CircleKit.own(this, Lang.tr(CircleClient.members(open.people.size() + open.mentors.size())), 14, Ui.MUTED, false), Ui.wide(this, 2));
@@ -986,7 +986,7 @@ public class CircleActivity extends CircleScreen {
             if (!o.me) h.setOnClickListener(v -> person(o));
             c.addView(h, Ui.wide(this, 10));
         }
-        c.addView(Kit.answer(this, false, Glyph.GEAR, open.boss ? "Manage the group" : "Group settings", v -> go("manage")), Ui.wide(this, 8));
+        c.addView(CircleKit.answer(this, false, Glyph.GEAR, open.boss ? "Manage the group" : "Group settings", v -> go("manage")), Ui.wide(this, 8));
 
         LinearLayout q = Kit.line(this);
         q.setBaselineAligned(false);
@@ -1018,7 +1018,7 @@ public class CircleActivity extends CircleScreen {
         LinearLayout t = Kit.column(this);
         t.setGravity(Gravity.CENTER_HORIZONTAL);
         t.setPadding(Ui.dp(this, 2), Ui.dp(this, 6), Ui.dp(this, 2), Ui.dp(this, 6));
-        t.addView(CircleKit.icon(this, glyph, CircleKit.ground(type), CircleKit.ink(type), 52));
+        t.addView(CircleKit.icon(this, glyph, type, 52));
         TextView n = Ui.label(this, name, 13, Ui.INK, true);
         n.setGravity(Gravity.CENTER);
         n.setMaxLines(2);
@@ -1135,7 +1135,7 @@ public class CircleActivity extends CircleScreen {
         List<Map<String, Object>> teams = CircleClient.maps(board.data, "teams");
         need(people, late, away, none);
         tasks();
-        CircleKit.pair(this, box, Kit.answer(this, true, -1, "Give a task", v -> go("task")), Kit.answer(this, false, -1, "Report as PDF", v -> CirclePdf.share(this, open, people)), 16);
+        CircleKit.pair(this, box, CircleKit.answer(this, true, -1, "Give a task", v -> go("task")), CircleKit.answer(this, false, -1, "Report as PDF", v -> CirclePdf.share(this, open, people)), 16);
         LinearLayout m = CircleKit.card(this, box, 16);
         m.addView(CircleKit.head(this, "Mentors", null), plain());
         LinearLayout l = Kit.column(this);
@@ -1186,7 +1186,7 @@ public class CircleActivity extends CircleScreen {
         if (people.isEmpty()) {
             c.addView(CircleKit.head(this, "Nobody has joined yet", null), plain());
             c.addView(Ui.label(this, "Send the code to your students. You find it under Who can join.", 14, Ui.MUTED, false), Ui.wide(this, 4));
-            c.addView(Kit.answer(this, true, -1, "Who can join", v -> go("join")), Ui.wide(this, 14));
+            c.addView(CircleKit.answer(this, true, -1, "Who can join", v -> go("join")), Ui.wide(this, 14));
             return;
         }
         c.addView(CircleKit.head(this, "Today, person by person", null), plain());

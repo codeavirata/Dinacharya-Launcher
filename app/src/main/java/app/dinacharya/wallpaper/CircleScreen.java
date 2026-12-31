@@ -44,6 +44,7 @@ abstract class CircleScreen extends LangActivity {
         note = Ui.label(this, "", 15, Ui.MUTED, false);
         note.setPaddingRelative(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
         frame.body.addView(note, Ui.wide(this, 12));
+        CircleKit.dock(frame);
         Insets.pad(frame.root);
         setContentView(frame.root);
         if (android.os.Build.VERSION.SDK_INT >= 33) {
@@ -296,7 +297,7 @@ abstract class CircleScreen extends LangActivity {
         Map<String, Object> wake = r.data.get("wake") instanceof Map ? (Map<String, Object>) r.data.get("wake") : new HashMap<>();
         boolean quiet = CircleClient.yes(wake, "quiet"), study = "study".equals(p.live);
         int wait = CircleClient.num(wake, "wait");
-        View b = Kit.answer(this, true, Glyph.BELL, Lang.tr("Wake up " + p.name), v -> {
+        View b = CircleKit.answer(this, true, Glyph.BELL, Lang.tr("Wake up " + p.name), v -> {
             v.setEnabled(false);
             CircleStore.ask(this, api -> api.call("wake", "circle", id, "person", p.id), q -> {
                 d.dismiss();
@@ -321,9 +322,7 @@ abstract class CircleScreen extends LangActivity {
                     return;
                 }
                 sent.add(k);
-                int up = Ui.dp(this, 2), side = t[0].getPaddingLeft();
-                t[0].setBackground(new android.graphics.drawable.InsetDrawable(Ui.box(this, Ui.TONAL, 0, 22), 0, up, 0, up));
-                t[0].setPadding(side, up, side, up);
+                CircleKit.chip(t[0], true);
                 ask(q -> say("Sent"), "word", "person", p.id, "kind", k);
             });
             chips.add(t[0]);
