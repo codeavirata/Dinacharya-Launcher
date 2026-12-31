@@ -997,7 +997,8 @@ opened everything with the older three-video offer keeps it until that day is ov
 Insights: a native ad between the day and its slots, and one at the end of the Analytics and Reports tabs. Groups: one between "This week" and "Your
 preparation", never while study time runs. The full report: a low banner at the foot. An ad in the flow of a page is asked for only when its place comes
 near the view, is as wide as the page with a height Google picks, rests while it is out of sight, and closes without a word when there is none. Native ads
-need units of their own (`admob_native_insights_id`, `admob_native_groups_id`, format **Native** in AdMob); while these are empty the page shows a banner.
+have units of their own (`admob_native_insights_id`, `admob_native_groups_id`, format **Native advanced** in AdMob); when one is empty, or has no ad to give, the
+page shows a banner.
 There are no ads on the launcher itself, the study timer, alarms, pause and lock screens, and no app open ad: a launcher comes to the front all day.
 
 **Ad layers (more earnings from the same video, without more videos).** `VideoPass` asks for the video from up to three AdMob

@@ -58,8 +58,7 @@ public final class StudyActivity extends Activity {
                 return;
             }
             if (d.shown(now) >= (AdLayers.STUDY_MINUTES - 2) * 60000L && now - adAsked > 300000L) {   // a long session: the free version's one ad is made ready
-                adAsked = now;
-                MonkAd.warm(StudyActivity.this);
+                if (MonkAd.warm(StudyActivity.this)) adAsked = now;   // the ads library may still be starting: then again with the next tick
             }
             clock.setText(HallKit.clock((int) (d.shown(now) / 1000)));
             if (day != null) day.setText(ofDay());
