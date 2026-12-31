@@ -29,13 +29,16 @@ final class MonkAd {
         return c.getString(R.string.admob_interstitial_id);
     }
 
-    /** Gets the ad ready while the last minutes run. Does nothing with Pro, without consent, or when one is ready. */
-    static void warm(final Activity a) {
+    /**
+     * Gets the ad ready while the last minutes run. Does nothing with Pro, without consent, or when one is ready. False when Google's library
+     * had to be started first (the phone had closed the app meanwhile): then it is worth asking again in a moment.
+     */
+    static boolean warm(final Activity a) {
         try {
-            if (loading || !Ads.wanted(a) || unit(a).isEmpty() || ready(a)) return;
+            if (loading || !Ads.wanted(a) || unit(a).isEmpty() || ready(a)) return true;
             if (!Ads.get().ready()) {
                 Ads.get().resume(a);
-                return;
+                return false;
             }
             loading = true;
             InterstitialAd.load(a.getApplicationContext(), unit(a), new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
@@ -56,6 +59,7 @@ final class MonkAd {
             loading = false;
             CrashLog.note(a, "monk ad load", e);
         }
+        return true;
     }
 
     /** Whether the study session that just ended is followed by the page with the ad. Not in a strict slot: its lock would close what an ad opens. */
