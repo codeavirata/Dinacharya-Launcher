@@ -117,7 +117,7 @@ public final class FeedbackActivity extends Activity {
         sb.append("\n---\n").append(SettingsPage.deviceLine(this));
         Intent i = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
                 .putExtra(Intent.EXTRA_EMAIL, new String[]{SettingsPage.SUPPORT_EMAIL})
-                .putExtra(Intent.EXTRA_SUBJECT, "Dinacharya: Focus Launcher feedback")
+                .putExtra(Intent.EXTRA_SUBJECT, "Dinacharya Minimalist Launcher feedback")
                 .putExtra(Intent.EXTRA_TEXT, sb.toString());
         try {
             startActivity(i);

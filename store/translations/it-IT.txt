@@ -1,5 +1,5 @@
 APP NAME
-Dinacharya: Focus Launcher
+Dinacharya Minimalist Launcher
 
 SHORT DESCRIPTION
 Launcher minimalista e agenda del giorno: blocco app, focus, tempo di utilizzo.
@@ -18,9 +18,9 @@ Schermata Home minimalista
 
 Agenda per la routine quotidiana
 • Pianifica la giornata a blocchi di tempo: studio, lavoro, sport, pasti e sonno
-• Aggiungi note e cose da fare, trascina per riordinare
+• Aggiungi note e cose da fare
 • Finisci prima, fai una pausa o cambia il piano
-• Routine separate per il fine settimana o un solo giorno (Pro)
+• Routine per il fine settimana o un solo giorno (Pro)
 
 Sveglie che chiedono
 • Quando inizia una fascia scegli: inizia ora, più tardi, continua o cambia il piano
@@ -63,7 +63,7 @@ Per chi
 Italiano, inglese, hindi, bengalese, gujarati, marathi, tamil, telugu, arabo, francese, tedesco, indonesiano, portoghese, russo e spagnolo.
 
 Gratis e Pro
-Schermata Home, agenda, sveglie, cose da fare e report di oggi sono gratis, e così le modalità discepolo e monaco, gli strumenti di studio e un gruppo. Ci sono piccoli annunci in alcune pagine della dashboard e uno breve dopo una sessione da monaco, mai su Home, sveglie o schermate di blocco. Pro, mensile o una volta per sempre, toglie gli annunci e apre tutto ciò che è segnato Pro.
+Schermata Home, agenda, sveglie, cose da fare e report di oggi sono gratis, e così le modalità discepolo e monaco e gli strumenti di studio. I gruppi di studio fanno parte di Pro. Ci sono piccoli annunci in alcune pagine della dashboard e uno breve dopo una sessione da monaco o una lunga sessione di studio, mai su Home, sveglie o schermate di blocco. Pro, mensile o una volta per sempre, toglie gli annunci e apre tutto ciò che è segnato Pro.
 
 I tuoi dati
 Routine e report restano sul telefono, a meno che tu non li salvi nel tuo Google Drive o condivida il punteggio. Gruppi, meteo e inviti sono facoltativi e inviano solo il necessario. Pochi numeri d'uso anonimi (come "configurazione completata") vanno a Firebase Analytics per aiutarci a migliorare l'app; puoi disattivarli nelle Impostazioni. Il servizio di accessibilità non è usato. Accesso all'utilizzo e "mostra sopra altre app" servono solo per il tempo delle app e i blocchi.

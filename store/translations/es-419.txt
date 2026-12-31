@@ -1,5 +1,5 @@
 APP NAME
-Dinacharya: Focus Launcher
+Dinacharya Minimalist Launcher
 
 SHORT DESCRIPTION
 Launcher minimalista, planificador diario, bloqueo de apps y modo enfoque.
@@ -17,8 +17,8 @@ Pantalla de inicio minimalista
 
 Planificador de rutina diaria
 • Planea el día en bloques de tiempo: estudio, trabajo, ejercicio, comidas y sueño
-• Agrega notas y listas de tareas, y arrastra para reordenar
-• Rutinas separadas para fines de semana o un solo día (Pro)
+• Agrega notas y listas de tareas
+• Rutinas para fines de semana o un solo día (Pro)
 
 Alarmas que preguntan
 • Cuando empieza un bloque, elige: empezar ahora, empezar más tarde, continuar o cambiar el plan
@@ -60,7 +60,7 @@ Para quién es
 Español, inglés, hindi, francés, alemán y diez más.
 
 Gratis y Pro
-La pantalla de inicio, el planificador, las alarmas, las tareas y el informe de hoy son gratis, y también los modos discípulo y monje, las herramientas de estudio y un grupo. Hay anuncios pequeños en algunas páginas del panel y uno corto tras una sesión de monje, nunca en la pantalla de inicio, las alarmas ni las pantallas de bloqueo. Pro, mensual o una sola vez para siempre, quita los anuncios y abre todo lo marcado como Pro.
+La pantalla de inicio, el planificador, las alarmas, las tareas y el informe de hoy son gratis, y también los modos discípulo y monje y las herramientas de estudio. Los grupos de estudio son parte de Pro. Hay anuncios pequeños en algunas páginas del panel y uno corto tras una sesión de monje o una sesión larga de estudio, nunca en la pantalla de inicio, las alarmas ni las pantallas de bloqueo. Pro, mensual o una sola vez para siempre, quita los anuncios y abre todo lo marcado como Pro.
 
 Tus datos
 Tu rutina y tus informes se quedan en tu teléfono, salvo que los respaldes en tu propio Google Drive o compartas tu puntaje. Grupos, clima e invitaciones son opcionales y solo envían lo necesario. Algunas cifras de uso anónimas (como "configuración terminada") van a Firebase Analytics para ayudarnos a mejorar la app; puedes desactivarlas en Ajustes. No se usa el servicio de accesibilidad. El acceso de uso y "mostrar sobre otras apps" son solo para el tiempo de apps y los bloqueos.
