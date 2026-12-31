@@ -170,11 +170,16 @@ public final class ProfileActivity extends CircleScreen {
             groups();
             return;
         }
+        ask(true);
+    }
+
+    /** Google's own page. The first token can be an old one that the phone kept and Google refuses: then it is forgotten and asked for once more. */
+    private void ask(final boolean once) {
         busy(true);
         google(PickerAuth.request(), new PickerAuth.Callback() {
             @Override
             public void token(String token) {
-                account(token, PickerAuth.driveGiven);
+                account(token, PickerAuth.driveGiven, once);
             }
 
             @Override
@@ -222,23 +227,15 @@ public final class ProfileActivity extends CircleScreen {
     }
 
     /** Reads the name of the account and looks for a backup. A backup of another phone is never replaced before the person has decided about it. */
-    private void account(final String token, final boolean drive) {
+    private void account(final String token, final boolean drive, final boolean once) {
         final Context app = getApplicationContext();
         new Thread(() -> {
             String err = null;
+            final CloudDrive d = new CloudDrive(new Http.Url(), fresh -> {
+                if (fresh) throw new Tokens.CloudException("Google did not accept the sign-in. Please sign in again.", 401, true);
+                return token;
+            });
             try {
-                CloudDrive d = new CloudDrive(new Http.Url(), new Tokens() {
-                    private boolean first = true;
-
-                    @Override
-                    public String token(boolean fresh) throws java.io.IOException {
-                        if (first && !fresh && token != null) {
-                            first = false;
-                            return token;
-                        }
-                        return new PickerAuth(app).token(fresh);
-                    }
-                });
                 CloudDrive.Profile me = d.me();
                 AccountStore s = new AccountStore(app);
                 boolean other = !s.email().isEmpty() && !s.email().equals(me.email);
@@ -256,7 +253,17 @@ public final class ProfileActivity extends CircleScreen {
                     CrashLog.note(app, "look for a backup", e);   // nothing is backed up by itself until this has been answered
                 }
             } catch (java.io.IOException | RuntimeException e) {
-                err = e.getMessage() == null ? "Sign-in failed." : e.getMessage();
+                CrashLog.note(app, "sign-in " + d.refusal, e);
+                if (e instanceof Tokens.CloudException && ((Tokens.CloudException) e).code == 401) {
+                    PickerAuth.forget(app, token);
+                    if (once) {
+                        runOnUiThread(() -> {
+                            if (!isFinishing() && !isDestroyed()) ask(false);
+                        });
+                        return;
+                    }
+                }
+                err = e.getMessage() == null ? "Sign-in failed." : Lang.tr(e.getMessage()) + (d.refusal.isEmpty() ? "" : "\n\nGoogle: " + d.refusal);
             }
             final String error = err;
             runOnUiThread(() -> {
@@ -287,6 +294,10 @@ public final class ProfileActivity extends CircleScreen {
     }
 
     private void enter(final String as, final Runnable then) {
+        enter(as, then, true);
+    }
+
+    private void enter(final String as, final Runnable then, final boolean once) {
         busy(true);
         google(PickerAuth.whoOnly(this), new PickerAuth.Callback() {
             @Override
@@ -294,7 +305,15 @@ public final class ProfileActivity extends CircleScreen {
                 CircleStore.ask(ProfileActivity.this, api -> api.call("signin", "token", token, "name", as), r -> {
                     busy(false);
                     if (!r.ok) {
-                        note.setText(r.error);
+                        final boolean old = java.util.Arrays.asList("google", "expired", "person").contains(r.str("why"));   // a token the phone kept too long
+                        if (old) new Thread(() -> {
+                            PickerAuth.forget(getApplicationContext(), token);
+                            if (once) runOnUiThread(() -> {
+                                if (!isFinishing() && !isDestroyed()) enter(as, then, false);
+                            });
+                        }, "forget token").start();
+                        if (old && once) busy(true);
+                        else note.setText(r.error);
                         return;
                     }
                     CircleStore.signedInAs(ProfileActivity.this, r.str("session"), r.str("name"));

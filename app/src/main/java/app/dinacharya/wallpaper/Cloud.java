@@ -94,7 +94,9 @@ final class Cloud {
             if (AccountStore.CODE.equals(a.method())) {
                 CloudDrive.revoke(new Http.Url(), a.deviceAuth().refreshToken());
             } else if (AccountStore.PICKER.equals(a.method())) {
-                CloudDrive.revoke(new Http.Url(), new PickerAuth(c).token(false));
+                String t = new PickerAuth(c).token(false);
+                CloudDrive.revoke(new Http.Url(), t);
+                PickerAuth.forget(c, t);   // or the next sign-in is given this same, withdrawn token
             }
         } catch (IOException | RuntimeException ignored) {
             // signing out here is what matters
