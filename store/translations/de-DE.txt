@@ -67,11 +67,10 @@ Ihre Routine und Berichte bleiben auf Ihrem Handy, außer Sie sichern sie in Ihr
 Sie können jederzeit zu Ihrem alten Startbildschirm zurückkehren.
 
 WHAT'S NEW
-• Lernsaal: Sieh, wessen Lampe brennt
-• Rangliste nach Lernstunden: Tag, Woche, Monat
-• Anwesenheit und tägliche Missionen
-• Finde eine Gruppe für deine Prüfung
-• Rangliste nach Prüfung, mit Spitznamen
-• Lern-Timer, der andere Apps sperrt
-• Wecke ein Gruppenmitglied
-• Gruppe umbenennen, verwalten oder löschen
+• Neuer Tab „Gruppen“: klarer und schneller
+• Lern-Timer hält dein Handy fest – mit Lampe, Sanduhr oder Kerze
+• Sieh, wer in deiner Gruppe lernt (Lerngruppen gehören jetzt zu Pro)
+• Tab „Routine“: Slots einzeln bearbeiten, mit Startzeiten
+• Eine Pro-Funktion für einen Tag öffnen: mit 2 kurzen Videos
+• Weckerbildschirm besser lesbar
+• Der Name ist wieder Dinacharya Minimalist Launcher

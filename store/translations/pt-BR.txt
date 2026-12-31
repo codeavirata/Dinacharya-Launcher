@@ -69,11 +69,10 @@ Sua rotina e seus relatórios ficam no celular, a não ser que você faça backu
 Você pode voltar à sua tela inicial antiga quando quiser.
 
 WHAT'S NEW
-• Salão de estudo: veja quais lâmpadas estão acesas
-• Classificação por horas de estudo: dia, semana, mês
-• Presença e missões diárias
-• Encontre um grupo para seu exame
-• Classificação por exame, com apelido
-• Cronômetro que bloqueia outros apps
-• Acorde um membro do grupo
-• Renomeie, gerencie ou exclua seu grupo
+• Nova aba Grupos, mais clara e rápida
+• O cronômetro de estudo bloqueia o celular, com lâmpada, ampulheta ou vela
+• Veja quem está estudando no seu grupo (os grupos de estudo agora fazem parte do Pro)
+• Aba Rotina: edite um bloco por vez, com horas de início
+• Abra um recurso Pro por um dia com 2 vídeos curtos
+• Tela do alarme mais fácil de ler
+• O nome voltou a ser Dinacharya Minimalist Launcher
