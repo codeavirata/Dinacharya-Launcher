@@ -68,11 +68,10 @@ Rutinitas dan laporan tetap di ponsel, kecuali Anda mencadangkannya ke Google Dr
 Anda bisa kembali ke layar utama lama kapan saja.
 
 WHAT'S NEW
-• Aula belajar: lihat lampu siapa yang menyala
-• Peringkat menurut jam belajar: hari, minggu, bulan
-• Kehadiran dan misi harian
-• Cari grup untuk ujian Anda
-• Peringkat menurut ujian, dengan nama panggilan
-• Timer belajar yang mengunci aplikasi lain
-• Bangunkan anggota grup
-• Ubah nama, kelola, atau hapus grup Anda
+• Tab Grup baru, lebih jelas dan lebih cepat
+• Timer belajar menahan ponsel Anda, dengan lampu, jam pasir, atau lilin
+• Lihat siapa yang sedang belajar di grup Anda (grup belajar kini bagian dari Pro)
+• Tab Rutinitas: ubah satu slot dalam satu waktu, dengan waktu mulai
+• Buka satu fitur Pro selama sehari dengan 2 video pendek
+• Layar alarm lebih mudah dibaca
+• Namanya kembali menjadi Dinacharya Minimalist Launcher
