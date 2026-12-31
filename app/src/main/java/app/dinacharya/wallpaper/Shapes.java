@@ -39,6 +39,8 @@ final class Shapes {
         SHAPES.put(Glyph.SHIELD, "PM12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z");
         SHAPES.put(Glyph.INFO, "C12 12 8.5|PM12 11v5M12 8v.01");
         SHAPES.put(Glyph.PERSON, "C12 8.5 3.5|PM5 20c0-4 3-6 7-6s7 2 7 6");
+        SHAPES.put(Glyph.MAN, "C12 8.8 3.6|PM8.6 7.4c1.5.3 3.2-.2 4.2-1.3.5.9 1.4 1.4 2.6 1.4|PM5 20c0-4 3-6 7-6s7 2 7 6|PM10.2 14.2 12 16.6l1.8-2.4");
+        SHAPES.put(Glyph.WOMAN, "C12 9 3.1|PM7.8 14.6c-.9-2.4-.7-4.6-.4-6.3C7.9 5.3 9.7 3.7 12 3.7s4.1 1.6 4.6 4.6c.3 1.7.5 3.9-.4 6.3|PM5 20.3c.2-3.6 3-5.3 7-5.3s6.8 1.7 7 5.3");
         SHAPES.put(Glyph.TARGET, "C12 12 8.5|C12 12 4.5|F12 12 1");
         SHAPES.put(Glyph.GLOBE, "C12 12 8.5|PM3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z");
         SHAPES.put(Glyph.STAR, "Pm12 3.5 2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8-4.3-4.1 5.9-.8z");

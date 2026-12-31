@@ -72,6 +72,7 @@ final class CircleAlerts {
                 case "task": return Lang.tr("Task from") + " " + name;
                 case "notice": return Lang.tr("Notice from") + " " + name;
                 case "challenge": return name + ": " + Lang.tr("a challenge for you");
+                case "invite": return name + ": " + Lang.tr("an invitation to a group");
                 case "asks": return Lang.tr(n == 1 ? "1 person asks to join" : n + " people ask to join");
                 default: return (kind.equals("idle") ? text : name) + ": " + Lang.tr(kind.equals("note") ? "a note for you" : CircleRules.said(kind));
             }
@@ -83,12 +84,13 @@ final class CircleAlerts {
                 case "notice": return text;
                 case "challenge": return Lang.tr("Who studies more hours this week");
                 case "asks": return name;
+                case "invite": return text;
                 default: return kind.equals("note") ? text : kind.equals("together") && !text.isEmpty() ? text : Lang.tr(under(kind));
             }
         }
 
         boolean important() {
-            return type.equals("task") || type.equals("notice") || type.equals("asks") || type.equals("word") && (kind.equals("note") || kind.equals("nudge") || kind.equals("lighter") || kind.equals("wake") || kind.equals("idle"));
+            return type.equals("task") || type.equals("notice") || type.equals("asks") || type.equals("invite") || type.equals("word") && (kind.equals("note") || kind.equals("nudge") || kind.equals("lighter") || kind.equals("wake") || kind.equals("idle"));
         }
     }
 
@@ -151,7 +153,7 @@ final class CircleAlerts {
                     continue;
                 }
                 if (hold) continue;   // after the slot, at the next reading
-                show(c, NOTE + Math.floorMod(key.hashCode(), 80), i.title(), i.line(c), i.circle);
+                show(c, NOTE + Math.floorMod(key.hashCode(), 80), i.title(), i.line(c), i.type.equals("invite") ? "" : i.circle);   // a group one is not in yet cannot be opened
                 now.add(key);
             }
             p(c).edit().putStringSet("al_told", now).apply();

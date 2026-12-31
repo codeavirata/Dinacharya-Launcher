@@ -209,6 +209,11 @@
             android:label="Study groups"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="My profile"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
             android:name=".HallActivity"
             android:exported="false"
             android:label="Study groups"

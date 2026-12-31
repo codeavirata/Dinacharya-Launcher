@@ -22,7 +22,7 @@ public class DriveJob extends JobService {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
             AccountStore a = new AccountStore(c);
-            if (!a.signedIn() || !BackupPolicy.automatic(a.frequency())) {
+            if (!a.signedIn() || !a.drive() || !BackupPolicy.automatic(a.frequency())) {
                 js.cancel(JOB_ID);
                 a.put("jobKey", "");
                 return;
@@ -54,7 +54,7 @@ public class DriveJob extends JobService {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
             AccountStore a = new AccountStore(c);
-            if (!a.signedIn() || !BackupPolicy.automatic(a.frequency())) return;
+            if (!a.signedIn() || !a.drive() || !BackupPolicy.automatic(a.frequency())) return;
             if (js.getPendingJob(SOON_ID) != null) return;
             js.schedule(new JobInfo.Builder(SOON_ID, new ComponentName(c, DriveJob.class))
                     .setRequiredNetworkType(a.wifiOnly() ? JobInfo.NETWORK_TYPE_UNMETERED : JobInfo.NETWORK_TYPE_ANY)
