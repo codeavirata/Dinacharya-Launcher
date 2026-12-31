@@ -318,7 +318,7 @@ public final class StudyActivity extends Activity {
         CircleKit.foot(this, box, "Your time is added up by subject. The names of your subjects stay on this phone.");
         ((LinearLayout.LayoutParams) box.getChildAt(box.getChildCount() - 1).getLayoutParams()).topMargin = Ui.dp(this, 20);
         today();
-        foot(Glyph.PLAY, "Start studying", () -> {
+        foot(Glyph.GO, "Start studying", () -> {
             if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
                 requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7);
             StudyStore.start(this, chosen, Math.abs(minutes));
@@ -771,7 +771,7 @@ public final class StudyActivity extends Activity {
         c = CircleKit.card(this, box, 12);
         if (by.isEmpty()) c.addView(Ui.label(this, "Nothing yet. Start studying, and your time shows here.", 15, Ui.MUTED, false), Ui.wide(this, 0));
         else bars(c, by);
-        foot(Glyph.PLAY, d.running == null ? "Start studying" : "Open the timer", () -> open(this, TIMER));
+        foot(Glyph.GO, d.running == null ? "Start studying" : "Open the timer", () -> open(this, TIMER));
     }
 
     private void goal() {

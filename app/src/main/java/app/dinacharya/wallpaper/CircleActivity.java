@@ -368,7 +368,7 @@ public class CircleActivity extends CircleScreen {
             }
         }
         if (open.boss && list.size() < 4) {
-            LinearLayout r = HallKit.fact(this, c, Glyph.PLUS, Looks.REST, Lang.tr("Add a mission"), Lang.tr(list.isEmpty() ? "Something everyone does each day" : "Up to 4 for each day"), null, 60);
+            LinearLayout r = HallKit.fact(this, c, Glyph.PLUS, Looks.STUDY, Lang.tr("Add a mission"), Lang.tr(list.isEmpty() ? "Something everyone does each day" : "Up to 4 for each day"), null, 60);
             r.setBackground(Ui.pressable(this, 0x00FFFFFF, 0, 12, Ui.RIPPLE));
             r.setOnClickListener(v -> addMission());
         }
@@ -663,7 +663,7 @@ public class CircleActivity extends CircleScreen {
         int goal = open.data.num("goal"), done = 0;
         for (int h : open.hours) done += h;
         if (goal <= 0) {
-            if (open.boss && byDay) box.addView(Kit.link(this, "Set a goal for everyone", v -> goalDialog()), Ui.wrap(this, 8));
+            if (open.boss && byDay) CircleKit.tap(this, CircleKit.list(this, box, 12), Glyph.TARGET, Looks.STUDY, "Set a goal for everyone", "Hours of study each week, everyone together", this::goalDialog);
             return;
         }
         LinearLayout c = CircleKit.card(this, box, 16);
@@ -969,7 +969,7 @@ public class CircleActivity extends CircleScreen {
         coming();
         LinearLayout c = CircleKit.card(this, box, 16), r = Kit.line(this);
         String name = open.data.str("name");
-        r.addView(CircleKit.tile(this, name, Looks.STUDY, 56));
+        r.addView(CircleKit.letter(this, name, 56));
         LinearLayout w = Kit.column(this);
         w.addView(CircleKit.own(this, name, 20, Ui.INK, true), plain());
         w.addView(CircleKit.own(this, Lang.tr(CircleClient.members(open.people.size() + open.mentors.size())), 14, Ui.MUTED, false), Ui.wide(this, 2));
@@ -1036,7 +1036,7 @@ public class CircleActivity extends CircleScreen {
         CircleKit.section(this, box, "Members", CircleKit.own(this, String.valueOf(open.people.size() + open.mentors.size()), 15, Ui.MUTED, true), 24);
         final LinearLayout list = Kit.column(this);
         final EditText e = CircleKit.field(this, "Search " + CircleClient.members(open.people.size() + open.mentors.size()), find, 24, false);
-        e.setBackground(Ui.box(this, CircleDraw.pale(), 0, 28));
+        CircleKit.finder(e);
         e.setCompoundDrawablesRelative(null, null, null, null);
         e.setTextSize(16);
         e.setPaddingRelative(Ui.dp(this, 20), 0, Ui.dp(this, 20), 0);

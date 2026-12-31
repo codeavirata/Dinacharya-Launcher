@@ -63,11 +63,13 @@ CAM="am start -a android.media.action.STILL_IMAGE_CAMERA"
 
 round() { k=$1; fresh "$L$S"; [ -n "$2" ] && lang $2; sign; stop; tab $G; sleep 3; shot ${k}01 0; up 700; shot ${k}02 0; up 300; shot ${k}03 0; co $CE 7 0; shot ${k}04 0; stop; co $CE 6 1; shot ${k}05 0
   stop; co $CE 6 3; shot ${k}06 0; up 500; shot ${k}07 0; stop; co $CE 6 0; at 612 $Y2 4; shot ${k}08 0; stop; more $CE manage; shot ${k}09 0; up 800; shot ${k}10 0; stop; more $CE share; up 700; shot ${k}11 0
-  stop; hall find; shot ${k}12 0; stop; hall look $PUB; shot ${k}13 0; stop; hall create; shot ${k}14 0; at 500 180 3; shot ${k}15 0; stop; hall exam; shot ${k}16 0; stop; more $CE rooms; shot ${k}17 0
+  stop; hall find; shot ${k}12 0; stop; hall look $PUB; shot ${k}13 0; stop; hall create; shot ${k}14 0; at 500 185 3; shot ${k}15 0; stop; hall exam; shot ${k}16 0; stop; more $CE rooms; shot ${k}17 0
   stop; go StudyActivity --es page timer; sleep 3; shot ${k}18 0; tapon "Start studying" 6; shot ${k}19 0; bad "round $k $2"; }
 case $API in
- 34) look 1 1; round p; look 1 2; round q; look 2 1; round r; ;;
- 33) look 0 1; round p; look 3 1; round q; look 0 2; round r; ;;
- 36) adb shell settings put system font_scale 1.3; look 2 2; round p ta; look 1 1; round q hi; adb shell settings put system font_scale 1.0;;
+ 34) look 1 1; round p; look 2 1; round r;;
+ 33) look 0 1; round p; look 3 1; round q;;
+ 36) look 3 2; round p; look 2 2; round q; adb shell settings put system font_scale 1.3; look 0 2; round r hi; adb shell settings put system font_scale 1.0;;
 esac
+fresh "$L$S"; sign; tab $G; sleep 6
+adb shell monkey -p $P -s 11 --throttle 150 --pct-syskeys 0 --ignore-security-exceptions 700 2>&1 | tail -2 | sed 's/^/@@NOTE monkey /'; bad "random taps"
 exit 0

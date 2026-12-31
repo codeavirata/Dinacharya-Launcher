@@ -171,7 +171,7 @@ final class CircleKit {
         e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(most)});
         e.setInputType(InputType.TYPE_CLASS_TEXT | (code ? InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS : InputType.TYPE_TEXT_FLAG_CAP_SENTENCES));
         android.graphics.drawable.StateListDrawable s = new android.graphics.drawable.StateListDrawable();   // the accent shows where one types
-        s.addState(new int[]{android.R.attr.state_focused}, outlined(a, Ui.SURFACE, Ui.TEAL_DARK, 2, chipR() + 2));
+        s.addState(new int[]{android.R.attr.state_focused}, outlined(a, Ui.SURFACE, picked(), 2, chipR() + 2));
         s.addState(new int[]{}, outlined(a, Ui.SURFACE, edge(), 1, chipR() + 2));
         e.setBackground(s);
         e.setPadding(Ui.dp(a, 16), Ui.dp(a, 8), Ui.dp(a, 16), Ui.dp(a, 8));
@@ -274,7 +274,26 @@ final class CircleKit {
 
     /** The quiet ground of an icon: one tint of the accent for all of them, so that the words of a list are read first. */
     static int calm() {
-        return DaySky.mix(CircleDraw.base(), Ui.TEAL, Ui.night ? 0.2f : 0.11f);
+        return DaySky.mix(solid(Ui.SURFACE), solid(Ui.TONAL), Ui.night ? 0.62f : 0.6f);
+    }
+
+    /** The words on a tonal button and on a chip that is on: the accent, or the plain ink in the themes whose accent is for small marks only. */
+    static int tonalInk() {
+        return Kit.sunrise() ? Ui.INK : accentOn(Ui.TONAL);
+    }
+
+    /** The line round what is picked. */
+    private static int picked() {
+        return Kit.sunrise() ? Ui.TEAL : Ui.TEAL_DARK;
+    }
+
+    /** A field to search in: a quiet round ground, and the accent round it while one types. */
+    static void finder(EditText e) {
+        Context c = e.getContext();
+        android.graphics.drawable.StateListDrawable s = new android.graphics.drawable.StateListDrawable();
+        s.addState(new int[]{android.R.attr.state_focused}, outlined(c, calm(), picked(), 2, 27));
+        s.addState(new int[]{}, Ui.box(c, calm(), 0, 27));
+        e.setBackground(s);
     }
 
     /** The line round a chip or a field that is not picked. */
@@ -297,7 +316,7 @@ final class CircleKit {
     /** The large button of a page or a card, 52dp high: filled for the one main answer, tonal for the other. */
     static View answer(Context c, boolean main, int glyph, String label, View.OnClickListener click) {
         LinearLayout b = Kit.line(c);
-        int ink = main ? Ui.BTN_INK : accentOn(Ui.TONAL);
+        int ink = main ? Ui.BTN_INK : tonalInk();
         b.setGravity(Gravity.CENTER);
         b.setMinimumHeight(Ui.dp(c, 52));
         b.setPadding(Ui.dp(c, 16), Ui.dp(c, 4), Ui.dp(c, 16), Ui.dp(c, 4));
@@ -334,8 +353,9 @@ final class CircleKit {
     }
 
     static View icon(Activity a, int glyph, int type, float d) {
-        boolean own = type == Looks.REST || glyph == Glyph.LAMP && type == Looks.MEAL;
-        return icon(a, glyph, own ? ground(type) : calm(), own ? ink(type) : accentOn(calm()), d);
+        if (type == Looks.REST) return icon(a, glyph, DaySky.mix(CircleDraw.base(), Ui.MUTED, Ui.night ? 0.24f : 0.13f), Ui.MUTED, d);   // over, or empty
+        boolean lamp = glyph == Glyph.LAMP && type == Looks.MEAL;
+        return icon(a, glyph, lamp ? ground(type) : calm(), lamp ? ink(type) : accentOn(calm()), d);
     }
 
     /** What stands at the end of a row that opens something: a number or a word, and the arrow after it. */
@@ -356,13 +376,18 @@ final class CircleKit {
         return v;
     }
 
+    /** The badge of a group: its first letter. */
+    static View letter(Activity a, String name, float d) {
+        TextView t = (TextView) tile(a, name, Looks.STUDY, d);
+        t.setBackground(Ui.box(a, calm(), 0, d * 0.3f));
+        t.setTextColor(accentOn(calm()));
+        return t;
+    }
+
     /** The head of a card about a group: its letter, its name with a line under it, and how things stand (may be null). */
     static LinearLayout group(Activity a, LinearLayout into, String name, View under, View end) {
         LinearLayout r = Kit.line(a);
-        TextView t = (TextView) tile(a, name, Looks.STUDY, 44);
-        t.setBackground(Ui.box(a, calm(), 0, 13));
-        t.setTextColor(accentOn(calm()));
-        r.addView(t);
+        r.addView(letter(a, name, 44));
         LinearLayout w = Kit.column(a);
         TextView n = own(a, name, 16, Ui.INK, true);
         n.setMaxLines(2);
@@ -524,7 +549,7 @@ final class CircleKit {
     }
 
     static TextView small(Activity a, String label, boolean main, View.OnClickListener click) {
-        TextView t = Ui.label(a, label, 14, main ? Ui.BTN_INK : accentOn(Ui.TONAL), true);
+        TextView t = Ui.label(a, label, 14, main ? Ui.BTN_INK : tonalInk(), true);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
         t.setMinWidth(Ui.dp(a, 64));
@@ -647,9 +672,9 @@ final class CircleKit {
     /** The look of a chip, 40dp high to see and 48 to touch: filled in the accent when it is on, with a fine line when it is not. */
     static void chip(TextView t, boolean on) {
         Context c = t.getContext();
-        t.setBackground(touch(c, outlined(c, on ? Ui.TONAL : Ui.SURFACE, on ? Ui.TEAL_DARK : edge(), 1, chipR()), chipR(), 4));
+        t.setBackground(touch(c, outlined(c, on ? Ui.TONAL : Ui.SURFACE, on ? picked() : edge(), 1, chipR()), chipR(), 4));
         t.setPadding(Ui.dp(c, 14), Ui.dp(c, 6), Ui.dp(c, 14), Ui.dp(c, 6));   // after the ground, which has a padding of its own
-        t.setTextColor(on ? accentOn(Ui.TONAL) : Ui.INK);
+        t.setTextColor(on ? tonalInk() : Ui.INK);
         t.setSelected(on);
     }
 

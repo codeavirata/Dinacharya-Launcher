@@ -195,7 +195,7 @@ public class CircleMoreActivity extends CircleScreen {
             int asks = open.data.num("asks");
             CircleKit.tap(this, p, CircleKit.icon(this, Glyph.INVITE, Looks.EXERCISE), Lang.tr("Who can join"), Lang.tr("The code, the rules and the people who ask"), asks > 0 ? CircleKit.tag(this, String.valueOf(asks), Looks.AFFAIRS) : Kit.chevron(this), () -> go("join"));
             if (open.people.size() >= 10) CircleKit.tap(this, p, Glyph.LAYERS, Looks.NIGHT, "Teams", "Equal teams, ranked against each other", this::teamsDialog);
-            if (open.owner) CircleKit.tap(this, p, Glyph.LOCK, Looks.REST, "Removed people", "Let someone back in", () -> go("gone"));
+            if (open.owner) CircleKit.tap(this, p, Glyph.LOCK, Looks.STUDY, "Removed people", "Let someone back in", () -> go("gone"));
 
             CircleKit.section(this, box, "The hall", null, 24);
             LinearLayout q = CircleKit.list(this, box, 8);
