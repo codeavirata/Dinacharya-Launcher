@@ -101,31 +101,25 @@ final class HallKit {
         }
     }
 
-    /** A row of small lamps: so many of a group are lit. */
+    /** The places of a group in one slim line, as wide as its card: those where someone studies are lit. */
     static final class Lamps extends CircleDraw.Art {
         private final int lit, all;
 
         Lamps(Context c, int live, int of) {
-            super(c, 18);
+            super(c, 6);
             all = Math.max(1, Math.min(10, of));
             lit = of <= 10 ? Math.min(all, live) : live == 0 ? 0 : Math.max(1, Math.min(all, Math.round(live * 10f / of)));
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         }
 
         @Override
-        protected void onMeasure(int w, int h) {
-            setMeasuredDimension(Ui.dp(getContext(), all * 19 - 5), Ui.dp(getContext(), 18));
-        }
-
-        @Override
         void art(Canvas c, float w, float h) {
             boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
+            float one = (w - (all - 1) * 4) / all;
             for (int i = 0; i < all; i++) {
-                float x = rtl ? w - 14 - i * 19 : i * 19;
-                p.setColor(i < lit ? glow() : DaySky.mix(CircleDraw.base(), Ui.MUTED, Ui.night ? 0.3f : 0.18f));
-                Path one = new Path();
-                one.addRoundRect(x, 0, x + 14, 18, new float[]{7, 7, 7, 7, 3, 3, 3, 3}, Path.Direction.CW);
-                c.drawPath(one, p);
+                float x = i * (one + 4);
+                if (rtl) x = w - x - one;
+                bar(c, x, 0, x + one, 6, 3, i < lit ? glow() : DaySky.mix(CircleDraw.base(), Ui.MUTED, Ui.night ? 0.3f : 0.18f));
             }
         }
     }
@@ -160,12 +154,18 @@ final class HallKit {
         return t;
     }
 
+    /** What is picked stands out of its ground, by day and by night. */
+    private static int thumb() {
+        return Ui.night ? DaySky.mix(CircleDraw.base(), Ui.TEAL, 0.42f) : 0xFFFFFFFF;
+    }
+
     /** Joined choices of one width, the one that is on raised. {@code names} are in the person's language already. */
     static View segments(Activity a, String[] names, int at, java.util.function.IntConsumer pick) {
         LinearLayout r = Kit.line(a);
-        int in = Ui.dp(a, 4);
+        int in = Ui.dp(a, 3);
         r.setPadding(in, in, in, in);
-        r.setBackground(Ui.box(a, CircleDraw.pale(), 0, 28));
+        float out = Kit.sunrise() ? 25 : 14;
+        r.setBackground(Ui.box(a, CircleDraw.pale(), 0, out));
         for (int i = 0; i < names.length; i++) {
             final int k = i;
             TextView t = CircleKit.own(a, names[i], 14, i == at ? Ui.INK : Ui.MUTED, true);
@@ -174,7 +174,8 @@ final class HallKit {
             t.setMinHeight(Ui.dp(a, 44));
             t.setMinimumHeight(Ui.dp(a, 44));
             t.setSelected(i == at);
-            t.setBackground(Ui.pressable(a, i == at ? Ui.SURFACE : 0x00FFFFFF, 0, 22, Ui.RIPPLE));
+            t.setBackground(Ui.pressable(a, i == at ? thumb() : 0x00FFFFFF, 0, out - 3, Ui.RIPPLE));
+            if (i == at && !Ui.night) t.setElevation(Ui.dp(a, 1));
             t.setOnClickListener(v -> pick.accept(k));
             r.addView(t, Kit.grow());
         }
@@ -223,7 +224,7 @@ final class HallKit {
         LinearLayout r = Kit.line(a);
         r.setMinimumHeight(Ui.dp(a, high));
         r.setPadding(0, Ui.dp(a, 6), 0, Ui.dp(a, 6));
-        View g = CircleKit.icon(a, glyph, CircleKit.ground(type), CircleKit.ink(type), 38);
+        View g = CircleKit.icon(a, glyph, type, 38);
         r.addView(g);
         LinearLayout w = Kit.column(a);
         w.addView(CircleKit.own(a, title, high > 58 ? 16 : 15, Ui.INK, false), Ui.wide(a, 0));

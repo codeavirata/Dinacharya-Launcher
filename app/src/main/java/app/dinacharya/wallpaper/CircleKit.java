@@ -2,7 +2,9 @@ package app.dinacharya.wallpaper;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -163,12 +165,15 @@ final class CircleKit {
         e.setText(now);
         e.setTextColor(Ui.INK);
         e.setHintTextColor(Ui.MUTED);
-        e.setTextSize(18);
+        e.setTextSize(16);
         e.setTypeface(Ui.words(false));
-        e.setMinHeight(Ui.dp(a, 56));
+        e.setMinHeight(Ui.dp(a, 54));
         e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(most)});
         e.setInputType(InputType.TYPE_CLASS_TEXT | (code ? InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS : InputType.TYPE_TEXT_FLAG_CAP_SENTENCES));
-        e.setBackground(Ui.box(a, 0x00FFFFFF, Ui.MUTED, Kit.sunrise() ? 16 : 6));
+        android.graphics.drawable.StateListDrawable s = new android.graphics.drawable.StateListDrawable();   // the accent shows where one types
+        s.addState(new int[]{android.R.attr.state_focused}, outlined(a, Ui.SURFACE, Ui.TEAL_DARK, 2, chipR() + 2));
+        s.addState(new int[]{}, outlined(a, Ui.SURFACE, edge(), 1, chipR() + 2));
+        e.setBackground(s);
         e.setPadding(Ui.dp(a, 16), Ui.dp(a, 8), Ui.dp(a, 16), Ui.dp(a, 8));
         return e;
     }
@@ -249,9 +254,125 @@ final class CircleKit {
         return DaySky.mix(CircleDraw.base(), strong(type), Ui.night ? 0.26f : 0.2f);
     }
 
-    /** An icon on a tinted ground with soft corners. People are round; things are square. */
+    // ---- the measures every part keeps to: three sizes of button, one chip, one accent
+
+    /** The corners of a chip, a field and the thumb of a switch between views: those of the theme. */
+    static float chipR() {
+        return Kit.sunrise() ? 20 : 12;
+    }
+
+    /** The accent where it can be read on {@code ground}, and else the plain ink. */
+    static int accentOn(int ground) {
+        double a = android.graphics.Color.luminance(solid(Ui.TEAL_DARK)), b = android.graphics.Color.luminance(solid(ground));
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5 ? Ui.TEAL_DARK : Ui.INK;
+    }
+
+    private static int solid(int c) {
+        int k = c >>> 24;
+        return k == 255 ? c : DaySky.mix(CircleDraw.base(), 0xFF000000 | c, k / 255f);
+    }
+
+    /** The quiet ground of an icon: one tint of the accent for all of them, so that the words of a list are read first. */
+    static int calm() {
+        return DaySky.mix(CircleDraw.base(), Ui.TEAL, Ui.night ? 0.2f : 0.11f);
+    }
+
+    /** The line round a chip or a field that is not picked. */
+    static int edge() {
+        return DaySky.mix(CircleDraw.base(), Ui.MUTED, Ui.night ? 0.42f : 0.36f);
+    }
+
+    static GradientDrawable outlined(Context c, int fill, int stroke, float strokeDp, float r) {
+        GradientDrawable g = Ui.box(c, fill, 0, r);
+        if (stroke != 0) g.setStroke(Math.max(1, Ui.dp(c, strokeDp)), stroke);
+        return g;
+    }
+
+    /** {@code g} with a ripple, {@code up} dp less high than the room that can be touched. */
+    private static android.graphics.drawable.Drawable touch(Context c, GradientDrawable g, float r, float up) {
+        int in = Ui.dp(c, up);
+        return new android.graphics.drawable.InsetDrawable(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Ui.RIPPLE), g, Ui.box(c, 0xFFFFFFFF, 0, r)), 0, in, 0, in);
+    }
+
+    /** The large button of a page or a card, 52dp high: filled for the one main answer, tonal for the other. */
+    static View answer(Context c, boolean main, int glyph, String label, View.OnClickListener click) {
+        LinearLayout b = Kit.line(c);
+        int ink = main ? Ui.BTN_INK : accentOn(Ui.TONAL);
+        b.setGravity(Gravity.CENTER);
+        b.setMinimumHeight(Ui.dp(c, 52));
+        b.setPadding(Ui.dp(c, 16), Ui.dp(c, 4), Ui.dp(c, 16), Ui.dp(c, 4));
+        b.setBackground(Ui.pressable(c, main ? Ui.BTN : Ui.TONAL, 0, 26, main ? DaySky.alpha(Ui.BTN_INK, 0.24f) : Ui.RIPPLE));
+        b.setClickable(true);
+        b.setFocusable(true);
+        b.setContentDescription(Lang.tr(label));
+        b.setOnClickListener(click);
+        Ui.springy(b);
+        if (glyph >= 0) b.addView(new Glyph(c, glyph, ink), new LinearLayout.LayoutParams(Ui.dp(c, 18), Ui.dp(c, 18)));
+        TextView t = Ui.label(c, label, 15, ink, true);
+        t.setMaxLines(2);
+        t.setGravity(Gravity.CENTER);
+        b.addView(t, Kit.start(c, -2, -2, glyph >= 0 ? 8 : 0));
+        return b;
+    }
+
+    /** The place of the main button at the foot of a page: a line shows where the page goes on under it, and only while it does. */
+    static void dock(Kit.Frame f) {
+        final View line = new View(f.root.getContext());
+        line.setBackgroundColor(Ui.LINE);
+        line.setVisibility(View.INVISIBLE);
+        f.root.addView(line, f.root.indexOfChild(f.foot), new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(f.root.getContext(), 1))));
+        final Runnable look = () -> line.setVisibility(f.foot.getVisibility() == View.VISIBLE && f.scroll.canScrollVertically(1) ? View.VISIBLE : View.INVISIBLE);
+        f.scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> look.run());
+        f.scroll.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> v.post(look));
+        f.body.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> v.post(look));
+        f.root.setTag(line);
+    }
+
+    /** An icon on its quiet ground with soft corners. People are round; things are square. Only a lamp has its own yellow. */
     static View icon(Activity a, int glyph, int type) {
-        return icon(a, glyph, ground(type), ink(type), 40);
+        return icon(a, glyph, type, 40);
+    }
+
+    static View icon(Activity a, int glyph, int type, float d) {
+        boolean own = type == Looks.REST || glyph == Glyph.LAMP && type == Looks.MEAL;
+        return icon(a, glyph, own ? ground(type) : calm(), own ? ink(type) : accentOn(calm()), d);
+    }
+
+    /** What stands at the end of a row that opens something: a number or a word, and the arrow after it. */
+    static View more(Activity a, View end) {
+        LinearLayout r = Kit.line(a);
+        r.addView(end, new LinearLayout.LayoutParams(-2, -2));
+        View c = Kit.chevron(a);
+        ((LinearLayout.LayoutParams) c.getLayoutParams()).setMarginStart(Ui.dp(a, 4));
+        r.addView(c);
+        return r;
+    }
+
+    /** A small round light before a few words: on or off. */
+    static View light(Activity a, int color) {
+        View v = new View(a);
+        v.setBackground(Ui.box(a, color, 0, 4));
+        v.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, 8), Ui.dp(a, 8)));
+        return v;
+    }
+
+    /** The head of a card about a group: its letter, its name with a line under it, and how things stand (may be null). */
+    static LinearLayout group(Activity a, LinearLayout into, String name, View under, View end) {
+        LinearLayout r = Kit.line(a);
+        TextView t = (TextView) tile(a, name, Looks.STUDY, 44);
+        t.setBackground(Ui.box(a, calm(), 0, 13));
+        t.setTextColor(accentOn(calm()));
+        r.addView(t);
+        LinearLayout w = Kit.column(a);
+        TextView n = own(a, name, 16, Ui.INK, true);
+        n.setMaxLines(2);
+        n.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        w.addView(n, Ui.wide(a, 0));
+        w.addView(under, Ui.wide(a, 2));
+        r.addView(w, after(a, 14));
+        if (end != null) r.addView(end, Kit.start(a, -2, -2, 10));
+        into.addView(r, Ui.wide(a, 0));
+        return r;
     }
 
     static View icon(Activity a, int glyph, int fill, int ink, float d) {
@@ -329,8 +450,8 @@ final class CircleKit {
         LinearLayout c = card(a, into, top);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
         c.setPadding(Ui.dp(a, 24), Ui.dp(a, 32), Ui.dp(a, 24), Ui.dp(a, 28));
-        c.addView(icon(a, glyph, ground(type), ink(type), 72));
-        TextView t = Ui.label(a, title, 20, Ui.INK, true), u = Ui.label(a, line, 15, Ui.MUTED, false);
+        c.addView(icon(a, glyph, type, 64));
+        TextView t = Ui.label(a, title, 19, Ui.INK, true), u = Ui.label(a, line, 15, Ui.MUTED, false);
         t.setGravity(Gravity.CENTER);
         u.setGravity(Gravity.CENTER);
         c.addView(t, Ui.wide(a, 18));
@@ -397,20 +518,19 @@ final class CircleKit {
         into.addView(t, Ui.wide(a, 4));
     }
 
-    /** The small tonal answer at the end of a row: 44dp high to see, 48 to touch. */
+    /** The small tonal answer at the end of a row: 36dp high to see, 48 to touch. */
     static TextView small(Activity a, String label, View.OnClickListener click) {
         return small(a, label, false, click);
     }
 
     static TextView small(Activity a, String label, boolean main, View.OnClickListener click) {
-        TextView t = Ui.label(a, label, 14, main ? Ui.BTN_INK : Ui.INK, true);
+        TextView t = Ui.label(a, label, 14, main ? Ui.BTN_INK : accentOn(Ui.TONAL), true);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
-        t.setMinWidth(Ui.dp(a, 72));
+        t.setMinWidth(Ui.dp(a, 64));
         t.setMaxWidth(Ui.dp(a, 190));
-        int up = Ui.dp(a, 2);
-        t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, main ? Ui.BTN : Ui.TONAL, 0, 22, Ui.RIPPLE), 0, up, 0, up));
-        t.setPadding(Ui.dp(a, 18), up, Ui.dp(a, 18), up);   // after the ground, which has a padding of its own
+        t.setBackground(touch(a, Ui.box(a, main ? Ui.BTN : Ui.TONAL, 0, 18), 18, 6));
+        t.setPadding(Ui.dp(a, 16), Ui.dp(a, 8), Ui.dp(a, 16), Ui.dp(a, 8));   // after the ground, which has a padding of its own
         t.setOnClickListener(click);
         Ui.springy(t);
         return t;
@@ -519,11 +639,28 @@ final class CircleKit {
         t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(Ui.dp(a, 48));
-        int up = Ui.dp(a, 2);
-        t.setBackground(new android.graphics.drawable.InsetDrawable(Ui.pressable(a, on ? Ui.TONAL : Ui.SURFACE, on ? 0 : CircleDraw.faint(), 22, Ui.RIPPLE), 0, up, 0, up));
-        t.setPadding(Ui.dp(a, 16), up, Ui.dp(a, 16), up);
-        t.setSelected(on);
+        chip(t, on);
         t.setOnClickListener(click);
+        return t;
+    }
+
+    /** The look of a chip, 40dp high to see and 48 to touch: filled in the accent when it is on, with a fine line when it is not. */
+    static void chip(TextView t, boolean on) {
+        Context c = t.getContext();
+        t.setBackground(touch(c, outlined(c, on ? Ui.TONAL : Ui.SURFACE, on ? Ui.TEAL_DARK : edge(), 1, chipR()), chipR(), 4));
+        t.setPadding(Ui.dp(c, 14), Ui.dp(c, 6), Ui.dp(c, 14), Ui.dp(c, 6));   // after the ground, which has a padding of its own
+        t.setTextColor(on ? accentOn(Ui.TONAL) : Ui.INK);
+        t.setSelected(on);
+    }
+
+    /** A chip that adds something: a plus before its words. {@code name} is in the person's language already. */
+    static TextView adder(Activity a, String name, View.OnClickListener click) {
+        TextView t = typed(a, name, false, click);
+        int ink = accentOn(CircleDraw.base());
+        t.setTextColor(ink);
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph.drawable(a, Glyph.PLUS, ink, Ui.dp(a, 16)), null, null, null);
+        t.setCompoundDrawablePadding(Ui.dp(a, 6));
+        t.setPaddingRelative(Ui.dp(a, 12), Ui.dp(a, 6), Ui.dp(a, 14), Ui.dp(a, 6));
         return t;
     }
 
@@ -559,22 +696,7 @@ final class CircleKit {
 
     /** The same for words that are in the person's language already. */
     static View twoTyped(Activity a, String left, String right, int at, java.util.function.IntConsumer pick) {
-        LinearLayout r = Kit.line(a);
-        int in = Ui.dp(a, 4);
-        r.setPadding(in, in, in, in);
-        r.setBackground(Ui.box(a, CircleDraw.pale(), 0, 28));
-        for (int i = 0; i < 2; i++) {
-            final int k = i;
-            TextView t = own(a, i == 0 ? left : right, 14, i == at ? Ui.INK : Ui.MUTED, true);
-            t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-            t.setGravity(Gravity.CENTER);
-            t.setMinHeight(Ui.dp(a, 48));
-            t.setSelected(i == at);
-            t.setBackground(Ui.pressable(a, i == at ? Ui.SURFACE : 0x00FFFFFF, 0, 24, Ui.RIPPLE));
-            t.setOnClickListener(v -> pick.accept(k));
-            r.addView(t, Kit.grow());
-        }
-        return r;
+        return HallKit.segments(a, new String[]{left, right}, at, pick);
     }
 
     /** One of a few answers, with what it means. */
@@ -599,7 +721,7 @@ final class CircleKit {
         LinearLayout r = Kit.line(a);
         r.addView(one, new LinearLayout.LayoutParams(0, -1, 1f));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1f);
-        lp.setMarginStart(Ui.dp(a, 8));
+        lp.setMarginStart(Ui.dp(a, 10));
         r.addView(two, lp);
         into.addView(r, Ui.wide(a, top));
     }

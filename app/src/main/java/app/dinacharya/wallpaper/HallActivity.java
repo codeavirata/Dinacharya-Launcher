@@ -63,6 +63,7 @@ public final class HallActivity extends LangActivity {
         }
         String title = page.equals(FIND) ? "Find a group" : page.equals(CREATE) ? "Create a group" : page.equals(EXAM) ? "Ranking by exam" : "";
         f = Kit.frame(this, title, this::finish);
+        CircleKit.dock(f);
         box = f.body;
         Insets.pad(f.root);
         setContentView(f.root);
@@ -200,7 +201,7 @@ public final class HallActivity extends LangActivity {
         note.setText("One moment\u2026");
         f.foot.setVisibility(View.VISIBLE);
         f.foot.removeAllViews();
-        CircleKit.pair(this, f.foot, Kit.answer(this, false, -1, "Join with a code", v -> code()), Kit.answer(this, true, Glyph.PLUS, "Create", v -> open(this, CREATE, null)), 0);
+        CircleKit.pair(this, f.foot, CircleKit.answer(this, false, -1, "Join with a code", v -> code()), CircleKit.answer(this, true, Glyph.PLUS, "Create", v -> open(this, CREATE, null)), 0);
         search();
     }
 
@@ -226,26 +227,16 @@ public final class HallActivity extends LangActivity {
     private void one(final Map<String, Object> m) {
         LinearLayout c = CircleKit.card(this, list, list.getChildCount() == 0 ? 12 : 10);
         c.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
-        LinearLayout h = Kit.line(this);
-        TextView n = CircleKit.own(this, CircleClient.str(m, "name"), 16, Ui.INK, true);
-        n.setMaxLines(2);
-        h.addView(n, Kit.grow());
-        String e = HallKit.examName(CircleClient.str(m, "exam"));
-        if (!e.isEmpty()) h.addView(CircleKit.tag(this, e, Looks.AFFAIRS), Kit.start(this, -2, -2, 8));
-        c.addView(h, Ui.wide(this, 0));
         int g = CircleClient.num(m, "goal"), avg = CircleClient.num(m, "avg"), live = CircleClient.num(m, "live");
+        String e = HallKit.examName(CircleClient.str(m, "exam"));
         String say = (g > 0 ? HallKit.aDay(g) : Lang.tr("No daily goal")) + (avg > 0 ? ", " + Lang.tr("average") + " " + Lang.tr(CircleRules.span(avg)) : "");
-        LinearLayout r = Kit.line(this);
-        r.addView(CircleKit.own(this, say, 14, Ui.MUTED, false), Kit.grow());
-        r.addView(CircleKit.own(this, Lang.tr(CircleClient.num(m, "n") + " of " + CircleClient.num(m, "size")), 14, Ui.MUTED, false), Kit.start(this, -2, -2, 10));
-        c.addView(r, Ui.wide(this, 8));
-        LinearLayout l = Kit.line(this);
-        View lamp = new View(this);
-        lamp.setBackground(Kit.corners(this, live > 0 ? HallKit.glow() : CircleDraw.faint(), 6, 6, 2, 2));
-        l.addView(lamp, new LinearLayout.LayoutParams(Ui.dp(this, 11), Ui.dp(this, 14)));
+        CircleKit.group(this, c, CircleClient.str(m, "name"), CircleKit.quiet(this, say), e.isEmpty() ? null : CircleKit.tag(this, e, Looks.STUDY));
         boolean mine = CircleClient.yes(m, "mine");
-        l.addView(CircleKit.own(this, mine ? Lang.tr("You are in it") : live > 0 ? Lang.tr(live + " studying now") : Lang.tr("Nobody is studying now"), 14, live > 0 || mine ? Ui.AMBER : Ui.MUTED, live > 0), Kit.start(this, -2, -2, 7));
-        c.addView(l, Ui.wide(this, 7));
+        LinearLayout l = Kit.line(this);
+        l.addView(CircleKit.light(this, live > 0 ? HallKit.glow() : CircleKit.edge()));
+        l.addView(CircleKit.own(this, mine ? Lang.tr("You are in it") : live > 0 ? Lang.tr(live + " studying now") : Lang.tr("Nobody is studying now"), 13, live > 0 || mine ? Ui.AMBER : Ui.MUTED, live > 0), CircleKit.after(this, 7));
+        l.addView(CircleKit.quiet(this, Lang.tr(CircleClient.num(m, "n") + " of " + CircleClient.num(m, "size"))), Kit.start(this, -2, -2, 10));
+        c.addView(l, Ui.wide(this, 12));
         c.setBackground(Ui.pressable(this, Ui.SURFACE, 0, Kit.cardR(), Ui.RIPPLE));
         c.setOnClickListener(v -> {
             if (mine) group(CircleClient.str(m, "id"));
@@ -322,7 +313,7 @@ public final class HallActivity extends LangActivity {
         note.setText(r.yes("waits") ? "You have asked already. The owner has to accept you." : r.num("members") >= size ? "This group is full." : "");
         f.foot.removeAllViews();
         f.foot.setVisibility(View.VISIBLE);
-        if (!r.yes("waits") && r.num("members") < size) f.foot.addView(Kit.answer(this, true, -1, r.yes("ask") ? "Ask to join" : "Join the group", v -> join()), Ui.wide(this, 0));
+        if (!r.yes("waits") && r.num("members") < size) f.foot.addView(CircleKit.answer(this, true, -1, r.yes("ask") ? "Ask to join" : "Join the group", v -> join()), Ui.wide(this, 0));
     }
 
     /** Chips to choose the subjects that count; none chosen means all of them. {@code chosen} is changed in place. */
@@ -442,7 +433,7 @@ public final class HallActivity extends LangActivity {
         draw[0].run();
         f.foot.removeAllViews();
         f.foot.setVisibility(View.VISIBLE);
-        f.foot.addView(Kit.answer(this, true, -1, "Create the group", v -> make()), Ui.wide(this, 0));
+        f.foot.addView(CircleKit.answer(this, true, -1, "Create the group", v -> make()), Ui.wide(this, 0));
     }
 
     static void who(Activity a, LinearLayout into, int now, java.util.function.IntConsumer pick) {
@@ -569,11 +560,11 @@ public final class HallActivity extends LangActivity {
         box.addView(note, Ui.wide(this, 8));
         f.foot.removeAllViews();
         f.foot.setVisibility(View.VISIBLE);
-        if (!on) f.foot.addView(Kit.answer(this, true, -1, "Take part", v -> nick("")), Ui.wide(this, 0));
-        else CircleKit.pair(this, f.foot, Kit.answer(this, false, -1, "Leave the ranking", v -> CircleKit.sure(this, "Leave the ranking?", "Your nickname and your numbers in it are deleted.", "Leave", () -> ask(q -> {
+        if (!on) f.foot.addView(CircleKit.answer(this, true, -1, "Take part", v -> nick("")), Ui.wide(this, 0));
+        else CircleKit.pair(this, f.foot, CircleKit.answer(this, false, -1, "Leave the ranking", v -> CircleKit.sure(this, "Leave the ranking?", "Your nickname and your numbers in it are deleted.", "Leave", () -> ask(q -> {
             StudyCount.setExam(this, false);
             loadExam();
-        }, "exam", "off", true))), Kit.answer(this, false, -1, "Change nickname", v -> nick(r.str("nick"))), 0);
+        }, "exam", "off", true))), CircleKit.answer(this, false, -1, "Change nickname", v -> nick(r.str("nick"))), 0);
         if (y > 0) f.scroll.post(() -> f.scroll.scrollTo(0, y));
     }
 
