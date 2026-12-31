@@ -381,7 +381,7 @@ final class AnalyticsTab {
         card.setPadding(Ui.dp(a, 18), Ui.dp(a, 14), Ui.dp(a, 18), Ui.dp(a, 14));
         card.addView(a.note("Pro opens the saved days, weekly and monthly trends, the app audit and CSV export. Today's report stays free."));
         card.addView(Ui.button(a, "See Pro", true, v -> ProPrompt.open(a)), Ui.wide(a, 10));
-        ProPrompt.addOffer(a, card, 8, this::redraw);
+        ProPrompt.addOffer(a, DayPass.areaMask(DayPass.AREA_REPORTS), card, 8, this::redraw);
         root.addView(card, Ui.wide(a, 12));
     }
 

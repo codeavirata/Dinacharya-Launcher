@@ -207,20 +207,20 @@ public class ProActivity extends LangActivity {
         }
     }
 
-    /** The free-day banner: a play circle, "Try Pro free for 24 hours", "Watch 3 short videos", a chevron. Tapping it starts the videos. */
+    /** The way to try one feature: a play circle, "Try one feature free for a day", "Pick one, then watch 2 short videos", a chevron. Tapping it opens the list. */
     private void fluidTrial(Pro p, boolean owned) {
         try {
             if (owned || !VideoPass.offered(this)) return;
-            boolean can = p.canStartPass();
-            String running = can ? "" : ProPrompt.runningLine(this);
-            if (!can && running.isEmpty()) return;
+            String no = VideoPass.whyNot(this);
+            boolean can = no.isEmpty() && p.canStartPass();
+            if (!can && no.isEmpty()) return;
             int counted = VideoPass.counted(this);
             LinearLayout banner = Kit.column(this);
-            LinearLayout r = Kit.row(this, Kit.badge(this, Glyph.PLAY, 1), can ? (counted > 0 ? VideoProgress.buttonText(counted) : "Try Pro free for 24 hours") : running,
-                    can ? (counted > 0 ? VideoProgress.progressText(counted) : "Watch " + VideoProgress.NEED + " short videos") : null, can ? Kit.chevron(this) : null);
+            LinearLayout r = Kit.row(this, Kit.badge(this, Glyph.PLAY, 1), can ? "Try one feature free for a day" : no,
+                    can ? (counted > 0 ? VideoProgress.progressText(counted) : "Pick one, then watch " + VideoProgress.NEED + " short videos") : null, can ? Kit.chevron(this) : null);
             if (can) {
-                r.setOnClickListener(v -> VideoPass.watch(this, this::render));
-                r.setContentDescription(Lang.tr("Try Pro free for 24 hours") + ", " + Lang.tr("Watch") + " " + VideoProgress.NEED + " " + Lang.tr("short videos"));
+                r.setOnClickListener(v -> ProPrompt.pick(this, DayPass.BY_VIDEO, this::render));
+                r.setContentDescription(Lang.tr("Try one feature free for a day") + ", " + Lang.tr("Pick one, then watch " + VideoProgress.NEED + " short videos"));
                 VideoPass.warm(this);
             }
             banner.addView(r, Ui.wide(this, 0));

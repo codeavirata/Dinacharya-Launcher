@@ -703,7 +703,7 @@ public class LauncherSettingsActivity extends LangActivity {
             addRow(c, Ui.button(this, "See Pro", true, v -> ProPrompt.open(this)), 8);
             LinearLayout offer = new LinearLayout(this);
             offer.setOrientation(LinearLayout.VERTICAL);
-            ProPrompt.addOffer(this, offer, 0, this::render);
+            ProPrompt.addOffer(this, DayPass.areaMask(DayPass.AREA_PAUSES), offer, 0, this::render);
             if (offer.getChildCount() > 0) addRow(c, offer, 8);
         }
         if (DayPass.has(open, DayPass.PAUSE_LIMIT)) {
@@ -750,7 +750,7 @@ public class LauncherSettingsActivity extends LangActivity {
             addRow(locked, Ui.button(this, "See Pro", true, v -> ProPrompt.open(this)), 8);
             LinearLayout offer = new LinearLayout(this);
             offer.setOrientation(LinearLayout.VERTICAL);
-            ProPrompt.addOffer(this, offer, 0, this::render);
+            ProPrompt.addOffer(this, DayPass.bit(DayPass.ANALYSIS), offer, 0, this::render);
             if (offer.getChildCount() > 0) addRow(locked, offer, 8);
             return;
         }
@@ -877,7 +877,7 @@ public class LauncherSettingsActivity extends LangActivity {
             addRow(c, Ui.button(this, "See Pro", true, v -> ProPrompt.open(this)), 8);
             LinearLayout offer = new LinearLayout(this);
             offer.setOrientation(LinearLayout.VERTICAL);
-            ProPrompt.addOffer(this, offer, 0, this::render);
+            ProPrompt.addOffer(this, DayPass.areaMask(DayPass.AREA_LOCKS), offer, 0, this::render);
             if (offer.getChildCount() > 0) addRow(c, offer, 8);
         }
     }

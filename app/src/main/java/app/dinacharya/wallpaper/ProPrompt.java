@@ -10,8 +10,8 @@ import android.widget.TextView;
 
 /**
  * The "this is part of Pro" message shared by the home screen, its settings and the dashboard. Besides "See Pro", it offers the one
- * way to use Pro without paying: watch three short videos and everything in Pro is open for a day (see {@link VideoPass}). The person
- * picks; nothing plays until they do.
+ * way to use a part of Pro without paying: watch two short videos and that one feature is open for a day (see {@link VideoPass}). The
+ * person picks; nothing plays until they do.
  */
 final class ProPrompt {
     private ProPrompt() {
@@ -27,16 +27,22 @@ final class ProPrompt {
     }
 
     /**
-     * Says that {@code what} is part of Pro, with "See Pro", "Not now" and, when videos are on, the way to watch videos for a day of
-     * Pro. {@code item} is the thing asked for (it decides nothing here: the videos open everything). {@code unlocked} (may be null)
-     * runs after the videos have opened it, so the caller can carry on or redraw.
+     * Says that {@code what} is part of Pro, with "See Pro", "Not now" and, when videos are on, the way to open just that with
+     * videos. {@code item} is the thing asked for: the videos open it and nothing else. When it cannot be opened now (another one is open, or
+     * the week's number is used up) the message says so. {@code unlocked} (may be null) runs after the videos have opened it, so the
+     * caller can carry on or redraw.
      */
     static void show(final Activity a, final int item, String what, int dialogTheme, final Runnable unlocked) {
         try {
             String message = what + (several(what) ? " are" : " is") + " part of Pro, which also removes the ads.";
-            if (DayPass.valid(item) && VideoPass.offered(a) && Pro.get(a).canStartPass()) {
-                choose(a, "Part of Pro", message, dialogTheme, unlocked);
-                return;
+            if (DayPass.byVideo(item) && VideoPass.offered(a)) {
+                String no = VideoPass.whyNot(a);
+                if (no.isEmpty()) {
+                    choose(a, "Part of Pro", message + "\n\nOr watch " + VideoProgress.NEED + " short videos to open this one feature free for a day.",
+                            item, dialogTheme, unlocked);
+                    return;
+                }
+                message += "\n\n" + no;
             }
             new DBuilder(a, dialogTheme)
                     .setTitle("Part of Pro")
@@ -55,8 +61,8 @@ final class ProPrompt {
         return what.endsWith(" colours");
     }
 
-    /** The offer: three videos for a day of everything in Pro, with "See Pro" and "Not now" beside it. */
-    static void choose(final Activity a, String title, String intro, int dialogTheme, final Runnable unlocked) {
+    /** The offer: two videos for a day of {@code item}, with "See Pro" and "Not now" beside it. */
+    private static void choose(final Activity a, String title, String intro, final int item, int dialogTheme, final Runnable unlocked) {
         final boolean was = Ui.night, dark = Ui.dialogDark(dialogTheme);
         try {
             if (was != dark) Ui.mode(dark);   // the parts take the colours of the sheet, not those of the screen under it
@@ -67,7 +73,7 @@ final class ProPrompt {
             box.setOrientation(LinearLayout.VERTICAL);
             int side = Ui.dp(cx, 22);
             box.setPadding(side, Ui.dp(cx, 6), side, 0);
-            TextView msg = Ui.label(cx, intro + "\n\nOr watch " + VideoProgress.NEED + " short videos and use everything in Pro free for a day.", 15, Ui.MUTED, false);
+            TextView msg = Ui.label(cx, intro, 15, Ui.MUTED, false);
             msg.setLineSpacing(Ui.dp(cx, 2), 1f);
             box.addView(msg);
             int counted = VideoPass.counted(cx);
@@ -79,13 +85,13 @@ final class ProPrompt {
             }
             android.view.View o = CircleKit.answer(cx, false, Glyph.PLAY, VideoProgress.buttonText(counted), v -> {
                 if (dlg[0] != null) dlg[0].dismiss();
-                VideoPass.watch(a, unlocked);
+                VideoPass.watch(a, item, unlocked);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             lp.topMargin = Ui.dp(cx, 16);
             box.addView(o, lp);
-            TextView note = Ui.label(cx, "Only the videos you watch to the end count, and the ones you watched today stay counted if you stop. "
-                    + "When the day is up, everything closes again and what you set up with Pro goes back to the free version.", 12, Ui.MUTED, false);
+            TextView note = Ui.label(cx, "One feature at a time, up to " + DayPass.WEEK + " a week. Only videos you watch to the end count. "
+                    + "When the day is up, it closes again and what you set up with it goes back to the free version.", 12, Ui.MUTED, false);
             note.setLineSpacing(Ui.dp(cx, 2), 1f);
             LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             np.topMargin = Ui.dp(cx, 12);
@@ -106,34 +112,62 @@ final class ProPrompt {
     }
 
     /**
-     * Under a locked view or a card of Pro things: while the pass runs, says that everything is open and until when; otherwise, when
-     * videos are on, a button to watch the videos. Nothing is added when videos are off or Pro is owned.
+     * Under a locked view or a card of Pro things: a button to open one of the things in {@code mask} (a {@link DayPass} mask) with videos.
+     * With a single thing it plays the videos for it; with several the person picks one first. When nothing can be opened now it says why.
+     * Nothing is added when videos are off, Pro is owned, or all of it is open.
      */
-    static void addOffer(final Activity a, LinearLayout parent, float topDp, final Runnable unlocked) {
+    static void addOffer(final Activity a, final int mask, LinearLayout parent, float topDp, final Runnable unlocked) {
         try {
-            if (!VideoPass.offered(a)) return;
-            Pro p = Pro.get(a);
-            if (p.owned()) return;
-            if (!p.canStartPass()) {
-                String running = runningLine(a);
-                if (!running.isEmpty()) parent.addView(Ui.label(a, running, 13, Ui.MUTED, false), Ui.wide(a, topDp));
+            if (!VideoPass.offered(a) || Pro.get(a).owned()) return;
+            String no = VideoPass.whyNot(a);
+            if (!no.isEmpty()) {
+                TextView t = Ui.label(a, no, 13, Ui.MUTED, false);
+                t.setLineSpacing(Ui.dp(a, 2), 1f);
+                parent.addView(t, Ui.wide(a, topDp));
                 return;
             }
+            final int can = mask & DayPass.BY_VIDEO & ~Pro.open(a);
+            if (can == 0) return;
+            final boolean one = DayPass.count(can) == 1;
             int counted = VideoPass.counted(a);
             if (counted > 0) parent.addView(Ui.label(a, VideoProgress.progressText(counted), 13, Ui.MUTED, false), Ui.wide(a, topDp));
-            parent.addView(Ui.button(a, VideoProgress.buttonText(counted), false, v -> VideoPass.watch(a, unlocked)),
-                    Ui.wide(a, counted > 0 ? 6 : topDp));
+            parent.addView(Ui.button(a, one ? VideoProgress.buttonText(counted) : "Try one feature free for a day", false,
+                    v -> pick(a, can, unlocked)), Ui.wide(a, counted > 0 ? 6 : topDp));
             VideoPass.warm(a);
         } catch (RuntimeException e) {
             CrashLog.note(a, "video offer", e);
         }
     }
 
-    /** "Everything in Pro: open until tomorrow 4:30 PM." while the pass runs, otherwise empty. */
+    /** Which one of the things in {@code mask} to open: a list, then what it takes. With one thing the videos start at once. */
+    static void pick(final Activity a, int mask, final Runnable unlocked) {
+        try {
+            int can = mask & DayPass.BY_VIDEO & ~Pro.open(a);
+            final int n = DayPass.count(can);
+            if (n == 0) return;
+            if (n == 1) {
+                VideoPass.watch(a, DayPass.firstItem(can), unlocked);
+                return;
+            }
+            final int[] items = new int[n];
+            String[] names = new String[n];
+            int k = 0;
+            for (int i = DayPass.FIRST; i <= DayPass.LAST; i++) {
+                if (!DayPass.has(can, i)) continue;
+                items[k] = i;
+                names[k++] = DayPass.title(i);
+            }
+            new DBuilder(a, Ui.dialogTheme()).setTitle("Which one do you want to open?")
+                    .setItems(names, (d, w) -> choose(a, DayPass.title(items[w]),
+                            "Watch " + VideoProgress.NEED + " short videos to open this one feature free for a day.", items[w], Ui.dialogTheme(), unlocked))
+                    .setNegativeButton("Not now", null).show();
+        } catch (RuntimeException e) {
+            CrashLog.note(a, "video pick", e);
+        }
+    }
+
+    /** "Strict pauses: open until tomorrow 4:30 PM." while a pass runs, otherwise empty. */
     static String runningLine(Context c) {
-        long until = Pro.get(c).passUntil();
-        if (until <= 0) return "";
-        return "Everything in Pro: open until "
-                + LockRules.untilText(until, System.currentTimeMillis(), Store.zone(), android.text.format.DateFormat.is24HourFormat(c)) + ".";
+        return VideoPass.openNow(c);
     }
 }

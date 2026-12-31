@@ -69,7 +69,7 @@ final class SlotCards {
         card.addView(note(a, "Focus and phone use slot by slot, with a timeline and the exact times, and the same by activity. "
                 + "Today's report above stays free."), Ui.wide(a, 8));
         card.addView(Ui.button(a, "See Pro", true, v -> ProPrompt.open(a)), Ui.wide(a, 12));
-        ProPrompt.addOffer(a, card, 8, unlocked);
+        ProPrompt.addOffer(a, DayPass.bit(DayPass.ANALYSIS), card, 8, unlocked);
         return card;
     }
 
