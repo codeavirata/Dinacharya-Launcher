@@ -193,6 +193,7 @@ public class LangFilesTest {
             "Your monthly plan is active. It renews every month until you cancel it in Google Play.",
             "Free with small ads. Dinacharya Pro, monthly or for life, removes the ads and unlocks the extras.",
             "Strict pauses is part of Pro, which also removes the ads.",
+            "Study groups are part of Pro, which also removes the ads.",
             "Strict pauses is open now. To finish, you also need: Pause rules for more than 2 apps. It has its own video, or it is part of Pro, which also removes the ads.",
             "You have watched a lot of videos today. Try again tomorrow, or get Pro: it opens everything and removes the ads.",
             "If you buy lifetime, cancel the monthly plan in Google Play so it does not renew.",
