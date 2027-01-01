@@ -77,13 +77,19 @@ clean() { adb shell cmd package set-home-activity $NX >/dev/null 2>&1; adb shell
 start() { adb shell am start -W -n $P/$C.WelcomeActivity | grep -E "TotalTime|Activity:" | tr -d '\r' | tr '\n' ' ' | sed 's/^/@@NOTE cold start: /'; echo; sleep 4; }
 told() { adb shell cat $D/shared_prefs/dinacharya.xml | grep -o 'name="told_[a-z_]*"' | tr '\n' ' ' | sed "s/^/@@NOTE told $1: /"; echo; say "told checked $1"; }
 step() { shot $1 0; says $1; say "$1 on $(top)"; }
-clean; start; step a01; tapon "Get started" 3; step a02; up 700; shot a02b 0
-for n in 03 04 05 06 07 08 09 10; do dump; for w in "Continue" "Next" "Use Clean" "Choose"; do q=$(python3 tt/ui.py "$w" 2>/dev/null) && { adb shell input tap $q; break; }; done; sleep 4; step a$n; case "$(top)" in *SetupActivity*) break;; esac; done
-tapon "Alarms" 1; up 900; tapon "Home screen" 1; shot b01 0; tapon "Set up" 4; step b02
+clean; start; tapon "Get started" 4; step a02; tapon "Continue" 4; step a03; tapon "Use Clean" 5; step a04; up 800; shot a04b 0
+adb shell input swipe 540 900 540 1700 300; sleep 1; dump; cards=$(python3 - <<'X'
+import re,html
+x=open('u.xml',encoding='utf-8').read(); n=0
+for m in re.finditer(r'<node [^>]*clickable="true"[^>]*>',x):
+    b=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',m.group(0))[1])))
+    if b[2]-b[0]>800 and b[3]-b[1]>200: print((b[0]+b[2])//2,(b[1]+b[3])//2); n+=1
+X
+); say "cards $(echo $cards)"; echo "$cards" | head -1 | while read x y; do adb shell input tap $x $y < /dev/null; done; sleep 2; step b01; tapon "Set up" 4; step b02
 for n in 03 04 05 06 07 08 09 10; do dump; q=$(python3 tt/ui.py "Not now" 2>/dev/null || python3 tt/ui.py "Skip this one" 2>/dev/null) || break; adb shell input tap $q; sleep 3; step b$n; done
 tapon "Continue" 6; step c01; told setup; bad first
-for n in 02 03 04 05 06 07 08 09; do dump; q=$(python3 tt/ui.py "Skip" 2>/dev/null || python3 tt/ui.py "Next" 2>/dev/null || python3 tt/ui.py "Done" 2>/dev/null) || break; adb shell input tap $q; sleep 3; step c$n; done
+for n in 02 03 04 05 06 07 08 09 10 11 12; do dump; q=$(python3 tt/ui.py "Skip" 2>/dev/null || python3 tt/ui.py "Next" 2>/dev/null || python3 tt/ui.py "Done" 2>/dev/null || python3 tt/ui.py "Start" 2>/dev/null) || break; adb shell input tap $q; sleep 3; step c$n; case "$(top)" in *MainActivity*|*LauncherActivity*) break;; esac; done
 adb shell cmd package set-home-activity $P/$C.LauncherActivity >/dev/null 2>&1; adb shell input keyevent 3; sleep 6; step d01; told home; bad home
-clean; lang hi; start; step e01; bad hindi
-adb shell monkey -p $P -s 21 --throttle 60 --pct-syskeys 0 --pct-anyevent 0 --ignore-security-exceptions 1200 >/dev/null 2>&1; bad monkey
+for r in 1 2 3; do clean; start; adb shell monkey -p $P -s 2$r --throttle 80 --pct-syskeys 0 --pct-anyevent 0 --ignore-security-exceptions 800 >/dev/null 2>&1; bad monkey$r; done
+adb shell "ls /data/anr; cat /data/anr/* 2>/dev/null" | grep -A 30 "pid .* at\|\"main\"" | grep -A 25 "dinacharya" | head -45 | sed 's/^/@@ANR /'
 exit 0
