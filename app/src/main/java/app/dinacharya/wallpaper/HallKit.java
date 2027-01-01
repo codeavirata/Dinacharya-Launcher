@@ -135,7 +135,7 @@ final class HallKit {
         t.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 4));
         int s = state(p);
         t.addView(new Lamp(a, s, 64), new LinearLayout.LayoutParams(-2, -2));
-        TextView n = CircleKit.own(a, p.me ? Lang.tr("You") : p.name, 14, Ui.INK, true);
+        TextView n = CircleKit.own(a, CircleKit.brief(p), 14, Ui.INK, true);
         TextView u = CircleKit.own(a, under, 13, s == LIT ? Ui.AMBER : s == REST ? CircleKit.ink(Looks.AFFAIRS) : Ui.MUTED, false);
         if (s == REST) u.setTextColor(Ui.night ? 0xFFFFB782 : 0xFF8A3D00);
         u.setFontFeatureSettings("tnum");
@@ -149,7 +149,7 @@ final class HallKit {
         t.addView(u, Ui.wide(a, 1));
         if (line != null) line[0] = u;
         t.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 16, Ui.RIPPLE));
-        t.setContentDescription((p.me ? Lang.tr("You") : p.name) + ", " + (s == LIT ? Lang.tr("Studying") + ", " : "") + under);
+        t.setContentDescription(CircleKit.name(p) + ", " + (s == LIT ? Lang.tr("Studying") + ", " : "") + under);
         t.setOnClickListener(click);
         return t;
     }

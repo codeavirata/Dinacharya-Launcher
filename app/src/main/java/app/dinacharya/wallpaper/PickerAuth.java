@@ -41,9 +41,29 @@ final class PickerAuth implements Tokens {
 
     private final Context c;
     private String last;
+    /** Whether the last sign-in allowed the app's folder in Google Drive: Google lets a person leave that out. */
+    static volatile boolean driveGiven = true;
+
+    private static void given(AuthorizationResult r) {
+        List<String> g = r.getGrantedScopes();
+        driveGiven = g == null || g.isEmpty() || g.contains(CloudDrive.SCOPE_APPDATA);
+    }
 
     PickerAuth(Context context) {
         c = context.getApplicationContext();
+    }
+
+    /**
+     * Makes the phone forget this token. Google Play services keep a token for an hour and hand the same one out again, also after it was withdrawn
+     * (signing out does that), so a refused token has to be forgotten before a new one can come. Must not run on the main thread.
+     */
+    static void forget(Context c, String token) {
+        if (token == null || token.isEmpty()) return;
+        try {
+            GoogleAuthUtil.clearToken(c.getApplicationContext(), token);
+        } catch (Exception e) {
+            CrashLog.note(c, "forget a Google token", e);
+        }
     }
 
     static AuthorizationRequest request() {
@@ -135,6 +155,7 @@ final class PickerAuth implements Tokens {
                                 cb.failed("Google sign-in could not start.", true);
                             }
                         } else {
+                            given(result);
                             cb.token(result.getAccessToken());
                         }
                     })
@@ -148,7 +169,28 @@ final class PickerAuth implements Tokens {
     /** Reads the answer when the account list closes. Returns the access token. */
     static String finish(Activity a, Intent data) throws ApiException {
         AuthorizationResult r = Identity.getAuthorizationClient(a).getAuthorizationResultFromIntent(data);
+        given(r);
         return r.getAccessToken();
+    }
+
+    /** What came back from Google's screen, for the page that opened it. */
+    static void answer(Activity a, int resultCode, Intent data, Callback cb) {
+        // Even when Google's screen reports "cancelled", its answer often carries the real error code; read it.
+        if (data != null) {
+            try {
+                String token = finish(a, data);
+                if (token != null && !token.isEmpty()) {
+                    cb.token(token);
+                    return;
+                }
+            } catch (Exception e) {
+                CrashLog.note(a, "Google sign-in (result " + resultCode + ")", e);
+                cb.failed(explain(e), true);
+                return;
+            }
+        }
+        CrashLog.note(a, "Google sign-in", new IllegalStateException("closed with result " + resultCode + (data == null ? ", no data" : ", no token")));
+        cb.failed(CLOSED + "\n\n(Result " + resultCode + (data == null ? ", no details from Google)" : ")"), true);
     }
 
     /** A token without showing anything; for backups in the background. Must not run on the main thread. */

@@ -154,6 +154,15 @@ public class CloudTest {
         ok("who am I: Google's permanent id of the account is read too", d.me().sub.equals("110000000000000000001"));
         ok("no backup yet", CloudBackup.find(d) == null);
 
+        // ---- a token the phone kept after a sign-out: refused once, nothing is tried again with it, and what Google wrote is kept for the message
+        Fake old = new Fake(); old.expireOnce = true;
+        int[] freshAsked = {0};
+        CloudDrive od = new CloudDrive(old, fresh -> { if (fresh) { freshAsked[0]++; throw new Tokens.CloudException("again", 401, true); } return "AT1"; });
+        boolean told = false;
+        try { od.me(); } catch (Tokens.CloudException e) { told = e.code == 401 && e.signInExpired; }
+        ok("a withdrawn token is told as 401, so the sign-in can forget it and ask again", told && freshAsked[0] == 1 && old.log.size() == 1);
+        ok("and what Google wrote is there", od.refusal.contains("401"));
+
         Map<String, String> info = new LinkedHashMap<>();
         info.put("created", "1760860000000"); info.put("device", "Pixel 8"); info.put("days", "12"); info.put("app", "2.0");
         CloudBackup.Result res = CloudBackup.backUp(d, sampleFiles(), info);

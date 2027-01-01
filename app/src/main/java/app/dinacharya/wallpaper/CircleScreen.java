@@ -386,7 +386,7 @@ abstract class CircleScreen extends LangActivity {
     protected void choosePerson(String title, List<CircleClient.Person> who, java.util.function.Consumer<CircleClient.Person> then) {
         LinearLayout in = CircleKit.sheet(this);
         final android.app.AlertDialog[] d = new android.app.AlertDialog[1];
-        for (CircleClient.Person p : who) CircleKit.tap(this, in, CircleKit.face(this, p, 40), p.me ? Lang.tr("You") : p.name, p.mentor ? Lang.tr("Mentor") : null, null, () -> {
+        for (CircleClient.Person p : who) CircleKit.tap(this, in, CircleKit.face(this, p, 40), CircleKit.name(p), p.mentor ? Lang.tr("Mentor") : null, null, () -> {
             d[0].dismiss();
             then.accept(p);
         });

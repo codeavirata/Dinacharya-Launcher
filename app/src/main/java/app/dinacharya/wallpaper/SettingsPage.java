@@ -225,6 +225,10 @@ final class SettingsPage extends Page {
         int mode = simple ? AppMode.SIMPLE : AppMode.ROUTINE;
         groups.clear();
         turn = 0;
+        LinearLayout who = group(plain ? null : "Account");
+        boolean in = new AccountStore(a).signedIn() || CircleStore.signedIn(a);
+        String called = in ? ProfileStore.name(a) : "";
+        row(who, Glyph.PERSON, in ? "My profile" : "Sign in", in ? "Your account, on any phone" : "Your backup and your study groups, on any phone", called.isEmpty() ? null : called, () -> ProfileActivity.open(a));
         LinearLayout style = group(plain ? null : "Style");
         style.setTag(0);
         row(style, Glyph.SUN, "Style", Lang.tr(AppMode.title(mode)) + " \u00B7 " + Lang.tr(simple ? "A clock and your apps" : "A clock, your apps and your day"), null, this::chooseStyle);

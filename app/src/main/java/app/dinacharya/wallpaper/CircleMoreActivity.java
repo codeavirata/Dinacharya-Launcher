@@ -613,7 +613,7 @@ public class CircleMoreActivity extends CircleScreen {
         List<int[][]> spans = new ArrayList<>();
         int from = 360, to = 1380;
         for (Map<String, Object> m : people) {
-            names.add(CircleClient.yes(m, "me") ? Lang.tr("You") : CircleClient.str(m, "name"));
+            names.add(CircleKit.name(CircleClient.person(m)));
             int[][] s = CircleRules.parse(CircleClient.str(m, "spans"));
             spans.add(s);
             for (int[] x : s) {
@@ -682,6 +682,12 @@ public class CircleMoreActivity extends CircleScreen {
         h.addView(w, CircleKit.after(this, 12));
         if (!p.room.isEmpty()) h.addView(CircleKit.small(this, "Join", v -> go("rooms")));
         box.addView(h, Ui.wide(this, 4));
+        if (!p.tag.isEmpty()) {
+            TextView t = CircleKit.quiet(this, Lang.tr("Member ID") + ": " + CircleClient.spaced(p.tag));
+            t.setPaddingRelative(Ui.dp(this, 16), 0, 0, 0);
+            t.setTextIsSelectable(true);
+            box.addView(t, Ui.wide(this, 6));
+        }
 
         if (mentor) student(p);
         else {
@@ -1116,7 +1122,8 @@ public class CircleMoreActivity extends CircleScreen {
                 if (n++ >= (all ? 200 : 4)) break;
                 final String pid = CircleClient.str(q, "id");
                 LinearLayout l = Kit.column(this);
-                CircleKit.item(this, l, CircleKit.face(this, pid, CircleClient.str(q, "name"), 40), CircleClient.str(q, "name"), Lang.tr("Asked") + " " + ago(CircleClient.num(q, "ago")), null);
+                String tag = CircleClient.spaced(CircleClient.str(q, "tag"));
+                CircleKit.item(this, l, CircleKit.face(this, CircleClient.person(q), 40), CircleClient.str(q, "name"), (tag.isEmpty() ? "" : tag + ", ") + Lang.tr("Asked") + " " + ago(CircleClient.num(q, "ago")), null);
                 TextView no = CircleKit.pill(this, "Decline", false, v -> change(this::later, "answer", "person", pid, "yes", false)), yes = CircleKit.pill(this, "Accept", true, v -> change(this::later, "answer", "person", pid, "yes", true));
                 CircleKit.pair(this, l, no, yes, 2);
                 c.addView(l, Ui.wide(this, 4));

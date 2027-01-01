@@ -16,7 +16,8 @@ final class CirclePage extends Page {
     private AdSlot adSlot;
     private TextView note, clock;
     private View person, search;
-    private boolean busy, every;
+    static final String HOW = "Tap a subject and your lamp is lit: the time runs, and your groups see that you study. A group ranks its people by the time they studied. Your syllabus, revision, tests and exams are under it; they are your own and stay on this phone.";
+    private boolean every;
     /** When the server was last asked, on the phone's running clock; 0 for never. */
     private long asked;
     /** The code of a link that was opened before signing in: offered right after it. */
@@ -37,7 +38,7 @@ final class CirclePage extends Page {
 
     @Override
     String hint() {
-        return "Tap a subject and your lamp is lit: the time runs, and your groups see that you study. A group ranks its people by the time they studied. Your syllabus, revision, tests and exams are under it; they are your own and stay on this phone.";
+        return HOW;
     }
 
     @Override
@@ -48,7 +49,7 @@ final class CirclePage extends Page {
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         head.addView(t, Kit.grow());
         search = Kit.action(a, Glyph.SEARCH, "Find a group", v -> HallActivity.open(a, HallActivity.FIND, null));
-        person = Kit.action(a, Glyph.PERSON, "Your group account", v -> account());
+        person = Kit.action(a, Glyph.PERSON, "My profile", v -> ProfileActivity.open(a));
         ((Glyph) search).setColor(Ui.INK);
         ((Glyph) person).setColor(Ui.INK);
         head.addView(search);
@@ -74,8 +75,7 @@ final class CirclePage extends Page {
     void refresh() {
         if (!built()) return;
         open = CircleStore.pro(a);
-        if (busy || !open || !CircleStore.signedIn(a)) own();
-        if (busy) return;
+        if (!open || !CircleStore.signedIn(a)) own();
         if (!open) {
             locked();
             return;
@@ -85,6 +85,7 @@ final class CirclePage extends Page {
             return;
         }
         show();
+        if (!waiting.isEmpty()) offer(waiting);   // a link that was opened before the sign-in
         long now = android.os.SystemClock.elapsedRealtime();
         if (asked > 0 && now - asked < 60000L) return;   // the page is made again often; the server is asked at most once a minute
         reload();
@@ -271,7 +272,7 @@ final class CirclePage extends Page {
         return 60000L;
     }
 
-    /** One short card: what a group is, the sign-in, and what the others see. The name comes from the Google account and can be changed later. */
+    /** One short card: what a group is, the sign-in, and what the others see. The sign-in and the profile have a page of their own. */
     private void welcome() {
         box.removeAllViews();
         box.setTag("welcome");
@@ -280,12 +281,8 @@ final class CirclePage extends Page {
         note.setText("");
         CircleKit.section(a, box, "Your groups", null, 26);
         LinearLayout c = CircleKit.empty(a, box, Glyph.LAMP, Looks.MEAL, "Study with others", "See whose lamp is lit, and who studied longest today.", 8);
-        AccountStore acc = new AccountStore(a);
-        String first = acc.firstName();
-        c.addView(CircleKit.answer(a, true, -1, first.isEmpty() ? "Continue with Google" : Lang.tr("Continue as") + " " + first, v -> {
-            if (!first.isEmpty()) signIn(first);
-            else CircleKit.type(a, "Your name in groups", null, "Name", "", 24, false, "Continue", this::signIn);
-        }), Ui.wide(a, 20));
+        String first = ProfileStore.name(a);
+        c.addView(CircleKit.answer(a, true, -1, first.isEmpty() || !new AccountStore(a).signedIn() ? "Continue with Google" : Lang.tr("Continue as") + " " + first, v -> ProfileActivity.signIn(a, false)), Ui.wide(a, 20));
         TextView see = Ui.label(a, "Others see your name, your study time and when you start. Never your apps, messages or location.", 13, Ui.MUTED, false);
         see.setGravity(android.view.Gravity.CENTER);
         c.addView(see, Ui.wide(a, 14));
@@ -294,39 +291,6 @@ final class CirclePage extends Page {
         links.addView(Kit.link(a, "Privacy policy", v -> CircleKit.web(a, "privacy.html")));
         c.addView(links, new LinearLayout.LayoutParams(-2, -2));
         c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), a.dp(4));
-    }
-
-    private void signIn(final String name) {
-        if (busy) return;
-        if (name.isEmpty()) {
-            note.setText("Type your name first.");
-            return;
-        }
-        busy = true;
-        note.setText("One moment…");
-        a.signInToCircle(new PickerAuth.Callback() {
-            @Override
-            public void token(String accessToken) {
-                CircleStore.ask(a, api -> api.call("signin", "token", accessToken, "name", name), r -> {
-                    busy = false;
-                    if (!r.ok) {
-                        note.setText(r.error);
-                        return;
-                    }
-                    note.setText("");
-                    asked = 0;
-                    CircleStore.signedInAs(a, r.str("session"), r.str("name"));
-                    refresh();
-                    if (!waiting.isEmpty()) offer(waiting);
-                });
-            }
-
-            @Override
-            public void failed(String message, boolean useCodeInstead) {
-                busy = false;
-                note.setText(message);
-            }
-        });
     }
 
     /** Reads the circles again, and sends today's numbers with it. */
@@ -392,7 +356,8 @@ final class CirclePage extends Page {
         for (final CircleAlerts.Item i : all) {
             if (n++ >= (every ? 20 : 3)) break;
             View end;
-            if (!i.type.equals("word")) end = CircleKit.small(a, i.type.equals("notice") ? "Read" : i.type.equals("asks") ? "See" : "Open", v -> away(i));
+            if (i.type.equals("invite")) end = CircleKit.small(a, "See", v -> invited(i));
+            else if (!i.type.equals("word")) end = CircleKit.small(a, i.type.equals("notice") ? "Read" : i.type.equals("asks") ? "See" : "Open", v -> away(i));
             else if (i.kind.equals("note")) end = CircleKit.small(a, "Read", v -> note(i));
             else if (i.kind.equals("lighter")) end = CircleKit.small(a, "See", v -> CircleDay.offer(a, i.name, () -> seen(i)));
             else if (i.kind.equals("together")) end = CircleKit.small(a, "Rooms", v -> {
@@ -415,6 +380,27 @@ final class CirclePage extends Page {
             every = true;
             show();
         }), Ui.wide(a, 2));
+    }
+
+    /** Somebody asked this person in by the member ID: what the group is, and yes or no. */
+    private void invited(final CircleAlerts.Item i) {
+        String who = Lang.tr(CircleClient.members(i.n)) + ". " + Lang.tr(ProfileStore.hours(a) ? "They see your name, your study time and when you start. They never see your apps, phone number or email." : "They see your name. Your study time stays hidden until you show it.");
+        new DBuilder(a).setTitle(i.text).setMessage(i.name + ": " + Lang.tr("an invitation to a group") + "\n\n" + who).setPositiveButton("Join the group", (d, w) -> answer(i, true)).setNegativeButton("Decline", (d, w) -> answer(i, false)).show();
+    }
+
+    private void answer(final CircleAlerts.Item i, final boolean yes) {
+        CircleStore.ask(a, api -> {
+            CircleClient.Answer r = api.call("invited", "circle", i.circle, "yes", yes, "live", ProfileStore.live(a), "hours", ProfileStore.hours(a), "score", false, "pro", CircleKit.pro(a));
+            if (r.ok) CircleStore.sync(a.getApplicationContext());
+            return r;
+        }, r -> {
+            if (!r.ok) {
+                problem(r);
+                return;
+            }
+            show();
+            if (yes) open(i.circle);
+        });
     }
 
     private void away(CircleAlerts.Item i) {
@@ -480,71 +466,5 @@ final class CirclePage extends Page {
     private void problem(CircleClient.Answer r) {
         CircleKit.failed(a, r);
         if (r.signedOut) refresh();
-    }
-
-    // ------------------------------------------------------------------ the account
-
-    private void account() {
-        final List<String> names = new ArrayList<>();
-        final List<Runnable> acts = new ArrayList<>();
-        names.add("Change your name");
-        acts.add(() -> CircleKit.type(a, "Your name in groups", null, "Name", CircleStore.name(a), 24, false, "Save", name -> CircleStore.ask(a, api -> api.call("name", "name", name), r -> {
-            if (r.ok) {
-                CircleStore.setName(a, r.str("name"));
-                refresh();
-            } else problem(r);
-        })));
-        names.add("How study groups work");
-        acts.add(() -> new DBuilder(a).setTitle("How study groups work").setMessage(hint()).setPositiveButton("Got it", null).show());
-        names.add("Blocked people");
-        acts.add(this::blocked);
-        names.add("Sign out of study groups");
-        acts.add(() -> CircleKit.sure(a, "Sign out of study groups?", "You stay in your groups, but this phone sends nothing until you sign in again.", "Sign out", () -> CircleStore.ask(a, api -> api.call("signout"), r -> {
-            CircleStore.forget(a);   // also when the server is away: the session is gone from this phone
-            refresh();
-        })));
-        names.add("Delete my group account");
-        acts.add(() -> CircleKit.sureRed(a, "Delete your group account?", "You leave every group, and your name and all your numbers are deleted from the server. This cannot be undone. Your routine on this phone stays.",
-                "Delete", () -> CircleStore.ask(a, api -> api.call("delete"), r -> {
-                    if (r.ok) {
-                        CircleStore.forget(a);
-                        refresh();
-                        a.toastText("Your group account is deleted");
-                    } else problem(r);
-                })));
-        new DBuilder(a).setTitle("Your group account").setItems(names.toArray(new String[0]), (d, w) -> acts.get(w).run()).show();
-    }
-
-    private void blocked() {
-        CircleStore.ask(a, api -> api.call("state"), r -> {
-            if (!r.ok) {
-                problem(r);
-                return;
-            }
-            final List<CircleClient.Person> who = CircleClient.people(r, "blocked");
-            if (who.isEmpty()) {
-                a.toastText("You have not blocked anyone");
-                return;
-            }
-            LinearLayout in = CircleKit.sheet(a);
-            in.addView(Ui.label(a, "You and a blocked person do not see each other in any group. Tap a name to unblock.", 15, Ui.MUTED, false), Ui.wide(a, 0));
-            final android.app.AlertDialog[] dlg = new android.app.AlertDialog[1];
-            for (CircleClient.Person p : who) {
-                LinearLayout row = Kit.line(a);
-                row.setMinimumHeight(a.dp(56));
-                row.addView(CircleKit.mark(a, p));
-                row.addView(CircleKit.own(a, p.name, 17, Ui.INK, true), CircleKit.after(a, 14));
-                row.setBackground(Ui.pressable(a, 0x00FFFFFF, 0, 16, Ui.RIPPLE));
-                row.setOnClickListener((View v) -> {
-                    if (dlg[0] != null) dlg[0].dismiss();
-                    CircleStore.ask(a, api -> api.call("block", "person", p.id, "on", false), x -> {
-                        if (x.ok) reload();
-                        else problem(x);
-                    });
-                });
-                in.addView(row, Ui.wide(a, 6));
-            }
-            dlg[0] = new DBuilder(a).setTitle("Blocked people").setView(in).setPositiveButton("Close", null).show();
-        });
     }
 }

@@ -61,6 +61,8 @@ public final class CloudDrive {
 
     private final Http http;
     private final Tokens tokens;
+    /** What Google wrote when it last refused a token, in short. */
+    public volatile String refusal = "";
 
     public CloudDrive(Http http, Tokens tokens) {
         this.http = http;
@@ -83,6 +85,9 @@ public final class CloudDrive {
             if (extra != null) h.putAll(extra);
             Http.Resp r = http.send(method, url, h, body);
             if (r.code != 401) return r;
+            String why = r.text();
+            refusal = why == null ? "" : why.replaceAll("\\s+", " ").trim();
+            if (refusal.length() > 160) refusal = refusal.substring(0, 160);
         }
         throw new Tokens.CloudException("Google did not accept the sign-in. Please sign in again.", 401, true);
     }

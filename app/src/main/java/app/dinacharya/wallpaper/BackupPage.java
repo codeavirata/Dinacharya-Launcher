@@ -316,11 +316,12 @@ final class BackupPage extends Page {
             lastLine.setText("Last backup: " + when(s.lastOk()));
             sizeLine.setText(s.lastOk() > 0 ? "Size: " + BackupPolicy.size(s.lastSize()) : (in ? "Tap Back up to make the first one." : "Sign in to start backing up."));
         }
-        String err = s.lastError();
+        sizeLine.setVisibility(in && !s.drive() ? View.GONE : View.VISIBLE);   // the line under it says what is missing
+        String err = in && !s.drive() ? "Google Drive was not allowed at the sign-in, so there is no place for the backup." : s.lastError();
         errorLine.setText(err);
         errorLine.setVisibility(err.isEmpty() ? View.GONE : View.VISIBLE);
-        backupBtn.setEnabled(in && !working);
-        backupBtn.setAlpha(in && !working ? 1f : 0.5f);
+        backupBtn.setEnabled(in && s.drive() && !working);
+        backupBtn.setAlpha(in && s.drive() && !working ? 1f : 0.5f);
         backupBtn.setText(working ? "Working…" : Ui.modern ? "Back up now" : "Back up");
         progress.setVisibility(working ? View.VISIBLE : View.GONE);
         restoreBtn.setEnabled(in && !working);
@@ -334,6 +335,7 @@ final class BackupPage extends Page {
             status.setBackground(Ui.box(a, Ui.night ? 0xFF14301F : 0xFFDCFCE7, 0, 999));
             if (in && AccountStore.CODE.equals(s.method())) accountButtons.addView(a.note("Signed in with a code."), Ui.wide(a, 6));
             if (!in) accountButtons.addView(Ui.cta(a, "Sign in with Google", v -> pickerSignIn()), Ui.wide(a, 12));
+            else if (!s.drive()) accountButtons.addView(Ui.cta(a, "Allow Google Drive", v -> pickerSignIn()), Ui.wide(a, 12));
         } else if (in) {
             String who = s.name().isEmpty() ? s.email() : s.name() + "\n" + s.email();
             accountLine.setText(who.isEmpty() ? "Signed in" : who);
@@ -366,41 +368,9 @@ final class BackupPage extends Page {
 
     // ------------------------------------------------------------------ sign-in
 
+    /** The one sign-in of the app; it comes back here signed in, and says itself when a backup was found. */
     private void pickerSignIn() {
-        setWorking(true);
-        a.signInWithGoogle(new PickerAuth.Callback() {
-            @Override
-            public void token(final String accessToken) {
-                finishSignIn(AccountStore.PICKER, new Tokens() {
-                    private boolean first = true;
-
-                    @Override
-                    public String token(boolean fresh) throws java.io.IOException {
-                        if (first && !fresh && accessToken != null) {
-                            first = false;
-                            return accessToken;
-                        }
-                        return new PickerAuth(a).token(fresh);
-                    }
-                });
-            }
-
-            @Override
-            public void failed(String message, boolean useCodeInstead) {
-                setWorking(false);
-                if (!useCodeInstead) {
-                    a.toastText(message);
-                    return;
-                }
-                new DBuilder(a)
-                        .setTitle("Could not sign in")
-                        .setMessage(message)
-                        .setPositiveButton("Check setup", (d, w) -> showSetupCheck())
-                        .setNeutralButton("Sign in with a code", (d, w) -> codeSignIn())
-                        .setNegativeButton("Close", null)
-                        .show();
-            }
-        });
+        ProfileActivity.signIn(a, true);
     }
 
     /** Reads the account's name and email, saves the sign-in and offers a restore if a backup exists. */
@@ -494,6 +464,7 @@ final class BackupPage extends Page {
                 }
                 CircleStore.forget(app);
             }
+            ProfileStore.forget(app);
             Cloud.signOut(app);
             main.post(() -> {
                 if (a.isFinishing()) return;
@@ -737,7 +708,7 @@ final class BackupPage extends Page {
     }
 
     /** Looks for a backup in Drive; when {@code asked} the user tapped Restore. */
-    private void lookForRestore(final boolean asked) {
+    void lookForRestore(final boolean asked) {
         if (working) return;
         setWorking(true);
         final Context app = a.getApplicationContext();
@@ -759,6 +730,15 @@ final class BackupPage extends Page {
                 else offerRestore(found, asked);
             });
         }, "find-backup").start();
+    }
+
+    /** The day a backup was made, "2026-12-28". */
+    static String day(CloudDrive.FileInfo f) {
+        try {
+            return Instant.ofEpochMilli(Long.parseLong(f.prop("created"))).atZone(Store.zone()).toLocalDate().toString();
+        } catch (NumberFormatException e) {
+            return f.modified != null && f.modified.length() >= 10 ? f.modified.substring(0, 10) : LocalDate.now(Store.zone()).toString();
+        }
     }
 
     private static String describe(CloudDrive.FileInfo f) {

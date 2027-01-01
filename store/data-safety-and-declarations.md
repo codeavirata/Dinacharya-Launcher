@@ -25,7 +25,7 @@ stays on the phone or in the user's own Drive.
 
 **Account creation (same step of the form):** this version has Circle, so the app **does** let people make an account. Tick **OAuth**
 (Google sign-in), and give `https://dinacharya.codeavirata.in/circle-delete.html` as the address where an account can be deleted. The
-account can also be deleted inside the app: Groups > Your group account > Delete my group account.
+account can also be deleted inside the app: Groups > the person icon (My profile) > Delete my account.
 
 ### Data the Google Mobile Ads (AdMob) SDK handles in the free version
 

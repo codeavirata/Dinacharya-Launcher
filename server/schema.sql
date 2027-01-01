@@ -336,3 +336,29 @@ CREATE TABLE IF NOT EXISTS exam_boards (
   made INTEGER NOT NULL,
   data TEXT NOT NULL
 );
+
+-- The profile of a person in the groups (src/profile.js). tag is the member ID others can type to invite them: made at random, never changed, and
+-- nothing about the account can be read from it. made is 0 until the person has set the profile up themselves.
+CREATE TABLE IF NOT EXISTS profiles (
+  person TEXT PRIMARY KEY,
+  tag    TEXT NOT NULL UNIQUE,
+  face   TEXT NOT NULL,        -- the symbol: '' for the first letter of the name, 'm', 'f', 'o', 'book', ...
+  tint   INTEGER NOT NULL,     -- the colour, 0 to 5, or -1
+  exam   TEXT NOT NULL,
+  made   INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS invites (      -- asked by member ID to come into a group; nobody is in it before they said yes
+  circle  TEXT NOT NULL,
+  person  TEXT NOT NULL,
+  by      TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  PRIMARY KEY (circle, person)
+);
+CREATE INDEX IF NOT EXISTS invites_person ON invites (person);
+CREATE INDEX IF NOT EXISTS invites_by ON invites (by);
+CREATE TABLE IF NOT EXISTS study_seen (   -- the most a person's phones have counted for each of the last days, and when that was told: time cannot grow faster than the clock
+  person TEXT PRIMARY KEY,
+  at     INTEGER NOT NULL,
+  bank   INTEGER NOT NULL,     -- seconds that have passed and were not told as study: a long stretch is told only when it ends
+  days   TEXT NOT NULL
+);

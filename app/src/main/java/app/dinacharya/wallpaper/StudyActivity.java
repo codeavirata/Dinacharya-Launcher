@@ -650,7 +650,7 @@ public final class StudyActivity extends Activity {
         }
         with.addView(h, Ui.wide(this, 0));
         if (all == null) return;   // it is being read
-        if (readAt == 0) readAt = System.currentTimeMillis();
+        readAt = all.at;
         List<CircleClient.Person> who = new ArrayList<>(all.mentors);
         who.addAll(all.people);
         for (CircleClient.Person p : who) if (p.me) p.live = d.paused() ? "break" : "study";
@@ -671,7 +671,7 @@ public final class StudyActivity extends Activity {
         g.setBackground(Ui.box(this, s == HallKit.LIT ? 0xFF5B4300 : s == HallKit.REST ? 0xFF4F2A12 : 0xFF2A2E37, 0, 16));
         t.addView(g, new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)));
         String under = s == HallKit.LIT ? HallKit.clock(sitting(p)) : s == HallKit.REST ? Lang.tr("On a break") : p.day > 0 ? Lang.tr(HallKit.hm(p.day) + " today") : Lang.tr(p.day < 0 ? "Not shared" : "Not yet");
-        TextView n = CircleKit.own(this, p.me ? Lang.tr("You") : p.name, 13, CHALK, true), u = CircleKit.own(this, under, 12, s == HallKit.LIT ? 0xFFFFE08D : DIM, false);
+        TextView n = CircleKit.own(this, CircleKit.brief(p), 13, CHALK, true), u = CircleKit.own(this, under, 12, s == HallKit.LIT ? 0xFFFFE08D : DIM, false);
         u.setFontFeatureSettings("tnum");
         for (TextView v : new TextView[]{n, u}) {
             v.setSingleLine(true);
@@ -690,11 +690,11 @@ public final class StudyActivity extends Activity {
         if (group.isEmpty() || CircleStore.circles(this).isEmpty()) return;
         final String id = group;
         final CircleClient.Open was = CircleScreen.SEEN.get(id);
-        CircleStore.ask(this, api -> api.call(was == null ? "open" : "now", "circle", id), r -> {
+        CircleStore.ask(this, api -> api.call(was == null ? "open" : "now", "circle", id, "sig", was == null ? "" : was.mark), r -> {
             if (!r.ok) return;
             if (was == null) CircleScreen.SEEN.put(id, new CircleClient.Open(r));
             else was.live(r);
-            readAt = System.currentTimeMillis();
+            if (r.yes("same")) return;   // the clocks run by themselves
             company();
         });
     }

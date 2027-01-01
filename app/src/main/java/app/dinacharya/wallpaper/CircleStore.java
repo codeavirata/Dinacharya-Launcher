@@ -99,6 +99,7 @@ final class CircleStore {
     static CircleClient client(Context c) {
         CircleClient api = new CircleClient(new Http.Url(8000, 12000).keep(), InviteClient.BASE, p(c).getString("session", ""), today(c));
         api.studyDay = LocalDate.ofEpochDay(StudyStore.today()).toString();
+        api.zone = Store.zone().getRules().getOffset(java.time.Instant.now()).getTotalSeconds() / 60;
         return api;
     }
 
@@ -156,19 +157,20 @@ final class CircleStore {
         CircleClient api = client(c);
         CircleLive.ensure(c);
         CircleLive.push(api, c);
-        if (StudyCount.wanted(c)) api.call("study", "study", StudyCount.study(c));
         List<CircleClient.Circle> mine = circles(c);
         boolean seen = false;
         for (CircleClient.Circle x : mine) seen |= (x.shareScore || x.shareHours) && !x.paused;
-        if (seen) {
-            CircleClient.Answer r = send(api, c);
-            if (r.signedOut || r.network) {
-                if (r.signedOut) forget(c);
-                return r;
-            }
+        List<Object> tell = new ArrayList<>();
+        if (StudyCount.wanted(c)) java.util.Collections.addAll(tell, "study", StudyCount.study(c));
+        if (seen) java.util.Collections.addAll(tell, told(c));
+        CircleClient.Answer s = api.call("sync", tell.toArray());
+        if (s.unknown) {   // a server older than the app: one after the other
+            if (StudyCount.wanted(c)) api.call("study", "study", StudyCount.study(c));
+            if (seen) send(api, c);
         }
-        CircleClient.Answer s = api.call("state");
+        if (s.unknown || s.ok && s.yes("more")) s = api.call("state");
         if (s.ok) {
+            ProfileStore.take(c, profile(s), s.str("name"));
             p(c).edit().putString("state", s.text).putString("name", s.str("name")).putLong("sent", System.currentTimeMillis()).apply();
             boolean now = false;   // the first time after joining: the numbers of today go at once
             for (CircleClient.Circle x : circles(c)) now |= (x.shareScore || x.shareHours) && !x.paused;
@@ -192,7 +194,7 @@ final class CircleStore {
     }
 
     /** The numbers of the last days, the hours of the coming ones and the days in a row. The server keeps only what is shared in some circle. */
-    private static CircleClient.Answer send(CircleClient api, Context c) {
+    private static Object[] told(Context c) {
         List<CircleClient.Day> days = days(c);
         List<Integer> before = new ArrayList<>();
         HistoryStore h = Store.history(c);
@@ -204,7 +206,18 @@ final class CircleStore {
             before.add(r.score);
             if (r.score >= 0 && r.score < CircleRules.RUN_SCORE) break;
         }
-        return api.call("days", "days", days, "run", CircleRules.run(days.isEmpty() ? -1 : days.get(days.size() - 1).score, before), "plans", plans(c, today));
+        return new Object[]{"days", days, "run", CircleRules.run(days.isEmpty() ? -1 : days.get(days.size() - 1).score, before), "plans", plans(c, today)};
+    }
+
+    private static CircleClient.Answer send(CircleClient api, Context c) {
+        return api.call("days", told(c));
+    }
+
+    /** The profile in an answer of the server; empty when it says none. */
+    @SuppressWarnings("unchecked")
+    static java.util.Map<String, Object> profile(CircleClient.Answer r) {
+        Object o = r.data.get("profile");
+        return o instanceof java.util.Map ? (java.util.Map<String, Object>) o : Collections.emptyMap();
     }
 
     /** When there is study in the next days: hours, and nothing else. */

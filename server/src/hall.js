@@ -57,27 +57,73 @@ export function hours(all, mine, most) {
 
 // ---- the time
 
+export const MOST_DAY = 18 * 3600;              // nobody studies longer than this in a day
+const GRACE = 15 * 60;                          // clocks are not exactly alike, and a message can be late
+
+/**
+ * What can be true of the time a phone tells. All days together cannot grow by more than the time that has passed; what passed without being told as
+ * study is kept (at most a day of it), because a stretch is told only when it ends. Today cannot hold more than has passed since its study day began
+ * at four in the morning. days: [{ day, all }], was: { at, bank, days } or null, start: when today's study day can have begun at the earliest. Gives
+ * { fact: { day: seconds }, bank }. Time is never taken away here: a new phone that knows nothing yet does not empty the days another phone told.
+ */
+export function believe(days, was, sday, start, now) {
+  const out = {}, before = was ? was.days : {};
+  const today = Math.max(0, Math.floor((now - start) / 1000)) + GRACE;
+  let left = was ? was.bank + Math.max(0, Math.floor((now - was.at) / 1000)) : Infinity;
+  for (const d of [...days].sort((a, b) => a.day < b.day ? -1 : 1)) {
+    const had = before[d.day] || 0;
+    let v = Math.min(d.all, MOST_DAY);
+    if (d.day === sday) v = Math.min(v, today);
+    const more = Math.min(Math.max(0, v - had), left);
+    left -= more;
+    out[d.day] = had + more;
+  }
+  return { fact: out, bank: Math.min(86400, was ? left : Math.max(GRACE, today - (out[sday] || 0))) };
+}
+/** The earliest moment at which four in the morning of a study day can have been: by the phone's distance from UTC, or for the first place on earth. */
+export const dayStart = (sday, tz) => Date.parse(sday + 'T04:00:00Z') - (tz === null || tz === undefined ? 840 : tz) * 60e3;
+
+/** The circles of this person and what is shared there, asked once in a call. */
+export async function myGroups(x) {
+  return x.groups = x.groups || await x.all(x.db.prepare('SELECT m.circle, m.joined, m.score, m.hours, m.paused, (SELECT 1 FROM live_share s WHERE s.circle = m.circle AND s.person = m.person) AS live FROM members m WHERE m.person = ?').bind(x.me.id));
+}
+/** The numbers of the small circles are worked out again after a change; a big circle is counted once a minute. Once in a call. */
+export async function smallStale(x) {
+  if (x.staled) return;
+  x.staled = true;
+  await x.db.prepare('DELETE FROM boards WHERE n <= 20 AND circle IN (SELECT circle FROM members WHERE person = ?)').bind(x.me.id).run();
+}
+
 /**
  * Keeps what a phone counted. study: { days: [{ day, all, first, away, in: { circle: secs } }], hush: [circle] }. A group that is not in "in" counts
  * all of it. Only the days since the person came into the group, only while study hours are shared there, and not a paused day.
  */
 export async function saveStudy(x, study) {
-  const { db, all, one, me, sday } = x;
+  const { db, all, one, me, sday, now } = x;
   if (!study || typeof study !== 'object') return;
-  const mine = await all(db.prepare('SELECT m.circle, m.joined, m.hours, m.paused, (SELECT 1 FROM live_share s WHERE s.circle = m.circle AND s.person = m.person) AS live FROM members m WHERE m.person = ?').bind(me.id));
+  const mine = await myGroups(x);
   const good = (Array.isArray(study.days) ? study.days.slice(0, 12) : []).filter(d => d && typeof d.day === 'string' && DAY.test(d.day) && Number.isFinite(Date.parse(d.day)) && d.day <= sday && d.day >= plusDays(sday, -12) && num(d.all, 0, 86400));
+  const told = good.length ? await one(db.prepare('SELECT at, bank, days FROM study_seen WHERE person = ?').bind(me.id)) : null;
+  const was = told ? { at: told.at, bank: told.bank, days: JSON.parse(told.days) } : null, { fact, bank } = believe(good, was, sday, dayStart(sday, x.tz), now);
+  for (const d of good) { d.short = d.all < fact[d.day] && fact[d.day] <= (was ? was.days[d.day] || 0 : 0); d.all = fact[d.day]; }   // short: another phone of this person knows more
+  if (good.length) {
+    const keep = { ...(was ? was.days : {}), ...fact };
+    for (const d of Object.keys(keep)) if (d < plusDays(sday, -13)) delete keep[d];
+    await db.prepare('INSERT INTO study_seen (person, at, bank, days) VALUES (?, ?, ?, ?) ON CONFLICT(person) DO UPDATE SET at = excluded.at, bank = excluded.bank, days = excluded.days').bind(me.id, now, bank, JSON.stringify(keep)).run();
+  }
   const rows = [];
   for (const m of mine) {
     if (!m.hours) continue;
     for (const d of good) {
       if (d.day < m.joined || String(m.paused).split(',').includes(d.day)) continue;
+      if (d.short) continue;   // what is there stays
       const v = d.in && typeof d.in === 'object' && num(d.in[m.circle], 0, 86400) ? Math.min(d.in[m.circle], d.all) : d.all;
       rows.push({ c: m.circle, d: d.day, s: v, f: m.live && num(d.first, 0, 1679) ? d.first : -1, a: num(d.away, 0, 86400) ? Math.min(d.away, v) : -1 });
     }
   }
   if (rows.length) await db.prepare('INSERT INTO study_days (circle, person, day, secs, first, away) SELECT json_extract(j.value, ?3), ?1, json_extract(j.value, ?4), json_extract(j.value, ?5), json_extract(j.value, ?6), json_extract(j.value, ?7) FROM json_each(?2) j WHERE 1 ON CONFLICT(circle, person, day) DO UPDATE SET secs = excluded.secs, first = excluded.first, away = excluded.away')
     .bind(me.id, JSON.stringify(rows), '$.c', '$.d', '$.s', '$.f', '$.a').run();
-  if (rows.length) await db.prepare('DELETE FROM boards WHERE n <= 20 AND circle IN (SELECT circle FROM members WHERE person = ?)').bind(me.id).run();
+  if (rows.length) await smallStale(x);
   if (Array.isArray(study.hush)) {
     await db.prepare('DELETE FROM hushed WHERE person = ?').bind(me.id).run();
     const off = mine.map(m => m.circle).filter(c => study.hush.includes(c));
@@ -85,7 +131,8 @@ export async function saveStudy(x, study) {
   }
   if (good.length && await one(db.prepare('SELECT 1 AS x FROM exam_people WHERE person = ?').bind(me.id)))
     await db.prepare('INSERT INTO exam_days (person, day, secs) SELECT ?1, json_extract(j.value, ?3), json_extract(j.value, ?4) FROM json_each(?2) j WHERE 1 ON CONFLICT(person, day) DO UPDATE SET secs = excluded.secs')
-      .bind(me.id, JSON.stringify(good.map(d => ({ d: d.day, s: Math.min(d.all, 18 * 3600) }))), '$.d', '$.s').run();
+      .bind(me.id, JSON.stringify(good.map(d => ({ d: d.day, s: Math.min(d.all, MOST_DAY) }))), '$.d', '$.s').run();
+  if (!x.sweeps) return;
   const old = plusDays(new Date(x.now).toISOString().slice(0, 10), -KEEP_STUDY);
   await db.prepare('DELETE FROM study_days WHERE day < ?').bind(old).run();
   await db.prepare('DELETE FROM exam_days WHERE day < ?').bind(old).run();

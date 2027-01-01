@@ -113,11 +113,30 @@ final class CircleDraw {
             c.drawRoundRect(r, round, round, p);
         }
 
+        private Glyph symbol;
+
+        /** The symbol a person chose, or the first letter of the name. */
+        void mark(Canvas c, CircleClient.Person who, float x, float y, float d) {
+            int g = ProfileStore.glyph(who.face);
+            if (g < 0) {
+                words(c, CircleClient.initial(who.name), x, y + d * 0.135f, d * 0.39f / scale(), CircleKit.letter(who), true);
+                return;
+            }
+            if (symbol == null) symbol = new Glyph(getContext(), g, 0);
+            symbol.set(g, CircleKit.letter(who));
+            float s = d * 0.6f;
+            c.save();
+            c.translate(x - s / 2, y - s / 2);
+            c.scale(s / 24f, s / 24f);
+            symbol.draw24(c);
+            c.restore();
+        }
+
         void face(Canvas c, CircleClient.Person who, float x, float y, float d) {
             p.setStyle(Paint.Style.FILL);
             p.setColor(CircleKit.ground(who));
             c.drawCircle(x, y, d / 2, p);
-            words(c, CircleClient.initial(who.name), x, y + d * 0.135f, d * 0.39f / scale(), CircleKit.letter(who), true);
+            mark(c, who, x, y, d);
             state(c, who.live, !who.room.isEmpty(), x, y, d);
         }
 
@@ -186,7 +205,7 @@ final class CircleDraw {
                 CircleClient.Person q = who.get(i);
                 p.setColor(CircleKit.ground(q));
                 c.drawCircle(x, h / 2, d / 2, p);
-                words(c, CircleClient.initial(q.name), x, h / 2 + d * 0.135f, d * 0.38f / scale(), CircleKit.letter(q), true);
+                mark(c, q, x, h / 2, d);
             }
         }
     }
