@@ -18,6 +18,7 @@ jobs:
           UPLOAD_KEY_PASSWORD: dinacharya
         run: |
           mkdir -p out
+          python3 tt/vary.py
           sed -i 's/box.postDelayed(this, 1000 - d.shown(now) % 1000 + 5)/box.postDelayed(this, 9000)/' app/src/main/java/app/dinacharya/wallpaper/StudyActivity.java; sed -i 's/h.postDelayed(this, 500L)/h.postDelayed(this, 9000L)/' app/src/main/java/app/dinacharya/wallpaper/ZenActivity.java; sed -i 's/new int\[\]{25, 50, 90, 120, MonkPlan/new int[]{2, 50, 90, 120, MonkPlan/' app/src/main/java/app/dinacharya/wallpaper/StudyActivity.java; sed -i 's/new int\[\]{25, 50, 90, 120, 180}/new int[]{2, 50, 90, 120, 180}/' app/src/main/java/app/dinacharya/wallpaper/StudyActivity.java; sed -i 's|BASE = "https://[^"]*"|BASE = "http://10.0.2.2:8787"|' app/src/main/java/app/dinacharya/wallpaper/InviteClient.java; sed -i 's|android:allowBackup="true"|android:allowBackup="true" android:usesCleartextTraffic="true"|' app/src/main/AndroidManifest.xml
           sed -i 's/        lastBanner = what;/        lastBanner = what; android.util.Log.i("DinaAd", what);/' app/src/main/java/app/dinacharya/wallpaper/Ads.java; sed -i 's/CrashLog.note(a, "native ad", e);/CrashLog.note(a, "native ad", e); android.util.Log.i("DinaAd", android.util.Log.getStackTraceString(e));/' app/src/main/java/app/dinacharya/wallpaper/AdSlot.java; echo '-keep class android.util.Log { *; }' >> app/proguard-rules.pro
           M=app/src/main/res/values/monetization.xml; G=ca-app-pub-3940256099942544
@@ -34,7 +35,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 26, target: google_apis, s: emu35, pk: '', gpu: swiftshader_indirect }
+          - { api: 26, target: google_apis, s: emu36, pk: '', gpu: swiftshader_indirect }
     env: { API: '${{ matrix.api }}', PK: '${{ matrix.pk }}' }
     steps:
       - uses: actions/checkout@v4

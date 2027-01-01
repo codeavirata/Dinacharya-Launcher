@@ -35,12 +35,23 @@ final class LanguageDialog {
                         d.dismiss();
                         if (which < 0 || which >= codes.length || codes[which].equals(Lang.setting(a))) return;
                         Lang.set(a, codes[which]);
-                        a.recreate();   // every screen is drawn again in the new language
+                        again(a);   // every screen is drawn again in the new language
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
         } catch (RuntimeException e) {
             CrashLog.note(a, "language dialog", e);
         }
+    }
+
+    /** Draws the screen again. Android 8 loses the focus of a screen that is made again while a dialog on it is closing, so there the dialog goes first. */
+    private static void again(Activity a) {
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            a.recreate();
+            return;
+        }
+        a.getWindow().getDecorView().postDelayed(() -> {
+            if (!a.isFinishing() && !a.isDestroyed()) a.recreate();
+        }, 350);
     }
 }
