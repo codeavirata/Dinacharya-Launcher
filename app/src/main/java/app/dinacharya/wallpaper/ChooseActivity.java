@@ -52,9 +52,8 @@ public class ChooseActivity extends LangActivity {
 
         f.foot.setVisibility(View.VISIBLE);
         go = Ui.cta(this, "Choose a style", v -> next());
-        go.setEnabled(false);
-        go.setAlpha(0.45f);
         f.foot.addView(go, Ui.wide(this, 0));
+        pick(AppMode.ROUTINE);   // the recommended one is chosen already, so the way on is one tap
         // the same promise for both, said once and in plain sight
         TextView quiet = Ui.label(this, "Every alarm starts off. Nothing rings until you switch it on.", 13, Ui.INK, false);
         quiet.setGravity(Gravity.CENTER);
