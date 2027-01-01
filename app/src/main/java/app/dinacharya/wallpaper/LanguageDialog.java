@@ -20,9 +20,9 @@ final class LanguageDialog {
     }
 
     static void show(final Activity a, int dialogTheme) {
-        long now = android.os.SystemClock.uptimeMillis();
-        if (now < quietUntil) return;   // a second tap while the list opens, or while the screen is being drawn again
-        quietUntil = now + 700;
+        long at = android.os.SystemClock.uptimeMillis();
+        if (at < quietUntil) return;   // a second tap while the list opens, or while the screen is being drawn again
+        quietUntil = at + 700;
         try {
             final String[] codes = new String[Lang.LANGS.length + 1];
             final String[] names = new String[codes.length];
