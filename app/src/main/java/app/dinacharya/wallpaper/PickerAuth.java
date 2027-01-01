@@ -53,6 +53,19 @@ final class PickerAuth implements Tokens {
         c = context.getApplicationContext();
     }
 
+    /**
+     * Makes the phone forget this token. Google Play services keep a token for an hour and hand the same one out again, also after it was withdrawn
+     * (signing out does that), so a refused token has to be forgotten before a new one can come. Must not run on the main thread.
+     */
+    static void forget(Context c, String token) {
+        if (token == null || token.isEmpty()) return;
+        try {
+            GoogleAuthUtil.clearToken(c.getApplicationContext(), token);
+        } catch (Exception e) {
+            CrashLog.note(c, "forget a Google token", e);
+        }
+    }
+
     static AuthorizationRequest request() {
         List<Scope> scopes = Arrays.asList(new Scope(CloudDrive.SCOPE_APPDATA), new Scope(SCOPE_EMAIL), new Scope(SCOPE_PROFILE));
         return AuthorizationRequest.builder().setRequestedScopes(scopes).build();

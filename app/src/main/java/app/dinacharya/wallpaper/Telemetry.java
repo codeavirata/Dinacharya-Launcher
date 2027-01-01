@@ -12,7 +12,9 @@ import com.google.firebase.analytics.FirebaseAnalytics;
  */
 final class Telemetry {
     private static final String K_SHARE = "share_usage";   // 1 on, 0 off, missing = the default
+    private static final String K_TOLD = "told_";   // + the event: a step that was told already
     private static boolean applied;
+    private static Boolean counted;
 
     private Telemetry() {
     }
@@ -23,6 +25,27 @@ final class Telemetry {
         } catch (RuntimeException e) {
             return false;
         }
+    }
+
+    /** Whether this install is one to count at all (see {@link TelemetryRules#counted}). */
+    private static synchronized boolean counted(Context c) {
+        if (counted == null) {
+            try {
+                String from = android.os.Build.VERSION.SDK_INT >= 30
+                        ? c.getPackageManager().getInstallSourceInfo(c.getPackageName()).getInstallingPackageName()
+                        : installer(c);
+                counted = TelemetryRules.counted(from, (c.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0,
+                        "true".equals(android.provider.Settings.System.getString(c.getContentResolver(), "firebase.test.lab")));
+            } catch (android.content.pm.PackageManager.NameNotFoundException | RuntimeException e) {
+                counted = false;
+            }
+        }
+        return counted;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static String installer(Context c) {
+        return c.getPackageManager().getInstallerPackageName(c.getPackageName());
     }
 
     static void setEnabled(Context c, boolean on) {
@@ -39,7 +62,7 @@ final class Telemetry {
     static synchronized void apply(Context c) {
         if (applied) return;
         try {
-            FirebaseAnalytics.getInstance(c.getApplicationContext()).setAnalyticsCollectionEnabled(enabled(c));
+            FirebaseAnalytics.getInstance(c.getApplicationContext()).setAnalyticsCollectionEnabled(enabled(c) && counted(c));
             applied = true;
         } catch (RuntimeException | LinkageError e) {
             // Firebase is not set up (no google-services.json): nothing to do.
@@ -51,8 +74,12 @@ final class Telemetry {
     }
 
     static void log(Context c, String event, String plan) {
-        if (!TelemetryRules.eventAllowed(event) || !enabled(c)) return;
+        if (!TelemetryRules.eventAllowed(event) || !enabled(c) || !counted(c)) return;
         try {
+            if (TelemetryRules.once(event)) {
+                if (Store.prefs(c).getBoolean(K_TOLD + event, false)) return;
+                Store.prefs(c).edit().putBoolean(K_TOLD + event, true).apply();
+            }
             apply(c);
             Bundle b = new Bundle();
             String p = TelemetryRules.planValue(plan);
