@@ -38,7 +38,9 @@ final class HomeRole {
         try {
             android.content.SharedPreferences p = watch(c);
             boolean was = p.getBoolean("wasHome", false);
-            boolean keep = HomeWatch.remember(was, isDefault(c));
+            boolean now = isDefault(c);
+            if (now) Telemetry.log(c, TelemetryRules.HOME_SET);
+            boolean keep = HomeWatch.remember(was, now);
             if (keep != was) p.edit().putBoolean("wasHome", keep).apply();
         } catch (RuntimeException e) {
             CrashLog.note(c, "home look", e);

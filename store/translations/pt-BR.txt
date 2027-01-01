@@ -69,10 +69,10 @@ Sua rotina e seus relatórios ficam no celular, a não ser que você faça backu
 Você pode voltar à sua tela inicial antiga quando quiser.
 
 WHAT'S NEW
-• Nova aba Grupos, mais clara e rápida
-• O cronômetro de estudo bloqueia o celular, com lâmpada, ampulheta ou vela
-• Veja quem está estudando no seu grupo (os grupos de estudo agora fazem parte do Pro)
-• Aba Rotina: edite um bloco por vez, com horas de início
-• Abra um recurso Pro por um dia com 2 vídeos curtos
+• Novo visual, claro e escuro
+• Dois estilos: Planejador, ou Simples, só com um relógio e seus apps
+• Modo monge e Modo discípulo para foco profundo, ambos grátis
+• Para estudar: cronômetro, contagem regressiva da prova, conteúdo e simulados
+• Grupos de estudo com salas e ranking semanal (Pro)
+• Um só login do Google para backup e grupos, com o seu perfil
 • Tela do alarme mais fácil de ler
-• O nome voltou a ser Dinacharya Minimalist Launcher

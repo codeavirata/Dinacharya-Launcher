@@ -171,7 +171,7 @@ alarms, full-screen alarm, battery, usage access); it adds none.
 
 ### Firebase Analytics (added in build 105)
 
-The app counts three events (`setup_done`, `pro_page_opened`, `pro_bought` with the value monthly or lifetime) and Firebase adds
+The app counts six events (`setup_started`, `features_chosen`, `setup_done` and `home_set`, each once for an install; `pro_page_opened`; `pro_bought` with the value monthly or lifetime), only in installs from Google Play, and Firebase adds
 its own automatic data. The advertising ID is switched off for it in the manifest. Declare:
 - **App activity > App interactions:** collected, **not shared** (Google processes it for the developer as a service provider),
   purpose **Analytics**. The user can turn it off in Settings (Support), so you may tick "Users can choose whether this data is

@@ -67,10 +67,10 @@ Ihre Routine und Berichte bleiben auf Ihrem Handy, außer Sie sichern sie in Ihr
 Sie können jederzeit zu Ihrem alten Startbildschirm zurückkehren.
 
 WHAT'S NEW
-• Neuer Tab „Gruppen“: klarer und schneller
-• Lern-Timer hält dein Handy fest – mit Lampe, Sanduhr oder Kerze
-• Sieh, wer in deiner Gruppe lernt (Lerngruppen gehören jetzt zu Pro)
-• Tab „Routine“: Slots einzeln bearbeiten, mit Startzeiten
-• Eine Pro-Funktion für einen Tag öffnen: mit 2 kurzen Videos
+• Neues Aussehen, hell und dunkel
+• Zwei Stile: Planer oder Einfach, nur mit Uhr und deinen Apps
+• Mönchsmodus und Jüngermodus für tiefe Konzentration, beide kostenlos
+• Zum Lernen: Timer, Prüfungs-Countdown, Lehrplan und Probetests
+• Lerngruppen mit Lernräumen und Wochenrangliste (Pro)
+• Eine Google-Anmeldung für Sicherung und Gruppen, mit eigenem Profil
 • Weckerbildschirm besser lesbar
-• Der Name ist wieder Dinacharya Minimalist Launcher

@@ -68,10 +68,10 @@ Tu rutina y tus informes se quedan en tu teléfono, salvo que los respaldes en t
 Puedes volver a tu pantalla de inicio anterior en cualquier momento.
 
 WHAT'S NEW
-• Nueva pestaña Grupos, más clara y rápida
-• El temporizador de estudio bloquea tu teléfono, con lámpara, reloj de arena o vela
-• Mira quién estudia en tu grupo (los grupos de estudio ahora son parte de Pro)
-• Pestaña Rutina: edita una franja a la vez, con horas de inicio
-• Abre una función Pro por un día con 2 videos cortos
+• Nuevo diseño, claro y oscuro
+• Dos estilos: Planificador, o Simple, con solo un reloj y tus apps
+• Modo monje y Modo discípulo para concentrarte a fondo, ambos gratis
+• Para estudiar: temporizador, cuenta regresiva de exámenes, temario y simulacros
+• Grupos de estudio con salas y clasificación semanal (Pro)
+• Un solo acceso con Google para la copia de seguridad y los grupos, con tu perfil
 • Pantalla de alarma más fácil de leer
-• El nombre vuelve a ser Dinacharya Minimalist Launcher
