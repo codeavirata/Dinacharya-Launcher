@@ -363,6 +363,7 @@ public class SetupActivity extends LangActivity {
             }
         }
         Features.choose(this, mask);
+        if (!review && direct < 0 && !instant) Telemetry.log(this, TelemetryRules.FEATURES_CHOSEN);
         final int sdk = Build.VERSION.SDK_INT;
         int[] arr = new int[chosen.size()];
         for (int i = 0; i < arr.length; i++) arr[i] = chosen.get(i);
@@ -528,8 +529,8 @@ public class SetupActivity extends LangActivity {
     private void finishSetup() {
         if (!Store.prefs(this).getBoolean(PREF_SETUP_DONE, false)) RoutineGuard.setupFinished(this);   // a day to arrange the routine first
         Store.prefs(this).edit().putBoolean(PREF_SETUP_DONE, true).apply();
-        Telemetry.log(this, TelemetryRules.SETUP_DONE);
         if (!review && direct < 0) {
+            Telemetry.log(this, TelemetryRules.SETUP_DONE);
             // First time: on to the tour, which ends in the dashboard. (If the tour was already seen, straight to the dashboard.)
             try {
                 if (!Store.prefs(this).getBoolean(LauncherActivity.PREF_TOUR_DONE, false)) {

@@ -60,6 +60,7 @@ public class WelcomeActivity extends LangActivity {
         }
         Ui.screen(this, Ui.nightNow(this));
         buildFluid();
+        Telemetry.log(this, TelemetryRules.SETUP_STARTED);
     }
 
     private int dp(float v) {

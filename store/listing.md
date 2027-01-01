@@ -97,13 +97,13 @@ It describes the app on `theme_change`. Use it with the release that has the the
 
 ## "What's new" (max 500)
 
-    • New Groups tab, clearer and faster to use
-    • Study timer holds your phone, with a lamp, hourglass or candle
-    • See who is studying in your group (study groups are now part of Pro)
-    • Routine tab: edit one slot at a time, with start times
-    • Open one Pro feature for a day with 2 short videos
-    • Alarm screen easier to read
-    • The name is Dinacharya Minimalist Launcher again
+    • A new look, light and dark
+    • Two styles: Planner, or Simple with just a clock and your apps
+    • Monk mode and Disciple mode for deep focus, both free
+    • Study tools: timer, exam countdown, syllabus and mock tests
+    • Study groups with study rooms and a weekly ranking (Pro)
+    • One Google sign-in for backup and groups, with your own profile
+    • The alarm screen is easier to read
 
 ## Contact details (Play Console asks for these)
 

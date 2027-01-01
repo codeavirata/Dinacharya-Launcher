@@ -7,6 +7,8 @@ import android.app.Activity;
  * script, so that anyone can find theirs whatever language the app is in now. Picking one changes the whole app at once.
  */
 final class LanguageDialog {
+    private static long quietUntil;
+
     private LanguageDialog() {
     }
 
@@ -18,6 +20,9 @@ final class LanguageDialog {
     }
 
     static void show(final Activity a, int dialogTheme) {
+        long at = android.os.SystemClock.uptimeMillis();
+        if (at < quietUntil) return;   // a second tap while the list opens, or while the screen is being drawn again
+        quietUntil = at + 700;
         try {
             final String[] codes = new String[Lang.LANGS.length + 1];
             final String[] names = new String[codes.length];
@@ -35,12 +40,24 @@ final class LanguageDialog {
                         d.dismiss();
                         if (which < 0 || which >= codes.length || codes[which].equals(Lang.setting(a))) return;
                         Lang.set(a, codes[which]);
-                        a.recreate();   // every screen is drawn again in the new language
+                        again(a);   // every screen is drawn again in the new language
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
         } catch (RuntimeException e) {
             CrashLog.note(a, "language dialog", e);
         }
+    }
+
+    /** Draws the screen again. Android 8 loses the focus of a screen that is made again while a dialog on it is closing, so there the dialog goes first. */
+    private static void again(Activity a) {
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            a.recreate();
+            return;
+        }
+        quietUntil = android.os.SystemClock.uptimeMillis() + 1000;
+        a.getWindow().getDecorView().postDelayed(() -> {
+            if (!a.isFinishing() && !a.isDestroyed()) a.recreate();
+        }, 350);
     }
 }
