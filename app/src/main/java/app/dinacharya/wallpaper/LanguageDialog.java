@@ -7,6 +7,8 @@ import android.app.Activity;
  * script, so that anyone can find theirs whatever language the app is in now. Picking one changes the whole app at once.
  */
 final class LanguageDialog {
+    private static long quietUntil;
+
     private LanguageDialog() {
     }
 
@@ -18,6 +20,9 @@ final class LanguageDialog {
     }
 
     static void show(final Activity a, int dialogTheme) {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now < quietUntil) return;   // a second tap while the list opens, or while the screen is being drawn again
+        quietUntil = now + 700;
         try {
             final String[] codes = new String[Lang.LANGS.length + 1];
             final String[] names = new String[codes.length];
@@ -50,6 +55,7 @@ final class LanguageDialog {
             a.recreate();
             return;
         }
+        quietUntil = android.os.SystemClock.uptimeMillis() + 1000;
         a.getWindow().getDecorView().postDelayed(() -> {
             if (!a.isFinishing() && !a.isDestroyed()) a.recreate();
         }, 350);
