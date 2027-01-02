@@ -104,7 +104,7 @@ final class SlotChoices {
     }
 
     /** Three buttons under each other: the icon, the name and a line that says what the mode does; the picked one has an edge and a tick. */
-    static View modes(Context c, boolean strict, boolean zen, Picked picked) {
+    static View modes(Context c, boolean strict, boolean zen, boolean all, Picked picked) {
         LinearLayout all = Kit.column(c);
         int now = zen ? FocusMode.ZEN : strict ? FocusMode.STRICT : FocusMode.NORMAL;
         for (int i = 0; i < MODES.length; i++) {
@@ -121,12 +121,14 @@ final class SlotChoices {
             row.addView(new Glyph(c, i == 0 ? Glyph.UNLOCK : modeIcon(true, value == FocusMode.ZEN), ink), new LinearLayout.LayoutParams(Ui.dp(c, 22), Ui.dp(c, 22)));
             LinearLayout words = Kit.column(c);
             words.addView(Ui.label(c, FocusMode.NAMES[value], 15, ink, true), Ui.wide(c, 0));
-            words.addView(Ui.label(c, MODE_SAYS[i], 13, on ? ink : Ui.MUTED, false), Ui.wide(c, 0));
+            // a Disciple lock of a few apps for the activity: it holds those, not every app
+            String saysIt = on && value == FocusMode.STRICT && !all ? "Only the apps in your lock stay shut, calls still work" : MODE_SAYS[i];
+            words.addView(Ui.label(c, saysIt, 13, on ? ink : Ui.MUTED, false), Ui.wide(c, 0));
             LinearLayout.LayoutParams wl = Kit.grow();
             wl.setMarginStart(Ui.dp(c, 14));
             row.addView(words, wl);
             if (on) row.addView(new Glyph(c, Glyph.CHECK, Ui.TEAL), Kit.start(c, Ui.dp(c, 20), Ui.dp(c, 20), 8));
-            say(row, Lang.tr(FocusMode.NAMES[value]) + ". " + Lang.tr(MODE_SAYS[i]), on);
+            say(row, Lang.tr(FocusMode.NAMES[value]) + ". " + Lang.tr(saysIt), on);
             row.setOnClickListener(v -> picked.picked(value));
             all.addView(row, Ui.wide(c, i == 0 ? 0 : 8));
         }

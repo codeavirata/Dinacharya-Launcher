@@ -1654,11 +1654,13 @@ final class RoutinePage extends Page {
     /** Normal, Disciple mode or Monk mode for this slot. A slot that was never set follows its activity type, and says so. */
     private void drawFocus(final LinearLayout into, final Routine.Block b) {
         into.removeAllViews();
-        boolean[] t = typeFocus(locks(), b);
+        LauncherConfig cfg = locks();
+        boolean[] t = typeFocus(cfg, b);
+        final boolean all = FocusMode.holdsAll(b.focus, cfg, b.kind, b.sub);
         final boolean strict = FocusMode.strict(b.focus, t[0], true), zen = FocusMode.zen(b.focus, t[0], t[1], true);
         final boolean follows = FocusMode.clamp(b.focus) == FocusMode.FOLLOW;
-        into.addView(SlotChoices.modes(a, strict, zen, mode -> {
-            if (mode == (zen ? FocusMode.ZEN : strict ? FocusMode.STRICT : FocusMode.NORMAL)) return;
+        into.addView(SlotChoices.modes(a, strict, zen, all, mode -> {
+            if (mode == (zen ? FocusMode.ZEN : strict ? FocusMode.STRICT : FocusMode.NORMAL) && (all || mode != FocusMode.STRICT)) return;
             setFocus(into, b, mode);
         }), wide(0));
         LinearLayout foot = row();

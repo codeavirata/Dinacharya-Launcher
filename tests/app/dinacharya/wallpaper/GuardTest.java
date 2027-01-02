@@ -365,7 +365,7 @@ public class GuardTest {
 
         // ---------- a slot in Disciple mode lets no app open
         LauncherConfig bare = new LauncherConfig();
-        LockRules.Slot calm = new LockRules.Slot(Routine.TASK, "Study", now + 60 * MIN).startedAt(now - MIN), hard = new LockRules.Slot(Routine.TASK, "Study", now + 60 * MIN).startedAt(now - MIN).strictly(true);
+        LockRules.Slot calm = new LockRules.Slot(Routine.TASK, "Study", now + 60 * MIN).startedAt(now - MIN), hard = new LockRules.Slot(Routine.TASK, "Study", now + 60 * MIN).startedAt(now - MIN).strictly(true).whole(now + 60 * MIN);
         ok("disciple: an app in no group is held until the slot ends, with no way past", GuardRules.decide(bare, "x.app", true, DayPass.ALWAYS, Routine.TASK, 0, now, Z, null, hard).type == GuardRules.LOCK
                 && LockRules.check(bare, "x.app/.M#0", DayPass.ALWAYS, now, Z, hard).strict && LockRules.check(bare, "x.app/.M#0", DayPass.ALWAYS, now, Z, hard).untilMs == now + 60 * MIN);
         ok("disciple: a normal slot, a slot that is over and no slot hold nothing", GuardRules.decide(bare, "x.app", true, DayPass.ALWAYS, Routine.TASK, 0, now, Z, null, calm) == GuardRules.NO

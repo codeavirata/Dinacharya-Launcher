@@ -44,6 +44,25 @@ public final class FocusMode {
         }
     }
 
+    /**
+     * True when the slot lets no app open at all. Only a slot that says Disciple mode for itself does, or one whose type is held by a strict group
+     * with no apps in it (that group says "Disciple mode" for the type). A strict group with apps holds its own apps and no others, and Monk mode
+     * holds the phone with its own screen, for as long as a run lasts: a run that was declined or is over leaves the apps alone.
+     */
+    public static boolean holdsAll(int mode, LauncherConfig c, int kind, String sub) {
+        if (clamp(mode) == STRICT) return true;
+        if (clamp(mode) != FOLLOW || c == null || kind < 0) return false;
+        String key = LauncherConfig.typeKey(kind, sub);
+        String any = LauncherConfig.anyKey(kind);
+        boolean empty = false;
+        for (LauncherConfig.Group g : c.groups) {
+            if (!g.strict || !g.during.contains(key) && !g.during.contains(any)) continue;
+            if (g.zen) return false;   // the type is in Monk mode
+            if (g.apps.isEmpty()) empty = true;
+        }
+        return empty;
+    }
+
     /** True when a strict lock group of {@code c} holds the activity type (kind and name) of a slot. */
     public static boolean typeStrict(LauncherConfig c, int kind, String sub) {
         return c != null && has(c, kind, sub, false);
