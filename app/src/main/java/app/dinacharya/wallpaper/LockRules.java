@@ -43,6 +43,9 @@ public final class LockRules {
          */
         public boolean strict;
 
+        /** Until when this slot lets no app open at all (0: it does not do that). Its own end, not that of the slots of the same type after it. */
+        public long wholeUntilMs;
+
         public Slot(int kind, String sub, long endMs, long libraryEndMs, boolean libraryOpen) {
             this.kind = kind;
             this.sub = sub == null ? "" : sub;
@@ -56,6 +59,7 @@ public final class LockRules {
             Slot s = new Slot(kind, sub, this.endMs, endMs, open);
             s.startMs = startMs;
             s.strict = strict;
+            s.wholeUntilMs = wholeUntilMs;
             return s;
         }
 
@@ -68,6 +72,12 @@ public final class LockRules {
         /** The same slot, strict or not. */
         public Slot strictly(boolean on) {
             strict = on;
+            return this;
+        }
+
+        /** The same slot, which lets no app open until {@code ms} (0: only the locked groups hold). */
+        public Slot whole(long ms) {
+            wholeUntilMs = ms;
             return this;
         }
     }
@@ -299,8 +309,8 @@ public final class LockRules {
 
     /** The lock of a slot in Disciple mode, which lets no app open (calls and the phone's own screens are never asked about here), or null. */
     public static Hit disciple(Slot slot, int open, long nowMs) {
-        if (slot == null || !slot.strict || slot.kind < 0 || slot.endMs <= nowMs || !DayPass.has(open, DayPass.LOCK_STRICT)) return null;
-        Hit h = new Hit(DISCIPLE, slot.endMs, true, typeName(LauncherConfig.typeKey(slot.kind, slot.sub)));
+        if (slot == null || slot.kind < 0 || slot.wholeUntilMs <= nowMs || !DayPass.has(open, DayPass.LOCK_STRICT)) return null;
+        Hit h = new Hit(DISCIPLE, slot.wholeUntilMs, true, typeName(LauncherConfig.typeKey(slot.kind, slot.sub)));
         h.startMs = slot.startMs;
         return h;
     }
