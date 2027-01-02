@@ -104,7 +104,7 @@ final class SlotChoices {
     }
 
     /** Three buttons under each other: the icon, the name and a line that says what the mode does; the picked one has an edge and a tick. */
-    static View modes(Context c, boolean strict, boolean zen, boolean all, Picked picked) {
+    static View modes(Context c, boolean strict, boolean zen, boolean every, Picked picked) {
         LinearLayout all = Kit.column(c);
         int now = zen ? FocusMode.ZEN : strict ? FocusMode.STRICT : FocusMode.NORMAL;
         for (int i = 0; i < MODES.length; i++) {
@@ -122,7 +122,7 @@ final class SlotChoices {
             LinearLayout words = Kit.column(c);
             words.addView(Ui.label(c, FocusMode.NAMES[value], 15, ink, true), Ui.wide(c, 0));
             // a Disciple lock of a few apps for the activity: it holds those, not every app
-            String saysIt = on && value == FocusMode.STRICT && !all ? "Only the apps in your lock stay shut, calls still work" : MODE_SAYS[i];
+            String saysIt = on && value == FocusMode.STRICT && !every ? "Only the apps in your lock stay shut, calls still work" : MODE_SAYS[i];
             words.addView(Ui.label(c, saysIt, 13, on ? ink : Ui.MUTED, false), Ui.wide(c, 0));
             LinearLayout.LayoutParams wl = Kit.grow();
             wl.setMarginStart(Ui.dp(c, 14));
