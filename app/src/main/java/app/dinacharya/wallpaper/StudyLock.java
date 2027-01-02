@@ -42,7 +42,7 @@ final class StudyLock {
 
     /** What may be open now besides calls: the apps the person allowed, and none of them while a slot in Disciple mode is going on. */
     static Set<String> allowedNow(Context c) {
-        return Strict.now(c) ? new HashSet<>() : allowed(c);
+        return Strict.allNow(c) ? new HashSet<>() : allowed(c);
     }
 
     /** The timer began, stopped or was paused: the watcher starts or stops with it. A timer that was only left still holds the phone for a while. */

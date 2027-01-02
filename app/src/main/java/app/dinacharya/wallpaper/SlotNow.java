@@ -24,6 +24,8 @@ final class SlotNow {
     /** The slot is strict (nothing about it or the locks can be changed until it ends) and whether it is held by Zen Space too. */
     boolean strict;
     boolean zen;
+    /** The slot lets no app open ({@link FocusMode#holdsAll}). */
+    boolean all;
     /** When the break ends (0 when none runs), and when the next slot begins (0 when none is left today). */
     long breakEndMs;
     long nextStartMs;
@@ -61,7 +63,7 @@ final class SlotNow {
 
     /** The slot as the locks by activity type see it: none while a break is on, nothing is running or the slot was taken off. */
     LockRules.Slot toLock() {
-        LockRules.Slot s = kind < 0 || runEndMs <= 0 ? LockRules.Slot.NONE : new LockRules.Slot(kind, sub, runEndMs).startedAt(startMs).strictly(strict);
+        LockRules.Slot s = kind < 0 || runEndMs <= 0 ? LockRules.Slot.NONE : new LockRules.Slot(kind, sub, runEndMs).startedAt(startMs).strictly(strict).whole(all ? endMs : 0L);
         return libraryEndMs > 0 ? s.withLibrary(libraryEndMs, libraryOpen) : s;
     }
 
@@ -117,6 +119,7 @@ final class SlotNow {
                     boolean[] sz = Strict.modes(c, b);
                     n.strict = sz[0];
                     n.zen = sz[1];
+                    n.all = sz[2];
                     n.runEndMs = n.endMs;
                     for (int j = p.cur + 1; j < p.sc.slots.size(); j++) {
                         Routine.Block nb = p.sc.slots.get(j).block;
@@ -138,6 +141,7 @@ final class SlotNow {
                 n.runEndMs = 0L;
                 n.strict = false;
                 n.zen = false;
+                n.all = false;
             }
         } catch (RuntimeException e) {
             CrashLog.note(c, "slot now", e);

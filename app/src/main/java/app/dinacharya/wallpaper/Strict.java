@@ -15,34 +15,36 @@ final class Strict {
     private Strict() {
     }
 
-    /** {strict, zen} for a slot (a block of today's plan): what it says for itself, or what its activity type says. Both false without Pro. */
+    /** {strict, zen, holds every app} for a slot (a block of today's plan): what it says for itself, or what its activity type says. */
     static boolean[] modes(Context c, Routine.Block b) {
         try {
-            if (b == null || b.quiet || b.skipped || b.kind < 0) return new boolean[]{false, false};
+            if (b == null || b.quiet || b.skipped || b.kind < 0) return new boolean[3];
             boolean pro = DayPass.has(Pro.open(c), DayPass.LOCK_STRICT);
-            if (!pro) return new boolean[]{false, false};
+            if (!pro) return new boolean[3];
             LauncherConfig cfg = LauncherStore.load(c);
             boolean ts = FocusMode.typeStrict(cfg, b.kind, b.sub);
             boolean tz = FocusMode.typeZen(cfg, b.kind, b.sub);
-            return new boolean[]{FocusMode.strict(b.focus, ts, true), FocusMode.zen(b.focus, ts, tz, true)};
+            return new boolean[]{FocusMode.strict(b.focus, ts, true), FocusMode.zen(b.focus, ts, tz, true), FocusMode.holdsAll(b.focus, cfg, b.kind, b.sub)};
         } catch (RuntimeException e) {
             CrashLog.note(c, "strict modes", e);
-            return new boolean[]{false, false};
+            return new boolean[3];
         }
     }
 
-    /** True when this slot is strict. */
-    static boolean of(Context c, Routine.Block b) {
-        return modes(c, b)[0];
-    }
-
-    /** Whether any slot of today's routine (or of yesterday's, whose night may still go on) is strict. */
+    /**
+     * Whether the screen has to be watched for a slot of today's routine (or of yesterday's, whose night may still go on): one that lets no app
+     * open, or a strict one while some apps are locked or paused.
+     */
     static boolean today(Context c) {
         try {
             if (Modes.simple(c)) return false;
             Routine r = Store.load(c);
+            boolean some = GuardRules.worthWatching(LauncherStore.load(c));
             java.time.LocalDate d = java.time.LocalDate.now(Store.zone());
-            for (Routine day : new Routine[]{r.forDay(d), r.forDay(d.minusDays(1))}) for (Routine.Block b : day.blocks) if (of(c, b)) return true;
+            for (Routine day : new Routine[]{r.forDay(d), r.forDay(d.minusDays(1))}) for (Routine.Block b : day.blocks) {
+                boolean[] m = modes(c, b);
+                if (m[2] || m[0] && some) return true;
+            }
         } catch (RuntimeException e) {
             CrashLog.note(c, "strict today", e);
         }
@@ -52,6 +54,11 @@ final class Strict {
     /** True when the slot going on is strict. */
     static boolean now(Context c) {
         return SlotNow.read(c).strict;
+    }
+
+    /** True when the slot going on lets no app open. */
+    static boolean allNow(Context c) {
+        return SlotNow.read(c).all;
     }
 
     /** When the strict slot going on ends, or 0 when none is strict. */

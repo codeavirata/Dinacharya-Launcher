@@ -493,7 +493,7 @@ public final class StudyActivity extends Activity {
     private void apps() {
         LinearLayout l = plate(10), row = Kit.line(this);
         l.setPadding(l.getPaddingLeft(), Ui.dp(this, 8), l.getPaddingRight(), Ui.dp(this, 8));
-        final boolean may = StudyLock.may(this), strict = Strict.now(this);
+        final boolean may = StudyLock.may(this), strict = Strict.allNow(this);
         final List<String> all = new ArrayList<>(StudyLock.allowed(this));
         java.util.Collections.sort(all);
         row.addView(new Glyph(this, may ? Glyph.LOCK : Glyph.UNLOCK, CHALK), new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
